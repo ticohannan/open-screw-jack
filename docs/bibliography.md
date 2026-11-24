@@ -69,3 +69,13 @@ Tags in square brackets are the ones used in code comments (`osj/data.py`).
 
 - US patent US10233610B1 (pier-and-beam leveling system with plates and threaded rods): listed in the project note as a reference point. Not modelled, not proposed; its legal status was not checked.
 - `pygccx`: the CalculiX deck writer in `osj/fea.py` is about 150 lines and avoids the dependency.
+
+## 6. Refetch of the three design pages, 2026-11-24
+
+The MEN, EVL and FHB pages were opened directly on 2026-11-24. What that confirmed or changed:
+
+- **MEN**: every dimension used here is as written, including "10 threads per inch" for the 1 in bolt (still not a standard pitch; 1 in-8 UNC remains the assumption). The article allows the cap-plate hole to be torch-cut or drilled. The telescoping pin is "a sturdy bolt about 6 in long" through 1/2 in holes; its diameter is not given, so the 1/2 in pin is the largest that fits. Plate sizes for the telescoping variant are not given.
+- **EVL**: the page text states only the 1.25 in threaded rod, the welded top nuts and the wider base plate added to the first few. It gives no pipe size, rod length, plate size, thread or weld details. The 3 in Schedule 40 pipe and the 3/4 in mini version came from search excerpts on 2026-11-23 and were **not** found in the page text on refetch; treat D3 geometry as assumed. The jacks were used on 4x6 posts about 10.5 to 12 ft long and inside cribbing towers to lift a roof truss off a bearing wall, not as short crawl-space jacks.
+- **FHB**: the hanger bolt is described as fine-threaded; D4 assumes 3/8-16. With 3/8-24 the screw allowable rises from about 1,230 to 1,490 lb and the governing limit (fender washer on pine, about 720 lb) does not change. The article also says to always install redundant supports.
+
+No allowable load in `results/tables/` changes as a result.
