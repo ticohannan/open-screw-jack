@@ -177,3 +177,24 @@ for j in dz.VARIANTS:
         rk.append(dict(variant=j.key, P_lb=P, tip_deg=round(ang, 2), mechanism=mech))
 rk = pd.DataFrame(rk); rk.to_csv(TAB / "rocking_hand.csv", index=False)
 print(rk.pivot(index="variant", columns="P_lb", values="tip_deg").to_string())
+
+# %% [markdown]
+# ## 9. Sensitivity: what if the wood crushes at the NDS design value rather than the assumed mean?
+
+# %%
+def load_at_lean(j, lean, crush):
+    lo, hi = 0.0, 60000.0
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        if dz.sway_tip_angle(j, dz.Site(), mid, crush)[0] >= lean:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+sens = []
+for j in dz.VARIANTS:
+    if j.key == "D4":
+        continue
+    a, b = load_at_lean(j, 2.0, "mean"), load_at_lean(j, 2.0, "design")
+    sens.append(dict(variant=j.key, tip_load_2deg_mean_crush_lb=round(a, -1), tip_load_2deg_design_crush_lb=round(b, -1), ratio=round(b / a, 2) if a else np.nan))
+sens = pd.DataFrame(sens); sens.to_csv(TAB / "rocking_sensitivity.csv", index=False); print(sens.to_string(index=False))

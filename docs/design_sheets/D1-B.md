@@ -10,7 +10,7 @@ CAD: [`cad/step/D1-B.step`](../../cad/step/D1-B.step) (with pad and beam for con
 
 ## Where it is safe
 
-- Holding typical piers (up to about 4 kip) on a wood pad or solid block.
+- Holding typical piers (up to about 3.5 kip) on a wood pad or solid block, free-standing with up to 2 degrees of lean.
 - Holding up to about 8.6 kip only where the beam cannot move sideways.
 
 ## Where it is not

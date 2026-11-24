@@ -122,6 +122,11 @@ A("\"Free-standing\" means the jack is the only thing keeping the beam from movi
 t = lean.reset_index(); t.columns = ["variant", "plumb and braced"] + [c.replace(" deg", "°") for c in t.columns[2:]]
 A(md(t) + "\n")
 A("![tip lean](../results/figs/L2_tip_lean_vs_load.png)\n")
+sens = rd("rocking_sensitivity.csv")
+if sens is not None:
+    A(f"Sensitivity to the one wood property that was not confirmed (mean crushing stress taken as 1.67 x the NDS value): "
+      f"if pine crushed at the NDS value itself, the closed-form tip-over load at 2 degrees would fall to "
+      f"{sens.ratio.min():.0%} to {sens.ratio.max():.0%} of the values used (`rocking_sensitivity.csv`). The factor of 2.5 covers that range.\n")
 A(f"**F5. Lean costs capacity fast, and height makes it worse.** D1-B is allowed {k(B('D1-B'))} braced but {k(F('D1-B', 2))} free-standing at 2 degrees and "
   f"{k(F('D1-B', 5))} at 5 degrees. The 42 in versions (D1-D, D2) drop to {k(F('D1-D', 2))} at 2 degrees and to nothing by 4 degrees. "
   f"A 6 ft 4x4 post jack (D5) is down to {k(F('D5', 2))} at 2 degrees.\n")

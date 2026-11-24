@@ -13,7 +13,7 @@ NOTES = {
         fix=["4 x 4 x 1/2 cap and head plates (this is D1-B).", "A 6 x 6 x 1/2 base (this is M2)."]),
     "D1-B": dict(
         verdict="The best of the as-published builds. About 8.6 kip against a 4x beam when the house is braced; about 3.7 kip if it has to stand on its own at 2 degrees of lean.",
-        use=["Holding typical piers (up to about 4 kip) on a wood pad or solid block.",
+        use=["Holding typical piers (up to about 3.5 kip) on a wood pad or solid block, free-standing with up to 2 degrees of lean.",
              "Holding up to about 8.6 kip only where the beam cannot move sideways."],
         dont=["Lifting by turning the nut above about 2 kip (V-thread galling).",
               "Standing on a single 4x4 block or an in-line stack of blocks when free-standing."],
@@ -32,13 +32,13 @@ NOTES = {
     "D2-A": dict(
         verdict="The 1/2 in A307 pin in double shear limits the jack to about 5.3 kip, and the slip joint adds about 0.4 degree of built-in lean.",
         use=["Braced conditions up to about 5 kip.", "Coarse height adjustment where a one-piece pipe cannot be cut to length."],
-        dont=["Free-standing use with more than about 2 degrees of lean above 1.8 kip.",
+        dont=["Free-standing use with more than about 2 degrees of lean above 1.6 kip.",
               "Resting the pin on the cut rim of the outer pipe for anything left in place."],
         fix=["Pin through both pipes (D2-B).", "A 5/8 in pin, or a 1/2 in Grade 8 bolt with the unthreaded shank in the shear planes.",
              "Keep at least 12 in of overlap between the pipes."]),
     "D2-B": dict(
         verdict="As D2-A but pinned through both pipes, so there is no rim bearing; the pin still limits it to about 5.3 kip. The looser 2-1/2 in 3 in fit adds about 0.9 degree of built-in lean.",
-        use=["Braced conditions up to about 5 kip."], dont=["Free-standing use beyond 2 degrees of lean above about 1.8 kip."],
+        use=["Braced conditions up to about 5 kip."], dont=["Free-standing use beyond 2 degrees of lean above about 1.4 kip."],
         fix=["A 5/8 in or Grade 8 pin.", "Shim or tack the joint once the height is set to take out the slop."]),
     "D3-A": dict(
         verdict="The builder called the first ones under-engineered, and the numbers agree: a bare top nut crushes pine at about 2.3 kip, and the 1/4 in cap plate on a 3 in pipe is the weak steel part.",

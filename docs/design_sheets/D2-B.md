@@ -14,17 +14,17 @@ CAD: [`cad/step/D2-B.step`](../../cad/step/D2-B.step) (with pad and beam for con
 
 ## Where it is not
 
-- Free-standing use beyond 2 degrees of lean above about 1.8 kip.
+- Free-standing use beyond 2 degrees of lean above about 1.4 kip.
 
 ## Allowable load
 
 | condition | allowable load |
 |---|---|
 | plumb, house braced sideways | **5,300 lb** (telescope: pin double shear) |
-| free-standing, 0.5 degrees out of plumb | 4,260 lb |
-| free-standing, 1 degree out of plumb | 3,310 lb |
-| free-standing, 2 degrees out of plumb | 1,830 lb |
-| free-standing, 3 degrees out of plumb | 820 lb |
+| free-standing, 0.5 degrees out of plumb | 3,700 lb |
+| free-standing, 1 degree out of plumb | 2,620 lb |
+| free-standing, 2 degrees out of plumb | 1,450 lb |
+| free-standing, 3 degrees out of plumb | 0 lb |
 | free-standing, 4 degrees out of plumb | 0 lb |
 | free-standing, 5 degrees out of plumb | 0 lb |
 | free-standing, 7.5 degrees out of plumb | 0 lb |
@@ -60,13 +60,13 @@ Rows with no safety factor are wood bearing: the allowable is the NDS value and 
 
 | load, lb | lean at tip-over, deg | lean at first screw yield, deg | peak sideways resistance, % of load |
 |---|---|---|---|
-| 1,000 | 3.2 | - | 5 |
-| 2,000 | 3.02 | 1.04 | 4.2 |
-| 3,000 | 2.62 | 0.69 | 3.4 |
-| 4,000 | 2.2 | 0.6 | 2.8 |
-| 6,000 | 1.5 | 0.47 | 1.9 |
-| 8,000 | 1.04 | 0.34 | 1.2 |
-| 10,000 | 0.74 | 0.27 | 0.5 |
+| 1,000 | 2.84 | - | 5 |
+| 2,000 | 2.66 | 1.04 | 4.2 |
+| 3,000 | 2.26 | 0.69 | 3.4 |
+| 4,000 | 1.84 | 0.6 | 2.8 |
+| 6,000 | 1.14 | 0.47 | 1.9 |
+| 8,000 | 0.68 | 0.34 | 1.2 |
+| 10,000 | 0.39 | 0.27 | 0.5 |
 
 Sideways force the jack returns to the house (positive) or needs from it (negative), % of vertical load:
 

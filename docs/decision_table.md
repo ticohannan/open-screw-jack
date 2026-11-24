@@ -4,8 +4,8 @@
 | [D1-B](design_sheets/D1-B.md) | 18.4 | 8,650 | top: bearing on wood (side grain) | 4,920 | 3,670 | 2,700 | 1,630 | 1,980 |
 | [D1-C](design_sheets/D1-C.md) | 18.8 | 1,380 | top: bearing on wood (side grain) | 1,380 | 1,380 | 550 | 0 | 1,980 |
 | [D1-D](design_sheets/D1-D.md) | 42.4 | 8,650 | top: bearing on wood (side grain) | 3,310 | 1,830 | 820 | 0 | 1,980 |
-| [D2-A](design_sheets/D2-A.md) | 42.4 | 5,300 | telescope: pin double shear | 3,310 | 1,830 | 820 | 0 | 1,980 |
-| [D2-B](design_sheets/D2-B.md) | 42.4 | 5,300 | telescope: pin double shear | 3,310 | 1,830 | 820 | 0 | 1,980 |
+| [D2-A](design_sheets/D2-A.md) | 42.4 | 5,300 | telescope: pin double shear | 2,920 | 1,620 | 440 | 0 | 1,980 |
+| [D2-B](design_sheets/D2-B.md) | 42.4 | 5,300 | telescope: pin double shear | 2,620 | 1,450 | 0 | 0 | 1,980 |
 | [D3-A](design_sheets/D3-A.md) | 23 | 2,320 | top: bearing on wood (side grain) | 2,320 | 2,320 | 1,120 | 0 | 3,570 |
 | [D3-B](design_sheets/D3-B.md) | 22.4 | 8,650 | top: bearing on wood (side grain) | 6,000 | 4,630 | 3,880 | 2,390 | 3,570 |
 | [D3-M](design_sheets/D3-M.md) | 13.8 | 830 | top: bearing on wood (side grain) | 830 | 830 | 320 | 0 | 1,110 |
