@@ -1,15 +1,16 @@
 variant,title,height_in,allow_lb,governs,steel_allow_lb,steel_governs,steel_nominal_lb,turn_under_load_lb
-D1-A,"Welded pipe jack, minimum build: 2"" pipe, 3 x 1/4 plates, 1""-8 bolt",17.6,3850.0,cap plate: bending collapse (simply supported bound),3850.0,cap plate: bending collapse (simply supported bound),6430.0,3420.0
-D1-B,"Welded pipe jack, heavy build: 2"" pipe, 4 x 1/2 plates, 1""-8 bolt",18.4,8650.0,top: bearing on wood (side grain),10850.0,screw: yield/buckling (K=2.0),18120.0,3420.0
-D1-C,"Welded pipe jack, heavy build, second nut as the head (no top plate)",18.8,1380.0,top: bearing on wood (side grain),10850.0,screw: yield/buckling (K=2.0),18120.0,3420.0
-D1-D,"Welded pipe jack, heavy build, 36 in pipe",42.4,8650.0,top: bearing on wood (side grain),10850.0,screw: yield/buckling (K=2.0),18120.0,3420.0
-D2-A,"Telescoping jack: 2"" in 2-1/2"" pipe, 1/2 in pin resting on the outer rim",42.4,5300.0,telescope: pin double shear,5300.0,telescope: pin double shear,10600.0,3420.0
-D2-B,"Telescoping jack: 2-1/2"" in 3"" pipe, pinned through both pipes",42.4,5300.0,telescope: pin double shear,5300.0,telescope: pin double shear,10600.0,3420.0
-D3-A,"Threaded-rod jack as first built: 3"" pipe, 1-1/4""-7 rod, 4 x 1/4 plates",23.0,2320.0,top: bearing on wood (side grain),3560.0,cap plate: bending collapse (simply supported bound),5950.0,6150.0
-D3-B,"Threaded-rod jack with the wider base added: 6 x 3/8 base, 4 x 3/8 head plate",22.4,8020.0,cap plate: bending collapse (simply supported bound),8020.0,cap plate: bending collapse (simply supported bound),13390.0,6150.0
-D3-M,"Mini threaded-rod jack: 3/4"" pipe, 3/4""-10 rod",13.8,830.0,top: bearing on wood (side grain),4470.0,"body pipe: column, sway mode (K=2.1 on full height)",7460.0,1910.0
-D4,"Light-duty site-built jack: 3/8""-16 hanger bolt in a 4x4 post",5.9,720.0,top: bearing on wood (side grain),1230.0,screw: yield/buckling (K=2.0),2050.0,470.0
-D5,"Commercial benchmark: 1-1/4"" Acme post jack on a 4x4 Southern Pine post (6 ft shore)",71.8,6400.0,base: bearing on wood block (side grain),9900.0,"timber post: NDS column (Ke=1.0, CD=1.0)",24750.0,5650.0
-M1,"Proposed: guided Acme jack, 3"" pipe, 1-1/4""-5 Acme, 6 x 1/2 base, swivel head",19.8,10630.0,top: bearing on wood (side grain),14250.0,cap plate: bending collapse (simply supported bound),23800.0,5650.0
-M1-F,Proposed: as M1 but with a fixed (welded) 5 x 1/2 head plate,19.8,10630.0,top: bearing on wood (side grain),14250.0,cap plate: bending collapse (simply supported bound),23800.0,5650.0
-M2,"Proposed: retrofit of D1-B: 1/2 in loose head plate in a welded cup, 6 x 1/2 base",17.4,8650.0,top: bearing on wood (side grain),11310.0,screw: yield/buckling (K=2.0),18890.0,3420.0
+D1-A,"Welded pipe jack, minimum build: 2"" pipe, 3 x 1/4 plates, 1""-8 bolt",17.6,5660.0,top: bearing on wood (side grain),6520.0,"cap plate: bending under the nut (yield line, simply supported edge)",10890.0,1980.0
+D1-B,"Welded pipe jack, heavy build: 2"" pipe, 4 x 1/2 plates, 1""-8 bolt",18.4,8650.0,top: bearing on wood (side grain),10850.0,screw: yield/buckling (K=2.0),18120.0,1980.0
+D1-C,"Welded pipe jack, heavy build, second nut as the head (no top plate)",18.8,1380.0,top: bearing on wood (side grain),10850.0,screw: yield/buckling (K=2.0),18120.0,1980.0
+D1-D,"Welded pipe jack, heavy build, 36 in pipe",42.4,8650.0,top: bearing on wood (side grain),10850.0,screw: yield/buckling (K=2.0),18120.0,1980.0
+D2-A,"Telescoping jack: 2"" in 2-1/2"" pipe, 1/2 in pin resting on the outer rim",42.4,5300.0,telescope: pin double shear,5300.0,telescope: pin double shear,10600.0,1980.0
+D2-B,"Telescoping jack: 2-1/2"" in 3"" pipe, pinned through both pipes",42.4,5300.0,telescope: pin double shear,5300.0,telescope: pin double shear,10600.0,1980.0
+D3-A,"Threaded-rod jack as first built: 3"" pipe, 1-1/4""-7 rod, 4 x 1/4 plates",23.0,2320.0,top: bearing on wood (side grain),5410.0,"cap plate: bending under the nut (yield line, simply supported edge)",9040.0,3570.0
+D3-B,"Threaded-rod jack with the wider base added: 6 x 3/8 base, 4 x 3/8 head plate",22.4,8650.0,top: bearing on wood (side grain),12180.0,"cap plate: bending under the nut (yield line, simply supported edge)",20340.0,3570.0
+D3-M,"Mini threaded-rod jack: 3/4"" pipe, 3/4""-10 rod",13.8,830.0,top: bearing on wood (side grain),4470.0,"body pipe: column, sway mode (K=2.1 on full height)",7460.0,1110.0
+D4,"Light-duty site-built jack: 3/8""-16 hanger bolt in a 4x4 post",5.9,720.0,top: bearing on wood (side grain),1230.0,screw: yield/buckling (K=2.0),2050.0,270.0
+D5,"Commercial benchmark: 1-1/4"" Acme post jack on a 4x4 Southern Pine post (6 ft shore)",71.8,6400.0,base: bearing on wood block (side grain),9900.0,"timber post: NDS column (Ke=1.0, CD=1.0)",24750.0,3270.0
+M1,"Proposed: guided Acme jack, 3"" pipe, 1-1/4""-5 Acme, 6 x 1/2 base, swivel head",19.8,10630.0,top: bearing on wood (side grain),16570.0,screw: yield/buckling (K=2.0),27660.0,3270.0
+M1-F,Proposed: as M1 but with a fixed (welded) 5 x 1/2 head plate,19.8,10630.0,top: bearing on wood (side grain),16570.0,screw: yield/buckling (K=2.0),27660.0,3270.0
+M1-H,Proposed: as M1-F with a 4 x 8 x 3/4 head plate laid along the beam,20.0,14930.0,top: bearing on wood (side grain),16570.0,screw: yield/buckling (K=2.0),27660.0,3270.0
+M2,"Proposed retrofit of an existing D1 jack: add a 6 x 1/2 base and a welded 4 x 1/2 head plate, hold-only",17.4,8650.0,top: bearing on wood (side grain),11310.0,screw: yield/buckling (K=2.0),18890.0,1980.0

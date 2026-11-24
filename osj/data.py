@@ -131,11 +131,11 @@ def nut_height(D, heavy=False):
 # --- Southern Pine reference design values, psi ------------------------------
 # Source: SPIB/SFPA Southern Pine reference design values effective 2013-06-01
 # (confirmed this session from southernpine.com Table 1) [SP-DV].
-# 6x6 values are NDS Supplement Table 4D* (recalled, not re-read).
+# 6x6 (timbers 5x5 and larger) from the same publication, Table 3, valid dry or wet [SP-DV].
 WOOD = {
     "SP No.2 2x4/4x4": dict(Fc_perp=565., Fc=1450., E=1.4e6, Emin=510e3, src="SP-DV"),
     "SP No.2 2x6/4x6": dict(Fc_perp=565., Fc=1400., E=1.4e6, Emin=510e3, src="SP-DV"),
-    "SP No.2 6x6":     dict(Fc_perp=375., Fc=525.,  E=1.2e6, Emin=440e3, src="NDS-S 4D*"),
+    "SP No.2 6x6":     dict(Fc_perp=375., Fc=525.,  E=1.2e6, Emin=440e3, src="SP-DV"),
     "DF-L No.1 4x4":   dict(Fc_perp=625., Fc=1500., E=1.7e6, Emin=620e3, CF=1.15, src="NDS-S 4A* (benchmark only)"),
 }
 CM_WET = dict(Fc_perp=0.67, Fc=0.80, E=0.90)   # NDS wet-service factors (MC > 19 %) [SP-DV]

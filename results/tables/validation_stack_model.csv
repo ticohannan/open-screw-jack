@@ -1,0 +1,4 @@
+case,model,exact,ratio
+"elastic pinned pipe, sideways deflection amplification at P = 0.5 Pe",1.956,1.986,0.985
+"rigid block on rigid no-tension seats, tip lean (deg)",9.31,9.46,0.984
+"rigid block on crushing seats (945 psi), tip lean (deg)",4.57,4.49,1.018

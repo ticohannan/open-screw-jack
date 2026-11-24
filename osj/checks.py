@@ -77,6 +77,19 @@ def ring_plate_collapse(P_unit_mp, R, r0, clamped=False):
     return 2 * P if clamped else P
 
 
+def punch_plate_collapse(mp, R, r0, clamped=False):
+    """Yield-line collapse load of a circular plate (support radius R) pushed by a stiff
+    punch of radius r0 (the nut): P = 2 pi mp / (1 - r0 / R); a clamped edge doubles it.
+    The simply supported value tracks first yield in the solid FE models (see analysis/03)."""
+    P = 2 * math.pi * mp / (1 - r0 / R)
+    return 2 * P if clamped else P
+
+
+def punching_shear(d_punch, t, Fy):
+    """AISC 360 J4.2 shear yielding on the cylinder under the nut: 0.60 Fy (pi d t); omega 1.50."""
+    return 0.60 * Fy * math.pi * d_punch * t
+
+
 def mp_plate(t, Fy):
     return Fy * t**2 / 4.0
 
@@ -148,3 +161,25 @@ def stress_block_arm(P, width_in_plane, depth_out, f_u):
         return width_in_plane / 2
     a = P / (f_u * depth_out)
     return max((width_in_plane - a) / 2, 0.0)
+
+
+def stepped_cantilever_pcr(segments, n=40):
+    """Elastic critical load of a fixed-free column made of segments [(L, EI), ...] listed
+    from the fixed end, by a beam finite-element eigenvalue solve (independent of OpenSees/CalculiX)."""
+    import numpy as np
+    from scipy.linalg import eigh
+    els = []
+    for L, EI in segments:
+        m = max(2, int(round(n * L / sum(s[0] for s in segments))))
+        els += [(L / m, EI)] * m
+    N = len(els) + 1
+    K = np.zeros((2 * N, 2 * N)); G = np.zeros_like(K)
+    for i, (l, EI) in enumerate(els):
+        k = EI / l**3 * np.array([[12, 6 * l, -12, 6 * l], [6 * l, 4 * l * l, -6 * l, 2 * l * l],
+                                  [-12, -6 * l, 12, -6 * l], [6 * l, 2 * l * l, -6 * l, 4 * l * l]])
+        g = 1 / (30 * l) * np.array([[36, 3 * l, -36, 3 * l], [3 * l, 4 * l * l, -3 * l, -l * l],
+                                     [-36, -3 * l, 36, -3 * l], [3 * l, -l * l, -3 * l, 4 * l * l]])
+        d = slice(2 * i, 2 * i + 4)
+        K[d, d] += k; G[d, d] += g
+    w = eigh(K[2:, 2:], G[2:, 2:], eigvals_only=True)
+    return float(w[0])

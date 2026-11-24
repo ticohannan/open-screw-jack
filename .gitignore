@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# CalculiX scratch and bulky result files (the .inp decks, .dat and .sta files are kept)
+results/fea/**/*.frd
+results/fea/**/*.12d
+results/fea/**/*.cvg
+results/fea/**/spooles.out
+results/fea/**/*.log
+results/fea/v1/

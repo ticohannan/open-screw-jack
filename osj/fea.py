@@ -1,0 +1,239 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Tico Hannan
+"""Layer 3: 3D solid finite elements. Gmsh builds and meshes, CalculiX (ccx) solves,
+this module writes the input deck, runs the solver and reads results back.
+
+Parts that touch are meshed as one conforming body (bonded).  Units: in, lbf, psi.
+"""
+import math, os, re, subprocess, pathlib
+import numpy as np
+import gmsh
+from .data import E_STEEL, NU_STEEL, WOOD_ORTHO
+
+CCX = os.environ.get("CCX", "ccx")
+STEEL_EL = f"*MATERIAL, NAME=STEEL\n*ELASTIC\n{E_STEEL:.6g}, {NU_STEEL}\n"
+STEEL_PL = STEEL_EL + "*PLASTIC\n36000., 0.\n58000., 0.20\n"       # A36: yield 36 ksi, 58 ksi at 20 % strain
+
+
+def pine(EL=1.4e6, name="PINE"):
+    """Orthotropic Southern Pine (Wood Handbook elastic ratios). Local 1 = grain."""
+    o = WOOD_ORTHO
+    ER, ET = o["ER_EL"] * EL, o["ET_EL"] * EL
+    return (f"*MATERIAL, NAME={name}\n*ELASTIC, TYPE=ENGINEERING CONSTANTS\n"
+            f"{EL:.6g}, {ER:.6g}, {ET:.6g}, {o['nuLR']}, {o['nuLT']}, {o['nuRT']}, {o['GLR_EL'] * EL:.6g}, {o['GLT_EL'] * EL:.6g},\n"
+            f"{o['GRT_EL'] * EL:.6g}\n")
+
+
+class Solid:
+    def __init__(self, name, workdir):
+        self.name, self.dir = name, pathlib.Path(workdir)
+        self.dir.mkdir(parents=True, exist_ok=True)
+        if gmsh.isInitialized():
+            gmsh.finalize()
+        gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); gmsh.model.add(name)
+        self.occ = gmsh.model.occ
+        self.vols = []           # (tag, material, mesh size)
+
+    # ---- geometry ----
+    def cyl(self, z0, L, r, mat, h, x=0.0, y=0.0, r_in=0.0):
+        t = self.occ.addCylinder(x, y, z0, 0, 0, L, r)
+        if r_in > 0:
+            c = self.occ.addCylinder(x, y, z0 - 1, 0, 0, L + 2, r_in)
+            t = self.occ.cut([(3, t)], [(3, c)])[0][0][1]
+        self.vols.append((t, mat, h)); return t
+
+    def box(self, x0, y0, z0, dx, dy, dz, mat, h, hole_r=0.0):
+        t = self.occ.addBox(x0, y0, z0, dx, dy, dz)
+        if hole_r > 0:
+            c = self.occ.addCylinder(x0 + dx / 2, y0 + dy / 2, z0 - 1, 0, 0, dz + 2, hole_r)
+            t = self.occ.cut([(3, t)], [(3, c)])[0][0][1]
+        self.vols.append((t, mat, h)); return t
+
+    # ---- mesh ----
+    def mesh(self, hmax=0.4, order=2):
+        ents = [(3, v[0]) for v in self.vols]
+        out, omap = self.occ.fragment(ents, []) if len(ents) > 1 else (ents, [[e] for e in ents])
+        self.occ.synchronize()
+        self.mat_vols = {}
+        for (tag, mat, h), children in zip(self.vols, omap):
+            for d, c in children:
+                self.mat_vols.setdefault(mat, []).append(c)
+                pts = gmsh.model.getBoundary([(3, c)], recursive=True)
+                gmsh.model.mesh.setSize(pts, h)
+        gmsh.option.setNumber("Mesh.MeshSizeMax", hmax)
+        gmsh.option.setNumber("Mesh.ElementOrder", order)
+        gmsh.option.setNumber("Mesh.HighOrderOptimize", 0)
+        gmsh.option.setNumber("Mesh.Algorithm3D", 1)
+        gmsh.model.mesh.generate(3)
+        tags, xyz, _ = gmsh.model.mesh.getNodes()
+        self.nid = np.asarray(tags, dtype=np.int64)
+        self.xyz = np.asarray(xyz).reshape(-1, 3)
+        self.idx = {int(t): i for i, t in enumerate(self.nid)}
+        self.elems = {}
+        eid = 0
+        for mat, vs in self.mat_vols.items():
+            conn = []
+            for v in set(vs):
+                et, _, en = gmsh.model.mesh.getElements(3, v)
+                for t, n in zip(et, en):
+                    if t == 11:
+                        conn.append(np.asarray(n, dtype=np.int64).reshape(-1, 10))
+            c = np.vstack(conn)[:, [0, 1, 2, 3, 4, 5, 6, 7, 9, 8]]       # gmsh -> Abaqus/ccx tet10 ordering
+            self.elems[mat] = (np.arange(eid + 1, eid + 1 + len(c)), c); eid += len(c)
+        return len(self.nid), eid
+
+    def surfaces(self, pred):
+        """Surface tags whose centre of mass satisfies pred(x, y, z)."""
+        return [t for d, t in gmsh.model.getEntities(2) if pred(*self.occ.getCenterOfMass(2, t))]
+
+    def surf_nodes(self, pred):
+        s = set()
+        for t in self.surfaces(pred):
+            s.update(int(n) for n in gmsh.model.mesh.getNodes(2, t, includeBoundary=True)[0])
+        return sorted(s)
+
+    def traction(self, pred, total_force):
+        """Consistent nodal loads for a uniform traction whose resultant is total_force (3-vector)."""
+        tris = []
+        for t in self.surfaces(pred):
+            et, _, en = gmsh.model.mesh.getElements(2, t)
+            for ty, n in zip(et, en):
+                if ty == 9:
+                    tris.append(np.asarray(n, dtype=np.int64).reshape(-1, 6))
+        tris = np.vstack(tris)
+        p = self.xyz[[self.idx[int(n)] for n in tris[:, :3].ravel()]].reshape(-1, 3, 3)
+        area = 0.5 * np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1)
+        loads = {}
+        f = np.asarray(total_force, float) / area.sum()
+        for tri, a in zip(tris, area):
+            for n in tri[3:]:                       # quadratic triangle: mid-side nodes carry A/3 each
+                loads[int(n)] = loads.get(int(n), 0) + f * a / 3
+        return loads, float(area.sum())
+
+    # ---- deck ----
+    def nearest(self, x, y, z):
+        return int(self.nid[np.argmin(((self.xyz - np.array([x, y, z]))**2).sum(1))])
+
+    def write(self, materials, fix_pred, steps, orient=None, job=None, monitor=None):
+        """steps: list of dict(kind='static'|'buckle'|'plastic', loads={node: fvec}, nmodes=3)."""
+        job = job or self.name
+        L = ["*NODE, NSET=NALL"]
+        L += [f"{int(t)}, {x:.8g}, {y:.8g}, {z:.8g}" for t, (x, y, z) in zip(self.nid, self.xyz)]
+        for mat, (ids, conn) in self.elems.items():
+            L.append(f"*ELEMENT, TYPE=C3D10, ELSET=E_{mat}")
+            L += [f"{i}, " + ", ".join(str(int(n)) for n in c) for i, c in zip(ids, conn)]
+        L.append("".join(materials).rstrip("\n"))
+        if orient:
+            for nm, vec in orient.items():
+                L.append(f"*ORIENTATION, NAME={nm}\n" + ", ".join(f"{v:g}" for v in vec))
+        for mat in self.elems:
+            o = f", ORIENTATION=O_{mat}" if orient and f"O_{mat}" in orient else ""
+            L.append(f"*SOLID SECTION, ELSET=E_{mat}, MATERIAL={mat}{o}")
+        fx = self.surf_nodes(fix_pred)
+        L.append("*NSET, NSET=FIX")
+        L += [", ".join(str(n) for n in fx[i:i + 12]) for i in range(0, len(fx), 12)]
+        L.append("*BOUNDARY\nFIX, 1, 3")
+        if monitor:
+            L.append(f"*NSET, NSET=MON\n{monitor}")
+        for st in steps:
+            if st["kind"] == "buckle":
+                L.append(f"*STEP\n*BUCKLE\n{st.get('nmodes', 3)}")
+            elif st["kind"] == "plastic":
+                L.append("*STEP, INC=200\n*STATIC\n0.05, 1.0, 1e-4, 0.05")
+            else:
+                L.append("*STEP\n*STATIC")
+            L.append("*CLOAD")
+            for n, fvec in st["loads"].items():
+                for k in range(3):
+                    if abs(fvec[k]) > 1e-12:
+                        L.append(f"{n}, {k + 1}, {fvec[k]:.8g}")
+            if monitor and st["kind"] == "plastic":
+                L.append("*NODE PRINT, NSET=MON\nU\n*END STEP")
+            else:
+                L.append("*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
+        (self.dir / f"{job}.inp").write_text("\n".join(L) + "\n")
+        return job
+
+    def run(self, job, timeout=1500):
+        env = dict(os.environ, OMP_NUM_THREADS="2")
+        r = subprocess.run([CCX, "-i", job], cwd=self.dir, env=env, capture_output=True, text=True, timeout=timeout)
+        (self.dir / f"{job}.log").write_text(r.stdout[-20000:])
+        return r.returncode
+
+    # ---- results ----
+    def read_frd(self, job):
+        """Return list of result blocks: dict(name, step, data{node: values})."""
+        blocks, cur = [], None
+        for line in open(self.dir / f"{job}.frd", errors="ignore"):
+            if line.startswith(" -4"):
+                cur = dict(name=line.split()[1], data={}); blocks.append(cur)
+            elif line.startswith(" -1") and cur is not None:
+                n = int(line[3:13]); vals = [float(line[13 + 12 * k:25 + 12 * k]) for k in range((len(line.rstrip()) - 13) // 12)]
+                cur["data"][n] = vals
+            elif line.startswith(" -3"):
+                cur = None
+        return blocks
+
+    def field(self, block, ncomp):
+        a = np.full((len(self.nid), ncomp), np.nan)
+        for n, v in block["data"].items():
+            if n in self.idx:
+                a[self.idx[n]] = v[:ncomp]
+        return a
+
+    @staticmethod
+    def mises(s):
+        sx, sy, sz, sxy, syz, szx = s.T
+        return np.sqrt(0.5 * ((sx - sy)**2 + (sy - sz)**2 + (sz - sx)**2) + 3 * (sxy**2 + syz**2 + szx**2))
+
+    def buckling_factors(self, job):
+        txt = (self.dir / f"{job}.dat").read_text()
+        i = txt.find("B U C K L I N G")
+        return [float(m) for m in re.findall(r"^\s+\d+\s+([-0-9.E+]+)\s*$", txt[i:], flags=re.M)] if i >= 0 else []
+
+    def monitor_curve(self, job):
+        """(load fraction, |U3|) pairs written by *NODE PRINT for the monitor node."""
+        txt = (self.dir / f"{job}.dat").read_text()
+        out = []
+        for m in re.finditer(r"displacements.*?time\s+([-0-9.E+]+)\s*\n\s*\n\s*\d+\s+([-0-9.E+]+)\s+([-0-9.E+]+)\s+([-0-9.E+]+)", txt):
+            out.append((float(m.group(1)), abs(float(m.group(4)))))
+        return out
+
+    def last_increment(self, job):
+        """Fraction of the applied load reached by a nonlinear step (from the .sta file)."""
+        f = 0.0
+        p = self.dir / f"{job}.sta"
+        if p.exists():
+            for line in p.read_text().splitlines():
+                s = line.split()
+                if len(s) >= 6 and s[0].isdigit():
+                    try: f = max(f, float(s[-2]))
+                    except ValueError: pass
+        return f
+
+    def grid(self, mats=None):
+        import pyvista as pv
+        cells, mid = [], []
+        for k, (mat, (ids, conn)) in enumerate(self.elems.items()):
+            if mats and mat not in mats:
+                continue
+            c = np.vectorize(self.idx.get)(conn[:, :4])
+            cells.append(np.hstack([np.full((len(c), 1), 4), c])); mid += [k] * len(c)
+        cells = np.vstack(cells)
+        g = pv.UnstructuredGrid(cells.ravel(), np.full(len(cells), 10, dtype=np.uint8), self.xyz.copy())
+        g.cell_data["mat"] = np.array(mid)
+        return g
+
+    def plot(self, path, scalars, title, clim=None, disp=None, scale=1.0, clip_normal=(0, -1, 0), units="psi", mats=None, cmap="viridis"):
+        import pyvista as pv
+        pv.OFF_SCREEN = True
+        g = self.grid(mats); g.point_data[title] = scalars
+        if disp is not None:
+            g.points = g.points + scale * np.nan_to_num(disp)
+        pl = pv.Plotter(off_screen=True, window_size=(1300, 1000))
+        m = g.clip(normal=clip_normal, origin=(0, 0.001, 0)) if clip_normal else g
+        pl.add_mesh(m, scalars=title, clim=clim, cmap=cmap, show_edges=False,
+                    scalar_bar_args=dict(title=f"{title} [{units}]", color="#0b0b0b", vertical=True, fmt="%.0f"))
+        pl.set_background("#fcfcfb"); pl.enable_parallel_projection(); pl.view_vector((1.0, -1.7, 0.6), viewup=(0, 0, 1))
+        pl.camera.zoom(1.2)
+        pl.screenshot(str(path)); pl.close()

@@ -1,0 +1,5 @@
+variant,height_in,nodes,solid_fe_pcr_kip,beam_fe_pcr_kip,ratio,screw_only_euler_kip,screw_yield_kip
+D1-B,18.4,33601,61.4,50.9,1.206,75.9,20.3
+D1-D,42.4,66681,24.9,23.7,1.05,75.9,20.3
+D3-B,22.4,47703,55.2,47.7,1.156,54.8,32.7
+M1-F,19.8,50594,109.5,86.6,1.264,109.3,31.2

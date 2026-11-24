@@ -49,7 +49,8 @@ for yi, a, b in zip(y, sm.steel_allow_lb, sm.allow_lb):
     ax.text(a / 1000 + 0.15, yi + 0.2, f"{a / 1000:.1f}", va="center", fontsize=8, color=INK2)
     ax.text(b / 1000 + 0.15, yi - 0.2, f"{b / 1000:.1f}", va="center", fontsize=8, color=INK2)
 ax.set_yticks(y); ax.set_yticklabels(sm.variant); ax.set_xlabel("allowable concentric load, kip (1 kip = 1,000 lb)")
-ax.set_title("Layer 1: allowable load by variant, plumb and concentric"); ax.legend(loc="lower right"); ax.grid(axis="y", visible=False)
+ax.set_title("Layer 1: allowable load by variant, plumb and concentric", pad=28)
+ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2); ax.grid(axis="y", visible=False)
 note(ax, "Wood bearing is against Southern Pine No.2 side grain at 565 psi (dry). Plumb, concentric, new material, sound welds.")
 fig.savefig(FIG / "L1_allowable_by_variant.png"); plt.close(fig)
 

@@ -12,8 +12,8 @@ from . import checks as ck
 from .data import (Pipe, Thread, STEEL, WOOD, CM_WET, ELECTRODE, E_STEEL, E_perp,
                    nut_af, nut_height, FC_PERP_MEAN_FACTOR)
 
-P_WEAR = 2500.0   # psi, flank pressure limit for turning steel-on-steel under load
-                  # (machine-design text range 1800-2500 psi for jack screws)*
+P_WEAR = 1450.0   # psi, flank pressure limit for turning a steel screw in a steel nut under load:
+                  # upper end of the 1100-1450 psi steel-on-steel range [INV-PS]; bronze nuts allow up to 2200 psi
 
 
 @dataclass
@@ -137,10 +137,13 @@ def evaluate(j: Jack, site: Site = None):
         # 5 cap plate bending
         capbody = j.tele["inner"] if j.tele else j.body
         R = (capbody.OD - capbody.t_nom) / 2
-        mp = ck.mp_plate(ct, 36e3)
-        Pss = ck.ring_plate_collapse(mp, R, j.af / 2)
-        add("cap plate: bending collapse (simply supported bound)", Pss, 1.67,
-            f"clamped-edge upper bound {2 * Pss / 1000:.1f} kip; t = {ct} in")
+        if j.af / 2 < 0.95 * (capbody.ID / 2):      # the nut sits inside the bore: the plate spans to the pipe wall
+            mp = ck.mp_plate(ct, 36e3)
+            Pss = ck.punch_plate_collapse(mp, R, j.af / 2)
+            add("cap plate: bending under the nut (yield line, simply supported edge)", Pss, 1.67,
+                f"t = {ct} in; tracks first yield in the solid FE model; clamped-edge bound {2 * Pss / 1000:.1f} kip")
+            add("cap plate: punching shear around the nut", ck.punching_shear(j.af, ct, 36e3), 1.50,
+                "matches the elastic-plastic collapse load of the solid FE model for the thin plates")
         # 6 body column
         Ht = j.height
         add("body pipe: column, sway mode (K=2.1 on full height)",
@@ -375,9 +378,14 @@ VARIANTS = [
          "this study", body=P3, body_len=12, base=(6, .5), cap=(4.5, .5), screw=ACME_1_1_4,
          screw_mat="ACME-LC", ext=5.0, nut_heavy=True, nut_len=1.25, top=("plate", 5, .5),
          guide_len=5.0, weld=(0.1875, "E7018")),
-    Jack("M2", 'Proposed: retrofit of D1-B: 1/2 in loose head plate in a welded cup, 6 x 1/2 base',
+    Jack("M1-H", 'Proposed: as M1-F with a 4 x 8 x 3/4 head plate laid along the beam',
+         "this study", body=P3, body_len=12, base=(6, .5), cap=(4.5, .5), screw=ACME_1_1_4,
+         screw_mat="ACME-LC", ext=5.0, nut_heavy=True, nut_len=1.25, top=("plate", 8, .75),
+         guide_len=5.0, weld=(0.1875, "E7018"),
+         notes="head plate 4 in across the beam, 8 in along it; the beam's 3.5 in width limits the bearing width"),
+    Jack("M2", 'Proposed retrofit of an existing D1 jack: add a 6 x 1/2 base and a welded 4 x 1/2 head plate, hold-only',
          "this study", body=P2, body_len=12, base=(6, .5), cap=(4, .5), screw=UNC_1, ext=3.0,
-         top=("swivel", 4, .5), guide_len=0.0, weld=(0.1875, "E7018"),
-         notes="hold-only screw: lift with a bottle jack, then run the nut up"),
+         top=("plate", 4, .5), guide_len=0.0, weld=(0.1875, "E7018"),
+         notes="hold-only screw: lift with a bottle jack, then run the nut up; keep 3 in or less of screw exposed"),
 ]
 BY_KEY = {v.key: v for v in VARIANTS}

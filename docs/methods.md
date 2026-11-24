@@ -1,0 +1,152 @@
+# Methods, load cases and assumptions
+
+Units are inch, pound-force and psi. 1 kip = 1,000 lb.
+Source tags such as [SP-DV] refer to `docs/bibliography.md`.
+
+## 1. What is being analysed
+
+A shop-built screw jack under a wood beam of a single-storey, stick-framed, pier-and-beam house, with whatever
+wood blocks are under it and over it. Each variant in `osj/designs.py` is a data record; every analysis layer
+reads the same record, so the CAD, the hand checks and the simulations cannot drift apart.
+
+Materials assumed available in Houston: ASTM A53 Grade B Schedule 40 black pipe, A36 plate and flat bar,
+A307 hex bolts, low-carbon all-thread and Acme rod with matching steel nuts, Southern Pine No.2 lumber.
+Welding by stick (E6011 / E7018) or self-shielded flux core (E71T-11).
+
+## 2. Three layers
+
+| Layer | Tool | Question it answers | Script |
+|---|---|---|---|
+| 0 | CadQuery | What exactly is the geometry? STEP assemblies, renders, cut list and weights | `analysis/00_cad.py` |
+| 1 | closed-form checks (`osj/checks.py`) | Which part fails first when the jack is plumb and loaded on its axis? | `analysis/01_hand_checks.py` |
+| 2 | OpenSeesPy nonlinear stack model (`osj/stack.py`) | What happens when the jack leans, the house racks, or it is overloaded? | `analysis/02_stack_stability.py` |
+| 3 | Gmsh + CalculiX solids (`osj/fea.py`) | Are the local stresses and the hand formulas right? | `analysis/03_solid_fea.py` |
+| check | PyNite, beam eigen-solver, published tables | Does each tool reproduce a known answer? | `analysis/04_cross_checks.py` |
+
+### Layer 1 limit states
+
+| Limit state | Basis | Safety factor |
+|---|---|---|
+| Screw yield / buckling | AISC 360 E3 on the thread root section, cantilever K = 2.0 over the exposed length plus the nut | 1.67 |
+| Thread stripping | 0.6 Fu on the thread shear area of screw and nut | 2.00 |
+| Turning under load | flank pressure limit 1,450 psi steel-on-steel [INV-PS]; an operating limit, not a strength | - |
+| Nut seat bearing | AISC 360 J7, 1.8 Fy on the seat annulus | 2.00 |
+| Cap plate bending | yield line for a stiff punch (the nut) on a plate simply supported at the pipe wall | 1.67 |
+| Cap plate punching shear | 0.6 Fy on the cylinder under the nut | 1.50 |
+| Pipe body | AISC 360 E3, K = 2.1 on the full jack height (free to sway) and K = 1.0 (top held) | 1.67 |
+| Welds | fillet all round, 0.60 FEXX on the throat, no credit for end bearing | 2.00 |
+| Telescoping pin | bolt shear 0.45 Fu per plane, hole bearing 2.4 d t Fu, rim bearing 1.8 Fy | 2.00 |
+| Timber post | NDS column stability factor Cp, Ke = 1.0, CD = 1.0 | in NDS values |
+| Wood bearing, side grain | NDS Fc-perp x Cb on the *effective* plate footprint | in NDS values |
+
+Effective plate footprint: a plate only spreads load as far as its own bending strength allows. Using the AISC
+base-plate method, the usable overhang beyond the pipe or screw is about 4.4 x the plate thickness at 565 psi
+(`checks.plate_effective_overhang`). A 1/4 in plate on a 1 in screw is therefore worth about 3 in square no matter
+how large it is cut. Layer 3 case F4 checks this against a solid model with orthotropic pine.
+
+Two numbers are reported for wood bearing. The *allowable* is the NDS value (565 psi for Southern Pine No.2
+dimension lumber, 375 psi for 6x6 timbers [SP-DV]); NDS sets it at 0.04 in of crushing, so it is a deformation
+limit. The *expected onset* is an estimate of the mean stress at which that crushing happens, 1.67 x the
+allowable ([D245], recalled). The onset value is used only inside the stability model.
+
+### Layer 2 stack model
+
+The stack is a chain of two kinds of element:
+
+- beam-columns for the pipe, the screw and a timber post, with yielding fibre sections (Fy from the material
+  table, 0.5 % strain hardening) and corotational geometry, so plastic hinges and P-delta are captured;
+- bearing interfaces wherever two bodies simply rest on each other: 48 compression-only springs across the
+  contact width that lift off on one side and crush on the other. Wood-to-anything interfaces use the
+  across-grain stiffness of the adjacent lumber (E-perp = 9.5 % of E [WH]) and a crushing plateau at the mean
+  crushing stress. The nut on the cap plate is a steel-on-steel interface of the nut's width, so an unguided
+  screw can rock on its nut exactly as a real one does. A guided screw (sleeve under the cap) is built in.
+
+The head of the stack stays level, because it is pressed against the house, and carries the vertical load P.
+One run applies P, then pushes the head sideways under displacement control and records the sideways force H
+the stack returns. From that single curve:
+
+- **tip-over lean**: the lean at which H falls to zero. Beyond it the stack falls unless something else holds
+  the house. Quoted as the lower of the model value and the closed-form rocking estimate.
+- **peak sideways resistance** H/P: what the jack can resist from wind, people or a neighbouring jack being run up.
+- **lean at first screw yield**: where the screw starts to take a permanent bend.
+- **sideways force on the house** at a given lean, for the braced case.
+
+"Lean" is the head offset divided by the stack height, in degrees. A jack set on a seat that is not level, a
+beam that has moved sideways and a jack kicked out of plumb all produce the same picture, so one sweep covers
+the off-plumb cases in half-degree to multi-degree steps (0.5, 1, 2, 3, 4, 5, 7.5, 10 degrees are tabulated).
+
+Free-standing allowable load at a given lean = tip-over load at that lean / 2.5, capped by the Layer 1
+allowable. The 2.5 is the ratio Ellis applies to its tested shores [ELLIS]; it is applied here to a
+mean-strength calculation, not to tests.
+
+What the stack model leaves out: friction is assumed sufficient at every interface (the required coefficient
+is H/P, tabulated in `results/tables/sideways_force_vs_lean.csv`; compare with roughly 0.2 to 0.5 for steel on
+wood, an assumed range); thread slop in the nut; the bolt head touching the pipe wall as a secondary stop;
+creep of wood under sustained load; out-of-plane behaviour (the model is 2D and uses the weak direction).
+
+### Layer 3 solid models
+
+Second-order tetrahedra (C3D10), parts that touch are meshed as one conforming body. Cases:
+
+- V1 cantilever pipe: tip deflection and Euler buckling against closed form.
+- F2 cap plate under the nut: elastic stress per kip and an elastic-plastic run to collapse, for four cap plates.
+- F3 screw with the load off its axis: extreme-fibre stress against P/A + M/S.
+- F4 steel base plate on an orthotropic Southern Pine block: bearing stress under 1/4 and 1/2 in plates.
+- F5 whole-jack elastic buckling against an independent beam eigen-solver.
+
+Known limits: bonded interfaces cannot lift off (so F4 slightly flatters thin plates at their edges); threads
+are not modelled; welds are not modelled as separate bodies; CalculiX linear buckling is known to misbehave on
+some models [see bibliography, Software], so every buckling factor is paired with a beam-theory value.
+
+## 3. Load cases
+
+### Illustrative pier loads for a single-storey stick-framed house
+
+Dead load: floor 10 psf, roof plus ceiling 15 psf, walls 10 psf of wall area. Live load: 40 psf floor,
+20 psf roof ([IRC-LOADS], recalled). These are generic; measure the actual spans.
+
+| Location | Tributary area | Load on one pier |
+|---|---|---|
+| interior floor pier, 6 x 6 ft grid | 36 sq ft of floor | about 1.8 kip |
+| interior floor pier, 8 x 8 ft grid | 64 sq ft of floor | about 3.2 kip |
+| interior pier under a bearing wall, 6 ft spacing | floor plus 12 ft of roof and ceiling | about 4.8 kip |
+| perimeter pier, 6 ft spacing, 28 ft wide house | 3 ft of floor, 9 ft wall, 16 ft of roof | about 4.8 kip |
+| perimeter pier, 8 ft spacing | same per foot | about 6.4 kip |
+
+Lifting effect: a jack that raises its point above the neighbours picks up their share. Allow 1.5 to 2 times
+the resting load while lifting, so 3 to 13 kip can appear at one jack.
+
+### Cases run
+
+| Case | What is varied | Where |
+|---|---|---|
+| LC1 hold, plumb | P up to the first limit state | Layer 1 tables |
+| LC2 overload | P from 0.5 to 20 kip until the stack cannot stand | Layer 2 `stack_racking.csv` (status column) |
+| LC3 lean / racking | head pushed to 14 degrees at each load | Layer 2 |
+| LC4 off-axis load on the screw | 1, 2, 3, 5 degrees | Layer 3 F3 |
+| LC5 what the jack stands on | pad, single 4x4, in-line stack, 2x6 shims, 6x6, crossed cribs, header, wet lumber | Layer 2 `cribbing_header_study.csv` |
+| LC6 tall lifts | 2 to 8 ft pipe bodies with 0 to 2 degree kinks at a mid-height joint; 2 to 8 ft timber posts | Layer 2 |
+| LC7 plate stiffness | 4 and 6 in plates, 1/4 and 1/2 in thick, on pine | Layer 3 F4 |
+
+## 4. Reproducing the results
+
+```bash
+# Linux (Ubuntu 24.04 shown)
+sudo apt-get install calculix-ccx libglu1-mesa libgl1 libosmesa6
+pip install -r requirements.txt
+python analysis/00_cad.py             # ~15 s   STEP files, renders, cut list
+python analysis/01_hand_checks.py     # ~5 s    Layer 1 tables and figures
+python analysis/02_stack_stability.py # ~5 min  Layer 2 sweeps
+python analysis/03_solid_fea.py       # ~25 min Layer 3 (pass case names to run a subset: v1 f2 f3 f4 f5)
+python analysis/04_cross_checks.py    # ~5 s    validation table
+python analysis/05_design_sheets.py   # ~2 s    docs/design_sheets, decision table
+```
+
+Windows: use Python 3.11 to 3.13 and the same `pip install -r requirements.txt`. CalculiX is the one piece
+not on PyPI; FreeCAD and PrePoMax both ship a Windows `ccx` executable. Set the environment variable `CCX`
+to its full path before running `03_solid_fea.py`. The STEP files in `cad/step/` open directly in SolidWorks.
+Each CalculiX deck is a plain text `.inp` in `results/fea/<case>/` and can be re-run alone with `ccx -i <case>`
+or opened in PrePoMax or CalculiX CGX.
+
+The scripts are in Jupytext "percent" format: `jupytext --to ipynb analysis/*.py` turns each into a notebook
+(copies are in `notebooks/`).
