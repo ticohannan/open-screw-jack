@@ -184,3 +184,28 @@ def stepped_cantilever_pcr(segments, n=40):
         K[d, d] += k; G[d, d] += g
     w = eigh(K[2:, 2:], G[2:, 2:], eigvals_only=True)
     return float(w[0])
+
+
+def stepped_column_pcr(segments, bc="pinned-pinned", n=120):
+    """Elastic critical load of a column of segments [(L, EI), ...] with end conditions
+    'pinned-pinned', 'fixed-free' or 'fixed-pinned' (first end listed first), by a beam eigen-solve."""
+    import numpy as np
+    from scipy.linalg import eigh
+    Lt = sum(s[0] for s in segments)
+    els = []
+    for L, EI in segments:
+        m = max(4, int(round(n * L / Lt)))
+        els += [(L / m, EI)] * m
+    N = len(els) + 1
+    K = np.zeros((2 * N, 2 * N)); G = np.zeros_like(K)
+    for i, (l, EI) in enumerate(els):
+        k = EI / l**3 * np.array([[12, 6 * l, -12, 6 * l], [6 * l, 4 * l * l, -6 * l, 2 * l * l],
+                                  [-12, -6 * l, 12, -6 * l], [6 * l, 2 * l * l, -6 * l, 4 * l * l]])
+        g = 1 / (30 * l) * np.array([[36, 3 * l, -36, 3 * l], [3 * l, 4 * l * l, -3 * l, -l * l],
+                                     [-36, -3 * l, 36, -3 * l], [3 * l, -l * l, -3 * l, 4 * l * l]])
+        d = slice(2 * i, 2 * i + 4)
+        K[d, d] += k; G[d, d] += g
+    fixed = {"pinned-pinned": [0, 2 * N - 2], "fixed-free": [0, 1], "fixed-pinned": [0, 1, 2 * N - 2]}[bc]
+    keep = [i for i in range(2 * N) if i not in fixed]
+    w = eigh(K[np.ix_(keep, keep)], G[np.ix_(keep, keep)], eigvals_only=True)
+    return float(w[0])

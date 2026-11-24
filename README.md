@@ -8,6 +8,12 @@ and reproducible on Linux or Windows.
 code-minimum material and sound welds, not a rating. Proof-load a jack before trusting it, keep cribbing
 beside every jack, and crib or block the load at once after raising it (OSHA 1926.305).
 
+Two use cases are covered:
+
+- **Short crawl-space jacks** (under about 4 ft): the table below, [`docs/findings.md`](docs/findings.md) and the design sheets.
+- **Tall extensions** (a screw jack on a 6 to 14 ft pipe or timber post, for lifting a roof truss or an upper beam):
+  [`docs/tall_lifts.md`](docs/tall_lifts.md). There buckling and sideways bow govern, and a tall jack must be braced at both ends.
+
 ## Which design is safe where
 
 Loads in pounds. "Plumb and braced" means the beam cannot move sideways (the house is still on other piers
@@ -75,7 +81,7 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 | `results/tables/` | Every number as CSV |
 | `results/figs/` | Every figure |
 | `results/fea/` | CalculiX input decks (`.inp`), `.dat` and `.sta` output for each solid case |
-| `docs/` | `findings.md`, `methods.md`, `bibliography.md`, `design_sheets/`, `decision_table.md`, `solidworks_handoff.md` |
+| `docs/` | `tall_lifts.md`, `findings.md`, `methods.md`, `bibliography.md`, `design_sheets/`, `decision_table.md`, `solidworks_handoff.md` |
 | `docs/explorer/` | `index.html`: a browser page to pick a design, a load and a lean and see whether it is within the allowable. Open it locally in any browser. |
 
 ## Reproduce
@@ -91,6 +97,7 @@ python analysis/04_cross_checks.py
 python analysis/05_design_sheets.py
 python analysis/06_explorer.py
 python analysis/07_findings.py
+python analysis/08_tall_lifts.py
 ```
 
 Validation of each tool against a known answer is in `results/tables/validation_cross_solver.csv`.

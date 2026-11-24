@@ -106,6 +106,7 @@ Friction 0.15 is a greased thread and seat; 0.30 is dry or rusty.
 
 ## Assumed where the source is silent
 
+- 3 in Schedule 40 pipe (from a search excerpt; not in the page text on refetch)
 - 1-1/4"-7 UNC low-carbon all-thread
 - plate sizes
 - 12 in pipe, 8 in rod exposed

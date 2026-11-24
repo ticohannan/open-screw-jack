@@ -95,6 +95,7 @@ Friction 0.15 is a greased thread and seat; 0.30 is dry or rusty.
 
 ## Assumed where the source is silent
 
+- 3/4 in rod and 3/4 in pipe (from a search excerpt; not in the page text on refetch)
 - plate sizes
 - 8 in pipe, 4 in rod exposed
 

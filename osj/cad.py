@@ -111,13 +111,13 @@ def parts(j: Jack, site: Site = None, context=True):
         z += j.ext
         add("jacking_nut", hexnut(D, j.af, j.nut_h), "nut", "steel", f"{th.label} nut with turning handle")
         z += j.nut_h
-        add("socket_plate", plate(4.5, 0.375, D + 0.125), "plate", "A36", "4.5 x 4.5 x 3/8 plate, clearance hole")
+        add("socket_plate", plate(j.post["b"] + 1.0, 0.375, D + 0.125, b2=j.post["d"] + 1.0), "plate", "A36", "3/8 plate under the socket, clearance hole")
         z += 0.375
-        sock = cq.Workplane("XY").rect(4.0, 4.0).rect(3.53, 3.53).extrude(6.0).val()
-        add("post_socket", sock, "plate", "A500", "HSS 4 x 4 x 1/4 x 6 long socket for a dressed 4x4")
         p_ = j.post
+        sock = cq.Workplane("XY").rect(p_["b"] + 0.5, p_["d"] + 0.5).rect(p_["b"] + 0.03, p_["d"] + 0.03).extrude(6.0).val()
+        add("post_socket", sock, "plate", "A500", f'HSS {p_["b"] + 0.5:g} x {p_["d"] + 0.5:g} x 1/4 x 6 long socket for the dressed post')
         post = cq.Workplane("XY").box(p_["b"], p_["d"], p_["length"], centered=(True, True, False)).faces("<Z").workplane().hole(D + 0.125, 6.5).val()
-        add("post_4x4", post, "wood", p_["grade"], f'4x4 post x {p_["length"]:g} long, {D + 0.125:.3f} hole x 6.5 deep in the lower end')
+        add("post", post, "wood", p_["grade"], f'{p_["b"]:g} x {p_["d"]:g} post x {p_["length"]:g} long, {D + 0.125:.3f} hole x 6.5 deep in the lower end')
         z += p_["length"]
     kind, tb, tt = j.top
     if not j.post:
