@@ -10,7 +10,7 @@ D3-B,22.4,8650.0,top: bearing on wood (side grain),6000.0,4630.0,3880.0,2390.0,3
 D3-M,13.8,830.0,top: bearing on wood (side grain),830.0,830.0,320.0,0.0,1110.0
 D4,5.9,720.0,top: bearing on wood (side grain),,,,,270.0
 D5,71.8,6400.0,base: bearing on wood block (side grain),2500.0,1020.0,0.0,0.0,3270.0
-M1,19.8,10630.0,top: bearing on wood (side grain),5300.0,3720.0,2580.0,0.0,3270.0
+M1,19.8,10630.0,top: bearing on wood (side grain),5300.0,3720.0,2580.0,1590.0,3270.0
 M1-F,19.8,10630.0,top: bearing on wood (side grain),7100.0,5550.0,4620.0,3040.0,3270.0
 M1-H,20.0,14930.0,top: bearing on wood (side grain),8380.0,6090.0,4610.0,3010.0,3270.0
 M2,17.4,8650.0,top: bearing on wood (side grain),5060.0,3800.0,2820.0,1760.0,1980.0

@@ -133,7 +133,7 @@ Greased, every thread here needs about 12 to 24 ft-lb per kip. All are self-lock
 | D3-B | 8,650 | 8,650 | 6,000 | 4,630 | 3,880 | 3,200 | 2,390 | 0 | 0 |
 | D3-M | 830 | 830 | 830 | 830 | 320 | 0 | 0 | 0 | 0 |
 | D5 | 6,400 | 3,080 | 2,500 | 1,020 | 0 | 0 | 0 | 0 | 0 |
-| M1 | 10,630 | 5,950 | 5,300 | 3,720 | 2,580 | 1,390 | 0 | 0 | 0 |
+| M1 | 10,630 | 5,950 | 5,300 | 3,720 | 2,580 | 1,970 | 1,590 | 970 | 0 |
 | M1-F | 10,630 | 8,600 | 7,100 | 5,550 | 4,620 | 3,710 | 3,040 | 1,980 | 1,340 |
 | M1-H | 14,930 | 9,510 | 8,380 | 6,090 | 4,610 | 3,680 | 3,010 | 2,060 | 1,390 |
 | M2 | 8,650 | 5,800 | 5,060 | 3,800 | 2,820 | 2,240 | 1,760 | 640 | 0 |
@@ -153,7 +153,7 @@ Sensitivity to the one wood property that was not confirmed (mean crushing stres
 | D1-D | 3.02 | 2.2 | 1.5 | 0.61 | 0.46 |
 | D3-B | 6.34 | 5.67 | 4.99 | 0.77 | 0.36 |
 | D5 | 2.14 | 1.63 | 1.08 | 1.43 | 1.17 |
-| M1 | 4.45 | 3.84 | 3.23 | - | 0.2 |
+| M1 | 8.13 | 4.94 | 3.23 | - | 0.2 |
 | M1-F | 12.45 | 8.73 | 6.44 | 0.61 | 0.36 |
 | M1-H | 12.49 | 9.03 | 6.36 | 0.51 | 0.31 |
 | M2 | 7.33 | 5.34 | 3.65 | 0.31 | 0.2 |
@@ -161,6 +161,27 @@ Sensitivity to the one wood property that was not confirmed (mean crushing stres
 **F7. A head plate welded to the screw bends the screw.** The plate wants to stay flat on the beam, so any racking is taken by the screw. At 4 kip the D1-B screw reaches yield at about 0.4 degree of racking and the D3-B rod at about 0.8. The steel is ductile, so this is a bent screw, not a collapse, but a bent screw cannot be turned and no longer stands square.
 
 ![screw yield lean](../results/figs/L2_screw_yield_lean.png)
+
+**Which parts give way first when the stack leans** (closed-form estimate; a pair of hinges is the two places that rotate):
+
+| variant | weakest pair of hinges at 2 kip | at 4 kip | at 8 kip |
+|---|---|---|---|
+| D1-A | nut/cap plate + head/beam | nut/cap plate + head/beam | base plate/wood pad + head/beam |
+| D1-B | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
+| D1-C | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
+| D1-D | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
+| D2-A | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
+| D2-B | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
+| D3-A | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
+| D3-B | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
+| D3-M | nut/cap plate + head/beam | nut/cap plate + head/beam | base plate/wood pad + head/beam |
+| D5 | base plate/wood pad + head/beam | base plate/wood pad + head/beam | base plate/wood pad + head/beam |
+| M1 | base plate/wood pad + swivel | screw root (plastic hinge) + swivel | screw root (plastic hinge) + swivel |
+| M1-F | base plate/wood pad + head/beam | screw root (plastic hinge) + head/beam | screw root (plastic hinge) + head/beam |
+| M1-H | base plate/wood pad + head/beam | screw root (plastic hinge) + head/beam | screw root (plastic hinge) + head/beam |
+| M2 | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
+
+For the 1 in bolt jacks (D1, D2, M2) the bolt rocking on its nut and hinging under the head plate is the weak pair at every load, so a wider base alone gains little: M2 is allowed 1.04 times what D1-B is at 2 degrees. A stouter screw built into a guide moves the weak pair to the base at light loads and to the screw root at heavy ones, and M1-F is allowed 1.51 times D1-B.
 
 The solid model confirms the bending stress the hand formula predicts when the load is off the screw axis (D1-B, 4 in exposed):
 
@@ -201,38 +222,38 @@ The solid model confirms the bending stress the hand formula predicts when the l
 | S0 wood pad, 4x6 beam | D1-B | 18.4 | 8,650 | 6.02 | 3.45 | 3,670 | 1,630 |
 | S0 wood pad, 4x6 beam | D3-B | 22.4 | 8,650 | 6 | 4.99 | 4,630 | 2,390 |
 | S0 wood pad, 4x6 beam | M1-F | 19.8 | 10,630 | 10.68 | 6.44 | 5,540 | 3,040 |
-| S0 wood pad, 4x6 beam | M1 | 19.8 | 10,630 | 4.15 | 3.23 | 3,720 | 0 |
+| S0 wood pad, 4x6 beam | M1 | 19.8 | 10,630 | 6.62 | 3.23 | 3,720 | 1,590 |
 | S1 one 4x4 block (3.5 wide) | D1-B | 21.9 | 8,650 | 5.06 | 2.9 | 3,220 | 1,230 |
 | S1 one 4x4 block (3.5 wide) | D3-B | 25.9 | 8,650 | 5.2 | 4.32 | 4,390 | 1,470 |
 | S1 one 4x4 block (3.5 wide) | M1-F | 23.2 | 10,630 | 7.15 | 5.48 | 5,220 | 2,630 |
-| S1 one 4x4 block (3.5 wide) | M1 | 23.2 | 10,630 | 3.52 | 2.74 | 3,200 | 0 |
+| S1 one 4x4 block (3.5 wide) | M1 | 23.2 | 10,630 | 3.65 | 2.74 | 3,200 | 0 |
 | S2 three 4x4 blocks stacked in line | D1-B | 28.9 | 8,650 | 3.84 | 2.2 | 2,610 | 0 |
 | S2 three 4x4 blocks stacked in line | D3-B | 32.9 | 8,650 | 4.09 | 3.4 | 3,920 | 0 |
 | S2 three 4x4 blocks stacked in line | M1-F | 30.2 | 10,630 | 5.51 | 4.21 | 4,550 | 1,760 |
-| S2 three 4x4 blocks stacked in line | M1 | 30.2 | 10,630 | 2.71 | 2.11 | 2,530 | 0 |
+| S2 three 4x4 blocks stacked in line | M1 | 30.2 | 10,630 | 2.81 | 2.11 | 2,540 | 0 |
 | S3 two 2x6 flat shims | D1-B | 21.4 | 8,650 | 5.18 | 2.97 | 3,280 | 1,290 |
 | S3 two 2x6 flat shims | D3-B | 25.4 | 8,650 | 5.3 | 4.41 | 4,420 | 1,600 |
 | S3 two 2x6 flat shims | M1-F | 22.8 | 10,630 | 9.3 | 5.6 | 5,270 | 2,680 |
-| S3 two 2x6 flat shims | M1 | 22.8 | 10,630 | 3.6 | 2.8 | 3,270 | 0 |
+| S3 two 2x6 flat shims | M1 | 22.8 | 10,630 | 5.76 | 2.81 | 3,270 | 1,410 |
 | S3b two 2x4 flat shims (3.5 wide) | D1-B | 21.4 | 8,650 | 5.18 | 2.97 | 3,280 | 1,290 |
 | S3b two 2x4 flat shims (3.5 wide) | D3-B | 25.4 | 8,650 | 5.3 | 4.41 | 4,420 | 1,600 |
 | S3b two 2x4 flat shims (3.5 wide) | M1-F | 22.8 | 10,630 | 7.31 | 5.6 | 5,270 | 2,680 |
-| S3b two 2x4 flat shims (3.5 wide) | M1 | 22.8 | 10,630 | 3.6 | 2.8 | 3,270 | 0 |
+| S3b two 2x4 flat shims (3.5 wide) | M1 | 22.8 | 10,630 | 3.73 | 2.81 | 3,270 | 0 |
 | S4 one 6x6 block | D1-B | 23.9 | 6,560 | 4.64 | 2.66 | 3,020 | 1,000 |
 | S4 one 6x6 block | D3-B | 27.9 | 8,650 | 4.82 | 4.01 | 4,250 | 940 |
 | S4 one 6x6 block | M1-F | 25.2 | 10,630 | 8.39 | 5.04 | 5,040 | 2,420 |
-| S4 one 6x6 block | M1 | 25.2 | 10,630 | 3.25 | 2.53 | 2,980 | 0 |
+| S4 one 6x6 block | M1 | 25.2 | 10,630 | 5.19 | 2.53 | 2,980 | 1,260 |
 | S5 crossed 4x4 crib, 3 per layer, 2 layers | D1-B | 25.4 | 8,650 | 4.37 | 2.5 | 2,880 | 820 |
 | S5 crossed 4x4 crib, 3 per layer, 2 layers | D3-B | 29.4 | 8,650 | 4.58 | 3.81 | 4,150 | 540 |
 | S5 crossed 4x4 crib, 3 per layer, 2 layers | M1-F | 26.8 | 10,630 | 7.93 | 4.76 | 4,900 | 2,270 |
-| S5 crossed 4x4 crib, 3 per layer, 2 layers | M1 | 26.8 | 10,630 | 3.06 | 2.38 | 2,820 | 0 |
+| S5 crossed 4x4 crib, 3 per layer, 2 layers | M1 | 26.8 | 10,630 | 4.9 | 2.39 | 2,820 | 1,160 |
 | S6 as S5, 4 layers | D1-B | 32.4 | 8,650 | 3.42 | 1.96 | 2,360 | 0 |
 | S6 as S5, 4 layers | D3-B | 36.4 | 8,650 | 3.7 | 3.08 | 3,710 | 0 |
 | S6 as S5, 4 layers | M1-F | 33.8 | 10,630 | 6.3 | 3.78 | 4,200 | 1,670 |
-| S6 as S5, 4 layers | M1 | 33.8 | 10,630 | 2.43 | 1.89 | 2,160 | 0 |
+| S6 as S5, 4 layers | M1 | 33.8 | 10,630 | 3.89 | 1.89 | 2,290 | 0 |
 | S7 wood pad + 4x6 header flat under beam | D1-B | 21.9 | 9,890 | 5.06 | 2.9 | 3,220 | 1,230 |
 | S7 wood pad + 4x6 header flat under beam | D3-B | 25.9 | 9,890 | 5.74 | 4.86 | 4,900 | 2,210 |
-| S7 wood pad + 4x6 header flat under beam | M1-F | 23.2 | 15,180 | 9.39 | 5.48 | 5,560 | 2,630 |
+| S7 wood pad + 4x6 header flat under beam | M1-F | 23.2 | 15,180 | 9.66 | 5.48 | 5,560 | 2,630 |
 | S7 wood pad + 4x6 header flat under beam | M1 | 23.2 | 15,180 | 4.09 | 2.74 | 3,200 | 0 |
 | S7b wood pad + 6x6 header under beam | D1-B | 23.9 | 6,560 | 4.64 | 2.66 | 3,020 | 1,050 |
 | S7b wood pad + 6x6 header under beam | D3-B | 27.9 | 6,560 | 4.92 | 3.7 | 3,610 | 1,120 |
@@ -241,7 +262,7 @@ The solid model confirms the bending stress the hand formula predicts when the l
 | S8 wet lumber (>19 % MC), wood pad | D1-B | 18.4 | 5,800 | 5.92 | 3.45 | 3,070 | 1,630 |
 | S8 wet lumber (>19 % MC), wood pad | D3-B | 22.4 | 5,800 | 5.51 | 4 | 3,770 | 1,600 |
 | S8 wet lumber (>19 % MC), wood pad | M1-F | 19.8 | 7,120 | 10.24 | 5.54 | 4,270 | 2,630 |
-| S8 wet lumber (>19 % MC), wood pad | M1 | 19.8 | 7,120 | 3.7 | 2.32 | 2,680 | 0 |
+| S8 wet lumber (>19 % MC), wood pad | M1 | 19.8 | 7,120 | 6.62 | 3.23 | 3,020 | 1,590 |
 
 ![cribbing](../results/figs/L2_cribbing_header.png)
 
@@ -327,7 +348,7 @@ All use material from a steel yard and a fastener house: A53-B Schedule 40 and 8
 |---|---|---|---|---|---|---|
 | D1-B | 8,650 | 4,920 | 3,670 | 2,700 | 1,630 | 1,980 |
 | M2 | 8,650 | 5,060 | 3,800 | 2,820 | 1,760 | 1,980 |
-| M1 | 10,630 | 5,300 | 3,720 | 2,580 | 0 | 3,270 |
+| M1 | 10,630 | 5,300 | 3,720 | 2,580 | 1,590 | 3,270 |
 | M1-F | 10,630 | 7,100 | 5,550 | 4,620 | 3,040 | 3,270 |
 | M1-H | 14,930 | 8,380 | 6,090 | 4,610 | 3,010 | 3,270 |
 

@@ -17,7 +17,8 @@ NOTES = {
              "Holding up to about 8.6 kip only where the beam cannot move sideways."],
         dont=["Lifting by turning the nut above about 2 kip (V-thread galling).",
               "Standing on a single 4x4 block or an in-line stack of blocks when free-standing."],
-        fix=["A 6 x 6 x 1/2 base plate (M2) adds sideways resistance at light and medium loads.",
+        fix=["A stouter screw held in a guide (M1-F) is what raises sideways resistance: here the 1 in bolt hinging at the nut and at the head, not the base plate, is the limit above about 2 kip.",
+             "A wider base alone (M2) gains only a few percent.",
              "Keep the exposed screw to 3 in or less: the welded head plate bends the screw at well under 1 degree of racking."]),
     "D1-C": dict(
         verdict="Do not use against wood. A bare nut as the head has under 2 square inches of bearing and crushes pine at about 1.4 kip allowable.",
@@ -80,7 +81,7 @@ NOTES = {
         dont=["Leaving it racked: re-plumb rather than force it."],
         fix=["A 1-1/2 in Acme screw if more than about 5 in of extension is needed."]),
     "M2": dict(
-        verdict="Cheap retrofit of an existing D1 jack: a 6 x 6 x 1/2 base and a 4 x 4 x 1/2 welded head plate, used hold-only with 3 in or less of screw exposed.",
+        verdict="Low-cost retrofit of an existing D1 jack: a 6 x 6 x 1/2 base and a 4 x 4 x 1/2 welded head plate, used hold-only with 3 in or less of screw exposed. It fixes the bearing and the footing; the 1 in bolt still limits sideways resistance, so the free-standing gain over D1-B is only a few percent.",
         use=["Holding to about 8.6 kip plumb and braced; about 3.8 kip free-standing at 2 degrees."],
         dont=["Turning the nut under more than about 2 kip."], fix=["None needed for hold-only duty."]),
 }

@@ -312,9 +312,12 @@ def sway_tip_angle(j: Jack, site: Site, P, crush="mean"):
     best = (1e9, None)
     for a in range(len(hinges)):
         for b in range(a + 1, len(hinges)):
-            if hinges[b][0] - hinges[a][0] <= 1e-6:
+            dz_ab = hinges[b][0] - hinges[a][0]
+            if dz_ab <= 1e-6:
                 continue
             delta = (hinges[a][1] + hinges[b][1]) / P     # head offset at which this pair runs out of moment
+            if delta >= dz_ab:                            # a link of length dz cannot offset its ends by more than dz:
+                continue                                  # this pair can never tip (e.g. a thin head plate on a swivel)
             if delta < best[0]:
                 best = (delta, f"{hinges[a][2]} + {hinges[b][2]}")
     # slop at a telescoping joint tilts everything above it: that head offset is lean already used up

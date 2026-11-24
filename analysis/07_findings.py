@@ -161,6 +161,13 @@ A(f"**F7. A head plate welded to the screw bends the screw.** The plate wants to
   f"At 4 kip the D1-B screw reaches yield at about {ydeg('D1-B', 4000):.1f} degree of racking and the D3-B rod at about {ydeg('D3-B', 4000):.1f}. "
   "The steel is ductile, so this is a bent screw, not a collapse, but a bent screw cannot be turned and no longer stands square.\n")
 A("![screw yield lean](../results/figs/L2_screw_yield_lean.png)\n")
+mech = rack[rack.P_lb.isin([2000, 4000, 8000])].pivot(index="variant", columns="P_lb", values="hand_mechanism").reset_index()
+mech.columns = ["variant", "weakest pair of hinges at 2 kip", "at 4 kip", "at 8 kip"]
+A("**Which parts give way first when the stack leans** (closed-form estimate; a pair of hinges is the two places that rotate):\n")
+A(md(mech) + "\n")
+A("For the 1 in bolt jacks (D1, D2, M2) the bolt rocking on its nut and hinging under the head plate is the weak pair at every load, so a wider base alone "
+  f"gains little: M2 is allowed {F('M2', 2) / F('D1-B', 2):.2f} times what D1-B is at 2 degrees. A stouter screw built into a guide moves the weak pair "
+  f"to the base at light loads and to the screw root at heavy ones, and M1-F is allowed {F('M1-F', 2) / F('D1-B', 2):.2f} times D1-B.\n")
 if off is not None:
     A("The solid model confirms the bending stress the hand formula predicts when the load is off the screw axis (D1-B, 4 in exposed):\n")
     A(md(off) + "\n")

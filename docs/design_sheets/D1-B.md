@@ -111,5 +111,6 @@ Friction 0.15 is a greased thread and seat; 0.30 is dry or rusty.
 
 ## Changes that address the weak points
 
-- A 6 x 6 x 1/2 base plate (M2) adds sideways resistance at light and medium loads.
+- A stouter screw held in a guide (M1-F) is what raises sideways resistance: here the 1 in bolt hinging at the nut and at the head, not the base plate, is the limit above about 2 kip.
+- A wider base alone (M2) gains only a few percent.
 - Keep the exposed screw to 3 in or less: the welded head plate bends the screw at well under 1 degree of racking.

@@ -79,12 +79,12 @@ D5,5000.0,1.4,base plate/wood pad + head/beam
 D5,6000.0,1.15,base plate/wood pad + head/beam
 D5,8000.0,0.64,base plate/wood pad + head/beam
 D5,10000.0,0.19,base plate/wood pad + head/beam
-M1,1000.0,4.76,swivel + head/beam
-M1,2000.0,4.45,swivel + head/beam
-M1,3000.0,4.15,swivel + head/beam
-M1,4000.0,3.84,swivel + head/beam
-M1,5000.0,3.54,swivel + head/beam
-M1,6000.0,3.23,swivel + head/beam
+M1,1000.0,8.39,base plate/wood pad + swivel
+M1,2000.0,8.14,base plate/wood pad + swivel
+M1,3000.0,6.62,screw root (plastic hinge) + swivel
+M1,4000.0,4.94,screw root (plastic hinge) + swivel
+M1,5000.0,3.92,screw root (plastic hinge) + swivel
+M1,6000.0,3.23,screw root (plastic hinge) + swivel
 M1,8000.0,2.35,screw root (plastic hinge) + swivel
 M1,10000.0,1.81,screw root (plastic hinge) + swivel
 M1-F,1000.0,12.99,base plate/wood pad + head/beam

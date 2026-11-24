@@ -11,7 +11,7 @@
 | [D3-M](design_sheets/D3-M.md) | 13.8 | 830 | top: bearing on wood (side grain) | 830 | 830 | 320 | 0 | 1,110 |
 | [D4](design_sheets/D4.md) | 5.9 | 720 | top: bearing on wood (side grain) | - | - | - | - | 270 |
 | [D5](design_sheets/D5.md) | 71.8 | 6,400 | base: bearing on wood block (side grain) | 2,500 | 1,020 | 0 | 0 | 3,270 |
-| [M1](design_sheets/M1.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 5,300 | 3,720 | 2,580 | 0 | 3,270 |
+| [M1](design_sheets/M1.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 5,300 | 3,720 | 2,580 | 1,590 | 3,270 |
 | [M1-F](design_sheets/M1-F.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 7,100 | 5,550 | 4,620 | 3,040 | 3,270 |
 | [M1-H](design_sheets/M1-H.md) | 20 | 14,930 | top: bearing on wood (side grain) | 8,380 | 6,090 | 4,610 | 3,010 | 3,270 |
 | [M2](design_sheets/M2.md) | 17.4 | 8,650 | top: bearing on wood (side grain) | 5,060 | 3,800 | 2,820 | 1,760 | 1,980 |
