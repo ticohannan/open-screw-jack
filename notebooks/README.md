@@ -1,8 +1,9 @@
 # Notebooks
 
 These are the scripts in `analysis/` converted with `jupytext --to ipynb analysis/*.py`.
-They are stored without outputs; open one in Jupyter from the repo root (or run all cells) to regenerate
-the tables in `results/tables/` and the figures in `results/figs/`.
+`01`, `02` and `04` are stored executed, with their printed tables; the others are stored without outputs.
+Open one in Jupyter from the repo root and run all cells to regenerate the tables in `results/tables/`
+and the figures in `results/figs/` (figures are written to disk, not shown inline).
 
 | Notebook | Content | Run time |
 |---|---|---|

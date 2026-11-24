@@ -6,7 +6,7 @@ and reproducible on Linux or Windows.
 
 **Status: analysis only.** Nothing here has been load-tested. Every load figure is a calculation for
 code-minimum material and sound welds, not a rating. Proof-load a jack before trusting it, keep cribbing
-beside every jack, and never work under a load held by a jack alone (OSHA 1926.305).
+beside every jack, and crib or block the load at once after raising it (OSHA 1926.305).
 
 ## Which design is safe where
 
