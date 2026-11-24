@@ -22,6 +22,7 @@ Welding by stick (E6011 / E7018) or self-shielded flux core (E71T-11).
 | 2 | OpenSeesPy nonlinear stack model (`osj/stack.py`) | What happens when the jack leans, the house racks, or it is overloaded? | `analysis/02_stack_stability.py` |
 | 3 | Gmsh + CalculiX solids (`osj/fea.py`) | Are the local stresses and the hand formulas right? | `analysis/03_solid_fea.py` |
 | check | PyNite, beam eigen-solver, published tables | Does each tool reproduce a known answer? | `analysis/04_cross_checks.py` |
+| output | Markdown and one HTML page | Design sheets, decision table, browser explorer, findings | `analysis/05` to `07` |
 
 ### Layer 1 limit states
 
@@ -31,7 +32,7 @@ Welding by stick (E6011 / E7018) or self-shielded flux core (E71T-11).
 | Thread stripping | 0.6 Fu on the thread shear area of screw and nut | 2.00 |
 | Turning under load | flank pressure limit 1,450 psi steel-on-steel [INV-PS]; an operating limit, not a strength | - |
 | Nut seat bearing | AISC 360 J7, 1.8 Fy on the seat annulus | 2.00 |
-| Cap plate bending | yield line for a stiff punch (the nut) on a plate simply supported at the pipe wall | 1.67 |
+| Cap plate bending | yield line for a stiff punch (the nut) on a plate simply supported at the pipe wall; checked against solid FE (findings, section 3) | 1.67 |
 | Cap plate punching shear | 0.6 Fy on the cylinder under the nut | 1.50 |
 | Pipe body | AISC 360 E3, K = 2.1 on the full jack height (free to sway) and K = 1.0 (top held) | 1.67 |
 | Welds | fillet all round, 0.60 FEXX on the throat, no credit for end bearing | 2.00 |
@@ -66,7 +67,10 @@ One run applies P, then pushes the head sideways under displacement control and 
 the stack returns. From that single curve:
 
 - **tip-over lean**: the lean at which H falls to zero. Beyond it the stack falls unless something else holds
-  the house. Quoted as the lower of the model value and the closed-form rocking estimate.
+  the house. Quoted as the lower of the model value and the closed-form rocking estimate
+  (`designs.sway_tip_angle`). The closed form ignores strain hardening of the screw, so it is the lower of the
+  two wherever the screw hinges; the model can exceed it only by straining the screw toward its ultimate
+  strength. Where the solver stops before the stack tips, the closed form alone is used.
 - **peak sideways resistance** H/P: what the jack can resist from wind, people or a neighbouring jack being run up.
 - **lean at first screw yield**: where the screw starts to take a permanent bend.
 - **sideways force on the house** at a given lean, for the braced case.
@@ -140,6 +144,8 @@ python analysis/02_stack_stability.py # ~5 min  Layer 2 sweeps
 python analysis/03_solid_fea.py       # ~25 min Layer 3 (pass case names to run a subset: v1 f2 f3 f4 f5)
 python analysis/04_cross_checks.py    # ~5 s    validation table
 python analysis/05_design_sheets.py   # ~2 s    docs/design_sheets, decision table
+python analysis/06_explorer.py        # ~1 s    docs/explorer/index.html
+python analysis/07_findings.py        # ~1 s    docs/findings.md
 ```
 
 Windows: use Python 3.11 to 3.13 and the same `pip install -r requirements.txt`. CalculiX is the one piece

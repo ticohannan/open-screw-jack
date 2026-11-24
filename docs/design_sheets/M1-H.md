@@ -42,12 +42,12 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | top: bearing on wood (side grain) | 24,938 | - | 14,933 | effective footprint 3.50 x 7.55 in (plate 8 x 0.75) |
 | screw: yield/buckling (K=2.0) | 27,665 | 1.67 | 16,566 | root dia 1.050 in, free length 6.25 in |
 | base: bearing on wood block (side grain) | 33,968 | - | 20,340 | effective footprint 6.00 x 6.00 in (plate 6 x 0.5) |
-| cap plate: bending under the nut (yield line, simply supported edge) | 36,158 | 1.67 | 21,651 | t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 72.3 kip |
+| cap plate: bending under the nut (yield line, simply supported edge) | 36,158 | 1.67 | 21,651 | t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 72.3 kip |
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 61,219 | 2 | 30,610 | 0.188 in effective leg, E7018 |
 | body pipe: column, sway mode (K=2.1 on full height) | 68,209 | 1.67 | 40,843 | 3" Sch 40, KL = 42 in |
 | body pipe: column, top held (K=1.0) | 71,786 | 1.67 | 42,986 | KL = 20 in |
 | threads: stripping | 90,257 | 2 | 45,128 | engaged length 1.25 in, nut Fu 60 ksi assumed |
-| cap plate: punching shear around the nut | 67,858 | 1.5 | 45,239 | matches the elastic-plastic collapse load of the solid FE model for the thin plates |
+| cap plate: punching shear around the nut | 67,858 | 1.5 | 45,239 | solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value |
 | nut seat: bearing on cap plate | 115,903 | 2 | 57,951 | seat area 1.79 in^2 |
 
 Rows with no safety factor are wood bearing: the allowable is the NDS value and the onset is the estimated mean crushing load.

@@ -70,7 +70,7 @@ NOTES = {
         dont=["Free-standing above about 8 kip: the screw root then hinges at about 2 degrees."],
         fix=["Use the fixed head (M1-F or M1-H) where the jack must resist sway on its own."]),
     "M1-F": dict(
-        verdict="Proposed build with a fixed 5 x 6 x 1/2 head plate. About 10.6 kip plumb, and about 5.5 kip free-standing at 2 degrees of lean.",
+        verdict="Proposed build with a fixed 5 x 5 x 1/2 head plate. About 10.6 kip plumb, and about 5.5 kip free-standing at 2 degrees of lean.",
         use=["General holding to about 10 kip plumb.", "Free-standing holds to about 5 kip with up to 2 degrees of lean."],
         dont=["Leaving it racked: the screw starts to yield near half a degree of racking at 5 kip, so re-plumb rather than force it."],
         fix=["A 4 x 8 x 3/4 head plate along the beam (M1-H) raises the wood-bearing limit to about 15 kip."]),

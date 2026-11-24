@@ -155,8 +155,15 @@ class Solid:
         return job
 
     def run(self, job, timeout=1500):
+        """Run ccx. With the environment variable OSJ_REUSE=1 an existing result is kept and only re-read
+        (Gmsh meshes the same geometry identically, so node numbers match)."""
+        if os.environ.get("OSJ_REUSE") and (self.dir / f"{job}.dat").exists() and (self.dir / f"{job}.frd").exists():
+            return 0
         env = dict(os.environ, OMP_NUM_THREADS="2")
-        r = subprocess.run([CCX, "-i", job], cwd=self.dir, env=env, capture_output=True, text=True, timeout=timeout)
+        try:
+            r = subprocess.run([CCX, "-i", job], cwd=self.dir, env=env, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:      # a collapse run that keeps cutting its increment back: keep what converged
+            return -9
         (self.dir / f"{job}.log").write_text(r.stdout[-20000:])
         return r.returncode
 
@@ -233,7 +240,9 @@ class Solid:
         pl = pv.Plotter(off_screen=True, window_size=(1300, 1000))
         m = g.clip(normal=clip_normal, origin=(0, 0.001, 0)) if clip_normal else g
         pl.add_mesh(m, scalars=title, clim=clim, cmap=cmap, show_edges=False,
-                    scalar_bar_args=dict(title=f"{title} [{units}]", color="#0b0b0b", vertical=True, fmt="%.0f"))
+                    scalar_bar_args=dict(title=units, color="#0b0b0b", vertical=True, fmt="%.2f" if units == "normalised" else "%.0f",
+                                         position_x=0.86, position_y=0.25, height=0.5, width=0.06, title_font_size=18, label_font_size=16))
+        pl.add_text(f"{self.name}: {title}", font_size=11, color="#0b0b0b", position="upper_left")
         pl.set_background("#fcfcfb"); pl.enable_parallel_projection(); pl.view_vector((1.0, -1.7, 0.6), viewup=(0, 0, 1))
         pl.camera.zoom(1.2)
         pl.screenshot(str(path)); pl.close()

@@ -3,8 +3,8 @@ D1-A,screw: yield/buckling (K=2.0),18124.97294342401,1.67,10853.277211631144,"ro
 D1-A,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 D1-A,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 D1-A,nut seat: bearing on cap plate,57056.722201564,2.0,28528.361100782,seat area 0.88 in^2,strength
-D1-A,"cap plate: bending under the nut (yield line, simply supported edge)",10887.187162379745,1.67,6519.273749927991,t = 0.25 in; tracks first yield in the solid FE model; clamped-edge bound 21.8 kip,strength
-D1-A,cap plate: punching shear around the nut,25446.900494077327,1.5,16964.600329384884,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+D1-A,"cap plate: bending under the nut (yield line, simply supported edge)",10887.187162379745,1.67,6519.273749927991,t = 0.25 in; allowable stays below first yield in the solid FE models; clamped-edge bound 21.8 kip,strength
+D1-A,cap plate: punching shear around the nut,25446.900494077327,1.5,16964.600329384884,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 D1-A,"body pipe: column, sway mode (K=2.1 on full height)",31417.008279298567,1.67,18812.579807963215,"2"" Sch 40, KL = 37 in",strength
 D1-A,"body pipe: column, top held (K=1.0)",34263.20918920786,1.67,20516.891730064588,KL = 18 in,info
 D1-A,"weld: pipe to plates (fillet all round, no end bearing assumed)",29245.30278216048,2.0,14622.65139108024,"0.154 in effective leg, E6011",strength
@@ -14,8 +14,8 @@ D1-B,screw: yield/buckling (K=2.0),18124.97294342401,1.67,10853.277211631144,"ro
 D1-B,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 D1-B,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 D1-B,nut seat: bearing on cap plate,57056.722201564,2.0,28528.361100782,seat area 0.88 in^2,strength
-D1-B,"cap plate: bending under the nut (yield line, simply supported edge)",43548.74864951898,1.67,26077.094999711964,t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 87.1 kip,strength
-D1-B,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+D1-B,"cap plate: bending under the nut (yield line, simply supported edge)",43548.74864951898,1.67,26077.094999711964,t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 87.1 kip,strength
+D1-B,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 D1-B,"body pipe: column, sway mode (K=2.1 on full height)",31112.23806650728,1.67,18630.08267455526,"2"" Sch 40, KL = 39 in",strength
 D1-B,"body pipe: column, top held (K=1.0)",34187.55511892211,1.67,20471.589891570125,KL = 18 in,info
 D1-B,"weld: pipe to plates (fillet all round, no end bearing assumed)",29245.30278216048,2.0,14622.65139108024,"0.154 in effective leg, E6011",strength
@@ -25,8 +25,8 @@ D1-C,screw: yield/buckling (K=2.0),18124.97294342401,1.67,10853.277211631144,"ro
 D1-C,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 D1-C,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 D1-C,nut seat: bearing on cap plate,57056.722201564,2.0,28528.361100782,seat area 0.88 in^2,strength
-D1-C,"cap plate: bending under the nut (yield line, simply supported edge)",43548.74864951898,1.67,26077.094999711964,t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 87.1 kip,strength
-D1-C,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+D1-C,"cap plate: bending under the nut (yield line, simply supported edge)",43548.74864951898,1.67,26077.094999711964,t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 87.1 kip,strength
+D1-C,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 D1-C,"body pipe: column, sway mode (K=2.1 on full height)",30956.247991424378,1.67,18536.675443966695,"2"" Sch 40, KL = 39 in",strength
 D1-C,"body pipe: column, top held (K=1.0)",34148.61128502718,1.67,20448.2702305552,KL = 19 in,info
 D1-C,"weld: pipe to plates (fillet all round, no end bearing assumed)",29245.30278216048,2.0,14622.65139108024,"0.154 in effective leg, E6011",strength
@@ -36,8 +36,8 @@ D1-D,screw: yield/buckling (K=2.0),18124.97294342401,1.67,10853.277211631144,"ro
 D1-D,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 D1-D,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 D1-D,nut seat: bearing on cap plate,57056.722201564,2.0,28528.361100782,seat area 0.88 in^2,strength
-D1-D,"cap plate: bending under the nut (yield line, simply supported edge)",43548.74864951898,1.67,26077.094999711964,t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 87.1 kip,strength
-D1-D,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+D1-D,"cap plate: bending under the nut (yield line, simply supported edge)",43548.74864951898,1.67,26077.094999711964,t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 87.1 kip,strength
+D1-D,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 D1-D,"body pipe: column, sway mode (K=2.1 on full height)",18378.848684863056,1.67,11005.298613690453,"2"" Sch 40, KL = 89 in",strength
 D1-D,"body pipe: column, top held (K=1.0)",30340.893944521085,1.67,18168.199966779095,KL = 42 in,info
 D1-D,"weld: pipe to plates (fillet all round, no end bearing assumed)",29245.30278216048,2.0,14622.65139108024,"0.154 in effective leg, E6011",strength
@@ -47,8 +47,8 @@ D2-A,screw: yield/buckling (K=2.0),18124.97294342401,1.67,10853.277211631144,"ro
 D2-A,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 D2-A,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 D2-A,nut seat: bearing on cap plate,57056.722201564,2.0,28528.361100782,seat area 0.88 in^2,strength
-D2-A,"cap plate: bending under the nut (yield line, simply supported edge)",43548.74864951898,1.67,26077.094999711964,t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 87.1 kip,strength
-D2-A,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+D2-A,"cap plate: bending under the nut (yield line, simply supported edge)",43548.74864951898,1.67,26077.094999711964,t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 87.1 kip,strength
+D2-A,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 D2-A,"body pipe: column, sway mode (K=2.1 on full height)",35657.03579933585,1.67,21351.51844271608,"2-1/2"" Sch 40, KL = 89 in",strength
 D2-A,"body pipe: column, top held (K=1.0)",50385.14146728121,1.67,30170.743393581564,KL = 42 in,info
 D2-A,"weld: pipe to plates (fillet all round, no end bearing assumed)",43103.33843064493,2.0,21551.669215322465,"0.188 in effective leg, E6011",strength
@@ -63,8 +63,8 @@ D2-B,screw: yield/buckling (K=2.0),18124.97294342401,1.67,10853.277211631144,"ro
 D2-B,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 D2-B,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 D2-B,nut seat: bearing on cap plate,57056.722201564,2.0,28528.361100782,seat area 0.88 in^2,strength
-D2-B,"cap plate: bending under the nut (yield line, simply supported edge)",32230.810637170373,1.67,19299.886609084057,t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 64.5 kip,strength
-D2-B,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+D2-B,"cap plate: bending under the nut (yield line, simply supported edge)",32230.810637170373,1.67,19299.886609084057,t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 64.5 kip,strength
+D2-B,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 D2-B,"body pipe: column, sway mode (K=2.1 on full height)",54156.98815830273,1.67,32429.334226528583,"3"" Sch 40, KL = 89 in",strength
 D2-B,"body pipe: column, top held (K=1.0)",68127.75951925013,1.67,40795.0655803893,KL = 42 in,info
 D2-B,"weld: pipe to plates (fillet all round, no end bearing assumed)",52473.62939382862,2.0,26236.81469691431,"0.188 in effective leg, E6011",strength
@@ -79,8 +79,8 @@ D3-A,screw: yield/buckling (K=2.0),25444.920428576712,1.67,15236.47929854893,"ro
 D3-A,threads: stripping,112267.57067238375,2.0,56133.785336191875,"engaged length 1.25 in, nut Fu 60 ksi assumed",strength
 D3-A,threads: turning under load (wear/galling),3566.575345015518,1.0,3566.575345015518,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 D3-A,nut seat: bearing on cap plate,115902.67959411781,2.0,57951.33979705891,seat area 1.79 in^2,strength
-D3-A,"cap plate: bending under the nut (yield line, simply supported edge)",9039.419048822036,1.67,5412.825777737746,t = 0.25 in; tracks first yield in the solid FE model; clamped-edge bound 18.1 kip,strength
-D3-A,cap plate: punching shear around the nut,33929.20065876977,1.5,22619.467105846514,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+D3-A,"cap plate: bending under the nut (yield line, simply supported edge)",9039.419048822036,1.67,5412.825777737746,t = 0.25 in; allowable stays below first yield in the solid FE models; clamped-edge bound 18.1 kip,strength
+D3-A,cap plate: punching shear around the nut,33929.20065876977,1.5,22619.467105846514,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 D3-A,"body pipe: column, sway mode (K=2.1 on full height)",66769.63550772904,1.67,39981.81766929883,"3"" Sch 40, KL = 48 in",strength
 D3-A,"body pipe: column, top held (K=1.0)",71440.07594821759,1.67,42778.48859174706,KL = 23 in,info
 D3-A,"weld: pipe to plates (fillet all round, no end bearing assumed)",52473.62939382862,2.0,26236.81469691431,"0.188 in effective leg, E6011",strength
@@ -90,8 +90,8 @@ D3-B,screw: yield/buckling (K=2.0),25444.920428576712,1.67,15236.47929854893,"ro
 D3-B,threads: stripping,112267.57067238375,2.0,56133.785336191875,"engaged length 1.25 in, nut Fu 60 ksi assumed",strength
 D3-B,threads: turning under load (wear/galling),3566.575345015518,1.0,3566.575345015518,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 D3-B,nut seat: bearing on cap plate,115902.67959411781,2.0,57951.33979705891,seat area 1.79 in^2,strength
-D3-B,"cap plate: bending under the nut (yield line, simply supported edge)",20338.692859849576,1.67,12178.857999909926,t = 0.375 in; tracks first yield in the solid FE model; clamped-edge bound 40.7 kip,strength
-D3-B,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+D3-B,"cap plate: bending under the nut (yield line, simply supported edge)",20338.692859849576,1.67,12178.857999909926,t = 0.375 in; allowable stays below first yield in the solid FE models; clamped-edge bound 40.7 kip,strength
+D3-B,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 D3-B,"body pipe: column, sway mode (K=2.1 on full height)",67083.3518462356,1.67,40169.67176421294,"3"" Sch 40, KL = 47 in",strength
 D3-B,"body pipe: column, top held (K=1.0)",71516.05152559998,1.67,42823.98294946107,KL = 22 in,info
 D3-B,"weld: pipe to plates (fillet all round, no end bearing assumed)",52473.62939382862,2.0,26236.81469691431,"0.188 in effective leg, E6011",strength
@@ -120,8 +120,8 @@ M1,screw: yield/buckling (K=2.0),27664.767071976275,1.67,16565.728785614538,"roo
 M1,threads: stripping,90256.62176075699,2.0,45128.31088037849,"engaged length 1.25 in, nut Fu 60 ksi assumed",strength
 M1,threads: turning under load (wear/galling),3274.1285936631116,1.0,3274.1285936631116,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 M1,nut seat: bearing on cap plate,115902.67959411781,2.0,57951.33979705891,seat area 1.79 in^2,strength
-M1,"cap plate: bending under the nut (yield line, simply supported edge)",36157.67619528814,1.67,21651.303110950983,t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 72.3 kip,strength
-M1,cap plate: punching shear around the nut,67858.40131753954,1.5,45238.93421169303,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+M1,"cap plate: bending under the nut (yield line, simply supported edge)",36157.67619528814,1.67,21651.303110950983,t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 72.3 kip,strength
+M1,cap plate: punching shear around the nut,67858.40131753954,1.5,45238.93421169303,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 M1,"body pipe: column, sway mode (K=2.1 on full height)",68320.72900332208,1.67,40910.61616965394,"3"" Sch 40, KL = 41 in",strength
 M1,"body pipe: column, top held (K=1.0)",71813.066022091,1.67,43001.835941371864,KL = 20 in,info
 M1,"weld: pipe to plates (fillet all round, no end bearing assumed)",61219.23429280005,2.0,30609.617146400025,"0.188 in effective leg, E7018",strength
@@ -131,8 +131,8 @@ M1-F,screw: yield/buckling (K=2.0),27664.767071976275,1.67,16565.728785614538,"r
 M1-F,threads: stripping,90256.62176075699,2.0,45128.31088037849,"engaged length 1.25 in, nut Fu 60 ksi assumed",strength
 M1-F,threads: turning under load (wear/galling),3274.1285936631116,1.0,3274.1285936631116,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 M1-F,nut seat: bearing on cap plate,115902.67959411781,2.0,57951.33979705891,seat area 1.79 in^2,strength
-M1-F,"cap plate: bending under the nut (yield line, simply supported edge)",36157.67619528814,1.67,21651.303110950983,t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 72.3 kip,strength
-M1-F,cap plate: punching shear around the nut,67858.40131753954,1.5,45238.93421169303,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+M1-F,"cap plate: bending under the nut (yield line, simply supported edge)",36157.67619528814,1.67,21651.303110950983,t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 72.3 kip,strength
+M1-F,cap plate: punching shear around the nut,67858.40131753954,1.5,45238.93421169303,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 M1-F,"body pipe: column, sway mode (K=2.1 on full height)",68320.72900332208,1.67,40910.61616965394,"3"" Sch 40, KL = 41 in",strength
 M1-F,"body pipe: column, top held (K=1.0)",71813.066022091,1.67,43001.835941371864,KL = 20 in,info
 M1-F,"weld: pipe to plates (fillet all round, no end bearing assumed)",61219.23429280005,2.0,30609.617146400025,"0.188 in effective leg, E7018",strength
@@ -142,8 +142,8 @@ M1-H,screw: yield/buckling (K=2.0),27664.767071976275,1.67,16565.728785614538,"r
 M1-H,threads: stripping,90256.62176075699,2.0,45128.31088037849,"engaged length 1.25 in, nut Fu 60 ksi assumed",strength
 M1-H,threads: turning under load (wear/galling),3274.1285936631116,1.0,3274.1285936631116,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 M1-H,nut seat: bearing on cap plate,115902.67959411781,2.0,57951.33979705891,seat area 1.79 in^2,strength
-M1-H,"cap plate: bending under the nut (yield line, simply supported edge)",36157.67619528814,1.67,21651.303110950983,t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 72.3 kip,strength
-M1-H,cap plate: punching shear around the nut,67858.40131753954,1.5,45238.93421169303,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+M1-H,"cap plate: bending under the nut (yield line, simply supported edge)",36157.67619528814,1.67,21651.303110950983,t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 72.3 kip,strength
+M1-H,cap plate: punching shear around the nut,67858.40131753954,1.5,45238.93421169303,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 M1-H,"body pipe: column, sway mode (K=2.1 on full height)",68208.60045221161,1.67,40843.473324677616,"3"" Sch 40, KL = 42 in",strength
 M1-H,"body pipe: column, top held (K=1.0)",71786.32337769038,1.67,42985.82238185053,KL = 20 in,info
 M1-H,"weld: pipe to plates (fillet all round, no end bearing assumed)",61219.23429280005,2.0,30609.617146400025,"0.188 in effective leg, E7018",strength
@@ -153,8 +153,8 @@ M2,screw: yield/buckling (K=2.0),18885.96548974201,1.67,11308.961371103002,"root
 M2,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 M2,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 M2,nut seat: bearing on cap plate,57056.722201564,2.0,28528.361100782,seat area 0.88 in^2,strength
-M2,"cap plate: bending under the nut (yield line, simply supported edge)",43548.74864951898,1.67,26077.094999711964,t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 87.1 kip,strength
-M2,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,matches the elastic-plastic collapse load of the solid FE model for the thin plates,strength
+M2,"cap plate: bending under the nut (yield line, simply supported edge)",43548.74864951898,1.67,26077.094999711964,t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 87.1 kip,strength
+M2,cap plate: punching shear around the nut,50893.80098815465,1.5,33929.20065876977,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
 M2,"body pipe: column, sway mode (K=2.1 on full height)",31516.415527181573,1.67,18872.10510609675,"2"" Sch 40, KL = 36 in",strength
 M2,"body pipe: column, top held (K=1.0)",34287.76261300179,1.67,20531.59437904299,KL = 17 in,info
 M2,"weld: pipe to plates (fillet all round, no end bearing assumed)",34119.51991252056,2.0,17059.75995626028,"0.154 in effective leg, E7018",strength

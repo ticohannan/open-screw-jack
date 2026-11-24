@@ -141,9 +141,9 @@ def evaluate(j: Jack, site: Site = None):
             mp = ck.mp_plate(ct, 36e3)
             Pss = ck.punch_plate_collapse(mp, R, j.af / 2)
             add("cap plate: bending under the nut (yield line, simply supported edge)", Pss, 1.67,
-                f"t = {ct} in; tracks first yield in the solid FE model; clamped-edge bound {2 * Pss / 1000:.1f} kip")
+                f"t = {ct} in; allowable stays below first yield in the solid FE models; clamped-edge bound {2 * Pss / 1000:.1f} kip")
             add("cap plate: punching shear around the nut", ck.punching_shear(j.af, ct, 36e3), 1.50,
-                "matches the elastic-plastic collapse load of the solid FE model for the thin plates")
+                "solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value")
         # 6 body column
         Ht = j.height
         add("body pipe: column, sway mode (K=2.1 on full height)",

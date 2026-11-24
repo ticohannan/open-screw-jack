@@ -68,6 +68,7 @@ A(md(val) + "\n")
 A("- The stack model reproduces rigid-block rocking and the crushing-limited rocking formula within 2 %.\n"
   "- PyNite matches the exact beam-column solution for second-order deflection to four figures; OpenSeesPy is within 0.5 %.\n"
   "- CalculiX solids reproduce beam deflection, Euler buckling and screw bending stress within 1 %.\n"
+  "- Whole-jack buckling loads from the solid models are 0 to 11 % below an independent beam eigen-solver, which has no cap-plate or pipe-wall flexibility.\n"
   "- The NDS column formula reproduces the Ellis published shore table within 4 % at 6, 8, 10 and 14 ft. "
   "At 4 ft Ellis caps the load at the jack hardware rating; at 12 ft the formula is 18 % above the published value.\n")
 
@@ -88,19 +89,39 @@ A("**F3. Plate thickness decides how much plate is useful.** A plate spreads bea
   "Use 1/2 in for a 4 in head plate and 3/4 in for a 4 x 8.\n")
 A("![plate on pine](../results/figs/L1_plate_on_pine.png)\n")
 if pine is not None:
-    A("The solid model of a base plate on an orthotropic pine block (case F4, 5 kip on a 2 in pipe) shows the same thing: "
-      "under a 1/4 in plate the wood directly under the pipe carries well above the average stress and the edges carry little.\n")
-    A(md(pine) + "\n")
+    q = pine.set_index("plate")
+    a, b, c4 = q.loc["6 x 6 x 0.25"], q.loc["6 x 6 x 0.5"], q.loc["4 x 4 x 0.25"]
+    A(f"The solid model of a base plate on an orthotropic pine block (case F4, 5 kip through a 2 in pipe) shows the same thing. "
+      f"Under a 6 x 6 x 1/4 plate the wood below the pipe carries {a.under_pipe_psi:.0f} psi, {a.ratio_centre_to_mean:.1f} times the average and about the same as under a "
+      f"4 x 4 x 1/4 plate ({c4.under_pipe_psi:.0f} psi), while the plate edge carries {a.edge_mid_psi:.0f} psi: the extra plate does nothing. "
+      f"A 6 x 6 x 1/2 plate brings the peak down to {b.under_pipe_psi:.0f} psi. The effective size the hand method gives for the 1/4 in plate "
+      f"({a.layer1_effective_size_in:.2f} in) matches the size implied by the FE peak stress ({(5000 / a.under_pipe_psi) ** 0.5:.2f} in).\n")
+    t = pine.copy(); t.columns = ["plate", "nodes", "average, psi", "under the pipe, psi", "95th percentile, psi", "at mid-edge, psi", "under pipe / average", "settlement, in", "hand effective size, in"]
+    A(md(t) + "\n")
     A("![bearing profiles](../results/figs/L3_plate_on_pine_profiles.png)\n")
 
 A("## 3. The cap plate: where the solid model changed the hand calculation\n")
 if cap is not None:
-    A("The first hand check treated the cap plate as a thin plate in bending and rated the 1/4 in plate of D1-A at 3.9 kip. "
-      "The solid model disagreed: the nut bears so close to the pipe wall that the plate works as a short, deep ring. "
-      "First yield in the model tracks a stiff-punch yield-line formula with a simply supported edge, and the elastic-plastic collapse of the "
-      "thin plates sits near the punching-shear value. Layer 1 now uses those two checks.\n")
-    A(md(cap) + "\n")
+    c = cap.set_index("variant")
+    thin = cap[cap.fe_collapse_lb.notna()]
+    r_y = thin.yield_line_ss_lb / thin.first_yield_lb
+    allow = thin.yield_line_ss_lb / 1.67
+    A("The first hand check treated the cap plate as a thin plate in bending under a spread load and rated the 1/4 in plate of D1-A at 3.9 kip. "
+      "The solid model disagreed: the nut bears so close to the pipe wall that the plate works as a short, deep ring.\n")
+    t = cap[["variant", "cap", "pipe", "first_yield_lb", "fe_collapse_lb", "fe_max_load_run_lb", "yield_line_ss_lb", "yield_line_clamped_lb", "punching_shear_lb"]].copy()
+    t.columns = ["variant", "cap plate", "pipe", "FE first yield, lb", "FE collapse, lb", "FE run stopped at, lb", "hand: yield line, simply supported", "hand: yield line, clamped", "hand: punching shear"]
+    A(md(t) + "\n")
+    A(f"- FE first yield is where the 99.5th-percentile von Mises stress in the plate reaches 36 ksi. FE collapse is where the screw has moved three times as far as the elastic line predicts.\n"
+      f"- For the 1/4 and 3/8 in plates the stiff-punch yield-line formula with a simply supported edge is {r_y.min():.2f} to {r_y.max():.2f} times FE first yield, "
+      f"and FE collapse lies above the clamped yield-line value and below or near the punching-shear value.\n"
+      f"- Layer 1 now takes the simply supported value with a safety factor of 1.67 and punching shear with 1.50. The resulting cap-plate allowables "
+      f"({', '.join(f'{v}: {a / 1000:.1f} kip' for v, a in zip(thin.variant, allow))}) are {(allow / thin.first_yield_lb).min():.2f} to {(allow / thin.first_yield_lb).max():.2f} of FE first yield "
+      f"and {(allow / thin.fe_collapse_lb).min():.2f} to {(allow / thin.fe_collapse_lb).max():.2f} of FE collapse.\n"
+      f"- The 1/2 in plate on 2 in pipe (D1-B) is not a weak part: the model first yields locally at {c.loc['D1-B', 'first_yield_lb'] / 1000:.1f} kip and shows no plate collapse "
+      f"up to {c.loc['D1-B', 'fe_max_load_run_lb'] / 1000:.1f} kip, where the run was stopped short of the squash load of the pipe stub.\n"
+      "- The two 3 in pipe runs were stopped once they began halving their load step at collapse (the script now stops such a run after 15 minutes); the converged part of each curve is what is tabulated.\n")
     A("![cap plate collapse](../results/figs/L3_cap_plate_collapse.png)\n")
+    A("![cap plate stress](../results/figs/L3_cap_D1-A.png)\n")
     A("Result: with the corrected check no source design is limited by its cap plate when it bears on wood, "
       "but a 1/4 in cap plate on 3 in pipe (D3-A) is still the weakest steel part of that jack. Use 3/8 in on 2 in pipe and 1/2 in on 3 in pipe.\n")
 
@@ -228,7 +249,7 @@ A("**M1-F / M1-H (new build).**\n"
   "- Guide: 5 in of 1-1/4 in Schedule 80 pipe (bore 1.278 in) welded under the cap plate, so the screw is held square instead of rocking on its nut.\n"
   "- Screw: 1-1/4 in-5 Acme rod with a heavy steel nut 1-1/4 in tall, a hardened washer under the nut, grease on thread and seat.\n"
   "- Stop: a half nut welded to the bottom of the screw so it cannot be run out of the guide (OSHA requires a positive stop).\n"
-  "- Head: 5 x 6 x 1/2 plate (M1-F) or 4 x 8 x 3/4 plate laid along the beam (M1-H), welded square to the screw end, with two drilled holes for lag screws into the beam.\n"
+  "- Head: 5 x 5 x 1/2 plate (M1-F) or 4 x 8 x 3/4 plate laid along the beam (M1-H), welded square to the screw end, with two drilled holes for lag screws into the beam.\n"
   "- Keep 5 in or less of screw exposed. For more height use a longer pipe.\n")
 A("**M1 (swivel head).** As M1-F, but the head plate sits loose on the domed screw end inside a 1 in tall cup cut from 1-1/2 in pipe. "
   "Use it where the beam soffit is not square to the jack and the house is braced.\n")

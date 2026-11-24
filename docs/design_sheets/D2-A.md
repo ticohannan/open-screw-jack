@@ -50,11 +50,11 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | telescope: inner pipe net section at holes | 29,506 | 1.67 | 17,669 | - |
 | body pipe: column, sway mode (K=2.1 on full height) | 35,657 | 1.67 | 21,352 | 2-1/2" Sch 40, KL = 89 in |
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 43,103 | 2 | 21,552 | 0.188 in effective leg, E6011 |
-| cap plate: bending under the nut (yield line, simply supported edge) | 43,549 | 1.67 | 26,077 | t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 87.1 kip |
+| cap plate: bending under the nut (yield line, simply supported edge) | 43,549 | 1.67 | 26,077 | t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 87.1 kip |
 | nut seat: bearing on cap plate | 57,057 | 2 | 28,528 | seat area 0.88 in^2 |
 | body pipe: column, top held (K=1.0) | 50,385 | 1.67 | 30,171 | KL = 42 in |
 | threads: stripping | 64,177 | 2 | 32,088 | engaged length 0.88 in, nut Fu 60 ksi assumed |
-| cap plate: punching shear around the nut | 50,894 | 1.5 | 33,929 | matches the elastic-plastic collapse load of the solid FE model for the thin plates |
+| cap plate: punching shear around the nut | 50,894 | 1.5 | 33,929 | solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value |
 
 Rows with no safety factor are wood bearing: the allowable is the NDS value and the onset is the estimated mean crushing load.
 

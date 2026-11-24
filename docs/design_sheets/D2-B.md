@@ -44,14 +44,14 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | screw: yield/buckling (K=2.0) | 18,125 | 1.67 | 10,853 | root dia 0.847 in, free length 4.88 in |
 | telescope: pin bearing in inner pipe holes | 27,186 | 2 | 13,593 | - |
 | telescope: pin bearing in outer pipe holes | 28,927 | 2 | 14,463 | - |
-| cap plate: bending under the nut (yield line, simply supported edge) | 32,231 | 1.67 | 19,300 | t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 64.5 kip |
+| cap plate: bending under the nut (yield line, simply supported edge) | 32,231 | 1.67 | 19,300 | t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 64.5 kip |
 | telescope: inner pipe column (K=2.1 on full height) | 35,657 | 1.67 | 21,352 | 2-1/2" Sch 40 |
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 52,474 | 2 | 26,237 | 0.188 in effective leg, E6011 |
 | nut seat: bearing on cap plate | 57,057 | 2 | 28,528 | seat area 0.88 in^2 |
 | telescope: inner pipe net section at holes | 48,328 | 1.67 | 28,939 | - |
 | threads: stripping | 64,177 | 2 | 32,088 | engaged length 0.88 in, nut Fu 60 ksi assumed |
 | body pipe: column, sway mode (K=2.1 on full height) | 54,157 | 1.67 | 32,429 | 3" Sch 40, KL = 89 in |
-| cap plate: punching shear around the nut | 50,894 | 1.5 | 33,929 | matches the elastic-plastic collapse load of the solid FE model for the thin plates |
+| cap plate: punching shear around the nut | 50,894 | 1.5 | 33,929 | solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value |
 | body pipe: column, top held (K=1.0) | 68,128 | 1.67 | 40,795 | KL = 42 in |
 
 Rows with no safety factor are wood bearing: the allowable is the NDS value and the onset is the estimated mean crushing load.

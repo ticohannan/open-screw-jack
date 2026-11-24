@@ -12,5 +12,7 @@ the tables in `results/tables/` and the figures in `results/figs/`.
 | `03_solid_fea.ipynb` | Gmsh + CalculiX solid models | 25 min |
 | `04_cross_checks.ipynb` | Solver-against-solver and solver-against-theory table | 5 s |
 | `05_design_sheets.ipynb` | Writes the design sheets and the decision table | 2 s |
+| `06_explorer.ipynb` | Writes the browser explorer page | 1 s |
+| `07_findings.ipynb` | Writes `docs/findings.md` from the tables | 1 s |
 
 Start Jupyter in the repository root so that `import osj` resolves.

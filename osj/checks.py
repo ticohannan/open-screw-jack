@@ -80,7 +80,8 @@ def ring_plate_collapse(P_unit_mp, R, r0, clamped=False):
 def punch_plate_collapse(mp, R, r0, clamped=False):
     """Yield-line collapse load of a circular plate (support radius R) pushed by a stiff
     punch of radius r0 (the nut): P = 2 pi mp / (1 - r0 / R); a clamped edge doubles it.
-    The simply supported value tracks first yield in the solid FE models (see analysis/03)."""
+    Checked against the solid FE models in analysis/03: for 1/4 and 3/8 in plates the simply supported
+    value is within about 20 % of FE first yield, and FE collapse lies above the clamped value."""
     P = 2 * math.pi * mp / (1 - r0 / R)
     return 2 * P if clamped else P
 

@@ -1,0 +1,5 @@
+variant,cap,pipe,nodes,plate_vm_psi_per_kip,first_yield_lb,yield_line_ss_lb,yield_line_clamped_lb,punching_shear_lb,fe_collapse_lb,fe_max_load_run_lb,fe_defl_ratio_at_max
+D1-A,3 x 0.25,"2"" Sch 40",33963,3260,11040,10890,21770,25450,24370.0,34810,30.12
+D1-B,4 x 0.5,"2"" Sch 40",44853,1512,23810,43550,87100,50890,,34810,1.06
+D3-A,4 x 0.25,"3"" Sch 40",56835,3257,11050,9040,18080,33930,27140.0,44790,398.69
+D3-B,4 x 0.375,"3"" Sch 40",53835,2069,17400,20340,40680,50890,43320.0,69490,2162.0

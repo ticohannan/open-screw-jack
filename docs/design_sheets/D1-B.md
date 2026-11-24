@@ -46,10 +46,10 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 29,245 | 2 | 14,623 | 0.154 in effective leg, E6011 |
 | body pipe: column, sway mode (K=2.1 on full height) | 31,112 | 1.67 | 18,630 | 2" Sch 40, KL = 39 in |
 | body pipe: column, top held (K=1.0) | 34,188 | 1.67 | 20,472 | KL = 18 in |
-| cap plate: bending under the nut (yield line, simply supported edge) | 43,549 | 1.67 | 26,077 | t = 0.5 in; tracks first yield in the solid FE model; clamped-edge bound 87.1 kip |
+| cap plate: bending under the nut (yield line, simply supported edge) | 43,549 | 1.67 | 26,077 | t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 87.1 kip |
 | nut seat: bearing on cap plate | 57,057 | 2 | 28,528 | seat area 0.88 in^2 |
 | threads: stripping | 64,177 | 2 | 32,088 | engaged length 0.88 in, nut Fu 60 ksi assumed |
-| cap plate: punching shear around the nut | 50,894 | 1.5 | 33,929 | matches the elastic-plastic collapse load of the solid FE model for the thin plates |
+| cap plate: punching shear around the nut | 50,894 | 1.5 | 33,929 | solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value |
 
 Rows with no safety factor are wood bearing: the allowable is the NDS value and the onset is the estimated mean crushing load.
 
@@ -71,6 +71,13 @@ Sideways force the jack returns to the house (positive) or needs from it (negati
 |---|---|---|---|---|
 | 3,000 | 12.4 | 12.1 | 10.7 | 7.3 |
 | 6,000 | 7.9 | 6.6 | 4.9 | 1.4 |
+
+## Cap plate check by solid FEA
+
+- von Mises in the plate: 1,512 psi per kip; first yield at 23,810 lb.
+- Hand formulas: yield line 43,550 lb (simply supported) to 87,100 lb (clamped); punching shear 50,890 lb.
+
+![cap plate stress](../../results/figs/L3_cap_D1-B.png)
 
 ## Turning effort
 

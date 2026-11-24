@@ -126,7 +126,7 @@ def parts(j: Jack, site: Site = None, context=True):
         else:
             if kind == "swivel":
                 add("head_cup", tube(1.900, 1.610, 1.0), "pipe", "A53-B", '1-1/2" Sch 40 x 1 long cup welded under the head plate', zloc=z - 1.0)
-            b2 = 4.0 if j.key == "M1-H" else (6.0 if j.key.startswith("M1") else None)
+            b2 = 4.0 if j.key == "M1-H" else None
             hp = plate(tb, tt, b2=b2)
             if j.key == "M1-H":            # long side along the beam (the beam runs in Y)
                 hp = hp.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 90)

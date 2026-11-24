@@ -71,14 +71,15 @@ HTML = r"""<!DOCTYPE html>
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
-main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 16px; }
+main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 h1 { font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: .01em; }
 h2 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0 0 8px; text-wrap: balance; }
 p { margin: 0; max-width: 65ch; }
 .lede { color: var(--ink2); }
 .caution { border-left: 4px solid var(--accent); padding: 8px 12px; background: var(--surface); font-size: 14px; }
-section { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
-label { font-weight: 500; font-size: 13px; color: var(--ink2); display: grid; gap: 4px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+label { font-weight: 500; font-size: 13px; color: var(--ink2); display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+select { width: 100%; min-width: 0; text-overflow: ellipsis; }
 select, button { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; }
 select:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 input[type=range] { width: 100%; accent-color: var(--accent); }
@@ -98,7 +99,7 @@ img { max-width: 100%; height: auto; border-radius: 4px; border: 1px solid var(-
 ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .cols { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .tag { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink2); }
-.chart { width: 100%; height: 280px; min-width: 0; }
+.chart { width: 100%; min-width: 0; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; width: 100%; }
 th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -123,7 +124,7 @@ footer { color: var(--ink2); font-size: 13px; }
     </label>
     <div class="row">
       <label for="load">Load on the jack <span class="val" id="loadOut"></span>
-        <input type="range" id="load" min="500" max="16000" step="250" value="4000">
+        <input type="range" id="load" min="500" max="16000" step="250" value="3000">
       </label>
       <label for="lean">Out of plumb <span class="val" id="leanOut"></span>
         <input type="range" id="lean" min="0" max="10" step="0.5" value="2">
@@ -170,7 +171,7 @@ footer { color: var(--ink2); font-size: 13px; }
 
   <section>
     <h2>What fails first when plumb</h2>
-    <div class="chart" id="cLimits" style="height:340px"></div>
+    <div class="chart" id="cLimits"></div>
     <p class="lede">Allowable load for each failure mode. The line is the load you entered.</p>
   </section>
 
@@ -220,15 +221,18 @@ function interp(xs, ys, x) {
   return null;
 }
 function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-function baseLayout(xTitle, yTitle) {
+function chartWidth() {                    // card inner width; set explicitly so a chart can never be wider than its card
+  return Math.min(document.documentElement.clientWidth, 760) - 62;
+}
+function baseLayout(xTitle, yTitle, h) {
   const ink2 = css("--ink2"), line = css("--line");
-  return { margin: { l: 56, r: 12, t: 34, b: 44 }, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+  return { width: chartWidth(), height: h, autosize: false, margin: { l: 56, r: 12, t: 56, b: 44 }, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
     font: { family: "IBM Plex Sans, system-ui, sans-serif", size: 12, color: ink2 },
     xaxis: { title: { text: xTitle }, gridcolor: line, zerolinecolor: line, linecolor: line },
     yaxis: { title: { text: yTitle }, gridcolor: line, zerolinecolor: line, linecolor: line, rangemode: "tozero" },
-    legend: { orientation: "h", y: 1.12, x: 0 }, showlegend: true };
+    legend: { orientation: "h", y: 1.02, yanchor: "bottom", x: 0 }, showlegend: true };
 }
-const CFG = { displayModeBar: false, responsive: true };
+const CFG = { displayModeBar: false };
 
 function render() {
   const v = DATA.variants.find(d => d.key === $("variant").value);
@@ -283,14 +287,14 @@ function render() {
     hovertemplate: "%{y:,.0f} lb<extra>house braced, plumb</extra>" });
   t1.push({ x: [lean], y: [load], mode: "markers", name: "your case", marker: { size: 13, color: ink, symbol: "x" },
     hovertemplate: "%{x}°, %{y:,.0f} lb<extra>your case</extra>" });
-  Plotly.react("cLean", t1, baseLayout("out of plumb, degrees", "allowable load, lb"), CFG);
+  Plotly.react("cLean", t1, baseLayout("out of plumb, degrees", "allowable load, lb", 330), CFG);
   // chart 2: limit states
   const lim = v.limits.slice().reverse();
   const short = m => m.length > 44 ? m.slice(0, 43) + "…" : m;
   const t2 = [{ type: "bar", orientation: "h", y: lim.map(d => short(d.mode)), x: lim.map(d => d.allow),
     marker: { color: lim.map(d => d.allow < load ? bad : s1) }, text: lim.map(d => (d.allow < load ? "exceeded • " : "") + Math.round(d.allow).toLocaleString("en-US")),
     textposition: "auto", customdata: lim.map(d => d.mode), hovertemplate: "%{customdata}<br>%{x:,.0f} lb<extra></extra>" }];
-  const l2 = baseLayout("allowable load, lb", ""); l2.showlegend = false; l2.margin.l = 8; l2.yaxis.showticklabels = false;
+  const l2 = baseLayout("allowable load, lb", "", 60 + 34 * lim.length); l2.showlegend = false; l2.margin.l = 8; l2.margin.t = 20; l2.yaxis.showticklabels = false;
   l2.annotations = lim.map((d, i) => ({ x: 0, y: i, xref: "paper", yref: "y", text: short(d.mode), showarrow: false, xanchor: "left", yshift: 15,
     font: { size: 10.5, color: css("--ink2") } }));
   l2.shapes = [{ type: "line", x0: load, x1: load, y0: -0.5, y1: lim.length - 0.5, line: { color: ink, width: 2 } }];
@@ -301,7 +305,7 @@ function render() {
     $("curveSec").hidden = false;
     const t3 = [{ x: nc.c.lean, y: nc.c.h_pct, mode: "lines", name: `at ${Math.round(nc.P).toLocaleString("en-US")} lb`, line: { color: s1, width: 2 },
       fill: "tozeroy", fillcolor: s1 + "22", hovertemplate: "%{x:.1f}°: %{y:.1f} % of load<extra></extra>" }];
-    const l3 = baseLayout("lean, degrees", "sideways resistance, % of load"); l3.showlegend = false; l3.yaxis.rangemode = "normal";
+    const l3 = baseLayout("lean, degrees", "sideways resistance, % of load", 280); l3.showlegend = false; l3.margin.t = 12; l3.yaxis.rangemode = "normal";
     l3.shapes = [{ type: "line", x0: lean, x1: lean, y0: 0, y1: 1, yref: "paper", line: { color: ink, width: 2 } }];
     Plotly.react("cCurve", t3, l3, CFG);
     $("curveNote").textContent = `Stack model at ${Math.round(nc.P).toLocaleString("en-US")} lb, the nearest analysed load. Above zero the jack pushes back toward plumb; ` +
@@ -325,6 +329,7 @@ function init() {
   $("condFree").addEventListener("click", () => { cond = "free"; $("condFree").setAttribute("aria-pressed", "true"); $("condBraced").setAttribute("aria-pressed", "false"); render(); });
   $("condBraced").addEventListener("click", () => { cond = "braced"; $("condBraced").setAttribute("aria-pressed", "true"); $("condFree").setAttribute("aria-pressed", "false"); render(); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+  addEventListener("resize", render);
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   render();
 }

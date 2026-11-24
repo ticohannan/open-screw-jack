@@ -41,11 +41,11 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 |---|---|---|---|---|
 | threads: turning under load (wear/galling) | 3,567 | 1 | 3,567 | flank pressure limit 1450 psi; holding a static load is not limited by this |
 | top: bearing on wood (side grain) | 13,210 | - | 8,652 | effective footprint 3.50 x 4.00 in (plate 4 x 0.375) |
-| cap plate: bending under the nut (yield line, simply supported edge) | 20,339 | 1.67 | 12,179 | t = 0.375 in; tracks first yield in the solid FE model; clamped-edge bound 40.7 kip |
+| cap plate: bending under the nut (yield line, simply supported edge) | 20,339 | 1.67 | 12,179 | t = 0.375 in; allowable stays below first yield in the solid FE models; clamped-edge bound 40.7 kip |
 | screw: yield/buckling (K=2.0) | 25,445 | 1.67 | 15,236 | root dia 1.075 in, free length 9.25 in |
 | base: bearing on wood block (side grain) | 33,968 | - | 20,340 | effective footprint 6.00 x 6.00 in (plate 6 x 0.375) |
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 52,474 | 2 | 26,237 | 0.188 in effective leg, E6011 |
-| cap plate: punching shear around the nut | 50,894 | 1.5 | 33,929 | matches the elastic-plastic collapse load of the solid FE model for the thin plates |
+| cap plate: punching shear around the nut | 50,894 | 1.5 | 33,929 | solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value |
 | body pipe: column, sway mode (K=2.1 on full height) | 67,083 | 1.67 | 40,170 | 3" Sch 40, KL = 47 in |
 | body pipe: column, top held (K=1.0) | 71,516 | 1.67 | 42,824 | KL = 22 in |
 | threads: stripping | 112,268 | 2 | 56,134 | engaged length 1.25 in, nut Fu 60 ksi assumed |
@@ -71,6 +71,14 @@ Sideways force the jack returns to the house (positive) or needs from it (negati
 |---|---|---|---|---|
 | 3,000 | 15.8 | 14.7 | 13 | 9.5 |
 | 6,000 | 13.2 | 11.8 | 10.1 | 6.6 |
+
+## Cap plate check by solid FEA
+
+- von Mises in the plate: 2,069 psi per kip; first yield at 17,400 lb.
+- Hand formulas: yield line 20,340 lb (simply supported) to 40,680 lb (clamped); punching shear 50,890 lb.
+- Elastic-plastic CalculiX run: deflection reaches three times the elastic line at 43,320 lb.
+
+![cap plate stress](../../results/figs/L3_cap_D3-B.png)
 
 ## Turning effort
 

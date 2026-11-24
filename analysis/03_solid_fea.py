@@ -90,7 +90,7 @@ if want("f2"):
         axp, _ = sp.traction(top, (0, 0, -Papp))
         mon = sp.nearest(0, 0, ztop)
         jobp = sp.write([fea.STEEL_PL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=BOLT")], base, [dict(kind="plastic", loads=axp)], monitor=mon)
-        sp.run(jobp, timeout=3000)
+        sp.run(jobp, timeout=900)      # stop a run that stalls at collapse; the converged part of the curve is kept
         cur = sp.monitor_curve(jobp)
         if len(cur) > 2:
             f, u = np.array(cur).T
@@ -106,7 +106,7 @@ if want("f2"):
     for key, c in zip(f2.variant, SERIES):
         p = TAB / f"cap_plastic_curve_{key}.csv"
         if p.exists():
-            d = pd.read_csv(p); ax.plot(d.defl_in, d.load_lb / 1000, color=c, label=f"{key} ({f2[f2.variant == key].cap.iloc[0]} on {f2[f2.variant == key].pipe.iloc[0]})")
+            d = pd.read_csv(p); ax.plot(d.defl_in, d.load_lb / 1000, color=c, label=f"{key} ({f2[f2.variant == key]['cap'].iloc[0]} on {f2[f2.variant == key]['pipe'].iloc[0]})")
     ax.set_xlabel("downward movement of the screw, in"); ax.set_ylabel("load on the screw, kip"); ax.set_xlim(0, 0.25)
     ax.set_title("Cap plate under the nut: elastic-plastic load-deflection (CalculiX)"); ax.legend()
     note(ax, "A36 plate and A53 pipe yield at 36 ksi with strain hardening; nut and screw kept elastic to isolate the plate.")
@@ -159,10 +159,10 @@ if want("f4"):
         name = f"f4_plate_on_pine_{b_:g}x{t_:g}"
         s = fea.Solid(name, FEA / name)
         pipe = Pipe("2")
-        s.box(-6, -6, 0, 12, 12, 3.5, "PINE", 0.45)
-        s.box(-b_ / 2, -b_ / 2, 3.5, b_, b_, t_, "STEEL", min(t_ / 1.5, 0.2))
-        s.cyl(3.5 + t_, 2.0, pipe.OD / 2, "STEEL", 0.18, r_in=pipe.ID / 2)
-        nn, ne = s.mesh(hmax=0.5)
+        s.box(-6, -6, 0, 12, 12, 3.5, "PINE", 0.6)             # mesh sizes chosen to stay under ~70k nodes (4 GB of RAM)
+        s.box(-b_ / 2, -b_ / 2, 3.5, b_, b_, t_, "STEEL", max(t_ / 1.25, 0.2))
+        s.cyl(3.5 + t_, 2.0, pipe.OD / 2, "STEEL", 0.2, r_in=pipe.ID / 2)
+        nn, ne = s.mesh(hmax=0.7)
         ztop = 3.5 + t_ + 2.0
         ax, _ = s.traction(lambda x, y, z: abs(z - ztop) < 1e-6, (0, 0, -P))
         job = s.write([fea.STEEL_EL, fea.pine()], lambda x, y, z: abs(z) < 1e-6, [dict(kind="static", loads=ax)])

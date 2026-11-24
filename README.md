@@ -49,30 +49,34 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
    before any steel part reaches its allowable. A bare nut used as the head is unusable against wood.
 2. **Plate thickness matters more than plate size.** A plate only spreads load about 4.4 times its thickness
    past the pipe or screw. A 1/4 in head plate on a 1 in screw is worth about 3 in square however big it is cut.
-3. **Lean is the real hazard.** A short jack on a 4 in base loses roughly half its free-standing capacity by
-   2 to 3 degrees; a 42 in jack or a 6 ft post on the same base has nothing left by 3 to 4 degrees.
+3. **Lean is the real hazard.** A short jack on a 4 in base loses about half its free-standing capacity by
+   3 degrees; a 42 in jack or a 6 ft post on the same base has nothing left by 3 to 4 degrees.
 4. **A head plate welded to the screw bends the screw** at well under 1 degree of racking. A swivel head
    avoids that but gives up sideways resistance. Both are quantified.
 5. **Hold with the screw, lift with something else.** Thread flank pressure limits turning under load to about
    2 kip for a 1 in bolt and about 3.3 kip for 1-1/4 in rod, far below what the same screw can hold.
 6. **The solid FE layer corrected a hand formula.** A thin-plate bending formula under-rated the cap plate by
-   more than half; the cap plate under the nut works in punching shear. The hand check now matches the FE.
-7. **Proposed builds** (M1, M1-F, M1-H, M2) use 3 in Schedule 40 pipe, 1/2 in plates, a guided 1-1/4 in Acme
-   screw and a 6 in base, and roughly double the free-standing capacity of the best source design.
+   about 40 %. Under the nut the plate works as a short, deep ring and finally fails in punching shear.
+   The hand check was replaced with one that stays on the safe side of the FE result.
+7. **Proposed builds** (M1, M1-F, M1-H) use 3 in Schedule 40 pipe, 1/2 in plates, a guided 1-1/4 in Acme
+   screw and a 6 in base. Against the best source builds (D1-B, D3-B) they raise the plumb allowable from
+   8.6 kip to 10.6 to 14.9 kip and the free-standing allowable at 2 degrees from 3.7 to 4.6 kip up to
+   5.5 to 6.1 kip. M2 is a low-cost retrofit of an existing D1 jack.
 
 ## Repository map
 
 | Path | Content |
 |---|---|
 | `osj/` | Python package: `data.py` (materials, pipe, threads, lumber), `designs.py` (the variants and Layer 1 evaluation), `checks.py` (closed-form formulas), `stack.py` (OpenSeesPy stack model), `fea.py` (Gmsh + CalculiX), `cad.py` (CadQuery) |
-| `analysis/` | Numbered scripts `00` to `05`, one per layer, Jupytext percent format |
+| `analysis/` | Numbered scripts `00` to `07`, one per step, Jupytext percent format |
 | `notebooks/` | The same scripts as `.ipynb` |
 | `cad/step/` | STEP assemblies, with and without the pad and beam shown for context |
 | `cad/img/` | Renders: outside view and half section |
 | `results/tables/` | Every number as CSV |
 | `results/figs/` | Every figure |
 | `results/fea/` | CalculiX input decks (`.inp`), `.dat` and `.sta` output for each solid case |
-| `docs/` | `findings.md`, `methods.md`, `bibliography.md`, `design_sheets/`, `decision_table.md` |
+| `docs/` | `findings.md`, `methods.md`, `bibliography.md`, `design_sheets/`, `decision_table.md`, `solidworks_handoff.md` |
+| `docs/explorer/` | `index.html`: a browser page to pick a design, a load and a lean and see whether it is within the allowable. Open it locally in any browser. |
 
 ## Reproduce
 
@@ -85,6 +89,8 @@ python analysis/02_stack_stability.py
 python analysis/03_solid_fea.py
 python analysis/04_cross_checks.py
 python analysis/05_design_sheets.py
+python analysis/06_explorer.py
+python analysis/07_findings.py
 ```
 
 Validation of each tool against a known answer is in `results/tables/validation_cross_solver.csv`.
