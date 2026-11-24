@@ -1,0 +1,150 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Tico Hannan
+"""Layer 1: closed-form limit-state checks.
+
+Every function returns nominal strength in lb (expected onset of that failure
+mode with code-minimum material) so that different safety factors can be
+applied afterwards.  ASD safety factors (omega) follow AISC 360 for steel;
+wood values are NDS allowable stresses and already contain their own margin.
+"""
+import math
+from .data import E_STEEL, FC_PERP_MEAN_FACTOR
+
+# ---------------- steel ---------------------------------------------------
+
+def aisc_column(A, r, KL, Fy, E=E_STEEL):
+    """AISC 360-16 Eq. E3-1..E3-4 flexural buckling, nominal Pn."""
+    if KL <= 0:
+        return Fy * A
+    sl = KL / r
+    Fe = math.pi**2 * E / sl**2
+    Fcr = 0.658**(Fy / Fe) * Fy if sl <= 4.71 * math.sqrt(E / Fy) else 0.877 * Fe
+    return Fcr * A
+
+
+def euler(E, I, KL):
+    return math.pi**2 * E * I / KL**2
+
+
+def fillet_weld(w, length, FEXX):
+    """AISC 360 J2.4: Rn = 0.60 FEXX (0.707 w) L ; omega = 2.00."""
+    return 0.60 * FEXX * 0.707 * w * length
+
+
+def thread_strip(th, Le, Fu_screw, Fu_nut):
+    """Thread stripping (shear rupture 0.6 Fu As) of screw threads and nut threads.
+
+    UN shear areas from the FED-STD-H28 expressions reduced to basic dimensions:
+    screw threads shear at the nut minor diameter over 75 % of the cylinder,
+    nut threads shear at the screw major diameter over 87.5 %.
+    Acme: tooth thickness at the root = 0.629 p (29 deg flanks).
+    """
+    if th.form == "UN":
+        As_s = math.pi * th.d_minor_nut * Le * 0.75
+        As_n = math.pi * th.D * Le * 0.875
+    else:
+        As_s = math.pi * th.d_minor_nut * Le * 0.629
+        As_n = math.pi * th.D * Le * 0.629
+    return min(0.6 * Fu_screw * As_s, 0.6 * Fu_nut * As_n)
+
+
+def thread_bearing_area(th, Le):
+    """Projected flank contact area of the engaged threads."""
+    return math.pi * th.d_pitch * th.h_contact * Le / th.p
+
+
+def raise_torque(th, P, f_thread=0.15, f_collar=0.15, d_collar=None):
+    """Torque to raise load P (power-screw equation with collar friction).
+
+    Returns (T_total, T_thread, self_locking) in in-lb.
+    """
+    lam, alpha = th.lead_angle, th.half_angle
+    fe = f_thread / math.cos(alpha)
+    Tt = P * th.d_pitch / 2 * (math.tan(lam) + fe) / (1 - fe * math.tan(lam))
+    Tc = P * f_collar * (d_collar or 1.25 * th.D) / 2
+    return Tt + Tc, Tt, fe > math.tan(lam)
+
+
+def plate_bearing_steel(A, Fy):
+    """AISC 360 J7 bearing on finished/contact surfaces: Rn = 1.8 Fy Apb; omega 2.00."""
+    return 1.8 * Fy * A
+
+
+def ring_plate_collapse(P_unit_mp, R, r0, clamped=False):
+    """Yield-line collapse load of a circular plate of radius R loaded over a
+    central circle of radius r0: P = 2 pi mp / (1 - 2 r0 / (3 R)); clamped edge doubles it."""
+    P = 2 * math.pi * P_unit_mp / (1 - 2 * r0 / (3 * R))
+    return 2 * P if clamped else P
+
+
+def mp_plate(t, Fy):
+    return Fy * t**2 / 4.0
+
+
+def plate_effective_overhang(t, Fy, fp, omega=1.67):
+    """Cantilever length a plate of thickness t can spread a bearing pressure fp
+    before the plate itself reaches its allowable bending stress
+    (AISC Design Guide 1 base-plate method, ASD: t = m sqrt(2 fp omega / Fy))."""
+    return t / math.sqrt(2 * fp * omega / Fy)
+
+
+def mp_round(d, Fy):
+    return Fy * d**3 / 6.0
+
+
+def mpc_round(d, Fy, P):
+    """Plastic moment of a solid round bar reduced for axial load (lower-bound
+    parabolic interaction)."""
+    Py = Fy * math.pi / 4 * d**2
+    x = min(abs(P) / Py, 1.0)
+    return mp_round(d, Fy) * (1 - x**2)
+
+
+def bolt_shear(d, Fu, planes=2, threads_in_plane=True):
+    """AISC 360 J3.6: Fnv = 0.45 Fu (threads in plane) or 0.563 Fu; omega 2.00."""
+    Fnv = (0.45 if threads_in_plane else 0.563) * Fu
+    return Fnv * math.pi / 4 * d**2 * planes
+
+
+def hole_bearing(d, t, Fu, walls=2):
+    """AISC 360 J3.10 bearing at bolt holes (deformation not a concern): 3.0 d t Fu
+    capped here at the 2.4 d t Fu deformation-limited value; omega 2.00."""
+    return 2.4 * d * t * Fu * walls
+
+# ---------------- wood ----------------------------------------------------
+
+def bearing_area_factor(lb):
+    """NDS 3.10.4: Cb = (lb + 0.375) / lb for bearing length lb < 6 in measured
+    along the grain and at least 3 in from the member end."""
+    return (lb + 0.375) / lb if lb < 6.0 else 1.0
+
+
+def wood_bearing(width_cross, length_along, Fc_perp, use_cb=True, CM=1.0):
+    """Allowable bearing perpendicular to grain (NDS 3.10.2): Fc_perp' * A."""
+    cb = bearing_area_factor(length_along) if use_cb else 1.0
+    return Fc_perp * CM * cb * width_cross * length_along
+
+
+def wood_crush_mean(width_cross, length_along, Fc_perp, CM=1.0):
+    """Estimated mean load at which side-grain crushing reaches 0.04 in (see data.FC_PERP_MEAN_FACTOR)."""
+    return FC_PERP_MEAN_FACTOR * Fc_perp * CM * width_cross * length_along
+
+
+def nds_column(b, d, le, Fc, Emin, CD=1.0, CF=1.0, CM_fc=1.0, CM_E=1.0, c=0.8):
+    """NDS 3.7.1 column stability factor; returns (allowable P, Cp, le/d)."""
+    dmin = min(b, d)
+    Fcs = Fc * CD * CF * CM_fc
+    FcE = 0.822 * Emin * CM_E / (le / dmin)**2
+    ratio = FcE / Fcs
+    Cp = (1 + ratio) / (2 * c) - math.sqrt(((1 + ratio) / (2 * c))**2 - ratio / c)
+    return Fcs * Cp * b * d, Cp, le / dmin
+
+# ---------------- rocking / sway stability ---------------------------------
+
+def stress_block_arm(P, width_in_plane, depth_out, f_u):
+    """Lever arm of a rigid-plastic no-tension bearing interface carrying axial P:
+    stress block length a = P / (f_u * depth); arm = (width - a) / 2 (>= 0)."""
+    if f_u is None:                      # steel on steel: resultant can reach the edge
+        return width_in_plane / 2
+    a = P / (f_u * depth_out)
+    return max((width_in_plane - a) / 2, 0.0)
