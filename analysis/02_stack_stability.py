@@ -34,7 +34,7 @@ def quiet():
         os.dup2(fd, 2); os.close(null); os.close(fd)
 
 
-def run(j, site, P, items=None):
+def run(j, site, P, items=None, stopped_is_tip=False):
     items = items or dz.layout(j, site)
     with quiet():
         o = st.rack(items, float(P))
@@ -45,12 +45,14 @@ def run(j, site, P, items=None):
         s2 = st.summarize(o2, j.screw.d_minor, j.Fy_s)
         if s2["status"] != "solver stopped" or s2["tip_deg"] > s["tip_deg"]:
             o, s = o2, s2
-    return o, s
+    if s["status"] == "solver stopped" and not stopped_is_tip:
+        s["tip_deg"] = float("nan")       # the solver gave up while the stack was still pushing back: no model answer,
+    return o, s                           # the closed-form estimate is used for this load instead
 
 
 def envelope(tips):
     """Tip-over lean cannot grow with load: a running minimum removes solver artefacts (conservative)."""
-    return np.minimum.accumulate(np.asarray(tips, float))
+    return np.fmin.accumulate(np.asarray(tips, float))
 
 # %% [markdown]
 # ## 0. Validation of the model against closed-form answers
@@ -92,7 +94,7 @@ for j in dz.VARIANTS:
 res = pd.DataFrame(rows)
 res["tip_model_raw"] = res.tip_deg
 res["tip_deg"] = res.groupby("variant", sort=False).tip_deg.transform(lambda v: envelope(v.values))
-res["tip_used_deg"] = np.minimum(res.tip_deg, res.hand_tip_deg)      # lower of model and closed form
+res["tip_used_deg"] = np.fmin(res.tip_deg, res.hand_tip_deg)         # lower of model and closed form (closed form alone where the solver stopped)
 res.to_csv(TAB / "stack_racking.csv", index=False)
 print(res.pivot(index="variant", columns="P_lb", values="tip_deg").to_string())
 
@@ -116,6 +118,16 @@ for key, sub in res.groupby("variant", sort=False):
         row[f"{a:g} deg"] = int(round(min(p_at_lean(sub, a) / SF_STAB, l1.loc[key, "allow_lb"]), -1))
     cap.append(row)
 cap = pd.DataFrame(cap); cap.to_csv(TAB / "allowable_vs_lean.csv", index=False); print(cap.to_string(index=False))
+
+# %%
+import json
+cj = {}
+for (key, P), o in curves.items():
+    if P in (1000., 2000., 3000., 4000., 6000., 8000., 10000., 12000.) and len(o["H"]) > 5:
+        idx = np.unique(np.linspace(0, len(o["H"]) - 1, 45).astype(int))
+        cj.setdefault(key, {})[str(int(P))] = dict(lean=[round(float(v), 2) for v in o["lean"][idx]],
+                                                  h_pct=[round(float(v) / P * 100, 2) for v in o["H"][idx]])
+(TAB / "racking_curves.json").write_text(json.dumps(cj))
 
 # %% [markdown]
 # House braced sideways: the jack cannot fall over, but it pushes on the house. Thrust as % of vertical load.
@@ -181,12 +193,14 @@ sites = {
     "S1 one 4x4 block (3.5 wide)": dz.Site(below=[B(3.5, 3.5, 12)]),
     "S2 three 4x4 blocks stacked in line": dz.Site(below=[B(3.5, 3.5, 12)] * 3),
     "S3 two 2x6 flat shims": dz.Site(below=[B(5.5, 1.5, 12, "SP No.2 2x6/4x6")] * 2),
+    "S3b two 2x4 flat shims (3.5 wide)": dz.Site(below=[B(3.5, 1.5, 12)] * 2),
     "S4 one 6x6 block": dz.Site(below=[B(5.5, 5.5, 12, "SP No.2 6x6")]),
     "S5 crossed 4x4 crib, 3 per layer, 2 layers": dz.Site(below=[dict(w=10.5, d=18, t=3.5, grade="SP No.2 2x4/4x4"),
                                                                dict(w=18, d=10.5, t=3.5, grade="SP No.2 2x4/4x4")]),
     "S6 as S5, 4 layers": dz.Site(below=[dict(w=10.5, d=18, t=3.5, grade="SP No.2 2x4/4x4"),
                                          dict(w=18, d=10.5, t=3.5, grade="SP No.2 2x4/4x4")] * 2),
     "S7 wood pad + 4x6 header flat under beam": dz.Site(header=dict(w=5.5, d=18, t=3.5, grade="SP No.2 2x6/4x6")),
+    "S7b wood pad + 6x6 header under beam": dz.Site(header=dict(w=5.5, d=18, t=5.5, grade="SP No.2 6x6")),
     "S8 wet lumber (>19 % MC), wood pad": dz.Site(wet=True),
 }
 srow = []
@@ -197,17 +211,17 @@ for sname, site in sites.items():
         sub = []
         for P in LOADS:
             o, s = run(j, site, P)
-            sub.append(dict(P_lb=P, tip_deg=s["tip_deg"], tip_used_deg=min(s["tip_deg"], dz.sway_tip_angle(j, site, P)[0])))
-        sub = pd.DataFrame(sub); sub["tip_deg"] = envelope(sub.tip_deg.values)
+            sub.append(dict(P_lb=P, tip_deg=s["tip_deg"], tip_used_deg=float(np.fmin(s["tip_deg"], dz.sway_tip_angle(j, site, P)[0]))))
+        sub = pd.DataFrame(sub); sub["tip_used_deg"] = envelope(sub.tip_used_deg.values)
         srow.append(dict(site=sname, variant=key, height_in=round(o["height"], 1), plumb_allow_lb=int(round(g["allowable"], -1)),
-                         governs=g["mode"], tip_deg_at_3kip=round(float(sub[sub.P_lb == 3000].tip_deg.iloc[0]), 2),
-                         tip_deg_at_6kip=round(float(sub[sub.P_lb == 6000].tip_deg.iloc[0]), 2),
+                         governs=g["mode"], tip_deg_at_3kip=round(float(sub[sub.P_lb == 3000].tip_used_deg.iloc[0]), 2),
+                         tip_deg_at_6kip=round(float(sub[sub.P_lb == 6000].tip_used_deg.iloc[0]), 2),
                          allow_at_2deg_lb=int(round(min(p_at_lean(sub, 2.0) / SF_STAB, g["allowable"]), -1)),
                          allow_at_5deg_lb=int(round(min(p_at_lean(sub, 5.0) / SF_STAB, g["allowable"]), -1))))
 sdf = pd.DataFrame(srow); sdf.to_csv(TAB / "cribbing_header_study.csv", index=False)
 print(sdf.drop(columns=["governs"]).to_string(index=False))
 
-fig, ax = plt.subplots(figsize=(10, 5))
+fig, ax = plt.subplots(figsize=(10, 6))
 names = list(sites); y = np.arange(len(names))[::-1]
 for k, (key, c) in enumerate(zip(["D1-B", "D3-B", "M1-F", "M1"], SERIES)):
     v = [float(sdf[(sdf.site == n) & (sdf.variant == key)].allow_at_2deg_lb.iloc[0]) / 1000 for n in names]
@@ -235,7 +249,7 @@ for H_in in (24, 36, 48, 60, 72, 96):
             L[i:i + 1] = [half, dict(half, kink=math.radians(kink_deg))]
         sub = []
         for P in LOADS:
-            o, s_ = run(j, site0, P, items=L)
+            o, s_ = run(j, site0, P, items=L, stopped_is_tip=True)
             sub.append(dict(P_lb=P, tip_deg=s_["tip_deg"]))
         sub = pd.DataFrame(sub); sub["tip_deg"] = envelope(sub.tip_deg.values)
         ext.append(dict(height_in=H_in, joint=lab, tip_load_at_1deg_lb=int(round(p_at_lean(sub, 1.0), -1)),
@@ -257,10 +271,10 @@ for Lft in (2, 3, 4, 5, 6, 8):
     g = dz.governing(dz.evaluate(j, site0)); sub = []
     for P in LOADS:
         o, s = run(j, site0, P)
-        sub.append(dict(P_lb=P, tip_deg=s["tip_deg"], tip_used_deg=min(s["tip_deg"], dz.sway_tip_angle(j, site0, P)[0])))
-    sub = pd.DataFrame(sub); sub["tip_deg"] = envelope(sub.tip_deg.values)
+        sub.append(dict(P_lb=P, tip_deg=s["tip_deg"], tip_used_deg=float(np.fmin(s["tip_deg"], dz.sway_tip_angle(j, site0, P)[0]))))
+    sub = pd.DataFrame(sub); sub["tip_used_deg"] = envelope(sub.tip_used_deg.values)
     post.append(dict(shore_height_ft=Lft, plumb_allow_lb=int(round(g["allowable"], -1)), governs=g["mode"],
                      allow_at_1deg_lb=int(round(min(p_at_lean(sub, 1.0) / SF_STAB, g["allowable"]), -1)),
                      allow_at_2deg_lb=int(round(min(p_at_lean(sub, 2.0) / SF_STAB, g["allowable"]), -1)),
-                     tip_deg_at_3kip=round(float(sub[sub.P_lb == 3000].tip_deg.iloc[0]), 2)))
+                     tip_deg_at_3kip=round(float(sub[sub.P_lb == 3000].tip_used_deg.iloc[0]), 2)))
 post = pd.DataFrame(post); post.to_csv(TAB / "timber_post_jack.csv", index=False); print(post.to_string(index=False))

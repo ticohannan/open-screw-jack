@@ -16,6 +16,23 @@ the beam from moving sideways, at the stated lean. "Turn under load" is the load
 in a steel nut should not be turned (lift with a bottle jack and run the nut up instead).
 
 <!-- DECISION_TABLE_START -->
+| variant | height, in | plumb and braced, lb | governed by | free-standing 1 deg, lb | 2 deg, lb | 3 deg, lb | 5 deg, lb | turn under load, lb |
+|---|---|---|---|---|---|---|---|---|
+| [D1-A](docs/design_sheets/D1-A.md) | 17.6 | 5,660 | top: bearing on wood (side grain) | 3,020 | 2,680 | 2,330 | 1,580 | 1,980 |
+| [D1-B](docs/design_sheets/D1-B.md) | 18.4 | 8,650 | top: bearing on wood (side grain) | 4,920 | 3,670 | 2,700 | 1,630 | 1,980 |
+| [D1-C](docs/design_sheets/D1-C.md) | 18.8 | 1,380 | top: bearing on wood (side grain) | 1,380 | 1,380 | 550 | 0 | 1,980 |
+| [D1-D](docs/design_sheets/D1-D.md) | 42.4 | 8,650 | top: bearing on wood (side grain) | 3,310 | 1,830 | 820 | 0 | 1,980 |
+| [D2-A](docs/design_sheets/D2-A.md) | 42.4 | 5,300 | telescope: pin double shear | 3,310 | 1,830 | 820 | 0 | 1,980 |
+| [D2-B](docs/design_sheets/D2-B.md) | 42.4 | 5,300 | telescope: pin double shear | 3,310 | 1,830 | 820 | 0 | 1,980 |
+| [D3-A](docs/design_sheets/D3-A.md) | 23 | 2,320 | top: bearing on wood (side grain) | 2,320 | 2,320 | 1,120 | 0 | 3,570 |
+| [D3-B](docs/design_sheets/D3-B.md) | 22.4 | 8,650 | top: bearing on wood (side grain) | 6,000 | 4,630 | 3,880 | 2,390 | 3,570 |
+| [D3-M](docs/design_sheets/D3-M.md) | 13.8 | 830 | top: bearing on wood (side grain) | 830 | 830 | 320 | 0 | 1,110 |
+| [D4](docs/design_sheets/D4.md) | 5.9 | 720 | top: bearing on wood (side grain) | - | - | - | - | 270 |
+| [D5](docs/design_sheets/D5.md) | 71.8 | 6,400 | base: bearing on wood block (side grain) | 2,500 | 1,020 | 0 | 0 | 3,270 |
+| [M1](docs/design_sheets/M1.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 5,300 | 3,720 | 2,580 | 0 | 3,270 |
+| [M1-F](docs/design_sheets/M1-F.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 7,100 | 5,550 | 4,620 | 3,040 | 3,270 |
+| [M1-H](docs/design_sheets/M1-H.md) | 20 | 14,930 | top: bearing on wood (side grain) | 8,380 | 6,090 | 4,610 | 3,010 | 3,270 |
+| [M2](docs/design_sheets/M2.md) | 17.4 | 8,650 | top: bearing on wood (side grain) | 5,060 | 3,800 | 2,820 | 1,760 | 1,980 |
 <!-- DECISION_TABLE_END -->
 
 Typical demand: interior floor pier about 1.8 to 3.2 kip, bearing-wall or perimeter pier about 4.8 to 6.4 kip,

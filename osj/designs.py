@@ -289,7 +289,10 @@ def sway_tip_angle(j: Jack, site: Site, P, crush="mean"):
     z, hinges = 0.0, []
     Mpc = ck.mpc_round(j.screw.d_minor, j.Fy_s, P)
     zs0 = zs1 = None
+    kink, z_kink = 0.0, 0.0
     for it in L:
+        if it.get("kink"):
+            kink, z_kink = it["kink"], z
         if it["type"] == "iface":
             arm = ck.stress_block_arm(P, it["w"], it["d"], it["fu"])
             hinges.append([z, P * arm, it["name"]])
@@ -314,7 +317,9 @@ def sway_tip_angle(j: Jack, site: Site, P, crush="mean"):
             delta = (hinges[a][1] + hinges[b][1]) / P     # head offset at which this pair runs out of moment
             if delta < best[0]:
                 best = (delta, f"{hinges[a][2]} + {hinges[b][2]}")
-    return math.degrees(math.atan(best[0] / Htot)), best[1]
+    # slop at a telescoping joint tilts everything above it: that head offset is lean already used up
+    used = kink * (Htot - z_kink)
+    return max(math.degrees(math.atan((best[0] - used) / Htot)), 0.0), best[1]
 
 
 # ------------------------------ registry ------------------------------------
