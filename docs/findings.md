@@ -181,7 +181,7 @@ Sensitivity to the one wood property that was not confirmed (mean crushing stres
 | M1-H | base plate/wood pad + head/beam | screw root (plastic hinge) + head/beam | screw root (plastic hinge) + head/beam |
 | M2 | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
 
-For the 1 in bolt jacks (D1, D2, M2) the bolt rocking on its nut and hinging under the head plate is the weak pair at every load, so a wider base alone gains little: M2 is allowed 1.04 times what D1-B is at 2 degrees. A stouter screw built into a guide moves the weak pair to the base at light loads and to the screw root at heavy ones, and M1-F is allowed 1.51 times D1-B.
+For the unguided jacks (D1, D2, D3, M2) the screw rocking on its nut and hinging under the head is the weak pair at most loads, so a wider base alone gains little: M2 is allowed 1.04 times what D1-B is at 2 degrees. A stouter screw built into a guide moves the weak pair to the base at light loads and to the screw root at heavy ones, and M1-F is allowed 1.51 times D1-B.
 
 The solid model confirms the bending stress the hand formula predicts when the load is off the screw axis (D1-B, 4 in exposed):
 
@@ -266,7 +266,7 @@ The solid model confirms the bending stress the hand formula predicts when the l
 
 ![cribbing](../results/figs/L2_cribbing_header.png)
 
-**F11.** Every block under the jack raises it, and the lean it tolerates falls with height. For D1-B at 3 kip the tip-over lean is 6.0 degrees on a pad, 5.2 on two flat 2x6 shims, 4.4 on a two-layer crossed crib, 5.1 on a single 4x4 and 3.8 on three 4x4s stacked in line. The single block and the in-line stack are worst because the footing is only 3.5 in wide. A 6x6 block carries the lower timber bearing value (375 psi against 565 psi). Wet lumber, which includes most freshly bought treated stock, loses a third of its bearing value: D1-B drops from 8.7 to 5.8 kip plumb. A 4x6 header laid flat along the beam raises the plumb allowable (8.7 to 9.9 kip for D1-B) because the head plate no longer bears on the 3.5 in beam alone.
+**F11.** Every block under the jack raises it, and the lean it tolerates falls with height. For D1-B at 3 kip the tip-over lean is 6.0 degrees on a pad, 5.2 on two flat 2x6 shims, 4.4 on a two-layer crossed crib, 5.1 on a single 4x4 and 3.8 on three 4x4s stacked in line. With this jack the loss comes mostly from the added height, because the screw and not the footing is the weak pair of hinges; a narrow footing matters most at light loads and for the stouter M1 builds. A 6x6 block carries the lower timber bearing value (375 psi against 565 psi). Wet lumber, which includes most freshly bought treated stock, loses a third of its bearing value: D1-B drops from 8.7 to 5.8 kip plumb. A 4x6 header laid flat along the beam raises the plumb allowable (8.7 to 9.9 kip for D1-B) because the head plate no longer bears on the 3.5 in beam alone.
 
 ## 8. Tall lifts
 

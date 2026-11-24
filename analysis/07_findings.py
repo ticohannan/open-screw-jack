@@ -165,7 +165,7 @@ mech = rack[rack.P_lb.isin([2000, 4000, 8000])].pivot(index="variant", columns="
 mech.columns = ["variant", "weakest pair of hinges at 2 kip", "at 4 kip", "at 8 kip"]
 A("**Which parts give way first when the stack leans** (closed-form estimate; a pair of hinges is the two places that rotate):\n")
 A(md(mech) + "\n")
-A("For the 1 in bolt jacks (D1, D2, M2) the bolt rocking on its nut and hinging under the head plate is the weak pair at every load, so a wider base alone "
+A("For the unguided jacks (D1, D2, D3, M2) the screw rocking on its nut and hinging under the head is the weak pair at most loads, so a wider base alone "
   f"gains little: M2 is allowed {F('M2', 2) / F('D1-B', 2):.2f} times what D1-B is at 2 degrees. A stouter screw built into a guide moves the weak pair "
   f"to the base at light loads and to the screw root at heavy ones, and M1-F is allowed {F('M1-F', 2) / F('D1-B', 2):.2f} times D1-B.\n")
 if off is not None:
@@ -202,8 +202,8 @@ if crib is not None:
     g = lambda key, col: float(c[c.index.str.startswith(key)][col].iloc[0])
     A(f"**F11.** Every block under the jack raises it, and the lean it tolerates falls with height. For D1-B at 3 kip the tip-over lean is "
       f"{g('S0', 'tip_deg_at_3kip'):.1f} degrees on a pad, {g('S3', 'tip_deg_at_3kip'):.1f} on two flat 2x6 shims, {g('S5', 'tip_deg_at_3kip'):.1f} on a two-layer crossed crib, "
-      f"{g('S1', 'tip_deg_at_3kip'):.1f} on a single 4x4 and {g('S2', 'tip_deg_at_3kip'):.1f} on three 4x4s stacked in line. The single block and the in-line stack are worst "
-      "because the footing is only 3.5 in wide. A 6x6 block carries the lower timber bearing value (375 psi against 565 psi). Wet lumber, which includes most freshly bought "
+      f"{g('S1', 'tip_deg_at_3kip'):.1f} on a single 4x4 and {g('S2', 'tip_deg_at_3kip'):.1f} on three 4x4s stacked in line. With this jack the loss comes mostly from the added height, "
+      "because the screw and not the footing is the weak pair of hinges; a narrow footing matters most at light loads and for the stouter M1 builds. A 6x6 block carries the lower timber bearing value (375 psi against 565 psi). Wet lumber, which includes most freshly bought "
       f"treated stock, loses a third of its bearing value: D1-B drops from {g('S0', 'plumb_allow_lb') / 1000:.1f} to {g('S8', 'plumb_allow_lb') / 1000:.1f} kip plumb. "
       f"A 4x6 header laid flat along the beam raises the plumb allowable ({g('S0', 'plumb_allow_lb') / 1000:.1f} to {g('S7', 'plumb_allow_lb') / 1000:.1f} kip for D1-B) because the head plate "
       "no longer bears on the 3.5 in beam alone.\n")
