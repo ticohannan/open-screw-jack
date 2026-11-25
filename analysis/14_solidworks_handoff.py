@@ -340,9 +340,11 @@ for k in [x for x in ("C1",) if x in cap.index]:
                [{"id": "static", "type": "static", "load_case": "seat"}],
                {"bottom": {"normal": "-z", "at": "zmin"}, "seat": {"feature": "nut_pad", "normal": "+z", "at": "zmax"}, "cap_under": {"feature": "cap", "normal": "-z"}},
                {"plate": {"region": "cap_under", "stat": "max", "keep_out_mm": 3}},
-               [{"study": "static", "quantity": "von_mises_mpa", "at": "plate", "value": float(seat.iloc[-1]["p995_all_mpa"]), "tol_pct": 20,
-                 "closed_form": "CalculiX 99.5th-percentile von Mises over all plate nodes per kip, load on a 0.5 mm seat the nut's size, finest mesh "
-                                "(results/tables/fea_cap_plate_seat.csv, case f2d). Case f2's 16.4 MPa fuses the nut to the plate, which stiffens it, so it is not comparable. "
+               [{"study": "static", "quantity": "von_mises_mpa", "at": "plate", "value": float(seat.iloc[-1]["under_max_keepout_mpa"]), "tol_pct": 15,
+                 "closed_form": "CalculiX largest von Mises on the plate's underside per kip, nodes within 3 mm of the face's edges (pipe junction, screw hole) left out, "
+                                "load on a 0.5 mm seat the nut's size (results/tables/fea_cap_plate_seat.csv, case f2d; 19.32 and 19.44 MPa on two meshes, so converged). "
+                                "Without the keep-out the maximum and the 99.5th percentile keep rising with the mesh (singular corners) and are not a fair comparison. "
+                                "Case f2's figures fuse the nut to the plate, which stiffens it, so they are not comparable either. "
                                 "The reference model has a 3 in pipe stub, so expect the same stress within the tolerance, not the same deflection"}], 4)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
