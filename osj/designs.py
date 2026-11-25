@@ -13,6 +13,8 @@ from .data import (Pipe, Thread, STEEL, WOOD, CM_WET, ELECTRODE, E_STEEL, E_perp
                    nut_af, nut_height, FC_PERP_MEAN_FACTOR)
 
 LAG_TIP_FACTOR = 2.0   # lag tension used in the tip-over estimate, as a multiple of the NDS reference withdrawal value
+RECESS_PROUD = 0.25    # in, how far a recessed nut stands above the base plate (room for the top fillet weld)
+RECESS_SCF = 2.0       # peak plate stress round a recessed nut / strip-cantilever value: 1.88 (X1) and 1.95 (X2) in the CalculiX models
 P_WEAR = 1450.0   # psi, flank pressure limit for turning a steel screw in a steel nut under load:
                   # upper end of the 1100-1450 psi steel-on-steel range [INV-PS]; bronze nuts allow up to 2200 psi
 
@@ -42,6 +44,12 @@ class Jack:
     lugs: tuple = None                    # saddle lugs on the head: (height, thickness, clear gap between them)
     weld: tuple = (0.1875, "E6011")
     hole_clear: float = 0.0625
+    af_nut: float = None                  # jacking nut width across flats when it is not the hex-nut proportion (coupling nuts)
+    recess: bool = False                  # low-profile build: the jacking nut is welded through the base plate and hangs below it
+                                          # (in a hole through the pad and into the ground); the screw turns, the head plate is loose
+    wrench_h: float = 0.0                 # recess builds: height of the hex nut welded on top of the screw for the wrench
+    head_af: float = None                 # recess builds: across flats of that wrench nut
+    role: str = "pier"                    # "pier", "low" (low-clearance pier jack) or "joist"
     tele: dict = None                     # telescoping body
     post: dict = None                     # timber post column
     assumed: list = field(default_factory=list)
@@ -49,11 +57,21 @@ class Jack:
 
     # ---- derived geometry -------------------------------------------------
     @property
-    def af(self): return nut_af(self.screw.D, self.nut_heavy)
+    def af(self): return self.af_nut or nut_af(self.screw.D, self.nut_heavy)
     @property
     def nut_h(self): return self.nut_len or nut_height(self.screw.D, self.nut_heavy)
     @property
-    def h_screw(self): return self.nut_h + self.ext          # nut seat to underside of head
+    def h_screw(self):                                       # nut seat to underside of head
+        return self.ext if self.recess else self.nut_h + self.ext
+    @property
+    def travel(self):                                        # recess builds: lift available above the collapsed height
+        return self.ext - self.wrench_h
+    @property
+    def collapsed(self):                                     # recess builds: height above the pad with the screw run right down
+        return self.base[1] + RECESS_PROUD + self.wrench_h + self.top[2]
+    @property
+    def below(self):                                         # recess builds: how far the nut and the screw tail reach below the base plate
+        return (self.nut_h - RECESS_PROUD - self.base[1], self.nut_h - RECESS_PROUD - self.base[1] + self.travel)
     @property
     def Fy_s(self): return STEEL[self.screw_mat]["Fy"]
     @property
@@ -63,7 +81,7 @@ class Jack:
         return self.body_len + (self.tele["ext"] if self.tele else 0.0)
     @property
     def height(self):
-        h = self.base[1] + (self.body_total + self.cap[1] if self.body else 0) + self.h_screw
+        h = self.base[1] + (self.body_total + self.cap[1] if self.body else 0) + self.h_screw + (RECESS_PROUD if self.recess else 0.0)
         h += self.top[2] if self.top[0] != "nut" else self.nut_h
         if self.post: h += self.post["length"]
         return h
@@ -103,7 +121,7 @@ def top_footprint(j: Jack, fp):
     kind, b, t = j.top
     if kind == "nut":
         return j.af, 0.866 * j.af**2 / j.af      # width, equivalent depth (hex area / width)
-    attach = j.af if kind == "swivel" else j.screw.D
+    attach = (j.head_af or j.af) if kind == "swivel" else j.screw.D
     if j.post:                                   # post end bears directly
         bb, dd = j.post["b"], j.post["d"]
         return bb, dd
@@ -137,9 +155,19 @@ def lag_moments(j: Jack, site: Site, P, crush="mean"):
 
 def base_footprint(j: Jack, fp):
     b, t = j.base
-    attach = j.body.OD if j.body else j.screw.D
+    attach = j.body.OD if j.body else (j.af if j.recess else j.screw.D)
     be = eff_plate(b, t, attach, fp)
     return be, be
+
+
+def plate_hole_d(j: Jack):
+    """Hole in the base plate that a recessed nut passes through: across corners plus 1/32, up to the next 1/16 in."""
+    return math.ceil((j.af / math.cos(math.radians(30)) + 0.03125) * 16) / 16
+
+
+def pad_hole_d(j: Jack):
+    """Hole through the pad for a recessed nut: across corners plus 1/8, rounded up to the next 1/8 in."""
+    return math.ceil((j.af / math.cos(math.radians(30)) + 0.125) * 8) / 8
 
 
 def evaluate(j: Jack, site: Site = None):
@@ -188,6 +216,21 @@ def evaluate(j: Jack, site: Site = None):
         add("weld: pipe to plates (fillet all round, no end bearing assumed)",
             ck.fillet_weld(w_eff, math.pi * j.body.OD, ELECTRODE[el]["FEXX"]), 2.00,
             f"{w_eff:.3f} in effective leg, {el}")
+    if j.recess:
+        w, el = j.weld
+        per = 6 * j.af / math.sqrt(3)
+        add("weld: jacking nut to base plate (one fillet all round counted; a second is made on the other face)",
+            ck.fillet_weld(w, per, ELECTRODE[el]["FEXX"]), 2.00, f"{w:.3f} in leg, {per:.1f} in round the hex, {el}; this weld carries the whole load")
+        haf = j.head_af or j.af
+        A_h = 0.866 * haf**2 - math.pi / 4 * (th.D + j.hole_clear)**2
+        add("wrench nut: bearing on the loose head plate", ck.plate_bearing_steel(A_h, 36e3), 2.00, f"ring area {A_h:.2f} in^2")
+        add("base plate: shear around the nut", ck.punching_shear(j.af, j.base[1], 36e3), 1.50, f"t = {j.base[1]} in")
+        b_, t_b = j.base
+        A_ = b_ * b_ - math.pi * (j.af / 2)**2
+        m_ = b_ / 2 - j.af / 2
+        sig1 = 3 * m_**2 / (A_ * t_b**2)                    # psi per lb: a strip cantilevering from the nut under uniform pad pressure
+        add("base plate: first yield round the nut (uniform pad pressure)", 36e3 / (RECESS_SCF * sig1), 1.00,
+            f"strip formula x {RECESS_SCF:g}, the factor the solid model shows (results/tables/fea_recess_base.csv); plastic collapse is about 2.5 times higher")
     if j.tele:
         t_ = j.tele
         inner = t_["inner"]
@@ -220,9 +263,10 @@ def evaluate(j: Jack, site: Site = None):
         sup_w = site.below[-1]["w"] if site.below else 99.0
         sup_d = site.below[-1]["d"] if site.below else 99.0
         w_, d_ = min(bw, sup_w), min(bd, sup_d)
-        add("base: bearing on wood block (side grain)", FC_PERP_MEAN_FACTOR * fpb * w_ * d_, None,
-            f"effective footprint {w_:.2f} x {d_:.2f} in (plate {j.base[0]} x {j.base[1]})",
-            allowable=fpb * ck.bearing_area_factor(max(w_, d_)) * w_ * d_, kind="wood")
+        A_b = w_ * d_ - (math.pi / 4 * pad_hole_d(j)**2 if j.recess else 0.0)
+        add("base: bearing on wood block (side grain)", FC_PERP_MEAN_FACTOR * fpb * A_b, None,
+            f"effective footprint {w_:.2f} x {d_:.2f} in (plate {j.base[0]} x {j.base[1]})" + (f", less the {pad_hole_d(j):g} in pad hole" if j.recess else ""),
+            allowable=fpb * ck.bearing_area_factor(max(w_, d_)) * A_b, kind="wood")
     head = site.header or site.beam
     fpt = site.fc_perp(head["grade"])
     tw, td = top_footprint(j, fpt)
@@ -278,7 +322,7 @@ def layout(j: Jack, site: Site = None, crush="mean"):
         wood_iface("base plate/wood pad", bw, bd, [g])
     else:
         L.append(dict(type="iface", name="base plate/concrete", w=j.base[0], d=j.base[0], ks=3.0e6, fu=None))
-    L.append(dict(type="rigid", name="base plate", L=j.base[1]))
+    L.append(dict(type="rigid", name="base plate", L=j.base[1] + (RECESS_PROUD if j.recess else 0.0)))
     scr = dict(type="beam", name="screw", L=j.h_screw, sec=("round", j.screw.d_minor, j.Fy_s))
     if j.body:
         L.append(dict(type="beam", name="body", L=j.body_len, sec=("pipe", j.body.OD, j.body.t, j.body.Fy)))
@@ -366,8 +410,8 @@ def sway_tip_angle(j: Jack, site: Site, P, crush="mean", lagged=False):
 
 # ------------------------------ registry ------------------------------------
 UNC_3_8 = Thread(0.375, 16); UNC_3_4 = Thread(0.75, 10); UNC_1 = Thread(1.0, 8)
-UNC_1_1_4 = Thread(1.25, 7); ACME_1 = Thread(1.0, 5, "ACME"); ACME_1_1_4 = Thread(1.25, 5, "ACME")
-ACME_1_1_2 = Thread(1.5, 4, "ACME")
+UNC_1_1_4 = Thread(1.25, 7); ACME_1 = Thread(1.0, 5, "ACME"); ACME_1_1_4 = Thread(1.25, 5, "ACME", minor=0.999)   # root from the maker's page [ROTON]
+ACME_1_1_2 = Thread(1.5, 4, "ACME", minor=1.196)      # root diameter from the maker's page [ROTON-150]; the basic profile gives 1.250
 P2, P25, P3, P075 = Pipe("2"), Pipe("2-1/2"), Pipe("3"), Pipe("3/4")
 LAG38 = dict(D=0.375, pen=2.5, base_n=4, base_edge=0.75, head_n=2)     # 3/8 x 4 lags, 7/16 holes
 
@@ -441,9 +485,9 @@ VARIANTS = [
 VARIANTS += [
     Jack("C1", 'Cost build: 2" pipe, 1"-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head',
          "this study (design search)", body=P2, body_len=12, base=(4, .375), cap=(4, .375), screw=UNC_1, screw_mat="LCROD",
-         ext=3.0, nut_len=2.75, top=("plate", 4, .375), head_len=6.0, weld=(0.1875, "E7018"),
+         ext=3.0, nut_len=2.75, af_nut=1.375, top=("plate", 4, .375), head_len=6.0, weld=(0.1875, "E7018"),
          lag=dict(D=0.375, pen=2.5, base_n=0, base_edge=0.75, head_n=2),
-         assumed=["1 in-8 coupling nut 2-3/4 in long, 1-1/2 in across flats: check the one you buy",
+         assumed=["1 in-8 coupling nut 2-3/4 in long, 1-3/8 in across flats (two sellers' listings agree); some are 2-1/2 long and 1-1/4 across: check the one you buy",
                   "low-carbon all-thread at 36 ksi yield"],
          notes="every plate comes off one 3/8 x 4 flat bar; the coupling nut is what lets the screw be turned under load"),
     Jack("S1", 'Strength build: 2" pipe, 1-1/2"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head',
@@ -452,6 +496,35 @@ VARIANTS += [
          assumed=["1-1/2 in-4 Acme rod and heavy hex nuts priced by estimate", "mild-steel screw strength (36 ksi)"],
          notes="the 2-3/8 in nut sits directly over the pipe wall, so the cap plate is not in bending; "
                "stop collar = a 1/4 in slice of 1-1/2 in pipe welded on the bottom of the screw"),
+]
+# ---- low-clearance and joist builds (docs/low_clearance.md) ----
+VARIANTS += [
+    Jack("X1", 'Low-clearance cost build: 1"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head',
+         "this study", screw=UNC_1, screw_mat="LCROD", recess=True, role="low", nut_len=2.75, af_nut=1.375, wrench_h=0.875, head_af=1.5,
+         ext=0.875 + 3.5, base=(4, .375), top=("swivel", 4, .375), head_len=6.0, weld=(0.1875, "E7018"),
+         assumed=["1 in-8 plain-finish coupling nut 2-3/4 long, 1-3/8 across flats", "low-carbon plain all-thread at 36 ksi yield",
+                  "a 2 in hole about 5 in deep can be made in the ground under the pad"],
+         notes="the nut hangs below the base plate, so only the base plate, the wrench nut and the head plate stand above the pad"),
+    Jack("X2", 'Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head',
+         "this study", screw=ACME_1_1_2, screw_mat="ACME-LC", recess=True, role="low", nut_heavy=True, nut_len=3.0, wrench_h=1.5, head_af=2.375,
+         ext=1.5 + 3.5, base=(6, .5), top=("swivel", 4, .75), head_len=8.0, weld=(0.25, "E7018"),
+         assumed=["Acme hex nuts 2-3/8 across flats and 1-1/2 long, as the maker lists them", "mild-steel screw strength (36 ksi)",
+                  "a 3 in hole about 5 in deep can be made in the ground under the pad"],
+         notes="same layout as X1 with the S1 screw: twice the lift per turn and half as much again turning capacity"),
+    Jack("J1", 'Joist jack, sized to the joist: 1-1/4" pipe, 3/4"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side',
+         "this study", body=Pipe("1-1/4"), body_len=12, base=(4, .25), cap=(3, .25), screw=UNC_3_4, screw_mat="LCROD",
+         ext=3.0, nut_len=2.25, af_nut=1.0, top=("plate", 4, .25), head_len=6.0, head_stiff=True, lugs=(2.0, 0.25, 2.125),
+         weld=(0.125, "E7018"), role="joist",
+         assumed=["joists 1-1/2 to 2 in thick: the 2-1/8 in channel is packed with shims",
+                  "3/4 in-10 coupling nut 2-1/4 long, 1 in across flats (some are 1-1/8): check the one you buy",
+                  "low-carbon plain all-thread at 36 ksi yield"],
+         notes="every steel limit sits just above what 6 in of a 2x edge can take (about 5.1 kip), so nothing is carried that the joist cannot use"),
+    Jack("J1-C", 'Joist jack from C1 stock: 2" pipe, 1"-8 all-thread, coupling nut, channel head for one 2x, lag hole each side',
+         "this study", body=P2, body_len=12, base=(4, .375), cap=(4, .375), screw=UNC_1, screw_mat="LCROD",
+         ext=3.0, nut_len=2.75, af_nut=1.375, top=("plate", 4, .375), head_len=6.0, head_stiff=True, lugs=(2.0, 0.25, 2.125),
+         weld=(0.1875, "E7018"), role="joist",
+         assumed=["joists 1-1/2 to 2 in thick: the 2-1/8 in channel is packed with shims", "low-carbon plain all-thread at 36 ksi yield"],
+         notes="C1 with a channel head: same pipe, flat bar, rod and coupling nut, so one stock list builds both"),
 ]
 BY_KEY = {v.key: v for v in VARIANTS}
 
@@ -464,7 +537,7 @@ def tall_jack(key, H_ft=8.0):
     H = H_ft * 12.0
     if key == "TC":
         j = Jack("TC", 'Tall cost build: 4x4 treated post on a 1"-8 screw foot, 6 x 3/8 base, lagged cap', "this study",
-                 screw=UNC_1, screw_mat="LCROD", ext=3.25, nut_len=2.75, base=(6, .375), top=("plate", 3.5, .375),
+                 screw=UNC_1, screw_mat="LCROD", ext=3.25, nut_len=2.75, af_nut=1.375, base=(6, .375), top=("plate", 3.5, .375),
                  post=dict(b=3.5, d=3.5, length=60.0, grade="SP No.2 2x4/4x4"), lag=LAG38,
                  assumed=["No.2 Southern Pine 4x4, pressure treated (wet-service values used)", "1 in-8 coupling nut 2-3/4 in long"])
         j.post["length"] = H - (j.height - 60.0)
@@ -497,6 +570,13 @@ SITES = {
     "2x4 plate flat":     Site(name="2x4 wall plate, flat (3.5 in wide)",
                                beam=dict(w=3.5, d=99.0, t=1.5, grade="SP No.2 2x4/4x4")),
 }
+
+
+def design_site(j: Jack, **kw):
+    """The support a design is rated against: one 2x on edge for the joist jacks, a 4x beam for the rest."""
+    import dataclasses
+    base = SITES["2x on edge"] if j.role == "joist" else Site()
+    return dataclasses.replace(base, **kw)
 
 
 def freestanding_allowable(j: Jack, site: Site, lean_deg, lagged=False, sf=2.5):

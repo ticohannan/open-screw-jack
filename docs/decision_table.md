@@ -10,10 +10,14 @@
 | [D3-B](design_sheets/D3-B.md) | 22.4 | 8,650 | top: bearing on wood (side grain) | 6,000 | 4,630 | 3,880 | 2,390 | 3,570 |
 | [D3-M](design_sheets/D3-M.md) | 13.8 | 830 | top: bearing on wood (side grain) | 830 | 830 | 320 | 0 | 1,110 |
 | [D4](design_sheets/D4.md) | 5.9 | 720 | top: bearing on wood (side grain) | - | - | - | - | 270 |
-| [D5](design_sheets/D5.md) | 71.8 | 6,400 | base: bearing on wood block (side grain) | 2,500 | 1,020 | 0 | 0 | 3,270 |
-| [M1](design_sheets/M1.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 5,170 | 3,560 | 2,500 | 1,560 | 3,270 |
-| [M1-F](design_sheets/M1-F.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 6,860 | 5,450 | 4,510 | 2,980 | 3,270 |
-| [M1-H](design_sheets/M1-H.md) | 20 | 14,930 | top: bearing on wood (side grain) | 8,130 | 5,890 | 4,490 | 2,950 | 3,270 |
+| [D5](design_sheets/D5.md) | 71.8 | 6,400 | base: bearing on wood block (side grain) | 2,450 | 1,020 | 0 | 0 | 3,270 |
+| [M1](design_sheets/M1.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 4,920 | 3,060 | 2,170 | 1,360 | 3,270 |
+| [M1-F](design_sheets/M1-F.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 6,440 | 5,090 | 3,930 | 2,580 | 3,270 |
+| [M1-H](design_sheets/M1-H.md) | 20 | 14,810 | screw: yield/buckling (K=2.0) | 7,340 | 5,190 | 3,900 | 2,550 | 3,270 |
 | [M2](design_sheets/M2.md) | 17.4 | 8,650 | top: bearing on wood (side grain) | 5,060 | 3,800 | 2,820 | 1,760 | 1,980 |
-| [C1](design_sheets/C1.md) | 18.9 | 8,800 | top: bearing on wood (side grain) | 4,970 | 3,600 | 2,650 | 1,570 | 6,230 |
-| [S1](design_sheets/S1.md) | 19.5 | 15,330 | top: bearing on wood (side grain) | 9,300 | 8,430 | 7,350 | 5,090 | 9,400 |
+| [C1](design_sheets/C1.md) | 18.9 | 8,800 | top: bearing on wood (side grain) | 4,970 | 3,600 | 2,650 | 1,490 | 6,230 |
+| [S1](design_sheets/S1.md) | 19.5 | 15,330 | top: bearing on wood (side grain) | 9,220 | 8,250 | 6,770 | 4,480 | 9,400 |
+| [X1](design_sheets/X1.md) | 5.4 | 7,110 | base plate: first yield round the nut (uniform pad pressure) | 5,430 | 4,860 | 3,950 | 2,750 | 6,230 |
+| [X2](design_sheets/X2.md) | 6.5 | 14,410 | base plate: first yield round the nut (uniform pad pressure) | 9,870 | 9,090 | 8,320 | 6,210 | 9,400 |
+| [J1](design_sheets/J1.md) | 18 | 5,080 | top: bearing on wood (side grain) | 2,550 | 1,640 | 1,130 | 0 | 3,800 |
+| [J1-C](design_sheets/J1-C.md) | 18.9 | 5,080 | top: bearing on wood (side grain) | 3,720 | 2,650 | 2,010 | 0 | 6,230 |

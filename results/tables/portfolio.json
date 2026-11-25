@@ -9,16 +9,16 @@
   "height": 17.6,
   "cost": {
    "4": {
-    "each": 44.36,
-    "surplus": 23.42
+    "each": 44.25,
+    "surplus": 23.31
    },
    "10": {
-    "each": 25.86,
-    "surplus": 18.17
+    "each": 25.75,
+    "surplus": 18.06
    },
    "16": {
-    "each": 26.93,
-    "surplus": 16.86
+    "each": 26.82,
+    "surplus": 16.75
    }
   }
  },
@@ -32,16 +32,16 @@
   "height": 18.4,
   "cost": {
    "4": {
-    "each": 63.45,
-    "surplus": 27.27
+    "each": 63.34,
+    "surplus": 27.16
    },
    "10": {
-    "each": 41.13,
-    "surplus": 22.02
+    "each": 41.02,
+    "surplus": 21.91
    },
    "16": {
-    "each": 34.68,
-    "surplus": 20.71
+    "each": 34.57,
+    "surplus": 20.6
    }
   }
  },
@@ -55,16 +55,16 @@
   "height": 18.8,
   "cost": {
    "4": {
-    "each": 64.54,
-    "surplus": 26.58
+    "each": 64.32,
+    "surplus": 26.36
    },
    "10": {
-    "each": 32.64,
-    "surplus": 21.33
+    "each": 32.42,
+    "surplus": 21.11
    },
    "16": {
-    "each": 35.77,
-    "surplus": 20.02
+    "each": 35.55,
+    "surplus": 19.8
    }
   }
  },
@@ -78,16 +78,16 @@
   "height": 42.4,
   "cost": {
    "4": {
-    "each": 83.92,
-    "surplus": 33.03
+    "each": 83.81,
+    "surplus": 32.92
    },
    "10": {
-    "each": 65.69,
-    "surplus": 27.78
+    "each": 65.58,
+    "surplus": 27.67
    },
    "16": {
-    "each": 55.15,
-    "surplus": 26.47
+    "each": 55.04,
+    "surplus": 26.36
    }
   }
  },
@@ -101,16 +101,16 @@
   "height": 42.4,
   "cost": {
    "4": {
-    "each": 96.83,
-    "surplus": 42.47
+    "each": 96.72,
+    "surplus": 42.36
    },
    "10": {
-    "each": 76.61,
-    "surplus": 37.22
+    "each": 76.5,
+    "surplus": 37.11
    },
    "16": {
-    "each": 78.3,
-    "surplus": 35.9
+    "each": 78.19,
+    "surplus": 35.79
    }
   }
  },
@@ -124,16 +124,16 @@
   "height": 42.4,
   "cost": {
    "4": {
-    "each": 115.39,
-    "surplus": 48.92
+    "each": 115.28,
+    "surplus": 48.81
    },
    "10": {
-    "each": 91.48,
-    "surplus": 43.67
+    "each": 91.37,
+    "surplus": 43.56
    },
    "16": {
-    "each": 96.86,
-    "surplus": 42.36
+    "each": 96.75,
+    "surplus": 42.25
    }
   }
  },
@@ -193,16 +193,16 @@
   "height": 13.8,
   "cost": {
    "4": {
-    "each": 32.83,
-    "surplus": 20.33
+    "each": 37.2,
+    "surplus": 24.7
    },
    "10": {
-    "each": 18.22,
-    "surplus": 14.01
+    "each": 21.66,
+    "surplus": 17.45
    },
    "16": {
-    "each": 16.99,
-    "surplus": 12.43
+    "each": 20.19,
+    "surplus": 15.63
    }
   }
  },
@@ -256,7 +256,7 @@
   "title": "Proposed: guided Acme jack, 3\" pipe, 1-1/4\"-5 Acme, 6 x 1/2 base, swivel head",
   "tall": false,
   "braced": 10629,
-  "free2": 3560,
+  "free2": 3060,
   "turn": 3274,
   "weight": 25.5,
   "height": 19.8,
@@ -279,7 +279,7 @@
   "title": "Proposed: as M1 but with a fixed (welded) 5 x 1/2 head plate",
   "tall": false,
   "braced": 10629,
-  "free2": 5450,
+  "free2": 5090,
   "turn": 3274,
   "weight": 25.2,
   "height": 19.8,
@@ -301,8 +301,8 @@
  "M1-H": {
   "title": "Proposed: as M1-F with a 4 x 8 x 3/4 head plate laid along the beam",
   "tall": false,
-  "braced": 14933,
-  "free2": 5890,
+  "braced": 14809,
+  "free2": 5190,
   "turn": 3274,
   "weight": 28.5,
   "height": 20.0,
@@ -331,16 +331,16 @@
   "height": 17.4,
   "cost": {
    "4": {
-    "each": 100.91,
-    "surplus": 29.51
+    "each": 100.8,
+    "surplus": 29.4
    },
    "10": {
-    "each": 46.53,
-    "surplus": 24.26
+    "each": 46.42,
+    "surplus": 24.15
    },
    "16": {
-    "each": 44.04,
-    "surplus": 22.94
+    "each": 43.93,
+    "surplus": 22.83
    }
   }
  },
@@ -354,16 +354,16 @@
   "height": 18.9,
   "cost": {
    "4": {
-    "each": 71.54,
-    "surplus": 39.6
+    "each": 85.31,
+    "surplus": 53.37
    },
    "10": {
-    "each": 48.31,
-    "surplus": 32.46
+    "each": 57.72,
+    "surplus": 41.87
    },
    "16": {
-    "each": 42.86,
-    "surplus": 30.67
+    "each": 51.18,
+    "surplus": 38.99
    }
   }
  },
@@ -371,22 +371,114 @@
   "title": "Strength build: 2\" pipe, 1-1/2\"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head",
   "tall": false,
   "braced": 15329,
-  "free2": 8430,
+  "free2": 8250,
   "turn": 9395,
   "weight": 24.1,
   "height": 19.5,
   "cost": {
    "4": {
-    "each": 134.42,
-    "surplus": 71.04
+    "each": 158.0,
+    "surplus": 94.62
    },
    "10": {
-    "each": 90.48,
-    "surplus": 65.79
+    "each": 114.07,
+    "surplus": 89.37
    },
    "16": {
-    "each": 91.08,
-    "surplus": 64.47
+    "each": 114.67,
+    "surplus": 88.06
+   }
+  }
+ },
+ "X1": {
+  "title": "Low-clearance cost build: 1\"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head",
+  "tall": false,
+  "braced": 7109,
+  "free2": 4860,
+  "turn": 6230,
+  "weight": 6.9,
+  "height": 5.4,
+  "cost": {
+   "4": {
+    "each": 43.86,
+    "surplus": 36.77
+   },
+   "10": {
+    "each": 35.22,
+    "surplus": 30.96
+   },
+   "16": {
+    "each": 34.84,
+    "surplus": 28.67
+   }
+  }
+ },
+ "X2": {
+  "title": "Low-clearance strength build: 1-1/2\"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head",
+  "tall": false,
+  "braced": 14415,
+  "free2": 9090,
+  "turn": 9395,
+  "weight": 19.4,
+  "height": 6.5,
+  "cost": {
+   "4": {
+    "each": 147.5,
+    "surplus": 102.16
+   },
+   "10": {
+    "each": 116.32,
+    "surplus": 96.91
+   },
+   "16": {
+    "each": 112.84,
+    "surplus": 95.6
+   }
+  }
+ },
+ "J1": {
+  "title": "Joist jack, sized to the joist: 1-1/4\" pipe, 3/4\"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side",
+  "tall": false,
+  "braced": 5085,
+  "free2": 1640,
+  "turn": 3800,
+  "weight": 9.8,
+  "height": 18.0,
+  "cost": {
+   "4": {
+    "each": 56.52,
+    "surplus": 34.78
+   },
+   "10": {
+    "each": 37.66,
+    "surplus": 27.53
+   },
+   "16": {
+    "each": 35.6,
+    "surplus": 25.72
+   }
+  }
+ },
+ "J1-C": {
+  "title": "Joist jack from C1 stock: 2\" pipe, 1\"-8 all-thread, coupling nut, channel head for one 2x, lag hole each side",
+  "tall": false,
+  "braced": 5085,
+  "free2": 2650,
+  "turn": 6230,
+  "weight": 14.6,
+  "height": 18.9,
+  "cost": {
+   "4": {
+    "each": 90.8,
+    "surplus": 54.45
+   },
+   "10": {
+    "each": 60.91,
+    "surplus": 42.94
+   },
+   "16": {
+    "each": 54.04,
+    "surplus": 40.07
    }
   }
  },
@@ -400,23 +492,23 @@
   "height": 96.0,
   "cost": {
    "4": {
-    "each": 113.89,
-    "surplus": 65.62
+    "each": 127.77,
+    "surplus": 79.49
    },
    "10": {
-    "each": 84.98,
-    "surplus": 60.37
+    "each": 96.39,
+    "surplus": 71.78
    },
    "16": {
-    "each": 76.96,
-    "surplus": 59.05
+    "each": 87.76,
+    "surplus": 69.85
    }
   }
  },
  "TS": {
   "title": "Tall strength build: 2\" pipe telescoping in 2-1/2\" pipe, 5/8 pin, 1-1/4\"-5 Acme, 8 x 1/2 base",
   "tall": true,
-  "braced": 7159,
+  "braced": 7100,
   "free2": 0,
   "turn": 6548,
   "weight": 70.7,

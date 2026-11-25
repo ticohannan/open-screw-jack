@@ -11,8 +11,8 @@ Source: Everlast forum. Calculated, not tested. Units: inches and pounds.
 | Screw may be turned under | 1,108 lb |
 | Height at full extension | 13.8 in |
 | Weight | 3 lb |
-| Material cost each, batch of 4 / 10 / 16 | $33 / $18 / $17 (with surplus steel $20 / $14 / $12) |
-| Ranking among the short jacks | 15 of 17: safety 2.1, usability 6.3, cost 9.2 |
+| Material cost each, batch of 4 / 10 / 16 | $37 / $22 / $20 (with surplus steel $25 / $17 / $16) |
+| Ranking among the short jacks | 16 of 17: safety 2.1, usability 6.3, cost 9.0 |
 
 ## Where it is safe
 
@@ -67,8 +67,8 @@ CAD: [`D3-M.step`](../../cad/step/D3-M.step) with pad and beam, [`D3-M_jack_only
 4. **Screw:** weld the stop nut or collar on the bottom end of the screw, pass the screw up through the cap plate from below, then thread the jacking nut on from the top.
 5. **Head:** run the second nut flush with the top of the screw and weld it all round.
 6. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
-7. **Welds:** E6011 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Grind zinc plating off nuts and rod before welding and weld them outdoors.
-8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those.
+7. **Welds:** E6011 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in back from the joint and weld outdoors.
+8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
 9. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
 
 ### Body length for the space you have
@@ -82,11 +82,11 @@ Closed height = pipe length + 1.81 in of plates and nut. Cut the pipe to: clear 
 | flat bar 1/4 x 3 | 1 x 4 ft | 19.4 | listed | SSLP |
 | 3/4" Sch 40 pipe | 1 x 10.5 ft | 24.4 | estimate | by weight at the 2 to 3 in pipe price |
 | flat bar 1/4 x 2 | 1 x 4 ft | 11.5 | estimate | by weight at the 1/2 x 6 flat price, +15 % for a 4 ft cut |
-| 3/4"-10 UNC rod | 4 x 3 ft | 42.6 | estimate | MUTUAL |
-| hex nut 3/4"-10 UNC | 30 each | 24 | estimate | typical; no listing read |
+| 3/4"-10 UNC rod | 4 x 3 ft | 80 | excerpt | USCC |
+| hex nut 3/4"-10 UNC | 30 each | 21 | excerpt | ZORO-CN |
 | electrodes, cut-off wheels, paint, one large drill bit |  | 60.3 | estimate | see osj/cost.py |
 
-Total $182 for 10, or $18 each; 89 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md).
+Total $217 for 10, or $22 each; 44 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md); sellers, item numbers, wrench sizes and lubricant: [`docs/supplies.md`](../supplies.md).
 
 ## Analysis results
 

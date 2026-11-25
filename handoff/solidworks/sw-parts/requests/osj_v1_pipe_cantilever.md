@@ -2,7 +2,7 @@ Status: open
 Kind: analysis
 Study: osj_v1_pipe_cantilever
 Part: sw-parts:osj_v1_pipe rev 1
-Requested: 2026-11-24 by ticohannan
+Requested: 2026-11-25 by ticohannan
 Source: ticohannan/open-screw-jack:handoff/solidworks/sw-parts/requests/osj_v1_pipe_cantilever.md
 
 # osj_v1_pipe_cantilever
@@ -34,3 +34,4 @@ Units IPS as well as SI. Plots: displaced shape; first buckling mode where there
 
 ## Revisions
 - 2026-11-24: first version.
+- 2026-11-25: regenerated; expected values recomputed.

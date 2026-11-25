@@ -68,7 +68,7 @@ def _draw_parts(ax, j, ps, zlo, zhi, half_section=True):
         else:
             ax.add_patch(Rectangle((bb.xmin, z0), bb.xmax - bb.xmin, z1 - z0, fc=col, ec=INK, lw=0.7,
                                    hatch=hatch if p["kind"] != "pipe" else None, alpha=1.0))
-            if p["name"] in ("cap_plate", "guide_plate"):        # show the hole
+            if p["name"] in ("cap_plate", "guide_plate") or (j.recess and p["name"] == "head_plate"):        # show the hole
                 h = (j.screw.D + j.hole_clear) / 2
                 ax.add_patch(Rectangle((-h, z0), 2 * h, z1 - z0, fc=PAPER, ec=INK, lw=0.5))
 
@@ -81,8 +81,9 @@ def section(j, path, title=None):
     ps = sorted(ps, key=lambda p: order.get(p["kind"], 1))
     H = max(p["shape"].BoundingBox().zmax for p in ps)
     W = max(p["shape"].BoundingBox().xmax for p in ps)
+    Z0 = min(0.0, min(p["shape"].BoundingBox().zmin for p in ps))
     tall = H > 45
-    spans = [(0.0, 22.0), (H - 22.0, H)] if tall else [(0.0, H)]
+    spans = [(0.0, 22.0), (H - 22.0, H)] if tall else [(Z0, H)]
     fig, axs = plt.subplots(1, len(spans), figsize=(5.2 * len(spans) + 2.2, 8.4), squeeze=False)
     for ax, (zlo, zhi), lab in zip(axs[0], spans, ("foot", "head") if tall else ("",)):
         _draw_parts(ax, j, ps, zlo, zhi)
@@ -92,7 +93,7 @@ def section(j, path, title=None):
         seen = set()
         for p in ps:
             bb = p["shape"].BoundingBox()
-            if p["kind"] in ("nut", "pin") or p["name"] in ("guide_sleeve", "guide_plate", "stop_nut", "head_cup", "saddle_lug_b"):
+            if (p["kind"] in ("nut", "pin") and not j.recess) or p["name"] in ("jacking_nut_2", "guide_sleeve", "guide_plate", "stop_nut", "head_cup", "saddle_lug_b"):
                 continue
             if bb.zmax < zlo or bb.zmin > zhi:
                 continue
@@ -113,7 +114,11 @@ def section(j, path, title=None):
             zhead = min(p["shape"].BoundingBox().zmin for p in ps if p["name"] in ("head_plate", "head_nut", "head_cup")) if j.top[0] != "nut" else H - j.nut_h
             if zhead - ztop_nut > 0.3:
                 _vdim(ax, xr, ztop_nut, zhead, f"{frac(zhead - ztop_nut)} screw exposed, max", side=1)
-        if not tall:
+        if j.recess:
+            _vdim(ax, xr + 2.6, 0, j.collapsed, f"{frac(j.collapsed)} screw down", side=1)
+            _vdim(ax, xr + 3.6, 0, H, f"{frac(H)} at full travel ({frac(j.travel)} lift)", side=1)
+            _vdim(ax, xr + 2.6, Z0, 0, f"{frac(-Z0)} below", side=1)
+        elif not tall:
             _vdim(ax, xr + 1.2, 0, H, f"{H:.1f} overall at full extension", side=1)
         # widths
         for nm, above in (("base_plate", False), ("head_plate", True), ("top_cap_plate", True), ("cap_plate", None)):
@@ -139,12 +144,17 @@ def section(j, path, title=None):
                 spots.append(("guide sleeve", gp.OD / 2, zc))
             if j.guide_plate:
                 spots.append(("guide plate", j.guide_plate[0] / 2, zc - j.guide_len + j.guide_plate[1]))
+        elif j.recess:
+            spots.append(("jacking nut to base plate", j.af / 2, j.base[1]))
+            spots.append(("jacking nut to base plate", j.af / 2, 0.0))
         else:
             spots.append(("screw to base plate", j.screw.D / 2, j.base[1]))
         zh = next((p["shape"].BoundingBox().zmin for p in ps if p["name"] == "head_plate"), None)
         if j.key == "D4":
             spots = []
-        if not j.post and j.top[0] != "nut" and zh is not None:
+        if j.recess and zh is not None:
+            spots.append(("wrench nut to the screw", j.screw.D / 2, zh - j.wrench_h))
+        elif not j.post and j.top[0] != "nut" and zh is not None:
             spots.append(("head plate to the screw" if j.top[0] != "swivel" else "cup", j.screw.D / 2 if j.top[0] != "swivel" else 0.95, zh))
         wl = welds(j)
         k = 0
@@ -156,7 +166,7 @@ def section(j, path, title=None):
             ax.annotate(f"{leg} fillet\nall round", xy=(x, z), xytext=(W + 0.7, z + (0.9 if k % 2 == 0 else -1.3)), fontsize=6.8, color="#a11",
                         arrowprops=dict(arrowstyle="-|>", color="#a11", lw=0.6), va="center")
             k += 1
-        ax.set_xlim(-W - 2.4, W + 4.2); ax.set_ylim(zlo - 1.4, zhi + 1.4)
+        ax.set_xlim(-W - 2.4, W + (5.6 if j.recess else 4.2)); ax.set_ylim(zlo - 1.4, zhi + 1.4)
         ax.set_aspect("equal"); ax.axis("off")
         if lab:
             ax.set_title(f"{lab} detail" + (f" (post or pipe continues; overall {H / 12:.0f} ft)" if lab == "foot" else ""), fontsize=9, loc="left")
@@ -174,8 +184,13 @@ def plate_specs(j):
         return out
     bb, bt = j.base
     e = bb / 2 - lag.get("base_edge", 0.75)
-    out.append(dict(name="base plate", w=bb, l=bb, t=bt, holes=[(sx * e, sy * e, 0.4375) for sx in (1, -1) for sy in (1, -1)] if lag.get("base_n") else [],
-                    note="pipe or screw welded on the centre"))
+    if j.recess:
+        from .designs import plate_hole_d
+        out.append(dict(name="base plate", w=bb, l=bb, t=bt, holes=[(0, 0, plate_hole_d(j))],
+                        note="hole saw, annular cutter, or torch and grind;\nthe nut is welded in it, standing 1/4 above the top face"))
+    else:
+        out.append(dict(name="base plate", w=bb, l=bb, t=bt, holes=[(sx * e, sy * e, 0.4375) for sx in (1, -1) for sy in (1, -1)] if lag.get("base_n") else [],
+                        note="pipe or screw welded on the centre"))
     if j.body:
         cb, ct = j.cap
         out.append(dict(name="cap plate", w=cb, l=cb, t=ct, holes=[(0, 0, hole)], note="drill, do not torch, the centre hole"))
@@ -193,8 +208,11 @@ def plate_specs(j):
         kind, tb, tt = j.top
         w, L = (4.0, tb) if j.key == "M1-H" else (tb, j.head_len or tb)
         holes = [(0, L / 2 - 0.75, 0.4375), (0, -(L / 2 - 0.75), 0.4375)] if (lag.get("head_n") and j.head_len) else []
+        if j.recess:
+            holes = [(0, 0, hole)]
         out.append(dict(name="head plate", w=w, l=L, t=tt, holes=holes,
-                        note="screw end welded on the centre" if kind != "swivel" else "cup welded on the centre of the underside"))
+                        note="loose: not welded. It sits on the wrench nut" if j.recess else
+                        ("screw end welded on the centre" if kind != "swivel" else "cup welded on the centre of the underside")))
         if j.lugs:
             lh, lt, gap = j.lugs
             out.append(dict(name="saddle lug (2 off)", w=lh, l=L, t=lt, holes=[(0, 0, 0.3125)], note=f"welded on edge, {frac(gap)} clear between the pair"))

@@ -79,9 +79,9 @@
     "study": "buck",
     "quantity": "blf",
     "mode": 1,
-    "value": 80.1,
+    "value": 74.4,
     "tol_pct": 10,
-    "closed_form": "CalculiX C3D10 solid model 80.1 kip; stepped beam model 88.3 kip (results/tables/fea_whole_jack_buckling.csv)"
+    "closed_form": "CalculiX C3D10 solid model 74.4 kip; stepped beam model 84.2 kip (results/tables/fea_whole_jack_buckling.csv)"
    }
   ]
  }

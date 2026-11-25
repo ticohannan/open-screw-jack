@@ -1,0 +1,52 @@
+{
+ "volume_mm3": 379511.9313,
+ "area_mm2": 90224.9099,
+ "bbox_mm": [
+  -50.8,
+  -76.2,
+  0.0,
+  50.8,
+  76.2,
+  317.5
+ ],
+ "size_mm": [
+  101.6,
+  152.4,
+  317.5
+ ],
+ "faces": 20,
+ "edges": 48,
+ "valid": true,
+ "steps": [
+  {
+   "id": "collar",
+   "op": "extrude",
+   "volume_mm3": 7239.5831
+  },
+  {
+   "id": "rod",
+   "op": "extrude",
+   "volume_mm3": 134334.4866
+  },
+  {
+   "id": "thr",
+   "op": "thread",
+   "volume_mm3": 134334.4866
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "volume_mm3": 281818.0626
+  },
+  {
+   "id": "lugs",
+   "op": "extrude",
+   "volume_mm3": 380140.4466
+  },
+  {
+   "id": "lug_holes",
+   "op": "cut",
+   "volume_mm3": 379511.9313
+  }
+ ]
+}

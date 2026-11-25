@@ -119,3 +119,20 @@ def spreader_capacity(size, flat, n_joists, spacing_in, head_len=6.0):
     worst = max(r["bending"], r["shear"], r["bearing_under_joist"], r["bearing_on_head"])
     which = max(("bending", "shear", "bearing_under_joist", "bearing_on_head"), key=lambda k: r[k])
     return 1000.0 / worst, which
+
+
+def joist_prop(size, spacing_in, span_ft, psf, sag_in=0.0, E=1.4e6):
+    """Force (lb) on one jack under the middle of a simply supported joist: 5/8 of the load on the joist brings it
+    back to level, plus 48 E I / L^3 for every inch it is pushed past that (taking out a set sag).  Returns (level, per_inch, total)."""
+    b, d = DRESSED[size]
+    L = span_ft * 12.0
+    w = psf * spacing_in / 12.0 / 12.0                 # lb per inch of joist
+    level = 0.625 * w * L
+    per_in = 48 * E * (b * d**3 / 12) / L**3
+    return level, per_in, level + per_in * sag_in
+
+
+def joist_stress_at_prop(size, span_ft, P):
+    """Bending stress (psi) in a joist from a point force P at midspan acting alone (pushing a set sag out)."""
+    b, d = DRESSED[size]
+    return P * span_ft * 12.0 / 4 / (b * d**2 / 6)

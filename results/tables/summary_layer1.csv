@@ -9,10 +9,14 @@ D3-A,"Threaded-rod jack as first built: 3"" pipe, 1-1/4""-7 rod, 4 x 1/4 plates"
 D3-B,"Threaded-rod jack with the wider base added: 6 x 3/8 base, 4 x 3/8 head plate",22.4,8650.0,top: bearing on wood (side grain),12180.0,"cap plate: bending under the nut (yield line, simply supported edge)",20340.0,3570.0
 D3-M,"Mini threaded-rod jack: 3/4"" pipe, 3/4""-10 rod",13.8,830.0,top: bearing on wood (side grain),4470.0,"body pipe: column, sway mode (K=2.1 on full height)",7460.0,1110.0
 D4,"Light-duty site-built jack: 3/8""-16 hanger bolt in a 4x4 post",5.9,720.0,top: bearing on wood (side grain),1230.0,screw: yield/buckling (K=2.0),2050.0,270.0
-D5,"Commercial benchmark: 1-1/4"" Acme post jack on a 4x4 Southern Pine post (6 ft shore)",71.8,6400.0,base: bearing on wood block (side grain),9900.0,"timber post: NDS column (Ke=1.0, CD=1.0)",24750.0,3270.0
-M1,"Proposed: guided Acme jack, 3"" pipe, 1-1/4""-5 Acme, 6 x 1/2 base, swivel head",19.8,10630.0,top: bearing on wood (side grain),16570.0,screw: yield/buckling (K=2.0),27660.0,3270.0
-M1-F,Proposed: as M1 but with a fixed (welded) 5 x 1/2 head plate,19.8,10630.0,top: bearing on wood (side grain),16570.0,screw: yield/buckling (K=2.0),27660.0,3270.0
-M1-H,Proposed: as M1-F with a 4 x 8 x 3/4 head plate laid along the beam,20.0,14930.0,top: bearing on wood (side grain),16570.0,screw: yield/buckling (K=2.0),27660.0,3270.0
+D5,"Commercial benchmark: 1-1/4"" Acme post jack on a 4x4 Southern Pine post (6 ft shore)",71.8,6400.0,base: bearing on wood block (side grain),9900.0,"timber post: NDS column (Ke=1.0, CD=1.0)",23630.0,3270.0
+M1,"Proposed: guided Acme jack, 3"" pipe, 1-1/4""-5 Acme, 6 x 1/2 base, swivel head",19.8,10630.0,top: bearing on wood (side grain),14810.0,screw: yield/buckling (K=2.0),24730.0,3270.0
+M1-F,Proposed: as M1 but with a fixed (welded) 5 x 1/2 head plate,19.8,10630.0,top: bearing on wood (side grain),14810.0,screw: yield/buckling (K=2.0),24730.0,3270.0
+M1-H,Proposed: as M1-F with a 4 x 8 x 3/4 head plate laid along the beam,20.0,14810.0,screw: yield/buckling (K=2.0),14810.0,screw: yield/buckling (K=2.0),24730.0,3270.0
 M2,"Proposed retrofit of an existing D1 jack: add a 6 x 1/2 base and a welded 4 x 1/2 head plate, hold-only",17.4,8650.0,top: bearing on wood (side grain),11310.0,screw: yield/buckling (K=2.0),18890.0,1980.0
 C1,"Cost build: 2"" pipe, 1""-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head",18.9,8800.0,top: bearing on wood (side grain),10390.0,screw: yield/buckling (K=2.0),17350.0,6230.0
 S1,"Strength build: 2"" pipe, 1-1/2""-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head",19.5,15330.0,top: bearing on wood (side grain),17060.0,"weld: pipe to plates (fillet all round, no end bearing assumed)",30640.0,9400.0
+X1,"Low-clearance cost build: 1""-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head",5.4,7110.0,base plate: first yield round the nut (uniform pad pressure),7110.0,base plate: first yield round the nut (uniform pad pressure),7110.0,6230.0
+X2,"Low-clearance strength build: 1-1/2""-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head",6.5,14410.0,base plate: first yield round the nut (uniform pad pressure),14410.0,base plate: first yield round the nut (uniform pad pressure),14410.0,9400.0
+J1,"Joist jack, sized to the joist: 1-1/4"" pipe, 3/4""-10 all-thread, coupling nut, channel head for one 2x, lag hole each side",18.0,5080.0,top: bearing on wood (side grain),5260.0,screw: yield/buckling (K=2.0),8790.0,3800.0
+J1-C,"Joist jack from C1 stock: 2"" pipe, 1""-8 all-thread, coupling nut, channel head for one 2x, lag hole each side",18.9,5080.0,top: bearing on wood (side grain),10390.0,screw: yield/buckling (K=2.0),17350.0,6230.0

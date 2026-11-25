@@ -59,7 +59,11 @@ def parts(j: Jack, site: Site = None, context=True):
     site = site or Site()
     if context:
         if not site.below:
-            add("context_wood_pad", block(12, 12, 1.5), "ctx", "Southern Pine", "2x12 pad (context only)"); z += 1.5
+            pad = block(12, 12, 1.5)
+            if j.recess:
+                from .designs import pad_hole_d
+                pad = drilled(pad, [(0, 0)], pad_hole_d(j))
+            add("context_wood_pad", pad, "ctx", "Southern Pine", "2x12 pad (context only)"); z += 1.5
         for i, b in enumerate(site.below):
             add(f"context_block_{i}", block(b["w"], b["d"], b["t"]), "ctx", "Southern Pine", "cribbing block (context only)"); z += b["t"]
     th, D = j.screw, j.screw.D
@@ -78,8 +82,28 @@ def parts(j: Jack, site: Site = None, context=True):
     if lag.get("base_n"):
         e = bb / 2 - lag["base_edge"]
         bp = drilled(bp, [(e, e), (-e, e), (e, -e), (-e, -e)], 0.4375)
-    add("base_plate", bp, "plate", "A36", f"{bb:g} x {bb:g} x {bt:g} plate" + (", four 7/16 holes" if lag.get("base_n") else "")); z += bt
-    if j.body:
+    if j.recess:
+        from .designs import plate_hole_d, RECESS_PROUD
+        from .cutlist import nut_kind, rod_length
+        bp = drilled(bp, [(0, 0)], plate_hole_d(j))
+        add("base_plate", bp, "plate", "A36", f"{bb:g} x {bb:g} x {bt:g} plate, {plate_hole_d(j):g} hole in the centre"); z += bt
+        ztop_nut = z + RECESS_PROUD
+        if nut_kind(j) == "double":
+            add("jacking_nut", hexnut(D, j.af, j.nut_h / 2), "nut", "steel", f"{th.label} hex nut, upper of two, welded through the base plate", zloc=ztop_nut - j.nut_h / 2)
+            add("jacking_nut_2", hexnut(D, j.af, j.nut_h / 2), "nut", "steel", f"{th.label} hex nut, lower of two, welded to the upper", zloc=ztop_nut - j.nut_h)
+        else:
+            add("jacking_nut", hexnut(D, j.af, j.nut_h), "nut", "steel", f"{th.label} coupling nut, {j.nut_h:g} long, welded through the base plate", zloc=ztop_nut - j.nut_h)
+        Lr = rod_length(j)
+        zs0 = ztop_nut - j.nut_h                      # drawn at full travel: screw tail flush with the bottom of the nut
+        add("jack_screw", rod(D, Lr), "screw", j.screw_mat, f"{th.label} rod x {Lr:.2f} long", zloc=zs0)
+        zw = zs0 + Lr - 0.25 - j.wrench_h
+        add("wrench_nut", hexnut(D, j.head_af or j.af, j.wrench_h), "nut", "steel", f"{th.label} hex nut welded on the screw (wrench {j.head_af or j.af:g} in)", zloc=zw)
+        z = zw + j.wrench_h
+    else:
+        add("base_plate", bp, "plate", "A36", f"{bb:g} x {bb:g} x {bt:g} plate" + (", four 7/16 holes" if lag.get("base_n") else "")); z += bt
+    if j.recess:
+        pass
+    elif j.body:
         body = j.body
         add("body_pipe", tube(body.OD, body.ID, j.body_len), "pipe", "A53-B", f"{body.label} x {j.body_len:g} long")
         z += j.body_len
@@ -127,7 +151,7 @@ def parts(j: Jack, site: Site = None, context=True):
             add("stop_nut", hexnut(D, j.af, 0.5 * D), "nut", "steel", "stop nut welded to the bottom of the screw (over-travel stop)",
                 zloc=ztop - Lr)
         z = ztop
-    else:   # post jack: screw stands on the base plate, nut carries the post socket
+    elif j.post:   # post jack: screw stands on the base plate, nut carries the post socket
         Lr = j.ext + j.nut_h + 6.0
         add("jack_screw", rod(D, Lr), "screw", j.screw_mat, f"{th.label} rod x {Lr:.1f}, welded to base plate")
         z += j.ext
@@ -154,7 +178,7 @@ def parts(j: Jack, site: Site = None, context=True):
         if kind == "nut":
             add("head_nut", hexnut(D, j.af, j.nut_h), "nut", "steel", f"{th.label} nut welded flush with the screw end", zloc=z - j.nut_h)
         else:
-            if kind == "swivel":
+            if kind == "swivel" and not j.recess:
                 add("head_cup", tube(1.900, 1.610, 1.0), "pipe", "A53-B", '1-1/2" Sch 40 x 1 long cup welded under the head plate', zloc=z - 1.0)
             b2 = 4.0 if j.key == "M1-H" else j.head_len
             hp = plate(tb, tt, b2=b2)
@@ -162,16 +186,22 @@ def parts(j: Jack, site: Site = None, context=True):
                 hp = hp.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 90)
             if lag.get("head_n") and j.head_len:
                 hp = drilled(hp, [(0, j.head_len / 2 - 0.75), (0, -(j.head_len / 2 - 0.75))], 0.4375)
+            if j.recess:
+                hp = drilled(hp, [(0, 0)], D + j.hole_clear)
             add("head_plate", hp, "plate", "A36", f"{tb:g} x {(b2 or tb):g} x {tt:g} head plate" +
-                (" (loose on the screw, held by the cup)" if kind == "swivel" else " welded to the screw"))
+                (" (loose: sits on the wrench nut, screw end in its hole)" if j.recess else
+                 (" (loose on the screw, held by the cup)" if kind == "swivel" else " welded to the screw")))
             z += tt
             if j.lugs:
                 lh, lt, gap = j.lugs
                 for sgn, nm in ((1, "saddle_lug_a"), (-1, "saddle_lug_b")):
-                    lug = cq.Workplane("XY").box(lt, j.head_len or tb, lh, centered=(True, True, False)).translate((sgn * (gap + lt) / 2, 0, 0)).val()
+                    lug = cq.Workplane("XY").box(lt, j.head_len or tb, lh, centered=(True, True, False)).translate((sgn * (gap + lt) / 2, 0, 0))
+                    lug = lug.cut(cq.Workplane("YZ").workplane(offset=-10).center(0, lh / 2).circle(0.15625).extrude(20)).val()
                     add(nm, lug, "plate", "A36", f"{lt:g} x {lh:g} flat on edge, {(j.head_len or tb):g} long")
     if context:
         bm = site.beam
+        if j.lugs and bm["w"] > j.lugs[2]:
+            bm = dict(bm, w=1.5, t=7.25)           # a channel head holds one 2x joist on edge
         add("context_beam", cq.Workplane("XY").box(bm["w"], 24, bm["t"], centered=(True, True, False)).val(), "ctx", "Southern Pine",
             "member being lifted (context only)")
     return P

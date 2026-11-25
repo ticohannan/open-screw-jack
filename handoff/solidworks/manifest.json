@@ -47,6 +47,42 @@
     "osj_ts_nut",
     "osj_ts_screw"
    ]
+  },
+  {
+   "design": "X1",
+   "assembly": "osj_x1_asm",
+   "parts": [
+    "osj_x1_base",
+    "osj_x1_screw",
+    "osj_x1_head"
+   ]
+  },
+  {
+   "design": "X2",
+   "assembly": "osj_x2_asm",
+   "parts": [
+    "osj_x2_base",
+    "osj_x2_screw",
+    "osj_x2_head"
+   ]
+  },
+  {
+   "design": "J1",
+   "assembly": "osj_j1_asm",
+   "parts": [
+    "osj_j1_body",
+    "osj_j1_nut",
+    "osj_j1_screw"
+   ]
+  },
+  {
+   "design": "J1-C",
+   "assembly": "osj_j1c_asm",
+   "parts": [
+    "osj_j1c_body",
+    "osj_j1c_nut",
+    "osj_j1c_screw"
+   ]
   }
  ],
  "studies": [
@@ -57,6 +93,8 @@
   "osj_m1f_fused_buckling",
   "osj_c1_fused_buckling",
   "osj_s1_fused_buckling",
-  "osj_c1_cap_plate"
+  "osj_c1_cap_plate",
+  "osj_x1_base_plate",
+  "osj_x2_base_plate"
  ]
 }

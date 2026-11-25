@@ -1,0 +1,32 @@
+{
+ "volume_mm3": 407301.6152,
+ "area_mm2": 74327.5846,
+ "bbox_mm": [
+  -76.2,
+  -76.2,
+  0.0,
+  76.2,
+  76.2,
+  76.2
+ ],
+ "size_mm": [
+  152.4,
+  152.4,
+  76.2
+ ],
+ "faces": 21,
+ "edges": 51,
+ "valid": true,
+ "steps": [
+  {
+   "id": "nut",
+   "op": "extrude",
+   "volume_mm3": 152359.2487
+  },
+  {
+   "id": "plate",
+   "op": "extrude",
+   "volume_mm3": 407301.6152
+  }
+ ]
+}

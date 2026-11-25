@@ -88,7 +88,7 @@
     "study": "static",
     "quantity": "von_mises_mpa",
     "at": "plate",
-    "value": 14.46,
+    "value": 16.38,
     "tol_pct": 20,
     "closed_form": "CalculiX 99.5th-percentile von Mises in the plate per kip (results/tables/fea_cap_plate.csv); the reference model has a 3 in pipe stub, so expect the same stress within the tolerance, not the same deflection"
    }

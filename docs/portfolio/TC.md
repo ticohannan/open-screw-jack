@@ -11,7 +11,7 @@ Source: this study. Calculated, not tested. Units: inches and pounds.
 | Screw may be turned under | 6,230 lb |
 | Height at full extension | 96.0 in (builds from about 5 to 9 ft) |
 | Weight | 47 lb |
-| Material cost each, batch of 4 / 10 / 16 | $114 / $85 / $77 (with surplus steel $66 / $60 / $59) |
+| Material cost each, batch of 4 / 10 / 16 | $128 / $96 / $88 (with surplus steel $79 / $72 / $70) |
 
 ## Where it is safe
 
@@ -70,8 +70,8 @@ CAD: [`TC.step`](../../cad/step/TC.step) with pad and beam, [`TC_jack_only.step`
 4. **Socket:** weld four 1/4 x 4 flats into a box 3-5/8 in square inside, weld the box to the socket plate, and set it on the jacking nut over the screw.
 5. **Top cap:** weld four 1/4 x 4 x 4 flats into the same size box under the 4 x 8 cap plate; fix it to the post top with one screw through each strap.
 6. **Post:** cut the post to length (overall height less the foot), square both ends, and stand it in the socket over the screw.
-7. **Welds:** E7018 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Grind zinc plating off nuts and rod before welding and weld them outdoors.
-8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those.
+7. **Welds:** E7018 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in back from the joint and weld outdoors.
+8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
 9. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
 
 ### What to buy for 10
@@ -79,15 +79,15 @@ CAD: [`TC.step`](../../cad/step/TC.step) with pad and beam, [`TC_jack_only.step`
 | item | buy | cost, $ | status | source |
 |---|---|---|---|---|
 | flat bar 3/8 x 6 | 1 x 10 ft | 111.22 | listed | SSLP |
-| 1"-8 UNC rod | 5 x 3 ft | 94.7 | excerpt | MUTUAL |
+| 1"-8 UNC rod | 5 x 3 ft | 164.95 | excerpt | BOLTDEPOT |
 | flat bar 3/8 x 4 | 3 x 4 ft | 125.25 | listed | SSLP |
 | flat bar 1/4 x 4 | 9 x 4 ft | 171.00 | listed | SSLP |
 | 4x4 treated Southern Pine | 10 x 8 ft | 107.80 | excerpt | HD |
-| coupling nut 1"-8 UNC | 10 each | 70 | estimate | typical; no listing read |
+| coupling nut 1"-8 UNC | 10 each | 113.90 | excerpt | ZORO-CN |
 | lag 3/8 x 4 | 60 each | 65.4 | excerpt | HILLMAN |
 | electrodes, cut-off wheels, paint, one large drill bit |  | 104.40 | estimate | see osj/cost.py |
 
-Total $850 for 10, or $85 each; 21 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md).
+Total $964 for 10, or $96 each; 11 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md); sellers, item numbers, wrench sizes and lubricant: [`docs/supplies.md`](../supplies.md).
 
 ## Analysis results
 
@@ -120,12 +120,12 @@ Total $850 for 10, or $85 each; 21 % of that is estimated prices. Sources: [`doc
 
 | friction | load, lb | torque, ft-lb | pull on an 18 in wrench, lb | holds without creeping back |
 |---|---|---|---|---|
-| 0.15 | 2,000 | 32.7 | 21.8 | yes |
-| 0.15 | 3,000 | 49.1 | 32.7 | yes |
-| 0.15 | 6,000 | 98.2 | 65.4 | yes |
-| 0.3 | 2,000 | 62.3 | 41.6 | yes |
-| 0.3 | 3,000 | 93.5 | 62.3 | yes |
-| 0.3 | 6,000 | 187 | 125 | yes |
+| 0.15 | 2,000 | 31.9 | 21.3 | yes |
+| 0.15 | 3,000 | 47.9 | 31.9 | yes |
+| 0.15 | 6,000 | 95.8 | 63.9 | yes |
+| 0.3 | 2,000 | 60.8 | 40.5 | yes |
+| 0.3 | 3,000 | 91.1 | 60.8 | yes |
+| 0.3 | 6,000 | 182 | 122 | yes |
 
 **Reading.** Thread wear, not strength, limits turning under load to 6,230 lb. That covers a leading pier. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.
 

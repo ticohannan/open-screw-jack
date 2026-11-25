@@ -6,18 +6,18 @@ Source: this study. Calculated, not tested. Units: inches and pounds.
 
 | | |
 |---|---|
-| Allowable, plumb with the house braced | **14,933 lb** (top: bearing on wood) |
-| Free-standing at 1, 2, 3, 5 degrees of lean | 8,130 / **5,890** / 4,490 / 2,950 lb |
+| Allowable, plumb with the house braced | **14,809 lb** (screw: yield/buckling) |
+| Free-standing at 1, 2, 3, 5 degrees of lean | 7,340 / **5,190** / 3,900 / 2,550 lb |
 | Screw may be turned under | 3,274 lb |
 | Height at full extension | 20.0 in |
 | Weight | 28 lb |
 | Material cost each, batch of 4 / 10 / 16 | $183 / $95 / $92 (with surplus steel $61 / $50 / $50) |
-| Ranking among the short jacks | 7 of 17: safety 10.0, usability 6.1, cost 0.6 |
+| Ranking among the short jacks | 7 of 17: safety 10.0, usability 6.1, cost 1.9 |
 
 ## Where it is safe
 
 - Holding perimeter and bearing-wall piers.
-- Free-standing holds to about 6 kip where a couple of degrees of lean cannot be ruled out.
+- Free-standing holds to about 5 kip where a couple of degrees of lean cannot be ruled out.
 
 ## Where it is not
 
@@ -71,8 +71,8 @@ CAD: [`M1-H.step`](../../cad/step/M1-H.step) with pad and beam, [`M1-H_jack_only
 5. **Screw:** weld the stop nut or collar on the bottom end of the screw, pass the screw up through the cap plate from below and the guide, then thread the jacking nut on from the top.
 6. **Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round. Keep spatter off the threads with a wet rag or anti-spatter.
 7. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
-8. **Welds:** E7018 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Grind zinc plating off nuts and rod before welding and weld them outdoors.
-9. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those.
+8. **Welds:** E7018 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in back from the joint and weld outdoors.
+9. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
 10. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
 
 ### Body length for the space you have
@@ -93,7 +93,7 @@ Closed height = pipe length + 3.00 in of plates and nut. Cut the pipe to: clear 
 | stop collar | 10 each | 5 | estimate | a cut ring of scrap pipe or a flat washer |
 | electrodes, cut-off wheels, paint, one large drill bit |  | 74.1 | estimate | see osj/cost.py |
 
-Total $949 for 10, or $95 each; 28 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md).
+Total $949 for 10, or $95 each; 28 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md); sellers, item numbers, wrench sizes and lubricant: [`docs/supplies.md`](../supplies.md).
 
 ## Analysis results
 
@@ -104,8 +104,8 @@ Total $949 for 10, or $95 each; 28 % of that is estimated prices. Sources: [`doc
 | failure mode | expected onset, lb | safety factor | allowable, lb |
 |---|---|---|---|
 | threads: turning under load | 3,274 | 1 | 3,274 |
+| screw: yield/buckling | 24,732 | 1.67 | 14,809 |
 | top: bearing on wood | 24,938 | - | 14,933 |
-| screw: yield/buckling | 27,665 | 1.67 | 16,566 |
 | base: bearing on wood block | 33,968 | - | 20,340 |
 | cap plate: bending under the nut | 36,158 | 1.67 | 21,651 |
 | weld: pipe to plates | 61,219 | 2 | 30,610 |
@@ -115,7 +115,7 @@ Total $949 for 10, or $95 each; 28 % of that is estimated prices. Sources: [`doc
 | cap plate: punching shear around the nut | 67,858 | 1.5 | 45,239 |
 | nut seat: bearing on cap plate | 115,903 | 2 | 57,951 |
 
-**Reading.** Top: bearing on wood sets the allowable at 14,933 lb; the next limit is screw: yield/buckling at 16,566 lb. Wood crushing is a slow, visible failure: the plate sinks into the beam before anything breaks.
+**Reading.** Screw: yield/buckling sets the allowable at 14,809 lb; the next limit is top: bearing on wood at 14,933 lb. This is a steel limit: it gives less warning than wood crushing.
 
 ### 2. Lean and racking (OpenSeesPy stack model, checked against a closed-form rocking estimate)
 
@@ -123,34 +123,34 @@ Total $949 for 10, or $95 each; 28 % of that is estimated prices. Sources: [`doc
 |---|---|---|---|
 | 1,000 | 12.8 | - | 20.4 |
 | 2,000 | 12.4 | - | 19.4 |
-| 3,000 | 10.7 | 1.12 | 18.6 |
-| 4,000 | 8.92 | 0.51 | 17.8 |
-| 6,000 | 6.25 | 0.31 | 16.1 |
-| 8,000 | 4.53 | 0.26 | 14.4 |
+| 3,000 | 9.85 | 0.66 | 18.5 |
+| 4,000 | 8.23 | 0.41 | 17.6 |
+| 6,000 | 5.33 | 0.26 | 15.8 |
+| 8,000 | 3.82 | 0.2 | 14 |
 
 Free-standing allowable (tip-over load / 2.5, capped by the plumb allowable), lb:
 
 | 0.5 deg | 1 deg | 2 deg | 3 deg | 4 deg | 5 deg | 7.5 deg | 10 deg |
 |---|---|---|---|---|---|---|---|
-| 9,260 | 8,130 | 5,890 | 4,490 | 3,590 | 2,950 | 2,030 | 1,360 |
+| 8,690 | 7,340 | 5,190 | 3,900 | 3,090 | 2,550 | 1,770 | 1,180 |
 
-**Reading.** Under 3,000 lb it tips at 10.7 degrees of lean if nothing else holds the house. The screw yields in bending well before that, so a racked jack should be re-plumbed, not forced. At 2 degrees it is allowed 5,890 lb standing alone, against 14,933 lb braced.
+**Reading.** Under 3,000 lb it tips at 9.8 degrees of lean if nothing else holds the house. The screw yields in bending well before that, so a racked jack should be re-plumbed, not forced. At 2 degrees it is allowed 5,190 lb standing alone, against 14,809 lb braced.
 
 Sideways force the leaning jack returns to the house (positive) or needs from it (negative), % of the vertical load:
 
 | P_lb | H/P % at 1 deg | H/P % at 2 deg | H/P % at 3 deg | H/P % at 5 deg |
 |---|---|---|---|---|
-| 3,000 | 18.6 | 17.6 | 16 | 12.6 |
-| 6,000 | 16.1 | 15.3 | 13.7 | 10.3 |
+| 3,000 | 18.5 | 17.6 | 16 | 12.6 |
+| 6,000 | 15.7 | 14.7 | 13.1 | 9.6 |
 
 ### 3. Bearing against 4x and 2x lumber (NDS, Southern Pine No.2, dry)
 
 | against | allowable, lb | governed by |
 |---|---|---|
-| 4x beam (3.5 in wide) | 14,933 | top: bearing on wood |
+| 4x beam (3.5 in wide) | 14,809 | screw: yield/buckling |
 | 2x joist or rafter on edge (1.5 in wide) | 6,400 | top: bearing on wood |
 | doubled 2x on edge (3 in wide) | 12,800 | top: bearing on wood |
-| 2x4 wall plate, flat (3.5 in wide) | 14,933 | top: bearing on wood |
+| 2x4 wall plate, flat (3.5 in wide) | 14,809 | screw: yield/buckling |
 
 **Reading.** Against a single 2x on edge the allowable is 6,400 lb, enough for a 3,040 lb pier. For joists use the 8 in saddle head (6,780 lb on a single 2x) or a 4x6 spreader on edge under two or three joists (`docs/mcilhenny.md`).
 
@@ -173,8 +173,8 @@ No solid model was run for this design. The cap-plate and whole-jack models were
 
 ## Against the McIlhenny house demands
 
-- Braced allowable 14,933 lb against 6,080 lb (a pier with both neighbours unloaded): meets it.
-- Free-standing allowable at 2 degrees 5,890 lb against 3,040 lb (one pier while lifting): meets it.
+- Braced allowable 14,809 lb against 6,080 lb (a pier with both neighbours unloaded): meets it.
+- Free-standing allowable at 2 degrees 5,190 lb against 3,040 lb (one pier while lifting): meets it.
 - Turning limit 3,274 lb against 4,560 lb (leading the lift): short of it; lift with a bottle jack and use this jack to hold.
 
 ## Notes

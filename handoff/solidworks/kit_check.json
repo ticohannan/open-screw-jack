@@ -3,7 +3,7 @@
  "parts": {
   "osj_c1_body": {
    "ok": true,
-   "volume_mm3": 402776.4439,
+   "volume_mm3": 402685.3949,
    "bbox_mm": [
     -50.8,
     -50.8,
@@ -16,13 +16,13 @@
     "base": 98322.384,
     "pipe": 309618.3545,
     "cap": 402492.4,
-    "nut_pad": 402776.4439
+    "nut_pad": 402685.3949
    },
    "notes": []
   },
   "osj_c1_fused": {
    "ok": true,
-   "volume_mm3": 622801.6055,
+   "volume_mm3": 610082.0602,
    "bbox_mm": [
     -50.8,
     -50.8,
@@ -35,26 +35,26 @@
     "base": 98322.384,
     "pipe": 309618.3545,
     "cap": 407940.7385,
-    "nut": 487576.1527,
-    "screw": 515253.4543,
-    "stub": 524479.2215,
-    "head": 622801.6055
+    "nut": 474856.6074,
+    "screw": 502533.909,
+    "stub": 511759.6762,
+    "head": 610082.0602
    },
    "notes": []
   },
   "osj_c1_nut": {
    "ok": true,
-   "volume_mm3": 51857.5198,
+   "volume_mm3": 37832.2141,
    "bbox_mm": [
-    -21.997,
-    -19.05,
+    -20.164,
+    -17.4625,
     0.0,
-    21.997,
-    19.05,
+    20.164,
+    17.4625,
     69.85
    ],
    "steps": {
-    "hex": 51857.5198
+    "hex": 37832.2141
    },
    "notes": []
   },
@@ -144,6 +144,118 @@
    },
    "notes": []
   },
+  "osj_j1_body": {
+   "ok": true,
+   "volume_mm3": 231844.3549,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    318.0
+   ],
+   "steps": {
+    "base": 65548.256,
+    "pipe": 197011.363,
+    "cap": 231758.2461,
+    "nut_pad": 231844.3549
+   },
+   "notes": []
+  },
+  "osj_j1_nut": {
+   "ok": true,
+   "volume_mm3": 15298.2459,
+   "bbox_mm": [
+    -14.6647,
+    -12.7,
+    0.0,
+    14.6647,
+    12.7,
+    57.15
+   ],
+   "steps": {
+    "hex": 15298.2459
+   },
+   "notes": []
+  },
+  "osj_j1_screw": {
+   "ok": true,
+   "volume_mm3": 267850.2922,
+   "bbox_mm": [
+    -50.8,
+    -76.2,
+    0.0,
+    50.8,
+    76.2,
+    298.45
+   ],
+   "steps": {
+    "collar": 4867.8957,
+    "rod": 71834.0394,
+    "thr": 71834.0394,
+    "head": 170156.4234,
+    "lugs": 268478.8074,
+    "lug_holes": 267850.2922
+   },
+   "notes": []
+  },
+  "osj_j1c_body": {
+   "ok": true,
+   "volume_mm3": 402685.3949,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    324.35
+   ],
+   "steps": {
+    "base": 98322.384,
+    "pipe": 309618.3545,
+    "cap": 402492.4,
+    "nut_pad": 402685.3949
+   },
+   "notes": []
+  },
+  "osj_j1c_nut": {
+   "ok": true,
+   "volume_mm3": 37832.2141,
+   "bbox_mm": [
+    -20.164,
+    -17.4625,
+    0.0,
+    20.164,
+    17.4625,
+    69.85
+   ],
+   "steps": {
+    "hex": 37832.2141
+   },
+   "notes": []
+  },
+  "osj_j1c_screw": {
+   "ok": true,
+   "volume_mm3": 379511.9313,
+   "bbox_mm": [
+    -50.8,
+    -76.2,
+    0.0,
+    50.8,
+    76.2,
+    317.5
+   ],
+   "steps": {
+    "collar": 7239.5831,
+    "rod": 134334.4866,
+    "thr": 134334.4866,
+    "head": 281818.0626,
+    "lugs": 380140.4466,
+    "lug_holes": 379511.9313
+   },
+   "notes": []
+  },
   "osj_m1f_body": {
    "ok": true,
    "volume_mm3": 960826.6967,
@@ -166,7 +278,7 @@
   },
   "osj_m1f_fused": {
    "ok": true,
-   "volume_mm3": 1253438.2305,
+   "volume_mm3": 1245371.0155,
    "bbox_mm": [
     -76.2,
     -76.2,
@@ -180,9 +292,9 @@
     "pipe": 733191.5603,
     "cap": 899110.5833,
     "nut": 963462.4331,
-    "screw": 1034410.3476,
-    "stub": 1048599.9305,
-    "head": 1253438.2305
+    "screw": 1027687.6685,
+    "stub": 1040532.7155,
+    "head": 1245371.0155
    },
    "notes": []
   },
@@ -242,7 +354,7 @@
   },
   "osj_s1_fused": {
    "ok": true,
-   "volume_mm3": 1025719.0906,
+   "volume_mm3": 1018917.2716,
    "bbox_mm": [
     -76.2,
     -76.2,
@@ -256,9 +368,9 @@
     "pipe": 432521.3345,
     "cap": 530843.7185,
     "nut": 748634.5103,
-    "screw": 808964.3695,
-    "stub": 829074.3226,
-    "head": 1025719.0906
+    "screw": 803863.0053,
+    "stub": 822272.5036,
+    "head": 1018917.2716
    },
    "notes": []
   },
@@ -336,17 +448,17 @@
   },
   "osj_tc_nut": {
    "ok": true,
-   "volume_mm3": 51857.5198,
+   "volume_mm3": 37832.2141,
    "bbox_mm": [
-    -21.997,
-    -19.05,
+    -20.164,
+    -17.4625,
     0.0,
-    21.997,
-    19.05,
+    20.164,
+    17.4625,
     69.85
    ],
    "steps": {
-    "hex": 51857.5198
+    "hex": 37832.2141
    },
    "notes": []
   },
@@ -473,6 +585,106 @@
     "pipe": 633887.9115
    },
    "notes": []
+  },
+  "osj_x1_base": {
+   "ok": true,
+   "volume_mm3": 126092.9657,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    69.85
+   ],
+   "steps": {
+    "nut": 37832.2141,
+    "plate": 126092.9657
+   },
+   "notes": []
+  },
+  "osj_x1_head": {
+   "ok": true,
+   "volume_mm3": 142035.2375,
+   "bbox_mm": [
+    -50.8,
+    -76.2,
+    0.0,
+    50.8,
+    76.2,
+    9.525
+   ],
+   "steps": {
+    "head": 142035.2375
+   },
+   "notes": []
+  },
+  "osj_x1_screw": {
+   "ok": true,
+   "volume_mm3": 111597.1443,
+   "bbox_mm": [
+    -21.997,
+    -19.05,
+    0.0,
+    21.997,
+    19.05,
+    187.325
+   ],
+   "steps": {
+    "rod": 94918.9785,
+    "wrench_nut": 111597.1443
+   },
+   "notes": []
+  },
+  "osj_x2_base": {
+   "ok": true,
+   "volume_mm3": 407301.6152,
+   "bbox_mm": [
+    -76.2,
+    -76.2,
+    0.0,
+    76.2,
+    76.2,
+    76.2
+   ],
+   "steps": {
+    "nut": 152359.2487,
+    "plate": 407301.6152
+   },
+   "notes": []
+  },
+  "osj_x2_head": {
+   "ok": true,
+   "volume_mm3": 369722.5909,
+   "bbox_mm": [
+    -50.8,
+    -101.6,
+    0.0,
+    50.8,
+    101.6,
+    19.05
+   ],
+   "steps": {
+    "head": 369722.5909
+   },
+   "notes": []
+  },
+  "osj_x2_screw": {
+   "ok": true,
+   "volume_mm3": 315543.1006,
+   "bbox_mm": [
+    -34.8287,
+    -30.1625,
+    0.0,
+    34.8287,
+    30.1625,
+    209.55
+   ],
+   "steps": {
+    "rod": 238906.2426,
+    "wrench_nut": 315543.1006
+   },
+   "notes": []
   }
  },
  "assemblies": {
@@ -505,8 +717,8 @@
        ]
       },
       "volumes": {
-       "body": 402776.444,
-       "nut": 51857.52,
+       "body": 402685.395,
+       "nut": 37832.214,
        "screw": 279970.627
       },
       "interference": {
@@ -541,9 +753,169 @@
        ]
       },
       "volumes": {
-       "body": 402776.444,
-       "nut": 51857.52,
+       "body": 402685.395,
+       "nut": 37832.214,
        "screw": 279970.627
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "osj_j1_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Extended": {
+      "params": {
+       "SEAT": 318.0,
+       "NUT_H": 57.15,
+       "ROD": 241.3,
+       "EXT": 76.2
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        318.0
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        210.05
+       ]
+      },
+      "volumes": {
+       "body": 231844.355,
+       "nut": 15298.246,
+       "screw": 267850.292
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Retracted": {
+      "params": {
+       "SEAT": 318.0,
+       "NUT_H": 57.15,
+       "ROD": 241.3,
+       "EXT": 12.7
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        318.0
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        146.55
+       ]
+      },
+      "volumes": {
+       "body": 231844.355,
+       "nut": 15298.246,
+       "screw": 267850.292
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "osj_j1c_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Extended": {
+      "params": {
+       "SEAT": 324.35,
+       "NUT_H": 69.85,
+       "ROD": 257.175,
+       "EXT": 76.2
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        324.35
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        213.225
+       ]
+      },
+      "volumes": {
+       "body": 402685.395,
+       "nut": 37832.214,
+       "screw": 379511.931
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Retracted": {
+      "params": {
+       "SEAT": 324.35,
+       "NUT_H": 69.85,
+       "ROD": 257.175,
+       "EXT": 12.7
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        324.35
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        149.725
+       ]
+      },
+      "volumes": {
+       "body": 402685.395,
+       "nut": 37832.214,
+       "screw": 379511.931
       },
       "interference": {
        "ok": true,
@@ -758,7 +1130,7 @@
       },
       "volumes": {
        "foot": 371974.932,
-       "nut": 51857.52,
+       "nut": 37832.214,
        "socket": 489989.481,
        "post": 17769580.352,
        "cap": 442569.74
@@ -808,7 +1180,7 @@
       },
       "volumes": {
        "foot": 371974.932,
-       "nut": 51857.52,
+       "nut": 37832.214,
        "socket": 489989.481,
        "post": 17769580.352,
        "cap": 442569.74
@@ -975,6 +1347,170 @@
     },
     "ok": true
    }
+  },
+  "osj_x1_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Raised": {
+      "params": {
+       "NUT_H": 69.85,
+       "ROD": 187.325,
+       "SPIGOT": 6.35,
+       "WR_H": 22.225,
+       "LIFT": 88.9
+      },
+      "offsets": {
+       "base": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "head": [
+        0.0,
+        0.0,
+        180.975
+       ]
+      },
+      "volumes": {
+       "base": 126092.966,
+       "screw": 111597.144,
+       "head": 142035.237
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Collapsed": {
+      "params": {
+       "NUT_H": 69.85,
+       "ROD": 187.325,
+       "SPIGOT": 6.35,
+       "WR_H": 22.225,
+       "LIFT": 0.0
+      },
+      "offsets": {
+       "base": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        -88.9
+       ],
+       "head": [
+        0.0,
+        0.0,
+        92.075
+       ]
+      },
+      "volumes": {
+       "base": 126092.966,
+       "screw": 111597.144,
+       "head": 142035.237
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "osj_x2_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Raised": {
+      "params": {
+       "NUT_H": 76.2,
+       "ROD": 209.55,
+       "SPIGOT": 6.35,
+       "WR_H": 38.1,
+       "LIFT": 88.9
+      },
+      "offsets": {
+       "base": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        -0.0
+       ],
+       "head": [
+        0.0,
+        0.0,
+        203.2
+       ]
+      },
+      "volumes": {
+       "base": 407301.615,
+       "screw": 315543.101,
+       "head": 369722.591
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Collapsed": {
+      "params": {
+       "NUT_H": 76.2,
+       "ROD": 209.55,
+       "SPIGOT": 6.35,
+       "WR_H": 38.1,
+       "LIFT": 0.0
+      },
+      "offsets": {
+       "base": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        -88.9
+       ],
+       "head": [
+        0.0,
+        0.0,
+        114.3
+       ]
+      },
+      "volumes": {
+       "base": 407301.615,
+       "screw": 315543.101,
+       "head": 369722.591
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
   }
  },
  "studies": {
@@ -1025,6 +1561,18 @@
    "studies": [
     "{'id': 'static', 'type': 'static', 'load_case': 'side'}",
     "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  },
+  "osj_x1_base_plate": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'pad'}"
+   ]
+  },
+  "osj_x2_base_plate": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'pad'}"
    ]
   }
  }

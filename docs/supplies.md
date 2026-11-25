@@ -1,0 +1,264 @@
+# Supplies: where to buy, wrenches, lubricant
+
+Made by `analysis/16_supplies.py` from the cut lists, `osj/cost.py` and `osj/supplies.py`. Listings were read on 2026-11-24 and 2026-11-25.
+Sellers are proposals from what was found online; a Houston fastener counter may stock the same parts. Tags are in `docs/bibliography.md`, sections 7 and 9.
+
+## Summary
+
+- **Buy threaded rod and every welded nut in plain (black) finish.** The 1 in rod priced in the first cost table was zinc-plated; that was wrong for a welded part and is corrected here. Plain 1"-8 x 3 ft rod is Bolt Depot product 23615, $37.91, or $89.13 for three.
+- **Nothing here is hot-dip galvanized.** Zinc-plated parts appear only where they are not welded: lag screws, and the loose coupling nut on J1.
+- **Lubricant: a moly EP grease, about $5 a cartridge.** SAE 30 engine oil works and is in the sourced friction range; it takes about 1.4 times the torque of grease by this estimate and has to be re-applied, because it runs off a vertical thread.
+- **Wrenches:** 1-3/8 in for C1, J1-C and TC; 1-1/2 in for X1; 2-3/8 in for S1 and X2; 1 in or 1-1/8 in for J1 (coupling nuts differ).
+- **Acme parts are mail-order** and the maker's page does not state the steel grade or finish. Ask before welding them.
+
+## Is the all-thread galvanized?
+
+No, but the answer needed checking. What was priced before was Mutual Screw's zinc-plated 1"-8 rod ($18.94 each in a 3-pack). Zinc-plated is electroplated, not hot-dip galvanized, but it should not be welded either: zinc boils out of the joint, leaves a porous weld, and the fume causes metal fume fever [AWS-ZN]*.
+
+| part | what to buy | why |
+|---|---|---|
+| 1"-8 and 3/4"-10 threaded rod | plain finish, low carbon (A307 / Grade A) | head plates, stop nuts and wrench nuts are welded to it |
+| nuts welded to the rod or to a plate | plain finish, Grade 2 or Grade A | low carbon welds without preheat; Grade 5, Grade 8 and 2H nuts are medium carbon or heat treated |
+| coupling nut on C1, J1, J1-C, TC | either finish | it is loose on the cap plate, never welded |
+| coupling nut on X1 | plain, Grade A | it is welded through the base plate |
+| Acme rod and nuts | as the maker supplies; ask the grade | S1 and TS tack them; X2 welds them structurally |
+| lag screws | zinc-plated is fine | not welded |
+| pipe | black (not galvanized) | wire-brush the mill varnish at the joint |
+
+If a plated part must be welded, grind the plating off to bright steel 1 in back from the joint, weld outdoors or with extraction, and stay out of the plume.
+Cost effect of the correction: C1 rises about $6 a jack at ten.
+
+## Shopping lists, 10 jacks
+
+Quantities buy whole sticks; leftovers are in `docs/cost.md`. "excerpt" prices came from a search-result excerpt of the seller's page; "estimate" has no listing behind it.
+
+### C1: Cost build: 2" pipe, 1"-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head
+
+For 10 jacks: $577 ($58 each); 11 % of that is estimated prices. Welded bought parts: rod (head plate and stop nut), stop nut. The coupling nut is loose.
+
+| item | buy for 10 | cost, $ | price status | proposed source | item number or description | finish and welding | also |
+|---|---|---|---|---|---|---|---|
+| flat bar 3/8 x 4 | 2 x 10 ft | 152.30 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 2" Sch 40 pipe | 1 x 10.5 ft | 81.89 | listed | [Steel Supply, L.P.](https://www.steelsupplylp.com/sku/183107) | SKU 183107, BP2.00 S/40 x 10.5 ft | black A53 ERW, plain ends: weldable (wire-brush the mill varnish) | - |
+| 1"-8 UNC rod | 4 x 3 ft | 127.04 | excerpt | [Bolt Depot](https://boltdepot.com/Product-Details?product=23615) | product 23615, 1"-8 x 3 ft, steel PLAIN finish | plain low-carbon: weldable. Do not buy 23670 (zinc) | - |
+| coupling nut 1"-8 UNC | 10 each | 113.90 | excerpt | [Zoro](https://www.zoro.com/huyett-coupling-nut-1-8-steel-grade-a-plain-2-34-in-lg-1375-in-hex-wd-nutp00-1000-2750a56p/i/G013330634/) | G013330634 (Huyett NUTP00-1000-2750A56P), Grade A, PLAIN, 2-3/4 long, 1-3/8 across flats | sold in 2s. Plain is needed only where the nut is welded (X1) | [US Cargo Control](https://www.uscargocontrol.com/products/1-x-2-3-4-conquest-a563-coupler-nut): SKU ACN1-234, A563, plain ($9.49) |
+| hex nut 1"-8 UNC | 10 each | 13.90 | excerpt | [US Cargo Control](https://www.uscargocontrol.com/products/1-8-conquest-grade-2-hex-nut-plain-finish) | SKU HNG2-100, Grade 2, PLAIN, 1-1/2 wrench | welded to the screw: buy plain | - |
+| lag 3/8 x 4 | 20 each | 21.80 | excerpt | [Walmart (Hillman)](https://www.walmart.com/ip/The-Hillman-Group-3-8-Zinc-Plated-Steel-Hex-Lag-Screw/125350505) | 3/8 x 4 hex lag, zinc, 50-pack | not welded | - |
+| electrodes, cut-off wheels, paint, one large drill bit | - | 66.32 | estimate | [Zoro](https://www.zoro.com/hyw-products-e7018-18in-premium-arc-stick-electrodes-14in-welding-rod-10-pound-box-47018180/i/G216305316/) | G216305316, E7018 1/8 in, 10 lb | keep dry; E71T-11 flux core is the wire-feed equivalent | - |
+
+### S1: Strength build: 2" pipe, 1-1/2"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head
+
+For 10 jacks: $1,141 ($114 each); 18 % of that is estimated prices. Welded bought parts: rod (head plate and stop collar); the two Acme nuts are tack-welded to each other.
+
+| item | buy for 10 | cost, $ | price status | proposed source | item number or description | finish and welding | also |
+|---|---|---|---|---|---|---|---|
+| flat bar 3/8 x 6 | 1 x 10 ft | 111.22 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 2" Sch 40 pipe | 1 x 10.5 ft | 81.89 | listed | [Steel Supply, L.P.](https://www.steelsupplylp.com/sku/183107) | SKU 183107, BP2.00 S/40 x 10.5 ft | black A53 ERW, plain ends: weldable (wire-brush the mill varnish) | - |
+| flat bar 3/8 x 4 | 1 x 4 ft | 41.75 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 1-1/2"-4 Acme rod | 8.6 ft cut to length | 192.89 | listed | [Roton Products (mail order)](https://www.roton.com/family/acme-right-screws-and-nuts-7059287/) | part 59287, 1-1/2 - 4 Acme steel lead screw, per foot | finish and grade not stated on the page: ask before welding | - |
+| flat bar 3/4 x 4 | 2 x 4 ft | 138.08 | estimate | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| heavy hex nut 1-1/2"-4 Acme | 20 each | 437.20 | listed | [Roton Products](https://www.roton.com/family/acme-right-screws-and-nuts-7059287/) | part 89426, steel hex nut, 2-3/8 across flats, 1-1/2 long | grade not stated: ask before welding; static rating 54,000 lb | - |
+| stop collar | 10 each | 5.00 | estimate | shop scrap | a 1/4 in ring cut from pipe, or a flat washer | welded: bare steel | - |
+| lag 3/8 x 4 | 60 each | 65.40 | excerpt | [Walmart (Hillman)](https://www.walmart.com/ip/The-Hillman-Group-3-8-Zinc-Plated-Steel-Hex-Lag-Screw/125350505) | 3/8 x 4 hex lag, zinc, 50-pack | not welded | - |
+| electrodes, cut-off wheels, paint, one large drill bit | - | 67.26 | estimate | [Zoro](https://www.zoro.com/hyw-products-e7018-18in-premium-arc-stick-electrodes-14in-welding-rod-10-pound-box-47018180/i/G216305316/) | G216305316, E7018 1/8 in, 10 lb | keep dry; E71T-11 flux core is the wire-feed equivalent | - |
+
+### X1: Low-clearance cost build: 1"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head
+
+For 10 jacks: $352 ($35 each); 17 % of that is estimated prices. Welded bought parts: rod, coupling nut (structural weld to the base plate), wrench nut.
+
+| item | buy for 10 | cost, $ | price status | proposed source | item number or description | finish and welding | also |
+|---|---|---|---|---|---|---|---|
+| flat bar 3/8 x 4 | 1 x 10 ft | 76.15 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 1"-8 UNC rod | 3 x 3 ft | 89.13 | excerpt | [Bolt Depot](https://boltdepot.com/Product-Details?product=23615) | product 23615, 1"-8 x 3 ft, steel PLAIN finish | plain low-carbon: weldable. Do not buy 23670 (zinc) | - |
+| coupling nut 1"-8 UNC | 10 each | 113.90 | excerpt | [Zoro](https://www.zoro.com/huyett-coupling-nut-1-8-steel-grade-a-plain-2-34-in-lg-1375-in-hex-wd-nutp00-1000-2750a56p/i/G013330634/) | G013330634 (Huyett NUTP00-1000-2750A56P), Grade A, PLAIN, 2-3/4 long, 1-3/8 across flats | sold in 2s. Plain is needed only where the nut is welded (X1) | [US Cargo Control](https://www.uscargocontrol.com/products/1-x-2-3-4-conquest-a563-coupler-nut): SKU ACN1-234, A563, plain ($9.49) |
+| hex nut 1"-8 UNC | 10 each | 13.90 | excerpt | [US Cargo Control](https://www.uscargocontrol.com/products/1-8-conquest-grade-2-hex-nut-plain-finish) | SKU HNG2-100, Grade 2, PLAIN, 1-1/2 wrench | welded to the screw: buy plain | - |
+| electrodes, cut-off wheels, paint, one large drill bit | - | 59.15 | estimate | [Zoro](https://www.zoro.com/hyw-products-e7018-18in-premium-arc-stick-electrodes-14in-welding-rod-10-pound-box-47018180/i/G216305316/) | G216305316, E7018 1/8 in, 10 lb | keep dry; E71T-11 flux core is the wire-feed equivalent | - |
+
+### X2: Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head
+
+For 10 jacks: $1,163 ($116 each); 18 % of that is estimated prices. Welded bought parts: rod, both Acme nuts (structural weld), wrench nut.
+
+| item | buy for 10 | cost, $ | price status | proposed source | item number or description | finish and welding | also |
+|---|---|---|---|---|---|---|---|
+| flat bar 1/2 x 6 | 1 x 10 ft | 149.84 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 1-1/2"-4 Acme rod | 6.9 ft cut to length | 153.38 | listed | [Roton Products (mail order)](https://www.roton.com/family/acme-right-screws-and-nuts-7059287/) | part 59287, 1-1/2 - 4 Acme steel lead screw, per foot | finish and grade not stated on the page: ask before welding | - |
+| flat bar 3/4 x 4 | 2 x 4 ft | 138.08 | estimate | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| heavy hex nut 1-1/2"-4 Acme | 30 each | 655.80 | listed | [Roton Products](https://www.roton.com/family/acme-right-screws-and-nuts-7059287/) | part 89426, steel hex nut, 2-3/8 across flats, 1-1/2 long | grade not stated: ask before welding; static rating 54,000 lb | - |
+| electrodes, cut-off wheels, paint, one large drill bit | - | 66.12 | estimate | [Zoro](https://www.zoro.com/hyw-products-e7018-18in-premium-arc-stick-electrodes-14in-welding-rod-10-pound-box-47018180/i/G216305316/) | G216305316, E7018 1/8 in, 10 lb | keep dry; E71T-11 flux core is the wire-feed equivalent | - |
+
+### J1: Joist jack, sized to the joist: 1-1/4" pipe, 3/4"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side
+
+For 10 jacks: $377 ($38 each); 44 % of that is estimated prices. Welded bought parts: rod (head plate and stop nut), stop nut. The coupling nut is loose.
+
+| item | buy for 10 | cost, $ | price status | proposed source | item number or description | finish and welding | also |
+|---|---|---|---|---|---|---|---|
+| flat bar 1/4 x 4 | 3 x 4 ft | 57.00 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 1-1/4" Sch 40 pipe | 1 x 10.5 ft | 48.97 | estimate | [Steel Supply, L.P.](https://steelsupplylp.com/sku/183120) | SKU 183120, 1-1/4 S/40 x 10.5 ft | black A53; price not read, estimated by weight | [The Home Depot](https://www.homedepot.com/p/PLUMBFLEX-1-1-4-in-x-48-in-Black-Steel-Pipe-1148PBL/307789987): Model 1148PBL, 1-1/4 in x 48 in black pipe ($30.10; threaded ends, cut them off) |
+| flat bar 1/4 x 3 | 1 x 4 ft | 19.42 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 3/4"-10 UNC rod | 4 x 3 ft | 79.96 | excerpt | [US Cargo Control](https://www.uscargocontrol.com/products/3-4-10-x-36-a307-threaded-rod-plain-finish) | SKU TRA-3436, 3/4-10 x 3 ft A307, plain | plain: weldable | [Zoro](https://www.zoro.com/huyett-threaded-rod-34-10-plain-finish-tc-0750-36/i/G400417931): G400417931 (Huyett TC-0750-36), plain ($28.95) |
+| flat bar 1/4 x 2 | 3 x 4 ft | 34.53 | estimate | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| coupling nut 3/4"-10 UNC | 10 each | 45.80 | excerpt | [Zoro](https://zoro.com/zoro-select-coupling-nut-34-10-steel-grade-2-zinc-plated-2-14-in-lg-1-18-in-hex-wd-2-pk-250468bg/i/G2643155) | G2643155 (250468BG), Grade 2, zinc, 2-1/4 long, 1-1/8 across flats, 2-pack | not welded on J1, so zinc is acceptable | - |
+| hex nut 3/4"-10 UNC | 10 each | 7.00 | excerpt | [US Cargo Control](https://www.uscargocontrol.com/products/3-4-10-conquest-grade-2-hex-nut-plain-finish) | SKU HNG2-34, Grade 2, PLAIN, 1-1/8 wrench | welded to the screw: buy plain; price not read | - |
+| lag 1/4 x 1-1/2 | 20 each | 1.80 | excerpt | [Zoro](https://www.zoro.com/zoro-select-lag-screw-14-in-1-12-in-steel-zinc-plated-hex-external-hex-drive-100-pk-u082800250150/i/G0584385) | G0584385, zinc, 100-pack | not welded | - |
+| shim set | 10 each | 5.00 | estimate | shop scrap | sheet metal, hardboard, plywood strips |  | - |
+| electrodes, cut-off wheels, paint, one large drill bit | - | 77.10 | estimate | [Zoro](https://www.zoro.com/hyw-products-e7018-18in-premium-arc-stick-electrodes-14in-welding-rod-10-pound-box-47018180/i/G216305316/) | G216305316, E7018 1/8 in, 10 lb | keep dry; E71T-11 flux core is the wire-feed equivalent | - |
+
+### J1-C: Joist jack from C1 stock: 2" pipe, 1"-8 all-thread, coupling nut, channel head for one 2x, lag hole each side
+
+For 10 jacks: $609 ($61 each); 19 % of that is estimated prices. Welded bought parts: rod (head plate and stop nut), stop nut. The coupling nut is loose.
+
+| item | buy for 10 | cost, $ | price status | proposed source | item number or description | finish and welding | also |
+|---|---|---|---|---|---|---|---|
+| flat bar 3/8 x 4 | 2 x 10 ft | 152.30 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 2" Sch 40 pipe | 1 x 10.5 ft | 81.89 | listed | [Steel Supply, L.P.](https://www.steelsupplylp.com/sku/183107) | SKU 183107, BP2.00 S/40 x 10.5 ft | black A53 ERW, plain ends: weldable (wire-brush the mill varnish) | - |
+| 1"-8 UNC rod | 4 x 3 ft | 127.04 | excerpt | [Bolt Depot](https://boltdepot.com/Product-Details?product=23615) | product 23615, 1"-8 x 3 ft, steel PLAIN finish | plain low-carbon: weldable. Do not buy 23670 (zinc) | - |
+| flat bar 1/4 x 2 | 3 x 4 ft | 34.53 | estimate | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| coupling nut 1"-8 UNC | 10 each | 113.90 | excerpt | [Zoro](https://www.zoro.com/huyett-coupling-nut-1-8-steel-grade-a-plain-2-34-in-lg-1375-in-hex-wd-nutp00-1000-2750a56p/i/G013330634/) | G013330634 (Huyett NUTP00-1000-2750A56P), Grade A, PLAIN, 2-3/4 long, 1-3/8 across flats | sold in 2s. Plain is needed only where the nut is welded (X1) | [US Cargo Control](https://www.uscargocontrol.com/products/1-x-2-3-4-conquest-a563-coupler-nut): SKU ACN1-234, A563, plain ($9.49) |
+| hex nut 1"-8 UNC | 10 each | 13.90 | excerpt | [US Cargo Control](https://www.uscargocontrol.com/products/1-8-conquest-grade-2-hex-nut-plain-finish) | SKU HNG2-100, Grade 2, PLAIN, 1-1/2 wrench | welded to the screw: buy plain | - |
+| lag 1/4 x 1-1/2 | 20 each | 1.80 | excerpt | [Zoro](https://www.zoro.com/zoro-select-lag-screw-14-in-1-12-in-steel-zinc-plated-hex-external-hex-drive-100-pk-u082800250150/i/G0584385) | G0584385, zinc, 100-pack | not welded | - |
+| shim set | 10 each | 5.00 | estimate | shop scrap | sheet metal, hardboard, plywood strips |  | - |
+| electrodes, cut-off wheels, paint, one large drill bit | - | 78.71 | estimate | [Zoro](https://www.zoro.com/hyw-products-e7018-18in-premium-arc-stick-electrodes-14in-welding-rod-10-pound-box-47018180/i/G216305316/) | G216305316, E7018 1/8 in, 10 lb | keep dry; E71T-11 flux core is the wire-feed equivalent | - |
+
+### TC: Tall cost build: 4x4 treated post on a 1"-8 screw foot, 6 x 3/8 base, lagged cap
+
+For 10 jacks: $964 ($96 each); 11 % of that is estimated prices. Welded bought parts: rod (to the base plate). The coupling nut is loose.
+
+| item | buy for 10 | cost, $ | price status | proposed source | item number or description | finish and welding | also |
+|---|---|---|---|---|---|---|---|
+| flat bar 3/8 x 6 | 1 x 10 ft | 111.22 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 1"-8 UNC rod | 5 x 3 ft | 164.95 | excerpt | [Bolt Depot](https://boltdepot.com/Product-Details?product=23615) | product 23615, 1"-8 x 3 ft, steel PLAIN finish | plain low-carbon: weldable. Do not buy 23670 (zinc) | - |
+| flat bar 3/8 x 4 | 3 x 4 ft | 125.25 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| flat bar 1/4 x 4 | 9 x 4 ft | 171.00 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 4x4 treated Southern Pine | 10 x 8 ft | 107.80 | excerpt | [The Home Depot](https://homedepot.com/p/Unbranded-4-in-x-4-in-x-8-ft-2-Pine-Pressure-Treated-Lumber-256276/100066791) | pressure-treated No.2, 8 ft | pick the straightest; let it dry before trusting dry values | - |
+| coupling nut 1"-8 UNC | 10 each | 113.90 | excerpt | [Zoro](https://www.zoro.com/huyett-coupling-nut-1-8-steel-grade-a-plain-2-34-in-lg-1375-in-hex-wd-nutp00-1000-2750a56p/i/G013330634/) | G013330634 (Huyett NUTP00-1000-2750A56P), Grade A, PLAIN, 2-3/4 long, 1-3/8 across flats | sold in 2s. Plain is needed only where the nut is welded (X1) | [US Cargo Control](https://www.uscargocontrol.com/products/1-x-2-3-4-conquest-a563-coupler-nut): SKU ACN1-234, A563, plain ($9.49) |
+| lag 3/8 x 4 | 60 each | 65.40 | excerpt | [Walmart (Hillman)](https://www.walmart.com/ip/The-Hillman-Group-3-8-Zinc-Plated-Steel-Hex-Lag-Screw/125350505) | 3/8 x 4 hex lag, zinc, 50-pack | not welded | - |
+| electrodes, cut-off wheels, paint, one large drill bit | - | 104.40 | estimate | [Zoro](https://www.zoro.com/hyw-products-e7018-18in-premium-arc-stick-electrodes-14in-welding-rod-10-pound-box-47018180/i/G216305316/) | G216305316, E7018 1/8 in, 10 lb | keep dry; E71T-11 flux core is the wire-feed equivalent | - |
+
+### TS: Tall strength build: 2" pipe telescoping in 2-1/2" pipe, 5/8 pin, 1-1/4"-5 Acme, 8 x 1/2 base
+
+For 10 jacks: $2,006 ($201 each); 6 % of that is estimated prices. Welded bought parts: rod (head plate and stop collar); the two Acme nuts are tack-welded to each other.
+
+| item | buy for 10 | cost, $ | price status | proposed source | item number or description | finish and welding | also |
+|---|---|---|---|---|---|---|---|
+| flat bar 1/2 x 8 | 1 x 10 ft | 198.10 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 2-1/2" Sch 40 pipe | 5 x 10.5 ft | 608.90 | listed | [Steel Supply, L.P.](https://www.steelsupplylp.com/sku/183099) | SKU 183099 | black A53 | - |
+| 2" Sch 40 pipe | 5 x 10.5 ft | 409.45 | listed | [Steel Supply, L.P.](https://www.steelsupplylp.com/sku/183107) | SKU 183107, BP2.00 S/40 x 10.5 ft | black A53 ERW, plain ends: weldable (wire-brush the mill varnish) | - |
+| flat bar 1/2 x 4 | 2 x 10 ft | 191.54 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 1-1/4" Sch 80 pipe | 1 x 21 ft | 136.50 | listed | [Steel Supply, L.P.](https://steelsupplylp.com/sku/100241) | SKU 100241, 21 ft | black | - |
+| 1-1/4"-5 Acme rod | 10.8 ft cut to length | 203.99 | listed | [Roton Products (mail order)](https://roton.com/family/acme-right-screws-and-nuts-7059474) | part 59474, per foot | finish and grade not stated: ask | - |
+| bolt 5/8 x 5 Gr 5 | 10 each | 35.00 | estimate | any fastener counter | 5/8-11 x 5 hex bolt, Grade 5 | no listing read | - |
+| heavy hex nut 1-1/4"-5 Acme | 24 each | 76.56 | excerpt | [Zoro](https://www.zoro.com/zmg-fasteners-plus-1-14-5-acme-heavy-hex-nut-right-hd-med-carb-steel-plain-zmg58141/i/G222604021/) | G222604021 (ZMG58141), medium carbon, plain, sold in 12s | medium carbon: light tack welds only, with care | - |
+| stop collar | 10 each | 5.00 | estimate | shop scrap | a 1/4 in ring cut from pipe, or a flat washer | welded: bare steel | - |
+| lag 3/8 x 4 | 60 each | 65.40 | excerpt | [Walmart (Hillman)](https://www.walmart.com/ip/The-Hillman-Group-3-8-Zinc-Plated-Steel-Hex-Lag-Screw/125350505) | 3/8 x 4 hex lag, zinc, 50-pack | not welded | - |
+| electrodes, cut-off wheels, paint, one large drill bit | - | 75.93 | estimate | [Zoro](https://www.zoro.com/hyw-products-e7018-18in-premium-arc-stick-electrodes-14in-welding-rod-10-pound-box-47018180/i/G216305316/) | G216305316, E7018 1/8 in, 10 lb | keep dry; E71T-11 flux core is the wire-feed equivalent | - |
+
+Lists for other quantities: `python -c "from osj import designs as dz, cost; print(cost.batch_cost(dz.BY_KEY['C1'], 4))"`.
+
+## Wrenches
+
+| design | what you turn | across flats, in | to lift | size from |
+|---|---|---|---|---|
+| C1 | 1"-8 coupling nut | 1-3/8 | the nut, on the cap plate | two sellers' listings [ZORO-CN], [USCC] |
+| S1 | 1-1/2"-4 Acme hex nuts (pair) | 2-3/8 | the nut, on the cap plate | maker's page [ROTON-150] |
+| X1 | 1"-8 hex nut welded on the screw | 1-1/2 | the screw, under the loose head plate | seller's listing [USCC] |
+| X2 | 1-1/2"-4 Acme hex nut welded on the screw | 2-3/8 | the screw, under the loose head plate | maker's page [ROTON-150] |
+| J1 | 3/4"-10 coupling nut | 1 | the nut, on the cap plate | listings show 1 in (plain Grade A) and 1-1/8 in (zinc Grade 2) [ZORO-CN]: measure yours |
+| J1-C | 1"-8 coupling nut | 1-3/8 | the nut, on the cap plate | [ZORO-CN], [USCC] |
+| TC | 1"-8 coupling nut under the post socket | 1-3/8 | the nut | [ZORO-CN], [USCC] |
+| TS | 1-1/4"-5 Acme hex nut (pair) | 2 | the nut, on the cap plate | maker's page [ROTON] |
+| M1 family | 1-1/4"-5 Acme hex nut | 2 | the nut, on the cap plate | maker's page [ROTON] |
+| TS pin | 5/8 in bolt used as the pin | 15/16 | not turned under load | standard hex head, recalled* |
+| 3/8 lag screws | base and head lags | 9/16 | - | standard hex head, recalled* |
+| 1/4 lag screws | joist lags on J1 | 7/16 | - | standard hex head, recalled* |
+
+Values marked * are standard sizes from memory, not read from a listing. Measure the nut you receive: coupling nuts of the same thread are sold in more than one width.
+A 15 in adjustable wrench usually opens far enough for 1-1/2 in and a 24 in for 2-3/8 in, but jaw capacity varies by maker; check before relying on one.
+Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in open-end is a large tool; a pipe wrench on the hex works and marks it.
+
+### Holes
+
+| hole | where | tool |
+|---|---|---|
+| 1-1/16 in | C1 and J1-C cap plates; X1 head plate | 1-1/16 twist drill or annular cutter |
+| 13/16 in | J1 cap plate | 13/16 twist drill |
+| 1-9/16 in | S1 cap plate; X2 head plate | annular cutter or hole saw |
+| 1-5/8 in | X1 base plate (the coupling nut passes through) | bi-metal hole saw or annular cutter; or torch and grind |
+| 2-13/16 in | X2 base plate | hole saw or annular cutter; or torch and grind |
+| 7/16 in | plates drilled for 3/8 lags | twist drill |
+| 5/16 in | J1 lugs, for 1/4 lags | twist drill |
+| 1-3/4 and 2-7/8 in | 2x12 pads under X1 and X2 | wood hole saw or spade bit |
+
+Drill the screw holes; do not torch them. The two large base-plate holes on X1 and X2 are the exception, because the weld closes the gap.
+
+## Lubricant
+
+### What the sources give
+
+- Steel screw in a steel nut: friction 0.15 to 0.25 dry, 0.11 to 0.17 with machine oil [SHIGLEY-F]. SAE 30 engine oil is taken as machine oil.
+- No sourced value was found for moly grease or anti-seize on a power screw. A torque-coefficient table for bolts gives 0.30 for plain black steel, 0.18 lubricated and 0.12 with anti-seize [BOWMAN-K]: anti-seize needs two-thirds the torque of an oiled bolt. That ratio is applied here and marked as an estimate (friction about 0.095).
+
+### Torque at the wrench
+
+| design | screw | load, lb | torque, ft-lb: dry, rusty or dirty | torque, ft-lb: dry, clean | torque, ft-lb: SAE 30 engine oil | torque, ft-lb: moly EP grease or anti-seize |
+|---|---|---|---|---|---|---|
+| X1 | 1"-8 UNC | 3,040 | 95 | 65 | 47 | 33 |
+| X2 | 1-1/2"-4 Acme | 3,040 | 140 | 96 | 70 | 51 |
+| C1 | 1"-8 UNC | 3,040 | 92 | 63 | 46 | 33 |
+| S1 | 1-1/2"-4 Acme | 3,040 | 140 | 96 | 70 | 51 |
+| J1 | 3/4"-10 UNC | 1,500 | 34 | 23 | 17 | 12 |
+| J1-C | 1"-8 UNC | 1,500 | 46 | 31 | 23 | 16 |
+
+| design | pull on an 18 in wrench, lb: dry, rusty or dirty | pull on an 18 in wrench, lb: dry, clean | pull on an 18 in wrench, lb: SAE 30 engine oil | pull on an 18 in wrench, lb: moly EP grease or anti-seize |
+|---|---|---|---|---|
+| X1 | 63 | 43 | 31 | 22 |
+| X2 | 93 | 64 | 47 | 34 |
+| C1 | 62 | 42 | 30 | 22 |
+| S1 | 93 | 64 | 47 | 34 |
+| J1 | 23 | 16 | 11 | 8 |
+| J1-C | 30 | 21 | 15 | 11 |
+
+Pier jacks at 3,040 lb, joist jacks at 1,500 lb. Greased, X1 takes about 33 ft-lb; oiled 47; dry 65.
+
+### What to use
+
+| lubricant | price, $ | size | listing |
+|---|---|---|---|
+| Moly-lithium EP grease, NLGI 2 (Super Tech) | 5.32 | 14 oz cartridge | [Walmart](https://www.walmart.com/ip/235342424) |
+| Moly-fortified lithium-complex EP grease (Valvoline) | 9.10 | 14.1 oz cartridge | [Walmart](https://www.walmart.com/ip/1190977679) |
+| SAE 30 engine oil (Super Tech) | 4.48 | 1 quart | [Walmart](https://www.walmart.com/ip/16565394) |
+| Anti-seize paste (Permatex, aluminium-copper-graphite) | 11.57 | 8 oz brush-top | [Walmart](https://www.walmart.com/ip/Permatex-Anti-Seize-Lubricant-8-00-oz-Brush-Top-Bottle-Each/20056284) |
+
+1. **Moly EP grease is the recommendation.** It stays on a vertical thread, keeps water out between uses, and its extreme-pressure solids are made for slow sliding under high contact pressure, which is what a jack thread is. One cartridge does every jack here many times over. Brush it into the thread and onto the face the nut turns on.
+2. **SAE 30 engine oil is acceptable.** It is inside the sourced range, and the turning limit used in this study (1,450 psi flank pressure) does not depend on which of the two is used. It drains and washes off, so oil the thread before every lift and expect the effort to climb as it thins out.
+3. **Anti-seize has the lowest friction and the best protection against galling** of plain steel on plain steel. It costs about twice as much per ounce, stains everything, and holds grit.
+4. **Dry is the case to avoid.** Rust or dirt on a dry thread roughly doubles the effort over oil and is where galling starts.
+
+Self-locking: every screw here holds its load with any of these. Margin (friction over what the thread needs, before collar friction):
+
+| design | SAE 30 engine oil | moly EP grease or anti-seize |
+|---|---|---|
+| X1 | 3.7 | 2.5 |
+| X2 | 2.5 | 1.7 |
+| C1 | 3.7 | 2.5 |
+| S1 | 2.5 | 1.7 |
+| J1 | 3.5 | 2.4 |
+| J1-C | 3.7 | 2.5 |
+
+The 1-1/2 in Acme screws (S1, X2) have the least margin. They still hold, but use grease, not a thin low-friction paste, and never leave a loaded jack as the only support.
+
+## Bottle jacks that fit after the first stroke
+
+| jack | closed, in | raised, in | price, $ | listing |
+|---|---|---|---|---|
+| Pro-Lift B-S12D, 12 ton shorty | 6.00 | 10.50 | - | [link](https://www.zoro.com/pro-lift-bottle-jack-shorty-hydraulic-12-tons-b-s12d/i/G7442517/) |
+| JET JHJ-12-1/2L, 12-1/2 ton low profile | 6.75 | 13.38 | - | [link](https://jettools.com/jhj-12-1-2l-12-1-2-ton-low-profile-hydraulic-bottle-jack) |
+| Sunex 4412S, 12 ton short | 7.50 | 14.38 | 182.99 | [link](https://www.zoro.com/sunex-fully-welded-short-bottle-jack-12-tons-4412s/i/G1703989) |
+| 4 ton bottle jack (Walmart listing) | 6.75 | 12.25 | 34.99 | [link](https://www.walmart.com/ip/4-Ton-Bottle-Jack/45083198) |
+
+Heights are the sellers' figures. With a 1-1/2 in pad they need 7-1/2 to 9 in under the beam (`docs/low_clearance.md`).
+
+## Not looked up
+
+- Walk-in prices at Houston fastener suppliers.
+- 1/4 x 2 and 3/4 x 4 flat bar, and 1-1/4 in Schedule 40 pipe, at Steel Supply: priced by weight.
+- The steel grade of Roton's Acme screws and nuts.

@@ -7,7 +7,7 @@
 # `ccx -i <case>` inside that folder.
 
 # %%
-import sys, pathlib, math, json
+import os, sys, pathlib, math, json
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
 import numpy as np, pandas as pd
@@ -61,7 +61,9 @@ def cap_model(name, pipe, cap_b, cap_t, D, d_root, af, nut_h, hole, stub=3.0, ab
 
 if want("f2"):
     rows = []
-    for key in ["D1-A", "D1-B", "D3-A", "D3-B", "C1"]:
+    F2_ALL = ["D1-A", "D1-B", "D3-A", "D3-B", "C1"]
+    F2_KEYS = [k for k in os.environ.get("OSJ_F2_KEYS", ",".join(F2_ALL)).split(",") if k]     # e.g. OSJ_F2_KEYS=C1 reruns one design and keeps the other rows
+    for key in F2_KEYS:
         j = dz.BY_KEY[key]
         hole = j.screw.D + j.hole_clear
         s, ztop = cap_model(f"f2_cap_{key}", j.body, j.cap[0], j.cap[1], j.screw.D, j.screw.d_minor, j.af, j.nut_h, hole)
@@ -101,7 +103,11 @@ if want("f2"):
             row["fe_defl_ratio_at_max"] = round(float(u[-1] / (k0 * f[-1])), 2)
             pd.DataFrame(dict(load_lb=f * Papp, defl_in=u)).to_csv(TAB / f"cap_plastic_curve_{key}.csv", index=False)
         rows.append(row); print(row)
-    f2 = pd.DataFrame(rows); f2.to_csv(TAB / "fea_cap_plate.csv", index=False); print(f2.to_string(index=False))
+    f2 = pd.DataFrame(rows)
+    if set(F2_KEYS) != set(F2_ALL) and (TAB / "fea_cap_plate.csv").exists():
+        old = pd.read_csv(TAB / "fea_cap_plate.csv")
+        f2 = pd.concat([old[~old.variant.isin(F2_KEYS)], f2]).set_index("variant").reindex([k for k in F2_ALL if k in set(old.variant) | set(F2_KEYS)]).reset_index()
+    f2.to_csv(TAB / "fea_cap_plate.csv", index=False); print(f2.to_string(index=False))
     fig, ax = plt.subplots(figsize=(7.6, 4.5))
     for key, c in zip(f2.variant, SERIES):
         p = TAB / f"cap_plastic_curve_{key}.csv"
@@ -225,3 +231,40 @@ if want("f5"):
         s.plot(FIG / f"L3_buckle_{key}.png", np.linalg.norm(U, axis=1), f"buckling mode 1 ({bf[0]:.0f} kip)", disp=U, scale=2.0, clip_normal=None, units="normalised")
         print(rows[-1])
     f5 = pd.DataFrame(rows); f5.to_csv(TAB / "fea_whole_jack_buckling.csv", index=False); print(f5.to_string(index=False))
+
+# %% [markdown]
+# ## F6. Base plate round a recessed jacking nut (X1, X2)
+# The nut is held along its bore (the screw) and the pad pushes up on the whole underside of the plate with a uniform pressure
+# (the narrow ring over the pad hole is loaded too, which moves a little load toward the nut).  Plate and nut are bonded through the plate thickness; the fillet welds themselves are not modelled.
+
+# %%
+if want("f6"):
+    rows = []
+    for key in ["X1", "X2"]:
+        j = dz.BY_KEY[key]; b, t = j.base
+        zn0 = t + dz.RECESS_PROUD - j.nut_h
+        rp = dz.pad_hole_d(j) / 2
+        s = fea.Solid(f"f6_recess_{key}", FEA / f"f6_recess_{key}")
+        h = min(t / 2.5, 0.14)
+        s.box(-b / 2, -b / 2, 0.0, b, b, t, "STEEL", h, hole_r=j.af / 2)
+        s.cyl(zn0, j.nut_h, j.af / 2, "STEEL", h, r_in=j.screw.D / 2)
+        nn, ne = s.mesh(hmax=0.25)
+        bore = lambda x, y, z, zm=zn0 + j.nut_h / 2: math.hypot(x, y) < 1e-3 and abs(z - zm) < 1e-3      # the bore: the only face centred at the nut's mid-height
+        under = lambda x, y, z: abs(z) < 1e-6
+        up, _ = s.traction(under, (0, 0, 1000.0))
+        job = s.write([fea.STEEL_EL], bore, [dict(kind="static", loads=up)])
+        assert s.run(job) == 0
+        bl = s.read_frd(job); U = s.field(bl[0], 3); S = s.field(bl[1], 6); vm = s.mises(S)
+        r_ = np.hypot(s.xyz[:, 0], s.xyz[:, 1])
+        inplate = (s.xyz[:, 2] >= -1e-6) & (s.xyz[:, 2] <= t + 1e-6) & (r_ > j.af / 2 + 0.02)
+        peak = float(np.nanpercentile(vm[inplate], 99.5))
+        A = b * b - math.pi * (j.af / 2)**2; q = 1000.0 / A
+        m = b / 2 - j.af / 2                               # strip cantilever from the nut to the middle of an edge
+        strip = 6 * (q * m**2 / 2) / t**2
+        Pa = dz.governing(dz.evaluate(j))["allowable"]
+        rows.append(dict(variant=key, base=f"{b:g} x {t:g}", nodes=nn, plate_vm_psi_per_kip=round(peak), first_yield_lb=int(round(36e3 / peak * 1000, -1)),
+                         strip_cantilever_psi_per_kip=round(strip), mean_shear_at_nut_psi_per_kip=round(1000 / (math.pi * j.af * t)),
+                         corner_lift_in_per_kip=round(float(np.nanmax(U[:, 2])), 5), allowable_lb=round(Pa), vm_at_allowable_psi=round(peak * Pa / 1000)))
+        s.plot(FIG / f"L3_recess_{key}.png", vm * Pa / 1000, f"von Mises at {Pa / 1000:.1f} kip", clim=(0, 36000))
+        print(rows[-1])
+    f6 = pd.DataFrame(rows); f6.to_csv(TAB / "fea_recess_base.csv", index=False); print(f6.to_string(index=False))

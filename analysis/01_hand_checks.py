@@ -24,7 +24,7 @@ TAB.mkdir(parents=True, exist_ok=True); FIG.mkdir(parents=True, exist_ok=True)
 site = dz.Site()
 allrows, summary = [], []
 for j in dz.VARIANTS:
-    s = dz.Site(base_on_wood=(j.key != "D4"))
+    s = dz.design_site(j, base_on_wood=(j.key != "D4"))      # one 2x on edge for the joist jacks, a 4x beam for the rest
     rows = dz.evaluate(j, s)
     for r in rows:
         allrows.append(dict(variant=j.key, **r))
@@ -173,7 +173,7 @@ for j in dz.VARIANTS:
     if j.key == "D4":
         continue
     for P in Ps:
-        ang, mech = dz.sway_tip_angle(j, dz.Site(), P)
+        ang, mech = dz.sway_tip_angle(j, dz.design_site(j), P)
         rk.append(dict(variant=j.key, P_lb=P, tip_deg=round(ang, 2), mechanism=mech))
 rk = pd.DataFrame(rk); rk.to_csv(TAB / "rocking_hand.csv", index=False)
 print(rk.pivot(index="variant", columns="P_lb", values="tip_deg").to_string())
@@ -186,7 +186,7 @@ def load_at_lean(j, lean, crush):
     lo, hi = 0.0, 60000.0
     for _ in range(40):
         mid = 0.5 * (lo + hi)
-        if dz.sway_tip_angle(j, dz.Site(), mid, crush)[0] >= lean:
+        if dz.sway_tip_angle(j, dz.design_site(j), mid, crush)[0] >= lean:
             lo = mid
         else:
             hi = mid

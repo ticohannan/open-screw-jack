@@ -1,0 +1,147 @@
+{
+ "name": "osj_x2_asm",
+ "base_plane": "top",
+ "components": 3,
+ "mates": [
+  {
+   "component": "base",
+   "type": "fixed"
+  },
+  {
+   "component": "screw",
+   "ref": "base",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "screw",
+   "ref": "base",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "screw",
+   "ref": "base",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": -0.0,
+   "expr": "NUT_H - ROD + SPIGOT + WR_H + LIFT"
+  },
+  {
+   "component": "head",
+   "ref": "base",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "head",
+   "ref": "base",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "head",
+   "ref": "base",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 203.2,
+   "expr": "NUT_H + WR_H + LIFT"
+  }
+ ],
+ "configurations": {
+  "Raised": {
+   "params": {
+    "NUT_H": 76.2,
+    "ROD": 209.55,
+    "SPIGOT": 6.35,
+    "WR_H": 38.1,
+    "LIFT": 88.9
+   },
+   "offsets": {
+    "base": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "screw": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "head": [
+     0.0,
+     0.0,
+     203.2
+    ]
+   },
+   "volumes": {
+    "base": 407301.615,
+    "screw": 315543.101,
+    "head": 369722.591
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  },
+  "Collapsed": {
+   "params": {
+    "NUT_H": 76.2,
+    "ROD": 209.55,
+    "SPIGOT": 6.35,
+    "WR_H": 38.1,
+    "LIFT": 0.0
+   },
+   "offsets": {
+    "base": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "screw": [
+     0.0,
+     0.0,
+     -88.9
+    ],
+    "head": [
+     0.0,
+     0.0,
+     114.3
+    ]
+   },
+   "volumes": {
+    "base": 407301.615,
+    "screw": 315543.101,
+    "head": 369722.591
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  }
+ },
+ "ok": true,
+ "linked": {}
+}

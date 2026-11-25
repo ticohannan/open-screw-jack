@@ -1,0 +1,54 @@
+{
+ "name": "osj_x1_screw",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "rod_d": 25.4,
+  "rod_len": 187.325,
+  "wr_af": 38.1,
+  "wr_h": 22.225,
+  "spigot": 6.35
+ },
+ "features": [
+  {
+   "id": "rod",
+   "op": "extrude",
+   "profile": {
+    "circle": {
+     "d": "rod_d"
+    }
+   },
+   "depth": "rod_len"
+  },
+  {
+   "id": "wrench_nut",
+   "op": "extrude",
+   "plane": {
+    "z": "rod_len - spigot - wr_h"
+   },
+   "profile": {
+    "hex": {
+     "af": "wr_af"
+    }
+   },
+   "depth": "wr_h"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "AISI 1020"
+ }
+}

@@ -6,8 +6,8 @@ Source: this study. Calculated, not tested. Units: inches and pounds.
 
 | | |
 |---|---|
-| Allowable, held at both ends, at 8 ft | **7,159 lb** (column: buckling with bow, eccentricity and the soft screw) |
-| Allowable at 7 / 8 / 9 ft | 8,283 / 7,159 / 5,859 lb |
+| Allowable, held at both ends, at 8 ft | **7,100 lb** (column: buckling with bow, eccentricity and the soft screw) |
+| Allowable at 7 / 8 / 9 ft | 8,283 / 7,100 / 5,828 lb |
 | Screw may be turned under | 6,548 lb |
 | Height at full extension | 96.0 in (builds from about 6 to 9 ft) |
 | Weight | 71 lb |
@@ -77,8 +77,8 @@ CAD: [`TS.step`](../../cad/step/TS.step) with pad and beam, [`TS_jack_only.step`
 6. **Telescope:** slide the inner pipe into the outer, pin it, and fit the cap plate to the inner pipe.
 7. **Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round. Keep spatter off the threads with a wet rag or anti-spatter.
 8. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
-9. **Welds:** E7018 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Grind zinc plating off nuts and rod before welding and weld them outdoors.
-10. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those.
+9. **Welds:** E7018 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in back from the joint and weld outdoors.
+10. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
 11. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
 
 ### What to buy for 10
@@ -97,7 +97,7 @@ CAD: [`TS.step`](../../cad/step/TS.step) with pad and beam, [`TS_jack_only.step`
 | lag 3/8 x 4 | 60 each | 65.4 | excerpt | HILLMAN |
 | electrodes, cut-off wheels, paint, one large drill bit |  | 75.9 | estimate | see osj/cost.py |
 
-Total $2,006 for 10, or $201 each; 6 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md).
+Total $2,006 for 10, or $201 each; 6 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md); sellers, item numbers, wrench sizes and lubricant: [`docs/supplies.md`](../supplies.md).
 
 ## Analysis results
 
@@ -108,11 +108,11 @@ Total $2,006 for 10, or $201 each; 6 % of that is estimated prices. Sources: [`d
 | failure mode | expected onset, lb | safety factor | allowable, lb |
 |---|---|---|---|
 | threads: turning under load | 6,548 | 1 | 6,548 |
-| column: with bow, off-centre load and the soft screw | 30,439 | - | 7,159 |
+| column: with bow, off-centre load and the soft screw | 29,851 | - | 7,100 |
 | telescope: pin double shear | 16,567 | 2 | 8,283 |
 | top: bearing on wood | 17,726 | - | 11,356 |
 | telescope: pin bearing in inner pipe holes | 25,780 | 2 | 12,890 |
-| screw: yield/buckling | 27,397 | 1.67 | 16,405 |
+| screw: yield/buckling | 24,467 | 1.67 | 14,651 |
 | telescope: inner pipe net section at holes | 28,253 | 1.67 | 16,918 |
 | telescope: pin bearing in outer pipe holes | 33,982 | 2 | 16,991 |
 | base: bearing on wood block | 41,949 | - | 25,119 |
@@ -120,15 +120,15 @@ Total $2,006 for 10, or $201 each; 6 % of that is estimated prices. Sources: [`d
 | nut seat: bearing on cap plate | 115,903 | 2 | 57,951 |
 | threads: stripping | 180,513 | 2 | 90,257 |
 
-**Reading.** Column: buckling with bow, eccentricity and the soft screw sets the allowable at 7,159 lb; the next limit is telescope: pin double shear at 8,283 lb. Buckling gives little warning: watch the bow.
+**Reading.** Column: buckling with bow, eccentricity and the soft screw sets the allowable at 7,100 lb; the next limit is telescope: pin double shear at 8,283 lb. Buckling gives little warning: watch the bow.
 
 ### 2. Standing free (closed-form rocking estimate only)
 
 | height, ft | tips at, deg, 1,000 lb loose | lagged | 2,000 lb loose | 2,000 lb lagged |
 |---|---|---|---|---|
-| 7 | 3.3 | 22.8 | 3.2 | 4.6 |
-| 8 | 2.8 | 20.2 | 2.7 | 4 |
-| 9 | 2.4 | 18 | 2.4 | 3.5 |
+| 7 | 3.3 | 22.3 | 3 | 4 |
+| 8 | 2.8 | 19.7 | 2.6 | 3.5 |
+| 9 | 2.4 | 17.6 | 2.2 | 3 |
 
 **Reading.** One degree is about 1-5/8 in of lean in 8 ft. A tall jack that is not held at the top tips within a degree or two of that, so it is never rated to stand free. Lagging the plates raises the tipping lean at light load; it does not replace braces.
 
@@ -156,15 +156,15 @@ Total $2,006 for 10, or $201 each; 6 % of that is estimated prices. Sources: [`d
 
 | height, ft | allowable, lb | governed by | elastic buckling load, lb | bow at allowable, in | bow at 1,500 lb, in | bow at 1,500 lb left on (creep 1.5), in |
 |---|---|---|---|---|---|---|
-| 7 | 8,283 | telescope: pin double shear | 43,723 | 0.37 | 0.23 | - |
-| 8 | 7,159 | column: buckling with bow, eccentricity and the soft screw | 30,439 | 0.49 | 0.3 | - |
-| 9 | 5,859 | column: buckling with bow, eccentricity and the soft screw | 21,952 | 0.66 | 0.42 | - |
+| 7 | 8,283 | telescope: pin double shear | 41,998 | 0.38 | 0.23 | - |
+| 8 | 7,100 | column: buckling with bow, eccentricity and the soft screw | 29,851 | 0.5 | 0.3 | - |
+| 9 | 5,828 | column: buckling with bow, eccentricity and the soft screw | 21,729 | 0.67 | 0.42 | - |
 
 **Reading.** The column, not the screw or the bearing, sets the load at these heights. Initial bow is taken as length/500 plus the slop of the slip joint. A bow that keeps growing as load goes on is the warning to stop.
 
 ## Against the McIlhenny house demands
 
-- Eave top-plate lift, a post every 4 ft, roof and ceiling only: 660 lb per post. Allowable 7,159 lb at 8 ft: meets it.
+- Eave top-plate lift, a post every 4 ft, roof and ceiling only: 660 lb per post. Allowable 7,100 lb at 8 ft: meets it.
 - A post every 8 ft, leading, with the wall hanging from the plate: 3,120 lb per post: meets it.
 
 ## Assumed

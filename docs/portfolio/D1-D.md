@@ -12,7 +12,7 @@ Source: Mother Earth News. Calculated, not tested. Units: inches and pounds.
 | Height at full extension | 42.4 in |
 | Weight | 20 lb |
 | Material cost each, batch of 4 / 10 / 16 | $84 / $66 / $55 (with surplus steel $33 / $28 / $26) |
-| Ranking among the short jacks | 10 of 17: safety 7.7, usability 6.4, cost 3.9 |
+| Ranking among the short jacks | 10 of 17: safety 7.7, usability 6.4, cost 4.7 |
 
 ## Where it is safe
 
@@ -66,8 +66,8 @@ CAD: [`D1-D.step`](../../cad/step/D1-D.step) with pad and beam, [`D1-D_jack_only
 4. **Screw:** pass the bolt up through the cap plate from below so its head stays inside the pipe as the over-travel stop, then thread the nut on.
 5. **Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round. Keep spatter off the threads with a wet rag or anti-spatter.
 6. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
-7. **Welds:** E6011 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Grind zinc plating off nuts and rod before welding and weld them outdoors.
-8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those.
+7. **Welds:** E6011 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in back from the joint and weld outdoors.
+8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
 9. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
 
 ### Body length for the space you have
@@ -80,11 +80,11 @@ Closed height = pipe length + 2.38 in of plates and nut. Cut the pipe to: clear 
 |---|---|---|---|---|
 | flat bar 1/2 x 4 | 2 x 10 ft | 191.54 | listed | SSLP |
 | 2" Sch 40 pipe | 4 x 10.5 ft | 327.56 | listed | SSLP |
-| hex nut 1"-8 UNC | 10 each | 15 | estimate | typical hardware-store price; no listing read |
+| hex nut 1"-8 UNC | 10 each | 13.9 | excerpt | USCC |
 | hex bolt 1"-8 UNC x 6 | 10 each | 60 | estimate | typical A307 bolt; no listing read |
 | electrodes, cut-off wheels, paint, one large drill bit |  | 62.8 | estimate | see osj/cost.py |
 
-Total $657 for 10, or $66 each; 21 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md).
+Total $656 for 10, or $66 each; 19 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md); sellers, item numbers, wrench sizes and lubricant: [`docs/supplies.md`](../supplies.md).
 
 ## Analysis results
 

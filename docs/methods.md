@@ -172,3 +172,17 @@ The scripts are in Jupytext "percent" format: `jupytext --to ipynb analysis/*.py
 - **Design search** (`analysis/10_optimize.py`): full grid, Layer-1 limit states and the closed-form rocking estimate; the picks are then run through the stack model with every other design.
 - **Ranking** (`analysis/11_cost_ranking.py`): scores and weights are stated in `docs/ranking.md`.
 
+## Added for the low-clearance and joist jacks
+
+- **Recessed nut** (`recess=True` in `osj/designs.py`): the jacking nut is welded through the base plate and hangs below it; the screw turns and carries a welded wrench nut; the head plate is loose.
+  The screw is built in at the nut and the loose head is a hinge in the rocking model. Extra limit states: one fillet weld round the nut (a second is made but not counted), the wrench nut bearing on the head plate, plate shear round the nut,
+  and first yield of the base plate round the nut.
+- **Base plate round the nut**: the plate is a strip cantilevering from the nut under uniform pad pressure, stress 3 m^2 / (A t^2) per pound, times 2.0.
+  The factor comes from two CalculiX models (`analysis/03_solid_fea.py f6`: 1.88 and 1.92). The allowable is first yield, with no further factor, because plastic collapse of the plate is about 2.5 times higher.
+- **Pad hole**: the hole through the pad for the nut is taken off the base plate's bearing area.
+- **Joist jacks** are rated under one 2x on edge (`design_site`), not under a 4x beam, in every table.
+- **Joist demand** (`osj/house.py`): a prop at mid-span that brings a simply supported joist level carries 5/8 of the load on it; each inch past level adds 48 E I / L^3.
+  The push at which that force alone brings the joist to its allowable bending stress is reported, and sets the most a joist jack should see.
+- **Turning effort** (`analysis/15_low_clearance.py`): the power-screw formula with thread and collar friction equal. Sourced friction for dry and oiled steel; an estimate for grease, stated as one.
+- **Measured dimensions replace nominal ones** where a seller's or maker's page gave them: coupling nut widths, Acme root diameters (`docs/bibliography.md`, section 9).
+

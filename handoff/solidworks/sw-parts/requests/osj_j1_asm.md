@@ -1,0 +1,133 @@
+Status: open
+Part: osj_j1_asm
+Requested: 2026-11-25 by ticohannan
+Source: ticohannan/open-screw-jack:handoff/solidworks/sw-parts/requests/osj_j1_asm.md
+
+# open-screw-jack J1: Joist jack, sized to the joist: 1-1/4" pipe, 3/4"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side
+
+## Purpose
+Native SolidWorks parts and assembly of shop-built screw jack design J1 from `ticohannan/open-screw-jack`, so the open-source analyses there can be repeated in SOLIDWORKS Simulation and so cut and weld drawings can come from SolidWorks. For review and analysis; nothing here is made from these files directly (the shop works from `docs/portfolio/J1.md` in that repo).
+
+Parts: `osj_j1_body`, `osj_j1_nut`, `osj_j1_screw`. Build every part, then the assembly `osj_j1_asm`.
+
+## Measured
+No bought part was measured. Stock sizes are nominal values from the standards; measure the nut you buy before trusting clearances.
+| Item | Value (mm) | How (caliper / datasheet / drawing) | Date |
+|---|---|---|---|
+| osj_j1_body: pipe outside diameter | 42.164 | datasheet (ASME B36.10 pipe, ASME B1.1 / B1.5 threads, ASME B18.2.2 nuts; nominal) | 2026-11-25 |
+| osj_j1_body: pipe inside diameter | 35.052 | datasheet (ASME B36.10 pipe, ASME B1.1 / B1.5 threads, ASME B18.2.2 nuts; nominal) | 2026-11-25 |
+| osj_j1_nut: nut across flats | 25.4 | datasheet (ASME B36.10 pipe, ASME B1.1 / B1.5 threads, ASME B18.2.2 nuts; nominal) | 2026-11-25 |
+| osj_j1_nut: nut length | 57.15 | datasheet (ASME B36.10 pipe, ASME B1.1 / B1.5 threads, ASME B18.2.2 nuts; nominal) | 2026-11-25 |
+| osj_j1_screw: screw major diameter | 19.05 | datasheet (ASME B36.10 pipe, ASME B1.1 / B1.5 threads, ASME B18.2.2 nuts; nominal) | 2026-11-25 |
+
+## Frame
+Origin on the jack's axis at the underside of the base plate (or of the part, for parts other than the base). +Z up the jack, +Y along the beam being lifted, +X across it. Every part and the assembly use `"base_plane": "top"`.
+
+## Must-have requirements
+Values in mm; the inch value is in each table. Build each spec as written; volumes are from the kit's offline preview.
+
+### A. `osj_j1_body`
+1. Welded body: base plate, pipe, cap plate and (where fitted) guide sleeve, modelled as one solid because it is one weldment. A 0.5 mm raised ring under the nut gives analyses a seat face.
+
+   Expected volume **231,844.355 mm³** (steps: base 65,548.256, pipe 197,011.363, cap 231,758.246, nut_pad 231,844.355).
+
+| Param | mm | in |
+|---|---|---|
+| `pipe_od` | 42.164 | 1.66 |
+| `pipe_id` | 35.052 | 1.38 |
+| `pipe_len` | 304.8 | 12 |
+| `base_w` | 101.6 | 4 |
+| `base_t` | 6.35 | 0.25 |
+| `cap_w` | 76.2 | 3 |
+| `cap_t` | 6.35 | 0.25 |
+| `cap_hole` | 20.637 | 0.8125 |
+| `pad_d` | 25.4 | 1 |
+| `pad_h` | 0.5 | 0.01969 |
+
+### B. `osj_j1_nut`
+2. Jacking nut, a stand-in hex with a plain bore 0.2 mm over the screw (threads are not modelled).
+
+   Expected volume **15,298.246 mm³** (steps: hex 15,298.246).
+
+| Param | mm | in |
+|---|---|---|
+| `af` | 25.4 | 1 |
+| `bore` | 19.25 | 0.7579 |
+| `nut_h` | 57.15 | 2.25 |
+
+### C. `osj_j1_screw`
+3. Screw with what is welded to it: stop collar at the bottom, head plate on top.
+
+   Expected volume **267,850.292 mm³** (steps: collar 4,867.896, rod 71,834.039, thr 71,834.039, head 170,156.423, lugs 268,478.807, lug_holes 267,850.292).
+
+| Param | mm | in |
+|---|---|---|
+| `rod_d` | 19.05 | 0.75 |
+| `rod_len` | 241.3 | 9.5 |
+| `collar_d` | 31.242 | 1.23 |
+| `collar_t` | 6.35 | 0.25 |
+| `head_w` | 101.6 | 4 |
+| `head_l` | 152.4 | 6 |
+| `head_t` | 6.35 | 0.25 |
+| `lug_h` | 50.8 | 2 |
+| `lug_t` | 6.35 | 0.25 |
+| `lug_gap` | 53.975 | 2.125 |
+| `lug_hole` | 7.938 | 0.3125 |
+
+### Assembly `osj_j1_asm`
+4. 3 components placed on the common axis, each offset measured from the origin of the component it refers to, by the expressions in `specs/osj_j1_asm.asm.json`; 2 configurations: `Extended`, `Retracted`.
+5. No interference in any configuration (kit offline check passed on 2026-11-25).
+6. Assembly mass with A36 / 1020 steel within 3 % of 9.8 lb (4.46 kg), the cut-list weight in open-screw-jack.
+
+## Nice-to-have
+- An exploded view per the `explode` block.
+- A STEP export per configuration.
+
+## Mating parts and clearances
+The screw passes through the cap plate hole (1/16 in over the screw) and the nut bore (0.2 mm over, stand-in). No screws in the model.
+
+Fasteners (one row per screw; sizes from the workspace's `fab/hardware.json`):
+| Use | Size × length | Head | Into (nut / insert / tapped / through) | Grip (Σ parts + washer) | Engagement | On hand? |
+|---|---|---|---|---|---|---|
+| Lag screws through the lugs into the joist (not modelled) | 1/4 in × 1-1/2 in | hex | Southern Pine joist | lug and shim | about 1 in of thread | no |
+
+## Material and process
+Welded mild steel: ASTM A36 plate and flat bar, ASTM A53 Grade B Schedule 40 pipe, low-carbon threaded rod (AISI 1018 / 1020 class). Stick welded (E7018) or self-shielded flux core (E71T-11). Fused solids in the model stand for welded joints.
+
+## Fabrication
+Model only. The shop drawings are in open-screw-jack `docs/portfolio/`.
+
+## Release
+```json
+{
+ "units": {
+  "part": "IPS",
+  "drawing": [
+   {
+    "system": "IPS",
+    "decimals": 3
+   }
+  ],
+  "primary": "IPS"
+ },
+ "after_build": {
+  "leave_open": "none"
+ },
+ "material": "ASTM A36 Steel"
+}
+```
+
+## Features the kit can't build natively
+- Acme threads above 1 in are not in the kit's thread table (`partspec/data/threads/acme.json` stops at 1-5): the 1-1/4-5 and 1-1/2-4 Acme screws have no cosmetic thread. See `KIT_GAPS.md` G3.
+- Weld beads and weld symbols are not modelled; joints are fused solids.
+- Drawings of these prismatic parts (kit gap d01).
+
+## Parameters to keep editable
+Every param in the specs; in the assembly `EXT` (screw travel).
+
+## Open questions
+- `non-blocking` SolidWorks library names for the materials: `ASTM A36 Steel` and `AISI 1020` are proposed; the pipe is given A36 because the library has no A53. Say if another entry should be used.
+- `non-blocking` `after_build.leave_open` is set to `none`.
+
+## Revisions
+- 2026-11-25: first version, generated by open-screw-jack `handoff/solidworks/make_requests.py`.

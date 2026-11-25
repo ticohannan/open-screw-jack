@@ -23,7 +23,10 @@ IN = 25.4
 LBF = 4.4482216
 PSI = 0.00689476
 PAD_H = 0.5          # mm: a raised ring under the nut so the seat is a face a load can be put on
-KEYS = ["C1", "S1", "M1-F", "TC", "TS"]
+KEYS = ["C1", "S1", "M1-F", "TC", "TS", "X1", "X2", "J1", "J1-C"]
+
+
+UNC_CALLOUT = {1.0: "1-8 UNC", 0.75: "3/4-10 UNC"}
 
 
 def mm(x):
@@ -107,9 +110,9 @@ def screw_spec(j, name, rod_len, head=True, foot=False):
         f.append({"id": "collar", "op": "extrude", "profile": {"circle": {"d": "collar_d"}}, "depth": "collar_t"})
         f.append({"id": "rod", "op": "extrude", "plane": {"z": "collar_t"}, "profile": {"circle": {"d": "rod_d"}}, "depth": "rod_len - collar_t"})
         zt = "rod_len"
-    if th.form == "UN" and th.D == 1.0:          # the kit's thread table has 1-8 UNC; it has no Acme above 1 in yet
+    if th.form == "UN" and th.D in UNC_CALLOUT:   # the kit's thread table has these; it has no Acme above 1 in yet
         zb = "base_t" if foot else "collar_t"
-        f.append({"id": "thr", "op": "thread", "thread": "1-8 UNC", "external": True,
+        f.append({"id": "thr", "op": "thread", "thread": UNC_CALLOUT[th.D], "external": True,
                   "edge": {"type": "circle", "z": zb, "near": ["rod_d / 2", 0, zb]}, "length": "rod_len" if foot else "rod_len - collar_t"})
     if head:
         kind, tb, tt = j.top
@@ -120,7 +123,39 @@ def screw_spec(j, name, rod_len, head=True, foot=False):
             p.update(lag_d=mm(0.4375), head_lag_y=mm(L / 2 - 0.75))
             f.append({"id": "head_lag_holes", "op": "cut", "plane": {"z": f"{zt} + head_t"}, "extent": "through_all",
                       "profile": [{"circle": {"d": "lag_d", "cx": 0, "cy": "-head_lag_y"}, "pattern": {"linear": {"count": 2, "dx": 0, "dy": "2*head_lag_y"}}}]})
+        if j.lugs:
+            lh, lt, gap = j.lugs
+            p.update(lug_h=mm(lh), lug_t=mm(lt), lug_gap=mm(gap), lug_hole=mm(0.3125))
+            f.append({"id": "lugs", "op": "extrude", "plane": {"z": f"{zt} + head_t"}, "depth": "lug_h",
+                      "profile": [{"rect": {"w": "lug_t", "h": "head_l", "cx": "-(lug_gap + lug_t) / 2", "cy": 0}},
+                                  {"rect": {"w": "lug_t", "h": "head_l", "cx": "(lug_gap + lug_t) / 2", "cy": 0}}]})
+            f.append({"id": "lug_holes", "op": "cut", "plane": {"normal": "x", "offset": 0}, "extent": "through_all",
+                      "profile": [{"circle": {"d": "lug_hole", "cx": 0, "cy": f"{zt} + head_t + lug_h / 2"}}]})
     return spec(name, p, f, "AISI 1020")
+
+
+def recess_base_spec(j, name):
+    """Base plate with the jacking nut welded through it, as one solid.  Origin at the bottom of the nut."""
+    from osj.designs import RECESS_PROUD
+    p = {"af": mm(j.af), "bore": mm(j.screw.D) + 0.2, "nut_h": mm(j.nut_h), "base_w": mm(j.base[0]), "base_t": mm(j.base[1]), "proud": mm(RECESS_PROUD)}
+    f = [{"id": "nut", "op": "extrude", "profile": [{"hex": {"af": "af"}}, {"circle": {"d": "bore"}}], "depth": "nut_h"},
+         {"id": "plate", "op": "extrude", "plane": {"z": "nut_h - proud - base_t"}, "profile": [{"rect": {"w": "base_w", "h": "base_w"}}, {"circle": {"d": "bore"}}], "depth": "base_t"}]
+    return spec(name, p, f, "ASTM A36 Steel")
+
+
+def recess_screw_spec(j, name, rod_len):
+    """Screw with the wrench nut welded on, 1/4 in below its top end."""
+    th = j.screw
+    p = {"rod_d": mm(th.D), "rod_len": mm(rod_len), "wr_af": mm(j.head_af or j.af), "wr_h": mm(j.wrench_h), "spigot": mm(0.25)}
+    f = [{"id": "rod", "op": "extrude", "profile": {"circle": {"d": "rod_d"}}, "depth": "rod_len"},
+         {"id": "wrench_nut", "op": "extrude", "plane": {"z": "rod_len - spigot - wr_h"}, "profile": {"hex": {"af": "wr_af"}}, "depth": "wr_h"}]
+    return spec(name, p, f, "AISI 1020")
+
+
+def loose_head_spec(j, name):
+    kind, tb, tt = j.top
+    p = {"head_w": mm(tb), "head_l": mm(j.head_len or tb), "head_t": mm(tt), "hole_d": mm(j.screw.D + j.hole_clear)}
+    return spec(name, p, [{"id": "head", "op": "extrude", "profile": [{"rect": {"w": "head_w", "h": "head_l"}}, {"circle": {"d": "hole_d"}}], "depth": "head_t"}], "ASTM A36 Steel")
 
 
 def box_spec(name, inner_b, inner_d, wall, height, plate=None, plate_first=True, hole=None, lag=None):
@@ -189,7 +224,18 @@ manifest = []
 for k in KEYS:
     j = dz.BY_KEY[k]; n = nm(k)
     parts, comps, params, configs = {}, [], {}, {}
-    if k in ("C1", "S1", "M1-F"):
+    if j.recess:
+        Lr = cl.rod_length(j)
+        parts[f"{n}_base"] = recess_base_spec(j, f"{n}_base")
+        parts[f"{n}_screw"] = recess_screw_spec(j, f"{n}_screw", Lr)
+        parts[f"{n}_head"] = loose_head_spec(j, f"{n}_head")
+        params = {"NUT_H": mm(j.nut_h), "ROD": mm(Lr), "SPIGOT": mm(0.25), "WR_H": mm(j.wrench_h), "LIFT": mm(j.travel)}
+        comps = [{"id": "base", "part": f"{n}_base", "fixed": True, "color": "#8A8F96"},
+                 {"id": "screw", "part": f"{n}_screw", "ref": "base", "at": [0, 0, "NUT_H - ROD + SPIGOT + WR_H + LIFT"], "color": "#2A78D6"},
+                 {"id": "head", "part": f"{n}_head", "ref": "base", "at": [0, 0, "NUT_H + WR_H + LIFT"], "color": "#8A8F96"}]
+        configs = {"Raised": {"LIFT": mm(j.travel)}, "Collapsed": {"LIFT": 0}}
+        explode = [{"components": ["head"], "move": [0, 0, 80]}, {"components": ["screw"], "move": [0, 0, 40]}]
+    elif k in ("C1", "S1", "M1-F", "J1", "J1-C"):
         Lr = cl.rod_length(j)
         zseat = j.base[1] + j.body_len + j.cap[1]
         parts[f"{n}_body"] = body_spec(j, f"{n}_body")
@@ -298,6 +344,22 @@ for k in [x for x in ("C1",) if x in cap.index]:
                                 "so expect the same stress within the tolerance, not the same deflection"}], 4)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
+# F6: base plate round a recessed nut
+rec = pd.read_csv(TAB / "fea_recess_base.csv").set_index("variant") if (TAB / "fea_recess_base.csv").exists() else pd.DataFrame()
+for k in rec.index:
+    j = dz.BY_KEY[k]; n = nm(k)
+    st = study(f"{n}_base_plate", f"{n}_base",
+               f"Reproduction of open-screw-jack case F6 for design {k}: stress in the base plate round the recessed jacking nut when the pad pushes up on the plate.",
+               {"pad": {"fixtures": [{"type": "fixed", "on": "bore", "note": "nut held along its bore (the screw)"}],
+                        "loads": [{"type": "force", "on": "under", "n": round(1000 * LBF, 1), "dir": [0, 0, 1], "note": "1,000 lbf spread over the underside of the plate"}]}},
+               [{"id": "static", "type": "static", "load_case": "pad"}],
+               {"bore": {"type": "cylinder", "d": "bore"}, "under": {"feature": "plate", "normal": "-z"}, "top": {"feature": "plate", "normal": "+z"}},
+               {"plate": {"region": "top", "stat": "max", "keep_out_mm": 3}},
+               [{"study": "static", "quantity": "von_mises_mpa", "at": "plate", "value": round(float(rec.loc[k, "plate_vm_psi_per_kip"]) * PSI, 2), "tol_pct": 20,
+                 "closed_form": f"CalculiX 99.5th-percentile von Mises in the plate per kip (results/tables/fea_recess_base.csv); strip-cantilever hand value "
+                                f"{rec.loc[k, 'strip_cantilever_psi_per_kip']} psi per kip times about 1.9. The reference model has a round nut across flats; this part has a hex."}], 3)
+    dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+
 # %% everything about every design, in inches and pounds
 def clean(o):
     if dataclasses.is_dataclass(o):
@@ -315,7 +377,7 @@ lean = pd.read_csv(TAB / "allowable_vs_lean.csv").set_index("variant")
 out = {"units": {"length": "in", "force": "lbf", "stress": "psi"}, "generated_by": "analysis/14_solidworks_handoff.py", "designs": {}}
 for j in dz.VARIANTS + dz.TALL_VARIANTS:
     k = j.key
-    ev = dz.evaluate(j, dz.Site(base_on_wood=(k != "D4"), wet=(k == "TC")))
+    ev = dz.evaluate(j, dz.design_site(j, base_on_wood=(k != "D4"), wet=(k == "TC")))
     d = dict(parameters=clean(j), height_in=round(j.height, 3), weight_lb=round(cl.weight(j), 2), cut_list=clean(cl.cutlist(j)),
              welds=[dict(joint=a, fillet_leg_in=round(b, 4), length_in=round(c, 2)) for a, b, c in cl.welds(j)],
              limit_states=[dict(mode=r["mode"], expected_onset_lb=round(r["nominal"]), safety_factor=r["omega"], allowable_lb=round(r["allowable"]), kind=r["kind"]) for r in ev])

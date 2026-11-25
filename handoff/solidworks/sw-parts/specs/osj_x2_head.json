@@ -1,0 +1,48 @@
+{
+ "name": "osj_x2_head",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "head_w": 101.6,
+  "head_l": 203.2,
+  "head_t": 19.05,
+  "hole_d": 39.688
+ },
+ "features": [
+  {
+   "id": "head",
+   "op": "extrude",
+   "profile": [
+    {
+     "rect": {
+      "w": "head_w",
+      "h": "head_l"
+     }
+    },
+    {
+     "circle": {
+      "d": "hole_d"
+     }
+    }
+   ],
+   "depth": "head_t"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

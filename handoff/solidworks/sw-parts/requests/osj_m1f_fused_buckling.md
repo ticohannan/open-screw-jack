@@ -2,7 +2,7 @@ Status: open
 Kind: analysis
 Study: osj_m1f_fused_buckling
 Part: sw-parts:osj_m1f_fused rev 1
-Requested: 2026-11-24 by ticohannan
+Requested: 2026-11-25 by ticohannan
 Source: ticohannan/open-screw-jack:handoff/solidworks/sw-parts/requests/osj_m1f_fused_buckling.md
 
 # osj_m1f_fused_buckling
@@ -22,7 +22,7 @@ None: this is a reproduction, not a design check. Compare with:
 
 | Study | Quantity | Expected | Tolerance | Where the number comes from |
 |---|---|---|---|---|
-| buck | blf mode 1 | 109.5 | 10 % | CalculiX C3D10 solid model 109.5 kip; stepped beam model 123.5 kip (results/tables/fea_whole_jack_buckling.csv) |
+| buck | blf mode 1 | 92.8 | 10 % | CalculiX C3D10 solid model 92.8 kip; stepped beam model 103.8 kip (results/tables/fea_whole_jack_buckling.csv) |
 
 ## Report
 Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.
@@ -32,3 +32,4 @@ Units IPS as well as SI. Plots: displaced shape; first buckling mode where there
 
 ## Revisions
 - 2026-11-24: first version.
+- 2026-11-25: regenerated; expected values recomputed.

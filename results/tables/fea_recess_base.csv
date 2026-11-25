@@ -1,0 +1,3 @@
+variant,base,nodes,plate_vm_psi_per_kip,first_yield_lb,strip_cantilever_psi_per_kip,mean_shear_at_nut_psi_per_kip,corner_lift_in_per_kip,allowable_lb,vm_at_allowable_psi
+X1,4 x 0.375,26038,4772,7540,2532,617,0.00085,7109,33926
+X2,6 x 0.5,73329,2392,15050,1249,268,0.00071,14415,34477

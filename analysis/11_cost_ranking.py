@@ -64,7 +64,7 @@ pd.concat([pd.DataFrame(v).assign(design=k) for k, v in lines10.items()]).to_csv
 # %%
 R_B, R_F, R_T, LIFT = dem["braced_required_lb"], dem["free_required_lb"], dem["turn_required_lb"], dem["lift_reaction_lb"]
 rows = []
-for j in dz.VARIANTS:
+for j in [v for v in dz.VARIANTS if v.role == "pier"]:       # the low-clearance and joist jacks do other jobs: see docs/low_clearance.md
     k = j.key
     braced = float(l1.loc[k, "allow_lb"]); turn = float(l1.loc[k, "turn_under_load_lb"])
     free2 = float(lean.loc[k, "2 deg"]) if k in lean.index else 0.0
@@ -80,7 +80,7 @@ for j in dz.VARIANTS:
     safety = 10 * (0.40 * min(1, braced / R_B) + 0.30 * min(1, free2 / R_F) + 0.15 * min(1, tip / 10.0) + 0.15 * min(1, two_x / LIFT))
     effort = wl + 3 * cuts + 4 * holes                       # weld inches + 3 per cut + 4 per drilled part
     rows.append(dict(design=k, braced=braced, free2=free2, turn=turn, on_2x=round(two_x, -1), tip_deg=round(tip, 1), weight=round(w, 1),
-                     travel=j.ext, weld_in=round(wl), cuts=cuts, drilled=holes, mail_order=mail, effort=effort,
+                     travel=(j.travel if j.recess else j.ext), weld_in=round(wl), cuts=cuts, drilled=holes, mail_order=mail, effort=effort,
                      rated_pier_lb=round(rated, -1), rated_hold_only_lb=round(rated_hold, -1), safety=round(safety, 1)))
 rk = pd.DataFrame(rows).merge(costs[["design"] + [f"{n} jacks: each, $" for n in QTY] + [f"{n}: surplus steel, each, $" for n in QTY]], on="design")
 emax = rk.effort.max()
@@ -141,7 +141,7 @@ ax.text(0, -0.12, "* does not meet all three McIlhenny demands. Weights and form
 fig.savefig(FIG / "R_scores.png", dpi=150, bbox_inches="tight")
 
 fig, ax = plt.subplots(figsize=(7.8, 4.4))
-show = costs[costs.design.isin(["D1-B", "M2", "D3-B", "M1-F", "M1-H", "C1", "S1", "TC", "TS"])]
+show = costs[costs.design.isin(["D1-B", "M2", "D3-B", "M1-F", "M1-H", "C1", "S1", "X1", "X2", "J1", "J1-C", "TC", "TS"])]
 x = np.arange(len(show)); w = 0.26
 for i, n in enumerate(QTY):
     ax.bar(x + (i - 1) * w, show[f"{n} jacks: each, $"], w * 0.9, color=SERIES[i], label=f"batch of {n}")
@@ -163,7 +163,7 @@ def price_table():
         for L, p, st, tag in opts:
             rows.append((f'{nps}" Sch {sch} black pipe, plain end', f"{L / 12:g} ft", p, p / L * 12, st, tag))
     for (lab, mat), opts in cost.ROD.items():
-        for L, p, st, tag in opts:
+        for L, p, st, tag, *_ in opts:
             rows.append((f"{lab} rod", f"{L / 12:g} ft", p, p / L * 12, st, tag))
     for nm, opts in cost.LUMBER.items():
         for L, p, st, tag in opts:
@@ -180,7 +180,7 @@ c1, s1 = rk.set_index("design").loc["C1"], rk.set_index("design").loc["S1"]
 S = f"""# Material cost: 4, 10 and 16 jacks
 
 Made by `analysis/11_cost_ranking.py` from the cut lists (`osj/cutlist.py`) and the price table in `osj/cost.py`.
-Prices were read on 2026-11-24 from the sellers' web listings. Walk-in prices, tax and delivery will differ, and
+Prices were read on 2026-11-24 and 2026-11-25 from the sellers' web listings. Where to buy each line, with item numbers: [`supplies.md`](supplies.md). Walk-in prices, tax and delivery will differ, and
 labour and tools are not counted.
 
 ## Summary
@@ -188,7 +188,8 @@ labour and tools are not counted.
 - **The cost build (C1) is about ${c1['10 jacks: each, $']:.0f} per jack in a batch of 10 and ${c1['4 jacks: each, $']:.0f} in a batch of 4; with surplus steel about ${c1['10: surplus steel, each, $']:.0f}.** The strength build (S1) is about ${s1['10 jacks: each, $']:.0f} and ${s1['4 jacks: each, $']:.0f}; with surplus steel about ${s1['10: surplus steel, each, $']:.0f}.
 - **Batch size matters because steel is sold in sticks.** At 4 jacks most of what you pay for is left over. At 10 to 16 the cost per jack settles.
 - **Surplus (less-than-prime) steel roughly halves the steel cost.** Texas Iron & Metal listed plate at $59.50 to $73.50 per 100 lb in its July 2026 specials; $0.75 per lb is used here to allow for small pieces. Retail cut lengths at Steel Supply L.P. work out near $1.47 per lb for flat bar and $2.05 per lb for pipe.
-- **Screws and nuts are where the estimates are.** The 1-1/2 in Acme rod and nuts in S1 are priced by estimate; the 1-1/4 in Acme rod is a listed price ($18.83 per ft, cut to length) and its nut is $3.19 in a pack of 12 or $20.30 singly.
+- **Rod and nuts cost more than first priced.** The 1 in rod is now the plain-finish one ($37.91, or $89.13 for three) because it is welded; the first table used a zinc-plated rod at $18.94. The 1-1/2 in Acme rod ($22.31 per ft) and nut ($21.86) are now the maker's listed prices. C1 rose about ${c1['10 jacks: each, $'] - 48:.0f} a jack at ten and S1 about ${s1['10 jacks: each, $'] - 90:.0f}.
+- **Low-clearance and joist jacks:** X1 about ${costs.set_index('design').loc['X1', '10 jacks: each, $']:.0f} and X2 about ${costs.set_index('design').loc['X2', '10 jacks: each, $']:.0f} each at ten; J1 about ${costs.set_index('design').loc['J1', '10 jacks: each, $']:.0f} and J1-C about ${costs.set_index('design').loc['J1-C', '10 jacks: each, $']:.0f} (`low_clearance.md`).
 - **For a tall 4x4 post, buying the screw hardware is cheaper than building it.** Import 4x4 shore jacks were listed near $39 and the Akron near $94, against ${costs.set_index('design').loc['TC', '10 jacks: each, $']:.0f} per TC including its post, lagged base and cap. Seller ratings were not verified.
 
 ## Cost per jack
@@ -225,7 +226,7 @@ Line items for every design: `results/tables/cost_lines_10.csv`.
 ## Price table
 
 Status: **listed** = read from the seller's page on 2026-11-24; **excerpt** = from a search-result excerpt of the seller's page, page not opened; **estimate** = no listing found, basis given.
-Source tags are in `docs/bibliography.md`, section 7.
+Source tags are in `docs/bibliography.md`, sections 7 and 9.
 
 {md(pt, '{:,.2f}')}
 
@@ -236,8 +237,7 @@ Any flat bar or pipe size not in the table is priced by weight at the retail rat
 ## How the estimates were made
 
 - **No listing for a size:** price by weight at the listed rate for the nearest listed size from the same seller.
-- **1-1/2 in-4 Acme rod:** Roton's listed price for its 1-1/2 in stub Acme screw ($31.72 per ft) as a stand-in. Nuts: the 1-1/4 in Acme heavy hex nut price scaled by weight.
-- **Common hardware with no listing read** (1 in nuts, coupling nut, bolts): typical hardware-store prices from memory. Replace them with the shelf price.
+- **Common hardware with no listing read** (bolts, 1-1/4 in nuts): typical hardware-store prices from memory. Replace them with the shelf price.
 - **Surplus steel:** $0.75 per lb against listed specials of $0.60 to $0.74 per lb for full plates. Yard prices for small pieces vary; older forum reports for Houston range from $0.50 to $1.50 per lb.
 - **Consumables:** weld metal from the weld schedule at 60 % electrode efficiency and $2.70 per lb (E7018, 10 lb box at $26.95); $0.35 of cut-off wheel per cut; $1 of paint per jack.
 """
@@ -254,7 +254,8 @@ byq = rk[["design"] + [f"{n} jacks: each, $" for n in QTY] + [f"$ per kip of rat
 top = rk.iloc[0]
 R = f"""# Ranking: safety, usability and cost
 
-Made by `analysis/11_cost_ranking.py`. The ranking is for the McIlhenny house demands (`docs/mcilhenny.md`):
+Made by `analysis/11_cost_ranking.py`. The ranking covers the short pier jacks. The low-clearance jacks (X1, X2) and the joist jacks (J1, J1-C) do other jobs and are in `docs/low_clearance.md`.
+It is for the McIlhenny house demands (`docs/mcilhenny.md`):
 a pier carries about {LIFT:,.0f} lb while lifting. A jack must be allowed {R_B:,.0f} lb when the house is braced,
 {R_F:,.0f} lb free-standing at 2 degrees of lean, and its screw must turn under {R_T:,.0f} lb.
 All capacities are calculated, not tested.
@@ -264,7 +265,7 @@ All capacities are calculated, not tested.
 - **{', '.join(rk[rk.meets_all_three].design)} meet all three demands.** {', '.join(rk[rk.meets_hold_only & ~rk.meets_all_three].design)} meet the two holding demands but their screws should not be turned under a leading pier: lift with a bottle jack and use them to hold.
 - **Best overall and lowest cost that meets all three: C1** (safety {c1.safety}, usability {c1.usability}), about ${c1['10 jacks: each, $']:.0f} per jack in a batch of 10, rated for a {c1.rated_pier_lb:,.0f} lb pier.
 - **M1-F and M1-H fail only on turning.** A second nut tack-welded to the first would bring their turning limit to about 6,500 lb.
-- **Most margin: S1**, rated for a {s1.rated_pier_lb:,.0f} lb pier at about ${s1['10 jacks: each, $']:.0f} per jack. Its Acme screw is mail-order and partly priced by estimate.
+- **Most margin: S1**, rated for a {s1.rated_pier_lb:,.0f} lb pier at about ${s1['10 jacks: each, $']:.0f} per jack. Its Acme screw and nuts are mail-order.
 - The order of the top designs does not change between 4, 10 and 16 jacks; only the price per jack does.
 
 ![scores](../results/figs/R_scores.png)

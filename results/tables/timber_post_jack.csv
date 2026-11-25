@@ -1,7 +1,7 @@
 shore_height_ft,plumb_allow_lb,governs,allow_at_1deg_lb,allow_at_2deg_lb,tip_deg_at_3kip
 2,6400,base: bearing on wood block (side grain),3710,3170,5.8
 3,6400,base: bearing on wood block (side grain),3410,2640,3.85
-4,6400,base: bearing on wood block (side grain),3110,2110,2.87
-5,6400,base: bearing on wood block (side grain),2820,1570,2.28
-6,6400,base: bearing on wood block (side grain),2500,1030,1.89
-8,6250,"timber post: NDS column (Ke=1.0, CD=1.0)",1830,0,1.38
+4,6400,base: bearing on wood block (side grain),3100,2100,2.87
+5,6400,base: bearing on wood block (side grain),2790,1560,2.28
+6,6400,base: bearing on wood block (side grain),2450,1020,1.89
+8,6250,"timber post: NDS column (Ke=1.0, CD=1.0)",1730,0,1.37

@@ -28,7 +28,8 @@
     "screw": {
      "D": 1.0,
      "tpi": 8,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "A307",
     "ext": 4.0,
@@ -52,6 +53,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [
@@ -276,7 +282,8 @@
     "screw": {
      "D": 1.0,
      "tpi": 8,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "A307",
     "ext": 4.0,
@@ -300,6 +307,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [
@@ -523,7 +535,8 @@
     "screw": {
      "D": 1.0,
      "tpi": 8,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "A307",
     "ext": 4.0,
@@ -547,6 +560,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [
@@ -768,7 +786,8 @@
     "screw": {
      "D": 1.0,
      "tpi": 8,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "A307",
     "ext": 4.0,
@@ -792,6 +811,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [
@@ -1015,7 +1039,8 @@
     "screw": {
      "D": 1.0,
      "tpi": 8,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "A307",
     "ext": 4.0,
@@ -1039,6 +1064,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": {
      "inner": {
       "nps": "2",
@@ -1332,7 +1362,8 @@
     "screw": {
      "D": 1.0,
      "tpi": 8,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "A307",
     "ext": 4.0,
@@ -1356,6 +1387,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": {
      "inner": {
       "nps": "2-1/2",
@@ -1649,7 +1685,8 @@
     "screw": {
      "D": 1.25,
      "tpi": 7,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "LCROD",
     "ext": 8.0,
@@ -1673,6 +1710,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [
@@ -1910,7 +1952,8 @@
     "screw": {
      "D": 1.25,
      "tpi": 7,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "LCROD",
     "ext": 8.0,
@@ -1934,6 +1977,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [
@@ -2171,7 +2219,8 @@
     "screw": {
      "D": 0.75,
      "tpi": 10,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "LCROD",
     "ext": 4.0,
@@ -2195,6 +2244,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [
@@ -2412,7 +2466,8 @@
     "screw": {
      "D": 0.375,
      "tpi": 16,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "A307",
     "ext": 2.0,
@@ -2436,6 +2491,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [
@@ -2559,7 +2619,8 @@
     "screw": {
      "D": 1.25,
      "tpi": 5,
-     "form": "ACME"
+     "form": "ACME",
+     "minor": 0.999
     },
     "screw_mat": "ACME-LC",
     "ext": 6.0,
@@ -2583,6 +2644,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": {
      "b": 3.5,
@@ -2691,9 +2757,9 @@
    "limit_states": [
     {
      "mode": "screw: yield/buckling (K=2.0)",
-     "expected_onset_lb": 26547,
+     "expected_onset_lb": 23630,
      "safety_factor": 1.67,
-     "allowable_lb": 15896,
+     "allowable_lb": 14149,
      "kind": "strength"
     },
     {
@@ -2733,8 +2799,8 @@
     }
    ],
    "free_standing_allowable_lb": {
-    "0.5 deg": 3080.0,
-    "1 deg": 2500.0,
+    "0.5 deg": 2920.0,
+    "1 deg": 2450.0,
     "2 deg": 1020.0,
     "3 deg": 0.0,
     "4 deg": 0.0,
@@ -2765,7 +2831,8 @@
     "screw": {
      "D": 1.25,
      "tpi": 5,
-     "form": "ACME"
+     "form": "ACME",
+     "minor": 0.999
     },
     "screw_mat": "ACME-LC",
     "ext": 5.0,
@@ -2789,6 +2856,11 @@
      "E7018"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [],
@@ -2943,9 +3015,9 @@
    "limit_states": [
     {
      "mode": "screw: yield/buckling (K=2.0)",
-     "expected_onset_lb": 27665,
+     "expected_onset_lb": 24732,
      "safety_factor": 1.67,
-     "allowable_lb": 16566,
+     "allowable_lb": 14809,
      "kind": "strength"
     },
     {
@@ -3020,13 +3092,13 @@
     }
    ],
    "free_standing_allowable_lb": {
-    "0.5 deg": 5820.0,
-    "1 deg": 5170.0,
-    "2 deg": 3560.0,
-    "3 deg": 2500.0,
-    "4 deg": 1930.0,
-    "5 deg": 1560.0,
-    "7.5 deg": 940.0,
+    "0.5 deg": 5760.0,
+    "1 deg": 4920.0,
+    "2 deg": 3060.0,
+    "3 deg": 2170.0,
+    "4 deg": 1660.0,
+    "5 deg": 1360.0,
+    "7.5 deg": 890.0,
     "10 deg": 0.0
    }
   },
@@ -3052,7 +3124,8 @@
     "screw": {
      "D": 1.25,
      "tpi": 5,
-     "form": "ACME"
+     "form": "ACME",
+     "minor": 0.999
     },
     "screw_mat": "ACME-LC",
     "ext": 5.0,
@@ -3076,6 +3149,11 @@
      "E7018"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [],
@@ -3217,9 +3295,9 @@
    "limit_states": [
     {
      "mode": "screw: yield/buckling (K=2.0)",
-     "expected_onset_lb": 27665,
+     "expected_onset_lb": 24732,
      "safety_factor": 1.67,
-     "allowable_lb": 16566,
+     "allowable_lb": 14809,
      "kind": "strength"
     },
     {
@@ -3294,14 +3372,14 @@
     }
    ],
    "free_standing_allowable_lb": {
-    "0.5 deg": 7960.0,
-    "1 deg": 6860.0,
-    "2 deg": 5450.0,
-    "3 deg": 4510.0,
-    "4 deg": 3630.0,
-    "5 deg": 2980.0,
-    "7.5 deg": 1950.0,
-    "10 deg": 1320.0
+    "0.5 deg": 7590.0,
+    "1 deg": 6440.0,
+    "2 deg": 5090.0,
+    "3 deg": 3930.0,
+    "4 deg": 3120.0,
+    "5 deg": 2580.0,
+    "7.5 deg": 1730.0,
+    "10 deg": 1150.0
    }
   },
   "M1-H": {
@@ -3326,7 +3404,8 @@
     "screw": {
      "D": 1.25,
      "tpi": 5,
-     "form": "ACME"
+     "form": "ACME",
+     "minor": 0.999
     },
     "screw_mat": "ACME-LC",
     "ext": 5.0,
@@ -3350,6 +3429,11 @@
      "E7018"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [],
@@ -3491,9 +3575,9 @@
    "limit_states": [
     {
      "mode": "screw: yield/buckling (K=2.0)",
-     "expected_onset_lb": 27665,
+     "expected_onset_lb": 24732,
      "safety_factor": 1.67,
-     "allowable_lb": 16566,
+     "allowable_lb": 14809,
      "kind": "strength"
     },
     {
@@ -3568,14 +3652,14 @@
     }
    ],
    "free_standing_allowable_lb": {
-    "0.5 deg": 9260.0,
-    "1 deg": 8130.0,
-    "2 deg": 5890.0,
-    "3 deg": 4490.0,
-    "4 deg": 3590.0,
-    "5 deg": 2950.0,
-    "7.5 deg": 2030.0,
-    "10 deg": 1360.0
+    "0.5 deg": 8690.0,
+    "1 deg": 7340.0,
+    "2 deg": 5190.0,
+    "3 deg": 3900.0,
+    "4 deg": 3090.0,
+    "5 deg": 2550.0,
+    "7.5 deg": 1770.0,
+    "10 deg": 1180.0
    }
   },
   "M2": {
@@ -3600,7 +3684,8 @@
     "screw": {
      "D": 1.0,
      "tpi": 8,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "A307",
     "ext": 3.0,
@@ -3624,6 +3709,11 @@
      "E7018"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [],
@@ -3843,7 +3933,8 @@
     "screw": {
      "D": 1.0,
      "tpi": 8,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "LCROD",
     "ext": 3.0,
@@ -3873,10 +3964,15 @@
      "E7018"
     ],
     "hole_clear": 0.0625,
+    "af_nut": 1.375,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [
-     "1 in-8 coupling nut 2-3/4 in long, 1-1/2 in across flats: check the one you buy",
+     "1 in-8 coupling nut 2-3/4 in long, 1-3/8 in across flats (two sellers' listings agree); some are 2-1/2 long and 1-1/4 across: check the one you buy",
      "low-carbon all-thread at 36 ksi yield"
     ],
     "notes": "every plate comes off one 3/8 x 4 flat bar; the coupling nut is what lets the screw be turned under load"
@@ -4032,23 +4128,23 @@
     },
     {
      "mode": "nut seat: bearing on cap plate",
-     "expected_onset_lb": 57057,
+     "expected_onset_lb": 38767,
      "safety_factor": 2.0,
-     "allowable_lb": 28528,
+     "allowable_lb": 19383,
      "kind": "strength"
     },
     {
      "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
-     "expected_onset_lb": 24496,
+     "expected_onset_lb": 20877,
      "safety_factor": 1.67,
-     "allowable_lb": 14668,
+     "allowable_lb": 12501,
      "kind": "strength"
     },
     {
      "mode": "cap plate: punching shear around the nut",
-     "expected_onset_lb": 38170,
+     "expected_onset_lb": 34989,
      "safety_factor": 1.5,
-     "allowable_lb": 25447,
+     "allowable_lb": 23326,
      "kind": "strength"
     },
     {
@@ -4093,7 +4189,7 @@
     "2 deg": 3600.0,
     "3 deg": 2650.0,
     "4 deg": 2070.0,
-    "5 deg": 1570.0,
+    "5 deg": 1490.0,
     "7.5 deg": 0.0,
     "10 deg": 0.0
    }
@@ -4120,7 +4216,8 @@
     "screw": {
      "D": 1.5,
      "tpi": 4,
-     "form": "ACME"
+     "form": "ACME",
+     "minor": 1.196
     },
     "screw_mat": "ACME-LC",
     "ext": 3.0,
@@ -4150,6 +4247,11 @@
      "E7018"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": null,
     "assumed": [
@@ -4293,9 +4395,9 @@
    "limit_states": [
     {
      "mode": "screw: yield/buckling (K=2.0)",
-     "expected_onset_lb": 40879,
+     "expected_onset_lb": 37156,
      "safety_factor": 1.67,
-     "allowable_lb": 24478,
+     "allowable_lb": 22249,
      "kind": "strength"
     },
     {
@@ -4356,13 +4458,1085 @@
     }
    ],
    "free_standing_allowable_lb": {
-    "0.5 deg": 9730.0,
-    "1 deg": 9300.0,
-    "2 deg": 8430.0,
-    "3 deg": 7350.0,
-    "4 deg": 6060.0,
-    "5 deg": 5090.0,
+    "0.5 deg": 9700.0,
+    "1 deg": 9220.0,
+    "2 deg": 8250.0,
+    "3 deg": 6770.0,
+    "4 deg": 5420.0,
+    "5 deg": 4480.0,
     "7.5 deg": 2160.0,
+    "10 deg": 0.0
+   }
+  },
+  "X1": {
+   "parameters": {
+    "key": "X1",
+    "title": "Low-clearance cost build: 1\"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head",
+    "source": "this study",
+    "body": null,
+    "body_len": 12.0,
+    "base": [
+     4,
+     0.375
+    ],
+    "cap": [
+     4.0,
+     0.25
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN",
+     "minor": null
+    },
+    "screw_mat": "LCROD",
+    "ext": 4.375,
+    "nut_heavy": false,
+    "nut_len": 2.75,
+    "top": [
+     "swivel",
+     4,
+     0.375
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": 6.0,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "af_nut": 1.375,
+    "recess": true,
+    "wrench_h": 0.875,
+    "head_af": 1.5,
+    "role": "low",
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "1 in-8 plain-finish coupling nut 2-3/4 long, 1-3/8 across flats",
+     "low-carbon plain all-thread at 36 ksi yield",
+     "a 2 in hole about 5 in deep can be made in the ground under the pad"
+    ],
+    "notes": "the nut hangs below the base plate, so only the base plate, the wrench nut and the head plate stand above the pad"
+   },
+   "height_in": 5.375,
+   "weight_lb": 6.9,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.625 hole, centred (the jacking nut passes through it)",
+     "weight_lb": 1.7,
+     "desc": "4 x 4 x 0.375 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "coupling nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.9,
+     "desc": "1\"-8 UNC coupling nut, 2.75 long, PLAIN finish (it is welded)"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1\"-8 UNC",
+      "LCROD"
+     ],
+     "length": 7.375,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.45,
+     "desc": "1\"-8 UNC rod, plain finish"
+    },
+    {
+     "part": "wrench nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.3,
+     "desc": "1\"-8 UNC hex nut welded on the screw, top face 1/4 in below the screw end"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 6.0,
+     "qty": 1,
+     "holes": "1 x 1.062 hole, centred (the screw end sits in it)",
+     "weight_lb": 2.55,
+     "desc": "4 x 6 x 0.375 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "jacking nut to base plate, all round, top face",
+     "fillet_leg_in": 0.1875,
+     "length_in": 4.76
+    },
+    {
+     "joint": "jacking nut to base plate, all round, underside",
+     "fillet_leg_in": 0.1875,
+     "length_in": 4.76
+    },
+    {
+     "joint": "wrench nut to the screw, all round, top and bottom",
+     "fillet_leg_in": 0.1875,
+     "length_in": 6.28
+    },
+    {
+     "joint": "stop: a weld bead across the bottom end of the screw, after assembly",
+     "fillet_leg_in": 0.125,
+     "length_in": 1.0
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 18523,
+     "safety_factor": 1.67,
+     "allowable_lb": 11092,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 194976,
+     "safety_factor": 2.0,
+     "allowable_lb": 97488,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 6230,
+     "safety_factor": 1.0,
+     "allowable_lb": 6230,
+     "kind": "operation"
+    },
+    {
+     "mode": "weld: jacking nut to base plate (one fillet all round counted; a second is made on the other face)",
+     "expected_onset_lb": 26519,
+     "safety_factor": 2.0,
+     "allowable_lb": 13260,
+     "kind": "strength"
+    },
+    {
+     "mode": "wrench nut: bearing on the loose head plate",
+     "expected_onset_lb": 68808,
+     "safety_factor": 2.0,
+     "allowable_lb": 34404,
+     "kind": "strength"
+    },
+    {
+     "mode": "base plate: shear around the nut",
+     "expected_onset_lb": 34989,
+     "safety_factor": 1.5,
+     "allowable_lb": 23326,
+     "kind": "strength"
+    },
+    {
+     "mode": "base plate: first yield round the nut (uniform pad pressure)",
+     "expected_onset_lb": 7109,
+     "safety_factor": 1.0,
+     "allowable_lb": 7109,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 12827,
+     "safety_factor": null,
+     "allowable_lb": 8401,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 14781,
+     "safety_factor": null,
+     "allowable_lb": 9592,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 5710.0,
+    "1 deg": 5430.0,
+    "2 deg": 4860.0,
+    "3 deg": 3950.0,
+    "4 deg": 3260.0,
+    "5 deg": 2750.0,
+    "7.5 deg": 1950.0,
+    "10 deg": 1510.0
+   }
+  },
+  "X2": {
+   "parameters": {
+    "key": "X2",
+    "title": "Low-clearance strength build: 1-1/2\"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head",
+    "source": "this study",
+    "body": null,
+    "body_len": 12.0,
+    "base": [
+     6,
+     0.5
+    ],
+    "cap": [
+     4.0,
+     0.25
+    ],
+    "screw": {
+     "D": 1.5,
+     "tpi": 4,
+     "form": "ACME",
+     "minor": 1.196
+    },
+    "screw_mat": "ACME-LC",
+    "ext": 5.0,
+    "nut_heavy": true,
+    "nut_len": 3.0,
+    "top": [
+     "swivel",
+     4,
+     0.75
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": 8.0,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.25,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": true,
+    "wrench_h": 1.5,
+    "head_af": 2.375,
+    "role": "low",
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "Acme hex nuts 2-3/8 across flats and 1-1/2 long, as the maker lists them",
+     "mild-steel screw strength (36 ksi)",
+     "a 3 in hole about 5 in deep can be made in the ground under the pad"
+    ],
+    "notes": "same layout as X1 with the S1 screw: twice the lift per turn and half as much again turning capacity"
+   },
+   "height_in": 6.5,
+   "weight_lb": 19.43,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      6.0
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "1 x 2.8125 hole, centred (the jacking nut passes through it)",
+     "weight_lb": 5.1,
+     "desc": "6 x 6 x 0.5 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/2\"-4 Acme"
+     ],
+     "length": 0,
+     "qty": 2,
+     "holes": "",
+     "weight_lb": 2.58,
+     "desc": "two 1-1/2\"-4 Acme hex nuts, 1.5 long each, welded to each other and through the base plate"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1-1/2\"-4 Acme",
+      "ACME-LC"
+     ],
+     "length": 8.25,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.65,
+     "desc": "1-1/2\"-4 Acme rod, plain finish"
+    },
+    {
+     "part": "wrench nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/2\"-4 Acme"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.29,
+     "desc": "1-1/2\"-4 Acme hex nut welded on the screw, top face 1/4 in below the screw end"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.75,
+      4.0
+     ],
+     "length": 8.0,
+     "qty": 1,
+     "holes": "1 x 1.562 hole, centred (the screw end sits in it)",
+     "weight_lb": 6.81,
+     "desc": "4 x 8 x 0.75 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "jacking nut to base plate, all round, top face",
+     "fillet_leg_in": 0.25,
+     "length_in": 8.23
+    },
+    {
+     "joint": "jacking nut to base plate, all round, underside",
+     "fillet_leg_in": 0.25,
+     "length_in": 8.23
+    },
+    {
+     "joint": "lower jacking nut to upper, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 8.23
+    },
+    {
+     "joint": "wrench nut to the screw, all round, top and bottom",
+     "fillet_leg_in": 0.1875,
+     "length_in": 9.42
+    },
+    {
+     "joint": "stop: a weld bead across the bottom end of the screw, after assembly",
+     "fillet_leg_in": 0.125,
+     "length_in": 1.0
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 38131,
+     "safety_factor": 1.67,
+     "allowable_lb": 22833,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 257876,
+     "safety_factor": 2.0,
+     "allowable_lb": 128938,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 9395,
+     "safety_factor": 1.0,
+     "allowable_lb": 9395,
+     "kind": "operation"
+    },
+    {
+     "mode": "weld: jacking nut to base plate (one fillet all round counted; a second is made on the other face)",
+     "expected_onset_lb": 61075,
+     "safety_factor": 2.0,
+     "allowable_lb": 30537,
+     "kind": "strength"
+    },
+    {
+     "mode": "wrench nut: bearing on the loose head plate",
+     "expected_onset_lb": 192281,
+     "safety_factor": 2.0,
+     "allowable_lb": 96141,
+     "kind": "strength"
+    },
+    {
+     "mode": "base plate: shear around the nut",
+     "expected_onset_lb": 80582,
+     "safety_factor": 1.5,
+     "allowable_lb": 53721,
+     "kind": "strength"
+    },
+    {
+     "mode": "base plate: first yield round the nut (uniform pad pressure)",
+     "expected_onset_lb": 14415,
+     "safety_factor": 1.0,
+     "allowable_lb": 14415,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 27842,
+     "safety_factor": null,
+     "allowable_lb": 16672,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 26419,
+     "safety_factor": null,
+     "allowable_lb": 15820,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 10800.0,
+    "1 deg": 9870.0,
+    "2 deg": 9090.0,
+    "3 deg": 8320.0,
+    "4 deg": 7340.0,
+    "5 deg": 6210.0,
+    "7.5 deg": 4470.0,
+    "10 deg": 3460.0
+   }
+  },
+  "J1": {
+   "parameters": {
+    "key": "J1",
+    "title": "Joist jack, sized to the joist: 1-1/4\" pipe, 3/4\"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side",
+    "source": "this study",
+    "body": {
+     "nps": "1-1/4",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     4,
+     0.25
+    ],
+    "cap": [
+     3,
+     0.25
+    ],
+    "screw": {
+     "D": 0.75,
+     "tpi": 10,
+     "form": "UN",
+     "minor": null
+    },
+    "screw_mat": "LCROD",
+    "ext": 3.0,
+    "nut_heavy": false,
+    "nut_len": 2.25,
+    "top": [
+     "plate",
+     4,
+     0.25
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": 6.0,
+    "head_stiff": true,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": [
+     2.0,
+     0.25,
+     2.125
+    ],
+    "weld": [
+     0.125,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "af_nut": 1.0,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "joist",
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "joists 1-1/2 to 2 in thick: the 2-1/8 in channel is packed with shims",
+     "3/4 in-10 coupling nut 2-1/4 long, 1 in across flats (some are 1-1/8): check the one you buy",
+     "low-carbon plain all-thread at 36 ksi yield"
+    ],
+    "notes": "every steel limit sits just above what 6 in of a 2x edge can take (about 5.1 kip), so nothing is carried that the joist cannot use"
+   },
+   "height_in": 18.0,
+   "weight_lb": 9.84,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.25,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.13,
+     "desc": "4 x 4 x 0.25 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "1-1/4",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.28,
+     "desc": "1-1/4\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.25,
+      3.0
+     ],
+     "length": 3,
+     "qty": 1,
+     "holes": "1 x 0.812 hole, centred",
+     "weight_lb": 0.64,
+     "desc": "3 x 3 x 0.25 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "coupling nut 3/4\"-10 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.9,
+     "desc": "3/4\"-10 UNC coupling nut, 2.25 long"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "3/4\"-10 UNC",
+      "LCROD"
+     ],
+     "length": 9.5,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.05,
+     "desc": "3/4\"-10 UNC rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "hex nut 3/4\"-10 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.25,
+      4.0
+     ],
+     "length": 6.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.7,
+     "desc": "4 x 6 x 0.25 head plate"
+    },
+    {
+     "part": "saddle lug",
+     "stock": [
+      "flat",
+      0.25,
+      2.0
+     ],
+     "length": 6.0,
+     "qty": 2,
+     "holes": "1 x 5/16 hole each, centred",
+     "weight_lb": 1.7,
+     "desc": "0.25 x 2 flat on edge, 2.125 in clear between the pair"
+    },
+    {
+     "part": "joist lags",
+     "stock": [
+      "hardware",
+      "lag 1/4 x 1-1/2"
+     ],
+     "length": 0,
+     "qty": 2,
+     "holes": "",
+     "weight_lb": 0.04,
+     "desc": "1/4 x 1-1/2 hex lag screws, one through each lug into the joist"
+    },
+    {
+     "part": "side shims",
+     "stock": [
+      "hardware",
+      "shim set"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "strips 2 x 6: two each of 1/16, 1/8 and 1/4 (sheet metal, hardboard, plywood)"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.125,
+     "length_in": 5.22
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.125,
+     "length_in": 5.22
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 2.36
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 2.36
+    },
+    {
+     "joint": "saddle lugs to the head plate, both sides",
+     "fillet_leg_in": 0.1875,
+     "length_in": 24.0
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 8788,
+     "safety_factor": 1.67,
+     "allowable_lb": 5262,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 118396,
+     "safety_factor": 2.0,
+     "allowable_lb": 59198,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 3800,
+     "safety_factor": 1.0,
+     "allowable_lb": 3800,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 17296,
+     "safety_factor": 2.0,
+     "allowable_lb": 8648,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 10331,
+     "safety_factor": 1.67,
+     "allowable_lb": 6186,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 16965,
+     "safety_factor": 1.5,
+     "allowable_lb": 11310,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 17087,
+     "safety_factor": 1.67,
+     "allowable_lb": 10232,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 20702,
+     "safety_factor": 1.67,
+     "allowable_lb": 12397,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 19357,
+     "safety_factor": 2.0,
+     "allowable_lb": 9678,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 11637,
+     "safety_factor": null,
+     "allowable_lb": 7712,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 8492,
+     "safety_factor": null,
+     "allowable_lb": 5085,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 3120.0,
+    "1 deg": 2550.0,
+    "2 deg": 1640.0,
+    "3 deg": 1130.0,
+    "4 deg": 0.0,
+    "5 deg": 0.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "J1-C": {
+   "parameters": {
+    "key": "J1-C",
+    "title": "Joist jack from C1 stock: 2\" pipe, 1\"-8 all-thread, coupling nut, channel head for one 2x, lag hole each side",
+    "source": "this study",
+    "body": {
+     "nps": "2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     4,
+     0.375
+    ],
+    "cap": [
+     4,
+     0.375
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN",
+     "minor": null
+    },
+    "screw_mat": "LCROD",
+    "ext": 3.0,
+    "nut_heavy": false,
+    "nut_len": 2.75,
+    "top": [
+     "plate",
+     4,
+     0.375
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": 6.0,
+    "head_stiff": true,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": [
+     2.0,
+     0.25,
+     2.125
+    ],
+    "weld": [
+     0.1875,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "af_nut": 1.375,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "joist",
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "joists 1-1/2 to 2 in thick: the 2-1/8 in channel is packed with shims",
+     "low-carbon plain all-thread at 36 ksi yield"
+    ],
+    "notes": "C1 with a channel head: same pipe, flat bar, rod and coupling nut, so one stock list builds both"
+   },
+   "height_in": 18.875,
+   "weight_lb": 14.64,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.7,
+     "desc": "4 x 4 x 0.375 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.66,
+     "desc": "2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.062 hole, centred",
+     "weight_lb": 1.7,
+     "desc": "4 x 4 x 0.375 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "coupling nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.9,
+     "desc": "1\"-8 UNC coupling nut, 2.75 long"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1\"-8 UNC",
+      "LCROD"
+     ],
+     "length": 10.125,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.99,
+     "desc": "1\"-8 UNC rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 6.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.55,
+     "desc": "4 x 6 x 0.375 head plate"
+    },
+    {
+     "part": "saddle lug",
+     "stock": [
+      "flat",
+      0.25,
+      2.0
+     ],
+     "length": 6.0,
+     "qty": 2,
+     "holes": "1 x 5/16 hole each, centred",
+     "weight_lb": 1.7,
+     "desc": "0.25 x 2 flat on edge, 2.125 in clear between the pair"
+    },
+    {
+     "part": "joist lags",
+     "stock": [
+      "hardware",
+      "lag 1/4 x 1-1/2"
+     ],
+     "length": 0,
+     "qty": 2,
+     "holes": "",
+     "weight_lb": 0.04,
+     "desc": "1/4 x 1-1/2 hex lag screws, one through each lug into the joist"
+    },
+    {
+     "part": "side shims",
+     "stock": [
+      "hardware",
+      "shim set"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "strips 2 x 6: two each of 1/16, 1/8 and 1/4 (sheet metal, hardboard, plywood)"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.14
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.14
+    },
+    {
+     "joint": "saddle lugs to the head plate, both sides",
+     "fillet_leg_in": 0.1875,
+     "length_in": 24.0
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 17350,
+     "safety_factor": 1.67,
+     "allowable_lb": 10389,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 194976,
+     "safety_factor": 2.0,
+     "allowable_lb": 97488,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 6230,
+     "safety_factor": 1.0,
+     "allowable_lb": 6230,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 38767,
+     "safety_factor": 2.0,
+     "allowable_lb": 19383,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 20877,
+     "safety_factor": 1.67,
+     "allowable_lb": 12501,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 34989,
+     "safety_factor": 1.5,
+     "allowable_lb": 23326,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 30904,
+     "safety_factor": 1.67,
+     "allowable_lb": 18505,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 34135,
+     "safety_factor": 1.67,
+     "allowable_lb": 20440,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 34120,
+     "safety_factor": 2.0,
+     "allowable_lb": 17060,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 15097,
+     "safety_factor": null,
+     "allowable_lb": 9888,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 8492,
+     "safety_factor": null,
+     "allowable_lb": 5085,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 5000.0,
+    "1 deg": 3720.0,
+    "2 deg": 2650.0,
+    "3 deg": 2010.0,
+    "4 deg": 540.0,
+    "5 deg": 0.0,
+    "7.5 deg": 0.0,
     "10 deg": 0.0
    }
   },
@@ -4384,7 +5558,8 @@
     "screw": {
      "D": 1.0,
      "tpi": 8,
-     "form": "UN"
+     "form": "UN",
+     "minor": null
     },
     "screw_mat": "LCROD",
     "ext": 3.25,
@@ -4414,6 +5589,11 @@
      "E6011"
     ],
     "hole_clear": 0.0625,
+    "af_nut": 1.375,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": null,
     "post": {
      "b": 3.5,
@@ -4634,7 +5814,8 @@
     "screw": {
      "D": 1.25,
      "tpi": 5,
-     "form": "ACME"
+     "form": "ACME",
+     "minor": 0.999
     },
     "screw_mat": "ACME-LC",
     "ext": 4.0,
@@ -4664,6 +5845,11 @@
      "E7018"
     ],
     "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
     "tele": {
      "inner": {
       "nps": "2",
@@ -4863,9 +6049,9 @@
    "limit_states": [
     {
      "mode": "screw: yield/buckling (K=2.0)",
-     "expected_onset_lb": 27397,
+     "expected_onset_lb": 24467,
      "safety_factor": 1.67,
-     "allowable_lb": 16405,
+     "allowable_lb": 14651,
      "kind": "strength"
     },
     {
@@ -4962,8 +6148,8 @@
    ],
    "braced_allowable_lb_by_height_ft": {
     "7": 8283,
-    "8": 7159,
-    "9": 5859
+    "8": 7100,
+    "9": 5828
    }
   }
  }

@@ -11,16 +11,19 @@ WS = HERE / "sw-parts"
 chk = json.loads((HERE / "kit_check.json").read_text())
 man = json.loads((HERE / "manifest.json").read_text())
 des = json.loads((HERE / "designs.json").read_text())["designs"]
-DATE = "2026-11-24"
+DATE = "2026-11-25"
+FIRST = "2026-11-24"
+NEW = {"X1", "X2", "J1", "J1-C"}        # designs added on DATE
 SRC = "ticohannan/open-screw-jack:handoff/solidworks/sw-parts"
 REL = {"units": {"part": "IPS", "drawing": [{"system": "IPS", "decimals": 3}], "primary": "IPS"}, "after_build": {"leave_open": "none"}}
-KEY = {"osj_c1_asm": "C1", "osj_s1_asm": "S1", "osj_m1f_asm": "M1-F", "osj_tc_asm": "TC", "osj_ts_asm": "TS"}
 WHAT = {"body": "welded body: base plate, pipe, cap plate and (where fitted) guide sleeve, modelled as one solid because it is one weldment. A 0.5 mm raised ring under the nut gives analyses a seat face.",
         "nut": "jacking nut, a stand-in hex with a plain bore 0.2 mm over the screw (threads are not modelled).",
         "screw": "screw with what is welded to it: stop collar at the bottom, head plate on top.",
         "foot": "base plate with the screw welded to it.", "socket": "socket plate with a flat-bar box welded on top; the post stands in it.",
         "post": "Southern Pine 4x4 post with a bore in its lower end for the screw.", "cap": "flat-bar box under a 4 x 8 cap plate with two lag holes.",
         "outer": "base plate and outer pipe with one cross hole for the pin.", "inner": "inner pipe with cross holes, cap plate, guide sleeve and nut seat.",
+        "base": "base plate with the jacking nut welded through it and hanging below, one solid. Origin at the bottom of the nut.",
+        "head": "loose head plate with a centre hole for the screw end; it is not welded to anything.",
         "fused": "analysis-only geometry: the whole jack as one bonded solid, screw at its root diameter, as in the CalculiX model."}
 
 
@@ -48,7 +51,8 @@ for a in man["assemblies"]:
          "| Item | Value (mm) | How (caliper / datasheet / drawing) | Date |", "|---|---|---|---|"]
     for pn in a["parts"]:
         sp = json.loads((WS / "specs" / f"{pn}.json").read_text())
-        for q, lab in (("pipe_od", "pipe outside diameter"), ("pipe_id", "pipe inside diameter"), ("rod_d", "screw major diameter"), ("af", "nut across flats"), ("nut_h", "nut length")):
+        for q, lab in (("pipe_od", "pipe outside diameter"), ("pipe_id", "pipe inside diameter"), ("rod_d", "screw major diameter"), ("af", "nut across flats"), ("nut_h", "nut length"),
+                       ("wr_af", "wrench nut across flats")):
             if q in sp["params"]:
                 L.append(f"| {pn}: {lab} | {sp['params'][q]:g} | datasheet (ASME B36.10 pipe, ASME B1.1 / B1.5 threads, ASME B18.2.2 nuts; nominal) | {DATE} |")
     L += ["", "## Frame",
@@ -62,16 +66,20 @@ for a in man["assemblies"]:
               f"   Expected volume **{c['volume_mm3']:,.3f} mm³** (steps: " + ", ".join(f"{s} {v:,.3f}" for s, v in c["steps"].items()) + ").", "", params_table(sp)]
     n0 = len(a["parts"])
     L += ["", f"### Assembly `{name}`",
-          f"{n0 + 1}. Components placed on the common axis by the offsets in `specs/{name}.asm.json`; configurations: " + ", ".join(f"`{c}`" for c in asm["configurations"]) + ".",
+          f"{n0 + 1}. {len(asm['components'])} components placed on the common axis, each offset measured from the origin of the component it refers to, by the expressions in `specs/{name}.asm.json`; "
+          f"{len(asm['configurations'])} configurations: " + ", ".join(f"`{c}`" for c in asm["configurations"]) + ".",
           f"{n0 + 2}. No interference in any configuration (kit offline check passed on {DATE}).",
           f"{n0 + 3}. Assembly mass with A36 / 1020 steel" + (" and pine" if k == "TC" else "") + f" within 3 % of {d['weight_lb']:.1f} lb ({d['weight_lb'] * 0.45359:.2f} kg), the cut-list weight in open-screw-jack.",
           "", "## Nice-to-have",
           "- An exploded view per the `explode` block.", "- A STEP export per configuration.", "",
           "## Mating parts and clearances",
-          "The screw passes through the cap plate hole (1/16 in over the screw) and the nut bore (0.2 mm over, stand-in). No screws in the model.", "",
+          ("The screw passes through the nut bore (0.2 mm over, stand-in) and its top end sits in the head plate hole (1/16 in over). The wrench nut on the screw rests on the fixed nut when collapsed. No screws in the model."
+           if P.get("recess") else "The screw passes through the cap plate hole (1/16 in over the screw) and the nut bore (0.2 mm over, stand-in). No screws in the model."), "",
           "Fasteners (one row per screw; sizes from the workspace's `fab/hardware.json`):",
           "| Use | Size × length | Head | Into (nut / insert / tapped / through) | Grip (Σ parts + washer) | Engagement | On hand? |", "|---|---|---|---|---|---|---|",
-          "| Lag screws through the plate holes (not modelled) | 3/8 in × 4 in | hex | Southern Pine pad and beam | plate thickness | 2-1/2 in of thread | no |", "",
+          ("| Lag screws through the lugs into the joist (not modelled) | 1/4 in × 1-1/2 in | hex | Southern Pine joist | lug and shim | about 1 in of thread | no |" if P.get("lugs") else
+           ("| None | - | - | - | - | - | - |" if not P.get("lag") else
+            "| Lag screws through the plate holes (not modelled) | 3/8 in × 4 in | hex | Southern Pine pad and beam | plate thickness | 2-1/2 in of thread | no |")), "",
           "## Material and process",
           "Welded mild steel: ASTM A36 plate and flat bar, ASTM A53 Grade B Schedule 40 pipe, low-carbon threaded rod (AISI 1018 / 1020 class)." +
           (" Post: Southern Pine No.2, pressure treated." if k == "TC" else "") +
@@ -83,12 +91,14 @@ for a in man["assemblies"]:
           "- Weld beads and weld symbols are not modelled; joints are fused solids.",
           "- Drawings of these prismatic parts (kit gap d01).", "",
           "## Parameters to keep editable",
-          "Every param in the specs; in the assembly `EXT` (screw travel)" + (" and `N` (which cross hole is pinned)" if k == "TS" else "") + ".", "",
+          "Every param in the specs; in the assembly " + ("`LIFT` (screw travel)" if P.get("recess") else "`EXT` (screw travel)") + (" and `N` (which cross hole is pinned)" if k == "TS" else "") + ".", "",
           "## Open questions",
           "- `non-blocking` SolidWorks library names for the materials: `ASTM A36 Steel` and `AISI 1020` are proposed; the pipe is given A36 because the library has no A53. Say if another entry should be used." +
           ("\n- `non-blocking` No library entry for Southern Pine: `Pine` is proposed for mass only (about 35 lb/ft³ needed)." if k == "TC" else ""),
           "- `non-blocking` `after_build.leave_open` is set to `none`.", "",
-          "## Revisions", f"- {DATE}: first version, generated by open-screw-jack `handoff/solidworks/make_requests.py`."]
+          "## Revisions"] + ([f"- {DATE}: first version, generated by open-screw-jack `handoff/solidworks/make_requests.py`."] if k in NEW else
+                             [f"- {FIRST}: first version, generated by open-screw-jack `handoff/solidworks/make_requests.py`.",
+                              f"- {DATE}: regenerated, nothing built yet. Coupling nuts are 1-3/8 in across flats (sellers' listings); Acme root diameters are the maker's (0.999 and 1.196 in)."])
     (WS / "requests" / f"{name}.md").write_text("\n".join(L) + "\n")
 
 for sname in man["studies"]:
@@ -109,6 +119,6 @@ for sname in man["studies"]:
         L.append(f"| {e['study']} | {e['quantity']}{' at ' + e['at'] if 'at' in e else ''}{' mode ' + str(e['mode']) if 'mode' in e else ''} | {e['value']} | {e['tol_pct']} % | {e['closed_form']} |")
     L += ["", "## Report", "Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.", "",
           "## Open questions", "- `non-blocking` The kit's simulation runner is not wired in yet (kit plan `docs/plans/simulation.md`, phases P1 and P2). Until it is, run the study from the script-level probe and report the same quantities.", "",
-          "## Revisions", f"- {DATE}: first version."]
+          "## Revisions", f"- {DATE}: first version." if any(x in sname for x in ("osj_x1", "osj_x2")) else f"- {FIRST}: first version.\n- {DATE}: regenerated; expected values recomputed."]
     (WS / "requests" / f"{sname}.md").write_text("\n".join(L) + "\n")
 print("requests:", len(list((WS / "requests").glob("*.md"))))

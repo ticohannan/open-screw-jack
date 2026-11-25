@@ -1,0 +1,134 @@
+{
+ "name": "osj_j1c_screw",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "rod_d": 25.4,
+  "rod_len": 257.175,
+  "collar_d": 38.1,
+  "collar_t": 6.35,
+  "head_w": 101.6,
+  "head_l": 152.4,
+  "head_t": 9.525,
+  "lug_h": 50.8,
+  "lug_t": 6.35,
+  "lug_gap": 53.975,
+  "lug_hole": 7.938
+ },
+ "features": [
+  {
+   "id": "collar",
+   "op": "extrude",
+   "profile": {
+    "circle": {
+     "d": "collar_d"
+    }
+   },
+   "depth": "collar_t"
+  },
+  {
+   "id": "rod",
+   "op": "extrude",
+   "plane": {
+    "z": "collar_t"
+   },
+   "profile": {
+    "circle": {
+     "d": "rod_d"
+    }
+   },
+   "depth": "rod_len - collar_t"
+  },
+  {
+   "id": "thr",
+   "op": "thread",
+   "thread": "1-8 UNC",
+   "external": true,
+   "edge": {
+    "type": "circle",
+    "z": "collar_t",
+    "near": [
+     "rod_d / 2",
+     0,
+     "collar_t"
+    ]
+   },
+   "length": "rod_len - collar_t"
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "plane": {
+    "z": "rod_len"
+   },
+   "profile": {
+    "rect": {
+     "w": "head_w",
+     "h": "head_l"
+    }
+   },
+   "depth": "head_t"
+  },
+  {
+   "id": "lugs",
+   "op": "extrude",
+   "plane": {
+    "z": "rod_len + head_t"
+   },
+   "depth": "lug_h",
+   "profile": [
+    {
+     "rect": {
+      "w": "lug_t",
+      "h": "head_l",
+      "cx": "-(lug_gap + lug_t) / 2",
+      "cy": 0
+     }
+    },
+    {
+     "rect": {
+      "w": "lug_t",
+      "h": "head_l",
+      "cx": "(lug_gap + lug_t) / 2",
+      "cy": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "lug_holes",
+   "op": "cut",
+   "plane": {
+    "normal": "x",
+    "offset": 0
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "lug_hole",
+      "cx": 0,
+      "cy": "rod_len + head_t + lug_h / 2"
+     }
+    }
+   ]
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "AISI 1020"
+ }
+}

@@ -76,6 +76,7 @@ class Thread:
     D: float          # major diameter, in
     tpi: float        # threads per inch
     form: str = "UN"  # "UN" or "ACME"
+    minor: float = None  # measured or catalogue root diameter; None = basic profile
 
     @property
     def p(self): return 1.0 / self.tpi
@@ -84,6 +85,8 @@ class Thread:
         return self.D - (0.649519 * self.p if self.form == "UN" else 0.5 * self.p)
     @property
     def d_minor(self):  # external thread root
+        if self.minor:
+            return self.minor
         return self.D - (1.226869 * self.p if self.form == "UN" else self.p)
     @property
     def d_minor_nut(self):  # internal thread minor diameter (shear plane of screw threads)

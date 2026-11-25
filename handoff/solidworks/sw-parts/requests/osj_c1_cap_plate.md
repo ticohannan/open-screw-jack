@@ -2,7 +2,7 @@ Status: open
 Kind: analysis
 Study: osj_c1_cap_plate
 Part: sw-parts:osj_c1_body rev 1
-Requested: 2026-11-24 by ticohannan
+Requested: 2026-11-25 by ticohannan
 Source: ticohannan/open-screw-jack:handoff/solidworks/sw-parts/requests/osj_c1_cap_plate.md
 
 # osj_c1_cap_plate
@@ -22,7 +22,7 @@ None: this is a reproduction, not a design check. Compare with:
 
 | Study | Quantity | Expected | Tolerance | Where the number comes from |
 |---|---|---|---|---|
-| static | von_mises_mpa at plate | 14.46 | 20 % | CalculiX 99.5th-percentile von Mises in the plate per kip (results/tables/fea_cap_plate.csv); the reference model has a 3 in pipe stub, so expect the same stress within the tolerance, not the same deflection |
+| static | von_mises_mpa at plate | 16.38 | 20 % | CalculiX 99.5th-percentile von Mises in the plate per kip (results/tables/fea_cap_plate.csv); the reference model has a 3 in pipe stub, so expect the same stress within the tolerance, not the same deflection |
 
 ## Report
 Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.
@@ -32,3 +32,4 @@ Units IPS as well as SI. Plots: displaced shape; first buckling mode where there
 
 ## Revisions
 - 2026-11-24: first version.
+- 2026-11-25: regenerated; expected values recomputed.

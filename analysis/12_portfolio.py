@@ -12,7 +12,7 @@ import sys, pathlib, math, json, os
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
 import numpy as np, pandas as pd
-from osj import designs as dz, cost, cutlist as cl, drawings as dr, tall, checks as ck
+from osj import designs as dz, cost, cutlist as cl, drawings as dr, tall, checks as ck, house as hs
 from osj.notes import NOTES
 from osj.plotstyle import use, SERIES, MUTED, STATUS, INK2
 plt = use()
@@ -26,6 +26,7 @@ thr = pd.read_csv(TAB / "sideways_force_vs_lean.csv")
 capfe = pd.read_csv(TAB / "fea_cap_plate.csv").set_index("variant")
 buck = pd.read_csv(TAB / "fea_whole_jack_buckling.csv").set_index("variant")
 rank = pd.read_csv(TAB / "ranking.csv").set_index("design")
+recfe = pd.read_csv(TAB / "fea_recess_base.csv").set_index("variant") if (TAB / "fea_recess_base.csv").exists() else pd.DataFrame()
 LEANS = [0.5, 1, 2, 3, 4, 5, 7.5, 10]
 SKIP_DRAW = os.environ.get("OSJ_SKIP_DRAW") == "1"
 
@@ -64,6 +65,11 @@ def build_steps(j):
                 "Turn the nut with a wrench to lift. Stop at 700 lb or when the washer starts to sink into the block."]
     S.append("**Cut** every piece in the cut list. Square the pipe ends: a 1/16 in gap under a square is the limit. Break all sharp edges.")
     d = []
+    if j.recess:
+        d.append(f"one {dr.frac(dz.plate_hole_d(j))} in hole in the centre of the base plate (hole saw or annular cutter; a torch-cut hole ground clean also works, the weld fills a 1/16 in gap)")
+        d.append(f"one {dr.frac(hole)} in hole in the centre of the head plate")
+    if j.lugs:
+        d.append("one 5/16 in hole in the centre of each lug")
     if j.body:
         d.append(f"one {dr.frac(hole)} in hole in the centre of the cap plate" + (" and of the guide plate" if j.guide_plate else ""))
     if (j.lag or {}).get("base_n"):
@@ -77,7 +83,19 @@ def build_steps(j):
         d.append(f"a {dr.frac(th.D + 0.125)} in hole {cl.post_bore(j):g} in deep in the centre of the post's lower end (so the screw can be run right down), and the same hole through the socket plate")
     if d:
         S.append("**Drill** (do not torch): " + "; ".join(d) + ".")
-    if j.body:
+    if j.recess:
+        two = nk == "double"
+        S.append("**Nut:** " + ("run both nuts onto the screw until they touch, snug them together, and weld them to each other all round. " if two else "") +
+                 f"Set the {'pair of nuts' if two else 'coupling nut'} in the base plate hole with 1/4 in standing above the top face. Thread the screw in to hold it square, "
+                 "check with a square both ways, tack at three flats, then weld all round on the top face and all round underneath. These two welds carry the whole load: "
+                 "bright metal, full size, no undercut.")
+        S.append(f"**Wrench nut:** run the {'Acme ' if th.form != 'UN' else ''}hex nut onto the top of the screw until 1/4 in of screw stands above it, and weld it to the screw all round, top and bottom. "
+                 "Grind the screw end flat and break its edge.")
+        S.append(f"**Screw:** thread the screw down through the nut from the top until the wrench nut touches. Mark the screw with paint where it leaves the bottom of the nut "
+                 f"at {dr.frac(j.travel)} in of lift, then lay a weld bead across its bottom end as the over-travel stop.")
+        S.append("**Head plate:** leave it loose. It sits on the wrench nut with the screw end in its hole, long side along the beam, and stays still while the screw turns under it.")
+        S.append(f"**Pad:** bore a {dr.frac(dz.pad_hole_d(j))} in hole through the middle of a 2x12 pad at least 16 in long (grain across the beam).")
+    elif j.body:
         S.append("**Base:** stand the pipe on the centre of the base plate, tack at four points, check it is square both ways, then weld all round.")
         if j.guide_plate:
             S.append(f"**Guide plate:** clip its corners until it slides into the pipe, set it {j.guide_len:g} in below the top with the screw through it to line it up, and tack it in four places.")
@@ -99,17 +117,18 @@ def build_steps(j):
             S.append("**Head:** weld the pipe cup to the centre of the underside of the head plate; round the top of the screw with a grinder; the plate sits loose on it.")
         else:
             S.append("**Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round." +
-                     (" Weld the two lugs on edge along the plate." if j.lugs else "") + " Keep spatter off the threads with a wet rag or anti-spatter.")
+                     (f" Weld the two lugs on edge along the plate, {dr.frac(j.lugs[2])} in clear between them and square to it: a 2x offcut with a shim each side makes the spacer." if j.lugs else "") + " Keep spatter off the threads with a wet rag or anti-spatter.")
         S.append("**Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.")
-    else:
+    elif j.post:
         S.append("**Foot:** stand the screw on the centre of the base plate, check it is square both ways and weld all round.")
         S.append("**Socket:** weld four 1/4 x 4 flats into a box 3-5/8 in square inside, weld the box to the socket plate, and set it on the jacking nut over the screw.")
         if j.lag:
             S.append("**Top cap:** weld four 1/4 x 4 x 4 flats into the same size box under the 4 x 8 cap plate; fix it to the post top with one screw through each strap.")
         S.append("**Post:** cut the post to length (overall height less the foot), square both ends, and stand it in the socket over the screw.")
     S.append(f"**Welds:** {j.weld[1] if j.body else 'E7018'} 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. "
-             "Clean mill scale to bright metal at every joint. Grind zinc plating off nuts and rod before welding and weld them outdoors.")
-    S.append("**Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those.")
+             "Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: "
+             "if a plated part must be used, grind the plating off 1 in back from the joint and weld outdoors.")
+    S.append("**Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).")
     S.append("**Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in across the plate; "
              "no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.")
     return S
@@ -140,7 +159,7 @@ def results_figure(j, ev, path, is_tall):
     # (b) tip lean vs load
     ax = axs[0, 1]
     r = rack[rack.variant == k]
-    site = dz.Site(wet=(k == "TC"))
+    site = dz.design_site(j, wet=(k == "TC"))
     Ps = np.array([500, 1000, 1500, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000], float)
     if len(r):
         rr = r[r.P_lb <= 12000]
@@ -215,7 +234,7 @@ index, pjson = [], {}
 for j in dz.VARIANTS + dz.TALL_VARIANTS:
     k = j.key; is_tall = k in dz.TALL_KEYS
     n = NOTES[k]
-    site = dz.Site(base_on_wood=(k != "D4"), wet=(k == "TC"))
+    site = dz.design_site(j, base_on_wood=(k != "D4"), wet=(k == "TC"))
     ev = dz.evaluate(j, site)
     turn = next(r["allowable"] for r in ev if r["kind"] == "operation")
     if is_tall:
@@ -242,13 +261,13 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
          f"Source: {j.source}. Calculated, not tested. Units: inches and pounds.", "",
          f"**Verdict.** {n['verdict']}", "",
          "| | |", "|---|---|",
-         f"| Allowable, {'held at both ends, at 8 ft' if is_tall else 'plumb with the house braced'} | **{braced:,.0f} lb** ({short(gov)}) |"]
+         f"| Allowable, {'held at both ends, at 8 ft' if is_tall else ('under one 2x joist on edge, lagged to it' if j.role == 'joist' else 'plumb with the house braced')} | **{braced:,.0f} lb** ({short(gov)}) |"]
     if not is_tall and k in lean.index:
         S += [f"| Free-standing at 1, 2, 3, 5 degrees of lean | {float(lean.loc[k, '1 deg']):,.0f} / **{free2:,.0f}** / {float(lean.loc[k, '3 deg']):,.0f} / {float(lean.loc[k, '5 deg']):,.0f} lb |"]
     if is_tall:
         S += [f"| Allowable at 7 / 8 / 9 ft | " + " / ".join(f"{tall.braced(dz.tall_jack(k, h), wet=(k == 'TC'))[0]:,.0f}" for h in (7, 8, 9)) + " lb |"]
     S += [f"| Screw may be turned under | {turn:,.0f} lb |",
-          f"| Height at full extension | {j.height:.1f} in" + (f" (builds from about {6.0 if k == 'TS' else 5.0:.0f} to 9 ft)" if is_tall else "") + " |",
+          f"| Height at full extension | {j.height:.1f} in" + (f" ({dr.frac(j.collapsed)} in above the pad with the screw down; {dr.frac(j.travel)} in of lift; nut and screw reach {dr.frac(j.below[0])} to {dr.frac(j.below[1])} in below the base plate)" if j.recess else "") + (f" (builds from about {6.0 if k == 'TS' else 5.0:.0f} to 9 ft)" if is_tall else "") + " |",
           f"| Weight | {w:.0f} lb |",
           f"| Material cost each, batch of 4 / 10 / 16 | ${cs[4]['retail_each']:.0f} / ${cs[10]['retail_each']:.0f} / ${cs[16]['retail_each']:.0f} (with surplus steel ${cs[4]['surplus_each']:.0f} / ${cs[10]['surplus_each']:.0f} / ${cs[16]['surplus_each']:.0f}) |"]
     if k in rank.index:
@@ -263,6 +282,11 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
     S += ["### Cut list", "", md(cuts, "{:,.2f}"), "", "### Weld schedule", ""]
     S += [md(wd.rename(columns=dict(length_in="length, in")), "{:,.1f}") if len(wd) else "No welds.", "",
           "### Steps", ""] + [f"{i + 1}. {s}" for i, s in enumerate(build_steps(j))] + [""]
+    if j.recess:
+        S += ["### Fitting it under a low beam", "",
+              f"Pad 1-1/2 in + jack {dr.frac(j.collapsed)} in = {dr.frac(1.5 + j.collapsed)} in. Fill the rest of the gap with a packer on the head plate, then lift {dr.frac(j.travel)} in. "
+              f"The hole in the ground under the pad must be {dr.frac(dz.pad_hole_d(j) + 0.25)} in across and {math.ceil(j.below[1] - 1.5 + 0.5)} in deep. "
+              "The staged lift from a 5 in gap is worked through in [`docs/low_clearance.md`](../low_clearance.md).", ""]
     if j.body and not is_tall:
         stack = j.base[1] + j.cap[1] + j.nut_h + (j.top[2] if j.top[0] != "nut" else j.nut_h)
         S += ["### Body length for the space you have", "",
@@ -270,7 +294,7 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
               f"(that leaves 1 in of screw to start on). The pipe must be at least {max(j.guide_len + 1.0, 4.0) + 1:.0f} in long to swallow the screw. "
               f"The 12 in pipe drawn here suits {12 + stack + 1:.0f} to {12 + stack + j.ext:.0f} in of clear height.", ""]
     S += ["### What to buy for 10", "", md(pd.DataFrame(cs[10]["lines"])[["item", "buy", "cost", "status", "source"]].rename(columns=dict(cost="cost, $")), "{:,.2f}"), "",
-          f"Total ${cs[10]['retail_total']:,.0f} for 10, or ${cs[10]['retail_each']:.0f} each; {cs[10]['estimated_share'] * 100:.0f} % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md).", "",
+          f"Total ${cs[10]['retail_total']:,.0f} for 10, or ${cs[10]['retail_each']:.0f} each; {cs[10]['estimated_share'] * 100:.0f} % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md); sellers, item numbers, wrench sizes and lubricant: [`docs/supplies.md`](../supplies.md).", "",
           "## Analysis results", "", f"![{k} results](img/{k}_results.png)", ""]
     # ---- tests
     T = []
@@ -332,7 +356,16 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
               f"- Solid model {b.solid_fe_pcr_kip:.1f} kip, beam model {b.beam_fe_pcr_kip:.1f} kip (ratio {b.ratio:.2f}). The screw alone yields at {b.screw_yield_kip:.1f} kip.", "",
               f"![buckling mode](../../results/figs/L3_buckle_{k}.png)", "",
               "**Reading.** Elastic buckling of the whole jack is several times the allowable: yielding and wood bearing govern, not elastic instability.", ""]
-    if not (k in capfe.index or k in buck.index) and not is_tall and k != "D4":
+    if k in recfe.index:
+        c = recfe.loc[k]
+        T += ["### 5. Base plate round the recessed nut (CalculiX solid model, 10-node tetrahedra)", "",
+              f"- Nut held along its bore, uniform pad pressure on the underside of the plate. von Mises stress in the plate: {c.plate_vm_psi_per_kip:,.0f} psi per kip; first yield at {c.first_yield_lb:,.0f} lb.",
+              f"- A strip cantilevering from the nut gives {c.strip_cantilever_psi_per_kip:,.0f} psi per kip, so the peak is {c.plate_vm_psi_per_kip / c.strip_cantilever_psi_per_kip:.2f} times the strip value. The hand check uses 2.0.",
+              f"- Mean shear on the plate round the nut: {c.mean_shear_at_nut_psi_per_kip:,.0f} psi per kip.", "",
+              f"![base plate](../../results/figs/L3_recess_{k}.png)", "",
+              "**Reading.** The plate first yields at the nut, on the surface, long before it could fold: plastic collapse is about 2.5 times higher. The allowable is kept at or below first yield. "
+              "Plate and nut are bonded through the plate thickness in this model; the fillet welds are checked by hand only.", ""]
+    if not (k in capfe.index or k in buck.index or k in recfe.index) and not is_tall and k != "D4":
         T += ["### 5. Solid finite-element checks", "",
               "No solid model was run for this design. The cap-plate and whole-jack models were run on D1-A, D1-B, D1-D, D3-A, D3-B and M1-F; "
               "they are the first cases to repeat in SolidWorks (`handoff/solidworks/`).", ""]
@@ -356,7 +389,16 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
               + ("and the treated post is taken as wet. " if k == "TC" else "plus the slop of the slip joint. ") +
               "A bow that keeps growing as load goes on is the warning to stop.", ""]
     S += T
-    S += ["## Against the McIlhenny house demands", ""] + [f"- {x}" for x in demand_lines(k, braced, free2, turn, 8 if is_tall else None)] + [""]
+    if j.role == "joist":
+        jl = []
+        for size in ("2x6", "2x8", "2x10"):
+            lv, per, _ = hs.joist_prop(size, 24, 12, 50)
+            push = hs.FB[size] * 1.15 / hs.joist_stress_at_prop(size, 12, per)
+            jl.append(f"{size} at 24 in centres spanning 12 ft: {lv:,.0f} lb holds it level under 50 psf; the joist reaches its own allowable bending stress {push:.2f} in past level, "
+                      f"at {lv + per * push:,.0f} lb on the jack. Turning limit {turn:,.0f} lb and allowable {braced:,.0f} lb both cover that.")
+        S += ["## Against joist loads (estimated)", ""] + [f"- {x}" for x in jl] + ["", "Worked through in [`docs/low_clearance.md`](../low_clearance.md).", ""]
+    else:
+        S += ["## Against the McIlhenny house demands", ""] + [f"- {x}" for x in demand_lines(k, braced, free2, turn, 8 if is_tall else None)] + [""]
     if j.assumed:
         S += ["## Assumed", ""] + [f"- {a}" for a in j.assumed] + [""]
     if j.notes:

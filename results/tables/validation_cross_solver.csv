@@ -12,7 +12,9 @@ check,tool,value,reference,ratio
 "D1-B: whole-jack elastic buckling, fixed base, free head, kip",CalculiX solids vs beam eigen-solver,61.4,66.1,0.929
 "D1-D: whole-jack elastic buckling, fixed base, free head, kip",CalculiX solids vs beam eigen-solver,24.9,24.8,1.004
 "D3-B: whole-jack elastic buckling, fixed base, free head, kip",CalculiX solids vs beam eigen-solver,55.2,60.9,0.906
-"M1-F: whole-jack elastic buckling, fixed base, free head, kip",CalculiX solids vs beam eigen-solver,109.5,123.5,0.887
+"M1-F: whole-jack elastic buckling, fixed base, free head, kip",CalculiX solids vs beam eigen-solver,92.8,103.8,0.894
+"C1: whole-jack elastic buckling, fixed base, free head, kip",CalculiX solids vs beam eigen-solver,74.4,84.2,0.884
+"S1: whole-jack elastic buckling, fixed base, free head, kip",CalculiX solids vs beam eigen-solver,120.6,120.4,1.002
 "4x4 DF-L No.1 shore, 4 ft: allowable load, lb",NDS column formula (osj.checks) vs Ellis published table,17339.0,15000.0,1.156
 "4x4 DF-L No.1 shore, 6 ft: allowable load, lb",NDS column formula (osj.checks) vs Ellis published table,11783.0,12000.0,0.982
 "4x4 DF-L No.1 shore, 8 ft: allowable load, lb",NDS column formula (osj.checks) vs Ellis published table,7479.0,7200.0,1.039

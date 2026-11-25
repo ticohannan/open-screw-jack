@@ -68,7 +68,8 @@ def convert(md_path: pathlib.Path, drop_title=False):
 
 
 keys = [j.key for j in dz.VARIANTS + dz.TALL_VARIANTS]
-order = ["C1", "S1", "TC", "TS"] + [k for k in keys if k not in ("C1", "S1", "TC", "TS")]
+FIRST = ["C1", "S1", "X1", "X2", "J1", "J1-C", "TC", "TS"]
+order = FIRST + [k for k in keys if k not in FIRST]
 titles = {j.key: j.title for j in dz.VARIANTS + dz.TALL_VARIANTS}
 arts = "".join(f'<article class="doc" id="design-{k.lower()}" data-key="{k}" hidden>{convert(ROOT / "docs/portfolio" / f"{k}.md")}</article>' for k in order)
 opts = "".join(f'<option value="{k}">{k}: {titles[k][:70]}</option>' for k in order)
@@ -77,7 +78,7 @@ views = f"""
   <section>
     <label for="dpick">Design portfolio: build sheet, drawings, analysis results and cost for one design
       <select id="dpick">{opts}</select></label>
-    <p class="lede">C1 and S1 are the cost and strength builds from the design search; TC and TS are the tall builds. The rest are the published designs and earlier proposals.</p>
+    <p class="lede">C1 and S1 are the cost and strength builds from the design search. X1 and X2 are the low-clearance jacks, J1 and J1-C the joist jacks, TC and TS the tall builds. The rest are the published designs and earlier proposals.</p>
   </section>
   <section>{arts}</section>
 </div>
@@ -87,9 +88,12 @@ views = f"""
   <section><article class="doc">{convert(ROOT / "docs/cost.md")}</article></section>
   <section><article class="doc">{convert(ROOT / "docs/optimization.md")}</article></section>
 </div>
+<div class="view" id="view-low" hidden><section><article class="doc">{convert(ROOT / "docs/low_clearance.md")}</article></section></div>
+<div class="view" id="view-supplies" hidden><section><article class="doc">{convert(ROOT / "docs/supplies.md")}</article></section></div>
 <div class="view" id="view-tall" hidden><section><article class="doc">{convert(ROOT / "docs/tall_lifts.md")}</article></section></div>
 <div class="view" id="view-solidworks" hidden>
   <section><article class="doc">{convert(ROOT / "handoff/solidworks/README.md")}</article></section>
+  <section><article class="doc">{convert(ROOT / "handoff/solidworks/HANDOVER.md")}</article></section>
   <section><article class="doc">{convert(ROOT / "handoff/solidworks/KIT_GAPS.md")}</article></section>
   <section><article class="doc">{convert(ROOT / "handoff/solidworks/TEST_MATRIX.md")}</article></section>
 </div>
@@ -100,7 +104,9 @@ NAV = """
     <a href="#designs" data-view="designs">Designs</a>
     <a href="#house" data-view="house">McIlhenny house</a>
     <a href="#cost" data-view="cost">Cost and ranking</a>
+    <a href="#low" data-view="low">Low gaps and joists</a>
     <a href="#tall" data-view="tall">Tall lifts</a>
+    <a href="#supplies" data-view="supplies">Supplies</a>
     <a href="#solidworks" data-view="solidworks">SolidWorks</a>
   </nav>
 """
@@ -128,7 +134,7 @@ CSS = """
 JS = """
 <script>
 (function () {
-  const names = ["selector", "designs", "house", "cost", "tall", "solidworks"];
+  const names = ["selector", "designs", "house", "cost", "low", "tall", "supplies", "solidworks"];
   const pick = document.getElementById("dpick");
   function showDesign(k) {
     document.querySelectorAll("#view-designs article.doc").forEach(a => { a.hidden = a.dataset.key !== k; });
@@ -162,7 +168,7 @@ page = page.replace("</style>", CSS + "</style>", 1)
 page = page.replace("</body>", JS + "</body>", 1)
 page = page.replace('<p class="lede">Shop-built screw jacks for pier-and-beam house leveling: pick a design, the load on it and how far out of plumb it is.</p>',
                     '<p class="lede">Shop-built screw jacks for pier-and-beam house leveling. Pick a design, the load on it and how far out of plumb it is; '
-                    'or open a design\'s build sheet, the McIlhenny house loads, the cost and ranking, the tall-lift tables, or the SolidWorks hand-off.</p>')
+                    'or open a design\'s build sheet, the McIlhenny house loads, the cost and ranking, the low-gap and joist jacks, the tall-lift tables, the supplies list, or the SolidWorks hand-off.</p>')
 (OUT / "index.html").write_text(page)
 files = sorted(p.name for p in IMG.iterdir())
 keep = {pathlib.Path(v).name for v in used.values()} | {f"{k}.png" for k in keys}

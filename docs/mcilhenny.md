@@ -12,7 +12,7 @@ tables scale in proportion.
 - **Against a 2x on edge a flat plate carries less than half of what it carries on a 4x.** A 4 x 4 plate is allowed 3,710 lb on a single joist against 8,650 lb on a 4x beam. An 8 in saddle with side lugs brings a single joist to 6,780 lb.
 - **Lag screws through the plate holes keep the jack from being kicked out; they do not make a short jack much harder to tip.** Two 3/8 in lags in the head hold 384 lb sideways, which covers the thrust of a 5,000 lb jack leaning 4.4 degrees. The tip-over lean of the short jacks barely changes because the screw bends first.
 - **On a tall post the lags matter.** A 9 ft treated 4x4 (TC) at 1,000 lb tips at 1.8 degrees loose and 4.7 degrees lagged. That is a margin against being bumped, not a substitute for bracing.
-- **Tall lifts at 7 to 9 ft:** the treated 4x4 build (TC) is allowed 2,360 lb at 9 ft and the telescoping pipe build (TS) 5,860 lb, both held at both ends. Lifting the eave top plate needs 660 lb per post at 4 ft spacing and up to 3,120 lb at 8 ft when leading with the wall hanging.
+- **Tall lifts at 7 to 9 ft:** the treated 4x4 build (TC) is allowed 2,360 lb at 9 ft and the telescoping pipe build (TS) 5,830 lb, both held at both ends. Lifting the eave top plate needs 660 lb per post at 4 ft spacing and up to 3,120 lb at 8 ft when leading with the wall hanging.
 - **Check the beams themselves.** By these load estimates a dressed No.2 4x6 spanning 8 ft under the eave wall is at 1.65 times its bending allowable before any live load. The original beams are probably full-size, denser lumber and the wall above shares the load, so this is a flag to measure, not a finding.
 
 ## 1. Unit loads used
@@ -153,14 +153,14 @@ What they are for, in order of value:
 
 | jack | load, lb | tips at, deg (loose) | tips at, deg (lagged) | free-standing allowable at 1 deg, lagged, lb | free-standing allowable at 1 deg, loose, lb |
 |---|---|---|---|---|---|
-| C1 | 1,000 | 7.2 | 7.9 |  |  |
-| C1 | 2,000 | 6.8 | 7.5 |  |  |
-| C1 | 3,000 | 5.9 | 5.9 |  |  |
+| C1 | 1,000 | 7 | 7.7 |  |  |
+| C1 | 2,000 | 6.6 | 7.3 |  |  |
+| C1 | 3,000 | 5.7 | 5.7 |  |  |
 | C1 | 5,000 | 4.1 | 4.1 | 5,200 | 4,940 |
 | S1 | 1,000 | 8.4 | held by the lags |  |  |
 | S1 | 2,000 | 8.2 | 16.1 |  |  |
 | S1 | 3,000 | 8 | 13.1 |  |  |
-| S1 | 5,000 | 7.6 | 10.2 | 10,130 | 9,360 |
+| S1 | 5,000 | 7.6 | 9.3 | 9,870 | 9,360 |
 | TC at 7 ft | 1,000 | 2.3 | 6.1 |  |  |
 | TC at 7 ft | 2,000 | 2 | 3.2 |  |  |
 | TC at 7 ft | 3,000 | 1.5 | 2.1 |  |  |
@@ -173,18 +173,18 @@ What they are for, in order of value:
 | TC at 9 ft | 2,000 | 1.6 | 2.5 |  |  |
 | TC at 9 ft | 3,000 | 1.2 | 1.7 |  |  |
 | TC at 9 ft | 5,000 | 0.7 | 0.9 | 1,820 | 1,470 |
-| TS at 7 ft | 1,000 | 3.3 | 22.8 |  |  |
-| TS at 7 ft | 2,000 | 3.2 | 4.6 |  |  |
-| TS at 7 ft | 3,000 | 2.5 | 3.1 |  |  |
-| TS at 7 ft | 5,000 | 1.7 | 1.8 | 3,030 | 3,030 |
-| TS at 8 ft | 1,000 | 2.8 | 20.2 |  |  |
-| TS at 8 ft | 2,000 | 2.7 | 4 |  |  |
-| TS at 8 ft | 3,000 | 2.1 | 2.6 |  |  |
-| TS at 8 ft | 5,000 | 1.5 | 1.5 | 2,320 | 2,320 |
-| TS at 9 ft | 1,000 | 2.4 | 18 |  |  |
-| TS at 9 ft | 2,000 | 2.4 | 3.5 |  |  |
-| TS at 9 ft | 3,000 | 1.8 | 2.3 |  |  |
-| TS at 9 ft | 5,000 | 1.2 | 1.3 | 1,830 | 1,830 |
+| TS at 7 ft | 1,000 | 3.3 | 22.3 |  |  |
+| TS at 7 ft | 2,000 | 3 | 4 |  |  |
+| TS at 7 ft | 3,000 | 2.3 | 2.6 |  |  |
+| TS at 7 ft | 5,000 | 1.5 | 1.5 | 2,870 | 2,870 |
+| TS at 8 ft | 1,000 | 2.8 | 19.7 |  |  |
+| TS at 8 ft | 2,000 | 2.6 | 3.5 |  |  |
+| TS at 8 ft | 3,000 | 2 | 2.3 |  |  |
+| TS at 8 ft | 5,000 | 1.3 | 1.3 | 2,320 | 2,320 |
+| TS at 9 ft | 1,000 | 2.4 | 17.6 |  |  |
+| TS at 9 ft | 2,000 | 2.2 | 3 |  |  |
+| TS at 9 ft | 3,000 | 1.7 | 1.9 |  |  |
+| TS at 9 ft | 5,000 | 1.1 | 1.1 | 1,830 | 1,830 |
 
 Short jacks gain little because the hinge that forms first is the screw at its root, which the lags cannot stiffen.
 The strength build gains more because its 1-1/2 in screw is strong enough for the lagged plates to matter.
@@ -210,11 +210,11 @@ The two optimised tall builds (TC values use wet-service factors because treated
 | design | height, ft | allowable, held at both ends, lb | governed by | sideways bow at allowable, in | bow at 1,500 lb, in | free-standing at 1 deg, lagged, lb | free-standing at 1 deg, loose, lb |
 |---|---|---|---|---|---|---|---|
 | TC | 7 | 3,210 | column: buckling with bow, eccentricity and the soft screw | 0.53 | 0.43 | 2,110 | 1,840 |
-| TS | 7 | 8,280 | telescope: pin double shear | 0.37 | 0.23 | 3,030 | 3,030 |
+| TS | 7 | 8,280 | telescope: pin double shear | 0.38 | 0.23 | 2,870 | 2,870 |
 | TC | 8 | 2,750 | column: buckling with bow, eccentricity and the soft screw | 0.61 | 0.5 | 1,960 | 1,650 |
-| TS | 8 | 7,160 | column: buckling with bow, eccentricity and the soft screw | 0.49 | 0.3 | 2,320 | 2,320 |
+| TS | 8 | 7,100 | column: buckling with bow, eccentricity and the soft screw | 0.5 | 0.3 | 2,320 | 2,320 |
 | TC | 9 | 2,360 | column: buckling with bow, eccentricity and the soft screw | 0.68 | 0.59 | 1,820 | 1,470 |
-| TS | 9 | 5,860 | column: buckling with bow, eccentricity and the soft screw | 0.66 | 0.42 | 1,830 | 1,830 |
+| TS | 9 | 5,830 | column: buckling with bow, eccentricity and the soft screw | 0.67 | 0.42 | 1,830 | 1,830 |
 
 Other columns with the 1-1/4 in Acme screw, held at both ends, lb:
 
@@ -222,7 +222,7 @@ Other columns with the 1-1/4 in Acme screw, held at both ends, lb:
 |---|---|---|---|---|---|---|
 | 2 in Sch 40 pipe | 6,840 | 5,850 | 4,970 | - | - | - |
 | 2-1/2 in Sch 40 pipe | 12,650 | 11,300 | 9,990 | - | - | - |
-| 3 in Sch 40 pipe | 16,570 | 16,570 | 15,770 | - | - | - |
+| 3 in Sch 40 pipe | 14,810 | 14,810 | 14,810 | - | - | - |
 | 4x4 SP No.2 post | 3,540 | 3,010 | 2,570 | 3,310 | 2,810 | 2,400 |
 | 4x6 SP No.2 post | 5,260 | 4,510 | 3,880 | 4,930 | 4,210 | 3,620 |
 | 6x6 SP No.2 post | 8,330 | 7,950 | 7,500 | 8,110 | 7,710 | 7,250 |

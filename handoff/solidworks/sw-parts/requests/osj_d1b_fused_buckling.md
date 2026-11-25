@@ -2,7 +2,7 @@ Status: open
 Kind: analysis
 Study: osj_d1b_fused_buckling
 Part: sw-parts:osj_d1b_fused rev 1
-Requested: 2026-11-24 by ticohannan
+Requested: 2026-11-25 by ticohannan
 Source: ticohannan/open-screw-jack:handoff/solidworks/sw-parts/requests/osj_d1b_fused_buckling.md
 
 # osj_d1b_fused_buckling
@@ -32,3 +32,4 @@ Units IPS as well as SI. Plots: displaced shape; first buckling mode where there
 
 ## Revisions
 - 2026-11-24: first version.
+- 2026-11-25: regenerated; expected values recomputed.

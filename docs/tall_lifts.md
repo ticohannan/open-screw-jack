@@ -6,23 +6,23 @@ Scope: a 1-1/4 in-5 Acme screw jack (the M1 head, 5 in of screw exposed) on the 
 
 ## The short version
 
-- **A tall jack must be held sideways at the top and the bottom.** Standing on its own, a 10 ft 4x6 post on a 6 in plate tips at 1.6 degrees under 3 kip and a 10 ft 3 in pipe at 1.8 degrees (1 degree is 2.1 in of lean in 10 ft). Lag or nail the head to the member being lifted, fix the base, and brace anything over about 6 ft in two directions.
-- **With both ends held, buckling sets the load, and timber runs out fast.** At 10 ft: 4x4 2.2 kip, 4x6 3.4 kip, 6x6 7.0 kip, 2 in pipe 4.2 kip, 3 in pipe 14.4 kip, 4 in pipe 16.6 kip.
+- **A tall jack must be held sideways at the top and the bottom.** Standing on its own, a 10 ft 4x6 post on a 6 in plate tips at 1.4 degrees under 3 kip and a 10 ft 3 in pipe at 1.6 degrees (1 degree is 2.1 in of lean in 10 ft). Lag or nail the head to the member being lifted, fix the base, and brace anything over about 6 ft in two directions.
+- **With both ends held, buckling sets the load, and timber runs out fast.** At 10 ft: 4x4 2.2 kip, 4x6 3.4 kip, 6x6 7.0 kip, 2 in pipe 4.2 kip, 3 in pipe 14.4 kip, 4 in pipe 14.8 kip.
 - **A 4x6 is no better than a 4x4 in its weak direction** unless it is braced that way: both buckle about the 3.5 in dimension. The 4x6 only carries more in proportion to its area (2,580 against 1,700 lb at 12 ft).
 - **Watch the bow.** At its allowable load a 10 ft 4x6 already bows 0.77 in at mid-height and a 12 ft one 0.93 in; the bow grows without limit as the load approaches the elastic buckling load (12,980 lb at 12 ft, short-term). A bow that keeps growing as you lift is the warning: stop and add a brace or a second post.
 - **Timber creeps.** Left under load, a post's bow keeps growing; treat a tall timber shore as a short-term lift and replace it with framing or a steel column.
 
 ## 1. Both ends held sideways: allowable load, lb
 
-Assumptions: pin ends; an initial bow of length/500 for pipe (allowing for one joint) and length/240 for lumber; the load one-sixth of the depth off centre at the ends (a head plate bearing on one edge); the soft screw at one end included in the buckling length; AISC 360 H1 for pipe (A53-B, 35 ksi), NDS 15.4 for posts, normal load duration, dry. Capped at 16,566 lb, the allowable of the 1-1/4 in screw itself.
+Assumptions: pin ends; an initial bow of length/500 for pipe (allowing for one joint) and length/240 for lumber; the load one-sixth of the depth off centre at the ends (a head plate bearing on one edge); the soft screw at one end included in the buckling length; AISC 360 H1 for pipe (A53-B, 35 ksi), NDS 15.4 for posts, normal load duration, dry. Capped at 14,809 lb, the allowable of the 1-1/4 in screw itself.
 
 | column | 6 ft | 8 ft | 10 ft | 12 ft | 14 ft |
 |---|---|---|---|---|---|
 | 2 in Sch 40 pipe | 7,910 | 5,850 | 4,220 | 3,140 | 2,430 |
 | 2-1/2 in Sch 40 pipe | 13,960 | 11,300 | 8,770 | 6,690 | 5,230 |
-| 3 in Sch 40 pipe | 16,570 | 16,570 | 14,410 | 11,780 | 9,460 |
-| 3-1/2 in Sch 40 pipe | 16,570 | 16,570 | 16,570 | 16,490 | 13,840 |
-| 4 in Sch 40 pipe | 16,570 | 16,570 | 16,570 | 16,570 | 16,570 |
+| 3 in Sch 40 pipe | 14,810 | 14,810 | 14,410 | 11,780 | 9,460 |
+| 3-1/2 in Sch 40 pipe | 14,810 | 14,810 | 14,810 | 14,810 | 13,840 |
+| 4 in Sch 40 pipe | 14,810 | 14,810 | 14,810 | 14,810 | 14,810 |
 | 4x4 SP No.2 post | 4,190 | 3,010 | 2,220 | 1,700 | 1,330 |
 | 4x6 SP No.2 post | 6,160 | 4,510 | 3,360 | 2,580 | 2,040 |
 | 6x6 SP No.2 post | 8,640 | 7,950 | 7,000 | 5,990 | 5,060 |
@@ -96,9 +96,9 @@ At the allowable load:
 |---|---|---|---|---|---|
 | 2 in Sch 40 pipe | 0.35 | 0.49 | 0.62 | 0.74 | 0.85 |
 | 2-1/2 in Sch 40 pipe | 0.34 | 0.48 | 0.62 | 0.75 | 0.86 |
-| 3 in Sch 40 pipe | 0.33 | 0.46 | 0.6 | 0.75 | 0.87 |
-| 3-1/2 in Sch 40 pipe | 0.33 | 0.41 | 0.54 | 0.73 | 0.87 |
-| 4 in Sch 40 pipe | 0.34 | 0.41 | 0.49 | 0.61 | 0.78 |
+| 3 in Sch 40 pipe | 0.31 | 0.42 | 0.6 | 0.75 | 0.87 |
+| 3-1/2 in Sch 40 pipe | 0.3 | 0.39 | 0.5 | 0.67 | 0.87 |
+| 4 in Sch 40 pipe | 0.31 | 0.38 | 0.46 | 0.57 | 0.72 |
 | 4x4 SP No.2 post | 0.46 | 0.62 | 0.78 | 0.94 | 1.1 |
 | 4x6 SP No.2 post | 0.45 | 0.61 | 0.77 | 0.93 | 1.09 |
 | 6x6 SP No.2 post | 0.44 | 0.57 | 0.73 | 0.89 | 1.06 |
@@ -124,26 +124,26 @@ Stack model and closed-form rocking estimate as in `methods.md`, 6 x 6 x 1/2 bas
 
 | column | height, ft | tip-over lean at 1 kip, deg | at 3 kip, deg | allowable at 0.5 deg, lb | at 1 deg, lb | at 2 deg, lb |
 |---|---|---|---|---|---|---|
-| 3 in Sch 40 pipe | 6 | 4.01 | 2.96 | 5,720 | 3,980 | 2,070 |
-| 3 in Sch 40 pipe | 8 | 2.99 | 2.22 | 5,160 | 3,130 | 1,420 |
-| 3 in Sch 40 pipe | 10 | 2.38 | 1.78 | 4,580 | 2,580 | 1,030 |
-| 3 in Sch 40 pipe | 12 | 1.97 | 1.48 | 3,980 | 2,070 | 250 |
-| 4 in Sch 40 pipe | 6 | 4.39 | 2.96 | 5,720 | 3,980 | 2,070 |
-| 4 in Sch 40 pipe | 8 | 3.29 | 2.22 | 5,160 | 3,130 | 1,420 |
-| 4 in Sch 40 pipe | 10 | 2.62 | 1.78 | 4,580 | 2,580 | 1,050 |
-| 4 in Sch 40 pipe | 12 | 2.17 | 1.48 | 3,980 | 2,070 | 780 |
-| 4x4 SP No.2 post | 6 | 3.3 | 2.77 | 3,410 | 2,830 | 1,750 |
-| 4x4 SP No.2 post | 8 | 2.46 | 1.94 | 2,690 | 2,120 | 1,140 |
-| 4x4 SP No.2 post | 10 | 1.95 | 1.35 | 1,790 | 1,550 | 220 |
-| 4x4 SP No.2 post | 12 | 1.61 | 0.89 | 1,370 | 1,110 | 0 |
-| 4x6 SP No.2 post | 6 | 3.34 | 2.93 | 4,880 | 3,850 | 2,000 |
-| 4x6 SP No.2 post | 8 | 2.49 | 2.09 | 3,490 | 2,750 | 1,290 |
-| 4x6 SP No.2 post | 10 | 1.97 | 1.55 | 2,590 | 1,920 | 280 |
-| 4x6 SP No.2 post | 12 | 1.63 | 1.11 | 1,750 | 1,340 | 0 |
-| 6x6 SP No.2 post | 6 | 3.34 | 2.94 | 5,140 | 3,890 | 2,020 |
-| 6x6 SP No.2 post | 8 | 2.49 | 2.12 | 4,110 | 2,870 | 1,320 |
-| 6x6 SP No.2 post | 10 | 1.98 | 1.61 | 3,270 | 2,040 | 290 |
-| 6x6 SP No.2 post | 12 | 1.63 | 1.23 | 2,480 | 1,500 | 0 |
+| 3 in Sch 40 pipe | 6 | 4 | 2.68 | 5,270 | 3,400 | 1,800 |
+| 3 in Sch 40 pipe | 8 | 2.99 | 2.01 | 4,590 | 2,690 | 1,210 |
+| 3 in Sch 40 pipe | 10 | 2.38 | 1.61 | 3,910 | 2,180 | 900 |
+| 3 in Sch 40 pipe | 12 | 1.97 | 1.34 | 3,400 | 1,800 | 240 |
+| 4 in Sch 40 pipe | 6 | 4.39 | 2.68 | 5,270 | 3,400 | 1,800 |
+| 4 in Sch 40 pipe | 8 | 3.29 | 2.01 | 4,590 | 2,690 | 1,210 |
+| 4 in Sch 40 pipe | 10 | 2.62 | 1.61 | 3,910 | 2,180 | 900 |
+| 4 in Sch 40 pipe | 12 | 2.17 | 1.34 | 3,400 | 1,800 | 680 |
+| 4x4 SP No.2 post | 6 | 3.3 | 2.51 | 3,280 | 2,660 | 1,570 |
+| 4x4 SP No.2 post | 8 | 2.46 | 1.75 | 2,200 | 1,980 | 1,020 |
+| 4x4 SP No.2 post | 10 | 1.95 | 1.2 | 1,750 | 1,410 | 220 |
+| 4x4 SP No.2 post | 12 | 1.6 | 0.75 | 1,340 | 1,010 | 0 |
+| 4x6 SP No.2 post | 6 | 3.34 | 2.67 | 4,330 | 3,630 | 1,800 |
+| 4x6 SP No.2 post | 8 | 2.49 | 1.9 | 2,820 | 2,440 | 1,110 |
+| 4x6 SP No.2 post | 10 | 1.97 | 1.38 | 2,160 | 1,710 | 280 |
+| 4x6 SP No.2 post | 12 | 1.62 | 0.97 | 1,700 | 1,180 | 0 |
+| 6x6 SP No.2 post | 6 | 3.34 | 2.68 | 5,000 | 3,680 | 1,820 |
+| 6x6 SP No.2 post | 8 | 2.49 | 1.92 | 4,020 | 2,620 | 1,130 |
+| 6x6 SP No.2 post | 10 | 1.97 | 1.44 | 3,050 | 1,830 | 280 |
+| 6x6 SP No.2 post | 12 | 1.63 | 1.07 | 2,320 | 1,310 | 0 |
 
 ![free-standing](../results/figs/T_freestanding_tip.png)
 

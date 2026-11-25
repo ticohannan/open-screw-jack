@@ -1,25 +1,25 @@
 height_in,joint,tip_load_at_1deg_lb,allow_at_1deg_lb,allow_at_3deg_lb
-24,one-piece or flanged pipe,18080,7230,5610
-24,"threaded coupling, 0.5 deg kink",17350,6940,5550
-24,"threaded coupling, 1 deg kink",16540,6610,5480
-24,"sloppy sleeve, 2 deg kink",15060,6020,5330
-36,one-piece or flanged pipe,18920,7570,5960
-36,"threaded coupling, 0.5 deg kink",18650,7460,5570
-36,"threaded coupling, 1 deg kink",17890,7150,5170
-36,"sloppy sleeve, 2 deg kink",17160,6860,4380
-48,one-piece or flanged pipe,18420,7370,4610
-48,"threaded coupling, 0.5 deg kink",17990,7200,4090
-48,"threaded coupling, 1 deg kink",16940,6770,3570
-48,"sloppy sleeve, 2 deg kink",15190,6070,2610
-60,one-piece or flanged pipe,18310,7330,3170
-60,"threaded coupling, 0.5 deg kink",17360,6940,2650
-60,"threaded coupling, 1 deg kink",15800,6320,2080
-60,"sloppy sleeve, 2 deg kink",12380,4950,860
-72,one-piece or flanged pipe,19710,7890,1980
+24,one-piece or flanged pipe,18860,7540,5960
+24,"threaded coupling, 0.5 deg kink",16200,6480,5510
+24,"threaded coupling, 1 deg kink",15370,6150,5440
+24,"sloppy sleeve, 2 deg kink",14830,5930,5300
+36,one-piece or flanged pipe,18720,7490,5960
+36,"threaded coupling, 0.5 deg kink",18420,7370,5560
+36,"threaded coupling, 1 deg kink",17890,7160,5160
+36,"sloppy sleeve, 2 deg kink",14470,5790,4270
+48,one-piece or flanged pipe,18160,7260,4470
+48,"threaded coupling, 0.5 deg kink",17400,6960,3860
+48,"threaded coupling, 1 deg kink",16940,6770,3310
+48,"sloppy sleeve, 2 deg kink",15190,6080,2440
+60,one-piece or flanged pipe,17690,7070,2930
+60,"threaded coupling, 0.5 deg kink",16620,6650,2430
+60,"threaded coupling, 1 deg kink",15800,6320,2020
+60,"sloppy sleeve, 2 deg kink",12310,4920,850
+72,one-piece or flanged pipe,17190,6880,1890
 72,"threaded coupling, 0.5 deg kink",15760,6300,1260
-72,"threaded coupling, 1 deg kink",14220,5690,520
-72,"sloppy sleeve, 2 deg kink",10000,4000,0
+72,"threaded coupling, 1 deg kink",14150,5660,510
+72,"sloppy sleeve, 2 deg kink",9600,3840,0
 96,one-piece or flanged pipe,15370,6150,0
-96,"threaded coupling, 0.5 deg kink",12310,4930,0
-96,"threaded coupling, 1 deg kink",10020,4010,0
-96,"sloppy sleeve, 2 deg kink",4840,1940,0
+96,"threaded coupling, 0.5 deg kink",12240,4900,0
+96,"threaded coupling, 1 deg kink",9660,3870,0
+96,"sloppy sleeve, 2 deg kink",4430,1770,0

@@ -1,14 +1,11 @@
 screw,long_nut,guide,pipe,base,plate_t,head_len,head_t,ext,lag,braced,governs,turn,cost,weight,free2,free2_lagged,tip_deg_at_demand
-"1""-8 rod",True,False,2,4,0.38,4,0.38,3.0,False,8651.56,top: bearing on wood (side grain),6229.99,33.01,11.85,3564.87,,5.81
-"1-1/4""-5 Acme",True,False,2,4,0.38,4,0.38,3.0,False,8651.56,top: bearing on wood (side grain),6548.26,41.74,13.52,4679.41,,7.18
+"1-1/4""-5 Acme",True,False,2,4,0.38,4,0.38,3.0,False,8651.56,top: bearing on wood (side grain),6548.26,41.74,13.52,4621.35,,7.18
 "1-1/4""-5 Acme",True,False,2,4,0.38,6,0.38,3.0,False,9196.92,top: bearing on wood (side grain),6548.26,43.01,14.37,4835.34,,7.26
-"1-1/4""-5 Acme",True,False,2,4,0.38,6,0.5,3.0,False,9887.5,base: bearing on wood block (side grain),6548.26,44.01,15.22,5343.37,,7.44
-"1-1/4""-5 Acme",True,False,2,5,0.38,6,0.5,3.0,False,11356.21,top: bearing on wood (side grain),6548.26,45.4,16.18,5913.2,,7.44
-"1-1/4""-5 Acme",True,False,2,5,0.38,6,0.75,3.0,False,11865.0,top: bearing on wood (side grain),6548.26,48.17,17.88,6262.32,,7.44
-"1-1/2""-4 Acme",False,False,2,5,0.38,4,0.38,3.0,False,8651.56,top: bearing on wood (side grain),4697.66,50.87,15.14,6564.93,,8.18
-"1-1/2""-4 Acme",False,False,2,5,0.38,6,0.5,3.0,False,11751.71,top: bearing on wood (side grain),4697.66,53.14,16.84,7083.86,,8.49
-"1-1/2""-4 Acme",False,False,2,5,0.38,6,0.75,3.0,False,11865.0,top: bearing on wood (side grain),4697.66,55.92,18.54,7430.82,,8.43
-"1-1/2""-4 Acme",False,False,2,5,0.38,8,0.75,3.0,False,15184.38,base: bearing on wood block (side grain),4697.66,58.42,20.25,8308.65,,8.62
-"1-1/2""-4 Acme",False,False,2,6,0.38,8,0.75,3.0,False,15328.72,top: bearing on wood (side grain),4697.66,60.09,21.42,8689.7,,8.62
-"1-1/2""-4 Acme",False,False,2,6,0.5,8,0.75,3.0,False,15328.72,top: bearing on wood (side grain),4697.66,63.06,23.32,8837.8,,8.51
-"1-1/2""-4 Acme",False,False,2-1/2,6,0.38,8,0.75,3.0,False,15328.72,top: bearing on wood (side grain),4697.66,64.11,23.56,8873.34,,8.62
+"1-1/4""-5 Acme",True,False,2,4,0.38,6,0.5,3.0,False,9887.5,base: bearing on wood block (side grain),6548.26,44.01,15.22,5166.99,,7.44
+"1-1/4""-5 Acme",True,False,2,5,0.38,6,0.5,3.0,False,11356.21,top: bearing on wood (side grain),6548.26,45.4,16.18,5544.97,,7.44
+"1-1/2""-4 Acme",False,False,2,5,0.38,4,0.38,3.0,False,8651.56,top: bearing on wood (side grain),4697.66,59.67,15.14,5810.45,,8.18
+"1-1/2""-4 Acme",False,False,2,5,0.38,6,0.38,3.0,False,9592.42,top: bearing on wood (side grain),4697.66,60.94,15.99,5880.31,,8.32
+"1-1/2""-4 Acme",False,False,2,5,0.38,6,0.5,3.0,False,11751.71,top: bearing on wood (side grain),4697.66,61.95,16.84,6827.14,,8.49
+"1-1/2""-4 Acme",False,False,2,5,0.38,6,0.75,3.0,False,11865.0,top: bearing on wood (side grain),4697.66,64.72,18.54,7165.16,,8.43
+"1-1/2""-4 Acme",False,False,2,5,0.38,8,0.75,3.0,False,15184.38,base: bearing on wood block (side grain),4697.66,67.22,20.25,8308.65,,8.62
+"1-1/2""-4 Acme",False,False,2,6,0.38,8,0.75,3.0,False,15328.72,top: bearing on wood (side grain),4697.66,68.89,21.42,8575.84,,8.62

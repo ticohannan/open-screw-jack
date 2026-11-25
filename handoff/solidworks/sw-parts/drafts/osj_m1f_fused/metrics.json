@@ -1,6 +1,6 @@
 {
- "volume_mm3": 1253438.2305,
- "area_mm2": 298428.2202,
+ "volume_mm3": 1245371.0155,
+ "area_mm2": 297914.0707,
  "bbox_mm": [
   -76.2,
   -76.2,
@@ -41,17 +41,17 @@
   {
    "id": "screw",
    "op": "extrude",
-   "volume_mm3": 1034410.3476
+   "volume_mm3": 1027687.6685
   },
   {
    "id": "stub",
    "op": "extrude",
-   "volume_mm3": 1048599.9305
+   "volume_mm3": 1040532.7155
   },
   {
    "id": "head",
    "op": "extrude",
-   "volume_mm3": 1253438.2305
+   "volume_mm3": 1245371.0155
   }
  ]
 }

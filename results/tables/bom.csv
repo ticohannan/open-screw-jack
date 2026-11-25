@@ -106,9 +106,9 @@ M2,head_plate,1,A36,4 x 4 x 0.5 head plate welded to the screw,2.27
 C1,base_plate,1,A36,4 x 4 x 0.375 plate,1.7
 C1,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
 C1,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.062 hole",1.61
-C1,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 tall",0.91
+C1,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 tall",0.66
 C1,jack_screw,1,LCROD,"1""-8 UNC rod x 10.1 long",2.26
-C1,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.16
+C1,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.12
 C1,head_plate,1,A36,4 x 6 x 0.375 head plate welded to the screw,2.52
 S1,base_plate,1,A36,"6 x 6 x 0.375 plate, four 7/16 holes",3.76
 S1,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
@@ -118,9 +118,38 @@ S1,jacking_nut_2,1,steel,"1-1/2""-4 Acme heavy hex nut, upper of two, tack-welde
 S1,jack_screw,1,ACME-LC,"1-1/2""-4 Acme rod x 10.4 long",5.2
 S1,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.66
 S1,head_plate,1,A36,4 x 8 x 0.75 head plate welded to the screw,6.74
+X1,base_plate,1,A36,"4 x 4 x 0.375 plate, 1.625 hole in the centre",1.48
+X1,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 long, welded through the base plate",0.66
+X1,jack_screw,1,LCROD,"1""-8 UNC rod x 7.38 long",1.64
+X1,wrench_nut,1,steel,"1""-8 UNC hex nut welded on the screw (wrench 1.5 in)",0.29
+X1,head_plate,1,A36,"4 x 6 x 0.375 head plate (loose: sits on the wrench nut, screw end in its hole)",2.46
+X2,base_plate,1,A36,"6 x 6 x 0.5 plate, 2.8125 hole in the centre",4.22
+X2,jacking_nut,1,steel,"1-1/2""-4 Acme hex nut, upper of two, welded through the base plate",1.33
+X2,jacking_nut_2,1,steel,"1-1/2""-4 Acme hex nut, lower of two, welded to the upper",1.33
+X2,jack_screw,1,ACME-LC,"1-1/2""-4 Acme rod x 8.25 long",4.13
+X2,wrench_nut,1,steel,"1-1/2""-4 Acme hex nut welded on the screw (wrench 2.375 in)",1.33
+X2,head_plate,1,A36,"4 x 8 x 0.75 head plate (loose: sits on the wrench nut, screw end in its hole)",6.4
+J1,base_plate,1,A36,4 x 4 x 0.25 plate,1.13
+J1,body_pipe,1,A53-B,"1-1/4"" Sch 40 x 12 long",2.28
+J1,cap_plate,1,A36,"3 x 3 x 0.25 plate, 0.812 hole",0.6
+J1,jacking_nut,1,steel,"3/4""-10 UNC coupling nut, 2.25 tall",0.27
+J1,jack_screw,1,LCROD,"3/4""-10 UNC rod x 9.5 long",1.19
+J1,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.05
+J1,head_plate,1,A36,4 x 6 x 0.25 head plate welded to the screw,1.7
+J1,saddle_lug_a,1,A36,"0.25 x 2 flat on edge, 6 long",0.85
+J1,saddle_lug_b,1,A36,"0.25 x 2 flat on edge, 6 long",0.85
+J1-C,base_plate,1,A36,4 x 4 x 0.375 plate,1.7
+J1-C,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
+J1-C,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.062 hole",1.61
+J1-C,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 tall",0.66
+J1-C,jack_screw,1,LCROD,"1""-8 UNC rod x 10.1 long",2.26
+J1-C,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.12
+J1-C,head_plate,1,A36,4 x 6 x 0.375 head plate welded to the screw,2.55
+J1-C,saddle_lug_a,1,A36,"0.25 x 2 flat on edge, 6 long",0.85
+J1-C,saddle_lug_b,1,A36,"0.25 x 2 flat on edge, 6 long",0.85
 TC,base_plate,1,A36,"6 x 6 x 0.375 plate, four 7/16 holes",3.76
 TC,jack_screw,1,LCROD,"1""-8 UNC rod x 12.0, welded to base plate",2.67
-TC,jacking_nut,1,steel,"1""-8 UNC nut with turning handle",0.91
+TC,jacking_nut,1,steel,"1""-8 UNC nut with turning handle",0.66
 TC,socket_plate,1,A36,"3/8 plate under the socket, clearance hole",2.05
 TC,post_socket,1,A500,HSS 4 x 4 x 1/4 x 6 long socket for the dressed post,6.02
 TC,post,1,SP No.2 2x4/4x4,"3.5 x 3.5 post x 89.25 long, 1.125 hole x 9 deep in the lower end",22.01

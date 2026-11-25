@@ -2,7 +2,7 @@
 
 Source: this study. Overall height at full extension: 19.8 in.
 
-**Verdict.** Proposed build with a fixed 5 x 5 x 1/2 head plate. About 10.6 kip plumb, and about 5.5 kip free-standing at 2 degrees of lean.
+**Verdict.** Proposed build with a fixed 5 x 5 x 1/2 head plate. About 10.6 kip plumb, and about 5.1 kip free-standing at 2 degrees of lean.
 
 ![M1-F](../../cad/img/M1-F.png)
 
@@ -22,14 +22,14 @@ CAD: [`cad/step/M1-F.step`](../../cad/step/M1-F.step) (with pad and beam for con
 | condition | allowable load |
 |---|---|
 | plumb, house braced sideways | **10,630 lb** (top: bearing on wood (side grain)) |
-| free-standing, 0.5 degrees out of plumb | 7,960 lb |
-| free-standing, 1 degree out of plumb | 6,860 lb |
-| free-standing, 2 degrees out of plumb | 5,450 lb |
-| free-standing, 3 degrees out of plumb | 4,510 lb |
-| free-standing, 4 degrees out of plumb | 3,630 lb |
-| free-standing, 5 degrees out of plumb | 2,980 lb |
-| free-standing, 7.5 degrees out of plumb | 1,950 lb |
-| free-standing, 10 degrees out of plumb | 1,320 lb |
+| free-standing, 0.5 degrees out of plumb | 7,590 lb |
+| free-standing, 1 degree out of plumb | 6,440 lb |
+| free-standing, 2 degrees out of plumb | 5,090 lb |
+| free-standing, 3 degrees out of plumb | 3,930 lb |
+| free-standing, 4 degrees out of plumb | 3,120 lb |
+| free-standing, 5 degrees out of plumb | 2,580 lb |
+| free-standing, 7.5 degrees out of plumb | 1,730 lb |
+| free-standing, 10 degrees out of plumb | 1,150 lb |
 | turning the screw under load | 3,270 lb |
 
 Free-standing values are the lesser of the plumb allowable and the tip-over load divided by 2.5. "Free-standing" means nothing but the jack keeps the beam from moving sideways.
@@ -40,7 +40,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 |---|---|---|---|---|
 | threads: turning under load (wear/galling) | 3,274 | 1 | 3,274 | flank pressure limit 1450 psi; holding a static load is not limited by this |
 | top: bearing on wood (side grain) | 16,512 | - | 10,629 | effective footprint 3.50 x 5.00 in (plate 5 x 0.5) |
-| screw: yield/buckling (K=2.0) | 27,665 | 1.67 | 16,566 | root dia 1.050 in, free length 6.25 in |
+| screw: yield/buckling (K=2.0) | 24,732 | 1.67 | 14,809 | root dia 0.999 in, free length 6.25 in |
 | base: bearing on wood block (side grain) | 33,968 | - | 20,340 | effective footprint 6.00 x 6.00 in (plate 6 x 0.5) |
 | cap plate: bending under the nut (yield line, simply supported edge) | 36,158 | 1.67 | 21,651 | t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 72.3 kip |
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 61,219 | 2 | 30,610 | 0.188 in effective leg, E7018 |
@@ -56,31 +56,31 @@ Rows with no safety factor are wood bearing: the allowable is the NDS value and 
 
 | load, lb | lean at tip-over, deg | lean at first screw yield, deg | peak sideways resistance, % of load |
 |---|---|---|---|
-| 1,000 | 12.88 | - | 20.4 |
+| 1,000 | 12.88 | - | 20.3 |
 | 2,000 | 12.35 | - | 19.3 |
-| 3,000 | 10.58 | 1.22 | 18.4 |
-| 4,000 | 8.63 | 0.61 | 17.5 |
-| 6,000 | 6.33 | 0.36 | 15.7 |
-| 8,000 | 4.59 | 0.26 | 14 |
-| 10,000 | 3.5 | 0.2 | 12.4 |
+| 3,000 | 9.67 | 0.77 | 18.3 |
+| 4,000 | 7.94 | 0.46 | 17.4 |
+| 6,000 | 5.4 | 0.31 | 15.5 |
+| 8,000 | 3.87 | 0.2 | 13.8 |
+| 10,000 | 2.92 | 0.15 | 12.3 |
 
 Sideways force the jack returns to the house (positive) or needs from it (negative), % of vertical load:
 
 | P_lb | H/P % at 1 deg | H/P % at 2 deg | H/P % at 3 deg | H/P % at 5 deg |
 |---|---|---|---|---|
-| 3,000 | 18.4 | 17.4 | 15.8 | 12.4 |
-| 6,000 | 15.7 | 14.6 | 12.9 | 9.5 |
+| 3,000 | 18.3 | 17.4 | 15.8 | 12.4 |
+| 6,000 | 15.5 | 14.5 | 12.9 | 9.5 |
 
 ## Turning effort
 
 | friction | load, lb | torque, ft-lb | pull on 18 in wrench, lb | screw von Mises, psi | self-locking |
 |---|---|---|---|---|---|
-| 0.15 | 2,000 | 41.0306 | 27.3537 | 2,965 | True |
-| 0.15 | 4,000 | 82.0612 | 54.7074 | 5,930 | True |
-| 0.15 | 6,000 | 123 | 82.0612 | 8,894 | True |
-| 0.3 | 2,000 | 77.0182 | 51.3455 | 3,992 | True |
-| 0.3 | 4,000 | 154 | 103 | 7,985 | True |
-| 0.3 | 6,000 | 231 | 154 | 11,977 | True |
+| 0.15 | 2,000 | 41.0306 | 27.3537 | 3,342 | True |
+| 0.15 | 4,000 | 82.0612 | 54.7074 | 6,684 | True |
+| 0.15 | 6,000 | 123 | 82.0612 | 10,026 | True |
+| 0.3 | 2,000 | 77.0182 | 51.3455 | 4,561 | True |
+| 0.3 | 4,000 | 154 | 103 | 9,123 | True |
+| 0.3 | 6,000 | 231 | 154 | 13,684 | True |
 
 Friction 0.15 is a greased thread and seat; 0.30 is dry or rusty.
 

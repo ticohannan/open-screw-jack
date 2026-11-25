@@ -1,6 +1,6 @@
 {
- "volume_mm3": 622801.6055,
- "area_mm2": 194698.4428,
+ "volume_mm3": 610082.0602,
+ "area_mm2": 194001.7201,
  "bbox_mm": [
   -50.8,
   -50.8,
@@ -36,22 +36,22 @@
   {
    "id": "nut",
    "op": "extrude",
-   "volume_mm3": 487576.1527
+   "volume_mm3": 474856.6074
   },
   {
    "id": "screw",
    "op": "extrude",
-   "volume_mm3": 515253.4543
+   "volume_mm3": 502533.909
   },
   {
    "id": "stub",
    "op": "extrude",
-   "volume_mm3": 524479.2215
+   "volume_mm3": 511759.6762
   },
   {
    "id": "head",
    "op": "extrude",
-   "volume_mm3": 622801.6055
+   "volume_mm3": 610082.0602
   }
  ]
 }

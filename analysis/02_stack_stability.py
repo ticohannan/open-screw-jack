@@ -83,9 +83,10 @@ site0 = dz.Site()
 for j in dz.VARIANTS:
     if j.key == "D4":
         continue
+    sj = dz.design_site(j)                 # one 2x on edge for the joist jacks, a 4x beam for the rest
     for P in LOADS:
-        o, s = run(j, site0, P)
-        hand = dz.sway_tip_angle(j, site0, P)
+        o, s = run(j, sj, P)
+        hand = dz.sway_tip_angle(j, sj, P)
         rows.append(dict(variant=j.key, P_lb=P, tip_deg=round(s["tip_deg"], 2), hand_tip_deg=round(hand[0], 2),
                          hand_mechanism=hand[1], H_peak_over_P=round(s["H_peak"] / P, 4),
                          lean_at_peak=round(s["lean_at_peak"], 2), screw_yield_deg=round(s["yield_deg"], 2),

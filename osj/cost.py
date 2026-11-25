@@ -38,21 +38,25 @@ PIPE_STICK = {
     ("1-1/4", 80): [(252, 136.50, "listed", "SSLP")],
 }
 ROD = {   # (label, material) -> (stick in, price, status, tag)
-    ('1"-8 UNC', "LCROD"): [(36, 18.94, "excerpt", "MUTUAL")],
+    ('1"-8 UNC', "LCROD"): [(36, 37.91, "excerpt", "BOLTDEPOT", (3, 89.13))],   # plain finish, product 23615; bag of 3 $89.13
+                                                                              # (the zinc-plated rod priced before, $18.94 [MUTUAL], must not be welded)
     ('1-1/4"-7 UNC', "LCROD"): [(36, 46.39, "excerpt", "ZORO")],
     ('1-1/4"-5 Acme', "ACME-LC"): [(12, 18.83, "listed", "ROTON")],          # sold by the foot, cut free
-    ('1-1/2"-4 Acme', "ACME-LC"): [(12, 31.72, "estimate", "ROTON")],        # price of Roton's 1-1/2 stub Acme used as a stand-in
-    ('3/4"-10 UNC', "LCROD"): [(36, 10.65, "estimate", "MUTUAL")],           # 1 in rod price scaled by area
+    ('1-1/2"-4 Acme', "ACME-LC"): [(12, 22.31, "listed", "ROTON")],          # part 59287, per foot [ROTON-150]
+    ('3/4"-10 UNC', "LCROD"): [(36, 19.99, "excerpt", "USCC")],              # plain A307, SKU TRA-3436
 }
 HARDWARE = {   # each
-    'hex nut 1"-8 UNC': (1.50, "estimate", "typical hardware-store price; no listing read"),
-    'coupling nut 1"-8 UNC': (7.00, "estimate", "typical; no listing read"),
+    'hex nut 1"-8 UNC': (1.39, "excerpt", "USCC"),                             # plain Grade 2, SKU HNG2-100, wrench 1-1/2
+    'coupling nut 1"-8 UNC': (11.39, "excerpt", "ZORO-CN"),                  # plain Grade A, 2-3/4 x 1-3/8 AF, Zoro G013330634 (sold in 2s); $9.49 at [USCC]
+    'coupling nut 3/4"-10 UNC': (4.58, "excerpt", "ZORO-CN"),                # zinc, 2-1/4 long, Zoro G2643155 (2 for $9.15); it is not welded
+    "lag 1/4 x 1-1/2": (0.09, "excerpt", "ZORO-CN"),                         # 100 for $8.89, Zoro G0584385
+    "shim set": (0.50, "estimate", "offcuts of sheet metal, hardboard and plywood"),
     'hex bolt 1"-8 UNC x 6': (6.00, "estimate", "typical A307 bolt; no listing read"),
     'heavy hex nut 1-1/4"-7 UNC': (4.45, "excerpt", "ZORO"),
     'heavy hex nut 1-1/4"-5 Acme': (3.19, "excerpt", "ZORO"),               # sold in 12s ($38.28); Roton single $20.30
-    'heavy hex nut 1-1/2"-4 Acme': (6.00, "estimate", "1-1/4 Acme nut price scaled by weight"),
+    'heavy hex nut 1-1/2"-4 Acme': (21.86, "listed", "ROTON"),               # part 89426, 2-3/8 across flats, 1-1/2 long [ROTON-150]
     'hex nut 1-1/4"-7 UNC': (3.00, "estimate", "typical; no listing read"),
-    'hex nut 3/4"-10 UNC': (0.80, "estimate", "typical; no listing read"),
+    'hex nut 3/4"-10 UNC': (0.70, "excerpt", "ZORO-CN"),                     # plain, sold in 50s
     "stop collar": (0.50, "estimate", "a cut ring of scrap pipe or a flat washer"),
     "bolt 1/2 x 6 A307": (2.50, "estimate", "typical; no listing read"),
     'coupling nut 1"-8 UNC ': (7.00, "estimate", ""),
@@ -120,11 +124,12 @@ def buy(stock, pieces):
     First-fit-decreasing packing per stick length; returns (cost, description, status)."""
     opts = sticks(stock)
     if opts[0][3] == "ROTON":                      # sold by the foot and cut to length free: pay for what is used
-        L, price, status, tag = opts[0]
+        L, price, status, tag = opts[0][:4]
         tot = sum(pieces)
         return (price / L * tot, f"{tot / 12:.1f} ft cut to length", status, tag, 0.0)
     best = None
-    for combo_len, price, status, tag in opts:
+    for opt in opts:
+        combo_len, price, status, tag = opt[:4]
         if max(pieces) > combo_len:
             continue
         bins = []
@@ -136,6 +141,9 @@ def buy(stock, pieces):
             else:
                 bins.append(combo_len - L - KERF)
         cost = len(bins) * price
+        if len(opt) > 4:                                   # a pack price: (pieces per pack, pack price)
+            k, pk = opt[4]
+            cost = min(cost, math.ceil(len(bins) / k) * pk, (len(bins) // k) * pk + (len(bins) % k) * price)
         if best is None or cost < best[0]:
             best = (cost, f"{len(bins)} x {combo_len / 12:g} ft", status, tag, len(bins) * combo_len - sum(pieces))
     if best is None:
