@@ -175,6 +175,7 @@ nutline = next(l for l in cost.batch_cost(twin, 10)["lines"] if "Acme" in l["ite
 btw_roton = btw - nutline["cost"] / 10 + 2 * ROTON_NUT
 final = pd.DataFrame(final); final.to_csv(TAB / "opt_final.csv", index=False)
 fin = final.set_index("design")
+bk = pd.read_csv(TAB / "fea_whole_jack_buckling.csv").set_index("variant")
 S = f"""# Design search: cost-optimised and strength-optimised builds
 
 Made by `analysis/10_optimize.py`. Everything here is calculated, not tested.
@@ -228,7 +229,7 @@ Lowest cost for each step up in free-standing capacity:
 {md(final)}
 
 The stack-model column is the value used on the design sheets (the lower of the OpenSeesPy model and the closed form at every load).
-Whole-jack elastic buckling by CalculiX: C1 80 kip, S1 123 kip (`results/tables/fea_whole_jack_buckling.csv`), far above the allowables.
+Whole-jack elastic buckling by CalculiX: C1 {bk.loc['C1', 'solid_fe_pcr_kip']:.0f} kip, S1 {bk.loc['S1', 'solid_fe_pcr_kip']:.0f} kip (`results/tables/fea_whole_jack_buckling.csv`), far above the allowables.
 
 ## Heads for 2x and 4x lumber
 

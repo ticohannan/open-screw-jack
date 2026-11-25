@@ -73,7 +73,7 @@ Lowest cost for each step up in free-standing capacity:
 | C1 with a 1-1/4 in Acme screw | 9,197 | 6,548 | 4,835 | - | 5,103 | 3,942 | - | 45.2 | 14.6 |
 
 The stack-model column is the value used on the design sheets (the lower of the OpenSeesPy model and the closed form at every load).
-Whole-jack elastic buckling by CalculiX: C1 80 kip, S1 123 kip (`results/tables/fea_whole_jack_buckling.csv`), far above the allowables.
+Whole-jack elastic buckling by CalculiX: C1 74 kip, S1 121 kip (`results/tables/fea_whole_jack_buckling.csv`), far above the allowables.
 
 ## Heads for 2x and 4x lumber
 

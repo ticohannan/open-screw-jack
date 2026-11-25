@@ -334,8 +334,10 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
         bs = pd.DataFrame([{"against": s.name, "allowable, lb": dz.governing(dz.evaluate(j, s))["allowable"], "governed by": short(dz.governing(dz.evaluate(j, s))["mode"])} for s in dz.SITES.values()])
         a2 = float(bs.iloc[1]["allowable, lb"])
         T += ["### 3. Bearing against 4x and 2x lumber (NDS, Southern Pine No.2, dry)", "", md(bs), "",
-              f"**Reading.** Against a single 2x on edge the allowable is {a2:,.0f} lb, {'enough' if a2 >= LIFT else 'not enough'} for a {LIFT:,.0f} lb pier. "
-              "For joists use the 8 in saddle head (6,780 lb on a single 2x) or a 4x6 spreader on edge under two or three joists (`docs/mcilhenny.md`).", ""]
+              (f"**Reading.** One 2x on edge is what this jack is made for: {a2:,.0f} lb, set by 6 in of the joist's edge. The channel will not seat on a 4x beam; those rows show the plate alone."
+               if j.role == "joist" else
+               f"**Reading.** Against a single 2x on edge the allowable is {a2:,.0f} lb, {'enough' if a2 >= LIFT else 'not enough'} for a {LIFT:,.0f} lb pier. "
+               "For joists use a joist jack (J1), the 8 in saddle head (6,780 lb on a single 2x) or a 4x6 spreader on edge under two or three joists (`docs/mcilhenny.md`)."), ""]
     if k != "D4":
         tq = pd.DataFrame(dz.torque_table(j, loads=(2000, int(round(LIFT, -2)), 6000), fs=(0.15, 0.30)))[["f", "P", "T_ftlb", "F_18in", "self_locking"]]
         tq.columns = ["friction", "load, lb", "torque, ft-lb", "pull on an 18 in wrench, lb", "holds without creeping back"]
