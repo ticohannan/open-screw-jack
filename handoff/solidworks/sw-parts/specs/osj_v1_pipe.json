@@ -1,0 +1,46 @@
+{
+ "name": "osj_v1_pipe",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "pipe_od": 60.325,
+  "pipe_id": 52.502,
+  "pipe_len": 914.4
+ },
+ "features": [
+  {
+   "id": "pipe",
+   "op": "extrude",
+   "profile": [
+    {
+     "circle": {
+      "d": "pipe_od"
+     }
+    },
+    {
+     "circle": {
+      "d": "pipe_id"
+     }
+    }
+   ],
+   "depth": "pipe_len"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

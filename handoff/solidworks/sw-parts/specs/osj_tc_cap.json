@@ -1,0 +1,99 @@
+{
+ "name": "osj_tc_cap",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "box_in_x": 89.662,
+  "box_in_y": 89.662,
+  "wall": 6.35,
+  "box_h": 101.6,
+  "plate_w": 101.6,
+  "plate_l": 203.2,
+  "plate_t": 9.525,
+  "lag_d": 11.112,
+  "lag_y": 82.55
+ },
+ "features": [
+  {
+   "id": "box",
+   "op": "extrude",
+   "plane": {
+    "z": 0
+   },
+   "profile": [
+    {
+     "rect": {
+      "w": "box_in_x + 2*wall",
+      "h": "box_in_y + 2*wall"
+     }
+    },
+    {
+     "rect": {
+      "w": "box_in_x",
+      "h": "box_in_y"
+     }
+    }
+   ],
+   "depth": "box_h"
+  },
+  {
+   "id": "plate",
+   "op": "extrude",
+   "plane": {
+    "z": "box_h"
+   },
+   "profile": [
+    {
+     "rect": {
+      "w": "plate_w",
+      "h": "plate_l"
+     }
+    }
+   ],
+   "depth": "plate_t"
+  },
+  {
+   "id": "lag_holes",
+   "op": "cut",
+   "plane": {
+    "z": "box_h + plate_t"
+   },
+   "extent": "blind",
+   "depth": "plate_t",
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "lag_d",
+      "cx": 0,
+      "cy": "-lag_y"
+     },
+     "pattern": {
+      "linear": {
+       "count": 2,
+       "dx": 0,
+       "dy": "2*lag_y"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

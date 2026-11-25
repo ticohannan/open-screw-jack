@@ -8,11 +8,27 @@ and reproducible on Linux or Windows.
 code-minimum material and sound welds, not a rating. Proof-load a jack before trusting it, keep cribbing
 beside every jack, and crib or block the load at once after raising it (OSHA 1926.305).
 
-Two use cases are covered:
+Three things are covered:
 
-- **Short crawl-space jacks** (under about 4 ft): the table below, [`docs/findings.md`](docs/findings.md) and the design sheets.
-- **Tall extensions** (a screw jack on a 6 to 14 ft pipe or timber post, for lifting a roof truss or an upper beam):
-  [`docs/tall_lifts.md`](docs/tall_lifts.md). There buckling and sideways bow govern, and a tall jack must be braced at both ends.
+- **Short crawl-space jacks** (under about 4 ft): the table below, [`docs/findings.md`](docs/findings.md) and one
+  page per design in [`docs/portfolio/`](docs/portfolio/README.md) with drawings, cut list, weld schedule, build steps,
+  every analysis result with a chart and a reading, and cost.
+- **Tall extensions** (a screw jack on a pipe or timber post, for lifting a wall plate, roof framing or an upper beam):
+  [`docs/tall_lifts.md`](docs/tall_lifts.md), and for 7 to 9 ft [`docs/mcilhenny.md`](docs/mcilhenny.md). Buckling and
+  sideways bow govern, and a tall jack must be held at both ends.
+- **A worked house** ([`docs/mcilhenny.md`](docs/mcilhenny.md)): 24 ft wide, 1920, 4x6 perimeter beams, 6x6 spine,
+  cinderblock piers at 6 or 8 ft. Loads per pier, bearing against 2x and 4x lumber, spreader boards, ground pads,
+  and lag screws through the plate holes as minimal bracing.
+
+Start here:
+
+| If you want | Read |
+|---|---|
+| which jack to build | [`docs/ranking.md`](docs/ranking.md): C1 (cost build) and S1 (strength build) are the two that meet every demand of the worked house |
+| how to build it | [`docs/portfolio/C1.md`](docs/portfolio/C1.md), [`docs/portfolio/S1.md`](docs/portfolio/S1.md), tall: [`TC`](docs/portfolio/TC.md), [`TS`](docs/portfolio/TS.md) |
+| what it costs for 4, 10 or 16 | [`docs/cost.md`](docs/cost.md), Houston prices read 2026-11-24 |
+| why those two | [`docs/optimization.md`](docs/optimization.md) |
+| to repeat it in SolidWorks | [`handoff/solidworks/`](handoff/solidworks/README.md) |
 
 ## Which design is safe where
 
@@ -35,17 +51,20 @@ in a steel nut should not be turned (lift with a bottle jack and run the nut up 
 | [D3-M](docs/design_sheets/D3-M.md) | 13.8 | 830 | top: bearing on wood (side grain) | 830 | 830 | 320 | 0 | 1,110 |
 | [D4](docs/design_sheets/D4.md) | 5.9 | 720 | top: bearing on wood (side grain) | - | - | - | - | 270 |
 | [D5](docs/design_sheets/D5.md) | 71.8 | 6,400 | base: bearing on wood block (side grain) | 2,500 | 1,020 | 0 | 0 | 3,270 |
-| [M1](docs/design_sheets/M1.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 5,300 | 3,720 | 2,580 | 1,590 | 3,270 |
-| [M1-F](docs/design_sheets/M1-F.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 7,100 | 5,550 | 4,620 | 3,040 | 3,270 |
-| [M1-H](docs/design_sheets/M1-H.md) | 20 | 14,930 | top: bearing on wood (side grain) | 8,380 | 6,090 | 4,610 | 3,010 | 3,270 |
+| [M1](docs/design_sheets/M1.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 5,170 | 3,560 | 2,500 | 1,560 | 3,270 |
+| [M1-F](docs/design_sheets/M1-F.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 6,860 | 5,450 | 4,510 | 2,980 | 3,270 |
+| [M1-H](docs/design_sheets/M1-H.md) | 20 | 14,930 | top: bearing on wood (side grain) | 8,130 | 5,890 | 4,490 | 2,950 | 3,270 |
 | [M2](docs/design_sheets/M2.md) | 17.4 | 8,650 | top: bearing on wood (side grain) | 5,060 | 3,800 | 2,820 | 1,760 | 1,980 |
+| [C1](docs/design_sheets/C1.md) | 18.9 | 8,800 | top: bearing on wood (side grain) | 4,970 | 3,600 | 2,650 | 1,570 | 6,230 |
+| [S1](docs/design_sheets/S1.md) | 19.5 | 15,330 | top: bearing on wood (side grain) | 9,300 | 8,430 | 7,350 | 5,090 | 9,400 |
 <!-- DECISION_TABLE_END -->
 
-Typical demand: interior floor pier about 1.8 to 3.2 kip, bearing-wall or perimeter pier about 4.8 to 6.4 kip,
-and up to twice that at a jack that is lifting its point above its neighbours (`docs/methods.md`, section 3).
+Demand in the worked house: about 3.0 kip on a pier while lifting, 4.6 kip on the jack leading the lift, and 6.1 kip
+as the bound when both neighbours unload (`docs/mcilhenny.md`). C1 and S1 are the only designs whose screws may be
+turned under a leading pier; the others hold, and are raised with a bottle jack.
 
-Each variant has a one-page sheet in [`docs/design_sheets/`](docs/design_sheets/) with the render, cut list,
-every limit state, the lean table, turning effort, and where it is and is not safe to use.
+Each design has a portfolio page in [`docs/portfolio/`](docs/portfolio/README.md) and a shorter sheet in
+[`docs/design_sheets/`](docs/design_sheets/).
 
 ## What the analysis found
 
@@ -64,25 +83,37 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 6. **The solid FE layer corrected a hand formula.** A thin-plate bending formula under-rated the cap plate by
    about 40 %. Under the nut the plate works as a short, deep ring and finally fails in punching shear.
    The hand check was replaced with one that stays on the safe side of the FE result.
-7. **Proposed builds** (M1, M1-F, M1-H) use 3 in Schedule 40 pipe, 1/2 in plates, a guided 1-1/4 in Acme
-   screw and a 6 in base. Against the best source builds (D1-B, D3-B) they raise the plumb allowable from
-   8.6 kip to 10.6 to 14.9 kip and the free-standing allowable at 2 degrees from 3.7 to 4.6 kip up to
-   5.5 to 6.1 kip. M2 is a low-cost retrofit of an existing D1 jack.
+7. **The screw diameter is what buys stability.** A design search over about 13,000 combinations of stock sizes
+   (`docs/optimization.md`) shows tipping is governed by the screw bending at both ends of its exposed length.
+   A wider base, a heavier pipe or a guide sleeve changes little; a guide's clearance even costs some lean.
+8. **Two builds come out of the search.** C1 (2 in pipe, 1 in-8 all-thread, coupling nut, 3/8 in plates): 8.8 kip
+   braced, 3.6 kip free-standing at 2 degrees, about $48 each in a batch of 10. S1 (2 in pipe, 1-1/2 in-4 Acme,
+   two nuts, 4 x 8 x 3/4 head): 15.3 kip braced, 8.4 kip free-standing at 2 degrees, about $90 each.
+   The earlier M1 proposals (3 in pipe, guided 1-1/4 in Acme) cost more and carry less sideways.
+9. **A long nut is what lets a screw lift.** A coupling nut or two nuts run together raises the turning limit from
+   2 to 3 kip to 6 to 9 kip for a few dollars.
+10. **Against a 2x on edge a flat head carries less than half.** An 8 in saddle with side lugs brings a single joist
+    to 6.8 kip; a 4x6 on edge is the spreader for two or three joists; a 2x laid flat is not a spreader.
+11. **Lag screws through the plate holes stop kick-out; they do not brace the house.** Two 3/8 in lags hold about
+    380 lb sideways. They add little tipping resistance to a short jack and a useful amount to a tall post.
+12. **Tall builds for 7 to 9 ft:** a treated 4x4 on a screw foot (TC) is allowed 3.2 kip at 7 ft and 2.4 kip at 9 ft;
+    2 in pipe telescoping in 2-1/2 in (TS) is allowed 8.3 kip and 5.9 kip. Both held at both ends.
 
 ## Repository map
 
 | Path | Content |
 |---|---|
-| `osj/` | Python package: `data.py` (materials, pipe, threads, lumber), `designs.py` (the variants and Layer 1 evaluation), `checks.py` (closed-form formulas), `stack.py` (OpenSeesPy stack model), `fea.py` (Gmsh + CalculiX), `cad.py` (CadQuery) |
-| `analysis/` | Numbered scripts `00` to `07`, one per step, Jupytext percent format |
-| `notebooks/` | The same scripts as `.ipynb` |
+| `osj/` | Python package: `data.py` (materials, pipe, threads, lumber), `designs.py` (the variants and Layer 1 evaluation), `checks.py` (closed-form formulas, lag screws), `stack.py` (OpenSeesPy stack model), `fea.py` (Gmsh + CalculiX), `cad.py` (CadQuery), `tall.py` (tall columns), `house.py` (load take-down, pads, spreaders), `cutlist.py`, `cost.py`, `drawings.py` |
+| `analysis/` | Numbered scripts `00` to `14`, one per step, Jupytext percent format |
+| `notebooks/` | Some of the scripts as executed `.ipynb` |
 | `cad/step/` | STEP assemblies, with and without the pad and beam shown for context |
 | `cad/img/` | Renders: outside view and half section |
-| `results/tables/` | Every number as CSV |
+| `results/tables/` | Every number as CSV or JSON |
 | `results/figs/` | Every figure |
 | `results/fea/` | CalculiX input decks (`.inp`), `.dat` and `.sta` output for each solid case |
-| `docs/` | `tall_lifts.md`, `findings.md`, `methods.md`, `bibliography.md`, `design_sheets/`, `decision_table.md`, `solidworks_handoff.md` |
-| `docs/explorer/` | `index.html`: a browser page to pick a design, a load and a lean and see whether it is within the allowable. Open it locally in any browser. |
+| `docs/` | `mcilhenny.md`, `ranking.md`, `cost.md`, `optimization.md`, `tall_lifts.md`, `findings.md`, `methods.md`, `bibliography.md`, `portfolio/`, `design_sheets/`, `decision_table.md` |
+| `docs/explorer/` | `index.html`: one browsable page with the selector, every portfolio page, the house loads, cost and ranking, tall lifts and the SolidWorks hand-off. Open it locally in any browser. |
+| `handoff/solidworks/` | Part, assembly and study specs for the SolidWorks + Claude kit, checked with that kit's offline tools; the kit tools still to build; a test matrix |
 
 ## Reproduce
 
@@ -98,7 +129,15 @@ python analysis/05_design_sheets.py
 python analysis/06_explorer.py
 python analysis/07_findings.py
 python analysis/08_tall_lifts.py
+python analysis/09_mcilhenny.py
+python analysis/10_optimize.py
+python analysis/11_cost_ranking.py
+python analysis/12_portfolio.py
+python analysis/13_site.py
+python analysis/14_solidworks_handoff.py
 ```
+
+`10_optimize.py` reads the demand written by `09`; `11` and `12` read the tables of `01`, `02` and `09`; run `06` again before `13`.
 
 Validation of each tool against a known answer is in `results/tables/validation_cross_solver.csv`.
 

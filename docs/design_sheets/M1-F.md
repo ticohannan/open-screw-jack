@@ -22,14 +22,14 @@ CAD: [`cad/step/M1-F.step`](../../cad/step/M1-F.step) (with pad and beam for con
 | condition | allowable load |
 |---|---|
 | plumb, house braced sideways | **10,630 lb** (top: bearing on wood (side grain)) |
-| free-standing, 0.5 degrees out of plumb | 8,600 lb |
-| free-standing, 1 degree out of plumb | 7,100 lb |
-| free-standing, 2 degrees out of plumb | 5,550 lb |
-| free-standing, 3 degrees out of plumb | 4,620 lb |
-| free-standing, 4 degrees out of plumb | 3,710 lb |
-| free-standing, 5 degrees out of plumb | 3,040 lb |
-| free-standing, 7.5 degrees out of plumb | 1,980 lb |
-| free-standing, 10 degrees out of plumb | 1,340 lb |
+| free-standing, 0.5 degrees out of plumb | 7,960 lb |
+| free-standing, 1 degree out of plumb | 6,860 lb |
+| free-standing, 2 degrees out of plumb | 5,450 lb |
+| free-standing, 3 degrees out of plumb | 4,510 lb |
+| free-standing, 4 degrees out of plumb | 3,630 lb |
+| free-standing, 5 degrees out of plumb | 2,980 lb |
+| free-standing, 7.5 degrees out of plumb | 1,950 lb |
+| free-standing, 10 degrees out of plumb | 1,320 lb |
 | turning the screw under load | 3,270 lb |
 
 Free-standing values are the lesser of the plumb allowable and the tip-over load divided by 2.5. "Free-standing" means nothing but the jack keeps the beam from moving sideways.
@@ -56,13 +56,13 @@ Rows with no safety factor are wood bearing: the allowable is the NDS value and 
 
 | load, lb | lean at tip-over, deg | lean at first screw yield, deg | peak sideways resistance, % of load |
 |---|---|---|---|
-| 1,000 | 12.96 | - | 20.4 |
-| 2,000 | 12.45 | - | 19.3 |
-| 3,000 | 10.68 | 1.22 | 18.4 |
-| 4,000 | 8.73 | 0.61 | 17.5 |
-| 6,000 | 6.44 | 0.36 | 15.7 |
-| 8,000 | 4.7 | 0.26 | 14 |
-| 10,000 | 3.61 | 0.2 | 12.4 |
+| 1,000 | 12.88 | - | 20.4 |
+| 2,000 | 12.35 | - | 19.3 |
+| 3,000 | 10.58 | 1.22 | 18.4 |
+| 4,000 | 8.63 | 0.61 | 17.5 |
+| 6,000 | 6.33 | 0.36 | 15.7 |
+| 8,000 | 4.59 | 0.26 | 14 |
+| 10,000 | 3.5 | 0.2 | 12.4 |
 
 Sideways force the jack returns to the house (positive) or needs from it (negative), % of vertical load:
 
@@ -100,3 +100,5 @@ Friction 0.15 is a greased thread and seat; 0.30 is dry or rusty.
 ## Changes that address the weak points
 
 - A 4 x 8 x 3/4 head plate along the beam (M1-H) raises the wood-bearing limit to about 15 kip.
+- A second nut run up against the first and tack-welded to it doubles the load the screw may be turned under (to about 6.5 kip).
+- The design search (S1) shows a 1-1/2 in Acme screw without a guide carries more sideways for less money.

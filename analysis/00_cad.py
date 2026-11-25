@@ -16,7 +16,7 @@ from osj import cad, designs as dz
 STEP, IMG, TAB = ROOT / "cad/step", ROOT / "cad/img", ROOT / "results/tables"
 for d in (STEP, IMG, TAB): d.mkdir(parents=True, exist_ok=True)
 rows = []
-for j in dz.VARIANTS:
+for j in dz.VARIANTS + dz.TALL_VARIANTS:
     a = cad.assembly(j)
     a.save(str(STEP / f"{j.key}.step"))
     cad.assembly(j, context=False).save(str(STEP / f"{j.key}_jack_only.step"))

@@ -1,0 +1,95 @@
+# Design search: cost-optimised and strength-optimised builds
+
+Made by `analysis/10_optimize.py`. Everything here is calculated, not tested.
+
+## Summary
+
+- **Cost build, C1:** 2 in pipe, 1 in-8 all-thread, a coupling nut, every plate from one 3/8 x 4 flat bar. It is the cheapest combination that meets all three McIlhenny demands.
+- **Strength build, S1:** 2 in pipe, 1-1/2 in-4 Acme screw with two nuts, 6 x 3/8 base, 4 x 8 x 3/4 head. It gives the most free-standing capacity per dollar: about 8,430 lb at 2 degrees against 5,890 lb for the earlier M1-H, at less weight.
+- **The screw diameter is what buys stability.** Tipping is governed by the screw bending at both ends of its exposed length. A wider base, a thicker pipe or a guide sleeve changes little.
+- **A long nut is what lets the screw lift.** One standard nut limits turning under load to about 2,000 lb (1 in-8) or 3,300 lb (1-1/4 in Acme). A coupling nut or two nuts run together doubles or triples that for a few dollars.
+- **For a 2x on edge, change the head, not the jack.** An 8 in saddle with side lugs raises the allowable on a single joist to 6,780 lb on any of these builds.
+- **Tall:** a treated 4x4 on a screw foot (TC) is the cheap build; 2 in pipe telescoping in 2-1/2 in (TS) is the strong one. See `mcilhenny.md` section 7 and `ranking.md`.
+
+## Demands
+
+From `mcilhenny.md`: braced allowable at least 6,080 lb, free-standing at 2 degrees at least 3,040 lb, screw turned under at least 4,560 lb.
+
+## What was searched
+
+16,416 combinations of: screw (1 in-8 all-thread, 1-1/4 in-7 all-thread, 1-1/4 in-5 Acme, 1-1/2 in-4 Acme); one nut or a long nut; with or without a guide;
+pipe 2, 2-1/2 or 3 in Schedule 40; base 4, 5, 6 or 8 in square; plates 3/8 or 1/2 in; head 4 in wide by 4, 6 or 8 in long, 3/8, 1/2 or 3/4 in thick; 3, 4 or 5 in of screw exposed.
+Each was checked with the limit states of `osj/designs.py` against a 4x beam, priced per inch of stock, and given a closed-form free-standing allowable at 2 degrees.
+8,640 meet the braced and turning demands; 8,208 also meet the free-standing demand.
+
+A standard 1 in x 6 hex bolt has only about 2-1/4 in of thread, too little for a long nut plus travel, so the bolt of the published D1 design was not searched.
+
+![search](../results/figs/O_pareto.png)
+
+Cheapest passing combination for each screw:
+
+| screw | long nut | guide | pipe | base | plate thickness | head length | head thickness | screw exposed | braced allowable, lb | turning limit, lb | free-standing at 2 deg, lb | cost, $ | weight, lb |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1"-8 rod | yes | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 6,230 | 3,565 | 33 | 11.8 |
+| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 6,548 | 4,679 | 41.7 | 13.5 |
+| 1-1/2"-4 Acme | no | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 4,698 | 4,732 | 49.5 | 14.2 |
+
+Lowest cost for each step up in free-standing capacity:
+
+| screw | long nut | guide | pipe | base | plate thickness | head length | head thickness | screw exposed | braced allowable, lb | turning limit, lb | free-standing at 2 deg, lb | cost, $ | weight, lb |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1"-8 rod | yes | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 6,230 | 3,565 | 33 | 11.8 |
+| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 6,548 | 4,679 | 41.7 | 13.5 |
+| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 6 | 0.375 | 3 | 9,197 | 6,548 | 4,835 | 43 | 14.4 |
+| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 6 | 0.5 | 3 | 9,888 | 6,548 | 5,343 | 44 | 15.2 |
+| 1-1/4"-5 Acme | yes | no | 2 | 5 | 0.375 | 6 | 0.5 | 3 | 11,356 | 6,548 | 5,913 | 45.4 | 16.2 |
+| 1-1/4"-5 Acme | yes | no | 2 | 5 | 0.375 | 6 | 0.75 | 3 | 11,865 | 6,548 | 6,262 | 48.2 | 17.9 |
+| 1-1/2"-4 Acme | no | no | 2 | 5 | 0.375 | 4 | 0.375 | 3 | 8,652 | 4,698 | 6,565 | 50.9 | 15.1 |
+| 1-1/2"-4 Acme | no | no | 2 | 5 | 0.375 | 6 | 0.5 | 3 | 11,752 | 4,698 | 7,084 | 53.1 | 16.8 |
+| 1-1/2"-4 Acme | no | no | 2 | 5 | 0.375 | 6 | 0.75 | 3 | 11,865 | 4,698 | 7,431 | 55.9 | 18.5 |
+| 1-1/2"-4 Acme | no | no | 2 | 5 | 0.375 | 8 | 0.75 | 3 | 15,184 | 4,698 | 8,309 | 58.4 | 20.2 |
+| 1-1/2"-4 Acme | no | no | 2 | 6 | 0.375 | 8 | 0.75 | 3 | 15,329 | 4,698 | 8,690 | 60.1 | 21.4 |
+| 1-1/2"-4 Acme | no | no | 2 | 6 | 0.5 | 8 | 0.75 | 3 | 15,329 | 4,698 | 8,838 | 63.1 | 23.3 |
+| 1-1/2"-4 Acme | no | no | 2-1/2 | 6 | 0.375 | 8 | 0.75 | 3 | 15,329 | 4,698 | 8,873 | 64.1 | 23.6 |
+
+## Reading
+
+1. **Screw diameter.** Along the front, capacity steps up with the screw: 1 in, then 1-1/4 in Acme, then 1-1/2 in Acme. Within one screw size the head and base add a few hundred pounds.
+2. **Exposed length.** Every combination on the front keeps 3 in of screw exposed. Use a longer pipe, not a longer screw, to gain height.
+3. **Guide sleeve.** No guided combination is on the front. In this model a guide fixes the screw at its root, but the clearance it needs lets the screw tilt first, and that uses up lean. Cheapest passing guided build: $35 for 3,300 lb; the same screw without a guide: $33 for 3,565 lb. The guided M1 designs stay in the repo; contact analysis in SolidWorks is the way to settle this (`handoff/solidworks/KIT_GAPS.md` G4).
+4. **Pipe.** A 2 in pipe is enough. The 1-1/2 in Acme nut is 2-3/8 in across flats and sits directly over the pipe wall, so the cap plate is not in bending.
+5. **Lag holes.** Lagging the plates changes little on the 1 in screw and adds about 278 lb on S1 (closed form). They are there to stop kick-out.
+
+## The builds chosen, and what was added to the search result
+
+- **C1** is the lowest-cost pick with a 4 x 6 head instead of 4 x 4, to make room for two lag holes on the beam's centre line.
+- **S1** is the "most free-standing capacity per dollar" pick with a second nut (turning limit 9,400 lb instead of 4,700 lb) and lag holes in base and head.
+
+| design | braced allowable, lb | turning limit, lb | free-standing at 2 deg, closed form, lb | free-standing at 2 deg, with the stack model, lb | lagged, closed form, lb | on a single 2x, flat head, lb | on a single 2x, saddle head, lb | cost, stock used, $ | weight, lb |
+|---|---|---|---|---|---|---|---|---|---|
+| D1-B | 8,652 | 1,982 | 3,630 | 3,670 | - | 3,708 | 6,780 | 28.6 | 12.2 |
+| M1-F | 10,629 | 3,274 | 5,426 | 5,450 | - | 4,555 | 6,780 | 62.8 | 25.2 |
+| M1-H | 14,933 | 3,274 | 5,866 | 5,890 | - | 6,400 | 6,780 | 67.6 | 28.5 |
+| C1 | 8,801 | 6,230 | 3,565 | 3,600 | 3,565 | 3,772 | 6,780 | 36.5 | 12.9 |
+| S1 | 15,329 | 9,395 | 8,567 | 8,430 | 8,845 | 6,569 | 6,780 | 76.6 | 24.1 |
+
+The stack-model column is the value used on the design sheets (the lower of the OpenSeesPy model and the closed form at every load).
+Whole-jack elastic buckling by CalculiX: C1 80 kip, S1 123 kip (`results/tables/fea_whole_jack_buckling.csv`), far above the allowables.
+
+## Heads for 2x and 4x lumber
+
+| Head | For | Allowable on a 4x beam | on a single 2x on edge |
+|---|---|---|---|
+| 4 x 6 x 3/8 plate (C1) | 4x beams, doubled 2x, flat wall plates | 8,801 lb | 3,772 lb |
+| 4 x 8 x 3/4 plate (S1) | the same, heavier piers | 15,329 lb | 6,569 lb |
+| 3 x 8 x 3/8 saddle, two 3/8 x 2 lugs 1-5/8 in apart | one joist or rafter on edge | not for 4x | 6,780 lb |
+
+The saddle welds to the screw end in place of the flat head. Its lugs stiffen the plate along its whole length and stop the joist rolling; put one screw through each lug into the joist.
+For several joists use a 4x6 on edge or a 6x6 as a spreader (`mcilhenny.md` section 4).
+
+## What the search does not cover
+
+- Fatigue, corrosion and weld quality.
+- Wear of the screw beyond the flank-pressure limit used for turning under load.
+- Anything above 3 in of pipe or 8 in of base.
+- Prices that were estimated (`cost.md`): the 1-1/2 in Acme rod and nuts above all.

@@ -1,0 +1,145 @@
+{
+ "name": "osj_m1f_asm",
+ "base_plane": "top",
+ "components": 3,
+ "mates": [
+  {
+   "component": "body",
+   "type": "fixed"
+  },
+  {
+   "component": "nut",
+   "ref": "body",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "nut",
+   "ref": "body",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "nut",
+   "ref": "body",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 330.7,
+   "expr": "SEAT"
+  },
+  {
+   "component": "screw",
+   "ref": "body",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "screw",
+   "ref": "body",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "screw",
+   "ref": "body",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 165.6,
+   "expr": "SEAT + NUT_H + EXT - ROD"
+  }
+ ],
+ "configurations": {
+  "Extended": {
+   "params": {
+    "SEAT": 330.7,
+    "NUT_H": 31.75,
+    "ROD": 323.85,
+    "EXT": 127.0
+   },
+   "offsets": {
+    "body": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "nut": [
+     0.0,
+     0.0,
+     330.7
+    ],
+    "screw": [
+     0.0,
+     0.0,
+     165.6
+    ]
+   },
+   "volumes": {
+    "body": 960826.697,
+    "nut": 45502.938,
+    "screw": 466066.59
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  },
+  "Retracted": {
+   "params": {
+    "SEAT": 330.7,
+    "NUT_H": 31.75,
+    "ROD": 323.85,
+    "EXT": 12.7
+   },
+   "offsets": {
+    "body": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "nut": [
+     0.0,
+     0.0,
+     330.7
+    ],
+    "screw": [
+     0.0,
+     0.0,
+     51.3
+    ]
+   },
+   "volumes": {
+    "body": 960826.697,
+    "nut": 45502.938,
+    "screw": 466066.59
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  }
+ },
+ "ok": true,
+ "linked": {}
+}

@@ -1,0 +1,88 @@
+{
+ "name": "osj_d1b_fused_buckling",
+ "brief": {
+  "purpose": "explore",
+  "question": "Reproduction of open-screw-jack case F5 for design D1-B: elastic buckling load of the whole jack with every joint bonded, base fixed, head free.",
+  "requested_by": "ticohannan",
+  "request": "requests/osj_d1b_fused_buckling.md"
+ },
+ "part": {
+  "spec": "../../specs/osj_d1b_fused.json"
+ },
+ "material": {
+  "custom": {
+   "e_mpa": 199948,
+   "nu": 0.3,
+   "rho_kg_m3": 7850,
+   "yield_mpa": 248.2,
+   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi)"
+  },
+  "allowables": {
+   "yield_mpa": 248.2,
+   "source": "ASTM A36 minimum yield, as used in open-screw-jack"
+  }
+ },
+ "regions": {
+  "bottom": {
+   "normal": "-z",
+   "at": "zmin"
+  },
+  "top": {
+   "normal": "+z",
+   "at": "zmax"
+  }
+ },
+ "load_cases": {
+  "axial": {
+   "fixtures": [
+    {
+     "type": "fixed",
+     "on": "bottom",
+     "note": "underside of the base plate fixed"
+    }
+   ],
+   "loads": [
+    {
+     "type": "force",
+     "on": "top",
+     "n": 4448.2,
+     "dir": [
+      0,
+      0,
+      -1
+     ],
+     "note": "1,000 lbf spread over the head plate"
+    }
+   ]
+  }
+ },
+ "mesh": {
+  "start_mm": 8,
+  "refine_ratio": 1.5,
+  "levels": 3
+ },
+ "probes": {},
+ "studies": [
+  {
+   "id": "buck",
+   "type": "buckling",
+   "load_case": "axial",
+   "modes": 2
+  }
+ ],
+ "criteria": [],
+ "_benchmark": {
+  "phase": "P1/P2",
+  "source": "ticohannan/open-screw-jack",
+  "expected": [
+   {
+    "study": "buck",
+    "quantity": "blf",
+    "mode": 1,
+    "value": 61.4,
+    "tol_pct": 10,
+    "closed_form": "CalculiX C3D10 solid model 61.4 kip; stepped beam model 66.1 kip (results/tables/fea_whole_jack_buckling.csv)"
+   }
+  ]
+ }
+}

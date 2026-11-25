@@ -22,14 +22,14 @@ CAD: [`cad/step/M1-H.step`](../../cad/step/M1-H.step) (with pad and beam for con
 | condition | allowable load |
 |---|---|
 | plumb, house braced sideways | **14,930 lb** (top: bearing on wood (side grain)) |
-| free-standing, 0.5 degrees out of plumb | 9,510 lb |
-| free-standing, 1 degree out of plumb | 8,380 lb |
-| free-standing, 2 degrees out of plumb | 6,090 lb |
-| free-standing, 3 degrees out of plumb | 4,610 lb |
-| free-standing, 4 degrees out of plumb | 3,680 lb |
-| free-standing, 5 degrees out of plumb | 3,010 lb |
-| free-standing, 7.5 degrees out of plumb | 2,060 lb |
-| free-standing, 10 degrees out of plumb | 1,390 lb |
+| free-standing, 0.5 degrees out of plumb | 9,260 lb |
+| free-standing, 1 degree out of plumb | 8,130 lb |
+| free-standing, 2 degrees out of plumb | 5,890 lb |
+| free-standing, 3 degrees out of plumb | 4,490 lb |
+| free-standing, 4 degrees out of plumb | 3,590 lb |
+| free-standing, 5 degrees out of plumb | 2,950 lb |
+| free-standing, 7.5 degrees out of plumb | 2,030 lb |
+| free-standing, 10 degrees out of plumb | 1,360 lb |
 | turning the screw under load | 3,270 lb |
 
 Free-standing values are the lesser of the plumb allowable and the tip-over load divided by 2.5. "Free-standing" means nothing but the jack keeps the beam from moving sideways.
@@ -56,13 +56,13 @@ Rows with no safety factor are wood bearing: the allowable is the NDS value and 
 
 | load, lb | lean at tip-over, deg | lean at first screw yield, deg | peak sideways resistance, % of load |
 |---|---|---|---|
-| 1,000 | 12.9 | - | 20.4 |
-| 2,000 | 12.49 | - | 19.4 |
-| 3,000 | 10.85 | 1.12 | 18.6 |
-| 4,000 | 9.03 | 0.51 | 17.8 |
-| 6,000 | 6.36 | 0.31 | 16.1 |
-| 8,000 | 4.64 | 0.26 | 14.4 |
-| 10,000 | 3.57 | 0.2 | 12.8 |
+| 1,000 | 12.82 | - | 20.4 |
+| 2,000 | 12.39 | - | 19.4 |
+| 3,000 | 10.74 | 1.12 | 18.6 |
+| 4,000 | 8.92 | 0.51 | 17.8 |
+| 6,000 | 6.25 | 0.31 | 16.1 |
+| 8,000 | 4.53 | 0.26 | 14.4 |
+| 10,000 | 3.45 | 0.2 | 12.8 |
 
 Sideways force the jack returns to the house (positive) or needs from it (negative), % of vertical load:
 
@@ -99,4 +99,5 @@ Friction 0.15 is a greased thread and seat; 0.30 is dry or rusty.
 
 ## Changes that address the weak points
 
-- A 1-1/2 in Acme screw if more than about 5 in of extension is needed.
+- A second nut tack-welded to the first doubles the load the screw may be turned under.
+- S1 is this design with a 1-1/2 in Acme screw on a 2 in pipe: more sideways capacity, less weight.

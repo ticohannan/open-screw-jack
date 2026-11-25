@@ -1,0 +1,110 @@
+{
+ "name": "osj_ts_outer",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "pipe_od": 73.025,
+  "pipe_id": 62.713,
+  "pipe_len": 1524.0,
+  "base_w": 203.2,
+  "base_t": 12.7,
+  "lag_d": 11.112,
+  "lag_x": 82.55,
+  "pin_hole": 17.462,
+  "pin_z": 1485.9,
+  "pin_pitch": 25.4
+ },
+ "features": [
+  {
+   "id": "base",
+   "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "base_w",
+     "h": "base_w"
+    }
+   },
+   "depth": "base_t"
+  },
+  {
+   "id": "lag_holes",
+   "op": "cut",
+   "plane": {
+    "z": "base_t"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "lag_d",
+      "cx": "-lag_x",
+      "cy": "-lag_x"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "2*lag_x",
+       "dy": "2*lag_x"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "pipe_od"
+     }
+    },
+    {
+     "circle": {
+      "d": "pipe_id"
+     }
+    }
+   ],
+   "depth": "pipe_len"
+  },
+  {
+   "id": "pin_holes",
+   "op": "cut",
+   "plane": {
+    "normal": "y",
+    "offset": 0
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "pin_hole",
+      "cx": 0,
+      "cy": "pin_z"
+     }
+    }
+   ]
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

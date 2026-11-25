@@ -1,0 +1,231 @@
+{
+ "name": "osj_tc_asm",
+ "base_plane": "top",
+ "components": 5,
+ "mates": [
+  {
+   "component": "foot",
+   "type": "fixed"
+  },
+  {
+   "component": "nut",
+   "ref": "foot",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "nut",
+   "ref": "foot",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "nut",
+   "ref": "foot",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 92.075,
+   "expr": "BASE_T + EXT"
+  },
+  {
+   "component": "socket",
+   "ref": "foot",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "socket",
+   "ref": "foot",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "socket",
+   "ref": "foot",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 161.925,
+   "expr": "BASE_T + EXT + NUT_H"
+  },
+  {
+   "component": "post",
+   "ref": "foot",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "post",
+   "ref": "foot",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "post",
+   "ref": "foot",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 171.45,
+   "expr": "BASE_T + EXT + NUT_H + SOCK_T"
+  },
+  {
+   "component": "cap",
+   "ref": "foot",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "cap",
+   "ref": "foot",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "cap",
+   "ref": "foot",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 2336.8,
+   "expr": "BASE_T + EXT + NUT_H + SOCK_T + POST - CAP_BOX"
+  }
+ ],
+ "configurations": {
+  "Extended": {
+   "params": {
+    "BASE_T": 9.525,
+    "EXT": 82.55,
+    "NUT_H": 69.85,
+    "SOCK_T": 9.525,
+    "POST": 2266.95,
+    "CAP_BOX": 101.6
+   },
+   "offsets": {
+    "foot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "nut": [
+     0.0,
+     0.0,
+     92.075
+    ],
+    "socket": [
+     0.0,
+     0.0,
+     161.925
+    ],
+    "post": [
+     0.0,
+     0.0,
+     171.45
+    ],
+    "cap": [
+     0.0,
+     0.0,
+     2336.8
+    ]
+   },
+   "volumes": {
+    "foot": 371974.932,
+    "nut": 51857.52,
+    "socket": 489989.481,
+    "post": 17769580.352,
+    "cap": 442569.74
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  },
+  "Retracted": {
+   "params": {
+    "BASE_T": 9.525,
+    "EXT": 12.7,
+    "NUT_H": 69.85,
+    "SOCK_T": 9.525,
+    "POST": 2266.95,
+    "CAP_BOX": 101.6
+   },
+   "offsets": {
+    "foot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "nut": [
+     0.0,
+     0.0,
+     22.225
+    ],
+    "socket": [
+     0.0,
+     0.0,
+     92.075
+    ],
+    "post": [
+     0.0,
+     0.0,
+     101.6
+    ],
+    "cap": [
+     0.0,
+     0.0,
+     2266.95
+    ]
+   },
+   "volumes": {
+    "foot": 371974.932,
+    "nut": 51857.52,
+    "socket": 489989.481,
+    "post": 17769580.352,
+    "cap": 442569.74
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  }
+ },
+ "ok": true,
+ "linked": {}
+}

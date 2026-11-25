@@ -1,0 +1,37 @@
+{
+ "volume_mm3": 442569.74,
+ "area_mm2": 125568.3439,
+ "bbox_mm": [
+  -51.181,
+  -101.6,
+  0.0,
+  51.181,
+  101.6,
+  111.125
+ ],
+ "size_mm": [
+  102.362,
+  203.2,
+  111.125
+ ],
+ "faces": 21,
+ "edges": 50,
+ "valid": true,
+ "steps": [
+  {
+   "id": "box",
+   "op": "extrude",
+   "volume_mm3": 247772.4077
+  },
+  {
+   "id": "plate",
+   "op": "extrude",
+   "volume_mm3": 444417.1757
+  },
+  {
+   "id": "lag_holes",
+   "op": "cut",
+   "volume_mm3": 442569.74
+  }
+ ]
+}

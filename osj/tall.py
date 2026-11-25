@@ -29,6 +29,9 @@ SCREW_LEN = 6.25                               # 5 in exposed + nut
 
 def props(col):
     """(A, I, depth in the bending direction, E for deflection) for the weak axis."""
+    if col["kind"] == "tele":                       # checked on the inner (smaller) pipe
+        p = col["inner"]
+        return p.A, p.I, p.OD, E_STEEL
     if col["kind"] == "pipe":
         p = col["pipe"]
         return p.A, p.I, p.OD, E_STEEL
@@ -36,31 +39,50 @@ def props(col):
     return b * d, d * b**3 / 12.0, b, WOOD[col["grade"]]["E"]
 
 
-def eff_length(col, L, with_screw=True):
+def eff_length(col, L, with_screw=True, screw=None):
     """Pin-ended effective length, lengthened for the soft screw at one end
-    (ratio of stepped to uniform elastic buckling load from the beam eigen-solver)."""
-    if not with_screw:
-        return L
+    (ratio of stepped to uniform elastic buckling load from the beam eigen-solver).
+    screw = (EI, length) of the screw; default the 1-1/4 in Acme.  A telescoping column
+    (kind 'tele') is stepped as well: outer pipe, inner pipe, screw; its length is referred to the inner pipe."""
+    sEI, sL = screw or (SCREW_EI, SCREW_LEN)
     _, I, _, E = props(col)
-    stepped = ck.stepped_column_pcr([(L - SCREW_LEN, E * I), (SCREW_LEN, SCREW_EI)], bc="pinned-pinned")
+    if col["kind"] == "tele":
+        Lo = col["Lo"]
+        segs = [(Lo, E_STEEL * col["outer"].I), (L - Lo - (sL if with_screw else 0.0), E * I)]
+    else:
+        if not with_screw:
+            return L
+        segs = [(L - sL, E * I)]
+    if with_screw:
+        segs.append((sL, sEI))
+    stepped = ck.stepped_column_pcr(segs, bc="pinned-pinned")
     return L / math.sqrt(stepped / (math.pi**2 * E * I / L**2))
 
 
-def euler(col, L, with_screw=True, creep=1.0):
+def euler(col, L, with_screw=True, creep=1.0, screw=None):
     _, I, _, E = props(col)
-    return math.pi**2 * E / creep * I / eff_length(col, L, with_screw)**2
+    return math.pi**2 * E / creep * I / eff_length(col, L, with_screw, screw)**2
 
 
-def allowable(col, L, ecc=0.0, bow=None, with_screw=True, wet=False):
+def kink_offset(col, L):
+    """Sideways offset at a telescoping joint from the slop between the pipes (in)."""
+    if col["kind"] != "tele":
+        return 0.0
+    th = (col["outer"].ID - col["inner"].OD) / col["lap"]
+    return th * col["Lo"] * (L - col["Lo"]) / L
+
+
+def allowable(col, L, ecc=0.0, bow=None, with_screw=True, wet=False, screw=None):
     """Allowable axial load of a column held sideways at both ends.
     ecc: end eccentricity, in; bow: initial bow, in (default from BOW).
     Steel: AISC 360 H1-1 with B1 = 1 / (1 - 1.6 P / Pe).  Wood: NDS 15.4-1*."""
     A, I, dep, E = props(col)
-    bow = BOW[col["kind"]] * L if bow is None else bow
-    Le = eff_length(col, L, with_screw)
+    kind = "pipe" if col["kind"] == "tele" else col["kind"]
+    bow = BOW[kind] * L + kink_offset(col, L) if bow is None else bow
+    Le = eff_length(col, L, with_screw, screw)
     e = ecc + bow
-    if col["kind"] == "pipe":
-        p = col["pipe"]
+    if kind == "pipe":
+        p = col["inner"] if col["kind"] == "tele" else col["pipe"]
         Pc = ck.aisc_column(p.A, p.r, Le, p.Fy) / 1.67
         Mc = p.Fy * p.Z / 1.67
         Pe = math.pi**2 * E_STEEL * p.I / Le**2
@@ -91,12 +113,12 @@ def allowable(col, L, ecc=0.0, bow=None, with_screw=True, wet=False):
     return lo
 
 
-def sideways(col, L, P, ecc=0.0, bow=None, with_screw=True, creep=1.0):
+def sideways(col, L, P, ecc=0.0, bow=None, with_screw=True, creep=1.0, screw=None):
     """Mid-height sideways deflection (in, measured from the straight line between the ends)
     of a pin-ended column with an initial sine bow and equal end eccentricity:
     bow / (1 - P/Pe) + ecc (sec(pi/2 sqrt(P/Pe)) - 1).  Returns inf at or above Pe."""
-    bow = BOW[col["kind"]] * L if bow is None else bow
-    Pe = euler(col, L, with_screw, creep)
+    bow = BOW["pipe" if col["kind"] == "tele" else col["kind"]] * L + kink_offset(col, L) if bow is None else bow
+    Pe = euler(col, L, with_screw, creep, screw)
     if P >= Pe:
         return float("inf")
     return bow / (1 - P / Pe) + ecc * (1 / math.cos(math.pi / 2 * math.sqrt(P / Pe)) - 1)
@@ -105,3 +127,42 @@ def sideways(col, L, P, ecc=0.0, bow=None, with_screw=True, creep=1.0):
 def shortening(col, L, P):
     A, _, _, E = props(col)
     return P * (L - SCREW_LEN) / (A * E) + P * SCREW_LEN / (E_STEEL * math.pi / 4 * 1.05**2)
+
+
+# ---------------------------------------------------------------------------
+# tall designs described as osj.designs.Jack objects (post jacks and telescoping pipe jacks)
+
+def column_of(j):
+    """Column description and screw (EI, length) of a tall Jack."""
+    scr = (E_STEEL * j.screw.I_root, j.h_screw)
+    if j.post:
+        p_ = j.post
+        nm = "4x4" if p_["d"] < 5 else ("4x6" if p_["b"] < 5 else "6x6")
+        fb = {"4x4": 1100.0, "4x6": 1000.0, "6x6": 850.0}[nm]
+        return dict(kind="wood", b=p_["b"], d=p_["d"], grade=p_["grade"], Fb=fb), scr
+    if j.tele:
+        return dict(kind="tele", outer=j.body, inner=j.tele["inner"], Lo=j.base[1] + j.body_len, lap=j.tele["lap"]), scr
+    return dict(kind="pipe", pipe=j.body), scr
+
+
+def braced(j, site=None, wet=False):
+    """Allowable load of a tall jack held sideways at both ends: the beam-column value with bow,
+    end eccentricity of one-sixth of the depth and the soft screw, capped by every other limit state.
+    Returns (allowable lb, what governs, beam-column value)."""
+    from . import designs as dz
+    col, scr = column_of(j)
+    dep = props(col)[2]
+    L = j.height
+    a = allowable(col, L, ecc=dep / 6, wet=wet, screw=scr)
+    site = site or dz.Site(wet=wet)
+    rows = [r for r in dz.evaluate(j, site) if r["kind"] in ("strength", "wood")
+            and not any(t in r["mode"] for t in ("timber post", "body pipe", "inner pipe column"))]
+    g = min(rows, key=lambda r: r["allowable"])
+    if a <= g["allowable"]:
+        return a, "column: buckling with bow, eccentricity and the soft screw", a
+    return g["allowable"], g["mode"], a
+
+
+def sideways_of(j, P, creep=1.0):
+    col, scr = column_of(j)
+    return sideways(col, j.height, P, ecc=props(col)[2] / 6, creep=creep, screw=scr)

@@ -25,7 +25,7 @@ D1-D,jack_bolt,1,A307,"1""-8 UNC x 6 hex bolt, head down inside the pipe",1.67
 D1-D,head_plate,1,A36,4 x 4 x 0.5 head plate welded to the screw,2.27
 D2-A,base_plate,1,A36,4 x 4 x 0.5 plate,2.27
 D2-A,body_pipe,1,A53-B,"2-1/2"" Sch 40 x 24 long",11.6
-D2-A,inner_pipe,1,A53-B,"2"" Sch 40 x 25 long, 9/16 holes at 6 in",7.53
+D2-A,inner_pipe,1,A53-B,"2"" Sch 40 x 25 long, 0.562 holes at 6 in",7.53
 D2-A,pin,1,A307,0.5 in bolt x 6 long resting on outer pipe rim,0.27
 D2-A,cap_plate,1,A36,"4 x 4 x 0.5 plate, 1.062 hole",2.14
 D2-A,jacking_nut,1,steel,"1""-8 UNC hex nut, 0.88 tall",0.29
@@ -33,7 +33,7 @@ D2-A,jack_bolt,1,A307,"1""-8 UNC x 6 hex bolt, head down inside the pipe",1.67
 D2-A,head_plate,1,A36,4 x 4 x 0.5 head plate welded to the screw,2.27
 D2-B,base_plate,1,A36,4 x 4 x 0.5 plate,2.27
 D2-B,body_pipe,1,A53-B,"3"" Sch 40 x 24 long",15.17
-D2-B,inner_pipe,1,A53-B,"2-1/2"" Sch 40 x 25 long, 9/16 holes at 6 in",11.97
+D2-B,inner_pipe,1,A53-B,"2-1/2"" Sch 40 x 25 long, 0.562 holes at 6 in",11.97
 D2-B,pin,1,A307,0.5 in bolt x 6 long through both pipes,0.31
 D2-B,cap_plate,1,A36,"4 x 4 x 0.5 plate, 1.062 hole",2.14
 D2-B,jacking_nut,1,steel,"1""-8 UNC hex nut, 0.88 tall",0.29
@@ -69,9 +69,9 @@ D4,lifted_block_2x4,1,Southern Pine,2x4 block drilled 1/2 in,0.85
 D5,base_plate,1,A36,4 x 4 x 0.25 plate,1.13
 D5,jack_screw,1,ACME-LC,"1-1/4""-5 Acme rod x 13.2, welded to base plate",4.61
 D5,jacking_nut,1,steel,"1-1/4""-5 Acme nut with turning handle",0.79
-D5,socket_plate,1,A36,"4.5 x 4.5 x 3/8 plate, clearance hole",2.0
-D5,post_socket,1,A500,HSS 4 x 4 x 1/4 x 6 long socket for a dressed 4x4,6.02
-D5,post_4x4,1,SP No.2 2x4/4x4,"4x4 post x 64 long, 1.375 hole x 6.5 deep in the lower end",15.72
+D5,socket_plate,1,A36,"3/8 plate under the socket, clearance hole",2.0
+D5,post_socket,1,A500,HSS 4 x 4 x 1/4 x 6 long socket for the dressed post,6.02
+D5,post,1,SP No.2 2x4/4x4,"3.5 x 3.5 post x 64 long, 1.375 hole x 12 deep in the lower end",15.55
 M1,base_plate,1,A36,6 x 6 x 0.5 plate,5.1
 M1,body_pipe,1,A53-B,"3"" Sch 40 x 12 long",7.58
 M1,cap_plate,1,A36,"4.5 x 4.5 x 0.5 plate, 1.312 hole",2.68
@@ -103,3 +103,37 @@ M2,cap_plate,1,A36,"4 x 4 x 0.5 plate, 1.062 hole",2.14
 M2,jacking_nut,1,steel,"1""-8 UNC hex nut, 0.88 tall",0.29
 M2,jack_bolt,1,A307,"1""-8 UNC x 6 hex bolt, head down inside the pipe",1.67
 M2,head_plate,1,A36,4 x 4 x 0.5 head plate welded to the screw,2.27
+C1,base_plate,1,A36,4 x 4 x 0.375 plate,1.7
+C1,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
+C1,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.062 hole",1.61
+C1,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 tall",0.91
+C1,jack_screw,1,LCROD,"1""-8 UNC rod x 10.1 long",2.26
+C1,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.16
+C1,head_plate,1,A36,4 x 6 x 0.375 head plate welded to the screw,2.52
+S1,base_plate,1,A36,"6 x 6 x 0.375 plate, four 7/16 holes",3.76
+S1,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
+S1,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.562 hole",1.5
+S1,jacking_nut,1,steel,"1-1/2""-4 Acme heavy hex nut, lower of two",1.33
+S1,jacking_nut_2,1,steel,"1-1/2""-4 Acme heavy hex nut, upper of two, tack-welded to the lower",1.33
+S1,jack_screw,1,ACME-LC,"1-1/2""-4 Acme rod x 10.4 long",5.2
+S1,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.66
+S1,head_plate,1,A36,4 x 8 x 0.75 head plate welded to the screw,6.74
+TC,base_plate,1,A36,"6 x 6 x 0.375 plate, four 7/16 holes",3.76
+TC,jack_screw,1,LCROD,"1""-8 UNC rod x 12.0, welded to base plate",2.67
+TC,jacking_nut,1,steel,"1""-8 UNC nut with turning handle",0.91
+TC,socket_plate,1,A36,"3/8 plate under the socket, clearance hole",2.05
+TC,post_socket,1,A500,HSS 4 x 4 x 1/4 x 6 long socket for the dressed post,6.02
+TC,post,1,SP No.2 2x4/4x4,"3.5 x 3.5 post x 89.25 long, 1.125 hole x 9 deep in the lower end",22.01
+TC,top_cap_straps,1,A36,four 1/4 x 4 x 4 flats welded square under the cap plate,4.01
+TC,top_cap_plate,1,A36,"4 x 8 x 3/8 cap plate, two 7/16 holes",3.37
+TS,base_plate,1,A36,"8 x 8 x 0.5 plate, four 7/16 holes",8.99
+TS,body_pipe,1,A53-B,"2-1/2"" Sch 40 x 60 long",29.0
+TS,inner_pipe,1,A53-B,"2"" Sch 40 x 58 long, 0.688 holes at 3 in",17.05
+TS,pin,1,A307,0.625 in bolt x 6 long through both pipes,0.42
+TS,cap_plate,1,A36,"4 x 4 x 0.5 plate, 1.312 hole",2.08
+TS,guide_sleeve,1,A53-B,"1-1/4"" Sch 80 x 5 guide sleeve (ID 1.278)",1.25
+TS,jacking_nut,1,steel,"1-1/4""-5 Acme heavy hex nut, lower of two",0.79
+TS,jacking_nut_2,1,steel,"1-1/4""-5 Acme heavy hex nut, upper of two, tack-welded to the lower",0.79
+TS,jack_screw,1,ACME-LC,"1-1/4""-5 Acme rod x 13.0 long",4.52
+TS,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.4
+TS,head_plate,1,A36,4 x 8 x 0.5 head plate welded to the screw,4.49

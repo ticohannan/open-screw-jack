@@ -1,0 +1,70 @@
+{
+ "name": "osj_m1f_screw",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "rod_d": 31.75,
+  "rod_len": 323.85,
+  "collar_d": 44.45,
+  "collar_t": 6.35,
+  "head_w": 127.0,
+  "head_l": 127.0,
+  "head_t": 12.7
+ },
+ "features": [
+  {
+   "id": "collar",
+   "op": "extrude",
+   "profile": {
+    "circle": {
+     "d": "collar_d"
+    }
+   },
+   "depth": "collar_t"
+  },
+  {
+   "id": "rod",
+   "op": "extrude",
+   "plane": {
+    "z": "collar_t"
+   },
+   "profile": {
+    "circle": {
+     "d": "rod_d"
+    }
+   },
+   "depth": "rod_len - collar_t"
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "plane": {
+    "z": "rod_len"
+   },
+   "profile": {
+    "rect": {
+     "w": "head_w",
+     "h": "head_l"
+    }
+   },
+   "depth": "head_t"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "AISI 1020"
+ }
+}

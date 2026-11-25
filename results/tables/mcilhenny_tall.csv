@@ -1,0 +1,7 @@
+design,"height, ft","allowable, held at both ends, lb",governed by,"sideways bow at allowable, in","bow at 1,500 lb, in","free-standing at 1 deg, lagged, lb","free-standing at 1 deg, loose, lb"
+TC,7,3210.0,"column: buckling with bow, eccentricity and the soft screw",0.53,0.43,2110.0,1840.0
+TS,7,8280.0,telescope: pin double shear,0.37,0.23,3030.0,3030.0
+TC,8,2750.0,"column: buckling with bow, eccentricity and the soft screw",0.61,0.5,1960.0,1650.0
+TS,8,7160.0,"column: buckling with bow, eccentricity and the soft screw",0.49,0.3,2320.0,2320.0
+TC,9,2360.0,"column: buckling with bow, eccentricity and the soft screw",0.68,0.59,1820.0,1470.0
+TS,9,5860.0,"column: buckling with bow, eccentricity and the soft screw",0.66,0.42,1830.0,1830.0

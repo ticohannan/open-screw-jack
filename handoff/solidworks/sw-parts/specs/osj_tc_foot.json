@@ -1,0 +1,97 @@
+{
+ "name": "osj_tc_foot",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "rod_d": 25.4,
+  "rod_len": 304.8,
+  "base_w": 152.4,
+  "base_t": 9.525,
+  "lag_d": 11.112,
+  "lag_x": 57.15
+ },
+ "features": [
+  {
+   "id": "base",
+   "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "base_w",
+     "h": "base_w"
+    }
+   },
+   "depth": "base_t"
+  },
+  {
+   "id": "lag_holes",
+   "op": "cut",
+   "plane": {
+    "z": "base_t"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "lag_d",
+      "cx": "-lag_x",
+      "cy": "-lag_x"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "2*lag_x",
+       "dy": "2*lag_x"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rod",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t"
+   },
+   "profile": {
+    "circle": {
+     "d": "rod_d"
+    }
+   },
+   "depth": "rod_len"
+  },
+  {
+   "id": "thr",
+   "op": "thread",
+   "thread": "1-8 UNC",
+   "external": true,
+   "edge": {
+    "type": "circle",
+    "z": "base_t",
+    "near": [
+     "rod_d / 2",
+     0,
+     "base_t"
+    ]
+   },
+   "length": "rod_len"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "AISI 1020"
+ }
+}

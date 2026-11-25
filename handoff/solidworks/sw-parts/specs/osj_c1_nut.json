@@ -1,0 +1,46 @@
+{
+ "name": "osj_c1_nut",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "af": 38.1,
+  "bore": 25.599999999999998,
+  "nut_h": 69.85
+ },
+ "features": [
+  {
+   "id": "hex",
+   "op": "extrude",
+   "profile": [
+    {
+     "hex": {
+      "af": "af"
+     }
+    },
+    {
+     "circle": {
+      "d": "bore"
+     }
+    }
+   ],
+   "depth": "nut_h"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "Plain Carbon Steel"
+ }
+}

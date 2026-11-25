@@ -107,7 +107,7 @@ Friction 0.15 is a greased thread and seat; 0.30 is dry or rusty.
 ## Assumed where the source is silent
 
 - 1"-8 UNC taken for the article's '10 threads per inch'
-- A307 hex bolt
+- A307 hex bolt, threaded its full length (a tap bolt): a standard 6 in bolt has only about 2-1/4 in of thread
 - 12 in pipe
 - 3/16 fillet, E6011
 

@@ -1,0 +1,96 @@
+{
+ "name": "osj_s1_screw",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "rod_d": 38.1,
+  "rod_len": 263.525,
+  "collar_d": 48.692,
+  "collar_t": 6.35,
+  "head_w": 101.6,
+  "head_l": 203.2,
+  "head_t": 19.05,
+  "lag_d": 11.112,
+  "head_lag_y": 82.55
+ },
+ "features": [
+  {
+   "id": "collar",
+   "op": "extrude",
+   "profile": {
+    "circle": {
+     "d": "collar_d"
+    }
+   },
+   "depth": "collar_t"
+  },
+  {
+   "id": "rod",
+   "op": "extrude",
+   "plane": {
+    "z": "collar_t"
+   },
+   "profile": {
+    "circle": {
+     "d": "rod_d"
+    }
+   },
+   "depth": "rod_len - collar_t"
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "plane": {
+    "z": "rod_len"
+   },
+   "profile": {
+    "rect": {
+     "w": "head_w",
+     "h": "head_l"
+    }
+   },
+   "depth": "head_t"
+  },
+  {
+   "id": "head_lag_holes",
+   "op": "cut",
+   "plane": {
+    "z": "rod_len + head_t"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "lag_d",
+      "cx": 0,
+      "cy": "-head_lag_y"
+     },
+     "pattern": {
+      "linear": {
+       "count": 2,
+       "dx": 0,
+       "dy": "2*head_lag_y"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "AISI 1020"
+ }
+}

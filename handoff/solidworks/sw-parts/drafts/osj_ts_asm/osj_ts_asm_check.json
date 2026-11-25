@@ -1,0 +1,246 @@
+{
+ "name": "osj_ts_asm",
+ "base_plane": "top",
+ "components": 4,
+ "mates": [
+  {
+   "component": "outer",
+   "type": "fixed"
+  },
+  {
+   "component": "inner",
+   "ref": "outer",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "inner",
+   "ref": "outer",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "inner",
+   "ref": "outer",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 850.9,
+   "expr": "PIN_Z - HOLE0 - N*PITCH"
+  },
+  {
+   "component": "nut",
+   "ref": "inner",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "nut",
+   "ref": "inner",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "nut",
+   "ref": "inner",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 1486.4,
+   "expr": "INNER + CAP_T + PAD"
+  },
+  {
+   "component": "screw",
+   "ref": "inner",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "screw",
+   "ref": "inner",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "screw",
+   "ref": "inner",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 1321.3,
+   "expr": "INNER + CAP_T + PAD + NUT_H + EXT - ROD"
+  }
+ ],
+ "configurations": {
+  "Low": {
+   "params": {
+    "PIN_Z": 1485.9,
+    "HOLE0": 25.4,
+    "PITCH": 76.2,
+    "N": 12.0,
+    "INNER": 1473.2,
+    "CAP_T": 12.7,
+    "PAD": 0.5,
+    "NUT_H": 63.5,
+    "ROD": 330.2,
+    "EXT": 12.7
+   },
+   "offsets": {
+    "outer": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inner": [
+     0.0,
+     0.0,
+     546.1
+    ],
+    "nut": [
+     0.0,
+     0.0,
+     2032.5
+    ],
+    "screw": [
+     0.0,
+     0.0,
+     1778.5
+    ]
+   },
+   "volumes": {
+    "outer": 2192370.905,
+    "inner": 1175639.679,
+    "nut": 91005.875,
+    "screw": 525985.555
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  },
+  "Mid": {
+   "params": {
+    "PIN_Z": 1485.9,
+    "HOLE0": 25.4,
+    "PITCH": 76.2,
+    "N": 8.0,
+    "INNER": 1473.2,
+    "CAP_T": 12.7,
+    "PAD": 0.5,
+    "NUT_H": 63.5,
+    "ROD": 330.2,
+    "EXT": 50.8
+   },
+   "offsets": {
+    "outer": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inner": [
+     0.0,
+     0.0,
+     850.9
+    ],
+    "nut": [
+     0.0,
+     0.0,
+     2337.3
+    ],
+    "screw": [
+     0.0,
+     0.0,
+     2121.4
+    ]
+   },
+   "volumes": {
+    "outer": 2192370.905,
+    "inner": 1175639.679,
+    "nut": 91005.875,
+    "screw": 525985.555
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  },
+  "High": {
+   "params": {
+    "PIN_Z": 1485.9,
+    "HOLE0": 25.4,
+    "PITCH": 76.2,
+    "N": 4.0,
+    "INNER": 1473.2,
+    "CAP_T": 12.7,
+    "PAD": 0.5,
+    "NUT_H": 63.5,
+    "ROD": 330.2,
+    "EXT": 101.6
+   },
+   "offsets": {
+    "outer": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inner": [
+     0.0,
+     0.0,
+     1155.7
+    ],
+    "nut": [
+     0.0,
+     0.0,
+     2642.1
+    ],
+    "screw": [
+     0.0,
+     0.0,
+     2477.0
+    ]
+   },
+   "volumes": {
+    "outer": 2192370.905,
+    "inner": 1175639.679,
+    "nut": 91005.875,
+    "screw": 525985.555
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  }
+ },
+ "ok": true,
+ "linked": {}
+}

@@ -246,10 +246,18 @@ A("| Q13. Wood bearing values | Confirmed: 565 psi for Southern Pine No.2 dimens
 A("## 10. Proposed changes\n")
 A("All use material from a steel yard and a fastener house: A53-B Schedule 40 and 80 pipe, A36 plate, Acme or all-thread rod with matching steel nuts. "
   "Stick (E7018 or E6011) or self-shielded flux core (E71T-11, which is covered for plate up to 1/2 in) both suit.\n")
-t = dec.loc[["D1-B", "M2", "M1", "M1-F", "M1-H"]].reset_index()[["variant", "braced_plumb", "free 1 deg", "free 2 deg", "free 3 deg", "free 5 deg", "turn under load"]]
+A("**The design search in `optimization.md` now gives the recommended builds: C1 (cost) and S1 (strength).** "
+  "They meet every demand of the worked house in `mcilhenny.md`; build sheets are in `portfolio/C1.md` and `portfolio/S1.md`. "
+  "The M1 designs below came first and are kept for comparison: S1 carries more sideways load than M1-H for less weight and cost, "
+  "and the M1 screws may not be turned under a leading pier unless a second nut is added.\n")
+t = dec.loc[["D1-B", "M2", "M1", "M1-F", "M1-H", "C1", "S1"]].reset_index()[["variant", "braced_plumb", "free 1 deg", "free 2 deg", "free 3 deg", "free 5 deg", "turn under load"]]
 t.columns = ["variant", "plumb and braced, lb", "free-standing 1°", "2°", "3°", "5°", "turn under load, lb"]
 A(md(t) + "\n")
-A("**M1-F / M1-H (new build).**\n"
+A("**C1 (cost build).** 2 in Schedule 40 pipe; base, cap and head all from one 3/8 x 4 flat bar (4 x 4, 4 x 4 and 4 x 6); "
+  "1 in-8 all-thread with a 2-3/4 in coupling nut as the jacking nut and a plain nut welded on the bottom as the stop; 3 in or less of screw exposed.\n")
+A("**S1 (strength build).** 2 in Schedule 40 pipe; 6 x 6 x 3/8 base with four lag holes; 4 x 4 x 3/8 cap; 1-1/2 in-4 Acme screw with two heavy nuts tack-welded together; "
+  "4 x 8 x 3/4 head along the beam with two lag holes; 3 in or less of screw exposed. The nut sits over the pipe wall, so the cap plate does not bend.\n")
+A("**M1-F / M1-H (earlier proposal).**\n"
   "- Body: 3 in Schedule 40 pipe, the IRC minimum size for a steel column, cut square.\n"
   "- Base: 6 x 6 x 1/2 plate. Drill four 3/8 in holes in the corners so it can be lagged to the pad or crib.\n"
   "- Cap: 4-1/2 x 4-1/2 x 1/2 plate, hole drilled 1/16 in over the screw. Drill it; do not torch it.\n"

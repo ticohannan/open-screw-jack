@@ -1,0 +1,4 @@
+pick,screw,long_nut,guide,pipe,base,plate_t,head_len,head_t,ext,lag,braced,governs,turn,cost,weight,free2,free2_lagged,tip_deg_at_demand,v
+lowest cost,"1""-8 rod",True,False,2,4,0.38,4,0.38,3.0,False,8651.56,top: bearing on wood (side grain),6229.99,33.01,11.85,3564.87,,5.81,
+most free-standing capacity per dollar,"1-1/2""-4 Acme",False,False,2,6,0.38,8,0.75,3.0,False,15328.72,top: bearing on wood (side grain),4697.66,60.09,21.42,8689.7,,8.62,144.62
+most free-standing capacity,"1-1/2""-4 Acme",False,False,2-1/2,6,0.38,8,0.75,3.0,False,15328.72,top: bearing on wood (side grain),4697.66,64.11,23.56,8873.34,,8.62,

@@ -1,0 +1,10 @@
+{
+ "house": "McIlhenny house",
+ "lift_reaction_lb": 3040.0,
+ "free_required_lb": 3040.0,
+ "turn_required_lb": 4560.0,
+ "braced_required_lb": 6080.0,
+ "service_reaction_lb": 5980.0,
+ "top_plate_line_plf": 165.0,
+ "top_plate_with_wall_plf": 260.0
+}

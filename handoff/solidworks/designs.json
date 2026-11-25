@@ -1,0 +1,4970 @@
+{
+ "units": {
+  "length": "in",
+  "force": "lbf",
+  "stress": "psi"
+ },
+ "generated_by": "analysis/14_solidworks_handoff.py",
+ "designs": {
+  "D1-A": {
+   "parameters": {
+    "key": "D1-A",
+    "title": "Welded pipe jack, minimum build: 2\" pipe, 3 x 1/4 plates, 1\"-8 bolt",
+    "source": "Mother Earth News",
+    "body": {
+     "nps": "2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     3,
+     0.25
+    ],
+    "cap": [
+     3,
+     0.25
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN"
+    },
+    "screw_mat": "A307",
+    "ext": 4.0,
+    "nut_heavy": false,
+    "nut_len": null,
+    "top": [
+     "plate",
+     3,
+     0.25
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "1\"-8 UNC taken for the article's '10 threads per inch'",
+     "A307 hex bolt, threaded its full length (a tap bolt): a standard 6 in bolt has only about 2-1/4 in of thread",
+     "12 in pipe",
+     "3/16 fillet, E6011"
+    ],
+    "notes": ""
+   },
+   "height_in": 17.625,
+   "weight_lb": 7.31,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.25,
+      3.0
+     ],
+     "length": 3,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.64,
+     "desc": "3 x 3 x 0.25 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.66,
+     "desc": "2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.25,
+      3.0
+     ],
+     "length": 3,
+     "qty": 1,
+     "holes": "1 x 1.062 hole, centred",
+     "weight_lb": 0.64,
+     "desc": "3 x 3 x 0.25 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.3,
+     "desc": "1\"-8 UNC hex nut"
+    },
+    {
+     "part": "jack bolt",
+     "stock": [
+      "hardware",
+      "hex bolt 1\"-8 UNC x 6"
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.43,
+     "desc": "1\"-8 UNC x 6 hex bolt, head down inside the pipe"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.25,
+      3.0
+     ],
+     "length": 3,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.64,
+     "desc": "3 x 3 x 0.25 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.14
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.14
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 18125,
+     "safety_factor": 1.67,
+     "allowable_lb": 10853,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 64177,
+     "safety_factor": 2.0,
+     "allowable_lb": 32088,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 1982,
+     "safety_factor": 1.0,
+     "allowable_lb": 1982,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 57057,
+     "safety_factor": 2.0,
+     "allowable_lb": 28528,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 10887,
+     "safety_factor": 1.67,
+     "allowable_lb": 6519,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 25447,
+     "safety_factor": 1.5,
+     "allowable_lb": 16965,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 31417,
+     "safety_factor": 1.67,
+     "allowable_lb": 18813,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 34263,
+     "safety_factor": 1.67,
+     "allowable_lb": 20517,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 29245,
+     "safety_factor": 2.0,
+     "allowable_lb": 14623,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 8492,
+     "safety_factor": null,
+     "allowable_lb": 5721,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 8401,
+     "safety_factor": null,
+     "allowable_lb": 5663,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 3190.0,
+    "1 deg": 3020.0,
+    "2 deg": 2680.0,
+    "3 deg": 2330.0,
+    "4 deg": 1980.0,
+    "5 deg": 1580.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "D1-B": {
+   "parameters": {
+    "key": "D1-B",
+    "title": "Welded pipe jack, heavy build: 2\" pipe, 4 x 1/2 plates, 1\"-8 bolt",
+    "source": "Mother Earth News",
+    "body": {
+     "nps": "2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     4,
+     0.5
+    ],
+    "cap": [
+     4,
+     0.5
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN"
+    },
+    "screw_mat": "A307",
+    "ext": 4.0,
+    "nut_heavy": false,
+    "nut_len": null,
+    "top": [
+     "plate",
+     4,
+     0.5
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "1\"-8 UNC",
+     "A307 hex bolt, threaded its full length (a tap bolt): a standard 6 in bolt has only about 2-1/4 in of thread",
+     "12 in pipe"
+    ],
+    "notes": ""
+   },
+   "height_in": 18.375,
+   "weight_lb": 12.2,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.66,
+     "desc": "2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.062 hole, centred",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.3,
+     "desc": "1\"-8 UNC hex nut"
+    },
+    {
+     "part": "jack bolt",
+     "stock": [
+      "hardware",
+      "hex bolt 1\"-8 UNC x 6"
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.43,
+     "desc": "1\"-8 UNC x 6 hex bolt, head down inside the pipe"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.14
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.14
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 18125,
+     "safety_factor": 1.67,
+     "allowable_lb": 10853,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 64177,
+     "safety_factor": 2.0,
+     "allowable_lb": 32088,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 1982,
+     "safety_factor": 1.0,
+     "allowable_lb": 1982,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 57057,
+     "safety_factor": 2.0,
+     "allowable_lb": 28528,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 43549,
+     "safety_factor": 1.67,
+     "allowable_lb": 26077,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 50894,
+     "safety_factor": 1.5,
+     "allowable_lb": 33929,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 31112,
+     "safety_factor": 1.67,
+     "allowable_lb": 18630,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 34188,
+     "safety_factor": 1.67,
+     "allowable_lb": 20472,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 29245,
+     "safety_factor": 2.0,
+     "allowable_lb": 14623,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 15097,
+     "safety_factor": null,
+     "allowable_lb": 9888,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 13210,
+     "safety_factor": null,
+     "allowable_lb": 8652,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 5460.0,
+    "1 deg": 4920.0,
+    "2 deg": 3670.0,
+    "3 deg": 2700.0,
+    "4 deg": 2130.0,
+    "5 deg": 1630.0,
+    "7.5 deg": 240.0,
+    "10 deg": 0.0
+   }
+  },
+  "D1-C": {
+   "parameters": {
+    "key": "D1-C",
+    "title": "Welded pipe jack, heavy build, second nut as the head (no top plate)",
+    "source": "Mother Earth News",
+    "body": {
+     "nps": "2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     4,
+     0.5
+    ],
+    "cap": [
+     4,
+     0.5
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN"
+    },
+    "screw_mat": "A307",
+    "ext": 4.0,
+    "nut_heavy": false,
+    "nut_len": null,
+    "top": [
+     "nut",
+     1.5,
+     0.875
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "1\"-8 UNC",
+     "A307 hex bolt"
+    ],
+    "notes": ""
+   },
+   "height_in": 18.75,
+   "weight_lb": 10.23,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.66,
+     "desc": "2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.062 hole, centred",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.3,
+     "desc": "1\"-8 UNC hex nut"
+    },
+    {
+     "part": "jack bolt",
+     "stock": [
+      "hardware",
+      "hex bolt 1\"-8 UNC x 6"
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.43,
+     "desc": "1\"-8 UNC x 6 hex bolt, head down inside the pipe"
+    },
+    {
+     "part": "head nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.3,
+     "desc": "1\"-8 UNC nut welded flush with the screw end"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.14
+    },
+    {
+     "joint": "head nut to the screw end, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 3.14
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 18125,
+     "safety_factor": 1.67,
+     "allowable_lb": 10853,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 64177,
+     "safety_factor": 2.0,
+     "allowable_lb": 32088,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 1982,
+     "safety_factor": 1.0,
+     "allowable_lb": 1982,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 57057,
+     "safety_factor": 2.0,
+     "allowable_lb": 28528,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 43549,
+     "safety_factor": 1.67,
+     "allowable_lb": 26077,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 50894,
+     "safety_factor": 1.5,
+     "allowable_lb": 33929,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 30956,
+     "safety_factor": 1.67,
+     "allowable_lb": 18537,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 34149,
+     "safety_factor": 1.67,
+     "allowable_lb": 20448,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 29245,
+     "safety_factor": 2.0,
+     "allowable_lb": 14623,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 15097,
+     "safety_factor": null,
+     "allowable_lb": 9888,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 1839,
+     "safety_factor": null,
+     "allowable_lb": 1376,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 1380.0,
+    "1 deg": 1380.0,
+    "2 deg": 1380.0,
+    "3 deg": 550.0,
+    "4 deg": 240.0,
+    "5 deg": 0.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "D1-D": {
+   "parameters": {
+    "key": "D1-D",
+    "title": "Welded pipe jack, heavy build, 36 in pipe",
+    "source": "Mother Earth News",
+    "body": {
+     "nps": "2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 36,
+    "base": [
+     4,
+     0.5
+    ],
+    "cap": [
+     4,
+     0.5
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN"
+    },
+    "screw_mat": "A307",
+    "ext": 4.0,
+    "nut_heavy": false,
+    "nut_len": null,
+    "top": [
+     "plate",
+     4,
+     0.5
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "1\"-8 UNC",
+     "A307 hex bolt",
+     "36 in pipe"
+    ],
+    "notes": ""
+   },
+   "height_in": 42.375,
+   "weight_lb": 19.51,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 36,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 10.97,
+     "desc": "2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.062 hole, centred",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.3,
+     "desc": "1\"-8 UNC hex nut"
+    },
+    {
+     "part": "jack bolt",
+     "stock": [
+      "hardware",
+      "hex bolt 1\"-8 UNC x 6"
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.43,
+     "desc": "1\"-8 UNC x 6 hex bolt, head down inside the pipe"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.14
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.14
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 18125,
+     "safety_factor": 1.67,
+     "allowable_lb": 10853,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 64177,
+     "safety_factor": 2.0,
+     "allowable_lb": 32088,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 1982,
+     "safety_factor": 1.0,
+     "allowable_lb": 1982,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 57057,
+     "safety_factor": 2.0,
+     "allowable_lb": 28528,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 43549,
+     "safety_factor": 1.67,
+     "allowable_lb": 26077,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 50894,
+     "safety_factor": 1.5,
+     "allowable_lb": 33929,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 18379,
+     "safety_factor": 1.67,
+     "allowable_lb": 11005,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 30341,
+     "safety_factor": 1.67,
+     "allowable_lb": 18168,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 29245,
+     "safety_factor": 2.0,
+     "allowable_lb": 14623,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 15097,
+     "safety_factor": null,
+     "allowable_lb": 9888,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 13210,
+     "safety_factor": null,
+     "allowable_lb": 8652,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 4740.0,
+    "1 deg": 3310.0,
+    "2 deg": 1830.0,
+    "3 deg": 820.0,
+    "4 deg": 0.0,
+    "5 deg": 0.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "D2-A": {
+   "parameters": {
+    "key": "D2-A",
+    "title": "Telescoping jack: 2\" in 2-1/2\" pipe, 1/2 in pin resting on the outer rim",
+    "source": "Mother Earth News",
+    "body": {
+     "nps": "2-1/2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 24,
+    "base": [
+     4,
+     0.5
+    ],
+    "cap": [
+     4,
+     0.5
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN"
+    },
+    "screw_mat": "A307",
+    "ext": 4.0,
+    "nut_heavy": false,
+    "nut_len": null,
+    "top": [
+     "plate",
+     4,
+     0.5
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": {
+     "inner": {
+      "nps": "2",
+      "sch": 40,
+      "grade": "A53B"
+     },
+     "ext": 12.0,
+     "lap": 13.0,
+     "pin_d": 0.5,
+     "pin_grade": "A307",
+     "through_outer": false
+    },
+    "post": null,
+    "assumed": [
+     "24 in outer, 25 in inner, extended 12 in",
+     "1/2 in A307 bolt as pin"
+    ],
+    "notes": ""
+   },
+   "height_in": 42.375,
+   "weight_lb": 28.16,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2-1/2",
+      40
+     ],
+     "length": 24,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 11.6,
+     "desc": "2-1/2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "inner pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 25.0,
+     "qty": 1,
+     "holes": "4 x 0.562 cross holes at 6 in",
+     "weight_lb": 7.62,
+     "desc": "2\" Sch 40 pipe, 0.562 cross holes at 6 in"
+    },
+    {
+     "part": "pin",
+     "stock": [
+      "hardware",
+      "bolt 1/2 x 6 A307"
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.4,
+     "desc": "0.5 in bolt used as the pin"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.062 hole, centred",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.3,
+     "desc": "1\"-8 UNC hex nut"
+    },
+    {
+     "part": "jack bolt",
+     "stock": [
+      "hardware",
+      "hex bolt 1\"-8 UNC x 6"
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.43,
+     "desc": "1\"-8 UNC x 6 hex bolt, head down inside the pipe"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 9.03
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.14
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.14
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 18125,
+     "safety_factor": 1.67,
+     "allowable_lb": 10853,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 64177,
+     "safety_factor": 2.0,
+     "allowable_lb": 32088,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 1982,
+     "safety_factor": 1.0,
+     "allowable_lb": 1982,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 57057,
+     "safety_factor": 2.0,
+     "allowable_lb": 28528,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 43549,
+     "safety_factor": 1.67,
+     "allowable_lb": 26077,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 50894,
+     "safety_factor": 1.5,
+     "allowable_lb": 33929,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 35657,
+     "safety_factor": 1.67,
+     "allowable_lb": 21352,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 50385,
+     "safety_factor": 1.67,
+     "allowable_lb": 30171,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 43103,
+     "safety_factor": 2.0,
+     "allowable_lb": 21552,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: pin double shear",
+     "expected_onset_lb": 10603,
+     "safety_factor": 2.0,
+     "allowable_lb": 5301,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: pin bearing in inner pipe holes",
+     "expected_onset_lb": 20624,
+     "safety_factor": 2.0,
+     "allowable_lb": 10312,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: pin bearing on outer pipe rim",
+     "expected_onset_lb": 11894,
+     "safety_factor": 2.0,
+     "allowable_lb": 5947,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: inner pipe net section at holes",
+     "expected_onset_lb": 29506,
+     "safety_factor": 1.67,
+     "allowable_lb": 17669,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: inner pipe column (K=2.1 on full height)",
+     "expected_onset_lb": 18379,
+     "safety_factor": 1.67,
+     "allowable_lb": 11005,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 15097,
+     "safety_factor": null,
+     "allowable_lb": 9888,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 13210,
+     "safety_factor": null,
+     "allowable_lb": 8652,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 4220.0,
+    "1 deg": 2920.0,
+    "2 deg": 1620.0,
+    "3 deg": 440.0,
+    "4 deg": 0.0,
+    "5 deg": 0.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "D2-B": {
+   "parameters": {
+    "key": "D2-B",
+    "title": "Telescoping jack: 2-1/2\" in 3\" pipe, pinned through both pipes",
+    "source": "Mother Earth News (editor's variant)",
+    "body": {
+     "nps": "3",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 24,
+    "base": [
+     4,
+     0.5
+    ],
+    "cap": [
+     4,
+     0.5
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN"
+    },
+    "screw_mat": "A307",
+    "ext": 4.0,
+    "nut_heavy": false,
+    "nut_len": null,
+    "top": [
+     "plate",
+     4,
+     0.5
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": {
+     "inner": {
+      "nps": "2-1/2",
+      "sch": 40,
+      "grade": "A53B"
+     },
+     "ext": 12.0,
+     "lap": 13.0,
+     "pin_d": 0.5,
+     "pin_grade": "A307",
+     "through_outer": true
+    },
+    "post": null,
+    "assumed": [
+     "24 in outer, 25 in inner, extended 12 in",
+     "1/2 in A307 bolt as pin"
+    ],
+    "notes": ""
+   },
+   "height_in": 42.375,
+   "weight_lb": 36.19,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "3",
+      40
+     ],
+     "length": 24,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 15.17,
+     "desc": "3\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "inner pipe",
+     "stock": [
+      "pipe",
+      "2-1/2",
+      40
+     ],
+     "length": 25.0,
+     "qty": 1,
+     "holes": "4 x 0.562 cross holes at 6 in",
+     "weight_lb": 12.08,
+     "desc": "2-1/2\" Sch 40 pipe, 0.562 cross holes at 6 in"
+    },
+    {
+     "part": "pin",
+     "stock": [
+      "hardware",
+      "bolt 1/2 x 6 A307"
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.4,
+     "desc": "0.5 in bolt used as the pin"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.062 hole, centred",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.3,
+     "desc": "1\"-8 UNC hex nut"
+    },
+    {
+     "part": "jack bolt",
+     "stock": [
+      "hardware",
+      "hex bolt 1\"-8 UNC x 6"
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.43,
+     "desc": "1\"-8 UNC x 6 hex bolt, head down inside the pipe"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 9.03
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.14
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.14
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 18125,
+     "safety_factor": 1.67,
+     "allowable_lb": 10853,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 64177,
+     "safety_factor": 2.0,
+     "allowable_lb": 32088,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 1982,
+     "safety_factor": 1.0,
+     "allowable_lb": 1982,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 57057,
+     "safety_factor": 2.0,
+     "allowable_lb": 28528,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 32231,
+     "safety_factor": 1.67,
+     "allowable_lb": 19300,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 50894,
+     "safety_factor": 1.5,
+     "allowable_lb": 33929,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 54157,
+     "safety_factor": 1.67,
+     "allowable_lb": 32429,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 68128,
+     "safety_factor": 1.67,
+     "allowable_lb": 40795,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 52474,
+     "safety_factor": 2.0,
+     "allowable_lb": 26237,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: pin double shear",
+     "expected_onset_lb": 10603,
+     "safety_factor": 2.0,
+     "allowable_lb": 5301,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: pin bearing in inner pipe holes",
+     "expected_onset_lb": 27186,
+     "safety_factor": 2.0,
+     "allowable_lb": 13593,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: pin bearing in outer pipe holes",
+     "expected_onset_lb": 28927,
+     "safety_factor": 2.0,
+     "allowable_lb": 14463,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: inner pipe net section at holes",
+     "expected_onset_lb": 48328,
+     "safety_factor": 1.67,
+     "allowable_lb": 28939,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: inner pipe column (K=2.1 on full height)",
+     "expected_onset_lb": 35657,
+     "safety_factor": 1.67,
+     "allowable_lb": 21352,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 15097,
+     "safety_factor": null,
+     "allowable_lb": 9888,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 13210,
+     "safety_factor": null,
+     "allowable_lb": 8652,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 3700.0,
+    "1 deg": 2620.0,
+    "2 deg": 1450.0,
+    "3 deg": 0.0,
+    "4 deg": 0.0,
+    "5 deg": 0.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "D3-A": {
+   "parameters": {
+    "key": "D3-A",
+    "title": "Threaded-rod jack as first built: 3\" pipe, 1-1/4\"-7 rod, 4 x 1/4 plates",
+    "source": "Everlast forum",
+    "body": {
+     "nps": "3",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     4,
+     0.25
+    ],
+    "cap": [
+     4,
+     0.25
+    ],
+    "screw": {
+     "D": 1.25,
+     "tpi": 7,
+     "form": "UN"
+    },
+    "screw_mat": "LCROD",
+    "ext": 8.0,
+    "nut_heavy": true,
+    "nut_len": null,
+    "top": [
+     "nut",
+     2.0,
+     1.25
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "3 in Schedule 40 pipe (from a search excerpt; not in the page text on refetch)",
+     "1-1/4\"-7 UNC low-carbon all-thread",
+     "plate sizes",
+     "12 in pipe, 8 in rod exposed",
+     "welded top nut is the head"
+    ],
+    "notes": ""
+   },
+   "height_in": 23.0,
+   "weight_lb": 15.71,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.25,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.13,
+     "desc": "4 x 4 x 0.25 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "3",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 7.58,
+     "desc": "3\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.25,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.312 hole, centred",
+     "weight_lb": 1.13,
+     "desc": "4 x 4 x 0.25 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/4\"-7 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.76,
+     "desc": "1-1/4\"-7 UNC heavy hex nut"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1-1/4\"-7 UNC",
+      "LCROD"
+     ],
+     "length": 13.5,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 4.15,
+     "desc": "1-1/4\"-7 UNC rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "hex nut 1-1/4\"-7 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/4\"-7 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.76,
+     "desc": "1-1/4\"-7 UNC nut welded flush with the screw end"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.93
+    },
+    {
+     "joint": "head nut to the screw end, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 3.93
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 25445,
+     "safety_factor": 1.67,
+     "allowable_lb": 15236,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 112268,
+     "safety_factor": 2.0,
+     "allowable_lb": 56134,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 3567,
+     "safety_factor": 1.0,
+     "allowable_lb": 3567,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 115903,
+     "safety_factor": 2.0,
+     "allowable_lb": 57951,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 9039,
+     "safety_factor": 1.67,
+     "allowable_lb": 5413,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 33929,
+     "safety_factor": 1.5,
+     "allowable_lb": 22619,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 66770,
+     "safety_factor": 1.67,
+     "allowable_lb": 39982,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 71440,
+     "safety_factor": 1.67,
+     "allowable_lb": 42778,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 52474,
+     "safety_factor": 2.0,
+     "allowable_lb": 26237,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 15097,
+     "safety_factor": null,
+     "allowable_lb": 9888,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 3268,
+     "safety_factor": null,
+     "allowable_lb": 2324,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 2320.0,
+    "1 deg": 2320.0,
+    "2 deg": 2320.0,
+    "3 deg": 1120.0,
+    "4 deg": 620.0,
+    "5 deg": 0.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "D3-B": {
+   "parameters": {
+    "key": "D3-B",
+    "title": "Threaded-rod jack with the wider base added: 6 x 3/8 base, 4 x 3/8 head plate",
+    "source": "Everlast forum",
+    "body": {
+     "nps": "3",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     6,
+     0.375
+    ],
+    "cap": [
+     4,
+     0.375
+    ],
+    "screw": {
+     "D": 1.25,
+     "tpi": 7,
+     "form": "UN"
+    },
+    "screw_mat": "LCROD",
+    "ext": 8.0,
+    "nut_heavy": true,
+    "nut_len": null,
+    "top": [
+     "plate",
+     4,
+     0.375
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "3 in Schedule 40 pipe (from a search excerpt; not in the page text on refetch)",
+     "1-1/4\"-7 UNC low-carbon all-thread",
+     "plate sizes",
+     "loose 4 x 3/8 plate on the welded top nut"
+    ],
+    "notes": ""
+   },
+   "height_in": 22.375,
+   "weight_lb": 19.96,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.375,
+      6.0
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.83,
+     "desc": "6 x 6 x 0.375 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "3",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 7.58,
+     "desc": "3\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.312 hole, centred",
+     "weight_lb": 1.7,
+     "desc": "4 x 4 x 0.375 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/4\"-7 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.76,
+     "desc": "1-1/4\"-7 UNC heavy hex nut"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1-1/4\"-7 UNC",
+      "LCROD"
+     ],
+     "length": 13.625,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 4.19,
+     "desc": "1-1/4\"-7 UNC rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "hex nut 1-1/4\"-7 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.7,
+     "desc": "4 x 4 x 0.375 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.93
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.93
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 25445,
+     "safety_factor": 1.67,
+     "allowable_lb": 15236,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 112268,
+     "safety_factor": 2.0,
+     "allowable_lb": 56134,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 3567,
+     "safety_factor": 1.0,
+     "allowable_lb": 3567,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 115903,
+     "safety_factor": 2.0,
+     "allowable_lb": 57951,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 20339,
+     "safety_factor": 1.67,
+     "allowable_lb": 12179,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 50894,
+     "safety_factor": 1.5,
+     "allowable_lb": 33929,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 67083,
+     "safety_factor": 1.67,
+     "allowable_lb": 40170,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 71516,
+     "safety_factor": 1.67,
+     "allowable_lb": 42824,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 52474,
+     "safety_factor": 2.0,
+     "allowable_lb": 26237,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 33968,
+     "safety_factor": null,
+     "allowable_lb": 20340,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 13210,
+     "safety_factor": null,
+     "allowable_lb": 8652,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 8650.0,
+    "1 deg": 6000.0,
+    "2 deg": 4630.0,
+    "3 deg": 3880.0,
+    "4 deg": 3200.0,
+    "5 deg": 2390.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "D3-M": {
+   "parameters": {
+    "key": "D3-M",
+    "title": "Mini threaded-rod jack: 3/4\" pipe, 3/4\"-10 rod",
+    "source": "Everlast forum",
+    "body": {
+     "nps": "3/4",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 8,
+    "base": [
+     3,
+     0.25
+    ],
+    "cap": [
+     2,
+     0.25
+    ],
+    "screw": {
+     "D": 0.75,
+     "tpi": 10,
+     "form": "UN"
+    },
+    "screw_mat": "LCROD",
+    "ext": 4.0,
+    "nut_heavy": false,
+    "nut_len": null,
+    "top": [
+     "nut",
+     1.125,
+     0.66
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "3/4 in rod and 3/4 in pipe (from a search excerpt; not in the page text on refetch)",
+     "plate sizes",
+     "8 in pipe, 4 in rod exposed"
+    ],
+    "notes": ""
+   },
+   "height_in": 13.812,
+   "weight_lb": 3.12,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.25,
+      3.0
+     ],
+     "length": 3,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.64,
+     "desc": "3 x 3 x 0.25 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "3/4",
+      40
+     ],
+     "length": 8,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.75,
+     "desc": "3/4\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.25,
+      2.0
+     ],
+     "length": 2,
+     "qty": 1,
+     "holes": "1 x 0.812 hole, centred",
+     "weight_lb": 0.28,
+     "desc": "2 x 2 x 0.25 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "hex nut 3/4\"-10 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.13,
+     "desc": "3/4\"-10 UNC hex nut"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "3/4\"-10 UNC",
+      "LCROD"
+     ],
+     "length": 8.906,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.99,
+     "desc": "3/4\"-10 UNC rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "hex nut 3/4\"-10 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head nut",
+     "stock": [
+      "hardware",
+      "hex nut 3/4\"-10 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.13,
+     "desc": "3/4\"-10 UNC nut welded flush with the screw end"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.113,
+     "length_in": 3.3
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.113,
+     "length_in": 3.3
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 2.36
+    },
+    {
+     "joint": "head nut to the screw end, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 2.36
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 9242,
+     "safety_factor": 1.67,
+     "allowable_lb": 5534,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 34532,
+     "safety_factor": 2.0,
+     "allowable_lb": 17266,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 1108,
+     "safety_factor": 1.0,
+     "allowable_lb": 1108,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 30815,
+     "safety_factor": 2.0,
+     "allowable_lb": 15407,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 7458,
+     "safety_factor": 1.67,
+     "allowable_lb": 4466,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 10015,
+     "safety_factor": 1.67,
+     "allowable_lb": 5997,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 9487,
+     "safety_factor": 2.0,
+     "allowable_lb": 4744,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 8492,
+     "safety_factor": null,
+     "allowable_lb": 5721,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 1034,
+     "safety_factor": null,
+     "allowable_lb": 826,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 830.0,
+    "1 deg": 830.0,
+    "2 deg": 830.0,
+    "3 deg": 320.0,
+    "4 deg": 0.0,
+    "5 deg": 0.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "D4": {
+   "parameters": {
+    "key": "D4",
+    "title": "Light-duty site-built jack: 3/8\"-16 hanger bolt in a 4x4 post",
+    "source": "Fine Homebuilding",
+    "body": null,
+    "body_len": 12.0,
+    "base": [
+     3.5,
+     3.5
+    ],
+    "cap": [
+     4.0,
+     0.25
+    ],
+    "screw": {
+     "D": 0.375,
+     "tpi": 16,
+     "form": "UN"
+    },
+    "screw_mat": "A307",
+    "ext": 2.0,
+    "nut_heavy": false,
+    "nut_len": null,
+    "top": [
+     "plate",
+     1.5,
+     0.075
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "3/8-16 thread",
+     "1-1/2 in fender washer, 0.075 in thick",
+     "2 in of bolt exposed"
+    ],
+    "notes": ""
+   },
+   "height_in": 5.903,
+   "weight_lb": 7.05,
+   "cut_list": [
+    {
+     "part": "post",
+     "stock": [
+      "lumber",
+      "4x4"
+     ],
+     "length": 24,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 6.0,
+     "desc": "4x4 post, length to suit (24 in shown)"
+    },
+    {
+     "part": "hanger bolt",
+     "stock": [
+      "hardware",
+      "hanger bolt 3/8 x 5"
+     ],
+     "length": 5,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.15,
+     "desc": "3/8-16 hanger bolt, 3 in into the end grain"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "nut 3/8-16"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.02,
+     "desc": "3/8-16 hex nut"
+    },
+    {
+     "part": "washers",
+     "stock": [
+      "hardware",
+      "fender washer 3/8"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.03,
+     "desc": "3/8 flat washer and 3/8 x 1-1/2 fender washer"
+    },
+    {
+     "part": "lifted block",
+     "stock": [
+      "lumber",
+      "2x4"
+     ],
+     "length": 8,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.85,
+     "desc": "2x4 block, 1/2 hole"
+    }
+   ],
+   "welds": [],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 2049,
+     "safety_factor": 1.67,
+     "allowable_lb": 1227,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 8554,
+     "safety_factor": 2.0,
+     "allowable_lb": 4277,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 271,
+     "safety_factor": 1.0,
+     "allowable_lb": 271,
+     "kind": "operation"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 861,
+     "safety_factor": null,
+     "allowable_lb": 718,
+     "kind": "wood"
+    }
+   ]
+  },
+  "D5": {
+   "parameters": {
+    "key": "D5",
+    "title": "Commercial benchmark: 1-1/4\" Acme post jack on a 4x4 Southern Pine post (6 ft shore)",
+    "source": "Ellis SJ-4 class",
+    "body": null,
+    "body_len": 12.0,
+    "base": [
+     4,
+     0.25
+    ],
+    "cap": [
+     4.0,
+     0.25
+    ],
+    "screw": {
+     "D": 1.25,
+     "tpi": 5,
+     "form": "ACME"
+    },
+    "screw_mat": "ACME-LC",
+    "ext": 6.0,
+    "nut_heavy": true,
+    "nut_len": 1.25,
+    "top": [
+     "plate",
+     3.5,
+     0.25
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": {
+     "b": 3.5,
+     "d": 3.5,
+     "length": 64.0,
+     "grade": "SP No.2 2x4/4x4"
+    },
+    "assumed": [
+     "mild-steel screw strength",
+     "Southern Pine No.2 post instead of the maker's DF No.1"
+    ],
+    "notes": ""
+   },
+   "height_in": 71.75,
+   "weight_lb": 30.88,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.25,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.13,
+     "desc": "4 x 4 x 0.25 plate"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1-1/4\"-5 Acme",
+      "ACME-LC"
+     ],
+     "length": 13.25,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 4.07,
+     "desc": "1-1/4\"-5 Acme rod, welded to the base plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/4\"-5 Acme"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.8,
+     "desc": "1-1/4\"-5 Acme nut with a turning handle"
+    },
+    {
+     "part": "socket plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4.5,
+     "qty": 1,
+     "holes": "1 x 1.375 hole",
+     "weight_lb": 2.15,
+     "desc": "3/8 plate under the socket, clearance hole"
+    },
+    {
+     "part": "post socket",
+     "stock": [
+      "flat",
+      0.25,
+      4.0
+     ],
+     "length": 6.0,
+     "qty": 4,
+     "holes": "",
+     "weight_lb": 6.81,
+     "desc": "socket box: four 1/4 x 4 flats, 6 long, welded square around the post"
+    },
+    {
+     "part": "post",
+     "stock": [
+      "lumber",
+      "4x4"
+     ],
+     "length": 64.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 15.92,
+     "desc": "3.5 x 3.5 post, 1.375 hole 12 deep in the lower end"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "screw to base plate, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.93
+    },
+    {
+     "joint": "socket box corners and box to socket plate",
+     "fillet_leg_in": 0.1875,
+     "length_in": 40.0
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 26547,
+     "safety_factor": 1.67,
+     "allowable_lb": 15896,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 90257,
+     "safety_factor": 2.0,
+     "allowable_lb": 45128,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 3274,
+     "safety_factor": 1.0,
+     "allowable_lb": 3274,
+     "kind": "operation"
+    },
+    {
+     "mode": "timber post: NDS column (Ke=1.0, CD=1.0)",
+     "expected_onset_lb": 24749,
+     "safety_factor": 2.5,
+     "allowable_lb": 9899,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 9565,
+     "safety_factor": null,
+     "allowable_lb": 6402,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 11558,
+     "safety_factor": null,
+     "allowable_lb": 7663,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 3080.0,
+    "1 deg": 2500.0,
+    "2 deg": 1020.0,
+    "3 deg": 0.0,
+    "4 deg": 0.0,
+    "5 deg": 0.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "M1": {
+   "parameters": {
+    "key": "M1",
+    "title": "Proposed: guided Acme jack, 3\" pipe, 1-1/4\"-5 Acme, 6 x 1/2 base, swivel head",
+    "source": "this study",
+    "body": {
+     "nps": "3",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     6,
+     0.5
+    ],
+    "cap": [
+     4.5,
+     0.5
+    ],
+    "screw": {
+     "D": 1.25,
+     "tpi": 5,
+     "form": "ACME"
+    },
+    "screw_mat": "ACME-LC",
+    "ext": 5.0,
+    "nut_heavy": true,
+    "nut_len": 1.25,
+    "top": [
+     "swivel",
+     5,
+     0.5
+    ],
+    "guide_len": 5.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0056,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [],
+    "notes": "guide sleeve = 5 in of 1-1/4\" Sch 80 pipe (ID 1.278) welded under the cap plate"
+   },
+   "height_in": 19.75,
+   "weight_lb": 25.46,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      6.0
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 5.1,
+     "desc": "6 x 6 x 0.5 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "3",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 7.58,
+     "desc": "3\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.5
+     ],
+     "length": 4.5,
+     "qty": 1,
+     "holes": "1 x 1.312 hole, centred",
+     "weight_lb": 2.87,
+     "desc": "4.5 x 4.5 x 0.5 plate"
+    },
+    {
+     "part": "guide sleeve",
+     "stock": [
+      "pipe",
+      "1-1/4",
+      80
+     ],
+     "length": 5.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.25,
+     "desc": "1-1/4\" Sch 80 pipe (ID 1.278)"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/4\"-5 Acme"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.76,
+     "desc": "1-1/4\"-5 Acme heavy hex nut"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1-1/4\"-5 Acme",
+      "ACME-LC"
+     ],
+     "length": 12.75,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.92,
+     "desc": "1-1/4\"-5 Acme rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "stop collar"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head cup",
+     "stock": [
+      "pipe",
+      "1-1/2",
+      40
+     ],
+     "length": 1.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.23,
+     "desc": "1-1/2\" Sch 40 pipe cup under the head plate"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.5,
+      5.0
+     ],
+     "length": 5,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.55,
+     "desc": "5 x 5 x 0.5 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "guide sleeve to the underside of the cap plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 5.22
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.93
+    },
+    {
+     "joint": "cup to the underside of the head plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 5.97
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 27665,
+     "safety_factor": 1.67,
+     "allowable_lb": 16566,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 90257,
+     "safety_factor": 2.0,
+     "allowable_lb": 45128,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 3274,
+     "safety_factor": 1.0,
+     "allowable_lb": 3274,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 115903,
+     "safety_factor": 2.0,
+     "allowable_lb": 57951,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 36158,
+     "safety_factor": 1.67,
+     "allowable_lb": 21651,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 67858,
+     "safety_factor": 1.5,
+     "allowable_lb": 45239,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 68321,
+     "safety_factor": 1.67,
+     "allowable_lb": 40911,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 71813,
+     "safety_factor": 1.67,
+     "allowable_lb": 43002,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 61219,
+     "safety_factor": 2.0,
+     "allowable_lb": 30610,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 33968,
+     "safety_factor": null,
+     "allowable_lb": 20340,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 16512,
+     "safety_factor": null,
+     "allowable_lb": 10629,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 5820.0,
+    "1 deg": 5170.0,
+    "2 deg": 3560.0,
+    "3 deg": 2500.0,
+    "4 deg": 1930.0,
+    "5 deg": 1560.0,
+    "7.5 deg": 940.0,
+    "10 deg": 0.0
+   }
+  },
+  "M1-F": {
+   "parameters": {
+    "key": "M1-F",
+    "title": "Proposed: as M1 but with a fixed (welded) 5 x 1/2 head plate",
+    "source": "this study",
+    "body": {
+     "nps": "3",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     6,
+     0.5
+    ],
+    "cap": [
+     4.5,
+     0.5
+    ],
+    "screw": {
+     "D": 1.25,
+     "tpi": 5,
+     "form": "ACME"
+    },
+    "screw_mat": "ACME-LC",
+    "ext": 5.0,
+    "nut_heavy": true,
+    "nut_len": 1.25,
+    "top": [
+     "plate",
+     5,
+     0.5
+    ],
+    "guide_len": 5.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0056,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [],
+    "notes": ""
+   },
+   "height_in": 19.75,
+   "weight_lb": 25.23,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      6.0
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 5.1,
+     "desc": "6 x 6 x 0.5 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "3",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 7.58,
+     "desc": "3\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.5
+     ],
+     "length": 4.5,
+     "qty": 1,
+     "holes": "1 x 1.312 hole, centred",
+     "weight_lb": 2.87,
+     "desc": "4.5 x 4.5 x 0.5 plate"
+    },
+    {
+     "part": "guide sleeve",
+     "stock": [
+      "pipe",
+      "1-1/4",
+      80
+     ],
+     "length": 5.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.25,
+     "desc": "1-1/4\" Sch 80 pipe (ID 1.278)"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/4\"-5 Acme"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.76,
+     "desc": "1-1/4\"-5 Acme heavy hex nut"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1-1/4\"-5 Acme",
+      "ACME-LC"
+     ],
+     "length": 12.75,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.92,
+     "desc": "1-1/4\"-5 Acme rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "stop collar"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.5,
+      5.0
+     ],
+     "length": 5,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.55,
+     "desc": "5 x 5 x 0.5 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "guide sleeve to the underside of the cap plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 5.22
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.93
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.93
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 27665,
+     "safety_factor": 1.67,
+     "allowable_lb": 16566,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 90257,
+     "safety_factor": 2.0,
+     "allowable_lb": 45128,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 3274,
+     "safety_factor": 1.0,
+     "allowable_lb": 3274,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 115903,
+     "safety_factor": 2.0,
+     "allowable_lb": 57951,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 36158,
+     "safety_factor": 1.67,
+     "allowable_lb": 21651,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 67858,
+     "safety_factor": 1.5,
+     "allowable_lb": 45239,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 68321,
+     "safety_factor": 1.67,
+     "allowable_lb": 40911,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 71813,
+     "safety_factor": 1.67,
+     "allowable_lb": 43002,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 61219,
+     "safety_factor": 2.0,
+     "allowable_lb": 30610,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 33968,
+     "safety_factor": null,
+     "allowable_lb": 20340,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 16512,
+     "safety_factor": null,
+     "allowable_lb": 10629,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 7960.0,
+    "1 deg": 6860.0,
+    "2 deg": 5450.0,
+    "3 deg": 4510.0,
+    "4 deg": 3630.0,
+    "5 deg": 2980.0,
+    "7.5 deg": 1950.0,
+    "10 deg": 1320.0
+   }
+  },
+  "M1-H": {
+   "parameters": {
+    "key": "M1-H",
+    "title": "Proposed: as M1-F with a 4 x 8 x 3/4 head plate laid along the beam",
+    "source": "this study",
+    "body": {
+     "nps": "3",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     6,
+     0.5
+    ],
+    "cap": [
+     4.5,
+     0.5
+    ],
+    "screw": {
+     "D": 1.25,
+     "tpi": 5,
+     "form": "ACME"
+    },
+    "screw_mat": "ACME-LC",
+    "ext": 5.0,
+    "nut_heavy": true,
+    "nut_len": 1.25,
+    "top": [
+     "plate",
+     8,
+     0.75
+    ],
+    "guide_len": 5.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0056,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [],
+    "notes": "head plate 4 in across the beam, 8 in along it; the beam's 3.5 in width limits the bearing width"
+   },
+   "height_in": 20.0,
+   "weight_lb": 28.49,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      6.0
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 5.1,
+     "desc": "6 x 6 x 0.5 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "3",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 7.58,
+     "desc": "3\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.5
+     ],
+     "length": 4.5,
+     "qty": 1,
+     "holes": "1 x 1.312 hole, centred",
+     "weight_lb": 2.87,
+     "desc": "4.5 x 4.5 x 0.5 plate"
+    },
+    {
+     "part": "guide sleeve",
+     "stock": [
+      "pipe",
+      "1-1/4",
+      80
+     ],
+     "length": 5.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.25,
+     "desc": "1-1/4\" Sch 80 pipe (ID 1.278)"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/4\"-5 Acme"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.76,
+     "desc": "1-1/4\"-5 Acme heavy hex nut"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1-1/4\"-5 Acme",
+      "ACME-LC"
+     ],
+     "length": 12.75,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.92,
+     "desc": "1-1/4\"-5 Acme rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "stop collar"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.75,
+      4.0
+     ],
+     "length": 8,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 6.81,
+     "desc": "4 x 8 x 0.75 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 11.0
+    },
+    {
+     "joint": "guide sleeve to the underside of the cap plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 5.22
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.93
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.93
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 27665,
+     "safety_factor": 1.67,
+     "allowable_lb": 16566,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 90257,
+     "safety_factor": 2.0,
+     "allowable_lb": 45128,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 3274,
+     "safety_factor": 1.0,
+     "allowable_lb": 3274,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 115903,
+     "safety_factor": 2.0,
+     "allowable_lb": 57951,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 36158,
+     "safety_factor": 1.67,
+     "allowable_lb": 21651,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 67858,
+     "safety_factor": 1.5,
+     "allowable_lb": 45239,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 68209,
+     "safety_factor": 1.67,
+     "allowable_lb": 40843,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 71786,
+     "safety_factor": 1.67,
+     "allowable_lb": 42986,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 61219,
+     "safety_factor": 2.0,
+     "allowable_lb": 30610,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 33968,
+     "safety_factor": null,
+     "allowable_lb": 20340,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 24938,
+     "safety_factor": null,
+     "allowable_lb": 14933,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 9260.0,
+    "1 deg": 8130.0,
+    "2 deg": 5890.0,
+    "3 deg": 4490.0,
+    "4 deg": 3590.0,
+    "5 deg": 2950.0,
+    "7.5 deg": 2030.0,
+    "10 deg": 1360.0
+   }
+  },
+  "M2": {
+   "parameters": {
+    "key": "M2",
+    "title": "Proposed retrofit of an existing D1 jack: add a 6 x 1/2 base and a welded 4 x 1/2 head plate, hold-only",
+    "source": "this study",
+    "body": {
+     "nps": "2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     6,
+     0.5
+    ],
+    "cap": [
+     4,
+     0.5
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN"
+    },
+    "screw_mat": "A307",
+    "ext": 3.0,
+    "nut_heavy": false,
+    "nut_len": null,
+    "top": [
+     "plate",
+     4,
+     0.5
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": null,
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [],
+    "notes": "hold-only screw: lift with a bottle jack, then run the nut up; keep 3 in or less of screw exposed"
+   },
+   "height_in": 17.375,
+   "weight_lb": 15.03,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      6.0
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 5.1,
+     "desc": "6 x 6 x 0.5 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.66,
+     "desc": "2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.062 hole, centred",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.3,
+     "desc": "1\"-8 UNC hex nut"
+    },
+    {
+     "part": "jack bolt",
+     "stock": [
+      "hardware",
+      "hex bolt 1\"-8 UNC x 6"
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.43,
+     "desc": "1\"-8 UNC x 6 hex bolt, head down inside the pipe"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 head plate"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.14
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.14
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 18886,
+     "safety_factor": 1.67,
+     "allowable_lb": 11309,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 64177,
+     "safety_factor": 2.0,
+     "allowable_lb": 32088,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 1982,
+     "safety_factor": 1.0,
+     "allowable_lb": 1982,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 57057,
+     "safety_factor": 2.0,
+     "allowable_lb": 28528,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 43549,
+     "safety_factor": 1.67,
+     "allowable_lb": 26077,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 50894,
+     "safety_factor": 1.5,
+     "allowable_lb": 33929,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 31516,
+     "safety_factor": 1.67,
+     "allowable_lb": 18872,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 34288,
+     "safety_factor": 1.67,
+     "allowable_lb": 20532,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 34120,
+     "safety_factor": 2.0,
+     "allowable_lb": 17060,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 33968,
+     "safety_factor": null,
+     "allowable_lb": 20340,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 13210,
+     "safety_factor": null,
+     "allowable_lb": 8652,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 5800.0,
+    "1 deg": 5060.0,
+    "2 deg": 3800.0,
+    "3 deg": 2820.0,
+    "4 deg": 2240.0,
+    "5 deg": 1760.0,
+    "7.5 deg": 640.0,
+    "10 deg": 0.0
+   }
+  },
+  "C1": {
+   "parameters": {
+    "key": "C1",
+    "title": "Cost build: 2\" pipe, 1\"-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head",
+    "source": "this study (design search)",
+    "body": {
+     "nps": "2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     4,
+     0.375
+    ],
+    "cap": [
+     4,
+     0.375
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN"
+    },
+    "screw_mat": "LCROD",
+    "ext": 3.0,
+    "nut_heavy": false,
+    "nut_len": 2.75,
+    "top": [
+     "plate",
+     4,
+     0.375
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": 6.0,
+    "head_stiff": false,
+    "lag": {
+     "D": 0.375,
+     "pen": 2.5,
+     "base_n": 0,
+     "base_edge": 0.75,
+     "head_n": 2
+    },
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "1 in-8 coupling nut 2-3/4 in long, 1-1/2 in across flats: check the one you buy",
+     "low-carbon all-thread at 36 ksi yield"
+    ],
+    "notes": "every plate comes off one 3/8 x 4 flat bar; the coupling nut is what lets the screw be turned under load"
+   },
+   "height_in": 18.875,
+   "weight_lb": 12.94,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.7,
+     "desc": "4 x 4 x 0.375 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.66,
+     "desc": "2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.062 hole, centred",
+     "weight_lb": 1.7,
+     "desc": "4 x 4 x 0.375 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "coupling nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.9,
+     "desc": "1\"-8 UNC coupling nut, 2.75 long"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1\"-8 UNC",
+      "LCROD"
+     ],
+     "length": 10.125,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.99,
+     "desc": "1\"-8 UNC rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "hex nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 6.0,
+     "qty": 1,
+     "holes": "2 x 7/16 holes on the long centre line, 3/4 in from each end",
+     "weight_lb": 2.55,
+     "desc": "4 x 6 x 0.375 head plate"
+    },
+    {
+     "part": "lag screws",
+     "stock": [
+      "hardware",
+      "lag 3/8 x 4"
+     ],
+     "length": 0,
+     "qty": 2,
+     "holes": "",
+     "weight_lb": 0.24,
+     "desc": "3/8 x 4 hex lag screws with washers (used when the jack is fastened down)"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.14
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.14
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 17350,
+     "safety_factor": 1.67,
+     "allowable_lb": 10389,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 194976,
+     "safety_factor": 2.0,
+     "allowable_lb": 97488,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 6230,
+     "safety_factor": 1.0,
+     "allowable_lb": 6230,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 57057,
+     "safety_factor": 2.0,
+     "allowable_lb": 28528,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: bending under the nut (yield line, simply supported edge)",
+     "expected_onset_lb": 24496,
+     "safety_factor": 1.67,
+     "allowable_lb": 14668,
+     "kind": "strength"
+    },
+    {
+     "mode": "cap plate: punching shear around the nut",
+     "expected_onset_lb": 38170,
+     "safety_factor": 1.5,
+     "allowable_lb": 25447,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 30904,
+     "safety_factor": 1.67,
+     "allowable_lb": 18505,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 34135,
+     "safety_factor": 1.67,
+     "allowable_lb": 20440,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 34120,
+     "safety_factor": 2.0,
+     "allowable_lb": 17060,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 15097,
+     "safety_factor": null,
+     "allowable_lb": 9888,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 13460,
+     "safety_factor": null,
+     "allowable_lb": 8801,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 5490.0,
+    "1 deg": 4970.0,
+    "2 deg": 3600.0,
+    "3 deg": 2650.0,
+    "4 deg": 2070.0,
+    "5 deg": 1570.0,
+    "7.5 deg": 0.0,
+    "10 deg": 0.0
+   }
+  },
+  "S1": {
+   "parameters": {
+    "key": "S1",
+    "title": "Strength build: 2\" pipe, 1-1/2\"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head",
+    "source": "this study (design search)",
+    "body": {
+     "nps": "2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     6,
+     0.375
+    ],
+    "cap": [
+     4,
+     0.375
+    ],
+    "screw": {
+     "D": 1.5,
+     "tpi": 4,
+     "form": "ACME"
+    },
+    "screw_mat": "ACME-LC",
+    "ext": 3.0,
+    "nut_heavy": true,
+    "nut_len": 3.0,
+    "top": [
+     "plate",
+     4,
+     0.75
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": 8.0,
+    "head_stiff": false,
+    "lag": {
+     "D": 0.375,
+     "pen": 2.5,
+     "base_n": 4,
+     "base_edge": 0.75,
+     "head_n": 2
+    },
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "1-1/2 in-4 Acme rod and heavy hex nuts priced by estimate",
+     "mild-steel screw strength (36 ksi)"
+    ],
+    "notes": "the 2-3/8 in nut sits directly over the pipe wall, so the cap plate is not in bending; stop collar = a 1/4 in slice of 1-1/2 in pipe welded on the bottom of the screw"
+   },
+   "height_in": 19.5,
+   "weight_lb": 24.09,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.375,
+      6.0
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "4 x 7/16 holes, 0.75 in from each edge",
+     "weight_lb": 3.83,
+     "desc": "6 x 6 x 0.375 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.66,
+     "desc": "2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.562 hole, centred",
+     "weight_lb": 1.7,
+     "desc": "4 x 4 x 0.375 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/2\"-4 Acme"
+     ],
+     "length": 0,
+     "qty": 2,
+     "holes": "",
+     "weight_lb": 2.58,
+     "desc": "two 1-1/2\"-4 Acme heavy hex nuts, tack-welded together on the screw"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1-1/2\"-4 Acme",
+      "ACME-LC"
+     ],
+     "length": 10.375,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 4.59,
+     "desc": "1-1/2\"-4 Acme rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "stop collar"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.75,
+      4.0
+     ],
+     "length": 8.0,
+     "qty": 1,
+     "holes": "2 x 7/16 holes on the long centre line, 3/4 in from each end",
+     "weight_lb": 6.81,
+     "desc": "4 x 8 x 0.75 head plate"
+    },
+    {
+     "part": "lag screws",
+     "stock": [
+      "hardware",
+      "lag 3/8 x 4"
+     ],
+     "length": 0,
+     "qty": 6,
+     "holes": "",
+     "weight_lb": 0.72,
+     "desc": "3/8 x 4 hex lag screws with washers (used when the jack is fastened down)"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 4.71
+    },
+    {
+     "joint": "two jacking nuts to each other, 3 tacks",
+     "fillet_leg_in": 0.125,
+     "length_in": 1.5
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 4.71
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 40879,
+     "safety_factor": 1.67,
+     "allowable_lb": 24478,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 257876,
+     "safety_factor": 2.0,
+     "allowable_lb": 128938,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 9395,
+     "safety_factor": 1.0,
+     "allowable_lb": 9395,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 162820,
+     "safety_factor": 2.0,
+     "allowable_lb": 81410,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 30637,
+     "safety_factor": 1.67,
+     "allowable_lb": 18346,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 34069,
+     "safety_factor": 1.67,
+     "allowable_lb": 20400,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 34120,
+     "safety_factor": 2.0,
+     "allowable_lb": 17060,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 25277,
+     "safety_factor": null,
+     "allowable_lb": 16232,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 25599,
+     "safety_factor": null,
+     "allowable_lb": 15329,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 9730.0,
+    "1 deg": 9300.0,
+    "2 deg": 8430.0,
+    "3 deg": 7350.0,
+    "4 deg": 6060.0,
+    "5 deg": 5090.0,
+    "7.5 deg": 2160.0,
+    "10 deg": 0.0
+   }
+  },
+  "TC": {
+   "parameters": {
+    "key": "TC",
+    "title": "Tall cost build: 4x4 treated post on a 1\"-8 screw foot, 6 x 3/8 base, lagged cap",
+    "source": "this study",
+    "body": null,
+    "body_len": 12.0,
+    "base": [
+     6,
+     0.375
+    ],
+    "cap": [
+     4.0,
+     0.25
+    ],
+    "screw": {
+     "D": 1.0,
+     "tpi": 8,
+     "form": "UN"
+    },
+    "screw_mat": "LCROD",
+    "ext": 3.25,
+    "nut_heavy": false,
+    "nut_len": 2.75,
+    "top": [
+     "plate",
+     3.5,
+     0.375
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": null,
+    "head_stiff": false,
+    "lag": {
+     "D": 0.375,
+     "pen": 2.5,
+     "base_n": 4,
+     "base_edge": 0.75,
+     "head_n": 2
+    },
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E6011"
+    ],
+    "hole_clear": 0.0625,
+    "tele": null,
+    "post": {
+     "b": 3.5,
+     "d": 3.5,
+     "length": 89.25,
+     "grade": "SP No.2 2x4/4x4"
+    },
+    "assumed": [
+     "No.2 Southern Pine 4x4, pressure treated (wet-service values used)",
+     "1 in-8 coupling nut 2-3/4 in long"
+    ],
+    "notes": ""
+   },
+   "height_in": 96.0,
+   "weight_lb": 46.9,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.375,
+      6.0
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "4 x 7/16 holes, 0.75 in from each edge",
+     "weight_lb": 3.83,
+     "desc": "6 x 6 x 0.375 plate"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1\"-8 UNC",
+      "LCROD"
+     ],
+     "length": 12.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 2.36,
+     "desc": "1\"-8 UNC rod, welded to the base plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "coupling nut 1\"-8 UNC"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.9,
+     "desc": "1\"-8 UNC coupling nut, 2.75 long, carries the socket"
+    },
+    {
+     "part": "socket plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4.5,
+     "qty": 1,
+     "holes": "1 x 1.125 hole",
+     "weight_lb": 2.15,
+     "desc": "3/8 plate under the socket, clearance hole"
+    },
+    {
+     "part": "post socket",
+     "stock": [
+      "flat",
+      0.25,
+      4.0
+     ],
+     "length": 6.0,
+     "qty": 4,
+     "holes": "",
+     "weight_lb": 6.81,
+     "desc": "socket box: four 1/4 x 4 flats, 6 long, welded square around the post"
+    },
+    {
+     "part": "top cap plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 8.0,
+     "qty": 1,
+     "holes": "2 x 7/16 holes on the long centre line, 3/4 in from each end",
+     "weight_lb": 3.4,
+     "desc": "4 x 8 x 3/8 plate on top of the post, long side along the beam"
+    },
+    {
+     "part": "top cap straps",
+     "stock": [
+      "flat",
+      0.25,
+      4.0
+     ],
+     "length": 4.0,
+     "qty": 4,
+     "holes": "1 x 5/16 hole each (screw into the post)",
+     "weight_lb": 4.54,
+     "desc": "four 1/4 x 4 flats, 4 long, welded square under the cap plate around the post"
+    },
+    {
+     "part": "post",
+     "stock": [
+      "lumber",
+      "4x4"
+     ],
+     "length": 89.25,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 22.19,
+     "desc": "3.5 x 3.5 post, 1.125 hole 9 deep in the lower end"
+    },
+    {
+     "part": "lag screws",
+     "stock": [
+      "hardware",
+      "lag 3/8 x 4"
+     ],
+     "length": 0,
+     "qty": 6,
+     "holes": "",
+     "weight_lb": 0.72,
+     "desc": "3/8 x 4 hex lag screws with washers (used when the jack is fastened down)"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "screw to base plate, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.14
+    },
+    {
+     "joint": "socket box corners and box to socket plate",
+     "fillet_leg_in": 0.1875,
+     "length_in": 40.0
+    },
+    {
+     "joint": "top cap straps: corners and straps to cap plate",
+     "fillet_leg_in": 0.1875,
+     "length_in": 32.0
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 17112,
+     "safety_factor": 1.67,
+     "allowable_lb": 10247,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 194976,
+     "safety_factor": 2.0,
+     "allowable_lb": 97488,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 6230,
+     "safety_factor": 1.0,
+     "allowable_lb": 6230,
+     "kind": "operation"
+    },
+    {
+     "mode": "timber post: NDS column (Ke=1.0, CD=1.0)",
+     "expected_onset_lb": 13836,
+     "safety_factor": 2.5,
+     "allowable_lb": 5534,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 14578,
+     "safety_factor": null,
+     "allowable_lb": 9411,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 7744,
+     "safety_factor": null,
+     "allowable_lb": 5134,
+     "kind": "wood"
+    }
+   ],
+   "braced_allowable_lb_by_height_ft": {
+    "7": 3212,
+    "8": 2751,
+    "9": 2364
+   }
+  },
+  "TS": {
+   "parameters": {
+    "key": "TS",
+    "title": "Tall strength build: 2\" pipe telescoping in 2-1/2\" pipe, 5/8 pin, 1-1/4\"-5 Acme, 8 x 1/2 base",
+    "source": "this study",
+    "body": {
+     "nps": "2-1/2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 60.0,
+    "base": [
+     8,
+     0.5
+    ],
+    "cap": [
+     4,
+     0.5
+    ],
+    "screw": {
+     "D": 1.25,
+     "tpi": 5,
+     "form": "ACME"
+    },
+    "screw_mat": "ACME-LC",
+    "ext": 4.0,
+    "nut_heavy": true,
+    "nut_len": 2.5,
+    "top": [
+     "plate",
+     4,
+     0.5
+    ],
+    "guide_len": 5.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0056,
+    "head_len": 8.0,
+    "head_stiff": false,
+    "lag": {
+     "D": 0.375,
+     "pen": 2.5,
+     "base_n": 4,
+     "base_edge": 0.75,
+     "head_n": 2
+    },
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "tele": {
+     "inner": {
+      "nps": "2",
+      "sch": 40,
+      "grade": "A53B"
+     },
+     "ext": 28.0,
+     "lap": 30.0,
+     "pin_d": 0.625,
+     "pin_grade": "A307",
+     "through_outer": true,
+     "inner_len": 58.0,
+     "pitch": 3.0
+    },
+    "post": null,
+    "assumed": [
+     "5/8 in A307 bolt as the pin",
+     "inner pipe 58 in long, cross holes every 3 in"
+    ],
+    "notes": ""
+   },
+   "height_in": 96.0,
+   "weight_lb": 70.65,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.5,
+      8.0
+     ],
+     "length": 8,
+     "qty": 1,
+     "holes": "4 x 7/16 holes, 0.75 in from each edge",
+     "weight_lb": 9.08,
+     "desc": "8 x 8 x 0.5 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2-1/2",
+      40
+     ],
+     "length": 60.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 29.0,
+     "desc": "2-1/2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "inner pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 58.0,
+     "qty": 1,
+     "holes": "19 x 0.688 cross holes at 3 in",
+     "weight_lb": 17.67,
+     "desc": "2\" Sch 40 pipe, 0.688 cross holes at 3 in"
+    },
+    {
+     "part": "pin",
+     "stock": [
+      "hardware",
+      "bolt 5/8 x 5 Gr 5"
+     ],
+     "length": 6,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.4,
+     "desc": "0.625 in bolt used as the pin"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.312 hole, centred",
+     "weight_lb": 2.27,
+     "desc": "4 x 4 x 0.5 plate"
+    },
+    {
+     "part": "guide sleeve",
+     "stock": [
+      "pipe",
+      "1-1/4",
+      80
+     ],
+     "length": 5.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.25,
+     "desc": "1-1/4\" Sch 80 pipe (ID 1.278)"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/4\"-5 Acme"
+     ],
+     "length": 0,
+     "qty": 2,
+     "holes": "",
+     "weight_lb": 1.52,
+     "desc": "two 1-1/4\"-5 Acme heavy hex nuts, tack-welded together on the screw"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1-1/4\"-5 Acme",
+      "ACME-LC"
+     ],
+     "length": 13.0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 4.0,
+     "desc": "1-1/4\"-5 Acme rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "stop collar"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.5,
+      4.0
+     ],
+     "length": 8.0,
+     "qty": 1,
+     "holes": "2 x 7/16 holes on the long centre line, 3/4 in from each end",
+     "weight_lb": 4.54,
+     "desc": "4 x 8 x 0.5 head plate"
+    },
+    {
+     "part": "lag screws",
+     "stock": [
+      "hardware",
+      "lag 3/8 x 4"
+     ],
+     "length": 0,
+     "qty": 6,
+     "holes": "",
+     "weight_lb": 0.72,
+     "desc": "3/8 x 4 hex lag screws with washers (used when the jack is fastened down)"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 9.03
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "guide sleeve to the underside of the cap plate, all round",
+     "fillet_leg_in": 0.1875,
+     "length_in": 5.22
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.93
+    },
+    {
+     "joint": "two jacking nuts to each other, 3 tacks",
+     "fillet_leg_in": 0.125,
+     "length_in": 1.5
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.93
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 27397,
+     "safety_factor": 1.67,
+     "allowable_lb": 16405,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 180513,
+     "safety_factor": 2.0,
+     "allowable_lb": 90257,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 6548,
+     "safety_factor": 1.0,
+     "allowable_lb": 6548,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 115903,
+     "safety_factor": 2.0,
+     "allowable_lb": 57951,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 8919,
+     "safety_factor": 1.67,
+     "allowable_lb": 5341,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 33139,
+     "safety_factor": 1.67,
+     "allowable_lb": 19843,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 50287,
+     "safety_factor": 2.0,
+     "allowable_lb": 25144,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: pin double shear",
+     "expected_onset_lb": 16567,
+     "safety_factor": 2.0,
+     "allowable_lb": 8283,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: pin bearing in inner pipe holes",
+     "expected_onset_lb": 25780,
+     "safety_factor": 2.0,
+     "allowable_lb": 12890,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: pin bearing in outer pipe holes",
+     "expected_onset_lb": 33982,
+     "safety_factor": 2.0,
+     "allowable_lb": 16991,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: inner pipe net section at holes",
+     "expected_onset_lb": 28253,
+     "safety_factor": 1.67,
+     "allowable_lb": 16918,
+     "kind": "strength"
+    },
+    {
+     "mode": "telescope: inner pipe column (K=2.1 on full height)",
+     "expected_onset_lb": 3877,
+     "safety_factor": 1.67,
+     "allowable_lb": 2322,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 41949,
+     "safety_factor": null,
+     "allowable_lb": 25119,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 17726,
+     "safety_factor": null,
+     "allowable_lb": 11356,
+     "kind": "wood"
+    }
+   ],
+   "braced_allowable_lb_by_height_ft": {
+    "7": 8283,
+    "8": 7159,
+    "9": 5859
+   }
+  }
+ }
+}

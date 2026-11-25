@@ -160,3 +160,23 @@ M2,"body pipe: column, top held (K=1.0)",34287.76261300179,1.67,20531.5943790429
 M2,"weld: pipe to plates (fillet all round, no end bearing assumed)",34119.51991252056,2.0,17059.75995626028,"0.154 in effective leg, E7018",strength
 M2,base: bearing on wood block (side grain),33967.799999999996,,20340.0,effective footprint 6.00 x 6.00 in (plate 6 x 0.5),wood
 M2,top: bearing on wood (side grain),13209.699999999999,,8651.5625,effective footprint 3.50 x 4.00 in (plate 4 x 0.5),wood
+C1,screw: yield/buckling (K=2.0),17349.987972344737,1.67,10389.214354697448,"root dia 0.847 in, free length 5.75 in",strength
+C1,threads: stripping,194975.59110264425,2.0,97487.79555132212,"engaged length 2.75 in, nut Fu 60 ksi assumed",strength
+C1,threads: turning under load (wear/galling),6229.9862556389735,1.0,6229.9862556389735,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
+C1,nut seat: bearing on cap plate,57056.722201564,2.0,28528.361100782,seat area 0.88 in^2,strength
+C1,"cap plate: bending under the nut (yield line, simply supported edge)",24496.171115354427,1.67,14668.365937337981,t = 0.375 in; allowable stays below first yield in the solid FE models; clamped-edge bound 49.0 kip,strength
+C1,cap plate: punching shear around the nut,38170.35074111599,1.5,25446.900494077327,solid FE collapse of the 1/4 in plates falls between the clamped yield-line value and this value,strength
+C1,"body pipe: column, sway mode (K=2.1 on full height)",30903.727937549054,1.67,18505.226309909613,"2"" Sch 40, KL = 40 in",strength
+C1,"body pipe: column, top held (K=1.0)",34135.46520214959,1.67,20440.398324640475,KL = 19 in,info
+C1,"weld: pipe to plates (fillet all round, no end bearing assumed)",34119.51991252056,2.0,17059.75995626028,"0.154 in effective leg, E7018",strength
+C1,base: bearing on wood block (side grain),15096.8,,9887.5,effective footprint 4.00 x 4.00 in (plate 4 x 0.375),wood
+C1,top: bearing on wood (side grain),13459.96597230659,,8801.422363656638,effective footprint 3.50 x 4.08 in (plate 4 x 0.375),wood
+S1,screw: yield/buckling (K=2.0),40878.90617454416,1.67,24478.386930864766,"root dia 1.250 in, free length 6.00 in",strength
+S1,threads: stripping,257876.06217359137,2.0,128938.03108679569,"engaged length 3.00 in, nut Fu 60 ksi assumed",strength
+S1,threads: turning under load (wear/galling),9395.325529641974,1.0,9395.325529641974,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
+S1,nut seat: bearing on cap plate,162820.4023800729,2.0,81410.20119003645,seat area 2.51 in^2,strength
+S1,"body pipe: column, sway mode (K=2.1 on full height)",30637.275764721475,1.67,18345.67411061166,"2"" Sch 40, KL = 41 in",strength
+S1,"body pipe: column, top held (K=1.0)",34068.503216968544,1.67,20400.301327526075,KL = 20 in,info
+S1,"weld: pipe to plates (fillet all round, no end bearing assumed)",34119.51991252056,2.0,17059.75995626028,"0.154 in effective leg, E7018",strength
+S1,base: bearing on wood block (side grain),25276.50084136144,,16232.24816028743,effective footprint 5.18 x 5.18 in (plate 6 x 0.375),wood
+S1,top: bearing on wood (side grain),25598.961944613184,,15328.719727313284,effective footprint 3.50 x 7.75 in (plate 4 x 0.75),wood

@@ -1,0 +1,97 @@
+{
+ "name": "osj_c1_cap_plate",
+ "brief": {
+  "purpose": "explore",
+  "question": "Reproduction of open-screw-jack case F2 for design C1: stress in the cap plate when the nut bears on it.",
+  "requested_by": "ticohannan",
+  "request": "requests/osj_c1_cap_plate.md"
+ },
+ "part": {
+  "spec": "../../specs/osj_c1_body.json"
+ },
+ "material": {
+  "custom": {
+   "e_mpa": 199948,
+   "nu": 0.3,
+   "rho_kg_m3": 7850,
+   "yield_mpa": 248.2,
+   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi)"
+  },
+  "allowables": {
+   "yield_mpa": 248.2,
+   "source": "ASTM A36 minimum yield, as used in open-screw-jack"
+  }
+ },
+ "regions": {
+  "bottom": {
+   "normal": "-z",
+   "at": "zmin"
+  },
+  "seat": {
+   "feature": "nut_pad",
+   "normal": "+z"
+  },
+  "cap_under": {
+   "feature": "cap",
+   "normal": "-z"
+  }
+ },
+ "load_cases": {
+  "seat": {
+   "fixtures": [
+    {
+     "type": "fixed",
+     "on": "bottom",
+     "note": "underside of the base plate fixed"
+    }
+   ],
+   "loads": [
+    {
+     "type": "force",
+     "on": "seat",
+     "n": 4448.2,
+     "dir": [
+      0,
+      0,
+      -1
+     ],
+     "note": "1,000 lbf on the raised nut seat"
+    }
+   ]
+  }
+ },
+ "mesh": {
+  "start_mm": 4,
+  "refine_ratio": 1.5,
+  "levels": 3
+ },
+ "probes": {
+  "plate": {
+   "region": "cap_under",
+   "stat": "max",
+   "keep_out_mm": 3
+  }
+ },
+ "studies": [
+  {
+   "id": "static",
+   "type": "static",
+   "load_case": "seat"
+  }
+ ],
+ "criteria": [],
+ "_benchmark": {
+  "phase": "P1/P2",
+  "source": "ticohannan/open-screw-jack",
+  "expected": [
+   {
+    "study": "static",
+    "quantity": "von_mises_mpa",
+    "at": "plate",
+    "value": 14.46,
+    "tol_pct": 20,
+    "closed_form": "CalculiX 99.5th-percentile von Mises in the plate per kip (results/tables/fea_cap_plate.csv); the reference model has a 3 in pipe stub, so expect the same stress within the tolerance, not the same deflection"
+   }
+  ]
+ }
+}

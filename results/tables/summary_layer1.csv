@@ -14,3 +14,5 @@ M1,"Proposed: guided Acme jack, 3"" pipe, 1-1/4""-5 Acme, 6 x 1/2 base, swivel h
 M1-F,Proposed: as M1 but with a fixed (welded) 5 x 1/2 head plate,19.8,10630.0,top: bearing on wood (side grain),16570.0,screw: yield/buckling (K=2.0),27660.0,3270.0
 M1-H,Proposed: as M1-F with a 4 x 8 x 3/4 head plate laid along the beam,20.0,14930.0,top: bearing on wood (side grain),16570.0,screw: yield/buckling (K=2.0),27660.0,3270.0
 M2,"Proposed retrofit of an existing D1 jack: add a 6 x 1/2 base and a welded 4 x 1/2 head plate, hold-only",17.4,8650.0,top: bearing on wood (side grain),11310.0,screw: yield/buckling (K=2.0),18890.0,1980.0
+C1,"Cost build: 2"" pipe, 1""-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head",18.9,8800.0,top: bearing on wood (side grain),10390.0,screw: yield/buckling (K=2.0),17350.0,6230.0
+S1,"Strength build: 2"" pipe, 1-1/2""-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head",19.5,15330.0,top: bearing on wood (side grain),17060.0,"weld: pipe to plates (fillet all round, no end bearing assumed)",30640.0,9400.0

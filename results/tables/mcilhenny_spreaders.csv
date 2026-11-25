@@ -1,0 +1,11 @@
+board,"joist spacing, in","2 joists, lb",2: limit,"3 joists, lb",3: limit,"4 joists, lb",4: limit
+2x6 flat,16,1130.0,bending,650.0,bending,440.0,bending
+2x6 flat,24,630.0,bending,410.0,bending,270.0,bending
+4x4,16,3570.0,shear,2270.0,bending,1510.0,bending
+4x4,24,2180.0,bending,1400.0,bending,940.0,bending
+4x6 flat,16,5610.0,bending,3240.0,bending,2160.0,bending
+4x6 flat,24,3120.0,bending,2010.0,bending,1340.0,bending
+4x6 on edge,16,7420.0,bearing under joist,5090.0,bending,3390.0,bending
+4x6 on edge,24,4900.0,bending,3150.0,bending,2100.0,bending
+6x6,16,7730.0,bearing under joist,6800.0,bending,4530.0,bending
+6x6,24,6550.0,bending,4210.0,bending,2810.0,bending

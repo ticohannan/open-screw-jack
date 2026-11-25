@@ -1,0 +1,144 @@
+{
+ "name": "osj_ts_inner",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "pipe_od": 60.325,
+  "pipe_id": 52.502,
+  "pipe_len": 1473.2,
+  "cap_w": 101.6,
+  "cap_t": 12.7,
+  "cap_hole": 33.337,
+  "pad_d": 50.8,
+  "pad_h": 0.5,
+  "guide_od": 42.164,
+  "guide_id": 32.461,
+  "guide_len": 127.0,
+  "pin_hole": 17.462,
+  "pin_z": 25.4,
+  "pin_pitch": 76.2
+ },
+ "features": [
+  {
+   "id": "pipe",
+   "op": "extrude",
+   "profile": [
+    {
+     "circle": {
+      "d": "pipe_od"
+     }
+    },
+    {
+     "circle": {
+      "d": "pipe_id"
+     }
+    }
+   ],
+   "depth": "pipe_len"
+  },
+  {
+   "id": "cap",
+   "op": "extrude",
+   "plane": {
+    "z": "pipe_len"
+   },
+   "profile": [
+    {
+     "rect": {
+      "w": "cap_w",
+      "h": "cap_w"
+     }
+    },
+    {
+     "circle": {
+      "d": "cap_hole"
+     }
+    }
+   ],
+   "depth": "cap_t"
+  },
+  {
+   "id": "guide",
+   "op": "extrude",
+   "plane": {
+    "z": "pipe_len"
+   },
+   "dir": "-z",
+   "profile": [
+    {
+     "circle": {
+      "d": "guide_od"
+     }
+    },
+    {
+     "circle": {
+      "d": "guide_id"
+     }
+    }
+   ],
+   "depth": "guide_len"
+  },
+  {
+   "id": "nut_pad",
+   "op": "extrude",
+   "plane": {
+    "z": "pipe_len + cap_t"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "pad_d"
+     }
+    },
+    {
+     "circle": {
+      "d": "cap_hole"
+     }
+    }
+   ],
+   "depth": "pad_h"
+  },
+  {
+   "id": "pin_holes",
+   "op": "cut",
+   "plane": {
+    "normal": "y",
+    "offset": 0
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "pin_hole",
+      "cx": 0,
+      "cy": "pin_z"
+     },
+     "pattern": {
+      "linear": {
+       "count": 19,
+       "dx": 0,
+       "dy": "pin_pitch"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

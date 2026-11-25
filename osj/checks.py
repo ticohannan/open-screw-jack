@@ -209,3 +209,34 @@ def stepped_column_pcr(segments, bc="pinned-pinned", n=120):
     keep = [i for i in range(2 * N) if i not in fixed]
     w = eigh(K[np.ix_(keep, keep)], G[np.ix_(keep, keep)], eigvals_only=True)
     return float(w[0])
+
+
+# ---------------- lag screws (NDS chapter 12; equations recalled, see bibliography) -----------
+
+LAG_ROOT = {0.25: 0.173, 0.3125: 0.227, 0.375: 0.265, 0.5: 0.371, 0.625: 0.471}   # root diameter, NDS Table L2*
+LAG_FYB = {0.25: 70e3, 0.3125: 60e3, 0.375: 45e3, 0.5: 45e3, 0.625: 45e3}          # bending yield, NDS Table 12J note*
+G_SP = 0.55                                                                          # Southern Pine specific gravity [NDS]*
+
+
+def lag_withdrawal(D, pen, G=G_SP, wet=False):
+    """NDS reference withdrawal design value, lb: W = 1800 G^1.5 D^0.75 per inch of thread in side grain
+    (confirmed, [NDS-LAG]).  Wet service factor 0.7*.  The Wood Handbook mean ultimate is 4.5 times this."""
+    return 1800.0 * G**1.5 * D**0.75 * pen * (0.7 if wet else 1.0)
+
+
+def lag_lateral_steel_plate(D, pen, t_plate, G=G_SP, perp=True, Fu_plate=58e3, wet=False):
+    """NDS yield-limit reference lateral design value Z, lb, of one lag screw through a steel side plate
+    into wood (single shear).  perp=True loads the wood across the grain (the conservative direction)."""
+    Dr, Fyb = LAG_ROOT[D], LAG_FYB[D]
+    Fem = 6100.0 * G**1.45 / math.sqrt(D) if perp else 11200.0 * G
+    Fes = 1.5 * Fu_plate
+    lm, ls = pen, t_plate
+    Re, Rt = Fem / Fes, lm / ls
+    Kt = 1.25 if perp else 1.0
+    k1 = (math.sqrt(Re + 2 * Re**2 * (1 + Rt + Rt**2) + Rt**2 * Re**3) - Re * (1 + Rt)) / (1 + Re)
+    k2 = -1 + math.sqrt(2 * (1 + Re) + 2 * Fyb * (1 + 2 * Re) * Dr**2 / (3 * Fem * lm**2))
+    k3 = -1 + math.sqrt(2 * (1 + Re) / Re + 2 * Fyb * (2 + Re) * Dr**2 / (3 * Fem * ls**2))
+    Z = min(Dr * lm * Fem / (4 * Kt), Dr * ls * Fes / (4 * Kt), k1 * Dr * ls * Fes / (3.6 * Kt),
+            k2 * Dr * lm * Fem / ((1 + 2 * Re) * 3.2 * Kt), k3 * Dr * ls * Fem / ((2 + Re) * 3.2 * Kt),
+            Dr**2 / (3.2 * Kt) * math.sqrt(2 * Fem * Fyb / (3 * (1 + Re))))
+    return Z * (0.7 if wet else 1.0)

@@ -1,0 +1,329 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Tico Hannan
+# %% [markdown]
+# # 14 - SolidWorks hand-off: part and assembly specs, analysis studies and reference values
+# Run from the repo root:  `python analysis/14_solidworks_handoff.py`
+# Writes `handoff/solidworks/sw-parts/` in the layout of the sw-parts workspace of sw-claude-kit
+# (specs in mm, partspec format; assemblies; simulation study specs), and `handoff/solidworks/designs.json`
+# (every design's parameters, cut list, welds and reference results in inches and pounds).
+# Check the specs offline with the kit:  `python -m partspec preview <spec>`  /  `python -m partspec asm <spec>`.
+
+# %%
+import sys, pathlib, json, math, dataclasses
+ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
+sys.path.insert(0, str(ROOT))
+import pandas as pd, numpy as np
+from osj import designs as dz, cutlist as cl, tall
+from osj.data import Pipe, E_STEEL
+OUT = ROOT / "handoff/solidworks"; WS = OUT / "sw-parts"
+for d in ("requests", "specs", "drafts", "sim"):
+    (WS / d).mkdir(parents=True, exist_ok=True)
+TAB = ROOT / "results/tables"
+IN = 25.4
+LBF = 4.4482216
+PSI = 0.00689476
+PAD_H = 0.5          # mm: a raised ring under the nut so the seat is a face a load can be put on
+KEYS = ["C1", "S1", "M1-F", "TC", "TS"]
+
+
+def mm(x):
+    return round(x * IN, 3)
+
+
+def nm(k):
+    return "osj_" + k.lower().replace("-", "")
+
+
+RELEASE = {"units": {"part": "IPS", "drawing": [{"system": "IPS", "decimals": 3}], "primary": "IPS"},
+           "after_build": {"leave_open": "none"}}
+
+
+def spec(name, params, features, material):
+    return {"name": name, "units": "mm", "document_units": "IPS", "base_plane": "top", "params": params, "features": features,
+            "release": dict(RELEASE, material=material)}
+
+
+def holes4(idn, z_expr, e):
+    return {"id": idn, "op": "cut", "plane": {"z": z_expr}, "extent": "through_all",
+            "profile": [{"circle": {"d": "lag_d", "cx": f"-{e}", "cy": f"-{e}"}, "pattern": {"grid": {"nx": 2, "ny": 2, "dx": f"2*{e}", "dy": f"2*{e}"}}}]}
+
+
+def body_spec(j, name, pipe=None, length=None, with_base=True, with_cap=True, cross=None):
+    """Welded body as one solid: base plate, pipe, cap plate, guide sleeve, nut pad."""
+    pipe = pipe or j.body; length = j.body_len if length is None else length
+    p = {"pipe_od": mm(pipe.OD), "pipe_id": mm(pipe.ID), "pipe_len": mm(length)}
+    f, z0 = [], "0"
+    if with_base:
+        p.update(base_w=mm(j.base[0]), base_t=mm(j.base[1]))
+        f.append({"id": "base", "op": "extrude", "profile": {"rect": {"w": "base_w", "h": "base_w"}}, "depth": "base_t"})
+        z0 = "base_t"
+        if (j.lag or {}).get("base_n"):
+            p.update(lag_d=mm(0.4375), lag_x=mm(j.base[0] / 2 - j.lag["base_edge"]))
+            f.append(holes4("lag_holes", "base_t", "lag_x"))
+        f.append({"id": "pipe", "op": "extrude", "plane": {"z": z0}, "profile": [{"circle": {"d": "pipe_od"}}, {"circle": {"d": "pipe_id"}}], "depth": "pipe_len"})
+    else:
+        f.append({"id": "pipe", "op": "extrude", "profile": [{"circle": {"d": "pipe_od"}}, {"circle": {"d": "pipe_id"}}], "depth": "pipe_len"})
+    ztop = f"{z0} + pipe_len" if with_base else "pipe_len"
+    if with_cap:
+        hole = j.screw.D + j.hole_clear
+        p.update(cap_w=mm(j.cap[0]), cap_t=mm(j.cap[1]), cap_hole=mm(hole), pad_d=mm(j.af), pad_h=PAD_H)
+        f.append({"id": "cap", "op": "extrude", "plane": {"z": ztop}, "profile": [{"rect": {"w": "cap_w", "h": "cap_w"}}, {"circle": {"d": "cap_hole"}}], "depth": "cap_t"})
+        if j.guide_len and not j.guide_plate:
+            gp = j.guide_pipe or Pipe("1-1/4", 80)
+            p.update(guide_od=mm(gp.OD), guide_id=mm(gp.ID), guide_len=mm(j.guide_len))
+            f.append({"id": "guide", "op": "extrude", "plane": {"z": ztop}, "dir": "-z", "profile": [{"circle": {"d": "guide_od"}}, {"circle": {"d": "guide_id"}}], "depth": "guide_len"})
+        f.append({"id": "nut_pad", "op": "extrude", "plane": {"z": f"{ztop} + cap_t"}, "profile": [{"circle": {"d": "pad_d"}}, {"circle": {"d": "cap_hole"}}], "depth": "pad_h"})
+    if cross:
+        d, zs, n, pitch = cross
+        p.update(pin_hole=mm(d), pin_z=mm(zs), pin_pitch=mm(pitch))
+        prof = {"circle": {"d": "pin_hole", "cx": 0, "cy": "pin_z"}}
+        if n > 1:
+            prof["pattern"] = {"linear": {"count": n, "dx": 0, "dy": "pin_pitch"}}
+        f.append({"id": "pin_holes", "op": "cut", "plane": {"normal": "y", "offset": 0}, "extent": "through_all", "profile": [prof]})
+    return spec(name, p, f, "ASTM A36 Steel")
+
+
+def nut_spec(j, name):
+    p = {"af": mm(j.af), "bore": mm(j.screw.D) + 0.2, "nut_h": mm(j.nut_h)}
+    return spec(name, p, [{"id": "hex", "op": "extrude", "profile": [{"hex": {"af": "af"}}, {"circle": {"d": "bore"}}], "depth": "nut_h"}], "Plain Carbon Steel")
+
+
+def screw_spec(j, name, rod_len, head=True, foot=False):
+    """Screw with what is welded to it: stop collar and head plate (short jacks), or the base plate (post foot)."""
+    th = j.screw
+    p = {"rod_d": mm(th.D), "rod_len": mm(rod_len)}
+    f = []
+    if foot:
+        p.update(base_w=mm(j.base[0]), base_t=mm(j.base[1]))
+        f.append({"id": "base", "op": "extrude", "profile": {"rect": {"w": "base_w", "h": "base_w"}}, "depth": "base_t"})
+        if (j.lag or {}).get("base_n"):
+            p.update(lag_d=mm(0.4375), lag_x=mm(j.base[0] / 2 - j.lag["base_edge"]))
+            f.append(holes4("lag_holes", "base_t", "lag_x"))
+        f.append({"id": "rod", "op": "extrude", "plane": {"z": "base_t"}, "profile": {"circle": {"d": "rod_d"}}, "depth": "rod_len"})
+        zt = "base_t + rod_len"
+    else:
+        cod = min(th.D + 0.5, (j.body.ID if not j.tele else j.tele["inner"].ID) - 0.15)
+        p.update(collar_d=mm(cod), collar_t=mm(0.25))
+        f.append({"id": "collar", "op": "extrude", "profile": {"circle": {"d": "collar_d"}}, "depth": "collar_t"})
+        f.append({"id": "rod", "op": "extrude", "plane": {"z": "collar_t"}, "profile": {"circle": {"d": "rod_d"}}, "depth": "rod_len - collar_t"})
+        zt = "rod_len"
+    if th.form == "UN" and th.D == 1.0:          # the kit's thread table has 1-8 UNC; it has no Acme above 1 in yet
+        zb = "base_t" if foot else "collar_t"
+        f.append({"id": "thr", "op": "thread", "thread": "1-8 UNC", "external": True,
+                  "edge": {"type": "circle", "z": zb, "near": ["rod_d / 2", 0, zb]}, "length": "rod_len" if foot else "rod_len - collar_t"})
+    if head:
+        kind, tb, tt = j.top
+        w, L = (4.0, tb) if j.key == "M1-H" else (tb, j.head_len or tb)
+        p.update(head_w=mm(w), head_l=mm(L), head_t=mm(tt))
+        f.append({"id": "head", "op": "extrude", "plane": {"z": zt}, "profile": {"rect": {"w": "head_w", "h": "head_l"}}, "depth": "head_t"})
+        if (j.lag or {}).get("head_n") and j.head_len:
+            p.update(lag_d=mm(0.4375), head_lag_y=mm(L / 2 - 0.75))
+            f.append({"id": "head_lag_holes", "op": "cut", "plane": {"z": f"{zt} + head_t"}, "extent": "through_all",
+                      "profile": [{"circle": {"d": "lag_d", "cx": 0, "cy": "-head_lag_y"}, "pattern": {"linear": {"count": 2, "dx": 0, "dy": "2*head_lag_y"}}}]})
+    return spec(name, p, f, "AISI 1020")
+
+
+def box_spec(name, inner_b, inner_d, wall, height, plate=None, plate_first=True, hole=None, lag=None):
+    """A flat-bar box (socket or cap straps) welded to a plate, as one solid."""
+    p = {"box_in_x": mm(inner_b), "box_in_y": mm(inner_d), "wall": mm(wall), "box_h": mm(height)}
+    box = lambda z, d="+z": {"id": "box", "op": "extrude", "plane": {"z": z}, "profile": [{"rect": {"w": "box_in_x + 2*wall", "h": "box_in_y + 2*wall"}}, {"rect": {"w": "box_in_x", "h": "box_in_y"}}], "depth": "box_h"}
+    f = []
+    pw, pl, pt = plate
+    p.update(plate_w=mm(pw), plate_l=mm(pl), plate_t=mm(pt))
+    prof = [{"rect": {"w": "plate_w", "h": "plate_l"}}]
+    if hole:
+        p["hole_d"] = mm(hole); prof.append({"circle": {"d": "hole_d"}})
+    if plate_first:
+        f.append({"id": "plate", "op": "extrude", "profile": prof, "depth": "plate_t"}); f.append(box("plate_t"))
+    else:
+        f.append(dict(box("0"), plane={"z": 0})); f.append({"id": "plate", "op": "extrude", "plane": {"z": "box_h"}, "profile": prof, "depth": "plate_t"})
+        if lag:
+            p.update(lag_d=mm(0.4375), lag_y=mm(pl / 2 - 0.75))
+            f.append({"id": "lag_holes", "op": "cut", "plane": {"z": "box_h + plate_t"}, "extent": "blind", "depth": "plate_t", "dir": "-z",
+                      "profile": [{"circle": {"d": "lag_d", "cx": 0, "cy": "-lag_y"}, "pattern": {"linear": {"count": 2, "dx": 0, "dy": "2*lag_y"}}}]})
+    return spec(name, p, f, "ASTM A36 Steel")
+
+
+def post_spec(j, name):
+    p_ = j.post
+    p = {"post_b": mm(p_["b"]), "post_d": mm(p_["d"]), "post_len": mm(p_["length"]), "bore_d": mm(j.screw.D + 0.125), "bore_depth": mm(cl.post_bore(j))}
+    return spec(name, p, [{"id": "post", "op": "extrude", "profile": {"rect": {"w": "post_b", "h": "post_d"}}, "depth": "post_len"},
+                          {"id": "bore", "op": "cut", "plane": {"z": 0}, "extent": "blind", "depth": "bore_depth", "dir": "+z", "profile": [{"circle": {"d": "bore_d"}}]}], "Pine")
+
+
+def fused_spec(j, name):
+    """The whole short jack as one solid, exactly as the CalculiX buckling model (case F5): everything bonded,
+    screw at its root diameter, nut as a cylinder across flats, square head plate."""
+    p = {"base_w": mm(j.base[0]), "base_t": mm(j.base[1]), "pipe_od": mm(j.body.OD), "pipe_id": mm(j.body.ID), "pipe_len": mm(j.body_len),
+         "cap_w": mm(j.cap[0]), "cap_t": mm(j.cap[1]), "nut_d": mm(j.af), "nut_h": mm(j.nut_h), "root_d": mm(j.screw.d_minor),
+         "screw_h": mm(j.h_screw), "head_w": mm(j.top[1]), "head_t": mm(j.top[2]), "dip": mm(1.0)}
+    f = [{"id": "base", "op": "extrude", "profile": {"rect": {"w": "base_w", "h": "base_w"}}, "depth": "base_t"},
+         {"id": "pipe", "op": "extrude", "plane": {"z": "base_t"}, "profile": [{"circle": {"d": "pipe_od"}}, {"circle": {"d": "pipe_id"}}], "depth": "pipe_len"},
+         {"id": "cap", "op": "extrude", "plane": {"z": "base_t + pipe_len"}, "profile": {"rect": {"w": "cap_w", "h": "cap_w"}}, "depth": "cap_t"},
+         {"id": "nut", "op": "extrude", "plane": {"z": "base_t + pipe_len + cap_t"}, "profile": {"circle": {"d": "nut_d"}}, "depth": "nut_h"},
+         {"id": "screw", "op": "extrude", "plane": {"z": "base_t + pipe_len + cap_t + nut_h"}, "profile": {"circle": {"d": "root_d"}}, "depth": "screw_h - nut_h"},
+         {"id": "stub", "op": "extrude", "plane": {"z": "base_t + pipe_len"}, "dir": "-z", "profile": {"circle": {"d": "root_d"}}, "depth": "dip"},
+         {"id": "head", "op": "extrude", "plane": {"z": "base_t + pipe_len + cap_t + screw_h"}, "profile": {"rect": {"w": "head_w", "h": "head_w"}}, "depth": "head_t"}]
+    return spec(name, p, f, "ASTM A36 Steel")
+
+
+STEEL = {"custom": {"e_mpa": round(E_STEEL * PSI), "nu": 0.30, "rho_kg_m3": 7850, "yield_mpa": round(36e3 * PSI, 1),
+                    "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi)"},
+         "allowables": {"yield_mpa": round(36e3 * PSI, 1), "source": "ASTM A36 minimum yield, as used in open-screw-jack"}}
+
+
+def study(name, part, question, load_cases, studies, regions, probes, expected, mesh_mm):
+    return {"name": name, "brief": {"purpose": "explore", "question": question, "requested_by": "ticohannan", "request": f"requests/{name}.md"},
+            "part": {"spec": f"../../specs/{part}.json"}, "material": STEEL, "regions": regions, "load_cases": load_cases,
+            "mesh": {"start_mm": mesh_mm, "refine_ratio": 1.5, "levels": 3}, "probes": probes, "studies": studies, "criteria": [],
+            "_benchmark": {"phase": "P1/P2", "source": "ticohannan/open-screw-jack", "expected": expected}}
+
+
+def dump(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=1) + "\n")
+
+
+# %% parts and assemblies
+manifest = []
+for k in KEYS:
+    j = dz.BY_KEY[k]; n = nm(k)
+    parts, comps, params, configs = {}, [], {}, {}
+    if k in ("C1", "S1", "M1-F"):
+        Lr = cl.rod_length(j)
+        zseat = j.base[1] + j.body_len + j.cap[1]
+        parts[f"{n}_body"] = body_spec(j, f"{n}_body")
+        parts[f"{n}_nut"] = nut_spec(j, f"{n}_nut")
+        parts[f"{n}_screw"] = screw_spec(j, f"{n}_screw", Lr)
+        params = {"SEAT": mm(zseat) + PAD_H, "NUT_H": mm(j.nut_h), "ROD": mm(Lr), "EXT": mm(j.ext)}
+        comps = [{"id": "body", "part": f"{n}_body", "fixed": True, "color": "#8A8F96"},
+                 {"id": "nut", "part": f"{n}_nut", "ref": "body", "at": [0, 0, "SEAT"], "color": "#D9783C"},
+                 {"id": "screw", "part": f"{n}_screw", "ref": "body", "at": [0, 0, "SEAT + NUT_H + EXT - ROD"], "color": "#2A78D6"}]
+        configs = {"Extended": {"EXT": mm(j.ext)}, "Retracted": {"EXT": mm(0.5)}}
+        explode = [{"components": ["screw"], "move": [0, 0, 200]}, {"components": ["nut"], "move": [0, 0, 60]}]
+    elif k == "TC":
+        Lr = cl.rod_length(j); p_ = j.post
+        parts[f"{n}_foot"] = screw_spec(j, f"{n}_foot", Lr, head=False, foot=True)
+        parts[f"{n}_nut"] = nut_spec(j, f"{n}_nut")
+        parts[f"{n}_socket"] = box_spec(f"{n}_socket", p_["b"] + 0.03, p_["d"] + 0.03, 0.25, 6.0, plate=(p_["b"] + 1, p_["d"] + 1, 0.375), hole=j.screw.D + 0.125)
+        parts[f"{n}_post"] = post_spec(j, f"{n}_post")
+        parts[f"{n}_cap"] = box_spec(f"{n}_cap", p_["b"] + 0.03, p_["d"] + 0.03, 0.25, 4.0, plate=(4.0, 8.0, 0.375), plate_first=False, lag=True)
+        params = {"BASE_T": mm(j.base[1]), "EXT": mm(j.ext), "NUT_H": mm(j.nut_h), "SOCK_T": mm(0.375), "POST": mm(p_["length"]), "CAP_BOX": mm(4.0)}
+        comps = [{"id": "foot", "part": f"{n}_foot", "fixed": True, "color": "#8A8F96"},
+                 {"id": "nut", "part": f"{n}_nut", "ref": "foot", "at": [0, 0, "BASE_T + EXT"], "color": "#D9783C"},
+                 {"id": "socket", "part": f"{n}_socket", "ref": "foot", "at": [0, 0, "BASE_T + EXT + NUT_H"], "color": "#8A8F96"},
+                 {"id": "post", "part": f"{n}_post", "ref": "foot", "at": [0, 0, "BASE_T + EXT + NUT_H + SOCK_T"], "color": "#D8BE8A"},
+                 {"id": "cap", "part": f"{n}_cap", "ref": "foot", "at": [0, 0, "BASE_T + EXT + NUT_H + SOCK_T + POST - CAP_BOX"], "color": "#8A8F96"}]
+        configs = {"Extended": {"EXT": mm(j.ext)}, "Retracted": {"EXT": mm(0.5)}}
+        explode = [{"components": ["cap"], "move": [0, 0, 300]}, {"components": ["post"], "move": [0, 0, 150]}]
+    else:   # TS
+        Lr = cl.rod_length(j); t_ = j.tele
+        hd = t_["pin_d"] + 0.0625
+        parts[f"{n}_outer"] = body_spec(j, f"{n}_outer", with_cap=False, cross=(hd, j.base[1] + j.body_len - 2.0, 1, 1.0))
+        inner_len = t_["inner_len"]
+        ncross = int((inner_len - 2) // t_["pitch"]) + 1
+        parts[f"{n}_inner"] = body_spec(j, f"{n}_inner", pipe=t_["inner"], length=inner_len, with_base=False, cross=(hd, 1.0, ncross, t_["pitch"]))
+        parts[f"{n}_nut"] = nut_spec(j, f"{n}_nut")
+        parts[f"{n}_screw"] = screw_spec(j, f"{n}_screw", Lr)
+        zpin = j.base[1] + j.body_len - 2.0
+        params = {"PIN_Z": mm(zpin), "HOLE0": mm(1.0), "PITCH": mm(t_["pitch"]), "N": 8, "INNER": mm(inner_len), "CAP_T": mm(j.cap[1]), "PAD": PAD_H,
+                  "NUT_H": mm(j.nut_h), "ROD": mm(Lr), "EXT": mm(j.ext)}
+        # the inner pipe's Nth cross hole (counting from 0 at its lower end) sits on the pin
+        comps = [{"id": "outer", "part": f"{n}_outer", "fixed": True, "color": "#6E737A"},
+                 {"id": "inner", "part": f"{n}_inner", "ref": "outer", "at": [0, 0, "PIN_Z - HOLE0 - N*PITCH"], "color": "#9AA0A6"},
+                 {"id": "nut", "part": f"{n}_nut", "ref": "inner", "at": [0, 0, "INNER + CAP_T + PAD"], "color": "#D9783C"},
+                 {"id": "screw", "part": f"{n}_screw", "ref": "inner", "at": [0, 0, "INNER + CAP_T + PAD + NUT_H + EXT - ROD"], "color": "#2A78D6"}]
+        configs = {"Low": {"N": 12, "EXT": mm(0.5)}, "Mid": {"N": 8, "EXT": mm(2.0)}, "High": {"N": 4, "EXT": mm(j.ext)}}
+        explode = [{"components": ["screw"], "move": [0, 0, 300]}, {"components": ["nut"], "move": [0, 0, 120]}]
+    for pn, sp in parts.items():
+        dump(WS / "specs" / f"{pn}.json", sp)
+    asm = {"name": f"{n}_asm", "kind": "assembly", "units": "mm", "base_plane": "top", "document_units": "IPS",
+           "_note": f"open-screw-jack design {k}: {j.title}. Generated by analysis/14_solidworks_handoff.py; dimensions from osj/designs.py.",
+           "params": params, "components": comps, "configurations": configs, "explode": explode}
+    dump(WS / "specs" / f"{n}_asm.asm.json", asm)
+    manifest.append(dict(design=k, assembly=f"{n}_asm", parts=list(parts)))
+    print(k, list(parts))
+
+# %% analysis-only geometry and study specs
+val = pd.read_csv(TAB / "validation_solid_fe.csv")
+buck = pd.read_csv(TAB / "fea_whole_jack_buckling.csv").set_index("variant")
+print(val.to_string())
+studies = []
+# V1: pipe cantilever (closed forms)
+P2 = Pipe("2")
+v1 = spec("osj_v1_pipe", {"pipe_od": mm(P2.OD), "pipe_id": mm(P2.ID), "pipe_len": mm(36.0)},
+          [{"id": "pipe", "op": "extrude", "profile": [{"circle": {"d": "pipe_od"}}, {"circle": {"d": "pipe_id"}}], "depth": "pipe_len"}], "ASTM A36 Steel")
+dump(WS / "specs" / "osj_v1_pipe.json", v1)
+I = math.pi / 64 * (P2.OD**4 - P2.ID**4)
+tip = 100 * 36**3 / (3 * E_STEEL * I); pcr = math.pi**2 * E_STEEL * I / (2 * 36)**2
+reg = {"bottom": {"normal": "-z", "at": "zmin"}, "top": {"normal": "+z", "at": "zmax"}}
+st = study("osj_v1_pipe_cantilever", "osj_v1_pipe",
+           "Benchmark from open-screw-jack: does a 36 in length of 2 in Schedule 40 pipe, fixed at the base, deflect and buckle as the closed forms say?",
+           {"side": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "base fixed"}],
+                     "loads": [{"type": "force", "on": "top", "n": round(100 * LBF, 2), "dir": [1, 0, 0], "note": "100 lbf sideways on the top face"}]},
+            "axial": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "base fixed"}],
+                      "loads": [{"type": "force", "on": "top", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf down on the top face"}]}},
+           [{"id": "static", "type": "static", "load_case": "side"}, {"id": "buck", "type": "buckling", "load_case": "axial", "modes": 2}],
+           reg, {"tip": {"region": "top", "stat": "max"}},
+           [{"study": "static", "quantity": "disp_mm", "at": "tip", "value": round(tip * IN, 4), "tol_pct": 3,
+             "closed_form": f"P L^3 / (3 E I) = {tip:.4f} in with nominal wall (beam; shear adds about 1 %). CalculiX here: validation_solid_fe.csv"},
+            {"study": "buck", "quantity": "blf", "mode": 1, "value": round(pcr / 1000, 2), "tol_pct": 3,
+             "closed_form": f"Euler fixed-free pi^2 E I / (2L)^2 = {pcr / 1000:.1f} kip for a 1 kip load. CalculiX here: validation_solid_fe.csv"}], 6)
+dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+# F5: whole jack, bonded, buckling
+for k in buck.index:
+    j = dz.BY_KEY[k]; n = nm(k)
+    dump(WS / "specs" / f"{n}_fused.json", fused_spec(j, f"{n}_fused"))
+    st = study(f"{n}_fused_buckling", f"{n}_fused",
+               f"Reproduction of open-screw-jack case F5 for design {k}: elastic buckling load of the whole jack with every joint bonded, base fixed, head free.",
+               {"axial": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "underside of the base plate fixed"}],
+                          "loads": [{"type": "force", "on": "top", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf spread over the head plate"}]}},
+               [{"id": "buck", "type": "buckling", "load_case": "axial", "modes": 2}], reg, {},
+               [{"study": "buck", "quantity": "blf", "mode": 1, "value": float(buck.loc[k, "solid_fe_pcr_kip"]), "tol_pct": 10,
+                 "closed_form": f"CalculiX C3D10 solid model {buck.loc[k, 'solid_fe_pcr_kip']} kip; stepped beam model {buck.loc[k, 'beam_fe_pcr_kip']} kip (results/tables/fea_whole_jack_buckling.csv)"}], 8)
+    dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+# F2: cap plate under the nut, on the welded body
+cap = pd.read_csv(TAB / "fea_cap_plate.csv").set_index("variant")
+for k in [x for x in ("C1",) if x in cap.index]:
+    j = dz.BY_KEY[k]; n = nm(k)
+    st = study(f"{n}_cap_plate", f"{n}_body",
+               f"Reproduction of open-screw-jack case F2 for design {k}: stress in the cap plate when the nut bears on it.",
+               {"seat": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "underside of the base plate fixed"}],
+                         "loads": [{"type": "force", "on": "seat", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf on the raised nut seat"}]}},
+               [{"id": "static", "type": "static", "load_case": "seat"}],
+               {"bottom": {"normal": "-z", "at": "zmin"}, "seat": {"feature": "nut_pad", "normal": "+z"}, "cap_under": {"feature": "cap", "normal": "-z"}},
+               {"plate": {"region": "cap_under", "stat": "max", "keep_out_mm": 3}},
+               [{"study": "static", "quantity": "von_mises_mpa", "at": "plate", "value": round(float(cap.loc[k, "plate_vm_psi_per_kip"]) * PSI, 2), "tol_pct": 20,
+                 "closed_form": "CalculiX 99.5th-percentile von Mises in the plate per kip (results/tables/fea_cap_plate.csv); the reference model has a 3 in pipe stub, "
+                                "so expect the same stress within the tolerance, not the same deflection"}], 4)
+    dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+
+# %% everything about every design, in inches and pounds
+def clean(o):
+    if dataclasses.is_dataclass(o):
+        return {f.name: clean(getattr(o, f.name)) for f in dataclasses.fields(o)}
+    if isinstance(o, dict):
+        return {str(a): clean(b) for a, b in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [clean(x) for x in o]
+    if isinstance(o, (np.floating, np.integer)):
+        return float(o)
+    return o
+
+
+lean = pd.read_csv(TAB / "allowable_vs_lean.csv").set_index("variant")
+out = {"units": {"length": "in", "force": "lbf", "stress": "psi"}, "generated_by": "analysis/14_solidworks_handoff.py", "designs": {}}
+for j in dz.VARIANTS + dz.TALL_VARIANTS:
+    k = j.key
+    ev = dz.evaluate(j, dz.Site(base_on_wood=(k != "D4"), wet=(k == "TC")))
+    d = dict(parameters=clean(j), height_in=round(j.height, 3), weight_lb=round(cl.weight(j), 2), cut_list=clean(cl.cutlist(j)),
+             welds=[dict(joint=a, fillet_leg_in=round(b, 4), length_in=round(c, 2)) for a, b, c in cl.welds(j)],
+             limit_states=[dict(mode=r["mode"], expected_onset_lb=round(r["nominal"]), safety_factor=r["omega"], allowable_lb=round(r["allowable"]), kind=r["kind"]) for r in ev])
+    if k in lean.index:
+        d["free_standing_allowable_lb"] = {c: float(lean.loc[k, c]) for c in lean.columns if "deg" in c}
+    if k in dz.TALL_KEYS:
+        d["braced_allowable_lb_by_height_ft"] = {str(h): round(tall.braced(dz.tall_jack(k, h), wet=(k == "TC"))[0]) for h in (7, 8, 9)}
+    out["designs"][k] = d
+dump(OUT / "designs.json", out)
+dump(OUT / "manifest.json", dict(assemblies=manifest, studies=studies))
+print("studies:", studies)

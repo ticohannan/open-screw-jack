@@ -1,0 +1,74 @@
+{
+ "name": "osj_tc_socket",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "box_in_x": 89.662,
+  "box_in_y": 89.662,
+  "wall": 6.35,
+  "box_h": 152.4,
+  "plate_w": 114.3,
+  "plate_l": 114.3,
+  "plate_t": 9.525,
+  "hole_d": 28.575
+ },
+ "features": [
+  {
+   "id": "plate",
+   "op": "extrude",
+   "profile": [
+    {
+     "rect": {
+      "w": "plate_w",
+      "h": "plate_l"
+     }
+    },
+    {
+     "circle": {
+      "d": "hole_d"
+     }
+    }
+   ],
+   "depth": "plate_t"
+  },
+  {
+   "id": "box",
+   "op": "extrude",
+   "plane": {
+    "z": "plate_t"
+   },
+   "profile": [
+    {
+     "rect": {
+      "w": "box_in_x + 2*wall",
+      "h": "box_in_y + 2*wall"
+     }
+    },
+    {
+     "rect": {
+      "w": "box_in_x",
+      "h": "box_in_y"
+     }
+    }
+   ],
+   "depth": "box_h"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

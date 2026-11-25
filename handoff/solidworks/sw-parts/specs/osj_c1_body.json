@@ -1,0 +1,108 @@
+{
+ "name": "osj_c1_body",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "pipe_od": 60.325,
+  "pipe_id": 52.502,
+  "pipe_len": 304.8,
+  "base_w": 101.6,
+  "base_t": 9.525,
+  "cap_w": 101.6,
+  "cap_t": 9.525,
+  "cap_hole": 26.987,
+  "pad_d": 38.1,
+  "pad_h": 0.5
+ },
+ "features": [
+  {
+   "id": "base",
+   "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "base_w",
+     "h": "base_w"
+    }
+   },
+   "depth": "base_t"
+  },
+  {
+   "id": "pipe",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "pipe_od"
+     }
+    },
+    {
+     "circle": {
+      "d": "pipe_id"
+     }
+    }
+   ],
+   "depth": "pipe_len"
+  },
+  {
+   "id": "cap",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + pipe_len"
+   },
+   "profile": [
+    {
+     "rect": {
+      "w": "cap_w",
+      "h": "cap_w"
+     }
+    },
+    {
+     "circle": {
+      "d": "cap_hole"
+     }
+    }
+   ],
+   "depth": "cap_t"
+  },
+  {
+   "id": "nut_pad",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + pipe_len + cap_t"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "pad_d"
+     }
+    },
+    {
+     "circle": {
+      "d": "cap_hole"
+     }
+    }
+   ],
+   "depth": "pad_h"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

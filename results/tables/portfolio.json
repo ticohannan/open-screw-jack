@@ -1,0 +1,439 @@
+{
+ "D1-A": {
+  "title": "Welded pipe jack, minimum build: 2\" pipe, 3 x 1/4 plates, 1\"-8 bolt",
+  "tall": false,
+  "braced": 5663,
+  "free2": 2680,
+  "turn": 1982,
+  "weight": 7.3,
+  "height": 17.6,
+  "cost": {
+   "4": {
+    "each": 44.36,
+    "surplus": 23.42
+   },
+   "10": {
+    "each": 25.86,
+    "surplus": 18.17
+   },
+   "16": {
+    "each": 26.93,
+    "surplus": 16.86
+   }
+  }
+ },
+ "D1-B": {
+  "title": "Welded pipe jack, heavy build: 2\" pipe, 4 x 1/2 plates, 1\"-8 bolt",
+  "tall": false,
+  "braced": 8652,
+  "free2": 3670,
+  "turn": 1982,
+  "weight": 12.2,
+  "height": 18.4,
+  "cost": {
+   "4": {
+    "each": 63.45,
+    "surplus": 27.27
+   },
+   "10": {
+    "each": 41.13,
+    "surplus": 22.02
+   },
+   "16": {
+    "each": 34.68,
+    "surplus": 20.71
+   }
+  }
+ },
+ "D1-C": {
+  "title": "Welded pipe jack, heavy build, second nut as the head (no top plate)",
+  "tall": false,
+  "braced": 1376,
+  "free2": 1380,
+  "turn": 1982,
+  "weight": 10.2,
+  "height": 18.8,
+  "cost": {
+   "4": {
+    "each": 64.54,
+    "surplus": 26.58
+   },
+   "10": {
+    "each": 32.64,
+    "surplus": 21.33
+   },
+   "16": {
+    "each": 35.77,
+    "surplus": 20.02
+   }
+  }
+ },
+ "D1-D": {
+  "title": "Welded pipe jack, heavy build, 36 in pipe",
+  "tall": false,
+  "braced": 8652,
+  "free2": 1830,
+  "turn": 1982,
+  "weight": 19.5,
+  "height": 42.4,
+  "cost": {
+   "4": {
+    "each": 83.92,
+    "surplus": 33.03
+   },
+   "10": {
+    "each": 65.69,
+    "surplus": 27.78
+   },
+   "16": {
+    "each": 55.15,
+    "surplus": 26.47
+   }
+  }
+ },
+ "D2-A": {
+  "title": "Telescoping jack: 2\" in 2-1/2\" pipe, 1/2 in pin resting on the outer rim",
+  "tall": false,
+  "braced": 5301,
+  "free2": 1620,
+  "turn": 1982,
+  "weight": 28.2,
+  "height": 42.4,
+  "cost": {
+   "4": {
+    "each": 96.83,
+    "surplus": 42.47
+   },
+   "10": {
+    "each": 76.61,
+    "surplus": 37.22
+   },
+   "16": {
+    "each": 78.3,
+    "surplus": 35.9
+   }
+  }
+ },
+ "D2-B": {
+  "title": "Telescoping jack: 2-1/2\" in 3\" pipe, pinned through both pipes",
+  "tall": false,
+  "braced": 5301,
+  "free2": 1450,
+  "turn": 1982,
+  "weight": 36.2,
+  "height": 42.4,
+  "cost": {
+   "4": {
+    "each": 115.39,
+    "surplus": 48.92
+   },
+   "10": {
+    "each": 91.48,
+    "surplus": 43.67
+   },
+   "16": {
+    "each": 96.86,
+    "surplus": 42.36
+   }
+  }
+ },
+ "D3-A": {
+  "title": "Threaded-rod jack as first built: 3\" pipe, 1-1/4\"-7 rod, 4 x 1/4 plates",
+  "tall": false,
+  "braced": 2324,
+  "free2": 2320,
+  "turn": 3567,
+  "weight": 15.7,
+  "height": 23.0,
+  "cost": {
+   "4": {
+    "each": 90.51,
+    "surplus": 54.62
+   },
+   "10": {
+    "each": 60.69,
+    "surplus": 49.37
+   },
+   "16": {
+    "each": 63.31,
+    "surplus": 48.06
+   }
+  }
+ },
+ "D3-B": {
+  "title": "Threaded-rod jack with the wider base added: 6 x 3/8 base, 4 x 3/8 head plate",
+  "tall": false,
+  "braced": 8652,
+  "free2": 4630,
+  "turn": 3567,
+  "weight": 20.0,
+  "height": 22.4,
+  "cost": {
+   "4": {
+    "each": 119.97,
+    "surplus": 54.5
+   },
+   "10": {
+    "each": 71.88,
+    "surplus": 49.25
+   },
+   "16": {
+    "each": 70.5,
+    "surplus": 47.94
+   }
+  }
+ },
+ "D3-M": {
+  "title": "Mini threaded-rod jack: 3/4\" pipe, 3/4\"-10 rod",
+  "tall": false,
+  "braced": 826,
+  "free2": 830,
+  "turn": 1108,
+  "weight": 3.1,
+  "height": 13.8,
+  "cost": {
+   "4": {
+    "each": 32.83,
+    "surplus": 20.33
+   },
+   "10": {
+    "each": 18.22,
+    "surplus": 14.01
+   },
+   "16": {
+    "each": 16.99,
+    "surplus": 12.43
+   }
+  }
+ },
+ "D4": {
+  "title": "Light-duty site-built jack: 3/8\"-16 hanger bolt in a 4x4 post",
+  "tall": false,
+  "braced": 718,
+  "free2": 0,
+  "turn": 271,
+  "weight": 7.0,
+  "height": 5.9,
+  "cost": {
+   "4": {
+    "each": 16.99,
+    "surplus": 16.99
+   },
+   "10": {
+    "each": 11.26,
+    "surplus": 11.26
+   },
+   "16": {
+    "each": 9.78,
+    "surplus": 9.78
+   }
+  }
+ },
+ "D5": {
+  "title": "Commercial benchmark: 1-1/4\" Acme post jack on a 4x4 Southern Pine post (6 ft shore)",
+  "tall": false,
+  "braced": 6402,
+  "free2": 1020,
+  "turn": 3274,
+  "weight": 30.9,
+  "height": 71.8,
+  "cost": {
+   "4": {
+    "each": 79.08,
+    "surplus": 62.16
+   },
+   "10": {
+    "each": 60.88,
+    "surplus": 51.16
+   },
+   "16": {
+    "each": 58.79,
+    "surplus": 50.81
+   }
+  }
+ },
+ "M1": {
+  "title": "Proposed: guided Acme jack, 3\" pipe, 1-1/4\"-5 Acme, 6 x 1/2 base, swivel head",
+  "tall": false,
+  "braced": 10629,
+  "free2": 3560,
+  "turn": 3274,
+  "weight": 25.5,
+  "height": 19.8,
+  "cost": {
+   "4": {
+    "each": 212.63,
+    "surplus": 59.27
+   },
+   "10": {
+    "each": 99.9,
+    "surplus": 48.28
+   },
+   "16": {
+    "each": 87.07,
+    "surplus": 47.92
+   }
+  }
+ },
+ "M1-F": {
+  "title": "Proposed: as M1 but with a fixed (welded) 5 x 1/2 head plate",
+  "tall": false,
+  "braced": 10629,
+  "free2": 5450,
+  "turn": 3274,
+  "weight": 25.2,
+  "height": 19.8,
+  "cost": {
+   "4": {
+    "each": 197.67,
+    "surplus": 58.76
+   },
+   "10": {
+    "each": 93.71,
+    "surplus": 47.77
+   },
+   "16": {
+    "each": 83.08,
+    "surplus": 47.42
+   }
+  }
+ },
+ "M1-H": {
+  "title": "Proposed: as M1-F with a 4 x 8 x 3/4 head plate laid along the beam",
+  "tall": false,
+  "braced": 14933,
+  "free2": 5890,
+  "turn": 3274,
+  "weight": 28.5,
+  "height": 20.0,
+  "cost": {
+   "4": {
+    "each": 183.42,
+    "surplus": 61.33
+   },
+   "10": {
+    "each": 94.92,
+    "surplus": 50.34
+   },
+   "16": {
+    "each": 92.46,
+    "surplus": 49.98
+   }
+  }
+ },
+ "M2": {
+  "title": "Proposed retrofit of an existing D1 jack: add a 6 x 1/2 base and a welded 4 x 1/2 head plate, hold-only",
+  "tall": false,
+  "braced": 8652,
+  "free2": 3800,
+  "turn": 1982,
+  "weight": 15.0,
+  "height": 17.4,
+  "cost": {
+   "4": {
+    "each": 100.91,
+    "surplus": 29.51
+   },
+   "10": {
+    "each": 46.53,
+    "surplus": 24.26
+   },
+   "16": {
+    "each": 44.04,
+    "surplus": 22.94
+   }
+  }
+ },
+ "C1": {
+  "title": "Cost build: 2\" pipe, 1\"-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head",
+  "tall": false,
+  "braced": 8801,
+  "free2": 3600,
+  "turn": 6230,
+  "weight": 12.9,
+  "height": 18.9,
+  "cost": {
+   "4": {
+    "each": 71.54,
+    "surplus": 39.6
+   },
+   "10": {
+    "each": 48.31,
+    "surplus": 32.46
+   },
+   "16": {
+    "each": 42.86,
+    "surplus": 30.67
+   }
+  }
+ },
+ "S1": {
+  "title": "Strength build: 2\" pipe, 1-1/2\"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head",
+  "tall": false,
+  "braced": 15329,
+  "free2": 8430,
+  "turn": 9395,
+  "weight": 24.1,
+  "height": 19.5,
+  "cost": {
+   "4": {
+    "each": 134.42,
+    "surplus": 71.04
+   },
+   "10": {
+    "each": 90.48,
+    "surplus": 65.79
+   },
+   "16": {
+    "each": 91.08,
+    "surplus": 64.47
+   }
+  }
+ },
+ "TC": {
+  "title": "Tall cost build: 4x4 treated post on a 1\"-8 screw foot, 6 x 3/8 base, lagged cap",
+  "tall": true,
+  "braced": 2751,
+  "free2": 0,
+  "turn": 6230,
+  "weight": 46.9,
+  "height": 96.0,
+  "cost": {
+   "4": {
+    "each": 113.89,
+    "surplus": 65.62
+   },
+   "10": {
+    "each": 84.98,
+    "surplus": 60.37
+   },
+   "16": {
+    "each": 76.96,
+    "surplus": 59.05
+   }
+  }
+ },
+ "TS": {
+  "title": "Tall strength build: 2\" pipe telescoping in 2-1/2\" pipe, 5/8 pin, 1-1/4\"-5 Acme, 8 x 1/2 base",
+  "tall": true,
+  "braced": 7159,
+  "free2": 0,
+  "turn": 6548,
+  "weight": 70.7,
+  "height": 96.0,
+  "cost": {
+   "4": {
+    "each": 262.78,
+    "surplus": 103.6
+   },
+   "10": {
+    "each": 200.64,
+    "surplus": 96.43
+   },
+   "16": {
+    "each": 191.5,
+    "surplus": 94.64
+   }
+  }
+ }
+}

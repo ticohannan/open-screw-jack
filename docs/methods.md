@@ -156,3 +156,19 @@ or opened in PrePoMax or CalculiX CGX.
 
 The scripts are in Jupytext "percent" format: `jupytext --to ipynb analysis/*.py` turns each into a notebook
 (copies are in `notebooks/`).
+
+## Added for the McIlhenny house, cost and optimised builds
+
+- **Load take-down** (`osj/house.py`, `analysis/09_mcilhenny.py`): line loads on the eave beams and the spine from unit loads, pier reaction = line load x spacing.
+  Jack demands: 2 x the lifting reaction when braced (both neighbours unloaded), 1 x free-standing at 2 degrees, 1.5 x for turning the screw (the leading jack).
+- **Lag screws** (`osj/checks.py`): NDS reference withdrawal W = 1800 G^1.5 D^0.75 per inch of thread, and the NDS yield-limit equations for a lag through a steel side plate, wood loaded across the grain.
+  In the tip-over estimate a lag in tension is counted at twice its reference withdrawal value (mean ultimate is about 4.5 times), and the tip-over load is still divided by 2.5.
+- **Guide clearance**: a screw in a guide can tilt by clearance / guide length before the guide acts. That angle is subtracted from the lean the jack tolerates (`guide_slop`).
+  The M1 designs now carry 0.32 degree of it, which lowered their free-standing values by 2 to 4 %.
+- **Head length along the beam** (`head_len`): a plate bears over 0.8 x the screw diameter plus 4.4 plate thicknesses each way, or over its whole length if stiffened by saddle lugs.
+- **Tall designs** (`osj/tall.py`): a telescoping column is stepped (outer pipe, inner pipe, screw) in the beam eigen-solve, checked on the inner pipe, with the slip-joint slop added to the initial bow.
+- **Spreader boards and pads** (`osj/house.py`): a header board is a double cantilever from the jack head, checked in bending, shear and bearing at 1.25 load duration; a pad board spreads load along its grain until bending governs under the soil pressure.
+- **Cost** (`osj/cost.py`): whole sticks at listed cut lengths, first-fit packing of the cut list, for batches of 4, 10 and 16; a surplus-steel alternative by weight.
+- **Design search** (`analysis/10_optimize.py`): full grid, Layer-1 limit states and the closed-form rocking estimate; the picks are then run through the stack model with every other design.
+- **Ranking** (`analysis/11_cost_ranking.py`): scores and weights are stated in `docs/ranking.md`.
+

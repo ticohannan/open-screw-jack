@@ -94,7 +94,7 @@ Friction 0.15 is a greased thread and seat; 0.30 is dry or rusty.
 |---|---|---|---|
 | base_plate | A36 | 4 x 4 x 0.5 plate | 2.27 |
 | body_pipe | A53-B | 3" Sch 40 x 24 long | 15.17 |
-| inner_pipe | A53-B | 2-1/2" Sch 40 x 25 long, 9/16 holes at 6 in | 11.97 |
+| inner_pipe | A53-B | 2-1/2" Sch 40 x 25 long, 0.562 holes at 6 in | 11.97 |
 | pin | A307 | 0.5 in bolt x 6 long through both pipes | 0.31 |
 | cap_plate | A36 | 4 x 4 x 0.5 plate, 1.062 hole | 2.14 |
 | jacking_nut | steel | 1"-8 UNC hex nut, 0.88 tall | 0.29 |

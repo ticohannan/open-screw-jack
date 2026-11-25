@@ -12,6 +12,7 @@ from . import checks as ck
 from .data import (Pipe, Thread, STEEL, WOOD, CM_WET, ELECTRODE, E_STEEL, E_perp,
                    nut_af, nut_height, FC_PERP_MEAN_FACTOR)
 
+LAG_TIP_FACTOR = 2.0   # lag tension used in the tip-over estimate, as a multiple of the NDS reference withdrawal value
 P_WEAR = 1450.0   # psi, flank pressure limit for turning a steel screw in a steel nut under load:
                   # upper end of the 1100-1450 psi steel-on-steel range [INV-PS]; bronze nuts allow up to 2200 psi
 
@@ -32,6 +33,13 @@ class Jack:
     nut_len: float = None                 # engaged thread length (default: nut height)
     top: tuple = ("plate", 4.0, 0.25)     # ("plate"|"nut"|"swivel", size, thickness)
     guide_len: float = 0.0                # close-fit guide sleeve below the cap (0 = none)
+    guide_pipe: Pipe = None               # pipe the guide sleeve is cut from (default 1-1/4 in Sch 80)
+    guide_slop: float = 0.0               # free tilt of the screw in its guide, rad (diametral clearance / guide length)
+    head_len: float = None                # head plate length along the beam (default: square)
+    head_stiff: bool = False              # head plate stiffened along the beam (saddle lugs): full length bears
+    lag: dict = None                      # lag-screw holes: dict(D, pen, base_n, base_edge, head_n)
+    guide_plate: tuple = None             # (size, thickness) of a drilled guide plate inside the pipe instead of a sleeve
+    lugs: tuple = None                    # saddle lugs on the head: (height, thickness, clear gap between them)
     weld: tuple = (0.1875, "E6011")
     hole_clear: float = 0.0625
     tele: dict = None                     # telescoping body
@@ -100,7 +108,31 @@ def top_footprint(j: Jack, fp):
         bb, dd = j.post["b"], j.post["d"]
         return bb, dd
     be = eff_plate(b, t, attach, fp)
+    if j.head_len:                               # (width across the beam, length along it)
+        return be, (j.head_len if j.head_stiff else eff_plate(j.head_len, t, attach, fp))
     return be, be
+
+
+def lag_moments(j: Jack, site: Site, P, crush="mean"):
+    """Extra hinge moment (base, head), in-lb, that lag screws through the plate holes add to a rocking
+    interface.  Each lag in tension is taken at LAG_TIP_FACTOR x the NDS reference withdrawal value
+    (mean ultimate is about 4.5 x, [WH-LAG]); the tip-over load is still divided by 2.5 afterwards."""
+    if not j.lag:
+        return 0.0, 0.0
+    g = j.lag
+    W = LAG_TIP_FACTOR * ck.lag_withdrawal(g["D"], g["pen"], wet=site.wet)
+    f = FC_PERP_MEAN_FACTOR if crush == "mean" else 1.0
+    Mb = Mh = 0.0
+    if site.base_on_wood and g.get("base_n"):
+        b = j.base[0]
+        a = P / (site.fc_perp("SP No.2 2x4/4x4") * f * b)
+        Mb = (g["base_n"] / 2) * W * max(b - g["base_edge"] - a / 2, 0.0)      # the far row pulls, the near row is ignored
+    head = site.header or site.beam
+    if g.get("head_n") and head["w"] >= 3.0:                                   # lags on the centre line of a 4x member
+        d = j.head_len or j.top[1]
+        a = P / (site.fc_perp(head["grade"]) * f * d)
+        Mh = g["head_n"] * W * max(min(head["w"], j.top[1]) / 2 - a / 2, 0.0)
+    return Mb, Mh
 
 
 def base_footprint(j: Jack, fp):
@@ -280,7 +312,7 @@ def layout(j: Jack, site: Site = None, crush="mean"):
     return L
 
 
-def sway_tip_angle(j: Jack, site: Site, P, crush="mean"):
+def sway_tip_angle(j: Jack, site: Site, P, crush="mean", lagged=False):
     """Rigid-plastic rocking estimate of the lean (deg) at which a stack that is free to
     sway at the top (head stays level) loses equilibrium under vertical load P.
     Hinges can form at any no-tension interface; each hinge moment is capped by the
@@ -302,6 +334,13 @@ def sway_tip_angle(j: Jack, site: Site, P, crush="mean"):
             if it["name"] == "screw":
                 zs0, zs1 = z, z + it["L"]
             z += it["L"]
+    if lagged:
+        Mb, Mh = lag_moments(j, site, P, crush)
+        for h in hinges:
+            if h[2].startswith("base plate/"):
+                h[1] += Mb
+            elif h[2].startswith("head/"):
+                h[1] += Mh
     for h in hinges:                    # an interface right next to the screw cannot deliver more than Mpc
         if zs0 is not None and (abs(h[0] - zs0) < 0.8 or abs(h[0] - zs1) < 0.8):
             h[1] = min(h[1], Mpc)
@@ -321,7 +360,7 @@ def sway_tip_angle(j: Jack, site: Site, P, crush="mean"):
             if delta < best[0]:
                 best = (delta, f"{hinges[a][2]} + {hinges[b][2]}")
     # slop at a telescoping joint tilts everything above it: that head offset is lean already used up
-    used = kink * (Htot - z_kink)
+    used = kink * (Htot - z_kink) + j.guide_slop * (Htot - (zs0 or 0.0))
     return max(math.degrees(math.atan((best[0] - used) / Htot)), 0.0), best[1]
 
 
@@ -330,15 +369,16 @@ UNC_3_8 = Thread(0.375, 16); UNC_3_4 = Thread(0.75, 10); UNC_1 = Thread(1.0, 8)
 UNC_1_1_4 = Thread(1.25, 7); ACME_1 = Thread(1.0, 5, "ACME"); ACME_1_1_4 = Thread(1.25, 5, "ACME")
 ACME_1_1_2 = Thread(1.5, 4, "ACME")
 P2, P25, P3, P075 = Pipe("2"), Pipe("2-1/2"), Pipe("3"), Pipe("3/4")
+LAG38 = dict(D=0.375, pen=2.5, base_n=4, base_edge=0.75, head_n=2)     # 3/8 x 4 lags, 7/16 holes
 
 VARIANTS = [
     Jack("D1-A", 'Welded pipe jack, minimum build: 2" pipe, 3 x 1/4 plates, 1"-8 bolt',
          "Mother Earth News", body=P2, body_len=12, base=(3, .25), cap=(3, .25), screw=UNC_1, ext=4.0,
          top=("plate", 3, .25), assumed=["1\"-8 UNC taken for the article's '10 threads per inch'",
-                                        "A307 hex bolt", "12 in pipe", "3/16 fillet, E6011"]),
+                                        "A307 hex bolt, threaded its full length (a tap bolt): a standard 6 in bolt has only about 2-1/4 in of thread", "12 in pipe", "3/16 fillet, E6011"]),
     Jack("D1-B", 'Welded pipe jack, heavy build: 2" pipe, 4 x 1/2 plates, 1"-8 bolt',
          "Mother Earth News", body=P2, body_len=12, base=(4, .5), cap=(4, .5), screw=UNC_1, ext=4.0,
-         top=("plate", 4, .5), assumed=["1\"-8 UNC", "A307 hex bolt", "12 in pipe"]),
+         top=("plate", 4, .5), assumed=["1\"-8 UNC", "A307 hex bolt, threaded its full length (a tap bolt): a standard 6 in bolt has only about 2-1/4 in of thread", "12 in pipe"]),
     Jack("D1-C", 'Welded pipe jack, heavy build, second nut as the head (no top plate)',
          "Mother Earth News", body=P2, body_len=12, base=(4, .5), cap=(4, .5), screw=UNC_1, ext=4.0,
          top=("nut", 1.5, 0.875), assumed=["1\"-8 UNC", "A307 hex bolt"]),
@@ -380,20 +420,93 @@ VARIANTS = [
     Jack("M1", 'Proposed: guided Acme jack, 3" pipe, 1-1/4"-5 Acme, 6 x 1/2 base, swivel head',
          "this study", body=P3, body_len=12, base=(6, .5), cap=(4.5, .5), screw=ACME_1_1_4,
          screw_mat="ACME-LC", ext=5.0, nut_heavy=True, nut_len=1.25, top=("swivel", 5, .5),
-         guide_len=5.0, weld=(0.1875, "E7018"),
+         guide_len=5.0, guide_slop=0.028 / 5.0, weld=(0.1875, "E7018"),
          notes='guide sleeve = 5 in of 1-1/4" Sch 80 pipe (ID 1.278) welded under the cap plate'),
     Jack("M1-F", 'Proposed: as M1 but with a fixed (welded) 5 x 1/2 head plate',
          "this study", body=P3, body_len=12, base=(6, .5), cap=(4.5, .5), screw=ACME_1_1_4,
          screw_mat="ACME-LC", ext=5.0, nut_heavy=True, nut_len=1.25, top=("plate", 5, .5),
-         guide_len=5.0, weld=(0.1875, "E7018")),
+         guide_len=5.0, guide_slop=0.028 / 5.0, weld=(0.1875, "E7018")),
     Jack("M1-H", 'Proposed: as M1-F with a 4 x 8 x 3/4 head plate laid along the beam',
          "this study", body=P3, body_len=12, base=(6, .5), cap=(4.5, .5), screw=ACME_1_1_4,
          screw_mat="ACME-LC", ext=5.0, nut_heavy=True, nut_len=1.25, top=("plate", 8, .75),
-         guide_len=5.0, weld=(0.1875, "E7018"),
+         guide_len=5.0, guide_slop=0.028 / 5.0, weld=(0.1875, "E7018"),
          notes="head plate 4 in across the beam, 8 in along it; the beam's 3.5 in width limits the bearing width"),
     Jack("M2", 'Proposed retrofit of an existing D1 jack: add a 6 x 1/2 base and a welded 4 x 1/2 head plate, hold-only',
          "this study", body=P2, body_len=12, base=(6, .5), cap=(4, .5), screw=UNC_1, ext=3.0,
          top=("plate", 4, .5), guide_len=0.0, weld=(0.1875, "E7018"),
          notes="hold-only screw: lift with a bottle jack, then run the nut up; keep 3 in or less of screw exposed"),
 ]
+
+# ---- optimised builds (docs/optimization.md explains how each was chosen) ----
+VARIANTS += [
+    Jack("C1", 'Cost build: 2" pipe, 1"-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head',
+         "this study (design search)", body=P2, body_len=12, base=(4, .375), cap=(4, .375), screw=UNC_1, screw_mat="LCROD",
+         ext=3.0, nut_len=2.75, top=("plate", 4, .375), head_len=6.0, weld=(0.1875, "E7018"),
+         lag=dict(D=0.375, pen=2.5, base_n=0, base_edge=0.75, head_n=2),
+         assumed=["1 in-8 coupling nut 2-3/4 in long, 1-1/2 in across flats: check the one you buy",
+                  "low-carbon all-thread at 36 ksi yield"],
+         notes="every plate comes off one 3/8 x 4 flat bar; the coupling nut is what lets the screw be turned under load"),
+    Jack("S1", 'Strength build: 2" pipe, 1-1/2"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head',
+         "this study (design search)", body=P2, body_len=12, base=(6, .375), cap=(4, .375), screw=ACME_1_1_2, screw_mat="ACME-LC",
+         ext=3.0, nut_heavy=True, nut_len=3.0, top=("plate", 4, .75), head_len=8.0, weld=(0.1875, "E7018"), lag=LAG38,
+         assumed=["1-1/2 in-4 Acme rod and heavy hex nuts priced by estimate", "mild-steel screw strength (36 ksi)"],
+         notes="the 2-3/8 in nut sits directly over the pipe wall, so the cap plate is not in bending; "
+               "stop collar = a 1/4 in slice of 1-1/2 in pipe welded on the bottom of the screw"),
+]
 BY_KEY = {v.key: v for v in VARIANTS}
+
+
+
+def tall_jack(key, H_ft=8.0):
+    """Tall designs at an overall height H_ft (7 to 9 ft).
+    TC: cost build, a treated 4x4 post on a 1 in-8 screw foot.  TS: strength build, 2 in pipe telescoping
+    in 2-1/2 in pipe with a 1-1/4 in Acme screw at the top."""
+    H = H_ft * 12.0
+    if key == "TC":
+        j = Jack("TC", 'Tall cost build: 4x4 treated post on a 1"-8 screw foot, 6 x 3/8 base, lagged cap', "this study",
+                 screw=UNC_1, screw_mat="LCROD", ext=3.25, nut_len=2.75, base=(6, .375), top=("plate", 3.5, .375),
+                 post=dict(b=3.5, d=3.5, length=60.0, grade="SP No.2 2x4/4x4"), lag=LAG38,
+                 assumed=["No.2 Southern Pine 4x4, pressure treated (wet-service values used)", "1 in-8 coupling nut 2-3/4 in long"])
+        j.post["length"] = H - (j.height - 60.0)
+        return j
+    if key == "TS":
+        j = Jack("TS", 'Tall strength build: 2" pipe telescoping in 2-1/2" pipe, 5/8 pin, 1-1/4"-5 Acme, 8 x 1/2 base', "this study",
+                 body=P25, body_len=60.0, base=(8, .5), cap=(4, .5), screw=ACME_1_1_4, screw_mat="ACME-LC", ext=4.0,
+                 nut_heavy=True, nut_len=2.5, top=("plate", 4, .5), head_len=8.0, guide_len=5.0, guide_slop=0.028 / 5.0,
+                 weld=(0.1875, "E7018"), lag=LAG38,
+                 tele=dict(inner=P2, ext=24.0, lap=18.0, pin_d=0.625, pin_grade="A307", through_outer=True, inner_len=58.0, pitch=3.0),
+                 assumed=["5/8 in A307 bolt as the pin", "inner pipe 58 in long, cross holes every 3 in"])
+        j.tele["ext"] = H - (j.height - 24.0)
+        j.tele["lap"] = j.tele["inner_len"] - j.tele["ext"]
+        if j.tele["lap"] < 12.0:
+            raise ValueError("TS: less than 12 in of overlap at this height")
+        return j
+    raise KeyError(key)
+
+
+TALL_KEYS = ("TC", "TS")
+TALL_VARIANTS = [tall_jack(k, 8.0) for k in TALL_KEYS]
+BY_KEY.update({v.key: v for v in TALL_VARIANTS})
+
+SITES = {
+    "4x beam":            Site(name="4x beam (3.5 in wide)"),
+    "2x on edge":         Site(name="2x joist or rafter on edge (1.5 in wide)",
+                               beam=dict(w=1.5, d=99.0, t=7.25, grade="SP No.2 2x6/4x6")),
+    "doubled 2x on edge": Site(name="doubled 2x on edge (3 in wide)",
+                               beam=dict(w=3.0, d=99.0, t=7.25, grade="SP No.2 2x6/4x6")),
+    "2x4 plate flat":     Site(name="2x4 wall plate, flat (3.5 in wide)",
+                               beam=dict(w=3.5, d=99.0, t=1.5, grade="SP No.2 2x4/4x4")),
+}
+
+
+def freestanding_allowable(j: Jack, site: Site, lean_deg, lagged=False, sf=2.5):
+    """Closed-form free-standing allowable at a given lean: the load at which the rocking estimate
+    tips at that lean, divided by sf, capped by the plumb allowable."""
+    cap = governing(evaluate(j, site))["allowable"]
+    lo, hi = 50.0, 60000.0
+    if sway_tip_angle(j, site, lo, lagged=lagged)[0] < lean_deg:
+        return 0.0
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if sway_tip_angle(j, site, mid, lagged=lagged)[0] >= lean_deg else (lo, mid)
+    return min(cap, lo / sf)

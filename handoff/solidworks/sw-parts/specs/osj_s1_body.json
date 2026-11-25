@@ -1,0 +1,135 @@
+{
+ "name": "osj_s1_body",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "pipe_od": 60.325,
+  "pipe_id": 52.502,
+  "pipe_len": 304.8,
+  "base_w": 152.4,
+  "base_t": 9.525,
+  "lag_d": 11.112,
+  "lag_x": 57.15,
+  "cap_w": 101.6,
+  "cap_t": 9.525,
+  "cap_hole": 39.688,
+  "pad_d": 60.325,
+  "pad_h": 0.5
+ },
+ "features": [
+  {
+   "id": "base",
+   "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "base_w",
+     "h": "base_w"
+    }
+   },
+   "depth": "base_t"
+  },
+  {
+   "id": "lag_holes",
+   "op": "cut",
+   "plane": {
+    "z": "base_t"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "lag_d",
+      "cx": "-lag_x",
+      "cy": "-lag_x"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "2*lag_x",
+       "dy": "2*lag_x"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "pipe_od"
+     }
+    },
+    {
+     "circle": {
+      "d": "pipe_id"
+     }
+    }
+   ],
+   "depth": "pipe_len"
+  },
+  {
+   "id": "cap",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + pipe_len"
+   },
+   "profile": [
+    {
+     "rect": {
+      "w": "cap_w",
+      "h": "cap_w"
+     }
+    },
+    {
+     "circle": {
+      "d": "cap_hole"
+     }
+    }
+   ],
+   "depth": "cap_t"
+  },
+  {
+   "id": "nut_pad",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + pipe_len + cap_t"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "pad_d"
+     }
+    },
+    {
+     "circle": {
+      "d": "cap_hole"
+     }
+    }
+   ],
+   "depth": "pad_h"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

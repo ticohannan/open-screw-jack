@@ -1,0 +1,59 @@
+{
+ "name": "osj_tc_post",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "post_b": 88.9,
+  "post_d": 88.9,
+  "post_len": 2266.95,
+  "bore_d": 28.575,
+  "bore_depth": 228.6
+ },
+ "features": [
+  {
+   "id": "post",
+   "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "post_b",
+     "h": "post_d"
+    }
+   },
+   "depth": "post_len"
+  },
+  {
+   "id": "bore",
+   "op": "cut",
+   "plane": {
+    "z": 0
+   },
+   "extent": "blind",
+   "depth": "bore_depth",
+   "dir": "+z",
+   "profile": [
+    {
+     "circle": {
+      "d": "bore_d"
+     }
+    }
+   ]
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "Pine"
+ }
+}

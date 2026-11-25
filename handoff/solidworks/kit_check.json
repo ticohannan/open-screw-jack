@@ -1,0 +1,1031 @@
+{
+ "kit_version": "0.17.3",
+ "parts": {
+  "osj_c1_body": {
+   "ok": true,
+   "volume_mm3": 402776.4439,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    324.35
+   ],
+   "steps": {
+    "base": 98322.384,
+    "pipe": 309618.3545,
+    "cap": 402492.4,
+    "nut_pad": 402776.4439
+   },
+   "notes": []
+  },
+  "osj_c1_fused": {
+   "ok": true,
+   "volume_mm3": 622801.6055,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    479.425
+   ],
+   "steps": {
+    "base": 98322.384,
+    "pipe": 309618.3545,
+    "cap": 407940.7385,
+    "nut": 487576.1527,
+    "screw": 515253.4543,
+    "stub": 524479.2215,
+    "head": 622801.6055
+   },
+   "notes": []
+  },
+  "osj_c1_nut": {
+   "ok": true,
+   "volume_mm3": 51857.5198,
+   "bbox_mm": [
+    -21.997,
+    -19.05,
+    0.0,
+    21.997,
+    19.05,
+    69.85
+   ],
+   "steps": {
+    "hex": 51857.5198
+   },
+   "notes": []
+  },
+  "osj_c1_screw": {
+   "ok": true,
+   "volume_mm3": 279970.6269,
+   "bbox_mm": [
+    -50.8,
+    -76.2,
+    0.0,
+    50.8,
+    76.2,
+    266.7
+   ],
+   "steps": {
+    "collar": 7239.5831,
+    "rod": 134334.4866,
+    "thr": 134334.4866,
+    "head": 281818.0626,
+    "head_lag_holes": 279970.6269
+   },
+   "notes": []
+  },
+  "osj_d1b_fused": {
+   "ok": true,
+   "volume_mm3": 676052.8834,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    466.725
+   ],
+   "steps": {
+    "base": 131096.512,
+    "pipe": 342392.4825,
+    "cap": 473488.9945,
+    "nut": 498827.5354,
+    "screw": 535730.6042,
+    "stub": 544956.3714,
+    "head": 676052.8834
+   },
+   "notes": []
+  },
+  "osj_d1d_fused": {
+   "ok": true,
+   "volume_mm3": 1098644.8244,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    1076.325
+   ],
+   "steps": {
+    "base": 131096.512,
+    "pipe": 764984.4235,
+    "cap": 896080.9355,
+    "nut": 921419.4764,
+    "screw": 958322.5452,
+    "stub": 967548.3124,
+    "head": 1098644.8244
+   },
+   "notes": []
+  },
+  "osj_d3b_fused": {
+   "ok": true,
+   "volume_mm3": 1054237.6571,
+   "bbox_mm": [
+    -76.2,
+    -76.2,
+    0.0,
+    76.2,
+    76.2,
+    568.325
+   ],
+   "steps": {
+    "base": 221225.364,
+    "pipe": 659449.7723,
+    "cap": 757772.1563,
+    "nut": 822124.0061,
+    "screw": 941049.5768,
+    "stub": 955915.2731,
+    "head": 1054237.6571
+   },
+   "notes": []
+  },
+  "osj_m1f_body": {
+   "ok": true,
+   "volume_mm3": 960826.6967,
+   "bbox_mm": [
+    -76.2,
+    -76.2,
+    0.0,
+    76.2,
+    76.2,
+    330.7
+   ],
+   "steps": {
+    "base": 294967.152,
+    "pipe": 733191.5603,
+    "cap": 888025.3042,
+    "guide": 960249.71,
+    "nut_pad": 960826.6967
+   },
+   "notes": []
+  },
+  "osj_m1f_fused": {
+   "ok": true,
+   "volume_mm3": 1253438.2305,
+   "bbox_mm": [
+    -76.2,
+    -76.2,
+    0.0,
+    76.2,
+    76.2,
+    501.65
+   ],
+   "steps": {
+    "base": 294967.152,
+    "pipe": 733191.5603,
+    "cap": 899110.5833,
+    "nut": 963462.4331,
+    "screw": 1034410.3476,
+    "stub": 1048599.9305,
+    "head": 1253438.2305
+   },
+   "notes": []
+  },
+  "osj_m1f_nut": {
+   "ok": true,
+   "volume_mm3": 45502.9376,
+   "bbox_mm": [
+    -29.3294,
+    -25.4,
+    0.0,
+    29.3294,
+    25.4,
+    31.75
+   ],
+   "steps": {
+    "hex": 45502.9376
+   },
+   "notes": []
+  },
+  "osj_m1f_screw": {
+   "ok": true,
+   "volume_mm3": 466066.5905,
+   "bbox_mm": [
+    -63.5,
+    -63.5,
+    0.0,
+    63.5,
+    63.5,
+    336.55
+   ],
+   "steps": {
+    "collar": 9853.877,
+    "rod": 261228.2905,
+    "head": 466066.5905
+   },
+   "notes": []
+  },
+  "osj_s1_body": {
+   "ok": true,
+   "volume_mm3": 516175.8931,
+   "bbox_mm": [
+    -76.2,
+    -76.2,
+    0.0,
+    76.2,
+    76.2,
+    324.35
+   ],
+   "steps": {
+    "base": 221225.364,
+    "lag_holes": 217530.4926,
+    "pipe": 428826.4631,
+    "cap": 515365.3746,
+    "nut_pad": 516175.8931
+   },
+   "notes": []
+  },
+  "osj_s1_fused": {
+   "ok": true,
+   "volume_mm3": 1025719.0906,
+   "bbox_mm": [
+    -76.2,
+    -76.2,
+    0.0,
+    76.2,
+    76.2,
+    495.3
+   ],
+   "steps": {
+    "base": 221225.364,
+    "pipe": 432521.3345,
+    "cap": 530843.7185,
+    "nut": 748634.5103,
+    "screw": 808964.3695,
+    "stub": 829074.3226,
+    "head": 1025719.0906
+   },
+   "notes": []
+  },
+  "osj_s1_nut": {
+   "ok": true,
+   "volume_mm3": 152359.2487,
+   "bbox_mm": [
+    -34.8287,
+    -30.1625,
+    0.0,
+    34.8287,
+    30.1625,
+    76.2
+   ],
+   "steps": {
+    "hex": 152359.2487
+   },
+   "notes": []
+  },
+  "osj_s1_screw": {
+   "ok": true,
+   "volume_mm3": 694622.1729,
+   "bbox_mm": [
+    -50.8,
+    -101.6,
+    0.0,
+    50.8,
+    101.6,
+    282.575
+   ],
+   "steps": {
+    "collar": 11824.3924,
+    "rod": 305027.5083,
+    "head": 698317.0443,
+    "head_lag_holes": 694622.1729
+   },
+   "notes": []
+  },
+  "osj_tc_cap": {
+   "ok": true,
+   "volume_mm3": 442569.74,
+   "bbox_mm": [
+    -51.181,
+    -101.6,
+    0.0,
+    51.181,
+    101.6,
+    111.125
+   ],
+   "steps": {
+    "box": 247772.4077,
+    "plate": 444417.1757,
+    "lag_holes": 442569.74
+   },
+   "notes": []
+  },
+  "osj_tc_foot": {
+   "ok": true,
+   "volume_mm3": 371974.9323,
+   "bbox_mm": [
+    -76.2,
+    -76.2,
+    0.0,
+    76.2,
+    76.2,
+    314.325
+   ],
+   "steps": {
+    "base": 221225.364,
+    "lag_holes": 217530.4926,
+    "rod": 371974.9323,
+    "thr": 371974.9323
+   },
+   "notes": []
+  },
+  "osj_tc_nut": {
+   "ok": true,
+   "volume_mm3": 51857.5198,
+   "bbox_mm": [
+    -21.997,
+    -19.05,
+    0.0,
+    21.997,
+    19.05,
+    69.85
+   ],
+   "steps": {
+    "hex": 51857.5198
+   },
+   "notes": []
+  },
+  "osj_tc_post": {
+   "ok": true,
+   "volume_mm3": 17769580.3516,
+   "bbox_mm": [
+    -44.45,
+    -44.45,
+    0.0,
+    44.45,
+    44.45,
+    2266.95
+   ],
+   "steps": {
+    "post": 17916181.9095,
+    "bore": 17769580.3516
+   },
+   "notes": []
+  },
+  "osj_tc_socket": {
+   "ok": true,
+   "volume_mm3": 489989.4805,
+   "bbox_mm": [
+    -57.15,
+    -57.15,
+    0.0,
+    57.15,
+    57.15,
+    161.925
+   ],
+   "steps": {
+    "plate": 118330.869,
+    "box": 489989.4805
+   },
+   "notes": []
+  },
+  "osj_ts_inner": {
+   "ok": true,
+   "volume_mm3": 1175639.6794,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    -0.0,
+    50.8,
+    50.8,
+    1486.4
+   ],
+   "steps": {
+    "pipe": 1021263.8574,
+    "cap": 1141275.0903,
+    "guide": 1213499.4961,
+    "nut_pad": 1214076.4828,
+    "pin_holes": 1175639.6794
+   },
+   "notes": []
+  },
+  "osj_ts_nut": {
+   "ok": true,
+   "volume_mm3": 91005.8752,
+   "bbox_mm": [
+    -29.3294,
+    -25.4,
+    0.0,
+    29.3294,
+    25.4,
+    63.5
+   ],
+   "steps": {
+    "hex": 91005.8752
+   },
+   "notes": []
+  },
+  "osj_ts_outer": {
+   "ok": true,
+   "volume_mm3": 2192370.9047,
+   "bbox_mm": [
+    -101.6,
+    -101.6,
+    0.0,
+    101.6,
+    101.6,
+    1536.7
+   ],
+   "steps": {
+    "base": 524386.048,
+    "lag_holes": 519459.5529,
+    "pipe": 2194862.2051,
+    "pin_holes": 2192370.9047
+   },
+   "notes": []
+  },
+  "osj_ts_screw": {
+   "ok": true,
+   "volume_mm3": 525985.5552,
+   "bbox_mm": [
+    -50.8,
+    -101.6,
+    0.0,
+    50.8,
+    101.6,
+    342.9
+   ],
+   "steps": {
+    "collar": 9853.877,
+    "rod": 266255.7787,
+    "head": 528448.8027,
+    "head_lag_holes": 525985.5552
+   },
+   "notes": []
+  },
+  "osj_v1_pipe": {
+   "ok": true,
+   "volume_mm3": 633887.9115,
+   "bbox_mm": [
+    -30.1625,
+    -30.1625,
+    0.0,
+    30.1625,
+    30.1625,
+    914.4
+   ],
+   "steps": {
+    "pipe": 633887.9115
+   },
+   "notes": []
+  }
+ },
+ "assemblies": {
+  "osj_c1_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Extended": {
+      "params": {
+       "SEAT": 324.35,
+       "NUT_H": 69.85,
+       "ROD": 257.175,
+       "EXT": 76.2
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        324.35
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        213.225
+       ]
+      },
+      "volumes": {
+       "body": 402776.444,
+       "nut": 51857.52,
+       "screw": 279970.627
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Retracted": {
+      "params": {
+       "SEAT": 324.35,
+       "NUT_H": 69.85,
+       "ROD": 257.175,
+       "EXT": 12.7
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        324.35
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        149.725
+       ]
+      },
+      "volumes": {
+       "body": 402776.444,
+       "nut": 51857.52,
+       "screw": 279970.627
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "osj_m1f_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Extended": {
+      "params": {
+       "SEAT": 330.7,
+       "NUT_H": 31.75,
+       "ROD": 323.85,
+       "EXT": 127.0
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        330.7
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        165.6
+       ]
+      },
+      "volumes": {
+       "body": 960826.697,
+       "nut": 45502.938,
+       "screw": 466066.59
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Retracted": {
+      "params": {
+       "SEAT": 330.7,
+       "NUT_H": 31.75,
+       "ROD": 323.85,
+       "EXT": 12.7
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        330.7
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        51.3
+       ]
+      },
+      "volumes": {
+       "body": 960826.697,
+       "nut": 45502.938,
+       "screw": 466066.59
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "osj_s1_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Extended": {
+      "params": {
+       "SEAT": 324.35,
+       "NUT_H": 76.2,
+       "ROD": 263.525,
+       "EXT": 76.2
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        324.35
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        213.225
+       ]
+      },
+      "volumes": {
+       "body": 516175.893,
+       "nut": 152359.249,
+       "screw": 694622.173
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Retracted": {
+      "params": {
+       "SEAT": 324.35,
+       "NUT_H": 76.2,
+       "ROD": 263.525,
+       "EXT": 12.7
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        324.35
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        149.725
+       ]
+      },
+      "volumes": {
+       "body": 516175.893,
+       "nut": 152359.249,
+       "screw": 694622.173
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "osj_tc_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Extended": {
+      "params": {
+       "BASE_T": 9.525,
+       "EXT": 82.55,
+       "NUT_H": 69.85,
+       "SOCK_T": 9.525,
+       "POST": 2266.95,
+       "CAP_BOX": 101.6
+      },
+      "offsets": {
+       "foot": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        92.075
+       ],
+       "socket": [
+        0.0,
+        0.0,
+        161.925
+       ],
+       "post": [
+        0.0,
+        0.0,
+        171.45
+       ],
+       "cap": [
+        0.0,
+        0.0,
+        2336.8
+       ]
+      },
+      "volumes": {
+       "foot": 371974.932,
+       "nut": 51857.52,
+       "socket": 489989.481,
+       "post": 17769580.352,
+       "cap": 442569.74
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Retracted": {
+      "params": {
+       "BASE_T": 9.525,
+       "EXT": 12.7,
+       "NUT_H": 69.85,
+       "SOCK_T": 9.525,
+       "POST": 2266.95,
+       "CAP_BOX": 101.6
+      },
+      "offsets": {
+       "foot": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        22.225
+       ],
+       "socket": [
+        0.0,
+        0.0,
+        92.075
+       ],
+       "post": [
+        0.0,
+        0.0,
+        101.6
+       ],
+       "cap": [
+        0.0,
+        0.0,
+        2266.95
+       ]
+      },
+      "volumes": {
+       "foot": 371974.932,
+       "nut": 51857.52,
+       "socket": 489989.481,
+       "post": 17769580.352,
+       "cap": 442569.74
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "osj_ts_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Low": {
+      "params": {
+       "PIN_Z": 1485.9,
+       "HOLE0": 25.4,
+       "PITCH": 76.2,
+       "N": 12.0,
+       "INNER": 1473.2,
+       "CAP_T": 12.7,
+       "PAD": 0.5,
+       "NUT_H": 63.5,
+       "ROD": 330.2,
+       "EXT": 12.7
+      },
+      "offsets": {
+       "outer": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "inner": [
+        0.0,
+        0.0,
+        546.1
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        2032.5
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        1778.5
+       ]
+      },
+      "volumes": {
+       "outer": 2192370.905,
+       "inner": 1175639.679,
+       "nut": 91005.875,
+       "screw": 525985.555
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Mid": {
+      "params": {
+       "PIN_Z": 1485.9,
+       "HOLE0": 25.4,
+       "PITCH": 76.2,
+       "N": 8.0,
+       "INNER": 1473.2,
+       "CAP_T": 12.7,
+       "PAD": 0.5,
+       "NUT_H": 63.5,
+       "ROD": 330.2,
+       "EXT": 50.8
+      },
+      "offsets": {
+       "outer": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "inner": [
+        0.0,
+        0.0,
+        850.9
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        2337.3
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        2121.4
+       ]
+      },
+      "volumes": {
+       "outer": 2192370.905,
+       "inner": 1175639.679,
+       "nut": 91005.875,
+       "screw": 525985.555
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "High": {
+      "params": {
+       "PIN_Z": 1485.9,
+       "HOLE0": 25.4,
+       "PITCH": 76.2,
+       "N": 4.0,
+       "INNER": 1473.2,
+       "CAP_T": 12.7,
+       "PAD": 0.5,
+       "NUT_H": 63.5,
+       "ROD": 330.2,
+       "EXT": 101.6
+      },
+      "offsets": {
+       "outer": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "inner": [
+        0.0,
+        0.0,
+        1155.7
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        2642.1
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        2477.0
+       ]
+      },
+      "volumes": {
+       "outer": 2192370.905,
+       "inner": 1175639.679,
+       "nut": 91005.875,
+       "screw": 525985.555
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  }
+ },
+ "studies": {
+  "osj_c1_cap_plate": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'seat'}"
+   ]
+  },
+  "osj_c1_fused_buckling": {
+   "ok": true,
+   "studies": [
+    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  },
+  "osj_d1b_fused_buckling": {
+   "ok": true,
+   "studies": [
+    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  },
+  "osj_d1d_fused_buckling": {
+   "ok": true,
+   "studies": [
+    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  },
+  "osj_d3b_fused_buckling": {
+   "ok": true,
+   "studies": [
+    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  },
+  "osj_m1f_fused_buckling": {
+   "ok": true,
+   "studies": [
+    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  },
+  "osj_s1_fused_buckling": {
+   "ok": true,
+   "studies": [
+    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  },
+  "osj_v1_pipe_cantilever": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'side'}",
+    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  }
+ }
+}

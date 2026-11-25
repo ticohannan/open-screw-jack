@@ -1,0 +1,128 @@
+{
+ "name": "osj_v1_pipe_cantilever",
+ "brief": {
+  "purpose": "explore",
+  "question": "Benchmark from open-screw-jack: does a 36 in length of 2 in Schedule 40 pipe, fixed at the base, deflect and buckle as the closed forms say?",
+  "requested_by": "ticohannan",
+  "request": "requests/osj_v1_pipe_cantilever.md"
+ },
+ "part": {
+  "spec": "../../specs/osj_v1_pipe.json"
+ },
+ "material": {
+  "custom": {
+   "e_mpa": 199948,
+   "nu": 0.3,
+   "rho_kg_m3": 7850,
+   "yield_mpa": 248.2,
+   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi)"
+  },
+  "allowables": {
+   "yield_mpa": 248.2,
+   "source": "ASTM A36 minimum yield, as used in open-screw-jack"
+  }
+ },
+ "regions": {
+  "bottom": {
+   "normal": "-z",
+   "at": "zmin"
+  },
+  "top": {
+   "normal": "+z",
+   "at": "zmax"
+  }
+ },
+ "load_cases": {
+  "side": {
+   "fixtures": [
+    {
+     "type": "fixed",
+     "on": "bottom",
+     "note": "base fixed"
+    }
+   ],
+   "loads": [
+    {
+     "type": "force",
+     "on": "top",
+     "n": 444.82,
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "note": "100 lbf sideways on the top face"
+    }
+   ]
+  },
+  "axial": {
+   "fixtures": [
+    {
+     "type": "fixed",
+     "on": "bottom",
+     "note": "base fixed"
+    }
+   ],
+   "loads": [
+    {
+     "type": "force",
+     "on": "top",
+     "n": 4448.2,
+     "dir": [
+      0,
+      0,
+      -1
+     ],
+     "note": "1,000 lbf down on the top face"
+    }
+   ]
+  }
+ },
+ "mesh": {
+  "start_mm": 6,
+  "refine_ratio": 1.5,
+  "levels": 3
+ },
+ "probes": {
+  "tip": {
+   "region": "top",
+   "stat": "max"
+  }
+ },
+ "studies": [
+  {
+   "id": "static",
+   "type": "static",
+   "load_case": "side"
+  },
+  {
+   "id": "buck",
+   "type": "buckling",
+   "load_case": "axial",
+   "modes": 2
+  }
+ ],
+ "criteria": [],
+ "_benchmark": {
+  "phase": "P1/P2",
+  "source": "ticohannan/open-screw-jack",
+  "expected": [
+   {
+    "study": "static",
+    "quantity": "disp_mm",
+    "at": "tip",
+    "value": 2.046,
+    "tol_pct": 3,
+    "closed_form": "P L^3 / (3 E I) = 0.0806 in with nominal wall (beam; shear adds about 1 %). CalculiX here: validation_solid_fe.csv"
+   },
+   {
+    "study": "buck",
+    "quantity": "blf",
+    "mode": 1,
+    "value": 36.76,
+    "tol_pct": 3,
+    "closed_form": "Euler fixed-free pi^2 E I / (2L)^2 = 36.8 kip for a 1 kip load. CalculiX here: validation_solid_fe.csv"
+   }
+  ]
+ }
+}

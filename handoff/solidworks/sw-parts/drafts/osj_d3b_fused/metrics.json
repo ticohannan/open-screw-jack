@@ -1,0 +1,57 @@
+{
+ "volume_mm3": 1054237.6571,
+ "area_mm2": 281662.1667,
+ "bbox_mm": [
+  -76.2,
+  -76.2,
+  0.0,
+  76.2,
+  76.2,
+  568.325
+ ],
+ "size_mm": [
+  152.4,
+  152.4,
+  568.325
+ ],
+ "faces": 27,
+ "edges": 51,
+ "valid": true,
+ "steps": [
+  {
+   "id": "base",
+   "op": "extrude",
+   "volume_mm3": 221225.364
+  },
+  {
+   "id": "pipe",
+   "op": "extrude",
+   "volume_mm3": 659449.7723
+  },
+  {
+   "id": "cap",
+   "op": "extrude",
+   "volume_mm3": 757772.1563
+  },
+  {
+   "id": "nut",
+   "op": "extrude",
+   "volume_mm3": 822124.0061
+  },
+  {
+   "id": "screw",
+   "op": "extrude",
+   "volume_mm3": 941049.5768
+  },
+  {
+   "id": "stub",
+   "op": "extrude",
+   "volume_mm3": 955915.2731
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "volume_mm3": 1054237.6571
+  }
+ ]
+}

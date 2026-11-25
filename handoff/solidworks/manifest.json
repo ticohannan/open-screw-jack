@@ -1,0 +1,62 @@
+{
+ "assemblies": [
+  {
+   "design": "C1",
+   "assembly": "osj_c1_asm",
+   "parts": [
+    "osj_c1_body",
+    "osj_c1_nut",
+    "osj_c1_screw"
+   ]
+  },
+  {
+   "design": "S1",
+   "assembly": "osj_s1_asm",
+   "parts": [
+    "osj_s1_body",
+    "osj_s1_nut",
+    "osj_s1_screw"
+   ]
+  },
+  {
+   "design": "M1-F",
+   "assembly": "osj_m1f_asm",
+   "parts": [
+    "osj_m1f_body",
+    "osj_m1f_nut",
+    "osj_m1f_screw"
+   ]
+  },
+  {
+   "design": "TC",
+   "assembly": "osj_tc_asm",
+   "parts": [
+    "osj_tc_foot",
+    "osj_tc_nut",
+    "osj_tc_socket",
+    "osj_tc_post",
+    "osj_tc_cap"
+   ]
+  },
+  {
+   "design": "TS",
+   "assembly": "osj_ts_asm",
+   "parts": [
+    "osj_ts_outer",
+    "osj_ts_inner",
+    "osj_ts_nut",
+    "osj_ts_screw"
+   ]
+  }
+ ],
+ "studies": [
+  "osj_v1_pipe_cantilever",
+  "osj_d1b_fused_buckling",
+  "osj_d1d_fused_buckling",
+  "osj_d3b_fused_buckling",
+  "osj_m1f_fused_buckling",
+  "osj_c1_fused_buckling",
+  "osj_s1_fused_buckling",
+  "osj_c1_cap_plate"
+ ]
+}

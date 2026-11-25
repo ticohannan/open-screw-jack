@@ -61,7 +61,7 @@ def cap_model(name, pipe, cap_b, cap_t, D, d_root, af, nut_h, hole, stub=3.0, ab
 
 if want("f2"):
     rows = []
-    for key in ["D1-A", "D1-B", "D3-A", "D3-B"]:
+    for key in ["D1-A", "D1-B", "D3-A", "D3-B", "C1"]:
         j = dz.BY_KEY[key]
         hole = j.screw.D + j.hole_clear
         s, ztop = cap_model(f"f2_cap_{key}", j.body, j.cap[0], j.cap[1], j.screw.D, j.screw.d_minor, j.af, j.nut_h, hole)
@@ -199,7 +199,7 @@ if want("f4"):
 # %%
 if want("f5"):
     rows = []
-    for key in ["D1-B", "D1-D", "D3-B", "M1-F"]:
+    for key in ["D1-B", "D1-D", "D3-B", "M1-F", "C1", "S1"]:
         j = dz.BY_KEY[key]; hole = j.screw.D + j.hole_clear
         s = fea.Solid(f"f5_buckle_{key}", FEA / f"f5_buckle_{key}")
         z = 0.0
