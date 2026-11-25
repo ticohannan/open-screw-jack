@@ -10,6 +10,15 @@
    ]
   },
   {
+   "design": "C1A",
+   "assembly": "osj_c1a_asm",
+   "parts": [
+    "osj_c1a_body",
+    "osj_c1a_nut",
+    "osj_c1a_screw"
+   ]
+  },
+  {
    "design": "S1",
    "assembly": "osj_s1_asm",
    "parts": [
@@ -92,6 +101,7 @@
   "osj_d3b_fused_buckling",
   "osj_m1f_fused_buckling",
   "osj_c1_fused_buckling",
+  "osj_c1a_fused_buckling",
   "osj_s1_fused_buckling",
   "osj_c1_cap_plate",
   "osj_x1_base_plate",

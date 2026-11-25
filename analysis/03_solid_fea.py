@@ -205,7 +205,9 @@ if want("f4"):
 # %%
 if want("f5"):
     rows = []
-    for key in ["D1-B", "D1-D", "D3-B", "M1-F", "C1", "S1"]:
+    F5_ALL = ["D1-B", "D1-D", "D3-B", "M1-F", "C1", "C1A", "S1"]
+    F5_KEYS = [k for k in os.environ.get("OSJ_F5_KEYS", ",".join(F5_ALL)).split(",") if k]     # e.g. OSJ_F5_KEYS=C1A reruns one design and keeps the other rows
+    for key in F5_KEYS:
         j = dz.BY_KEY[key]; hole = j.screw.D + j.hole_clear
         s = fea.Solid(f"f5_buckle_{key}", FEA / f"f5_buckle_{key}")
         z = 0.0
@@ -230,7 +232,11 @@ if want("f5"):
         U = U / np.nanmax(np.linalg.norm(U, axis=1))
         s.plot(FIG / f"L3_buckle_{key}.png", np.linalg.norm(U, axis=1), f"buckling mode 1 ({bf[0]:.0f} kip)", disp=U, scale=2.0, clip_normal=None, units="normalised")
         print(rows[-1])
-    f5 = pd.DataFrame(rows); f5.to_csv(TAB / "fea_whole_jack_buckling.csv", index=False); print(f5.to_string(index=False))
+    f5 = pd.DataFrame(rows)
+    if set(F5_KEYS) != set(F5_ALL) and (TAB / "fea_whole_jack_buckling.csv").exists():
+        old = pd.read_csv(TAB / "fea_whole_jack_buckling.csv")
+        f5 = pd.concat([old[~old.variant.isin(F5_KEYS)], f5]).set_index("variant").reindex([k for k in F5_ALL if k in set(old.variant) | set(F5_KEYS)]).reset_index()
+    f5.to_csv(TAB / "fea_whole_jack_buckling.csv", index=False); print(f5.to_string(index=False))
 
 # %% [markdown]
 # ## F6. Base plate round a recessed jacking nut (X1, X2)

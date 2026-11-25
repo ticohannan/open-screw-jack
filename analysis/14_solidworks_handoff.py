@@ -23,7 +23,7 @@ IN = 25.4
 LBF = 4.4482216
 PSI = 0.00689476
 PAD_H = 0.5          # mm: a raised ring under the nut so the seat is a face a load can be put on
-KEYS = ["C1", "S1", "M1-F", "TC", "TS", "X1", "X2", "J1", "J1-C"]
+KEYS = ["C1", "C1A", "S1", "M1-F", "TC", "TS", "X1", "X2", "J1", "J1-C"]
 
 
 UNC_CALLOUT = {1.0: "1-8 UNC", 0.75: "3/4-10 UNC"}
@@ -235,7 +235,7 @@ for k in KEYS:
                  {"id": "head", "part": f"{n}_head", "ref": "base", "at": [0, 0, "NUT_H + WR_H + LIFT"], "color": "#8A8F96"}]
         configs = {"Raised": {"LIFT": mm(j.travel)}, "Collapsed": {"LIFT": 0}}
         explode = [{"components": ["head"], "move": [0, 0, 80]}, {"components": ["screw"], "move": [0, 0, 40]}]
-    elif k in ("C1", "S1", "M1-F", "J1", "J1-C"):
+    elif k in ("C1", "C1A", "S1", "M1-F", "J1", "J1-C"):
         Lr = cl.rod_length(j)
         zseat = j.base[1] + j.body_len + j.cap[1]
         parts[f"{n}_body"] = body_spec(j, f"{n}_body")

@@ -78,6 +78,82 @@
    },
    "notes": []
   },
+  "osj_c1a_body": {
+   "ok": true,
+   "volume_mm3": 400203.7658,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    324.35
+   ],
+   "steps": {
+    "base": 98322.384,
+    "pipe": 309618.3545,
+    "cap": 399626.7792,
+    "nut_pad": 400203.7658
+   },
+   "notes": []
+  },
+  "osj_c1a_fused": {
+   "ok": true,
+   "volume_mm3": 686347.0104,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    473.075
+   ],
+   "steps": {
+    "base": 98322.384,
+    "pipe": 309618.3545,
+    "cap": 407940.7385,
+    "nut": 536644.4382,
+    "screw": 575179.5794,
+    "stub": 588024.6264,
+    "head": 686347.0104
+   },
+   "notes": []
+  },
+  "osj_c1a_nut": {
+   "ok": true,
+   "volume_mm3": 91005.8752,
+   "bbox_mm": [
+    -29.3294,
+    -25.4,
+    0.0,
+    29.3294,
+    25.4,
+    63.5
+   ],
+   "steps": {
+    "hex": 91005.8752
+   },
+   "notes": []
+  },
+  "osj_c1a_screw": {
+   "ok": true,
+   "volume_mm3": 349048.3157,
+   "bbox_mm": [
+    -50.8,
+    -76.2,
+    0.0,
+    50.8,
+    76.2,
+    260.35
+   ],
+   "steps": {
+    "collar": 9853.877,
+    "rod": 203412.1754,
+    "head": 350895.7514,
+    "head_lag_holes": 349048.3157
+   },
+   "notes": []
+  },
   "osj_d1b_fused": {
    "ok": true,
    "volume_mm3": 676052.8834,
@@ -756,6 +832,86 @@
        "body": 402685.395,
        "nut": 37832.214,
        "screw": 279970.627
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "osj_c1a_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Extended": {
+      "params": {
+       "SEAT": 324.35,
+       "NUT_H": 63.5,
+       "ROD": 250.825,
+       "EXT": 76.2
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        324.35
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        213.225
+       ]
+      },
+      "volumes": {
+       "body": 400203.766,
+       "nut": 91005.875,
+       "screw": 349048.316
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Retracted": {
+      "params": {
+       "SEAT": 324.35,
+       "NUT_H": 63.5,
+       "ROD": 250.825,
+       "EXT": 12.7
+      },
+      "offsets": {
+       "body": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nut": [
+        0.0,
+        0.0,
+        324.35
+       ],
+       "screw": [
+        0.0,
+        0.0,
+        149.725
+       ]
+      },
+      "volumes": {
+       "body": 400203.766,
+       "nut": 91005.875,
+       "screw": 349048.316
       },
       "interference": {
        "ok": true,
@@ -1521,6 +1677,12 @@
    ]
   },
   "osj_c1_fused_buckling": {
+   "ok": true,
+   "studies": [
+    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  },
+  "osj_c1a_fused_buckling": {
    "ok": true,
    "studies": [
     "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
