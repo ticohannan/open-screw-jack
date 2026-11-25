@@ -98,7 +98,7 @@ Values in mm; the inch value is in each table. Build each spec as written; volum
 ### Assembly `osj_tc_asm`
 6. 5 components placed on the common axis, each offset measured from the origin of the component it refers to, by the expressions in `specs/osj_tc_asm.asm.json`; 2 configurations: `Extended`, `Retracted`.
 7. No interference in any configuration (kit offline check passed on 2026-11-25).
-8. Assembly mass with A36 / 1020 steel and pine within 3 % of 46.9 lb (21.27 kg), the cut-list weight in open-screw-jack.
+8. Assembly mass within 1 % of **20.505 kg** (45.21 lb): the modelled volumes times the SolidWorks library densities, osj_tc_foot 2.939 kg (AISI 1020, 7900 kg/m³); osj_tc_nut 0.295 kg (Plain Carbon Steel, 7800 kg/m³); osj_tc_socket 3.846 kg (ASTM A36 Steel, 7850 kg/m³); osj_tc_post 9.951 kg (Pine, 560 kg/m³); osj_tc_cap 3.474 kg (ASTM A36 Steel, 7850 kg/m³). The open-screw-jack cut-list weight (46.9 lb) is higher and is not the target: it adds hardware that is not modelled (lag screws) and uses catalog nut weights.
 
 ## Nice-to-have
 - An exploded view per the `explode` block.

@@ -27,6 +27,23 @@ WHAT = {"body": "welded body: base plate, pipe, cap plate and (where fitted) gui
         "fused": "analysis-only geometry: the whole jack as one bonded solid, screw at its root diameter, as in the CalculiX model."}
 
 
+DENS = {"ASTM A36 Steel": 7850, "Plain Carbon Steel": 7800, "AISI 1020": 7900, "1020": 7900, "Pine": 560}  # kg/m3, SolidWorks library values
+
+
+def mass_req(parts, chk, d, pine):
+    """Mass check on the modelled solids (spec volume x library density), not the cut-list weight,
+    which also counts lag screws and uses a catalog nut weight."""
+    tot, terms = 0.0, []
+    for pn in parts:
+        sp = json.loads((WS / "specs" / f"{pn}.json").read_text())
+        mat = sp.get("release", {}).get("material", "")
+        rho = DENS.get(mat) or next((v for kk, v in DENS.items() if kk in mat), 7850)
+        m = chk["parts"][pn]["volume_mm3"] * 1e-9 * rho; tot += m
+        terms.append(f"{pn} {m:.3f} kg ({mat or 'steel'}, {rho} kg/m³)")
+    return (f"Assembly mass within 1 % of **{tot:.3f} kg** ({tot / 0.45359:.2f} lb): the modelled volumes times the SolidWorks library densities, "
+            + "; ".join(terms) + f". The open-screw-jack cut-list weight ({d['weight_lb']:.1f} lb) is higher and is not the target: "
+            "it adds hardware that is not modelled (lag screws) and uses catalog nut weights.")
+
 def params_table(spec):
     rows = ["| Param | mm | in |", "|---|---|---|"]
     for k, v in spec["params"].items():
@@ -69,7 +86,7 @@ for a in man["assemblies"]:
           f"{n0 + 1}. {len(asm['components'])} components placed on the common axis, each offset measured from the origin of the component it refers to, by the expressions in `specs/{name}.asm.json`; "
           f"{len(asm['configurations'])} configurations: " + ", ".join(f"`{c}`" for c in asm["configurations"]) + ".",
           f"{n0 + 2}. No interference in any configuration (kit offline check passed on {DATE}).",
-          f"{n0 + 3}. Assembly mass with A36 / 1020 steel" + (" and pine" if k == "TC" else "") + f" within 3 % of {d['weight_lb']:.1f} lb ({d['weight_lb'] * 0.45359:.2f} kg), the cut-list weight in open-screw-jack.",
+          f"{n0 + 3}. " + mass_req(a["parts"], chk, d, k == "TC"),
           "", "## Nice-to-have",
           "- An exploded view per the `explode` block.", "- A STEP export per configuration.", "",
           "## Mating parts and clearances",
