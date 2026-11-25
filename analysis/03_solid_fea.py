@@ -48,9 +48,9 @@ if want("v1"):
 # ## F2. Cap plate under the jacking nut: elastic stress and plastic collapse
 
 # %%
-def cap_model(name, pipe, cap_b, cap_t, D, d_root, af, nut_h, hole, stub=3.0, above=1.0, plastic=False):
+def cap_model(name, pipe, cap_b, cap_t, D, d_root, af, nut_h, hole, stub=3.0, above=1.0, plastic=False, h=None):
     s = fea.Solid(name, FEA / name)
-    h = min(cap_t / 2, 0.14)
+    h = h or min(cap_t / 2, 0.14)
     s.cyl(0, stub, pipe.OD / 2, "STEEL", 0.16, r_in=pipe.ID / 2)
     s.box(-cap_b / 2, -cap_b / 2, stub, cap_b, cap_b, cap_t, "STEEL", h, hole_r=hole / 2)
     bolt = "BOLT" if plastic else "STEEL"
@@ -236,6 +236,89 @@ if want("f5"):
 # ## F6. Base plate round a recessed jacking nut (X1, X2)
 # The nut is held along its bore (the screw) and the pad pushes up on the whole underside of the plate with a uniform pressure
 # (the narrow ring over the pad hole is loaded too, which moves a little load toward the nut).  Plate and nut are bonded through the plate thickness; the fillet welds themselves are not modelled.
+
+# %% [markdown]
+# ## f2c - C1 cap plate: stress measures that can be compared with another solver
+# The f2 figure (99.5th percentile over every plate node) depends on how a solver samples the plate. Here the
+# same C1 model is run at three plate mesh sizes and reports measures that do not depend on that: the largest von
+# Mises on the plate's underside and the 99.5th percentile over plate nodes, both with nodes within 3 mm of the
+# pipe-to-plate junction, the screw hole and the nut's edge left out, and the plate's dish (sag of the hole edge
+# relative to the pipe wall). Writes results/tables/fea_cap_plate_compare.csv.
+
+# %%
+if want("f2c"):
+    j = dz.BY_KEY["C1"]; hole = j.screw.D + j.hole_clear
+    KO = 3.0 / 25.4; z0 = 3.0; t = j.cap[1]
+    rows = []
+    for h in (0.14, 0.09):        # 0.06 in failed to run (CalculiX returned an error)
+        s, ztop = cap_model(f"f2c_cap_C1_{int(h * 1000)}", j.body, j.cap[0], t, j.screw.D, j.screw.d_minor, j.af, j.nut_h, hole, h=h)
+        nn, ne = s.mesh(hmax=0.3)
+        top = lambda x, y, z, zt=ztop: abs(z - zt) < 1e-6
+        base = lambda x, y, z: abs(z) < 1e-6
+        ax, _ = s.traction(top, (0, 0, -1000.0))
+        job = s.write([fea.STEEL_EL], base, [dict(kind="static", loads=ax)])
+        assert s.run(job) == 0
+        b = s.read_frd(job); U = s.field(b[0], 3); S = s.field(b[1], 6); vm = s.mises(S)
+        x, y, z = s.xyz.T; r = np.hypot(x, y)
+        inplate = (np.abs(z - (z0 + t / 2)) <= t / 2 + 1e-6) & (r > hole / 2 - 1e-6)
+        d_junc = np.minimum(np.hypot(r - j.body.OD / 2, z - z0), np.hypot(r - j.body.ID / 2, z - z0))
+        d_hole = r - hole / 2
+        d_nut = np.where(z >= z0 + t - 1e-6, np.minimum(np.abs(r - j.af / 2), np.abs(r - j.af / math.sqrt(3))), 1e9)
+        clear = (d_junc > KO) & (d_hole > KO) & (d_nut > KO)
+        under = inplate & (np.abs(z - z0) < 1e-6) & ((r > j.body.OD / 2) | (r < j.body.ID / 2))
+        ring = (np.abs(z - z0) < 1e-6) & (r >= j.body.ID / 2 - 1e-6) & (r <= j.body.OD / 2 + 1e-6)
+        edge = inplate & (np.abs(z - z0) < 1e-6) & (r < hole / 2 + 0.05)
+        rows.append(dict(plate_h_in=h, nodes=nn, median_psi=round(float(np.nanmedian(vm[inplate]))), p995_all_psi=round(float(np.nanpercentile(vm[inplate], 99.5))),
+                         p995_keepout_psi=round(float(np.nanpercentile(vm[inplate & clear], 99.5))),
+                         under_max_keepout_psi=round(float(np.nanmax(vm[under & clear]))),
+                         under_max_psi=round(float(np.nanmax(vm[under]))),
+                         dish_in=float(np.mean(U[ring, 2]) - np.mean(U[edge, 2]))))
+        print(rows[-1])
+    cmp_ = pd.DataFrame(rows)
+    for c in [c for c in cmp_.columns if c.endswith("_psi")]:
+        cmp_[c.replace("_psi", "_mpa")] = (cmp_[c] * 0.00689476).round(2)
+    cmp_.to_csv(TAB / "fea_cap_plate_compare.csv", index=False)
+    print(cmp_.to_string(index=False))
+
+# %% [markdown]
+# ## f2d - C1 cap plate loaded through a thin seat, no nut
+# Same plate and pipe stub as f2, but the 1 kip goes onto a 0.5 mm seat the nut's size (as the SolidWorks study
+# sw-parts:osj_c1_cap_plate does). In f2 the nut is fused to the plate, which stiffens the middle of the plate; a
+# real nut sits loose on it. Writes results/tables/fea_cap_plate_seat.csv.
+
+# %%
+if want("f2d"):
+    j = dz.BY_KEY["C1"]; hole = j.screw.D + j.hole_clear
+    KO = 3.0 / 25.4; z0 = 3.0; t = j.cap[1]; PAD = 0.5 / 25.4
+    rows = []
+    for h in (0.14, 0.09):
+        s = fea.Solid(f"f2d_seat_C1_{int(h * 1000)}", FEA / f"f2d_seat_C1_{int(h * 1000)}")
+        s.cyl(0, z0, j.body.OD / 2, "STEEL", 0.16, r_in=j.body.ID / 2)
+        s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", h, hole_r=hole / 2)
+        s.cyl(z0 + t, PAD, j.af / 2, "STEEL", min(h, 0.06), r_in=hole / 2)
+        nn, ne = s.mesh(hmax=0.3)
+        ztop = z0 + t + PAD
+        top = lambda x, y, z, zt=ztop: abs(z - zt) < 1e-6
+        base = lambda x, y, z: abs(z) < 1e-6
+        ax, _ = s.traction(top, (0, 0, -1000.0))
+        job = s.write([fea.STEEL_EL], base, [dict(kind="static", loads=ax)])
+        assert s.run(job) == 0
+        b = s.read_frd(job); U = s.field(b[0], 3); S = s.field(b[1], 6); vm = s.mises(S)
+        x, y, z = s.xyz.T; r = np.hypot(x, y)
+        inplate = (np.abs(z - (z0 + t / 2)) <= t / 2 + 1e-6) & (r > hole / 2 - 1e-6)
+        d_junc = np.minimum(np.hypot(r - j.body.OD / 2, z - z0), np.hypot(r - j.body.ID / 2, z - z0))
+        clear = (d_junc > KO) & (r - hole / 2 > KO) & (np.hypot(r - j.af / 2, z - (z0 + t)) > KO)
+        under = inplate & (np.abs(z - z0) < 1e-6) & ((r > j.body.OD / 2) | (r < j.body.ID / 2))
+        rows.append(dict(plate_h_in=h, nodes=nn, p995_all_psi=round(float(np.nanpercentile(vm[inplate], 99.5))),
+                         p995_keepout_psi=round(float(np.nanpercentile(vm[inplate & clear], 99.5))),
+                         under_max_keepout_psi=round(float(np.nanmax(vm[under & clear]))),
+                         median_psi=round(float(np.nanmedian(vm[inplate])))))
+        print(rows[-1])
+    sd = pd.DataFrame(rows)
+    for c in [c for c in sd.columns if c.endswith("_psi")]:
+        sd[c.replace("_psi", "_mpa")] = (sd[c] * 0.00689476).round(2)
+    sd.to_csv(TAB / "fea_cap_plate_seat.csv", index=False)
+    print(sd.to_string(index=False))
 
 # %%
 if want("f6"):

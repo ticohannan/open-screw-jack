@@ -22,7 +22,7 @@ None: this is a reproduction, not a design check. Compare with:
 
 | Study | Quantity | Expected | Tolerance | Where the number comes from |
 |---|---|---|---|---|
-| static | von_mises_mpa at plate | 16.38 | 20 % | CalculiX 99.5th-percentile von Mises in the plate per kip (results/tables/fea_cap_plate.csv); the reference model has a 3 in pipe stub, so expect the same stress within the tolerance, not the same deflection |
+| static | von_mises_mpa at plate | 25.19 | 20 % | CalculiX 99.5th-percentile von Mises over all plate nodes per kip, load on a 0.5 mm seat the nut's size, finest mesh (results/tables/fea_cap_plate_seat.csv, case f2d). Case f2's 16.4 MPa fuses the nut to the plate, which stiffens it, so it is not comparable. The reference model has a 3 in pipe stub, so expect the same stress within the tolerance, not the same deflection |
 
 ## Report
 Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.

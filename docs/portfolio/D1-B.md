@@ -162,7 +162,7 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ### 5. Cap plate under the nut (CalculiX solid model, 10-node tetrahedra)
 
-- von Mises stress in the plate: 1,512 psi per kip; first yield at 23,810 lb.
+- von Mises stress in the plate: 1,512 psi per kip; first yield at 23,810 lb. This model fuses the nut to the plate.
 - Hand yield-line value 43,550 lb (simply supported) to 87,100 lb (clamped); punching shear 50,890 lb.
 
 ![cap plate](../../results/figs/L3_cap_D1-B.png)

@@ -348,8 +348,12 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
     if k in capfe.index:
         c = capfe.loc[k]
         T += ["### 5. Cap plate under the nut (CalculiX solid model, 10-node tetrahedra)", "",
-              f"- von Mises stress in the plate: {c.plate_vm_psi_per_kip:,.0f} psi per kip; first yield at {c.first_yield_lb:,.0f} lb.",
-              f"- Hand yield-line value {c.yield_line_ss_lb:,.0f} lb (simply supported) to {c.yield_line_clamped_lb:,.0f} lb (clamped); punching shear {c.punching_shear_lb:,.0f} lb.", "",
+              f"- von Mises stress in the plate: {c.plate_vm_psi_per_kip:,.0f} psi per kip; first yield at {c.first_yield_lb:,.0f} lb. This model fuses the nut to the plate."]
+        if k == "C1" and (TAB / "fea_cap_plate_seat.csv").exists():
+            sd = pd.read_csv(TAB / "fea_cap_plate_seat.csv").iloc[-1]
+            T += [f"- With the nut loose (load on a thin seat the nut's size, case f2d): {sd.p995_all_psi:,.0f} psi per kip, first yield at about {36e3 / sd.p995_all_psi * 1000:,.0f} lb. "
+                  "SolidWorks Simulation gives the same within 14 % (sw-parts:osj_c1_cap_plate). The real nut is loose, so use this figure."]
+        T += [f"- Hand yield-line value {c.yield_line_ss_lb:,.0f} lb (simply supported) to {c.yield_line_clamped_lb:,.0f} lb (clamped); punching shear {c.punching_shear_lb:,.0f} lb.", "",
               f"![cap plate](../../results/figs/L3_cap_{k}.png)", "",
               "**Reading.** The allowable used for the cap plate stays below first yield in the solid model, so the hand formula is on the safe side here.", ""]
     if k in buck.index:

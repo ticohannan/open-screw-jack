@@ -330,6 +330,7 @@ for k in buck.index:
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 # F2: cap plate under the nut, on the welded body
 cap = pd.read_csv(TAB / "fea_cap_plate.csv").set_index("variant")
+seat = pd.read_csv(TAB / "fea_cap_plate_seat.csv")      # case f2d, C1 only
 for k in [x for x in ("C1",) if x in cap.index]:
     j = dz.BY_KEY[k]; n = nm(k)
     st = study(f"{n}_cap_plate", f"{n}_body",
@@ -339,9 +340,10 @@ for k in [x for x in ("C1",) if x in cap.index]:
                [{"id": "static", "type": "static", "load_case": "seat"}],
                {"bottom": {"normal": "-z", "at": "zmin"}, "seat": {"feature": "nut_pad", "normal": "+z"}, "cap_under": {"feature": "cap", "normal": "-z"}},
                {"plate": {"region": "cap_under", "stat": "max", "keep_out_mm": 3}},
-               [{"study": "static", "quantity": "von_mises_mpa", "at": "plate", "value": round(float(cap.loc[k, "plate_vm_psi_per_kip"]) * PSI, 2), "tol_pct": 20,
-                 "closed_form": "CalculiX 99.5th-percentile von Mises in the plate per kip (results/tables/fea_cap_plate.csv); the reference model has a 3 in pipe stub, "
-                                "so expect the same stress within the tolerance, not the same deflection"}], 4)
+               [{"study": "static", "quantity": "von_mises_mpa", "at": "plate", "value": float(seat.iloc[-1]["p995_all_mpa"]), "tol_pct": 20,
+                 "closed_form": "CalculiX 99.5th-percentile von Mises over all plate nodes per kip, load on a 0.5 mm seat the nut's size, finest mesh "
+                                "(results/tables/fea_cap_plate_seat.csv, case f2d). Case f2's 16.4 MPa fuses the nut to the plate, which stiffens it, so it is not comparable. "
+                                "The reference model has a 3 in pipe stub, so expect the same stress within the tolerance, not the same deflection"}], 4)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
 # F6: base plate round a recessed nut

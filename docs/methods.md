@@ -186,3 +186,25 @@ The scripts are in Jupytext "percent" format: `jupytext --to ipynb analysis/*.py
 - **Turning effort** (`analysis/15_low_clearance.py`): the power-screw formula with thread and collar friction equal. Sourced friction for dry and oiled steel; an estimate for grease, stated as one.
 - **Measured dimensions replace nominal ones** where a seller's or maker's page gave them: coupling nut widths, Acme root diameters (`docs/bibliography.md`, section 9).
 
+
+
+## Addendum 2026-11-25: cap plate under a loose nut (cases f2c, f2d)
+
+Case f2 meshes the nut and screw as one solid with the cap plate. A real nut sits loose on the plate, and a fused nut
+stiffens the middle of the plate. Case f2d loads the C1 plate through a 0.5 mm seat the nut's size, with no nut,
+as the SolidWorks study `osj_c1_cap_plate` does.
+
+| C1 cap plate, per kip | fused nut (f2/f2c) | loose nut, seat (f2d) | SolidWorks, seat (3 meshes) |
+|---|---|---|---|
+| 99.5th percentile von Mises, all plate nodes | 16.0–16.4 MPa | 25.2–25.7 MPa | 25.8–29.5 MPa |
+| same, nodes within 3 mm of the pipe junction, hole and nut edge left out | 11.1–11.7 MPa | 17.1–17.2 MPa | not run |
+| median von Mises in the plate | 1.6–1.7 MPa | 3.5–4.6 MPa | about 4.3 MPa |
+
+The two solvers agree once the load path is the same; the earlier difference (+75 %) came from the fused nut, not
+from the solver or the sampling. The 99.5th percentile over all nodes still moves with the mesh, because it lands on
+the singular corners; the keep-out figure barely moves.
+
+With the nut loose, C1's cap plate first yields locally at about 9,900 lb, not 15,150 lb. That is still above C1's
+braced allowable (8,800 lb, wood bearing governs) and well below the plate's yield-line strength (12,500 lb
+allowable), so no rating changes, but the margin to first local yield is 1.1 rather than 1.7. The other designs'
+f2 figures (D1, D3) use the same fused nut and are high by a similar ratio; only C1 has been rerun.
