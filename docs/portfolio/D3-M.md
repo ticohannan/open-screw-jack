@@ -12,7 +12,7 @@ Source: Everlast forum. Calculated, not tested. Units: inches and pounds.
 | Height at full extension | 13.8 in |
 | Weight | 3 lb |
 | Material cost each, batch of 4 / 10 / 16 | $37 / $22 / $20 (with surplus steel $25 / $17 / $16) |
-| Ranking among the short jacks | 16 of 17: safety 2.1, usability 6.3, cost 9.0 |
+| Ranking among the short jacks | 17 of 18: safety 2.1, usability 5.7, cost 9.0 |
 
 ## Where it is safe
 

@@ -105,6 +105,13 @@ flat bar 3/8 x 4,140.0,2 x 10 ft,152.3,46.9,100.0,listed,SSLP,C1
 "hex nut 1""-8 UNC",0.0,10 each,13.9,13.9,0.0,excerpt,USCC,C1
 lag 3/8 x 4,0.0,20 each,21.8,21.8,0.0,excerpt,HILLMAN,C1
 "electrodes, cut-off wheels, paint, one large drill bit",0.0,,66.32,66.32,0.0,estimate,see osj/cost.py,C1
+flat bar 3/8 x 4,140.0,2 x 10 ft,152.3,46.9,100.0,listed,SSLP,C1A
+"2"" Sch 40 pipe",120.0,1 x 10.5 ft,81.89,28.8,6.0,listed,SSLP,C1A
+"1-1/4""-5 Acme rod",98.8,8.2 ft cut to length,154.96,154.96,0.0,listed,ROTON,C1A
+"heavy hex nut 1-1/4""-5 Acme",0.0,24 each,76.56,76.56,0.0,excerpt,ZORO,C1A
+stop collar,0.0,10 each,5.0,5.0,0.0,estimate,a cut ring of scrap pipe or a flat washer,C1A
+lag 3/8 x 4,0.0,20 each,21.8,21.8,0.0,excerpt,HILLMAN,C1A
+"electrodes, cut-off wheels, paint, one large drill bit",0.0,,66.87,66.87,0.0,estimate,see osj/cost.py,C1A
 flat bar 3/8 x 6,60.0,1 x 10 ft,111.22,30.15,60.0,listed,SSLP,S1
 "2"" Sch 40 pipe",120.0,1 x 10.5 ft,81.89,28.8,6.0,listed,SSLP,S1
 flat bar 3/8 x 4,40.0,1 x 4 ft,41.75,13.4,8.0,listed,SSLP,S1

@@ -12,7 +12,7 @@ Source: Mother Earth News (editor's variant). Calculated, not tested. Units: inc
 | Height at full extension | 42.4 in |
 | Weight | 36 lb |
 | Material cost each, batch of 4 / 10 / 16 | $115 / $91 / $97 (with surplus steel $49 / $44 / $42) |
-| Ranking among the short jacks | 15 of 17: safety 6.8, usability 5.2, cost 2.2 |
+| Ranking among the short jacks | 16 of 18: safety 6.8, usability 5.2, cost 2.2 |
 
 ## Where it is safe
 

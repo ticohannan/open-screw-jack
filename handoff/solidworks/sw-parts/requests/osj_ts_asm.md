@@ -99,7 +99,7 @@ Values in mm; the inch value is in each table. Build each spec as written; volum
 ### Assembly `osj_ts_asm`
 5. 4 components placed on the common axis, each offset measured from the origin of the component it refers to, by the expressions in `specs/osj_ts_asm.asm.json`; 3 configurations: `Low`, `Mid`, `High`.
 6. No interference in any configuration (kit offline check passed on 2026-11-25).
-7. Assembly mass within 1 % of **31.304 kg** (69.01 lb): the modelled volumes times the SolidWorks library densities, osj_ts_outer 17.210 kg (ASTM A36 Steel, 7850 kg/m³); osj_ts_inner 9.229 kg (ASTM A36 Steel, 7850 kg/m³); osj_ts_nut 0.710 kg (Plain Carbon Steel, 7800 kg/m³); osj_ts_screw 4.155 kg (AISI 1020, 7900 kg/m³). The open-screw-jack cut-list weight (70.7 lb) is higher and is not the target: it adds hardware that is not modelled (lag screws) and uses catalog nut weights.
+7. Assembly mass within 1 % of **31.304 kg** (69.01 lb): the modelled volumes times the SolidWorks library densities, osj_ts_outer 17.210 kg (ASTM A36 Steel, 7850 kg/m³); osj_ts_inner 9.229 kg (ASTM A36 Steel, 7850 kg/m³); osj_ts_nut 0.710 kg (Plain Carbon Steel, 7800 kg/m³); osj_ts_screw 4.155 kg (AISI 1020, 7900 kg/m³). The open-screw-jack cut-list weight (70.7 lb) is higher and is not the target: it adds hardware that is not modelled (lag screws) and uses catalog nut weights. Weld metal is not modelled either; the built jack is about 1-2 % heavier than the model.
 
 ## Nice-to-have
 - An exploded view per the `explode` block.

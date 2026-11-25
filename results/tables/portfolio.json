@@ -367,6 +367,29 @@
    }
   }
  },
+ "C1A": {
+  "title": "Cost build, Acme: as C1 with a 1-1/4\"-5 Acme screw in two heavy hex nuts",
+  "tall": false,
+  "braced": 9197,
+  "free2": 4830,
+  "turn": 6548,
+  "weight": 14.6,
+  "height": 18.6,
+  "cost": {
+   "4": {
+    "each": 79.19,
+    "surplus": 47.25
+   },
+   "10": {
+    "each": 55.94,
+    "surplus": 40.09
+   },
+   "16": {
+    "each": 50.48,
+    "surplus": 38.3
+   }
+  }
+ },
  "S1": {
   "title": "Strength build: 2\" pipe, 1-1/2\"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head",
   "tall": false,

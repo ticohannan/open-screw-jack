@@ -42,7 +42,7 @@ def mass_req(parts, chk, d, pine):
         terms.append(f"{pn} {m:.3f} kg ({mat or 'steel'}, {rho} kg/m³)")
     return (f"Assembly mass within 1 % of **{tot:.3f} kg** ({tot / 0.45359:.2f} lb): the modelled volumes times the SolidWorks library densities, "
             + "; ".join(terms) + f". The open-screw-jack cut-list weight ({d['weight_lb']:.1f} lb) is higher and is not the target: "
-            "it adds hardware that is not modelled (lag screws) and uses catalog nut weights.")
+            "it adds hardware that is not modelled (lag screws) and uses catalog nut weights. Weld metal is not modelled either; the built jack is about 1-2 % heavier than the model.")
 
 def params_table(spec):
     rows = ["| Param | mm | in |", "|---|---|---|"]

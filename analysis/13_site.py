@@ -68,7 +68,7 @@ def convert(md_path: pathlib.Path, drop_title=False):
 
 
 keys = [j.key for j in dz.VARIANTS + dz.TALL_VARIANTS]
-FIRST = ["C1", "S1", "X1", "X2", "J1", "J1-C", "TC", "TS"]
+FIRST = ["C1A", "C1", "S1", "X1", "X2", "J1", "J1-C", "TC", "TS"]
 order = FIRST + [k for k in keys if k not in FIRST]
 titles = {j.key: j.title for j in dz.VARIANTS + dz.TALL_VARIANTS}
 arts = "".join(f'<article class="doc" id="design-{k.lower()}" data-key="{k}" hidden>{convert(ROOT / "docs/portfolio" / f"{k}.md")}</article>' for k in order)

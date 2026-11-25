@@ -22,6 +22,7 @@ Tall designs (TC, TS) are listed at 8 ft and held at both ends.
 | [M1-H](M1-H.md) | Proposed: as M1-F with a 4 x 8 x 3/4 head plate laid along the beam | 14,810 | 5,190 | 3,270 | 28 | 94.9 |
 | [M2](M2.md) | Proposed retrofit of an existing D1 jack: add a 6 x 1/2 base and a welded 4 x 1/2 head plate, hold-only | 8,650 | 3,800 | 1,980 | 15 | 46.4 |
 | [C1](C1.md) | Cost build: 2" pipe, 1"-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head | 8,800 | 3,600 | 6,230 | 13 | 57.7 |
+| [C1A](C1A.md) | Cost build, Acme: as C1 with a 1-1/4"-5 Acme screw in two heavy hex nuts | 9,200 | 4,830 | 6,550 | 15 | 55.9 |
 | [S1](S1.md) | Strength build: 2" pipe, 1-1/2"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head | 15,330 | 8,250 | 9,400 | 24 | 114 |
 | [X1](X1.md) | Low-clearance cost build: 1"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head | 7,110 | 4,860 | 6,230 | 7 | 35.2 |
 | [X2](X2.md) | Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head | 14,410 | 9,090 | 9,400 | 19 | 116 |

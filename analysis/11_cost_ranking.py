@@ -74,7 +74,8 @@ for j in [v for v in dz.VARIANTS if v.role == "pier"]:       # the low-clearance
     wl = sum(L for _, _, L in cl.welds(j))
     cuts = sum(r["qty"] for r in cl.cutlist(j) if r["stock"][0] in ("flat", "pipe", "rod"))
     holes = sum(1 for r in cl.cutlist(j) if r["holes"])
-    mail = j.screw.form == "ACME"
+    rod = cost.ROD.get((j.screw.label, j.screw_mat))
+    mail = j.screw.form == "ACME" or bool(rod and all(o[3] not in ("SSLP", "TIM") for o in rod))   # screw stock only sold online (plain all-thread too)
     rated = min(braced / 2.0, free2, turn / 1.5)
     rated_hold = min(braced / 2.0, free2)
     safety = 10 * (0.40 * min(1, braced / R_B) + 0.30 * min(1, free2 / R_F) + 0.15 * min(1, tip / 10.0) + 0.15 * min(1, two_x / LIFT))
@@ -141,7 +142,7 @@ ax.text(0, -0.12, "* does not meet all three McIlhenny demands. Weights and form
 fig.savefig(FIG / "R_scores.png", dpi=150, bbox_inches="tight")
 
 fig, ax = plt.subplots(figsize=(7.8, 4.4))
-show = costs[costs.design.isin(["D1-B", "M2", "D3-B", "M1-F", "M1-H", "C1", "S1", "X1", "X2", "J1", "J1-C", "TC", "TS"])]
+show = costs[costs.design.isin(["D1-B", "M2", "D3-B", "M1-F", "M1-H", "C1", "C1A", "S1", "X1", "X2", "J1", "J1-C", "TC", "TS"])]
 x = np.arange(len(show)); w = 0.26
 for i, n in enumerate(QTY):
     ax.bar(x + (i - 1) * w, show[f"{n} jacks: each, $"], w * 0.9, color=SERIES[i], label=f"batch of {n}")
@@ -177,6 +178,7 @@ pt, hw = price_table()
 com = pd.DataFrame(cost.COMMERCIAL, columns=["store-bought item", "price, $", "rating as printed by the seller", "source", "status"])
 est_all = costs.set_index("design")["share of the 10-jack cost that is estimated"]
 c1, s1 = rk.set_index("design").loc["C1"], rk.set_index("design").loc["S1"]
+top = rk[rk.meets_all_three].iloc[0]; c1a = rk.set_index("design").loc["C1A"]
 S = f"""# Material cost: 4, 10 and 16 jacks
 
 Made by `analysis/11_cost_ranking.py` from the cut lists (`osj/cutlist.py`) and the price table in `osj/cost.py`.
@@ -185,7 +187,7 @@ labour and tools are not counted.
 
 ## Summary
 
-- **The cost build (C1) is about ${c1['10 jacks: each, $']:.0f} per jack in a batch of 10 and ${c1['4 jacks: each, $']:.0f} in a batch of 4; with surplus steel about ${c1['10: surplus steel, each, $']:.0f}.** The strength build (S1) is about ${s1['10 jacks: each, $']:.0f} and ${s1['4 jacks: each, $']:.0f}; with surplus steel about ${s1['10: surplus steel, each, $']:.0f}.
+- **The cost builds: C1A is about ${c1a['10 jacks: each, $']:.0f} per jack in a batch of 10 and ${c1a['4 jacks: each, $']:.0f} in a batch of 4; C1 is about ${c1['10 jacks: each, $']:.0f} per jack in a batch of 10 and ${c1['4 jacks: each, $']:.0f} in a batch of 4; with surplus steel about ${c1['10: surplus steel, each, $']:.0f}.** The strength build (S1) is about ${s1['10 jacks: each, $']:.0f} and ${s1['4 jacks: each, $']:.0f}; with surplus steel about ${s1['10: surplus steel, each, $']:.0f}.
 - **Batch size matters because steel is sold in sticks.** At 4 jacks most of what you pay for is left over. At 10 to 16 the cost per jack settles.
 - **Surplus (less-than-prime) steel roughly halves the steel cost.** Texas Iron & Metal listed plate at $59.50 to $73.50 per 100 lb in its July 2026 specials; $0.75 per lb is used here to allow for small pieces. Retail cut lengths at Steel Supply L.P. work out near $1.47 per lb for flat bar and $2.05 per lb for pipe.
 - **Rod and nuts cost more than first priced.** The 1 in rod is now the plain-finish one ($37.91, or $89.13 for three) because it is welded; the first table used a zinc-plated rod at $18.94. The 1-1/2 in Acme rod ($22.31 per ft) and nut ($21.86) are now the maker's listed prices. C1 rose about ${c1['10 jacks: each, $'] - 48:.0f} a jack at ten and S1 about ${s1['10 jacks: each, $'] - 90:.0f}.
@@ -263,7 +265,8 @@ All capacities are calculated, not tested.
 ## Summary
 
 - **{', '.join(rk[rk.meets_all_three].design)} meet all three demands.** {', '.join(rk[rk.meets_hold_only & ~rk.meets_all_three].design)} meet the two holding demands but their screws should not be turned under a leading pier: lift with a bottle jack and use them to hold.
-- **Best overall and lowest cost that meets all three: C1** (safety {c1.safety}, usability {c1.usability}), about ${c1['10 jacks: each, $']:.0f} per jack in a batch of 10, rated for a {c1.rated_pier_lb:,.0f} lb pier.
+- **Best overall that meets all three: {top.design}** (safety {top.safety}, usability {top.usability}), about ${top['10 jacks: each, $']:.0f} per jack in a batch of 10, rated for a {top.rated_pier_lb:,.0f} lb pier.
+- **C1A is C1 with a 1-1/4 in Acme screw in two heavy hex nuts.** It is rated {c1a.rated_pier_lb:,.0f} lb against C1's {c1.rated_pier_lb:,.0f} lb at about ${c1a['10 jacks: each, $']:.0f} against ${c1['10 jacks: each, $']:.0f}. Its price rests on Zoro's 12-pack of nuts at $3.19 each; other listings are $8.66 (eBay, 3 for $25.99) and $11.99 (GoVets, minimum 3), and the maker's nut is $20.30. With the maker's nuts C1 is the cheaper build.
 - **M1-F and M1-H fail only on turning.** A second nut tack-welded to the first would bring their turning limit to about 6,500 lb.
 - **Most margin: S1**, rated for a {s1.rated_pier_lb:,.0f} lb pier at about ${s1['10 jacks: each, $']:.0f} per jack. Its Acme screw and nuts are mail-order.
 - The order of the top designs does not change between 4, 10 and 16 jacks; only the price per jack does.

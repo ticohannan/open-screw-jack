@@ -26,8 +26,8 @@ Start here:
 
 | If you want | Read |
 |---|---|
-| which jack to build | [`docs/ranking.md`](docs/ranking.md): C1 (cost build) and S1 (strength build) are the two pier jacks that meet every demand of the worked house |
-| how to build it | [`docs/portfolio/C1.md`](docs/portfolio/C1.md), [`docs/portfolio/S1.md`](docs/portfolio/S1.md); low gaps: [`X1`](docs/portfolio/X1.md), [`X2`](docs/portfolio/X2.md); joists: [`J1`](docs/portfolio/J1.md), [`J1-C`](docs/portfolio/J1-C.md); tall: [`TC`](docs/portfolio/TC.md), [`TS`](docs/portfolio/TS.md) |
+| which jack to build | [`docs/ranking.md`](docs/ranking.md): C1A and C1 (cost builds) and S1 (strength build) are the three pier jacks that meet every demand of the worked house |
+| how to build it | [`docs/portfolio/C1A.md`](docs/portfolio/C1A.md), [`docs/portfolio/C1.md`](docs/portfolio/C1.md), [`docs/portfolio/S1.md`](docs/portfolio/S1.md); low gaps: [`X1`](docs/portfolio/X1.md), [`X2`](docs/portfolio/X2.md), [coring press](docs/coring_press.md) for X1's hole; joists: [`J1`](docs/portfolio/J1.md), [`J1-C`](docs/portfolio/J1-C.md); tall: [`TC`](docs/portfolio/TC.md), [`TS`](docs/portfolio/TS.md) |
 | what to buy and where, which wrench, which grease | [`docs/supplies.md`](docs/supplies.md): sellers and item numbers for each build; plain-finish rod and nuts for anything welded |
 | what it costs for 4, 10 or 16 | [`docs/cost.md`](docs/cost.md), prices read 2026-11-24 and 2026-11-25 |
 | why those two | [`docs/optimization.md`](docs/optimization.md) |
@@ -60,6 +60,7 @@ in a steel nut should not be turned (lift with a bottle jack and run the nut up 
 | [M1-H](docs/design_sheets/M1-H.md) | 20 | 14,810 | screw: yield/buckling (K=2.0) | 7,340 | 5,190 | 3,900 | 2,550 | 3,270 |
 | [M2](docs/design_sheets/M2.md) | 17.4 | 8,650 | top: bearing on wood (side grain) | 5,060 | 3,800 | 2,820 | 1,760 | 1,980 |
 | [C1](docs/design_sheets/C1.md) | 18.9 | 8,800 | top: bearing on wood (side grain) | 4,970 | 3,600 | 2,650 | 1,490 | 6,230 |
+| [C1A](docs/design_sheets/C1A.md) | 18.6 | 9,200 | top: bearing on wood (side grain) | 5,420 | 4,830 | 4,130 | 2,770 | 6,550 |
 | [S1](docs/design_sheets/S1.md) | 19.5 | 15,330 | top: bearing on wood (side grain) | 9,220 | 8,250 | 6,770 | 4,480 | 9,400 |
 | [X1](docs/design_sheets/X1.md) | 5.4 | 7,110 | base plate: first yield round the nut (uniform pad pressure) | 5,430 | 4,860 | 3,950 | 2,750 | 6,230 |
 | [X2](docs/design_sheets/X2.md) | 6.5 | 14,410 | base plate: first yield round the nut (uniform pad pressure) | 9,870 | 9,090 | 8,320 | 6,210 | 9,400 |
@@ -68,7 +69,7 @@ in a steel nut should not be turned (lift with a bottle jack and run the nut up 
 <!-- DECISION_TABLE_END -->
 
 Demand in the worked house: about 3.0 kip on a pier while lifting, 4.6 kip on the jack leading the lift, and 6.1 kip
-as the bound when both neighbours unload (`docs/mcilhenny.md`). C1, S1, X1 and X2 are the only designs whose screws may be
+as the bound when both neighbours unload (`docs/mcilhenny.md`). C1A, C1, S1, X1 and X2 are the only designs whose screws may be
 turned under a leading pier; the others hold, and are raised with a bottle jack. J1 and J1-C are rated under one 2x joist on edge, not a beam.
 
 Each design has a portfolio page in [`docs/portfolio/`](docs/portfolio/README.md) and a shorter sheet in
@@ -97,6 +98,8 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 8. **Two builds come out of the search.** C1 (2 in pipe, 1 in-8 all-thread, coupling nut, 3/8 in plates): 8.8 kip
    braced, 3.6 kip free-standing at 2 degrees, about $58 each in a batch of 10. S1 (2 in pipe, 1-1/2 in-4 Acme,
    two nuts, 4 x 8 x 3/4 head): 15.3 kip braced, 8.2 kip free-standing at 2 degrees, about $114 each.
+   C1A is C1 with a 1-1/4 in-5 Acme screw in two heavy hex nuts: 4.8 kip free-standing at 2 degrees, about $56 each,
+   on a 12-pack of nuts at $3.19 each; it is now the first cost build.
    The earlier M1 proposals (3 in pipe, guided 1-1/4 in Acme) cost more and carry less sideways.
 9. **A long nut is what lets a screw lift.** A coupling nut or two nuts run together raises the turning limit from
    2 to 3 kip to 6 to 9 kip for a few dollars.
@@ -109,7 +112,7 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 
 13. **A 5 in gap needs the nut below the plate.** A screw standing above its nut gets about 1-3/4 in of lift from a 4-3/8 in jack.
     X1 welds a coupling nut through the base plate so it hangs in a hole through the pad: 1-7/8 in above the pad, 3-1/2 in of lift,
-    7.1 kip braced, about $35 each at ten. X2 is the same with the 1-1/2 in Acme screw. Both need a hole in the ground.
+    7.1 kip braced, about $35 each at ten. X2 is the same with the 1-1/2 in Acme screw. Both need a hole in the ground; a coring press turned down against the beam makes X1's (`docs/coring_press.md`).
 14. **A joist jack can be light.** Six inches of a 2x edge takes 5.1 kip, and a 12 ft joist reaches its own bending limit before the jack
     sees about 1.3 kip. J1 (1-1/4 in pipe, 3/4 in-10 rod, channel head) is sized to that, about $38 each at ten.
     A sag that has set cannot be jacked out; the sister is fitted to the joist.
@@ -154,10 +157,11 @@ python analysis/16_supplies.py
 python analysis/12_portfolio.py
 python analysis/13_site.py
 python analysis/14_solidworks_handoff.py
+python analysis/17_coring_cup.py
 ```
 
 `10_optimize.py` reads the demand written by `09`; `11`, `12` and `15` read the tables of `01`, `02`, `03` and `09`; `16` reads `15`; run `06` again before `13`.
-`python analysis/03_solid_fea.py f6` runs one solid case alone (here the recessed-nut base plates); `OSJ_F2_KEYS=C1` limits the cap-plate case to one design.
+`python analysis/03_solid_fea.py f6` runs one solid case alone (here the recessed-nut base plates); `OSJ_F2_KEYS=C1` limits the cap-plate case to one design, and `OSJ_STACK_KEYS=C1A` reruns the stack model for one design.
 
 Validation of each tool against a known answer is in `results/tables/validation_cross_solver.csv`.
 

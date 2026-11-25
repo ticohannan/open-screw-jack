@@ -5,7 +5,7 @@ Made by `analysis/10_optimize.py`. Everything here is calculated, not tested.
 ## Summary
 
 - **Cost build, C1:** 2 in pipe, 1 in-8 all-thread, a coupling nut, every plate from one 3/8 x 4 flat bar. It meets all three McIlhenny demands with all-thread and a coupling nut, which fastener suppliers stock in plain finish.
-- **C1 is no longer the cheapest on paper.** With the prices corrected on 2026-11-25 (plain rod, listed coupling nut), the search's lowest-cost pick is the same jack with a 1-1/4 in-5 Acme screw and two nuts: $56 against $58 each at ten, and 4,835 lb free-standing at 2 degrees against 3,565 lb. That rests on one listing of Acme nuts at $3.19 each in a pack of 12; with the maker's own nut at $20.30 the same jack costs about $89. C1 stays the cost build until that nut price is confirmed; the Acme nut is also medium-carbon steel, which is harder to weld.
+- **C1A replaces C1 as the first cost build.** With the prices corrected on 2026-11-25 (plain rod, listed coupling nut), the search's lowest-cost pick is the same jack with a 1-1/4 in-5 Acme screw and two nuts: $56 against $58 each at ten, and 4,835 lb free-standing at 2 degrees against 3,565 lb. It is built as C1A (`portfolio/C1A.md`). Its nut price is confirmed at Zoro (12 for $38.28, plain Grade 5); the next listings are $8.66 and $11.99 each, and with the maker's own nut at $20.30 it costs about $89, when C1 is cheaper. The nuts sit loose on the cap plate, so their medium-carbon steel is never welded.
 - **Strength build, S1:** 2 in pipe, 1-1/2 in-4 Acme screw with two nuts, 6 x 3/8 base, 4 x 8 x 3/4 head. It gives the most free-standing capacity per dollar: about 8,250 lb at 2 degrees against 5,190 lb for the earlier M1-H, at less weight.
 - **The screw diameter is what buys stability.** Tipping is governed by the screw bending at both ends of its exposed length. A wider base, a thicker pipe or a guide sleeve changes little.
 - **A long nut is what lets the screw lift.** One standard nut limits turning under load to about 2,000 lb (1 in-8) or 3,300 lb (1-1/4 in Acme). A coupling nut or two nuts run together doubles or triples that for a few dollars.
@@ -31,7 +31,7 @@ Cheapest passing combination for each screw:
 
 | screw | long nut | guide | pipe | base | plate thickness | head length | head thickness | screw exposed | braced allowable, lb | turning limit, lb | free-standing at 2 deg, lb | cost, $ | weight, lb |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 6,548 | 4,621 | 41.7 | 13.5 |
+| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 6,548 | 4,621 | 37.6 | 13.5 |
 | 1"-8 rod | yes | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 6,230 | 3,565 | 42.7 | 11.8 |
 | 1-1/2"-4 Acme | no | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 4,698 | 4,732 | 58.3 | 14.2 |
 
@@ -39,10 +39,10 @@ Lowest cost for each step up in free-standing capacity:
 
 | screw | long nut | guide | pipe | base | plate thickness | head length | head thickness | screw exposed | braced allowable, lb | turning limit, lb | free-standing at 2 deg, lb | cost, $ | weight, lb |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 6,548 | 4,621 | 41.7 | 13.5 |
-| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 6 | 0.375 | 3 | 9,197 | 6,548 | 4,835 | 43 | 14.4 |
-| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 6 | 0.5 | 3 | 9,888 | 6,548 | 5,167 | 44 | 15.2 |
-| 1-1/4"-5 Acme | yes | no | 2 | 5 | 0.375 | 6 | 0.5 | 3 | 11,356 | 6,548 | 5,545 | 45.4 | 16.2 |
+| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 4 | 0.375 | 3 | 8,652 | 6,548 | 4,621 | 37.6 | 13.5 |
+| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 6 | 0.375 | 3 | 9,197 | 6,548 | 4,835 | 38.9 | 14.4 |
+| 1-1/4"-5 Acme | yes | no | 2 | 4 | 0.375 | 6 | 0.5 | 3 | 9,888 | 6,548 | 5,167 | 39.9 | 15.2 |
+| 1-1/4"-5 Acme | yes | no | 2 | 5 | 0.375 | 6 | 0.5 | 3 | 11,356 | 6,548 | 5,545 | 41.3 | 16.2 |
 | 1-1/2"-4 Acme | no | no | 2 | 5 | 0.375 | 4 | 0.375 | 3 | 8,652 | 4,698 | 5,810 | 59.7 | 15.1 |
 | 1-1/2"-4 Acme | no | no | 2 | 5 | 0.375 | 6 | 0.375 | 3 | 9,592 | 4,698 | 5,880 | 60.9 | 16 |
 | 1-1/2"-4 Acme | no | no | 2 | 5 | 0.375 | 6 | 0.5 | 3 | 11,752 | 4,698 | 6,827 | 61.9 | 16.8 |
@@ -54,23 +54,23 @@ Lowest cost for each step up in free-standing capacity:
 
 1. **Screw diameter.** Along the front, capacity steps up with the screw: 1 in, then 1-1/4 in Acme, then 1-1/2 in Acme. Within one screw size the head and base add a few hundred pounds.
 2. **Exposed length.** Every combination on the front keeps 3 in of screw exposed. Use a longer pipe, not a longer screw, to gain height.
-3. **Guide sleeve.** No guided combination is on the front. In this model a guide fixes the screw at its root, but the clearance it needs lets the screw tilt first, and that uses up lean. Cheapest passing guided build: $45 for 3,300 lb; the same screw without a guide: $43 for 3,565 lb. The guided M1 designs stay in the repo; contact analysis in SolidWorks is the way to settle this (`handoff/solidworks/KIT_GAPS.md` G4).
+3. **Guide sleeve.** No guided combination is on the front. In this model a guide fixes the screw at its root, but the clearance it needs lets the screw tilt first, and that uses up lean. Cheapest passing guided build: $43 for 4,550 lb; the same screw without a guide: $38 for 4,621 lb. The guided M1 designs stay in the repo; contact analysis in SolidWorks is the way to settle this (`handoff/solidworks/KIT_GAPS.md` G4).
 4. **Pipe.** A 2 in pipe is enough. The 1-1/2 in Acme nut is 2-3/8 in across flats and sits directly over the pipe wall, so the cap plate is not in bending.
 5. **Lag holes.** Lagging the plates changes little on the 1 in screw and adds about 221 lb on S1 (closed form). They are there to stop kick-out.
 
 ## The builds chosen, and what was added to the search result
 
-- **C1** was the lowest-cost pick when the search was first run, with a 4 x 6 head instead of 4 x 4 to make room for two lag holes on the beam's centre line. At today's prices its Acme twin (last row) is a dollar or two cheaper and carries more sideways; see the summary for why it was not adopted.
+- **C1** was the lowest-cost pick when the search was first run, with a 4 x 6 head instead of 4 x 4 to make room for two lag holes on the beam's centre line. At today's prices its Acme twin (last row, built as C1A) is a dollar or two cheaper and carries more sideways.
 - **S1** is the "most free-standing capacity per dollar" pick with a second nut (turning limit 9,400 lb instead of 4,700 lb) and lag holes in base and head.
 
 | design | braced allowable, lb | turning limit, lb | free-standing at 2 deg, closed form, lb | free-standing at 2 deg, with the stack model, lb | lagged, closed form, lb | on a single 2x, flat head, lb | on a single 2x, saddle head, lb | cost, stock used, $ | weight, lb |
 |---|---|---|---|---|---|---|---|---|---|
 | D1-B | 8,652 | 1,982 | 3,630 | 3,670 | - | 3,708 | 6,780 | 28.5 | 12.2 |
-| M1-F | 10,629 | 3,274 | 5,188 | 5,090 | - | 4,555 | 6,780 | 62.8 | 25.2 |
-| M1-H | 14,809 | 3,274 | 5,142 | 5,190 | - | 6,400 | 6,780 | 67.6 | 28.5 |
+| M1-F | 10,629 | 3,274 | 5,188 | 5,090 | - | 4,555 | 6,780 | 57.5 | 25.2 |
+| M1-H | 14,809 | 3,274 | 5,142 | 5,190 | - | 6,400 | 6,780 | 62.3 | 28.5 |
 | C1 | 8,801 | 6,230 | 3,565 | 3,600 | 3,565 | 3,772 | 6,780 | 46.1 | 12.9 |
 | S1 | 15,329 | 9,395 | 8,361 | 8,250 | 8,582 | 6,569 | 6,780 | 100 | 24.1 |
-| C1 with a 1-1/4 in Acme screw | 9,197 | 6,548 | 4,835 | - | 5,103 | 3,942 | - | 45.2 | 14.6 |
+| C1 with a 1-1/4 in Acme screw | 9,197 | 6,548 | 4,835 | - | 5,103 | 3,942 | - | 41.1 | 14.6 |
 
 The stack-model column is the value used on the design sheets (the lower of the OpenSeesPy model and the closed form at every load).
 Whole-jack elastic buckling by CalculiX: C1 74 kip, S1 121 kip (`results/tables/fea_whole_jack_buckling.csv`), far above the allowables.

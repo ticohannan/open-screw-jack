@@ -110,6 +110,14 @@ C1,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 tall",0.66
 C1,jack_screw,1,LCROD,"1""-8 UNC rod x 10.1 long",2.26
 C1,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.12
 C1,head_plate,1,A36,4 x 6 x 0.375 head plate welded to the screw,2.52
+C1A,base_plate,1,A36,4 x 4 x 0.375 plate,1.7
+C1A,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
+C1A,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.312 hole",1.56
+C1A,jacking_nut,1,steel,"1-1/4""-5 Acme heavy hex nut, lower of two",0.79
+C1A,jacking_nut_2,1,steel,"1-1/4""-5 Acme heavy hex nut, upper of two, tack-welded to the lower",0.79
+C1A,jack_screw,1,ACME-LC,"1-1/4""-5 Acme rod x 9.9 long",3.44
+C1A,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.4
+C1A,head_plate,1,A36,4 x 6 x 0.375 head plate welded to the screw,2.52
 S1,base_plate,1,A36,"6 x 6 x 0.375 plate, four 7/16 holes",3.76
 S1,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
 S1,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.562 hole",1.5

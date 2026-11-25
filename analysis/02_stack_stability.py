@@ -80,9 +80,9 @@ val.to_csv(TAB / "validation_stack_model.csv", index=False); print(val.to_string
 # %%
 rows, curves = [], {}
 site0 = dz.Site()
-for j in dz.VARIANTS:
-    if j.key == "D4":
-        continue
+ONLY = [k for k in os.environ.get("OSJ_STACK_KEYS", "").split(",") if k]   # e.g. OSJ_STACK_KEYS=C1A reruns one design and keeps the other rows
+RUN = [j for j in dz.VARIANTS if j.key != "D4" and (not ONLY or j.key in ONLY)]
+for j in RUN:
     sj = dz.design_site(j)                 # one 2x on edge for the joist jacks, a 4x beam for the rest
     for P in LOADS:
         o, s = run(j, sj, P)
@@ -93,6 +93,10 @@ for j in dz.VARIANTS:
                          status=s["status"], height_in=round(s["height"], 1)))
         curves[(j.key, P)] = o
 res = pd.DataFrame(rows)
+if ONLY:
+    old = pd.read_csv(TAB / "stack_racking.csv")
+    old = old[~old.variant.isin(ONLY)][[c for c in res.columns]]
+    res = pd.concat([old, res]).set_index("variant").loc[[v.key for v in dz.VARIANTS if v.key != "D4"]].reset_index()
 res["tip_model_raw"] = res.tip_deg
 res["tip_deg"] = res.groupby("variant", sort=False).tip_deg.transform(lambda v: envelope(v.values))
 res["tip_used_deg"] = np.fmin(res.tip_deg, res.hand_tip_deg)         # lower of model and closed form (closed form alone where the solver stopped)
@@ -128,6 +132,8 @@ for (key, P), o in curves.items():
         idx = np.unique(np.linspace(0, len(o["H"]) - 1, 45).astype(int))
         cj.setdefault(key, {})[str(int(P))] = dict(lean=[round(float(v), 2) for v in o["lean"][idx]],
                                                   h_pct=[round(float(v) / P * 100, 2) for v in o["H"][idx]])
+if ONLY:
+    cj = {**{k: v for k, v in json.loads((TAB / "racking_curves.json").read_text()).items() if k not in ONLY}, **cj}
 (TAB / "racking_curves.json").write_text(json.dumps(cj))
 
 # %% [markdown]
@@ -135,9 +141,7 @@ for (key, P), o in curves.items():
 
 # %%
 thr = []
-for j in dz.VARIANTS:
-    if j.key == "D4":
-        continue
+for j in RUN:
     for P in (3000.0, 6000.0):
         o = curves[(j.key, P)]
         row = dict(variant=j.key, P_lb=P)
@@ -145,9 +149,14 @@ for j in dz.VARIANTS:
             row[f"H/P % at {a} deg"] = (round(float(np.interp(a, o["lean"], o["H"])) / P * 100, 1)
                                         if len(o["H"]) and o["lean"][-1] >= a else np.nan)
         thr.append(row)
-thr = pd.DataFrame(thr); thr.to_csv(TAB / "sideways_force_vs_lean.csv", index=False); print(thr.to_string(index=False))
+thr = pd.DataFrame(thr)
+if ONLY:
+    thr = pd.concat([pd.read_csv(TAB / "sideways_force_vs_lean.csv").query("variant not in @ONLY"), thr])
+thr.to_csv(TAB / "sideways_force_vs_lean.csv", index=False); print(thr.to_string(index=False))
 
 # %%
+if ONLY:
+    raise SystemExit(f"reran {ONLY}; figures and the later sections are unchanged")
 fig, axs = plt.subplots(1, 2, figsize=(11.5, 4.4))
 for ax, key in zip(axs, ["D1-B", "M1-F"]):
     for P, c in zip([2000., 5000., 8000., 12000.], SEQ[1::2] + [SEQ[-1]]):

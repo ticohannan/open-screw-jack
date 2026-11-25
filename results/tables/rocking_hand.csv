@@ -119,6 +119,14 @@ C1,5000.0,4.14,nut/cap plate + head/beam
 C1,6000.0,3.36,nut/cap plate + head/beam
 C1,8000.0,2.33,nut/cap plate + head/beam
 C1,10000.0,1.67,nut/cap plate + head/beam
+C1A,1000.0,8.03,nut/cap plate + head/beam
+C1A,2000.0,7.65,nut/cap plate + head/beam
+C1A,3000.0,7.28,nut/cap plate + head/beam
+C1A,4000.0,6.9,nut/cap plate + head/beam
+C1A,5000.0,6.53,nut/cap plate + head/beam
+C1A,6000.0,5.84,nut/cap plate + head/beam
+C1A,8000.0,4.22,nut/cap plate + head/beam
+C1A,10000.0,3.18,nut/cap plate + head/beam
 S1,1000.0,8.37,nut/cap plate + head/beam
 S1,2000.0,8.17,nut/cap plate + head/beam
 S1,3000.0,7.98,nut/cap plate + head/beam

@@ -178,6 +178,7 @@ W = []
 def wr(k, part, af, turned, src):
     W.append({"design": k, "what you turn": part, "across flats, in": frac(af), "to lift": turned, "size from": src})
 wr("C1", '1"-8 coupling nut', 1.375, "the nut, on the cap plate", "two sellers' listings [ZORO-CN], [USCC]")
+wr("C1A", '1-1/4"-5 Acme heavy hex nuts (pair)', 2.0, "the nut, on the cap plate", "seller's listing [ZORO], maker's page [ROTON]")
 wr("S1", '1-1/2"-4 Acme hex nuts (pair)', 2.375, "the nut, on the cap plate", "maker's page [ROTON-150]")
 wr("X1", '1"-8 hex nut welded on the screw', 1.5, "the screw, under the loose head plate", "seller's listing [USCC]")
 wr("X2", '1-1/2"-4 Acme hex nut welded on the screw', 2.375, "the screw, under the loose head plate", "maker's page [ROTON-150]")

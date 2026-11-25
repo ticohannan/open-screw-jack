@@ -12,7 +12,7 @@ Source: this study. Calculated, not tested. Units: inches and pounds.
 | Height at full extension | 19.8 in |
 | Weight | 25 lb |
 | Material cost each, batch of 4 / 10 / 16 | $198 / $94 / $83 (with surplus steel $59 / $48 / $47) |
-| Ranking among the short jacks | 6 of 17: safety 9.9, usability 6.2, cost 2.0 |
+| Ranking among the short jacks | 7 of 18: safety 9.9, usability 6.2, cost 2.0 |
 
 ## Where it is safe
 

@@ -13,7 +13,7 @@ import numpy as np, pandas as pd
 from osj import designs as dz, cost, cutlist as cl, supplies as sp
 from osj.drawings import frac
 TAB, DOC = ROOT / "results/tables", ROOT / "docs"
-KEYS = ["C1", "S1", "X1", "X2", "J1", "J1-C", "TC", "TS"]
+KEYS = ["C1A", "C1", "S1", "X1", "X2", "J1", "J1-C", "TC", "TS"]
 N = 10
 
 
@@ -40,6 +40,7 @@ def link(s):
 
 WELDED = {  # which bought parts are welded in each build
     "C1": "rod (head plate and stop nut), stop nut. The coupling nut is loose.",
+    "C1A": "rod (head plate and stop nut), stop nut. The two Acme nuts are loose, so buy plain low-carbon rod, not B7.",
     "S1": "rod (head plate and stop collar); the two Acme nuts are tack-welded to each other.",
     "X1": "rod, coupling nut (structural weld to the base plate), wrench nut.",
     "X2": "rod, both Acme nuts (structural weld), wrench nut.",

@@ -171,6 +171,15 @@ C1,"body pipe: column, top held (K=1.0)",34135.46520214959,1.67,20440.3983246404
 C1,"weld: pipe to plates (fillet all round, no end bearing assumed)",34119.51991252056,2.0,17059.75995626028,"0.154 in effective leg, E7018",strength
 C1,base: bearing on wood block (side grain),15096.8,,9887.5,effective footprint 4.00 x 4.00 in (plate 4 x 0.375),wood
 C1,top: bearing on wood (side grain),13459.96597230659,,8801.422363656638,effective footprint 3.50 x 4.08 in (plate 4 x 0.375),wood
+C1A,screw: yield/buckling (K=2.0),25478.36579849322,1.67,15256.506466163606,"root dia 0.999 in, free length 5.50 in",strength
+C1A,threads: stripping,180513.24352151397,2.0,90256.62176075699,"engaged length 2.50 in, nut Fu 60 ksi assumed",strength
+C1A,threads: turning under load (wear/galling),6548.257187326223,1.0,6548.257187326223,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
+C1A,nut seat: bearing on cap plate,115902.67959411781,2.0,57951.33979705891,seat area 1.79 in^2,strength
+C1A,"body pipe: column, sway mode (K=2.1 on full height)",31008.507443299055,1.67,18567.968528921592,"2"" Sch 40, KL = 39 in",strength
+C1A,"body pipe: column, top held (K=1.0)",34161.67503091995,1.67,20456.0928328862,KL = 19 in,info
+C1A,"weld: pipe to plates (fillet all round, no end bearing assumed)",34119.51991252056,2.0,17059.75995626028,"0.154 in effective leg, E7018",strength
+C1A,base: bearing on wood block (side grain),15096.8,,9887.5,effective footprint 4.00 x 4.00 in (plate 4 x 0.375),wood
+C1A,top: bearing on wood (side grain),14120.450972306591,,9196.922363656642,effective footprint 3.50 x 4.28 in (plate 4 x 0.375),wood
 S1,screw: yield/buckling (K=2.0),37155.964803348776,1.67,22249.08072056813,"root dia 1.196 in, free length 6.00 in",strength
 S1,threads: stripping,257876.06217359137,2.0,128938.03108679569,"engaged length 3.00 in, nut Fu 60 ksi assumed",strength
 S1,threads: turning under load (wear/galling),9395.325529641974,1.0,9395.325529641974,flank pressure limit 1450 psi; holding a static load is not limited by this,operation

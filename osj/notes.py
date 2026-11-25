@@ -95,6 +95,15 @@ NOTES = {
               "Free-standing use above about 3.5 kip, or with more than 3 in of screw exposed."],
         fix=["The strength build (S1) where a jack may have to stand alone under a heavy pier.",
              "A 6 x 6 base where it will stand on a single 2x pad."]),
+    "C1A": dict(
+        verdict="C1 with its 1 in all-thread and coupling nut swapped for a 1-1/4 in Acme screw in two stacked heavy hex nuts. Same pipe, plates and head. It costs a little less than C1 at Zoro's 12-pack nut price and stands a third more sideways load, so it is now the first cost pick. Calculated, not tested.",
+        use=["Lifting and holding the McIlhenny piers (about 3 kip each, up to 6 kip when leading) with the house braced or cribbed.",
+             "Free-standing to about 4.8 kip at 2 degrees of lean."],
+        dont=["A single 2x joist on edge above about 3.9 kip: use a spreader.",
+              "B7 alloy Acme rod: it needs preheat to weld the stop nut. Buy plain low-carbon rod.",
+              "More than 3 in of screw exposed."],
+        fix=["The strength build (S1) where a jack may have to stand alone under a heavy pier.",
+             "C1 if the 12-pack of nuts is out of stock and the only single nut is the maker's ($20)."]),
     "S1": dict(
         verdict="Most free-standing capacity per dollar in the design search. The 1-1/2 in Acme screw is what carries sideways load; its wide nut sits over the pipe wall, so a 2 in pipe and 3/8 in plates are enough. Still calculated, not tested.",
         use=["Perimeter and spine piers, lifting or holding, to about 15 kip braced against a 4x beam.",

@@ -41,7 +41,8 @@ ROD = {   # (label, material) -> (stick in, price, status, tag)
     ('1"-8 UNC', "LCROD"): [(36, 37.91, "excerpt", "BOLTDEPOT", (3, 89.13))],   # plain finish, product 23615; bag of 3 $89.13
                                                                               # (the zinc-plated rod priced before, $18.94 [MUTUAL], must not be welded)
     ('1-1/4"-7 UNC', "LCROD"): [(36, 46.39, "excerpt", "ZORO")],
-    ('1-1/4"-5 Acme', "ACME-LC"): [(12, 18.83, "listed", "ROTON")],          # sold by the foot, cut free
+    ('1-1/4"-5 Acme', "ACME-LC"): [(12, 18.83, "listed", "ROTON"),           # part 59474, sold by the foot, cut free; shipping not checked
+                                   (72, 83.45, "excerpt", "ZORO-BB", (5, 417.25))],  # Big Bolt RODG211456, plain low carbon, 6 ft, sold in 5s, free shipping
     ('1-1/2"-4 Acme', "ACME-LC"): [(12, 22.31, "listed", "ROTON")],          # part 59287, per foot [ROTON-150]
     ('3/4"-10 UNC', "LCROD"): [(36, 19.99, "excerpt", "USCC")],              # plain A307, SKU TRA-3436
 }

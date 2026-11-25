@@ -183,7 +183,7 @@ Made by `analysis/10_optimize.py`. Everything here is calculated, not tested.
 ## Summary
 
 - **Cost build, C1:** 2 in pipe, 1 in-8 all-thread, a coupling nut, every plate from one 3/8 x 4 flat bar. It meets all three McIlhenny demands with all-thread and a coupling nut, which fastener suppliers stock in plain finish.
-- **C1 is no longer the cheapest on paper.** With the prices corrected on 2026-11-25 (plain rod, listed coupling nut), the search's lowest-cost pick is the same jack with a 1-1/4 in-5 Acme screw and two nuts: ${btw:.0f} against ${bc1:.0f} each at ten, and {fin.loc[twin.key, 'free-standing at 2 deg, closed form, lb']:,.0f} lb free-standing at 2 degrees against {fin.loc['C1', 'free-standing at 2 deg, closed form, lb']:,.0f} lb. That rests on one listing of Acme nuts at $3.19 each in a pack of 12; with the maker's own nut at $20.30 the same jack costs about ${btw_roton:.0f}. C1 stays the cost build until that nut price is confirmed; the Acme nut is also medium-carbon steel, which is harder to weld.
+- **C1A replaces C1 as the first cost build.** With the prices corrected on 2026-11-25 (plain rod, listed coupling nut), the search's lowest-cost pick is the same jack with a 1-1/4 in-5 Acme screw and two nuts: ${btw:.0f} against ${bc1:.0f} each at ten, and {fin.loc[twin.key, 'free-standing at 2 deg, closed form, lb']:,.0f} lb free-standing at 2 degrees against {fin.loc['C1', 'free-standing at 2 deg, closed form, lb']:,.0f} lb. It is built as C1A (`portfolio/C1A.md`). Its nut price is confirmed at Zoro (12 for $38.28, plain Grade 5); the next listings are $8.66 and $11.99 each, and with the maker's own nut at $20.30 it costs about ${btw_roton:.0f}, when C1 is cheaper. The nuts sit loose on the cap plate, so their medium-carbon steel is never welded.
 - **Strength build, S1:** 2 in pipe, 1-1/2 in-4 Acme screw with two nuts, 6 x 3/8 base, 4 x 8 x 3/4 head. It gives the most free-standing capacity per dollar: about {final.set_index('design').loc['S1', 'free-standing at 2 deg, with the stack model, lb']:,.0f} lb at 2 degrees against {final.set_index('design').loc['M1-H', 'free-standing at 2 deg, with the stack model, lb']:,.0f} lb for the earlier M1-H, at less weight.
 - **The screw diameter is what buys stability.** Tipping is governed by the screw bending at both ends of its exposed length. A wider base, a thicker pipe or a guide sleeve changes little.
 - **A long nut is what lets the screw lift.** One standard nut limits turning under load to about 2,000 lb (1 in-8) or 3,300 lb (1-1/4 in Acme). A coupling nut or two nuts run together doubles or triples that for a few dollars.
@@ -223,7 +223,7 @@ Lowest cost for each step up in free-standing capacity:
 
 ## The builds chosen, and what was added to the search result
 
-- **C1** was the lowest-cost pick when the search was first run, with a 4 x 6 head instead of 4 x 4 to make room for two lag holes on the beam's centre line. At today's prices its Acme twin (last row) is a dollar or two cheaper and carries more sideways; see the summary for why it was not adopted.
+- **C1** was the lowest-cost pick when the search was first run, with a 4 x 6 head instead of 4 x 4 to make room for two lag holes on the beam's centre line. At today's prices its Acme twin (last row, built as C1A) is a dollar or two cheaper and carries more sideways.
 - **S1** is the "most free-standing capacity per dollar" pick with a second nut (turning limit 9,400 lb instead of 4,700 lb) and lag holes in base and head.
 
 {md(final)}

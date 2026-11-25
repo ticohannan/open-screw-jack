@@ -6,7 +6,7 @@ labour and tools are not counted.
 
 ## Summary
 
-- **The cost build (C1) is about $58 per jack in a batch of 10 and $85 in a batch of 4; with surplus steel about $42.** The strength build (S1) is about $114 and $158; with surplus steel about $89.
+- **The cost builds: C1A is about $56 per jack in a batch of 10 and $79 in a batch of 4; C1 is about $58 per jack in a batch of 10 and $85 in a batch of 4; with surplus steel about $42.** The strength build (S1) is about $114 and $158; with surplus steel about $89.
 - **Batch size matters because steel is sold in sticks.** At 4 jacks most of what you pay for is left over. At 10 to 16 the cost per jack settles.
 - **Surplus (less-than-prime) steel roughly halves the steel cost.** Texas Iron & Metal listed plate at $59.50 to $73.50 per 100 lb in its July 2026 specials; $0.75 per lb is used here to allow for small pieces. Retail cut lengths at Steel Supply L.P. work out near $1.47 per lb for flat bar and $2.05 per lb for pipe.
 - **Rod and nuts cost more than first priced.** The 1 in rod is now the plain-finish one ($37.91, or $89.13 for three) because it is welded; the first table used a zinc-plated rod at $18.94. The 1-1/2 in Acme rod ($22.31 per ft) and nut ($21.86) are now the maker's listed prices. C1 rose about $10 a jack at ten and S1 about $24.
@@ -29,19 +29,20 @@ labour and tools are not counted.
 | D3-B | 119.97 | 54.5 | 71.9 | 49.2 | 0.14 | 70.5 | 47.9 | 54.7 | 20 |
 | D3-M | 37.2 | 24.7 | 21.7 | 17.4 | 0.44 | 20.2 | 15.6 | 13.4 | 3.1 |
 | D4 | 17 | 17 | 11.3 | 11.3 | 0.58 | 9.78 | 9.78 | 8.76 | 7 |
-| D5 | 79.1 | 62.2 | 60.9 | 51.2 | 0.13 | 58.8 | 50.8 | 51.1 | 30.9 |
-| M1 | 212.63 | 59.3 | 99.9 | 48.3 | 0.19 | 87.1 | 47.9 | 63.3 | 25.5 |
-| M1-F | 197.67 | 58.8 | 93.7 | 47.8 | 0.14 | 83.1 | 47.4 | 62.8 | 25.2 |
-| M1-H | 183.42 | 61.3 | 94.9 | 50.3 | 0.28 | 92.5 | 50 | 67.6 | 28.5 |
+| D5 | 79.1 | 62.2 | 60.9 | 51.2 | 0.13 | 58.8 | 50.8 | 45.6 | 30.9 |
+| M1 | 212.63 | 59.3 | 99.9 | 48.3 | 0.19 | 87.1 | 47.9 | 58 | 25.5 |
+| M1-F | 197.67 | 58.8 | 93.7 | 47.8 | 0.14 | 83.1 | 47.4 | 57.5 | 25.2 |
+| M1-H | 183.42 | 61.3 | 94.9 | 50.3 | 0.28 | 92.5 | 50 | 62.3 | 28.5 |
 | M2 | 100.80 | 29.4 | 46.4 | 24.1 | 0.26 | 43.9 | 22.8 | 32.9 | 15 |
 | C1 | 85.3 | 53.4 | 57.7 | 41.9 | 0.11 | 51.2 | 39 | 46.1 | 12.9 |
+| C1A | 79.2 | 47.2 | 55.9 | 40.1 | 0.13 | 50.5 | 38.3 | 41.1 | 14.6 |
 | S1 | 158.00 | 94.6 | 114.07 | 89.4 | 0.18 | 114.67 | 88.1 | 100.09 | 24.1 |
 | X1 | 43.9 | 36.8 | 35.2 | 31 | 0.17 | 34.8 | 28.7 | 30.6 | 6.9 |
 | X2 | 147.50 | 102.16 | 116.32 | 96.9 | 0.18 | 112.84 | 95.6 | 103.02 | 19.4 |
 | J1 | 56.5 | 34.8 | 37.7 | 27.5 | 0.44 | 35.6 | 25.7 | 27.4 | 9.8 |
 | J1-C | 90.8 | 54.5 | 60.9 | 42.9 | 0.19 | 54 | 40.1 | 47.7 | 14.6 |
 | TC | 127.77 | 79.5 | 96.4 | 71.8 | 0.11 | 87.8 | 69.8 | 77.4 | 46.9 |
-| TS | 262.78 | 103.60 | 200.64 | 96.4 | 0.06 | 191.50 | 94.6 | 163.01 | 70.7 |
+| TS | 262.78 | 103.60 | 200.64 | 96.4 | 0.06 | 191.50 | 94.6 | 157.63 | 70.7 |
 
 "Each" buys whole sticks at the listed cut lengths and divides by the batch. "Surplus steel" prices plate and pipe by weight at $0.75 per lb and everything else as listed.
 "Stock used only" charges just the inches used, which a large batch approaches. Each batch also carries $35 for one large drill bit or cutter, plus electrodes, cut-off wheels and paint.
@@ -130,6 +131,7 @@ Source tags are in `docs/bibliography.md`, sections 7 and 9.
 | 1"-8 UNC rod | 3 ft | 37.9 | 12.6 | excerpt | BOLTDEPOT |
 | 1-1/4"-7 UNC rod | 3 ft | 46.4 | 15.5 | excerpt | ZORO |
 | 1-1/4"-5 Acme rod | 1 ft | 18.8 | 18.8 | listed | ROTON |
+| 1-1/4"-5 Acme rod | 6 ft | 83.5 | 13.9 | excerpt | ZORO-BB |
 | 1-1/2"-4 Acme rod | 1 ft | 22.3 | 22.3 | listed | ROTON |
 | 3/4"-10 UNC rod | 3 ft | 20 | 6.66 | excerpt | USCC |
 | 2x4 treated Southern Pine No.2 | 8 ft | 3.98 | 0.497 | excerpt | HD |

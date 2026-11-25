@@ -4194,6 +4194,280 @@
     "10 deg": 0.0
    }
   },
+  "C1A": {
+   "parameters": {
+    "key": "C1A",
+    "title": "Cost build, Acme: as C1 with a 1-1/4\"-5 Acme screw in two heavy hex nuts",
+    "source": "this study (design search)",
+    "body": {
+     "nps": "2",
+     "sch": 40,
+     "grade": "A53B"
+    },
+    "body_len": 12,
+    "base": [
+     4,
+     0.375
+    ],
+    "cap": [
+     4,
+     0.375
+    ],
+    "screw": {
+     "D": 1.25,
+     "tpi": 5,
+     "form": "ACME",
+     "minor": 0.999
+    },
+    "screw_mat": "ACME-LC",
+    "ext": 3.0,
+    "nut_heavy": true,
+    "nut_len": 2.5,
+    "top": [
+     "plate",
+     4,
+     0.375
+    ],
+    "guide_len": 0.0,
+    "guide_pipe": null,
+    "guide_slop": 0.0,
+    "head_len": 6.0,
+    "head_stiff": false,
+    "lag": {
+     "D": 0.375,
+     "pen": 2.5,
+     "base_n": 0,
+     "base_edge": 0.75,
+     "head_n": 2
+    },
+    "guide_plate": null,
+    "lugs": null,
+    "weld": [
+     0.1875,
+     "E7018"
+    ],
+    "hole_clear": 0.0625,
+    "af_nut": null,
+    "recess": false,
+    "wrench_h": 0.0,
+    "head_af": null,
+    "role": "pier",
+    "tele": null,
+    "post": null,
+    "assumed": [
+     "two 1-1/4 in-5 Acme heavy hex nuts, 2 in across flats, 1-1/4 in thick each, plain Grade 5 (Zoro G222604021, sold in 12s)",
+     "low-carbon Acme rod at 36 ksi yield; not B7 alloy rod, which needs preheat to weld"
+    ],
+    "notes": "same plates, pipe and head as C1; the 2 in nuts bear on the cap plate just inside the pipe wall"
+   },
+   "height_in": 18.625,
+   "weight_lb": 14.61,
+   "cut_list": [
+    {
+     "part": "base plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 1.7,
+     "desc": "4 x 4 x 0.375 plate"
+    },
+    {
+     "part": "body pipe",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 12,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.66,
+     "desc": "2\" Sch 40 pipe, square ends"
+    },
+    {
+     "part": "cap plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 4,
+     "qty": 1,
+     "holes": "1 x 1.312 hole, centred",
+     "weight_lb": 1.7,
+     "desc": "4 x 4 x 0.375 plate"
+    },
+    {
+     "part": "jacking nut",
+     "stock": [
+      "hardware",
+      "heavy hex nut 1-1/4\"-5 Acme"
+     ],
+     "length": 0,
+     "qty": 2,
+     "holes": "",
+     "weight_lb": 1.52,
+     "desc": "two 1-1/4\"-5 Acme heavy hex nuts, tack-welded together on the screw"
+    },
+    {
+     "part": "jack screw",
+     "stock": [
+      "rod",
+      "1-1/4\"-5 Acme",
+      "ACME-LC"
+     ],
+     "length": 9.875,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 3.04,
+     "desc": "1-1/4\"-5 Acme rod"
+    },
+    {
+     "part": "stop nut",
+     "stock": [
+      "hardware",
+      "stop collar"
+     ],
+     "length": 0,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.2,
+     "desc": "nut or collar welded on the bottom of the screw (over-travel stop)"
+    },
+    {
+     "part": "head plate",
+     "stock": [
+      "flat",
+      0.375,
+      4.0
+     ],
+     "length": 6.0,
+     "qty": 1,
+     "holes": "2 x 7/16 holes on the long centre line, 3/4 in from each end",
+     "weight_lb": 2.55,
+     "desc": "4 x 6 x 0.375 head plate"
+    },
+    {
+     "part": "lag screws",
+     "stock": [
+      "hardware",
+      "lag 3/8 x 4"
+     ],
+     "length": 0,
+     "qty": 2,
+     "holes": "",
+     "weight_lb": 0.24,
+     "desc": "3/8 x 4 hex lag screws with washers (used when the jack is fastened down)"
+    }
+   ],
+   "welds": [
+    {
+     "joint": "body pipe to base plate, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "cap plate to pipe, all round",
+     "fillet_leg_in": 0.154,
+     "length_in": 7.46
+    },
+    {
+     "joint": "stop nut or collar to the screw end",
+     "fillet_leg_in": 0.125,
+     "length_in": 3.93
+    },
+    {
+     "joint": "two jacking nuts to each other, 3 tacks",
+     "fillet_leg_in": 0.125,
+     "length_in": 1.5
+    },
+    {
+     "joint": "head plate to the screw end, all round",
+     "fillet_leg_in": 0.25,
+     "length_in": 3.93
+    }
+   ],
+   "limit_states": [
+    {
+     "mode": "screw: yield/buckling (K=2.0)",
+     "expected_onset_lb": 25478,
+     "safety_factor": 1.67,
+     "allowable_lb": 15257,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: stripping",
+     "expected_onset_lb": 180513,
+     "safety_factor": 2.0,
+     "allowable_lb": 90257,
+     "kind": "strength"
+    },
+    {
+     "mode": "threads: turning under load (wear/galling)",
+     "expected_onset_lb": 6548,
+     "safety_factor": 1.0,
+     "allowable_lb": 6548,
+     "kind": "operation"
+    },
+    {
+     "mode": "nut seat: bearing on cap plate",
+     "expected_onset_lb": 115903,
+     "safety_factor": 2.0,
+     "allowable_lb": 57951,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, sway mode (K=2.1 on full height)",
+     "expected_onset_lb": 31009,
+     "safety_factor": 1.67,
+     "allowable_lb": 18568,
+     "kind": "strength"
+    },
+    {
+     "mode": "body pipe: column, top held (K=1.0)",
+     "expected_onset_lb": 34162,
+     "safety_factor": 1.67,
+     "allowable_lb": 20456,
+     "kind": "info"
+    },
+    {
+     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "expected_onset_lb": 34120,
+     "safety_factor": 2.0,
+     "allowable_lb": 17060,
+     "kind": "strength"
+    },
+    {
+     "mode": "base: bearing on wood block (side grain)",
+     "expected_onset_lb": 15097,
+     "safety_factor": null,
+     "allowable_lb": 9888,
+     "kind": "wood"
+    },
+    {
+     "mode": "top: bearing on wood (side grain)",
+     "expected_onset_lb": 14120,
+     "safety_factor": null,
+     "allowable_lb": 9197,
+     "kind": "wood"
+    }
+   ],
+   "free_standing_allowable_lb": {
+    "0.5 deg": 5710.0,
+    "1 deg": 5420.0,
+    "2 deg": 4830.0,
+    "3 deg": 4130.0,
+    "4 deg": 3370.0,
+    "5 deg": 2770.0,
+    "7.5 deg": 960.0,
+    "10 deg": 0.0
+   }
+  },
   "S1": {
    "parameters": {
     "key": "S1",

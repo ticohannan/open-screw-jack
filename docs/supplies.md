@@ -32,6 +32,20 @@ Cost effect of the correction: C1 rises about $6 a jack at ten.
 
 Quantities buy whole sticks; leftovers are in `docs/cost.md`. "excerpt" prices came from a search-result excerpt of the seller's page; "estimate" has no listing behind it.
 
+### C1A: Cost build, Acme: as C1 with a 1-1/4"-5 Acme screw in two heavy hex nuts
+
+For 10 jacks: $559 ($56 each); 13 % of that is estimated prices. Welded bought parts: rod (head plate and stop nut), stop nut. The two Acme nuts are loose, so buy plain low-carbon rod, not B7.
+
+| item | buy for 10 | cost, $ | price status | proposed source | item number or description | finish and welding | also |
+|---|---|---|---|---|---|---|---|
+| flat bar 3/8 x 4 | 2 x 10 ft | 152.30 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
+| 2" Sch 40 pipe | 1 x 10.5 ft | 81.89 | listed | [Steel Supply, L.P.](https://www.steelsupplylp.com/sku/183107) | SKU 183107, BP2.00 S/40 x 10.5 ft | black A53 ERW, plain ends: weldable (wire-brush the mill varnish) | - |
+| 1-1/4"-5 Acme rod | 8.2 ft cut to length | 154.96 | listed | [Roton Products (mail order)](https://roton.com/family/acme-right-screws-and-nuts-7059474) | part 59474, $18.83 per foot, cut to length | finish and grade not stated: ask; shipping not checked | [Zoro (Big Bolt)](https://zoro.com/big-bolt-acme-thread-low-carbon-steel-rod-right-hand-thread-1-14in-dia-5-tpi-6-l-rodg211456/i/G710867556): RODG211456, plain low-carbon, 6 ft, $83.45, sold in 5s (free shipping; worth it from about 16 jacks); Houston fastener houses (Bayou City Bolt, Fastenal 3600 Harrisburg): call for 1-1/4-5 plain Acme rod (no price or stock read; do not accept B7 (alloy) for a welded screw) |
+| heavy hex nut 1-1/4"-5 Acme | 24 each | 76.56 | excerpt | [Zoro](https://www.zoro.com/zmg-fasteners-plus-1-14-5-acme-heavy-hex-nut-right-hd-med-carb-steel-plain-zmg58141/i/G222604021/) | G222604021 (ZMG58141), medium carbon, plain, sold in 12s | $3.19 each; on C1A the nuts are loose (not welded) | [eBay](https://ebay.com/itm/356730223852): 3-pack, 2 in across flats, 1.25 thick ($25.99 for 3); [GoVets (Keystone)](https://govets.com/keystone-310-06055743.html): Grade 5, 2 in across flats, minimum 3 ($11.99 each, free shipping) |
+| stop collar | 10 each | 5.00 | estimate | shop scrap | a 1/4 in ring cut from pipe, or a flat washer | welded: bare steel | - |
+| lag 3/8 x 4 | 20 each | 21.80 | excerpt | [Walmart (Hillman)](https://www.walmart.com/ip/The-Hillman-Group-3-8-Zinc-Plated-Steel-Hex-Lag-Screw/125350505) | 3/8 x 4 hex lag, zinc, 50-pack | not welded | - |
+| electrodes, cut-off wheels, paint, one large drill bit | - | 66.87 | estimate | [Zoro](https://www.zoro.com/hyw-products-e7018-18in-premium-arc-stick-electrodes-14in-welding-rod-10-pound-box-47018180/i/G216305316/) | G216305316, E7018 1/8 in, 10 lb | keep dry; E71T-11 flux core is the wire-feed equivalent | - |
+
 ### C1: Cost build: 2" pipe, 1"-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head
 
 For 10 jacks: $577 ($58 each); 11 % of that is estimated prices. Welded bought parts: rod (head plate and stop nut), stop nut. The coupling nut is loose.
@@ -145,9 +159,9 @@ For 10 jacks: $2,006 ($201 each); 6 % of that is estimated prices. Welded bought
 | 2" Sch 40 pipe | 5 x 10.5 ft | 409.45 | listed | [Steel Supply, L.P.](https://www.steelsupplylp.com/sku/183107) | SKU 183107, BP2.00 S/40 x 10.5 ft | black A53 ERW, plain ends: weldable (wire-brush the mill varnish) | - |
 | flat bar 1/2 x 4 | 2 x 10 ft | 191.54 | listed | [Steel Supply, L.P. (Houston, walk-in or web)](https://www.steelsupplylp.com/structural-steel/steel-supply-store/flat/flat-carbon-steel) | A36 flat bar, pick the size and cut length | hot-rolled, bare: weldable as is | [Texas Iron & Metal (Houston, surplus yard)](https://www.texasironandmetal.com/buy-surplus/steel/plate/): less-than-prime plate and bar by the pound (ask for drops; cut to size yourself) |
 | 1-1/4" Sch 80 pipe | 1 x 21 ft | 136.50 | listed | [Steel Supply, L.P.](https://steelsupplylp.com/sku/100241) | SKU 100241, 21 ft | black | - |
-| 1-1/4"-5 Acme rod | 10.8 ft cut to length | 203.99 | listed | [Roton Products (mail order)](https://roton.com/family/acme-right-screws-and-nuts-7059474) | part 59474, per foot | finish and grade not stated: ask | - |
+| 1-1/4"-5 Acme rod | 10.8 ft cut to length | 203.99 | listed | [Roton Products (mail order)](https://roton.com/family/acme-right-screws-and-nuts-7059474) | part 59474, $18.83 per foot, cut to length | finish and grade not stated: ask; shipping not checked | [Zoro (Big Bolt)](https://zoro.com/big-bolt-acme-thread-low-carbon-steel-rod-right-hand-thread-1-14in-dia-5-tpi-6-l-rodg211456/i/G710867556): RODG211456, plain low-carbon, 6 ft, $83.45, sold in 5s (free shipping; worth it from about 16 jacks); Houston fastener houses (Bayou City Bolt, Fastenal 3600 Harrisburg): call for 1-1/4-5 plain Acme rod (no price or stock read; do not accept B7 (alloy) for a welded screw) |
 | bolt 5/8 x 5 Gr 5 | 10 each | 35.00 | estimate | any fastener counter | 5/8-11 x 5 hex bolt, Grade 5 | no listing read | - |
-| heavy hex nut 1-1/4"-5 Acme | 24 each | 76.56 | excerpt | [Zoro](https://www.zoro.com/zmg-fasteners-plus-1-14-5-acme-heavy-hex-nut-right-hd-med-carb-steel-plain-zmg58141/i/G222604021/) | G222604021 (ZMG58141), medium carbon, plain, sold in 12s | medium carbon: light tack welds only, with care | - |
+| heavy hex nut 1-1/4"-5 Acme | 24 each | 76.56 | excerpt | [Zoro](https://www.zoro.com/zmg-fasteners-plus-1-14-5-acme-heavy-hex-nut-right-hd-med-carb-steel-plain-zmg58141/i/G222604021/) | G222604021 (ZMG58141), medium carbon, plain, sold in 12s | $3.19 each; on C1A the nuts are loose (not welded) | [eBay](https://ebay.com/itm/356730223852): 3-pack, 2 in across flats, 1.25 thick ($25.99 for 3); [GoVets (Keystone)](https://govets.com/keystone-310-06055743.html): Grade 5, 2 in across flats, minimum 3 ($11.99 each, free shipping) |
 | stop collar | 10 each | 5.00 | estimate | shop scrap | a 1/4 in ring cut from pipe, or a flat washer | welded: bare steel | - |
 | lag 3/8 x 4 | 60 each | 65.40 | excerpt | [Walmart (Hillman)](https://www.walmart.com/ip/The-Hillman-Group-3-8-Zinc-Plated-Steel-Hex-Lag-Screw/125350505) | 3/8 x 4 hex lag, zinc, 50-pack | not welded | - |
 | electrodes, cut-off wheels, paint, one large drill bit | - | 75.93 | estimate | [Zoro](https://www.zoro.com/hyw-products-e7018-18in-premium-arc-stick-electrodes-14in-welding-rod-10-pound-box-47018180/i/G216305316/) | G216305316, E7018 1/8 in, 10 lb | keep dry; E71T-11 flux core is the wire-feed equivalent | - |
@@ -159,6 +173,7 @@ Lists for other quantities: `python -c "from osj import designs as dz, cost; pri
 | design | what you turn | across flats, in | to lift | size from |
 |---|---|---|---|---|
 | C1 | 1"-8 coupling nut | 1-3/8 | the nut, on the cap plate | two sellers' listings [ZORO-CN], [USCC] |
+| C1A | 1-1/4"-5 Acme heavy hex nuts (pair) | 2 | the nut, on the cap plate | seller's listing [ZORO], maker's page [ROTON] |
 | S1 | 1-1/2"-4 Acme hex nuts (pair) | 2-3/8 | the nut, on the cap plate | maker's page [ROTON-150] |
 | X1 | 1"-8 hex nut welded on the screw | 1-1/2 | the screw, under the loose head plate | seller's listing [USCC] |
 | X2 | 1-1/2"-4 Acme hex nut welded on the screw | 2-3/8 | the screw, under the loose head plate | maker's page [ROTON-150] |
