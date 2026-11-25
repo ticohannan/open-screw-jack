@@ -338,7 +338,7 @@ for k in [x for x in ("C1",) if x in cap.index]:
                {"seat": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "underside of the base plate fixed"}],
                          "loads": [{"type": "force", "on": "seat", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf on the raised nut seat"}]}},
                [{"id": "static", "type": "static", "load_case": "seat"}],
-               {"bottom": {"normal": "-z", "at": "zmin"}, "seat": {"feature": "nut_pad", "normal": "+z"}, "cap_under": {"feature": "cap", "normal": "-z"}},
+               {"bottom": {"normal": "-z", "at": "zmin"}, "seat": {"feature": "nut_pad", "normal": "+z", "at": "zmax"}, "cap_under": {"feature": "cap", "normal": "-z"}},
                {"plate": {"region": "cap_under", "stat": "max", "keep_out_mm": 3}},
                [{"study": "static", "quantity": "von_mises_mpa", "at": "plate", "value": float(seat.iloc[-1]["p995_all_mpa"]), "tol_pct": 20,
                  "closed_form": "CalculiX 99.5th-percentile von Mises over all plate nodes per kip, load on a 0.5 mm seat the nut's size, finest mesh "

@@ -29,7 +29,8 @@
   },
   "seat": {
    "feature": "nut_pad",
-   "normal": "+z"
+   "normal": "+z",
+   "at": "zmax"
   },
   "cap_under": {
    "feature": "cap",
