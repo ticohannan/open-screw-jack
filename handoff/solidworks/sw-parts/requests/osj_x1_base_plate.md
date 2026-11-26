@@ -22,7 +22,7 @@ None: this is a reproduction, not a design check. Compare with:
 
 | Study | Quantity | Expected | Tolerance | Where the number comes from |
 |---|---|---|---|---|
-| static | von_mises_mpa at plate | 32.9 | 20 % | CalculiX 99.5th-percentile von Mises in the plate per kip (results/tables/fea_recess_base.csv); strip-cantilever hand value 2532 psi per kip times about 1.9. The reference model has a round nut across flats; this part has a hex. |
+| static | von_mises_mpa at plate | 28.19 | 15 % | CalculiX largest von Mises on the plate's top face per kip, nodes within 3 mm of the face's edges (plate edges, nut weld line) left out, finest mesh (results/tables/fea_recess_base_keepout.csv, case f6c; two meshes: [28.61, 28.19] MPa). For scale: 99.5th percentile over all plate nodes 32.9 MPa (f6), strip-cantilever hand value 2532 psi per kip. The reference model has a round nut across flats; this part has a hex. |
 
 ## Report
 Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.

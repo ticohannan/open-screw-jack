@@ -350,6 +350,8 @@ for k in [x for x in ("C1",) if x in cap.index]:
 
 # F6: base plate round a recessed nut
 rec = pd.read_csv(TAB / "fea_recess_base.csv").set_index("variant") if (TAB / "fea_recess_base.csv").exists() else pd.DataFrame()
+rko_all = pd.read_csv(TAB / "fea_recess_base_keepout.csv").set_index("variant")           # case f6c, two meshes per design
+rko = rko_all.groupby(level=0).last()
 for k in rec.index:
     j = dz.BY_KEY[k]; n = nm(k)
     st = study(f"{n}_base_plate", f"{n}_base",
@@ -359,9 +361,11 @@ for k in rec.index:
                [{"id": "static", "type": "static", "load_case": "pad"}],
                {"bore": {"type": "cylinder", "d": "bore"}, "under": {"feature": "plate", "normal": "-z"}, "top": {"feature": "plate", "normal": "+z"}},
                {"plate": {"region": "top", "stat": "max", "keep_out_mm": 3}},
-               [{"study": "static", "quantity": "von_mises_mpa", "at": "plate", "value": round(float(rec.loc[k, "plate_vm_psi_per_kip"]) * PSI, 2), "tol_pct": 20,
-                 "closed_form": f"CalculiX 99.5th-percentile von Mises in the plate per kip (results/tables/fea_recess_base.csv); strip-cantilever hand value "
-                                f"{rec.loc[k, 'strip_cantilever_psi_per_kip']} psi per kip times about 1.9. The reference model has a round nut across flats; this part has a hex."}], 3)
+               [{"study": "static", "quantity": "von_mises_mpa", "at": "plate", "value": float(rko.loc[k, "top_max_keepout_mpa"]), "tol_pct": 15,
+                 "closed_form": f"CalculiX largest von Mises on the plate's top face per kip, nodes within 3 mm of the face's edges (plate edges, nut weld line) left out, finest mesh "
+                                f"(results/tables/fea_recess_base_keepout.csv, case f6c; two meshes: {rko_all.loc[k, 'top_max_keepout_mpa'].tolist()} MPa). "
+                                f"For scale: 99.5th percentile over all plate nodes {rec.loc[k, 'plate_vm_psi_per_kip'] * PSI:.1f} MPa (f6), strip-cantilever hand value "
+                                f"{rec.loc[k, 'strip_cantilever_psi_per_kip']} psi per kip. The reference model has a round nut across flats; this part has a hex."}], 3)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
 # %% everything about every design, in inches and pounds
