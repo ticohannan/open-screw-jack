@@ -58,7 +58,7 @@ Values in mm; the inch value is in each table. Build each spec as written; volum
 ### C. `osj_c1a_screw`
 3. Screw with what is welded to it: stop collar at the bottom, head plate on top.
 
-   Expected volume **349,048.316 mm³** (steps: collar 9,853.877, rod 203,412.175, head 350,895.751, head_lag_holes 349,048.316).
+   Expected volume **349,048.316 mm³** (steps: collar 9,853.877, rod 203,412.175, thr 203,412.175, head 350,895.751, head_lag_holes 349,048.316).
 
 | Param | mm | in |
 |---|---|---|

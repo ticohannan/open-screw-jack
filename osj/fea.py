@@ -42,10 +42,27 @@ class Solid:
             t = self.occ.cut([(3, t)], [(3, c)])[0][0][1]
         self.vols.append((t, mat, h)); return t
 
-    def box(self, x0, y0, z0, dx, dy, dz, mat, h, hole_r=0.0):
+    def _hex(self, z0, L, af, x=0.0, y=0.0):
+        """Hexagonal prism about (x, y), flats parallel to the x axis (one pair at y = +/- af/2), as the
+        SolidWorks specs' default hex. Returns the volume tag (not added to the model's material list)."""
+        R = af / math.sqrt(3)
+        pts = [self.occ.addPoint(x + R * math.cos(math.radians(60 * k)), y + R * math.sin(math.radians(60 * k)), z0) for k in range(6)]
+        lines = [self.occ.addLine(pts[k], pts[(k + 1) % 6]) for k in range(6)]
+        surf = self.occ.addPlaneSurface([self.occ.addCurveLoop(lines)])
+        return [e for e in self.occ.extrude([(2, surf)], 0, 0, L) if e[0] == 3][0][1]
+
+    def hexprism(self, z0, L, af, mat, h, x=0.0, y=0.0, r_in=0.0):
+        t = self._hex(z0, L, af, x, y)
+        if r_in > 0:
+            c = self.occ.addCylinder(x, y, z0 - 1, 0, 0, L + 2, r_in)
+            t = self.occ.cut([(3, t)], [(3, c)])[0][0][1]
+        self.vols.append((t, mat, h)); return t
+
+    def box(self, x0, y0, z0, dx, dy, dz, mat, h, hole_r=0.0, hole_hex_af=0.0):
         t = self.occ.addBox(x0, y0, z0, dx, dy, dz)
-        if hole_r > 0:
-            c = self.occ.addCylinder(x0 + dx / 2, y0 + dy / 2, z0 - 1, 0, 0, dz + 2, hole_r)
+        if hole_r > 0 or hole_hex_af > 0:
+            xc, yc = x0 + dx / 2, y0 + dy / 2
+            c = self._hex(z0 - 1, dz + 2, hole_hex_af, xc, yc) if hole_hex_af > 0 else self.occ.addCylinder(xc, yc, z0 - 1, 0, 0, dz + 2, hole_r)
             t = self.occ.cut([(3, t)], [(3, c)])[0][0][1]
         self.vols.append((t, mat, h)); return t
 
@@ -141,7 +158,7 @@ class Solid:
             elif st["kind"] == "plastic":
                 L.append("*STEP, INC=200\n*STATIC\n0.05, 1.0, 1e-4, 0.05")
             else:
-                L.append("*STEP\n*STATIC")
+                L.append("*STEP\n*STATIC" + (", SOLVER=ITERATIVE CHOLESKY" if st.get("iterative") else ""))   # iterative: less memory on big meshes
             L.append("*CLOAD")
             for n, fvec in st["loads"].items():
                 for k in range(3):

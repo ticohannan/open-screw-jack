@@ -360,7 +360,7 @@ if want("f6"):
 
 # %% [markdown]
 # ## f6c - X1 and X2 base plates: the largest von Mises on the plate's top face with a 3 mm keep-out
-# Same model as f6 at two mesh sizes. Nodes within 3 mm of the top face's edges (the plate's outer edges and the
+# As f6 but with a hex nut (as the SolidWorks part; f6 uses a round one), at two mesh sizes. Nodes within 3 mm of the top face's edges (the plate's outer edges and the
 # nut's weld line) are left out, so the figure does not land on the singular corner where the nut meets the
 # plate. This is what the SolidWorks studies sw-parts:osj_x1_base_plate / osj_x2_base_plate probe.
 # Writes results/tables/fea_recess_base_keepout.csv.
@@ -371,22 +371,24 @@ if want("f6c"):
     for key in ["X1", "X2"]:
         j = dz.BY_KEY[key]; b, t = j.base
         zn0 = t + dz.RECESS_PROUD - j.nut_h
-        for f in ((1.0, 1.5) if key == "X1" else (1.0, 1.3)):     # X2 at 1.5 does not run in 8 GB
+        for f in (1.0, 1.5):                         # the finer mesh uses the iterative solver (direct runs out of 8 GB on X2)
             h = min(t / 2.5, 0.14) / f
             s = fea.Solid(f"f6c_recess_{key}_{int(f * 10)}", FEA / f"f6c_recess_{key}_{int(f * 10)}")
-            s.box(-b / 2, -b / 2, 0.0, b, b, t, "STEEL", h, hole_r=j.af / 2)
-            s.cyl(zn0, j.nut_h, j.af / 2, "STEEL", h, r_in=j.screw.D / 2)
+            s.box(-b / 2, -b / 2, 0.0, b, b, t, "STEEL", h, hole_hex_af=j.af)       # hex nut, as the SolidWorks part
+            s.hexprism(zn0, j.nut_h, j.af, "STEEL", h, r_in=(j.screw.D + 0.2 / 25.4) / 2)
             nn, ne = s.mesh(hmax=0.25 / f)
             bore = lambda x, y, z, zm=zn0 + j.nut_h / 2: math.hypot(x, y) < 1e-3 and abs(z - zm) < 1e-3
             under = lambda x, y, z: abs(z) < 1e-6
             up, _ = s.traction(under, (0, 0, 1000.0))
-            job = s.write([fea.STEEL_EL], bore, [dict(kind="static", loads=up)])
+            job = s.write([fea.STEEL_EL], bore, [dict(kind="static", loads=up, iterative=f > 1.0)])
             assert s.run(job) == 0
             bl = s.read_frd(job); S = s.field(bl[1], 6); vm = s.mises(S)
             x, y, z = s.xyz.T; r = np.hypot(x, y)
-            top = (np.abs(z - t) < 1e-6) & (r > j.af / 2 + 1e-6)
-            clear = (r > j.af / 2 + KO) & (np.abs(x) < b / 2 - KO) & (np.abs(y) < b / 2 - KO)
-            inplate = (z >= -1e-6) & (z <= t + 1e-6) & (r > j.af / 2 + 0.02)
+            # distance outside the hex: largest of the three flat-normal projections minus af/2
+            hexd = np.max(np.abs(np.stack([y, x * math.sin(math.radians(60)) + y * 0.5, x * math.sin(math.radians(60)) - y * 0.5])), axis=0) - j.af / 2
+            top = (np.abs(z - t) < 1e-6) & (hexd > 1e-6)
+            clear = (hexd > KO) & (np.abs(x) < b / 2 - KO) & (np.abs(y) < b / 2 - KO)
+            inplate = (z >= -1e-6) & (z <= t + 1e-6) & (hexd > 0.02)
             rows.append(dict(variant=key, mesh_factor=f, nodes=nn, top_max_keepout_psi=round(float(np.nanmax(vm[top & clear]))),
                              top_max_psi=round(float(np.nanmax(vm[top]))), p995_all_psi=round(float(np.nanpercentile(vm[inplate], 99.5)))))
             print(rows[-1])

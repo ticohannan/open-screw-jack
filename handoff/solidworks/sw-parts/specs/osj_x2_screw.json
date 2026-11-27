@@ -33,6 +33,22 @@
     }
    },
    "depth": "wr_h"
+  },
+  {
+   "id": "thr",
+   "op": "thread",
+   "thread": "1-1/2-4 ACME",
+   "external": true,
+   "edge": {
+    "type": "circle",
+    "z": 0,
+    "near": [
+     "rod_d / 2",
+     0,
+     0
+    ]
+   },
+   "length": "rod_len - spigot - wr_h"
   }
  ],
  "release": {

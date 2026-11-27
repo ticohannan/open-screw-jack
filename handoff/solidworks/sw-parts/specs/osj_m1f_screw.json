@@ -37,6 +37,22 @@
    "depth": "rod_len - collar_t"
   },
   {
+   "id": "thr",
+   "op": "thread",
+   "thread": "1-1/4-5 ACME",
+   "external": true,
+   "edge": {
+    "type": "circle",
+    "z": "collar_t",
+    "near": [
+     "rod_d / 2",
+     0,
+     "collar_t"
+    ]
+   },
+   "length": "rod_len - collar_t"
+  },
+  {
    "id": "head",
    "op": "extrude",
    "plane": {

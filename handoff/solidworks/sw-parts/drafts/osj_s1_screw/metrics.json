@@ -29,6 +29,11 @@
    "volume_mm3": 305027.5083
   },
   {
+   "id": "thr",
+   "op": "thread",
+   "volume_mm3": 305027.5083
+  },
+  {
    "id": "head",
    "op": "extrude",
    "volume_mm3": 698317.0443

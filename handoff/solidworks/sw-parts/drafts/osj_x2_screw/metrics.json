@@ -27,6 +27,11 @@
    "id": "wrench_nut",
    "op": "extrude",
    "volume_mm3": 315543.1006
+  },
+  {
+   "id": "thr",
+   "op": "thread",
+   "volume_mm3": 315543.1006
   }
  ]
 }

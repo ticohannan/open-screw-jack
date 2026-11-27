@@ -27,6 +27,11 @@ KEYS = ["C1", "C1A", "S1", "M1-F", "TC", "TS", "X1", "X2", "J1", "J1-C"]
 
 
 UNC_CALLOUT = {1.0: "1-8 UNC", 0.75: "3/4-10 UNC"}
+ACME_CALLOUT = {1.25: "1-1/4-5 ACME", 1.5: "1-1/2-4 ACME"}        # in the kit's table from kit/acme-sizes
+
+
+def callout(th):
+    return UNC_CALLOUT.get(th.D) if th.form == "UN" else ACME_CALLOUT.get(th.D) if th.form == "ACME" else None
 
 
 def mm(x):
@@ -110,9 +115,9 @@ def screw_spec(j, name, rod_len, head=True, foot=False):
         f.append({"id": "collar", "op": "extrude", "profile": {"circle": {"d": "collar_d"}}, "depth": "collar_t"})
         f.append({"id": "rod", "op": "extrude", "plane": {"z": "collar_t"}, "profile": {"circle": {"d": "rod_d"}}, "depth": "rod_len - collar_t"})
         zt = "rod_len"
-    if th.form == "UN" and th.D in UNC_CALLOUT:   # the kit's thread table has these; it has no Acme above 1 in yet
+    if callout(th):
         zb = "base_t" if foot else "collar_t"
-        f.append({"id": "thr", "op": "thread", "thread": UNC_CALLOUT[th.D], "external": True,
+        f.append({"id": "thr", "op": "thread", "thread": callout(th), "external": True,
                   "edge": {"type": "circle", "z": zb, "near": ["rod_d / 2", 0, zb]}, "length": "rod_len" if foot else "rod_len - collar_t"})
     if head:
         kind, tb, tt = j.top
@@ -149,6 +154,9 @@ def recess_screw_spec(j, name, rod_len):
     p = {"rod_d": mm(th.D), "rod_len": mm(rod_len), "wr_af": mm(j.head_af or j.af), "wr_h": mm(j.wrench_h), "spigot": mm(0.25)}
     f = [{"id": "rod", "op": "extrude", "profile": {"circle": {"d": "rod_d"}}, "depth": "rod_len"},
          {"id": "wrench_nut", "op": "extrude", "plane": {"z": "rod_len - spigot - wr_h"}, "profile": {"hex": {"af": "wr_af"}}, "depth": "wr_h"}]
+    if callout(th):     # thread from the bottom end up to the wrench nut
+        f.append({"id": "thr", "op": "thread", "thread": callout(th), "external": True,
+                  "edge": {"type": "circle", "z": 0, "near": ["rod_d / 2", 0, 0]}, "length": "rod_len - spigot - wr_h"})
     return spec(name, p, f, "AISI 1020")
 
 
@@ -362,10 +370,10 @@ for k in rec.index:
                {"bore": {"type": "cylinder", "d": "bore"}, "under": {"feature": "plate", "normal": "-z"}, "top": {"feature": "plate", "normal": "+z"}},
                {"plate": {"region": "top", "stat": "max", "keep_out_mm": 3}},
                [{"study": "static", "quantity": "von_mises_mpa", "at": "plate", "value": float(rko.loc[k, "top_max_keepout_mpa"]), "tol_pct": 15,
-                 "closed_form": f"CalculiX largest von Mises on the plate's top face per kip, nodes within 3 mm of the face's edges (plate edges, nut weld line) left out, finest mesh "
+                 "closed_form": f"CalculiX largest von Mises on the plate's top face per kip, hex nut as in the part, nodes within 3 mm of the face's edges (plate edges, nut weld line) left out, finest mesh "
                                 f"(results/tables/fea_recess_base_keepout.csv, case f6c; two meshes: {rko_all.loc[k, 'top_max_keepout_mpa'].tolist()} MPa). "
                                 f"For scale: 99.5th percentile over all plate nodes {rec.loc[k, 'plate_vm_psi_per_kip'] * PSI:.1f} MPa (f6), strip-cantilever hand value "
-                                f"{rec.loc[k, 'strip_cantilever_psi_per_kip']} psi per kip. The reference model has a round nut across flats; this part has a hex."}], 3)
+                                f"{rec.loc[k, 'strip_cantilever_psi_per_kip']} psi per kip."}], 3)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
 # %% everything about every design, in inches and pounds

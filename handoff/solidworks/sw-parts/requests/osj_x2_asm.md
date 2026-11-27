@@ -42,7 +42,7 @@ Values in mm; the inch value is in each table. Build each spec as written; volum
 ### B. `osj_x2_screw`
 2. Screw with what is welded to it: stop collar at the bottom, head plate on top.
 
-   Expected volume **315,543.101 mm³** (steps: rod 238,906.243, wrench_nut 315,543.101).
+   Expected volume **315,543.101 mm³** (steps: rod 238,906.243, wrench_nut 315,543.101, thr 315,543.101).
 
 | Param | mm | in |
 |---|---|---|
