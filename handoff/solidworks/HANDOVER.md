@@ -11,7 +11,7 @@ The first time through, expect to correct a path.
 
 - **Three places do the work.** This project designs and writes the specs. The workstation session builds them in SolidWorks. The SolidWorks project chat reviews results and plans kit changes.
 - **Hand over one design at a time, C1 first.** One design is one request, one build session, one report.
-- **You run four things:** a copy script, a commit and push, one prompt on the workstation, and one prompt back here.
+- **You paste prompts:** one to the design project to copy files, one or two into the Claude Code tab on the workstation, and one back to the design project.
 - **Parts, assemblies and static or buckling studies can all be built and run.** The kit's request checker reads assembly and analysis requests (G13 is fixed).
 - **SOLIDWORKS files are published only under `solidworks/` here**, with `tools/publish_solidworks.py` (see "Publishing SOLIDWORKS files and results here").
 
@@ -35,27 +35,12 @@ Words used below:
 ## Before the first hand-over (once)
 
 1. **SolidWorks workstation:** the kit is installed and its own tests pass (the kit's `setup/` scripts; not covered here).
-2. **Git Bash** is installed on the workstation (it comes with Git for Windows). The commands below are for Git Bash, not PowerShell.
-3. **This repo on the workstation.** In Git Bash:
+2. **Claude desktop app** with the Claude Code tab, able to open the kit folder. Git for Windows installed (the kit uses its shell underneath; you don't type in it).
+3. **The parts workspace inside the kit.** In the Claude Code tab, in the kit folder:
 
-   ```
-   cd ~/Documents            # or wherever you keep repos
-   git clone https://github.com/ticohannan/open-screw-jack
-   ```
+   > List the kit's workspaces. If sw-parts is missing, add https://github.com/ticohannan/sw-parts.
 
-4. **The parts workspace inside the kit.** In Git Bash, in the kit folder (the one that holds `kit.cmd`):
-
-   ```
-   ./kit.cmd scripts/ws.py list
-   ```
-
-   It should list `sw-parts` under `workspaces/sw-parts`. If it does not:
-
-   ```
-   ./kit.cmd scripts/ws.py add https://github.com/ticohannan/sw-parts
-   ```
-
-5. **Give the SolidWorks project chat read access to this repo:** in that chat, ask it to add `ticohannan/open-screw-jack`.
+4. **Give the SolidWorks project chat read access to this repo:** in that chat, ask it to add `ticohannan/open-screw-jack`.
 
 ## The loop, one design
 
@@ -79,43 +64,22 @@ and commits. Skip this step if nothing changed since the last commit that touche
 
 ### Step 2. Copy the files into sw-parts
 
-Two ways. Use one.
+Ask the design project (claude.ai) to do it:
 
-**A. From the workstation (recommended the first time).** Git Bash, in the kit folder:
+> Push the C1 files to sw-parts.
 
-```
-git -C ~/Documents/open-screw-jack pull
-git -C workspaces/sw-parts pull
-bash ~/Documents/open-screw-jack/handoff/solidworks/copy_to_sw_parts.sh workspaces/sw-parts parts c1
-git -C workspaces/sw-parts status --short
-```
+It runs `copy_to_sw_parts.sh` against its own clone of `sw-parts`, runs the kit's request check on each request, commits and pushes to `main`, and shows the file list: only `requests/`, `specs/`, `drafts/` (and for studies `sim/`) files named `osj_c1_*`.
+Nothing is copied or typed on the workstation.
 
-The script prints each file it copies and ends with `copied 15 files, skipped 0.` for C1.
-It copies only: no commit, no push, and it never touches `results/` or `reports/`.
-`status` should show new files under `requests/`, `specs/` and `drafts/`, all starting `osj_c1_`, and nothing else.
-
-Then commit and push, with the identity `sw-parts` asks for:
-
-```
-cd workspaces/sw-parts
-git add requests/osj_c1_* specs/osj_c1_* drafts/osj_c1_*
-git -c user.name=ticohannan -c user.email=327236309+ticohannan@users.noreply.github.com commit -m "osj_c1_asm: request, specs and offline previews from open-screw-jack"
-git push
-cd ../..
-```
-
-**B. From this project's chat (no workstation needed).** Say:
-
-> Push the C1 hand-off to sw-parts.
-
-The chat asks for push access to `ticohannan/sw-parts`; approve it. It runs the same script against its own clone and pushes the same commit to `main`.
-It will show you the file list first. Nothing but `requests/`, `specs/` and `drafts/` files named `osj_c1_*` should be in it.
+(For reference, the same by hand in a shell, in the kit folder: `bash <open-screw-jack>/handoff/solidworks/copy_to_sw_parts.sh workspaces/sw-parts parts c1`, then commit and push in `workspaces/sw-parts`. The script copies only; it never touches `results/` or `reports/`.)
 
 ### Step 3. Start a workstation session
 
 1. Start SolidWorks. The kit never starts it for you.
-2. Open a terminal in the kit folder and start Claude Code there.
-3. Use a fresh session for each design: the kit counts token cost per request.
+2. In the Claude desktop app, open the Claude Code tab and start a session in the kit folder.
+3. Use a fresh session for each design: the kit counts token cost per request, and a fresh session also starts the kit's SolidWorks server from the current code.
+
+Everything on the workstation is done by pasting prompts into that tab: syncing, building, running studies, merging kit branches, restarting the server, pushing. No shell is needed.
 
 ### Step 4. Prompts for the workstation session
 
@@ -190,14 +154,18 @@ Stress at a sharp inside corner keeps rising as the mesh gets finer, so stress r
 ### Keeping the workstation's sandbox small
 
 A clean `sim_run` deletes the part's earlier Simulation result files (`.CWR`); `--keep-results` keeps them.
-When `sw_status` reports `sandbox_results` (over the result budget), run `kit -m swbridge.sandbox_gc` to see what would go, then `kit -m swbridge.sandbox_gc --apply`.
+When `sw_status` reports `sandbox_results` (over the result budget), ask the workstation session: "Run sandbox_gc as a dry run, show me what it would delete, then apply it."
 Bulk result files never go in git (`kit scripts/artifacts.py push` for any that must be kept).
 
 ## Publishing SOLIDWORKS files and results here
 
 The SOLIDWORKS seat is an education licence, so its files carry non-commercial terms. In this repo they go only under `solidworks/` (CC BY-NC 4.0, see `LICENSING.md`); everything else stays BSD-3-Clause. sw-parts itself stays private.
 
-After designs or studies are built and pushed in sw-parts, in a clone of this repo:
+After designs or studies are built and pushed in sw-parts, ask the design project:
+
+> sw-parts has new results for <designs or studies>. Publish them under solidworks/.
+
+It runs, in its clone of this repo:
 
 ```
 git -C <sw-parts> pull
