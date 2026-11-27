@@ -158,6 +158,7 @@ python analysis/12_portfolio.py
 python analysis/13_site.py
 python analysis/14_solidworks_handoff.py
 python analysis/17_coring_cup.py
+python analysis/18_cad_crosscheck.py
 ```
 
 `10_optimize.py` reads the demand written by `09`; `11`, `12` and `15` read the tables of `01`, `02`, `03` and `09`; `16` reads `15`; run `06` again before `13`.

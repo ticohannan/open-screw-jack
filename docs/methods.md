@@ -208,3 +208,16 @@ With the nut loose, C1's cap plate first yields locally at about 9,900 lb, not 1
 braced allowable (8,800 lb, wood bearing governs) and well below the plate's yield-line strength (12,500 lb
 allowable), so no rating changes, but the margin to first local yield is 1.1 rather than 1.7. The other designs'
 f2 figures (D1, D3) use the same fused nut and are high by a similar ratio; only C1 has been rerun.
+
+## Addendum 2026-11-27: cap plate collapse with the nut loose (case f2e)
+
+The plastic run of case f2 is repeated with the load on a 0.5 mm elastic seat the nut's size (as f2d), on an
+elastic-plastic plate and pipe stub (A36: 36 ksi, 58 ksi at 20 % strain). Collapse is read as in f2, where the
+deflection reaches three times the elastic line.
+
+| C1 cap plate | nut fused (f2) | nut loose, seat (f2e) | hand yield line, simple / clamped edge |
+|---|---|---|---|
+| collapse load | 33,070 lb | 27,850 lb | 20,880 / 41,750 lb |
+
+With the nut loose the plate collapses at about 28 kip, still above the simply supported yield-line estimate and
+3.2 times C1's braced allowable (8,800 lb). The rating does not change.

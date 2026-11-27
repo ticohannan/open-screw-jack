@@ -396,3 +396,36 @@ if want("f6c"):
     for c in [c for c in f6c.columns if c.endswith("_psi")]:
         f6c[c.replace("_psi", "_mpa")] = (f6c[c] * 0.00689476).round(2)
     f6c.to_csv(TAB / "fea_recess_base_keepout.csv", index=False); print(f6c.to_string(index=False))
+
+# %% [markdown]
+# ## f2e - C1 cap plate collapse with the nut loose (load on a thin seat)
+# As f2's plastic run, but loaded as in f2d: a 0.5 mm elastic seat the nut's size on an elastic-plastic plate and
+# pipe stub (A36, 36 ksi, 58 ksi at 20 %). Collapse is read the same way as f2 (deflection 3 times the elastic line).
+# Writes results/tables/fea_cap_collapse_seat.csv and cap_plastic_curve_C1_seat.csv.
+
+# %%
+if want("f2e"):
+    j = dz.BY_KEY["C1"]; hole = j.screw.D + j.hole_clear
+    z0 = 3.0; t = j.cap[1]; PAD = 0.5 / 25.4
+    s = fea.Solid("f2e_seat_C1_plastic", FEA / "f2e_seat_C1_plastic")
+    s.cyl(0, z0, j.body.OD / 2, "STEEL", 0.16, r_in=j.body.ID / 2)
+    s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", 0.14, hole_r=hole / 2)
+    s.hexprism(z0 + t, PAD, j.af, "BOLT", 0.06, r_in=hole / 2)
+    s.mesh(hmax=0.35)
+    ztop = z0 + t + PAD
+    top = lambda x, y, z: abs(z - ztop) < 1e-6
+    base = lambda x, y, z: abs(z) < 1e-6
+    Papp = 0.9 * 36e3 * math.pi / 4 * (j.body.OD**2 - j.body.ID**2)           # below squash of the pipe stub
+    ax, _ = s.traction(top, (0, 0, -Papp))
+    mon = s.nearest(j.af / 2 * 0.9, 0, ztop)
+    job = s.write([fea.STEEL_PL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=BOLT")], base, [dict(kind="plastic", loads=ax)], monitor=mon)
+    s.run(job, timeout=1500)
+    cur = s.monitor_curve(job)
+    f, u = np.array(cur).T
+    k0 = u[0] / f[0]
+    soft = np.where(u > 3.0 * k0 * f)[0]
+    row = dict(variant="C1", load="seat, nut loose", fe_collapse_lb=int(round(f[soft[0]] * Papp, -1)) if len(soft) else None,
+               fe_max_load_run_lb=int(round(f[-1] * Papp, -1)), fe_defl_ratio_at_max=round(float(u[-1] / (k0 * f[-1])), 2),
+               first_yield_lb=None)
+    pd.DataFrame(dict(load_lb=f * Papp, defl_in=u)).to_csv(TAB / "cap_plastic_curve_C1_seat.csv", index=False)
+    pd.DataFrame([row]).to_csv(TAB / "fea_cap_collapse_seat.csv", index=False); print(row)
