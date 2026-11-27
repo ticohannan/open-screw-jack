@@ -171,4 +171,6 @@ All sources, what was taken from each and how far each was verified: [`docs/bibl
 
 ## License
 
-BSD 3-Clause. Copyright (c) 2026, Tico Hannan. See `LICENSE`.
+BSD 3-Clause. Copyright (c) 2026, Tico Hannan. See `LICENSE`. The one exception is the folder
+[`solidworks/`](solidworks/README.md): copies of the designs and re-runs of the analyses made with SOLIDWORKS on an
+education seat, under CC BY-NC 4.0 (non-commercial). Which file is under which: [`LICENSING.md`](LICENSING.md).

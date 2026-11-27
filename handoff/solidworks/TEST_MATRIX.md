@@ -1,7 +1,8 @@
 # Test matrix: each analysis here and the SolidWorks study that repeats it
 
 Reference numbers are in `results/tables/` of this repo. "Ready" means the spec exists in `sw-parts/` and passes the
-kit's offline checks; it still waits for the kit feature named. Fill the last column in when a study has been run.
+kit's offline checks; it still waits for the kit feature named. The last column stays empty in this repo: results of the SolidWorks studies are published under
+[`solidworks/`](../../solidworks/README.md) (`studies/`, `comparison/`), stated for each jack; see [`LICENSING.md`](../../LICENSING.md).
 
 | Case here | What it shows | SolidWorks study | Spec | Waits for | Compare with | Tolerance | SolidWorks result |
 |---|---|---|---|---|---|---|---|

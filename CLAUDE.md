@@ -4,6 +4,7 @@
 - Run: the numbered scripts in `analysis/` in the order listed under "Reproduce" in `README.md` (later ones read earlier results). One solid FEA case: `python analysis/03_solid_fea.py f6`.
 - Checks: `analysis/01_hand_checks.py` and `analysis/04_cross_checks.py`; rerun them after changing `osj/`.
 - Layout: `osj/` package, `analysis/` scripts, `results/` outputs, `docs/` write-ups, `handoff/solidworks/` specs for the SolidWorks kit, `cad/`.
+- Licenses (`LICENSING.md`): everything is BSD-3-Clause except `solidworks/` (CC BY-NC 4.0). Files SolidWorks saved, exported, rendered or computed, and tables holding its numbers, go only under `solidworks/`; never copy them into `cad/`, `results/` or `docs/`. Comparisons with SolidWorks are worded as results for the jack (`solidworks/README.md`); no run times, program rankings or tolerance tables grading SolidWorks. Run `python tools/origin_check.py --strict` before committing.
 - `handoff/solidworks/` and the SolidWorks + Claude kit wording are allowed here by `repo-policy/policy.yml`.
 
 ## Authorship and pushing
