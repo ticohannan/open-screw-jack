@@ -9,7 +9,7 @@ Source: ticohannan/open-screw-jack:handoff/solidworks/sw-parts/requests/osj_c1_c
 
 ## Why this analysis (the brief)
 Purpose: explore
-Reproduction of open-screw-jack case F2 for design C1: stress in the cap plate when the nut bears on it. The answer tells us whether SOLIDWORKS Simulation reproduces the open-source result before it is trusted for the cases the open-source tools cannot do.
+Reproduction of open-screw-jack case F2 for design C1: stress in the cap plate when the nut bears on it. It is a second, independent analysis of the same case.
 
 ## Load cases
 - `seat`: underside of the base plate fixed. 1,000 lbf on the raised nut seat (4448.2 N). Source: open-screw-jack `analysis/03_solid_fea.py`.

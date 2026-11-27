@@ -30,6 +30,7 @@ for example "elastic buckling load of C1, every joint bonded: 36.8 kip (CalculiX
 (SOLIDWORKS Simulation)". This folder holds no run times, no ranking of programs and no
 statement about the accuracy of SOLIDWORKS.
 
-## Status
+## Contents
 
-Nothing has been published here yet.
+`parts/` (C1, C1A, S1), `studies/` (five studies) and `comparison/README.md`. They are copied from the
+SOLIDWORKS workspace with `python tools/publish_solidworks.py <workspace>` (that script is BSD-3-Clause).

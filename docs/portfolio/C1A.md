@@ -164,9 +164,13 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 **Reading.** Thread wear, not strength, limits turning under load to 6,548 lb. That covers a leading pier. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.
 
-### 5. Solid finite-element checks
+### 6. Whole-jack elastic buckling (CalculiX solid model against a beam model)
 
-No solid model was run for this design. The cap-plate and whole-jack models were run on D1-A, D1-B, D1-D, D3-A, D3-B and M1-F; they are the first cases to repeat in SolidWorks (`handoff/solidworks/`).
+- Solid model 115.2 kip, beam model 118.7 kip (ratio 0.97). The screw alone yields at 28.2 kip.
+
+![buckling mode](../../results/figs/L3_buckle_C1A.png)
+
+**Reading.** Elastic buckling of the whole jack is several times the allowable: yielding and wood bearing govern, not elastic instability.
 
 ### Lag screws through the plate holes
 

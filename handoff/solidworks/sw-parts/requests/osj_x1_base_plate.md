@@ -9,7 +9,7 @@ Source: ticohannan/open-screw-jack:handoff/solidworks/sw-parts/requests/osj_x1_b
 
 ## Why this analysis (the brief)
 Purpose: explore
-Reproduction of open-screw-jack case F6 for design X1: stress in the base plate round the recessed jacking nut when the pad pushes up on the plate. The answer tells us whether SOLIDWORKS Simulation reproduces the open-source result before it is trusted for the cases the open-source tools cannot do.
+Reproduction of open-screw-jack case F6 for design X1: stress in the base plate round the recessed jacking nut when the pad pushes up on the plate. It is a second, independent analysis of the same case.
 
 ## Load cases
 - `pad`: nut held along its bore (the screw). 1,000 lbf spread over the underside of the plate (4448.2 N). Source: open-screw-jack `analysis/03_solid_fea.py`.

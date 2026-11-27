@@ -1,0 +1,422 @@
+{
+ "study": "osj_v1_pipe_cantilever",
+ "document": "osj_v1_pipe.SLDPRT",
+ "base_plane": "top",
+ "studies": {
+  "static": {
+   "type": "static",
+   "load_case": "side",
+   "create": "ok",
+   "material": {
+    "stand_in": true,
+    "attempts": 1,
+    "apply": 0,
+    "name_after": "User Defined",
+    "e_scale": 1.0
+   },
+   "fix_err": [
+    0
+   ],
+   "loads": [
+    {
+     "end": 0,
+     "components_n": {
+      "dir1_x": 444.82,
+      "dir2_z": 0.0,
+      "normal_y": 0.0
+     }
+    }
+   ],
+   "ladder": [
+    {
+     "size_mm": 6.0,
+     "error": "ok",
+     "state": 1,
+     "nodes": 62119,
+     "elements": 30979,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 6.504310192315979,
+     "run_error": 0,
+     "run": "ok",
+     "regions": {
+      "bottom": {
+       "disp_mm": {
+        "nodes": 180,
+        "max": 1.0000000031710769e-30,
+        "min": 1.0000000031710769e-30,
+        "p99": 1.0000000031710769e-30,
+        "p99_5": 1.0000000031710769e-30,
+        "median": 1.0000000031710769e-30
+       },
+       "ux_mm": {
+        "nodes": 180,
+        "max": 0.0,
+        "min": 0.0,
+        "p99": 0.0,
+        "p99_5": 0.0,
+        "median": 0.0
+       },
+       "von_mises_mpa": {
+        "nodes": 180,
+        "max": 39.714508056640625,
+        "min": 2.1889259815216064,
+        "p99": 39.71358871459961,
+        "p99_5": 39.714508056640625,
+        "median": 15.031315803527832
+       },
+       "error": 0
+      },
+      "top": {
+       "disp_mm": {
+        "nodes": 180,
+        "max": 2.0583279132843018,
+        "min": 2.055194616317749,
+        "p99": 2.0583279132843018,
+        "p99_5": 2.0583279132843018,
+        "median": 2.0567615032196045
+       },
+       "ux_mm": {
+        "nodes": 180,
+        "max": 2.0558650493621826,
+        "min": 2.055194616317749,
+        "p99": 2.0558650493621826,
+        "p99_5": 2.0558650493621826,
+        "median": 2.0555615425109863
+       },
+       "von_mises_mpa": {
+        "nodes": 180,
+        "max": 4.5676422119140625,
+        "min": 0.5783346891403198,
+        "p99": 4.56738805770874,
+        "p99_5": 4.5676422119140625,
+        "median": 3.381159543991089
+       },
+       "error": 0
+      }
+     }
+    },
+    {
+     "size_mm": 4.0,
+     "error": "ok",
+     "state": 1,
+     "nodes": 189502,
+     "elements": 106790,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 3.298222674248728,
+     "run_error": 0,
+     "run": "ok",
+     "regions": {
+      "bottom": {
+       "disp_mm": {
+        "nodes": 270,
+        "max": 1.0000000031710769e-30,
+        "min": 1.0000000031710769e-30,
+        "p99": 1.0000000031710769e-30,
+        "p99_5": 1.0000000031710769e-30,
+        "median": 1.0000000031710769e-30
+       },
+       "ux_mm": {
+        "nodes": 270,
+        "max": 0.0,
+        "min": 0.0,
+        "p99": 0.0,
+        "p99_5": 0.0,
+        "median": 0.0
+       },
+       "von_mises_mpa": {
+        "nodes": 270,
+        "max": 43.28571319580078,
+        "min": 2.178488254547119,
+        "p99": 43.283851623535156,
+        "p99_5": 43.28419876098633,
+        "median": 14.649686813354492
+       },
+       "error": 0
+      },
+      "top": {
+       "disp_mm": {
+        "nodes": 270,
+        "max": 2.0586419105529785,
+        "min": 2.055507183074951,
+        "p99": 2.0586280822753906,
+        "p99_5": 2.0586419105529785,
+        "median": 2.0569040775299072
+       },
+       "ux_mm": {
+        "nodes": 270,
+        "max": 2.056175947189331,
+        "min": 2.055507183074951,
+        "p99": 2.056173086166382,
+        "p99_5": 2.056175947189331,
+        "median": 2.055851936340332
+       },
+       "von_mises_mpa": {
+        "nodes": 270,
+        "max": 4.639526844024658,
+        "min": 0.6249135732650757,
+        "p99": 4.599671363830566,
+        "p99_5": 4.638687610626221,
+        "median": 3.4160635471343994
+       },
+       "error": 0
+      }
+     }
+    },
+    {
+     "size_mm": 2.67,
+     "error": "ok",
+     "state": 1,
+     "nodes": 524713,
+     "elements": 314698,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 3.201879815411307,
+     "run_error": 0,
+     "run": "ok",
+     "regions": {
+      "bottom": {
+       "disp_mm": {
+        "nodes": 644,
+        "max": 1.0000000031710769e-30,
+        "min": 1.0000000031710769e-30,
+        "p99": 1.0000000031710769e-30,
+        "p99_5": 1.0000000031710769e-30,
+        "median": 1.0000000031710769e-30
+       },
+       "ux_mm": {
+        "nodes": 644,
+        "max": 0.0,
+        "min": 0.0,
+        "p99": 0.0,
+        "p99_5": 0.0,
+        "median": 0.0
+       },
+       "von_mises_mpa": {
+        "nodes": 644,
+        "max": 50.634639739990234,
+        "min": 2.3640568256378174,
+        "p99": 50.031776428222656,
+        "p99_5": 50.46038818359375,
+        "median": 16.126089096069336
+       },
+       "error": 0
+      },
+      "top": {
+       "disp_mm": {
+        "nodes": 644,
+        "max": 2.0589711666107178,
+        "min": 2.0558319091796875,
+        "p99": 2.058946371078491,
+        "p99_5": 2.0589652061462402,
+        "median": 2.0573110580444336
+       },
+       "ux_mm": {
+        "nodes": 644,
+        "max": 2.0565059185028076,
+        "min": 2.0558319091796875,
+        "p99": 2.056499481201172,
+        "p99_5": 2.056504249572754,
+        "median": 2.056185007095337
+       },
+       "von_mises_mpa": {
+        "nodes": 644,
+        "max": 4.7471418380737305,
+        "min": 0.7777706980705261,
+        "p99": 4.734974384307861,
+        "p99_5": 4.739835262298584,
+        "median": 3.416414737701416
+       },
+       "error": 0
+      }
+     }
+    }
+   ],
+   "plots": [
+    {
+     "file": "static_displaced.png",
+     "mode": null,
+     "plot_error": "ok",
+     "deformed": 0,
+     "activated": 0,
+     "saved": true
+    }
+   ]
+  },
+  "buck": {
+   "type": "buckling",
+   "load_case": "axial",
+   "create": "ok",
+   "material": {
+    "stand_in": true,
+    "attempts": 1,
+    "apply": 0,
+    "name_after": "User Defined",
+    "e_scale": 1.0
+   },
+   "fix_err": [
+    0
+   ],
+   "loads": [
+    {
+     "end": 0,
+     "components_n": {
+      "dir1_x": 0.0,
+      "dir2_z": 0.0,
+      "normal_y": -4448.2
+     }
+    }
+   ],
+   "ladder": [
+    {
+     "size_mm": 6.0,
+     "error": "ok",
+     "state": 1,
+     "nodes": 62119,
+     "elements": 30979,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 6.504310192315979,
+     "run_error": 0,
+     "run": "ok",
+     "blf": [
+      1.0,
+      36.574100494384766,
+      2.0,
+      36.574588775634766
+     ]
+    },
+    {
+     "size_mm": 4.0,
+     "error": "ok",
+     "state": 1,
+     "nodes": 189502,
+     "elements": 106790,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 3.298222674248728,
+     "run_error": 0,
+     "run": "ok",
+     "blf": [
+      1.0,
+      36.57057189941406,
+      2.0,
+      36.570953369140625
+     ]
+    },
+    {
+     "size_mm": 2.67,
+     "error": "ok",
+     "state": 1,
+     "nodes": 524713,
+     "elements": 314698,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 3.201879815411307,
+     "run_error": 0,
+     "run": "ok",
+     "blf": [
+      1.0,
+      36.566925048828125,
+      2.0,
+      36.56694030761719
+     ]
+    }
+   ],
+   "plots": [
+    {
+     "file": "buck_mode1.png",
+     "mode": 1,
+     "plot_error": "ok",
+     "mode_set": 0,
+     "deformed": 0,
+     "activated": 0,
+     "saved": true
+    },
+    {
+     "file": "buck_mode2.png",
+     "mode": 2,
+     "plot_error": "ok",
+     "mode_set": 0,
+     "deformed": 0,
+     "activated": 0,
+     "saved": true
+    }
+   ]
+  }
+ },
+ "selections": {
+  "side.fixtures[0]": [
+   {
+    "kind": "plane",
+    "area_mm2": 693.22825,
+    "bbox": [
+     -30.1625,
+     -30.1625,
+     0.0,
+     30.1625,
+     30.1625,
+     0.0
+    ]
+   }
+  ],
+  "side.loads[0]": [
+   {
+    "kind": "plane",
+    "area_mm2": 693.22825,
+    "bbox": [
+     -30.1625,
+     -30.1625,
+     914.4,
+     30.1625,
+     30.1625,
+     914.4
+    ]
+   }
+  ],
+  "axial.fixtures[0]": [
+   {
+    "kind": "plane",
+    "area_mm2": 693.22825,
+    "bbox": [
+     -30.1625,
+     -30.1625,
+     0.0,
+     30.1625,
+     30.1625,
+     0.0
+    ]
+   }
+  ],
+  "axial.loads[0]": [
+   {
+    "kind": "plane",
+    "area_mm2": 693.22825,
+    "bbox": [
+     -30.1625,
+     -30.1625,
+     914.4,
+     30.1625,
+     30.1625,
+     914.4
+    ]
+   }
+  ]
+ },
+ "warnings": [],
+ "faces_matched": {
+  "bottom": 1,
+  "top": 1,
+  "side.fixtures[0]": 1,
+  "side.loads[0]": 1,
+  "axial.fixtures[0]": 1,
+  "axial.loads[0]": 1
+ }
+}

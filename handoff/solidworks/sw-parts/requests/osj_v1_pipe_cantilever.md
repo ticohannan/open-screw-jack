@@ -9,7 +9,7 @@ Source: ticohannan/open-screw-jack:handoff/solidworks/sw-parts/requests/osj_v1_p
 
 ## Why this analysis (the brief)
 Purpose: explore
-Benchmark from open-screw-jack: does a 36 in length of 2 in Schedule 40 pipe, fixed at the base, deflect and buckle as the closed forms say? The answer tells us whether SOLIDWORKS Simulation reproduces the open-source result before it is trusted for the cases the open-source tools cannot do.
+Benchmark from open-screw-jack: does a 36 in length of 2 in Schedule 40 pipe, fixed at the base, deflect and buckle as the closed forms say? It is a second, independent analysis of the same case.
 
 ## Load cases
 - `side`: base fixed. 100 lbf sideways on the top face (444.82 N). Source: open-screw-jack `analysis/03_solid_fea.py`.

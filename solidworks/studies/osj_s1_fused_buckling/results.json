@@ -1,0 +1,148 @@
+{
+ "study": "osj_s1_fused_buckling",
+ "document": "osj_s1_fused.SLDPRT",
+ "base_plane": "top",
+ "studies": {
+  "buck": {
+   "type": "buckling",
+   "load_case": "axial",
+   "create": "ok",
+   "material": {
+    "stand_in": true,
+    "attempts": 1,
+    "apply": 0,
+    "name_after": "User Defined",
+    "e_scale": 1.0
+   },
+   "fix_err": [
+    0
+   ],
+   "loads": [
+    {
+     "end": 0,
+     "components_n": {
+      "dir1_x": 0.0,
+      "dir2_z": 0.0,
+      "normal_y": -4448.2
+     }
+    }
+   ],
+   "ladder": [
+    {
+     "size_mm": 8.0,
+     "error": "ok",
+     "state": 1,
+     "nodes": 35670,
+     "elements": 20422,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 5.118626511399242,
+     "run_error": 0,
+     "run": "ok",
+     "blf": [
+      1.0,
+      120.48825073242188,
+      2.0,
+      120.60426330566406
+     ]
+    },
+    {
+     "size_mm": 5.33,
+     "error": "ok",
+     "state": 1,
+     "nodes": 91489,
+     "elements": 54418,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 3.7624768003939284,
+     "run_error": 0,
+     "run": "ok",
+     "blf": [
+      1.0,
+      120.25580596923828,
+      2.0,
+      120.35504150390625
+     ]
+    },
+    {
+     "size_mm": 3.56,
+     "error": "ok",
+     "state": 1,
+     "nodes": 296889,
+     "elements": 190649,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 3.768319543243991,
+     "run_error": 0,
+     "run": "ok",
+     "blf": [
+      1.0,
+      120.05530548095703,
+      2.0,
+      120.16873931884766
+     ]
+    }
+   ],
+   "plots": [
+    {
+     "file": "buck_mode1.png",
+     "mode": 1,
+     "plot_error": "ok",
+     "mode_set": 0,
+     "deformed": 0,
+     "activated": 0,
+     "saved": true
+    },
+    {
+     "file": "buck_mode2.png",
+     "mode": 2,
+     "plot_error": "ok",
+     "mode_set": 0,
+     "deformed": 0,
+     "activated": 0,
+     "saved": true
+    }
+   ]
+  }
+ },
+ "selections": {
+  "axial.fixtures[0]": [
+   {
+    "kind": "plane",
+    "area_mm2": 23225.76,
+    "bbox": [
+     -76.2,
+     -76.2,
+     0.0,
+     76.2,
+     76.2,
+     0.0
+    ]
+   }
+  ],
+  "axial.loads[0]": [
+   {
+    "kind": "plane",
+    "area_mm2": 10322.56,
+    "bbox": [
+     -50.8,
+     -50.8,
+     495.3,
+     50.8,
+     50.8,
+     495.3
+    ]
+   }
+  ]
+ },
+ "warnings": [],
+ "faces_matched": {
+  "bottom": 1,
+  "top": 1,
+  "axial.fixtures[0]": 1,
+  "axial.loads[0]": 1
+ }
+}

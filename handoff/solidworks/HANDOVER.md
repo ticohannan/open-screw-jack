@@ -183,25 +183,38 @@ That chat does not build anything. Use it for the kit itself. Useful prompts:
 
 Kit code changes are then made by a workstation session in a kit worktree, as the kit's own instructions say. That is separate from building a part.
 
-## The analysis studies (later)
+## The analysis studies
 
-The studies (`sim/<study>/study.json` with their `Kind: analysis` requests) reproduce the open-source finite-element results in SOLIDWORKS Simulation.
-They wait for two kit changes: the simulation runner (G1, G2) and a request checker that accepts analysis requests (G13).
-Until both exist, do not copy them: `request_check sw-parts --all` would mark every one NOT READY.
+The studies (`sim/<study>/study.json` with their `Kind: analysis` requests) repeat this repo's finite-element cases as a second, independent analysis.
+The kit's request checker accepts them and its simulation runner (`sim_run`, or `kit -m swbridge.simrun <study.json>` for long mesh ladders) runs static and buckling studies, applies `keep_out_mm`, and writes `results.json` and plot PNGs next to the study.
+Copy them like the parts (`copy_to_sw_parts.sh <sw-parts> studies <design>`), then on the workstation:
 
-When the kit is ready:
+> Sync sw-parts, then run sw-parts:<study> with sim_run, with plots, and report against its acceptance table. Push.
+
+Stress at a sharp inside corner keeps rising as the mesh gets finer, so stress references here are the largest value with nodes within 3 mm of the face's edges left out (`keep_out_mm: 3`), never a plain maximum or percentile.
+
+### Keeping the workstation's sandbox small
+
+A clean `sim_run` deletes the part's earlier Simulation result files (`.CWR`); `--keep-results` keeps them.
+When `sw_status` reports `sandbox_results` (over the result budget), run `kit -m swbridge.sandbox_gc` to see what would go, then `kit -m swbridge.sandbox_gc --apply`.
+Bulk result files never go in git (`kit scripts/artifacts.py push` for any that must be kept).
+
+## Publishing SOLIDWORKS files and results here
+
+The SOLIDWORKS seat is an education licence, so its files carry non-commercial terms. In this repo they go only under `solidworks/` (CC BY-NC 4.0, see `LICENSING.md`); everything else stays BSD-3-Clause. sw-parts itself stays private.
+
+After designs or studies are built and pushed in sw-parts, in a clone of this repo:
 
 ```
-bash ~/Documents/open-screw-jack/handoff/solidworks/copy_to_sw_parts.sh workspaces/sw-parts studies
-cd workspaces/sw-parts
-git add requests/osj_* specs/osj_* drafts/osj_* sim/osj_*
-git -c user.name=ticohannan -c user.email=327236309+ticohannan@users.noreply.github.com commit -m "osj studies: analysis requests, study specs and analysis-only parts from open-screw-jack"
-git push
+git -C <sw-parts> pull
+python tools/publish_solidworks.py <sw-parts>
+python tools/origin_check.py --strict
+git add solidworks && git commit -m "solidworks: <designs or studies>" && git push
 ```
 
-and on the workstation, starting with the solver check:
-
-> Run the analysis sw-parts:osj_v1_pipe_cantilever and report each quantity against its expected value and tolerance.
+`publish_solidworks.py` copies, per design, the native parts and assembly, the STEP files SOLIDWORKS exported and its screenshots into `solidworks/parts/<KEY>/`; per study, the plots and `results.json` (file paths cut to the file name, run times and pass/fail fields left out) into `solidworks/studies/<study>/`; and it rewrites `solidworks/comparison/README.md`, which gives each result for the jack from both analyses with their inputs.
+It does not copy the workspace's reports or build logs: they grade the program against tolerances and hold local paths.
+Never put a SOLIDWORKS number, plot or file in `docs/`, `results/` or `cad/`; point to `solidworks/comparison/` instead.
 
 ## Designs and their names
 

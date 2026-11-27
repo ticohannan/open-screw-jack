@@ -124,7 +124,7 @@ for sname in man["studies"]:
     part = pathlib.Path(st["part"]["spec"]).stem
     L = ["Status: open", "Kind: analysis", f"Study: {sname}", f"Part: sw-parts:{part} rev 1", f"Requested: {DATE} by ticohannan", f"Source: {SRC}/requests/{sname}.md", "",
          f"# {sname}", "", "## Why this analysis (the brief)", "Purpose: explore",
-         st["brief"]["question"] + " The answer tells us whether SOLIDWORKS Simulation reproduces the open-source result before it is trusted for the cases the open-source tools cannot do.", "",
+         st["brief"]["question"] + " It is a second, independent analysis of the same case.", "",
          "## Load cases"]
     for cn, c in st["load_cases"].items():
         L.append(f"- `{cn}`: " + "; ".join(f["note"] for f in c["fixtures"]) + ". " + "; ".join(f"{l['note']} ({l['n']:g} N)" for l in c["loads"]) + ". Source: open-screw-jack `analysis/03_solid_fea.py`.")

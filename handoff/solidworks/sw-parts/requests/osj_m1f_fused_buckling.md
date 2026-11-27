@@ -9,7 +9,7 @@ Source: ticohannan/open-screw-jack:handoff/solidworks/sw-parts/requests/osj_m1f_
 
 ## Why this analysis (the brief)
 Purpose: explore
-Reproduction of open-screw-jack case F5 for design M1-F: elastic buckling load of the whole jack with every joint bonded, base fixed, head free. The answer tells us whether SOLIDWORKS Simulation reproduces the open-source result before it is trusted for the cases the open-source tools cannot do.
+Reproduction of open-screw-jack case F5 for design M1-F: elastic buckling load of the whole jack with every joint bonded, base fixed, head free. It is a second, independent analysis of the same case.
 
 ## Load cases
 - `axial`: underside of the base plate fixed. 1,000 lbf spread over the head plate (4448.2 N). Source: open-screw-jack `analysis/03_solid_fea.py`.

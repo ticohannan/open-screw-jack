@@ -1,0 +1,12 @@
+# Results for each design, two analyses side by side
+
+Each row is one result for one design, from the open tools in this repo and from SOLIDWORKS Simulation run on a part built from the same spec. Inputs for each are in the study's README.
+
+| Design | Study | Result | Unit | Open tools | Source | SOLIDWORKS Simulation |
+|---|---|---|---|---|---|---|
+| C1 | [osj_c1_cap_plate](../studies/osj_c1_cap_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 19.44 | CalculiX | 19.00 |
+| C1 | [osj_c1_fused_buckling](../studies/osj_c1_fused_buckling/README.md) | elastic buckling load | kip | 74.4 | CalculiX | 76.06 |
+| C1A | [osj_c1a_fused_buckling](../studies/osj_c1a_fused_buckling/README.md) | elastic buckling load | kip | 115.2 | CalculiX | 114.3 |
+| S1 | [osj_s1_fused_buckling](../studies/osj_s1_fused_buckling/README.md) | elastic buckling load | kip | 120.6 | CalculiX | 120.1 |
+| V1 | [osj_v1_pipe_cantilever](../studies/osj_v1_pipe_cantilever/README.md) | tip deflection under 1,000 lbf | mm | 2.046 | closed form | 2.06 |
+| V1 | [osj_v1_pipe_cantilever](../studies/osj_v1_pipe_cantilever/README.md) | elastic buckling load | kip | 36.76 | closed form | 36.57 |
