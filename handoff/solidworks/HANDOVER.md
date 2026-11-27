@@ -12,8 +12,8 @@ The first time through, expect to correct a path.
 - **Three places do the work.** This project designs and writes the specs. The workstation session builds them in SolidWorks. The SolidWorks project chat reviews results and plans kit changes.
 - **Hand over one design at a time, C1 first.** One design is one request, one build session, one report.
 - **You run four things:** a copy script, a commit and push, one prompt on the workstation, and one prompt back here.
-- **Parts and assemblies can be built today.** The analysis studies wait for the kit's simulation runner; do not copy them yet.
-- **One line of the kit's request checker will say FAIL for every assembly.** It is a kit gap (G13), not a fault in the request. Step 4 says how to treat it.
+- **Parts, assemblies and static or buckling studies can all be built and run.** The kit's request checker reads assembly and analysis requests (G13 is fixed).
+- **SOLIDWORKS files are published only under `solidworks/` here**, with `tools/publish_solidworks.py` (see "Publishing SOLIDWORKS files and results here").
 
 ## Who does what
 
@@ -125,18 +125,12 @@ Paste these one at a time.
 
 > Sync sw-parts, then run request_check on sw-parts:osj_c1_asm and show me every line it prints.
 
-Expected: the sync reports nothing waiting, or pulls the commit from step 2. The check prints one FAIL:
-
-```
-FAIL REQ_SPEC_INVALID   spec: spec: unknown key 'kind' (kit 0.17.3) ...
-```
-
-That line appears for every assembly request, including `cable_hook_bracket_asm`, which is already built: the checker reads an assembly spec as if it were a part (KIT_GAPS.md, G13).
-Any other FAIL is real. Stop and bring it back to this project (step 7).
+Expected: the sync reports nothing waiting, or pulls the commit from step 2, and the check ends "ready for a build session".
+Any FAIL is real. Stop and bring it back to this project (step 7).
 
 **4b. Build**
 
-> Implement sw-parts:osj_c1_asm. The request_check line "REQ_SPEC_INVALID unknown key 'kind'" is kit gap G13 and I accept it for this request; check the assembly with `kit -m partspec asm` instead. If any other check fails, set Status: needs-info and build nothing. Build the three parts from their specs as written, then the assembly, publish each, and write the reports. Do not build any osj study yet.
+> Implement sw-parts:osj_c1_asm. If any check fails, set Status: needs-info and build nothing. Build the three parts from their specs as written, then the assembly, publish each, and write the reports.
 
 Expected, from the kit's own rules:
 
