@@ -32,5 +32,5 @@ statement about the accuracy of SOLIDWORKS.
 
 ## Contents
 
-`parts/` (C1, C1A, S1), `studies/` (five studies) and `comparison/README.md`. They are copied from the
+`parts/` (C1, C1A, S1, X1, X2), `studies/` (seven studies) and `comparison/README.md`. They are copied from the
 SOLIDWORKS workspace with `python tools/publish_solidworks.py <workspace>` (that script is BSD-3-Clause).
