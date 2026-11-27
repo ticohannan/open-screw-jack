@@ -78,7 +78,7 @@ M1,cap_plate,1,A36,"4.5 x 4.5 x 0.5 plate, 1.312 hole",2.68
 M1,guide_sleeve,1,A53-B,"1-1/4"" Sch 80 x 5 guide sleeve (ID 1.278)",1.25
 M1,jacking_nut,1,steel,"1-1/4""-5 Acme heavy hex nut, 1.25 tall",0.79
 M1,jack_screw,1,ACME-LC,"1-1/4""-5 Acme rod x 12.8 long",4.44
-M1,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.4
+M1,stop_nut,1,steel,1.75 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
 M1,head_cup,1,A53-B,"1-1/2"" Sch 40 x 1 long cup welded under the head plate",0.23
 M1,head_plate,1,A36,"5 x 5 x 0.5 head plate (loose on the screw, held by the cup)",3.54
 M1-F,base_plate,1,A36,6 x 6 x 0.5 plate,5.1
@@ -87,7 +87,7 @@ M1-F,cap_plate,1,A36,"4.5 x 4.5 x 0.5 plate, 1.312 hole",2.68
 M1-F,guide_sleeve,1,A53-B,"1-1/4"" Sch 80 x 5 guide sleeve (ID 1.278)",1.25
 M1-F,jacking_nut,1,steel,"1-1/4""-5 Acme heavy hex nut, 1.25 tall",0.79
 M1-F,jack_screw,1,ACME-LC,"1-1/4""-5 Acme rod x 12.8 long",4.44
-M1-F,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.4
+M1-F,stop_nut,1,steel,1.75 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
 M1-F,head_plate,1,A36,5 x 5 x 0.5 head plate welded to the screw,3.54
 M1-H,base_plate,1,A36,6 x 6 x 0.5 plate,5.1
 M1-H,body_pipe,1,A53-B,"3"" Sch 40 x 12 long",7.58
@@ -95,7 +95,7 @@ M1-H,cap_plate,1,A36,"4.5 x 4.5 x 0.5 plate, 1.312 hole",2.68
 M1-H,guide_sleeve,1,A53-B,"1-1/4"" Sch 80 x 5 guide sleeve (ID 1.278)",1.25
 M1-H,jacking_nut,1,steel,"1-1/4""-5 Acme heavy hex nut, 1.25 tall",0.79
 M1-H,jack_screw,1,ACME-LC,"1-1/4""-5 Acme rod x 12.8 long",4.44
-M1-H,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.4
+M1-H,stop_nut,1,steel,1.75 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
 M1-H,head_plate,1,A36,8 x 4 x 0.75 head plate welded to the screw,6.81
 M2,base_plate,1,A36,6 x 6 x 0.5 plate,5.1
 M2,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
@@ -116,7 +116,7 @@ C1A,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.312 hole",1.56
 C1A,jacking_nut,1,steel,"1-1/4""-5 Acme heavy hex nut, lower of two",0.79
 C1A,jacking_nut_2,1,steel,"1-1/4""-5 Acme heavy hex nut, upper of two, tack-welded to the lower",0.79
 C1A,jack_screw,1,ACME-LC,"1-1/4""-5 Acme rod x 9.9 long",3.44
-C1A,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.4
+C1A,stop_nut,1,steel,1.75 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
 C1A,head_plate,1,A36,4 x 6 x 0.375 head plate welded to the screw,2.52
 S1,base_plate,1,A36,"6 x 6 x 0.375 plate, four 7/16 holes",3.76
 S1,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
@@ -124,7 +124,7 @@ S1,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.562 hole",1.5
 S1,jacking_nut,1,steel,"1-1/2""-4 Acme heavy hex nut, lower of two",1.33
 S1,jacking_nut_2,1,steel,"1-1/2""-4 Acme heavy hex nut, upper of two, tack-welded to the lower",1.33
 S1,jack_screw,1,ACME-LC,"1-1/2""-4 Acme rod x 10.4 long",5.2
-S1,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.66
+S1,stop_nut,1,steel,1.92 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
 S1,head_plate,1,A36,4 x 8 x 0.75 head plate welded to the screw,6.74
 X1,base_plate,1,A36,"4 x 4 x 0.375 plate, 1.625 hole in the centre",1.48
 X1,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 long, welded through the base plate",0.66
@@ -172,5 +172,5 @@ TS,guide_sleeve,1,A53-B,"1-1/4"" Sch 80 x 5 guide sleeve (ID 1.278)",1.25
 TS,jacking_nut,1,steel,"1-1/4""-5 Acme heavy hex nut, lower of two",0.79
 TS,jacking_nut_2,1,steel,"1-1/4""-5 Acme heavy hex nut, upper of two, tack-welded to the lower",0.79
 TS,jack_screw,1,ACME-LC,"1-1/4""-5 Acme rod x 13.0 long",4.52
-TS,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.4
+TS,stop_nut,1,steel,1.75 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
 TS,head_plate,1,A36,4 x 8 x 0.5 head plate welded to the screw,4.49

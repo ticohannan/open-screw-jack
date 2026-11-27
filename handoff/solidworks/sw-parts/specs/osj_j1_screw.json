@@ -6,8 +6,8 @@
  "params": {
   "rod_d": 19.05,
   "rod_len": 241.3,
-  "collar_d": 31.242,
-  "collar_t": 6.35,
+  "stop_af": 25.4,
+  "collar_t": 9.525,
   "head_w": 101.6,
   "head_l": 152.4,
   "head_t": 6.35,
@@ -18,11 +18,11 @@
  },
  "features": [
   {
-   "id": "collar",
+   "id": "stop_nut",
    "op": "extrude",
    "profile": {
-    "circle": {
-     "d": "collar_d"
+    "hex": {
+     "af": "stop_af"
     }
    },
    "depth": "collar_t"

@@ -73,6 +73,16 @@ def _draw_parts(ax, j, ps, zlo, zhi, half_section=True):
                 ax.add_patch(Rectangle((-h, z0), 2 * h, z1 - z0, fc=PAPER, ec=INK, lw=0.5))
 
 
+def thread_callout(th, internal=False):
+    """Thread call-out as on a drawing: '1-8 UNC-2A', '1-1/4-5 ACME-2G'."""
+    size = frac(th.D).replace(" ", "-")
+    if th.form == "UN":
+        return f"{size}-{th.tpi:g} UNC-{'2B' if internal else '2A'}"
+    if th.form == "ACME":
+        return f"{size}-{th.tpi:g} ACME-2G"
+    return f"{size}-{th.tpi:g} {th.form}"
+
+
 def section(j, path, title=None):
     """Dimensioned section elevation with weld call-outs.  Tall jacks are drawn as a foot and a head detail."""
     ps = cad.parts(j, context=False)
@@ -170,7 +180,8 @@ def section(j, path, title=None):
         ax.set_aspect("equal"); ax.axis("off")
         if lab:
             ax.set_title(f"{lab} detail" + (f" (post or pipe continues; overall {H / 12:.0f} ft)" if lab == "foot" else ""), fontsize=9, loc="left")
-    fig.suptitle(title or f"{j.key}: section, inches. Welds E7018 stick or E71T-11 flux core.", fontsize=10, x=0.02, ha="left")
+    thr = f"Threads: screw {thread_callout(j.screw)}, nut {thread_callout(j.screw, internal=True)}." if j.screw else ""
+    fig.suptitle(title or f"{j.key}: section, inches. Welds E7018 stick or E71T-11 flux core. {thr}", fontsize=10, x=0.02, ha="left")
     fig.savefig(path, dpi=140, bbox_inches="tight", facecolor=PAPER)
     plt.close(fig)
 

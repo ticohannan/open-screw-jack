@@ -148,8 +148,13 @@ def parts(j: Jack, site: Site = None, context=True):
             inside = max(j.guide_len + 1.0, 4.0)
             Lr = j.ext + j.nut_h + ct + inside
             add("jack_screw", rod(D, Lr), "screw", j.screw_mat, f"{th.label} rod x {Lr:.1f} long", zloc=ztop - Lr)
-            add("stop_nut", hexnut(D, j.af, 0.5 * D), "nut", "steel", "stop nut welded to the bottom of the screw (over-travel stop)",
-                zloc=ztop - Lr)
+            if th.form == "UN":      # as the cut list: a hex nut on all-thread, a round collar on Acme
+                add("stop_nut", hexnut(D, j.af, 0.5 * D), "nut", "steel", "stop nut welded to the bottom of the screw (over-travel stop)",
+                    zloc=ztop - Lr)
+            else:
+                cod = min(D + 0.5, (j.body.ID if not j.tele else j.tele["inner"].ID) - 0.15)
+                add("stop_nut", tube(cod, D, 0.25), "nut", "steel", f"{cod:.2f} od x 1/4 round collar welded to the bottom of the screw (over-travel stop)",
+                    zloc=ztop - Lr)
         z = ztop
     elif j.post:   # post jack: screw stands on the base plate, nut carries the post socket
         Lr = j.ext + j.nut_h + 6.0

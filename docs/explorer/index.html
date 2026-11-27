@@ -246,7 +246,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/C1A.step"><code>C1A.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/C1A_jack_only.step"><code>C1A_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="C1A section" src="img/p_C1A_section.png" width="762" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="C1A section" src="img/p_C1A_section.png" width="1170" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="C1A flat parts" src="img/p_C1A_plates.png" width="1358" height="554" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -716,8 +716,12 @@ footer { color: var(--ink2); font-size: 13px; }
 </tbody>
 </table></div>
 <p><strong>Reading.</strong> Thread wear, not strength, limits turning under load to 6,548 lb. That covers a leading pier. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.</p>
-<h3>5. Solid finite-element checks</h3>
-<p>No solid model was run for this design. The cap-plate and whole-jack models were run on D1-A, D1-B, D1-D, D3-A, D3-B and M1-F; they are the first cases to repeat in SolidWorks (<code>handoff/solidworks/</code>).</p>
+<h3>6. Whole-jack elastic buckling (CalculiX solid model against a beam model)</h3>
+<ul>
+<li>Solid model 115.2 kip, beam model 118.7 kip (ratio 0.97). The screw alone yields at 28.2 kip.</li>
+</ul>
+<div class="scroll pan"><img alt="buckling mode" src="img/f_L3_buckle_C1A.png" width="1300" height="1000" loading="lazy class="wide" /></div>
+<p><strong>Reading.</strong> Elastic buckling of the whole jack is several times the allowable: yielding and wood bearing govern, not elastic instability.</p>
 <h3>Lag screws through the plate holes</h3>
 <ul>
 <li>Two 3/8 x 4 lags in the head hold 384 lb sideways (NDS yield-limit value, across the grain): the thrust of a 3,040 lb jack leaning 7.2 degrees.</li>
@@ -800,7 +804,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/C1.step"><code>C1.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/C1_jack_only.step"><code>C1_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="C1 section" src="img/p_C1_section.png" width="759" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="C1 section" src="img/p_C1_section.png" width="1051" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="C1 flat parts" src="img/p_C1_plates.png" width="1358" height="554" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -1279,7 +1283,8 @@ footer { color: var(--ink2); font-size: 13px; }
 <p><strong>Reading.</strong> Thread wear, not strength, limits turning under load to 6,230 lb. That covers a leading pier. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.</p>
 <h3>5. Cap plate under the nut (CalculiX solid model, 10-node tetrahedra)</h3>
 <ul>
-<li>von Mises stress in the plate: 2,376 psi per kip; first yield at 15,150 lb.</li>
+<li>von Mises stress in the plate: 2,376 psi per kip; first yield at 15,150 lb. This model fuses the nut to the plate.</li>
+<li>With the nut loose (load on a thin seat the nut's size, case f2d): 3,653 psi per kip, first yield at about 9,855 lb. The real nut is loose, so use this figure. A second analysis is in <code>solidworks/comparison/</code>.</li>
 <li>Hand yield-line value 20,880 lb (simply supported) to 41,750 lb (clamped); punching shear 34,990 lb.</li>
 </ul>
 <div class="scroll pan"><img alt="cap plate" src="img/f_L3_cap_C1.png" width="1300" height="1000" loading="lazy class="wide" /></div>
@@ -1372,7 +1377,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/S1.step"><code>S1.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/S1_jack_only.step"><code>S1_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="S1 section" src="img/p_S1_section.png" width="794" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="S1 section" src="img/p_S1_section.png" width="1156" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="S1 flat parts" src="img/p_S1_plates.png" width="1358" height="554" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -1942,7 +1947,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/X1.step"><code>X1.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/X1_jack_only.step"><code>X1_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="X1 section" src="img/p_X1_section.png" width="939" height="942" loading="lazy" /></p>
+<div class="scroll pan"><img alt="X1 section" src="img/p_X1_section.png" width="1050" height="942" loading="lazy class="wide" /></div>
 <p><img alt="X1 flat parts" src="img/p_X1_plates.png" width="939" height="567" loading="lazy" /></p>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -2450,7 +2455,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/X2.step"><code>X2.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/X2_jack_only.step"><code>X2_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="X2 section" src="img/p_X2_section.png" width="939" height="929" loading="lazy" /></p>
+<div class="scroll pan"><img alt="X2 section" src="img/p_X2_section.png" width="1157" height="929" loading="lazy class="wide" /></div>
 <p><img alt="X2 flat parts" src="img/p_X2_plates.png" width="939" height="556" loading="lazy" /></p>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -2962,7 +2967,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/J1.step"><code>J1.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/J1_jack_only.step"><code>J1_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="J1 section" src="img/p_J1_section.png" width="748" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="J1 section" src="img/p_J1_section.png" width="1105" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="J1 flat parts" src="img/p_J1_plates.png" width="1777" height="555" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -3559,7 +3564,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/J1-C.step"><code>J1-C.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/J1-C_jack_only.step"><code>J1-C_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="J1-C section" src="img/p_J1-C_section.png" width="740" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="J1-C section" src="img/p_J1-C_section.png" width="1063" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="J1-C flat parts" src="img/p_J1-C_plates.png" width="1777" height="548" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -5187,7 +5192,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D1-A.step"><code>D1-A.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D1-A_jack_only.step"><code>D1-A_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="D1-A section" src="img/p_D1-A_section.png" width="751" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="D1-A section" src="img/p_D1-A_section.png" width="1072" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="D1-A flat parts" src="img/p_D1-A_plates.png" width="1358" height="561" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -5634,7 +5639,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p><strong>Reading.</strong> Thread wear, not strength, limits turning under load to 1,982 lb. That is below the 4,560 lb of a leading pier: raise the load with a bottle jack and run the nut up behind it. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.</p>
 <h3>5. Cap plate under the nut (CalculiX solid model, 10-node tetrahedra)</h3>
 <ul>
-<li>von Mises stress in the plate: 3,260 psi per kip; first yield at 11,040 lb.</li>
+<li>von Mises stress in the plate: 3,260 psi per kip; first yield at 11,040 lb. This model fuses the nut to the plate.</li>
 <li>Hand yield-line value 10,890 lb (simply supported) to 21,770 lb (clamped); punching shear 25,450 lb.</li>
 </ul>
 <div class="scroll pan"><img alt="cap plate" src="img/f_L3_cap_D1-A.png" width="1300" height="1000" loading="lazy class="wide" /></div>
@@ -5713,7 +5718,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D1-B.step"><code>D1-B.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D1-B_jack_only.step"><code>D1-B_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="D1-B section" src="img/p_D1-B_section.png" width="764" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="D1-B section" src="img/p_D1-B_section.png" width="1072" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="D1-B flat parts" src="img/p_D1-B_plates.png" width="1358" height="554" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -6160,7 +6165,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p><strong>Reading.</strong> Thread wear, not strength, limits turning under load to 1,982 lb. That is below the 4,560 lb of a leading pier: raise the load with a bottle jack and run the nut up behind it. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.</p>
 <h3>5. Cap plate under the nut (CalculiX solid model, 10-node tetrahedra)</h3>
 <ul>
-<li>von Mises stress in the plate: 1,512 psi per kip; first yield at 23,810 lb.</li>
+<li>von Mises stress in the plate: 1,512 psi per kip; first yield at 23,810 lb. This model fuses the nut to the plate.</li>
 <li>Hand yield-line value 43,550 lb (simply supported) to 87,100 lb (clamped); punching shear 50,890 lb.</li>
 </ul>
 <div class="scroll pan"><img alt="cap plate" src="img/f_L3_cap_D1-B.png" width="1300" height="1000" loading="lazy class="wide" /></div>
@@ -6243,7 +6248,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D1-C.step"><code>D1-C.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D1-C_jack_only.step"><code>D1-C_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="D1-C section" src="img/p_D1-C_section.png" width="770" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="D1-C section" src="img/p_D1-C_section.png" width="1073" height="1051" loading="lazy class="wide" /></div>
 <p><img alt="D1-C flat parts" src="img/p_D1-C_plates.png" width="939" height="567" loading="lazy" /></p>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -6759,7 +6764,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D1-D.step"><code>D1-D.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D1-D_jack_only.step"><code>D1-D_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="D1-D section" src="img/p_D1-D_section.png" width="644" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="D1-D section" src="img/p_D1-D_section.png" width="1074" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="D1-D flat parts" src="img/p_D1-D_plates.png" width="1358" height="554" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -7283,7 +7288,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D2-A.step"><code>D2-A.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D2-A_jack_only.step"><code>D2-A_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="D2-A section" src="img/p_D2-A_section.png" width="644" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="D2-A section" src="img/p_D2-A_section.png" width="1072" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="D2-A flat parts" src="img/p_D2-A_plates.png" width="1358" height="554" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -7864,7 +7869,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D2-B.step"><code>D2-B.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D2-B_jack_only.step"><code>D2-B_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="D2-B section" src="img/p_D2-B_section.png" width="644" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="D2-B section" src="img/p_D2-B_section.png" width="1072" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="D2-B flat parts" src="img/p_D2-B_plates.png" width="1358" height="554" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -8445,7 +8450,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D3-A.step"><code>D3-A.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D3-A_jack_only.step"><code>D3-A_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="D3-A section" src="img/p_D3-A_section.png" width="733" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="D3-A section" src="img/p_D3-A_section.png" width="1148" height="1051" loading="lazy class="wide" /></div>
 <p><img alt="D3-A flat parts" src="img/p_D3-A_plates.png" width="939" height="567" loading="lazy" /></p>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -8908,7 +8913,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p><strong>Reading.</strong> Thread wear, not strength, limits turning under load to 3,567 lb. That is below the 4,560 lb of a leading pier: raise the load with a bottle jack and run the nut up behind it. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.</p>
 <h3>5. Cap plate under the nut (CalculiX solid model, 10-node tetrahedra)</h3>
 <ul>
-<li>von Mises stress in the plate: 3,257 psi per kip; first yield at 11,050 lb.</li>
+<li>von Mises stress in the plate: 3,257 psi per kip; first yield at 11,050 lb. This model fuses the nut to the plate.</li>
 <li>Hand yield-line value 9,040 lb (simply supported) to 18,080 lb (clamped); punching shear 33,930 lb.</li>
 </ul>
 <div class="scroll pan"><img alt="cap plate" src="img/f_L3_cap_D3-A.png" width="1300" height="1000" loading="lazy class="wide" /></div>
@@ -8987,7 +8992,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D3-B.step"><code>D3-B.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D3-B_jack_only.step"><code>D3-B_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="D3-B section" src="img/p_D3-B_section.png" width="764" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="D3-B section" src="img/p_D3-B_section.png" width="1148" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="D3-B flat parts" src="img/p_D3-B_plates.png" width="1358" height="554" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -9457,7 +9462,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p><strong>Reading.</strong> Thread wear, not strength, limits turning under load to 3,567 lb. That is below the 4,560 lb of a leading pier: raise the load with a bottle jack and run the nut up behind it. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.</p>
 <h3>5. Cap plate under the nut (CalculiX solid model, 10-node tetrahedra)</h3>
 <ul>
-<li>von Mises stress in the plate: 2,069 psi per kip; first yield at 17,400 lb.</li>
+<li>von Mises stress in the plate: 2,069 psi per kip; first yield at 17,400 lb. This model fuses the nut to the plate.</li>
 <li>Hand yield-line value 20,340 lb (simply supported) to 40,680 lb (clamped); punching shear 50,890 lb.</li>
 </ul>
 <div class="scroll pan"><img alt="cap plate" src="img/f_L3_cap_D3-B.png" width="1300" height="1000" loading="lazy class="wide" /></div>
@@ -9540,7 +9545,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D3-M.step"><code>D3-M.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D3-M_jack_only.step"><code>D3-M_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="D3-M section" src="img/p_D3-M_section.png" width="810" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="D3-M section" src="img/p_D3-M_section.png" width="1138" height="1051" loading="lazy class="wide" /></div>
 <p><img alt="D3-M flat parts" src="img/p_D3-M_plates.png" width="939" height="586" loading="lazy" /></p>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -10057,7 +10062,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D4.step"><code>D4.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/D4_jack_only.step"><code>D4_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="D4 section" src="img/p_D4_section.png" width="691" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="D4 section" src="img/p_D4_section.png" width="1115" height="1051" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
 <thead>
@@ -10777,7 +10782,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/M1.step"><code>M1.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/M1_jack_only.step"><code>M1_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="M1 section" src="img/p_M1_section.png" width="791" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="M1 section" src="img/p_M1_section.png" width="1160" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="M1 flat parts" src="img/p_M1_plates.png" width="1358" height="551" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -11361,7 +11366,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/M1-F.step"><code>M1-F.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/M1-F_jack_only.step"><code>M1-F_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="M1-F section" src="img/p_M1-F_section.png" width="791" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="M1-F section" src="img/p_M1-F_section.png" width="1177" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="M1-F flat parts" src="img/p_M1-F_plates.png" width="1358" height="551" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -11931,7 +11936,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/M1-H.step"><code>M1-H.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/M1-H_jack_only.step"><code>M1-H_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="M1-H section" src="img/p_M1-H_section.png" width="788" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="M1-H section" src="img/p_M1-H_section.png" width="1182" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="M1-H flat parts" src="img/p_M1-H_plates.png" width="1358" height="551" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -12499,7 +12504,7 @@ footer { color: var(--ink2); font-size: 13px; }
 <p>CAD: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/M2.step"><code>M2.step</code></a> with pad and beam, <a href="https://github.com/ticohannan/open-screw-jack/blob/main/cad/step/M2_jack_only.step"><code>M2_jack_only.step</code></a>. SolidWorks hand-off: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/handoff/solidworks/README.md"><code>handoff/solidworks/</code></a>.</p>
 <h2>Build</h2>
 <h3>Drawings</h3>
-<p><img alt="M2 section" src="img/p_M2_section.png" width="820" height="1051" loading="lazy" /></p>
+<div class="scroll pan"><img alt="M2 section" src="img/p_M2_section.png" width="1054" height="1051" loading="lazy class="wide" /></div>
 <div class="scroll pan"><img alt="M2 flat parts" src="img/p_M2_plates.png" width="1358" height="554" loading="lazy class="wide" /></div>
 <h3>Cut list</h3>
 <div class="scroll"><table>
@@ -19495,9 +19500,9 @@ The first time through, expect to correct a path.</p>
 <ul>
 <li><strong>Three places do the work.</strong> This project designs and writes the specs. The workstation session builds them in SolidWorks. The SolidWorks project chat reviews results and plans kit changes.</li>
 <li><strong>Hand over one design at a time, C1 first.</strong> One design is one request, one build session, one report.</li>
-<li><strong>You run four things:</strong> a copy script, a commit and push, one prompt on the workstation, and one prompt back here.</li>
-<li><strong>Parts and assemblies can be built today.</strong> The analysis studies wait for the kit's simulation runner; do not copy them yet.</li>
-<li><strong>One line of the kit's request checker will say FAIL for every assembly.</strong> It is a kit gap (G13), not a fault in the request. Step 4 says how to treat it.</li>
+<li><strong>You paste prompts:</strong> one to the design project to copy files, one or two into the Claude Code tab on the workstation, and one back to the design project.</li>
+<li><strong>Parts, assemblies and static or buckling studies can all be built and run.</strong> The kit's request checker reads assembly and analysis requests (G13 is fixed).</li>
+<li><strong>SOLIDWORKS files are published only under <code>solidworks/</code> here</strong>, with <code>tools/publish_solidworks.py</code> (see "Publishing SOLIDWORKS files and results here").</li>
 </ul>
 <h2>Who does what</h2>
 <div class="scroll"><table>
@@ -19547,18 +19552,13 @@ The first time through, expect to correct a path.</p>
 <h2>Before the first hand-over (once)</h2>
 <ol>
 <li><strong>SolidWorks workstation:</strong> the kit is installed and its own tests pass (the kit's <code>setup/</code> scripts; not covered here).</li>
-<li><strong>Git Bash</strong> is installed on the workstation (it comes with Git for Windows). The commands below are for Git Bash, not PowerShell.</li>
-<li><strong>This repo on the workstation.</strong> In Git Bash:</li>
+<li><strong>Claude desktop app</strong> with the Claude Code tab, able to open the kit folder. Git for Windows installed (the kit uses its shell underneath; you don't type in it).</li>
+<li><strong>The parts workspace inside the kit.</strong> In the Claude Code tab, in the kit folder:</li>
 </ol>
-<p><code>cd ~/Documents            # or wherever you keep repos
-   git clone https://github.com/ticohannan/open-screw-jack</code></p>
+<blockquote>
+<p>List the kit's workspaces. If sw-parts is missing, add https://github.com/ticohannan/sw-parts.</p>
+</blockquote>
 <ol start="4">
-<li><strong>The parts workspace inside the kit.</strong> In Git Bash, in the kit folder (the one that holds <code>kit.cmd</code>):</li>
-</ol>
-<p><code>./kit.cmd scripts/ws.py list</code></p>
-<p>It should list <code>sw-parts</code> under <code>workspaces/sw-parts</code>. If it does not:</p>
-<p><code>./kit.cmd scripts/ws.py add https://github.com/ticohannan/sw-parts</code></p>
-<ol start="5">
 <li><strong>Give the SolidWorks project chat read access to this repo:</strong> in that chat, ask it to add <code>ticohannan/open-screw-jack</code>.</li>
 </ol>
 <h2>The loop, one design</h2>
@@ -19575,49 +19575,31 @@ python handoff/solidworks/make_requests.py
 </code></pre>
 <p>and commits. Skip this step if nothing changed since the last commit that touched <code>handoff/solidworks/</code>.</p>
 <h3>Step 2. Copy the files into sw-parts</h3>
-<p>Two ways. Use one.</p>
-<p><strong>A. From the workstation (recommended the first time).</strong> Git Bash, in the kit folder:</p>
-<pre><code>git -C ~/Documents/open-screw-jack pull
-git -C workspaces/sw-parts pull
-bash ~/Documents/open-screw-jack/handoff/solidworks/copy_to_sw_parts.sh workspaces/sw-parts parts c1
-git -C workspaces/sw-parts status --short
-</code></pre>
-<p>The script prints each file it copies and ends with <code>copied 15 files, skipped 0.</code> for C1.
-It copies only: no commit, no push, and it never touches <code>results/</code> or <code>reports/</code>.
-<code>status</code> should show new files under <code>requests/</code>, <code>specs/</code> and <code>drafts/</code>, all starting <code>osj_c1_</code>, and nothing else.</p>
-<p>Then commit and push, with the identity <code>sw-parts</code> asks for:</p>
-<pre><code>cd workspaces/sw-parts
-git add requests/osj_c1_* specs/osj_c1_* drafts/osj_c1_*
-git -c user.name=ticohannan -c user.email=327236309+ticohannan@users.noreply.github.com commit -m &quot;osj_c1_asm: request, specs and offline previews from open-screw-jack&quot;
-git push
-cd ../..
-</code></pre>
-<p><strong>B. From this project's chat (no workstation needed).</strong> Say:</p>
+<p>Ask the design project (claude.ai) to do it:</p>
 <blockquote>
-<p>Push the C1 hand-off to sw-parts.</p>
+<p>Push the C1 files to sw-parts.</p>
 </blockquote>
-<p>The chat asks for push access to <code>ticohannan/sw-parts</code>; approve it. It runs the same script against its own clone and pushes the same commit to <code>main</code>.
-It will show you the file list first. Nothing but <code>requests/</code>, <code>specs/</code> and <code>drafts/</code> files named <code>osj_c1_*</code> should be in it.</p>
+<p>It runs <code>copy_to_sw_parts.sh</code> against its own clone of <code>sw-parts</code>, runs the kit's request check on each request, commits and pushes to <code>main</code>, and shows the file list: only <code>requests/</code>, <code>specs/</code>, <code>drafts/</code> (and for studies <code>sim/</code>) files named <code>osj_c1_*</code>.
+Nothing is copied or typed on the workstation.</p>
+<p>(For reference, the same by hand in a shell, in the kit folder: <code>bash &lt;open-screw-jack&gt;/handoff/solidworks/copy_to_sw_parts.sh workspaces/sw-parts parts c1</code>, then commit and push in <code>workspaces/sw-parts</code>. The script copies only; it never touches <code>results/</code> or <code>reports/</code>.)</p>
 <h3>Step 3. Start a workstation session</h3>
 <ol>
 <li>Start SolidWorks. The kit never starts it for you.</li>
-<li>Open a terminal in the kit folder and start Claude Code there.</li>
-<li>Use a fresh session for each design: the kit counts token cost per request.</li>
+<li>In the Claude desktop app, open the Claude Code tab and start a session in the kit folder.</li>
+<li>Use a fresh session for each design: the kit counts token cost per request, and a fresh session also starts the kit's SolidWorks server from the current code.</li>
 </ol>
+<p>Everything on the workstation is done by pasting prompts into that tab: syncing, building, running studies, merging kit branches, restarting the server, pushing. No shell is needed.</p>
 <h3>Step 4. Prompts for the workstation session</h3>
 <p>Paste these one at a time.</p>
 <p><strong>4a. Sync and check</strong></p>
 <blockquote>
 <p>Sync sw-parts, then run request_check on sw-parts:osj_c1_asm and show me every line it prints.</p>
 </blockquote>
-<p>Expected: the sync reports nothing waiting, or pulls the commit from step 2. The check prints one FAIL:</p>
-<pre><code>FAIL REQ_SPEC_INVALID   spec: spec: unknown key 'kind' (kit 0.17.3) ...
-</code></pre>
-<p>That line appears for every assembly request, including <code>cable_hook_bracket_asm</code>, which is already built: the checker reads an assembly spec as if it were a part (KIT_GAPS.md, G13).
-Any other FAIL is real. Stop and bring it back to this project (step 7).</p>
+<p>Expected: the sync reports nothing waiting, or pulls the commit from step 2, and the check ends "ready for a build session".
+Any FAIL is real. Stop and bring it back to this project (step 7).</p>
 <p><strong>4b. Build</strong></p>
 <blockquote>
-<p>Implement sw-parts:osj_c1_asm. The request_check line "REQ_SPEC_INVALID unknown key 'kind'" is kit gap G13 and I accept it for this request; check the assembly with <code>kit -m partspec asm</code> instead. If any other check fails, set Status: needs-info and build nothing. Build the three parts from their specs as written, then the assembly, publish each, and write the reports. Do not build any osj study yet.</p>
+<p>Implement sw-parts:osj_c1_asm. If any check fails, set Status: needs-info and build nothing. Build the three parts from their specs as written, then the assembly, publish each, and write the reports.</p>
 </blockquote>
 <p>Expected, from the kit's own rules:</p>
 <ul>
@@ -19675,21 +19657,33 @@ Check three numbers against the request:</p>
 <p>Review sw-parts/reports/osj_c1_asm.md against its request. Anything the next four designs should change before I hand them over?</p>
 </blockquote>
 <p>Kit code changes are then made by a workstation session in a kit worktree, as the kit's own instructions say. That is separate from building a part.</p>
-<h2>The analysis studies (later)</h2>
-<p>The studies (<code>sim/&lt;study&gt;/study.json</code> with their <code>Kind: analysis</code> requests) reproduce the open-source finite-element results in SOLIDWORKS Simulation.
-They wait for two kit changes: the simulation runner (G1, G2) and a request checker that accepts analysis requests (G13).
-Until both exist, do not copy them: <code>request_check sw-parts --all</code> would mark every one NOT READY.</p>
-<p>When the kit is ready:</p>
-<pre><code>bash ~/Documents/open-screw-jack/handoff/solidworks/copy_to_sw_parts.sh workspaces/sw-parts studies
-cd workspaces/sw-parts
-git add requests/osj_* specs/osj_* drafts/osj_* sim/osj_*
-git -c user.name=ticohannan -c user.email=327236309+ticohannan@users.noreply.github.com commit -m &quot;osj studies: analysis requests, study specs and analysis-only parts from open-screw-jack&quot;
-git push
-</code></pre>
-<p>and on the workstation, starting with the solver check:</p>
+<h2>The analysis studies</h2>
+<p>The studies (<code>sim/&lt;study&gt;/study.json</code> with their <code>Kind: analysis</code> requests) repeat this repo's finite-element cases as a second, independent analysis.
+The kit's request checker accepts them and its simulation runner (<code>sim_run</code>, or <code>kit -m swbridge.simrun &lt;study.json&gt;</code> for long mesh ladders) runs static and buckling studies, applies <code>keep_out_mm</code>, and writes <code>results.json</code> and plot PNGs next to the study.
+Copy them like the parts (<code>copy_to_sw_parts.sh &lt;sw-parts&gt; studies &lt;design&gt;</code>), then on the workstation:</p>
 <blockquote>
-<p>Run the analysis sw-parts:osj_v1_pipe_cantilever and report each quantity against its expected value and tolerance.</p>
+<p>Sync sw-parts, then run sw-parts:<study> with sim_run, with plots, and report against its acceptance table. Push.</p>
 </blockquote>
+<p>Stress at a sharp inside corner keeps rising as the mesh gets finer, so stress references here are the largest value with nodes within 3 mm of the face's edges left out (<code>keep_out_mm: 3</code>), never a plain maximum or percentile.</p>
+<h3>Keeping the workstation's sandbox small</h3>
+<p>A clean <code>sim_run</code> deletes the part's earlier Simulation result files (<code>.CWR</code>); <code>--keep-results</code> keeps them.
+When <code>sw_status</code> reports <code>sandbox_results</code> (over the result budget), ask the workstation session: "Run sandbox_gc as a dry run, show me what it would delete, then apply it."
+Bulk result files never go in git (<code>kit scripts/artifacts.py push</code> for any that must be kept).</p>
+<h2>Publishing SOLIDWORKS files and results here</h2>
+<p>The SOLIDWORKS seat is an education licence, so its files carry non-commercial terms. In this repo they go only under <code>solidworks/</code> (CC BY-NC 4.0, see <code>LICENSING.md</code>); everything else stays BSD-3-Clause. sw-parts itself stays private.</p>
+<p>After designs or studies are built and pushed in sw-parts, ask the design project:</p>
+<blockquote>
+<p>sw-parts has new results for <designs or studies>. Publish them under solidworks/.</p>
+</blockquote>
+<p>It runs, in its clone of this repo:</p>
+<pre><code>git -C &lt;sw-parts&gt; pull
+python tools/publish_solidworks.py &lt;sw-parts&gt;
+python tools/origin_check.py --strict
+git add solidworks &amp;&amp; git commit -m &quot;solidworks: &lt;designs or studies&gt;&quot; &amp;&amp; git push
+</code></pre>
+<p><code>publish_solidworks.py</code> copies, per design, the native parts and assembly, the STEP files SOLIDWORKS exported and its screenshots into <code>solidworks/parts/&lt;KEY&gt;/</code>; per study, the plots and <code>results.json</code> (file paths cut to the file name, run times and pass/fail fields left out) into <code>solidworks/studies/&lt;study&gt;/</code>; and it rewrites <code>solidworks/comparison/README.md</code>, which gives each result for the jack from both analyses with their inputs.
+It does not copy the workspace's reports or build logs: they grade the program against tolerances and hold local paths.
+Never put a SOLIDWORKS number, plot or file in <code>docs/</code>, <code>results/</code> or <code>cad/</code>; point to <code>solidworks/comparison/</code> instead.</p>
 <h2>Designs and their names</h2>
 <div class="scroll"><table>
 <thead>
@@ -19950,7 +19944,8 @@ git push
 is the right idealisation for the stiffness and buckling checks. Weld stress is checked by hand (<code>osj/checks.py</code>, AISC J2.4).</p></article></section>
   <section><article class="doc"><h1>Test matrix: each analysis here and the SolidWorks study that repeats it</h1>
 <p>Reference numbers are in <code>results/tables/</code> of this repo. "Ready" means the spec exists in <code>sw-parts/</code> and passes the
-kit's offline checks; it still waits for the kit feature named. Fill the last column in when a study has been run.</p>
+kit's offline checks; it still waits for the kit feature named. The last column stays empty in this repo: results of the SolidWorks studies are published under
+<a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/README.md"><code>solidworks/</code></a> (<code>studies/</code>, <code>comparison/</code>), stated for each jack; see <a href="https://github.com/ticohannan/open-screw-jack/blob/main/LICENSING.md"><code>LICENSING.md</code></a>.</p>
 <div class="scroll"><table>
 <thead>
 <tr>

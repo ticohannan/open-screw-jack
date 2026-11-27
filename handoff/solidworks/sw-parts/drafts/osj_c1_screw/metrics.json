@@ -1,6 +1,6 @@
 {
- "volume_mm3": 279970.6269,
- "area_mm2": 58125.266,
+ "volume_mm3": 282928.9611,
+ "area_mm2": 58227.486,
  "bbox_mm": [
   -50.8,
   -76.2,
@@ -14,34 +14,34 @@
   152.4,
   266.7
  ],
- "faces": 12,
- "edges": 24,
+ "faces": 17,
+ "edges": 39,
  "valid": true,
  "steps": [
   {
-   "id": "collar",
+   "id": "stop_nut",
    "op": "extrude",
-   "volume_mm3": 7239.5831
+   "volume_mm3": 13415.5098
   },
   {
    "id": "rod",
    "op": "extrude",
-   "volume_mm3": 134334.4866
+   "volume_mm3": 137292.8208
   },
   {
    "id": "thr",
    "op": "thread",
-   "volume_mm3": 134334.4866
+   "volume_mm3": 137292.8208
   },
   {
    "id": "head",
    "op": "extrude",
-   "volume_mm3": 281818.0626
+   "volume_mm3": 284776.3968
   },
   {
    "id": "head_lag_holes",
    "op": "cut",
-   "volume_mm3": 279970.6269
+   "volume_mm3": 282928.9611
   }
  ]
 }

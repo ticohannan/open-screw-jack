@@ -110,9 +110,13 @@ def screw_spec(j, name, rod_len, head=True, foot=False):
         f.append({"id": "rod", "op": "extrude", "plane": {"z": "base_t"}, "profile": {"circle": {"d": "rod_d"}}, "depth": "rod_len"})
         zt = "base_t + rod_len"
     else:
-        cod = min(th.D + 0.5, (j.body.ID if not j.tele else j.tele["inner"].ID) - 0.15)
-        p.update(collar_d=mm(cod), collar_t=mm(0.25))
-        f.append({"id": "collar", "op": "extrude", "profile": {"circle": {"d": "collar_d"}}, "depth": "collar_t"})
+        if th.form == "UN":        # as the cut list: a hex stop nut on all-thread, a round collar on Acme
+            p.update(stop_af=mm(j.af), collar_t=mm(0.5 * th.D))
+            f.append({"id": "stop_nut", "op": "extrude", "profile": {"hex": {"af": "stop_af"}}, "depth": "collar_t"})
+        else:
+            cod = min(th.D + 0.5, (j.body.ID if not j.tele else j.tele["inner"].ID) - 0.15)
+            p.update(collar_d=mm(cod), collar_t=mm(0.25))
+            f.append({"id": "collar", "op": "extrude", "profile": {"circle": {"d": "collar_d"}}, "depth": "collar_t"})
         f.append({"id": "rod", "op": "extrude", "plane": {"z": "collar_t"}, "profile": {"circle": {"d": "rod_d"}}, "depth": "rod_len - collar_t"})
         zt = "rod_len"
     if callout(th):

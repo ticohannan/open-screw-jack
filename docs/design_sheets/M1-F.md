@@ -94,7 +94,7 @@ Friction 0.15 is a greased thread and seat; 0.30 is dry or rusty.
 | guide_sleeve | A53-B | 1-1/4" Sch 80 x 5 guide sleeve (ID 1.278) | 1.25 |
 | jacking_nut | steel | 1-1/4"-5 Acme heavy hex nut, 1.25 tall | 0.79 |
 | jack_screw | ACME-LC | 1-1/4"-5 Acme rod x 12.8 long | 4.44 |
-| stop_nut | steel | stop nut welded to the bottom of the screw (over-travel stop) | 0.4 |
+| stop_nut | steel | 1.75 od x 1/4 round collar welded to the bottom of the screw (over-travel stop) | 0.08 |
 | head_plate | A36 | 5 x 5 x 0.5 head plate welded to the screw | 3.54 |
 
 ## Changes that address the weak points

@@ -94,7 +94,7 @@ Friction 0.15 is a greased thread and seat; 0.30 is dry or rusty.
 | jacking_nut | steel | 1-1/4"-5 Acme heavy hex nut, lower of two | 0.79 |
 | jacking_nut_2 | steel | 1-1/4"-5 Acme heavy hex nut, upper of two, tack-welded to the lower | 0.79 |
 | jack_screw | ACME-LC | 1-1/4"-5 Acme rod x 9.9 long | 3.44 |
-| stop_nut | steel | stop nut welded to the bottom of the screw (over-travel stop) | 0.4 |
+| stop_nut | steel | 1.75 od x 1/4 round collar welded to the bottom of the screw (over-travel stop) | 0.08 |
 | head_plate | A36 | 4 x 6 x 0.375 head plate welded to the screw | 2.52 |
 
 ## Assumed where the source is silent
