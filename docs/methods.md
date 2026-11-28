@@ -224,3 +224,8 @@ lower), still above the simply supported yield-line estimate and 2.9 times C1's 
 analysis of the same stub (`solidworks/comparison/`) gives a lower collapse load; case f8 (the plastic hinge of the
 36 in pipe, against beam theory) checks this repo's plasticity set-up on a case with a closed form. The rating does not
 change either way.
+
+Case f8 (2026-11-27): the 36 in pipe's plastic hinge, the same A36 bilinear material and the same 3-times rule,
+gives 3,629.7 N in CalculiX against 3,628.8 N from beam theory (the run stopped on its time limit after the
+crossing). The plasticity set-up used for f2e is therefore right for bending of a section; the cap plate's lower
+collapse load in the second analysis comes from how the two programs treat the plate, not from the material input.
