@@ -24,6 +24,7 @@ NAMES = {"osj_v1_pipe_cantilever": ("V1", "36 in of 2 in Sch 40 pipe, fixed at t
 
 QTY = {"blf": ("elastic buckling load", "kip", lambda v: v),           # load factor on 1,000 lbf
        "disp_mm": ("tip deflection under 1,000 lbf", "mm", lambda v: v),
+       "limit_load_n": ("plastic limit load (deflection 3 times the elastic line)", "N", lambda v: v),
        "von_mises_mpa": ("largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out", "MPa", lambda v: v)}
 
 
