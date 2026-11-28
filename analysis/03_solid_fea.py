@@ -428,8 +428,12 @@ if want("f2e"):
         f, u = np.array(s.monitor_curve(job)).T
         k0 = u[0] / f[0]
         soft = np.where(u > 3.0 * k0 * f)[0]
+        lim = None
+        if len(soft):     # crossing of u = 3 k f, interpolated between the increments either side
+            i = soft[0]; g0 = u[i - 1] - 3 * k0 * f[i - 1]; g1 = u[i] - 3 * k0 * f[i]
+            lim = (f[i - 1] + (f[i] - f[i - 1]) * (-g0) / (g1 - g0)) * Papp
         rows.append(dict(variant="C1", load="seat, nut loose", plate_h_in=h, nodes=nn, finished=rc == 0,
-                         fe_collapse_lb=int(round(f[soft[0]] * Papp, -1)) if len(soft) else None,
+                         fe_collapse_lb=None if lim is None else int(round(lim, -1)),
                          fe_max_load_run_lb=int(round(f[-1] * Papp, -1)), fe_defl_ratio_at_max=round(float(u[-1] / (k0 * f[-1])), 2),
                          first_yield_lb=None))
         curves.append(pd.DataFrame(dict(plate_h_in=h, load_lb=f * Papp, defl_in=u)))
@@ -442,3 +446,37 @@ if want("f2e"):
         if len(old):
             old = old[~old.plate_h_in.round(4).isin(new_rows.plate_h_in.round(4))]
         pd.concat([old, df]).sort_values(["plate_h_in"] + (["load_lb"] if "load_lb" in df else []), ascending=[False] + ([True] if "load_lb" in df else [])).to_csv(TAB / name, index=False)
+
+
+# %% [markdown]
+# ## f8 - plastic hinge of the 36 in pipe cantilever (checks the CalculiX plasticity set-up)
+# 2 in Sch 40 pipe, 36 in long, base fixed, sideways load on the top face, A36 bilinear (STEEL_PL). Limit load where
+# the top's sideways deflection is 3 times the elastic line, interpolated between increments. Beam theory for the
+# same rule (section moment-curvature integrated along the pipe): 3,628.8 N. About 140k nodes at the default size:
+# a workstation run. Writes results/tables/fea_pipe_hinge.csv.
+
+# %%
+if want("f8"):
+    import re
+    P2 = Pipe("2"); L = 36.0
+    h = float(os.environ.get("OSJ_F8_H", "0.16"))
+    s = fea.Solid("f8_pipe_hinge", FEA / "f8_pipe_hinge")
+    s.cyl(0, L, P2.OD / 2, "STEEL", h, r_in=P2.ID / 2)
+    nn, ne = s.mesh(hmax=0.6)
+    Pmax = 3628.8 / 4.44822 * 1.6
+    ax, _ = s.traction(lambda x, y, z: abs(z - L) < 1e-6, (Pmax, 0, 0))
+    mon = s.nearest(P2.OD / 2, 0, L)
+    job = s.write([fea.STEEL_PL], lambda x, y, z: abs(z) < 1e-6, [dict(kind="plastic", loads=ax)], monitor=mon)
+    rc = s.run(job, timeout=1500)
+    txt = (FEA / "f8_pipe_hinge" / f"{job}.dat").read_text()
+    cur = np.array([(float(m.group(1)), abs(float(m.group(2)))) for m in
+                    re.finditer(r"displacements.*?time\s+([-0-9.E+]+)\s*\n\s*\n\s*\d+\s+([-0-9.E+]+)\s+([-0-9.E+]+)\s+([-0-9.E+]+)", txt)])
+    f, u = cur.T; k = u[0] / f[0]; i = np.where(u > 3 * k * f)[0]
+    lim = None
+    if len(i):
+        i = i[0]; g0 = u[i - 1] - 3 * k * f[i - 1]; g1 = u[i] - 3 * k * f[i]
+        lim = (f[i - 1] + (f[i] - f[i - 1]) * (-g0) / (g1 - g0)) * Pmax * 4.44822
+    row = dict(case="f8 pipe hinge", mesh_h_in=h, nodes=nn, finished=rc == 0, limit_load_n=None if lim is None else round(lim, 1),
+               beam_theory_n=3628.8, max_load_n=round(f[-1] * Pmax * 4.44822, 1))
+    pd.DataFrame([row]).to_csv(TAB / "fea_pipe_hinge.csv", index=False); print(row)
+

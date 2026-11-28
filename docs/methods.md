@@ -217,7 +217,10 @@ deflection reaches three times the elastic line.
 
 | C1 cap plate | nut fused (f2) | nut loose, seat (f2e) | hand yield line, simple / clamped edge |
 |---|---|---|---|
-| collapse load | 33,070 lb | 26,110 lb | 20,880 / 41,750 lb |
+| collapse load | 33,070 lb | 25,980 lb (plate mesh 0.14 in), 25,620 lb (0.085 in) | 20,880 / 41,750 lb |
 
-With the nut loose the plate collapses at about 26 kip, still above the simply supported yield-line estimate and
-3.0 times C1's braced allowable (8,800 lb). The rating does not change.
+With the nut loose the plate collapses at about 25.6 kip (read between load increments; the finer mesh is 1.4 %
+lower), still above the simply supported yield-line estimate and 2.9 times C1's braced allowable (8,800 lb). A second
+analysis of the same stub (`solidworks/comparison/`) gives a lower collapse load; case f8 (the plastic hinge of the
+36 in pipe, against beam theory) checks this repo's plasticity set-up on a case with a closed form. The rating does not
+change either way.
