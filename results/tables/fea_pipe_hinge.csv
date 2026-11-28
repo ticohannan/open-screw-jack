@@ -1,0 +1,2 @@
+case,mesh_h_in,nodes,finished,limit_load_n,beam_theory_n,max_load_n
+f8 pipe hinge,0.16,137514,False,3629.7,3628.8,5715.4
