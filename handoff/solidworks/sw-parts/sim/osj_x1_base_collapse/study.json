@@ -1,0 +1,105 @@
+{
+ "name": "osj_x1_base_collapse",
+ "brief": {
+  "purpose": "explore",
+  "question": "Reproduction of open-screw-jack case F6e for design X1: plastic collapse of the base plate round the recessed nut when the pad pushes up on the plate.",
+  "requested_by": "ticohannan",
+  "request": "requests/osj_x1_base_collapse.md"
+ },
+ "part": {
+  "spec": "../../specs/osj_x1_base_sim.json"
+ },
+ "material": {
+  "custom": {
+   "e_mpa": 199948,
+   "nu": 0.3,
+   "rho_kg_m3": 7850,
+   "yield_mpa": 248.2,
+   "plastic_point": [
+    0.2,
+    399.9
+   ],
+   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi); plastic_point: bilinear hardening to 58 ksi (A36 minimum tensile) at 20 % strain, as osj/fea.py STEEL_PL"
+  },
+  "allowables": {
+   "yield_mpa": 248.2,
+   "source": "ASTM A36 minimum yield, as used in open-screw-jack"
+  }
+ },
+ "regions": {
+  "bore": {
+   "type": "cylinder",
+   "d": "bore"
+  },
+  "under": {
+   "feature": "plate",
+   "normal": "-z"
+  },
+  "top": {
+   "feature": "plate",
+   "normal": "+z"
+  }
+ },
+ "load_cases": {
+  "pad": {
+   "fixtures": [
+    {
+     "type": "fixed",
+     "on": "bore",
+     "note": "nut held along its bore (the screw)"
+    }
+   ],
+   "loads": [
+    {
+     "type": "force",
+     "on": "under",
+     "n": 4448.2,
+     "dir": [
+      0,
+      0,
+      1
+     ],
+     "note": "1,000 lbf on the plate's underside, scaled by the load factor"
+    }
+   ]
+  }
+ },
+ "mesh": {
+  "start_mm": 3,
+  "refine_ratio": 1.5,
+  "levels": 3
+ },
+ "probes": {
+  "corner": {
+   "region": "top",
+   "stat": "max"
+  }
+ },
+ "studies": [
+  {
+   "id": "collapse",
+   "type": "nonlinear",
+   "load_case": "pad",
+   "load_steps": 100,
+   "max_factor": 36,
+   "limit_ratio": 3,
+   "probe": "corner",
+   "plasticity_tol": 0.05
+  }
+ ],
+ "criteria": [],
+ "_benchmark": {
+  "phase": "P1/P2",
+  "source": "ticohannan/open-screw-jack",
+  "expected": [
+   {
+    "study": "collapse",
+    "quantity": "limit_load_n",
+    "at": "corner",
+    "value": 89276.0,
+    "tol_pct": 10,
+    "closed_form": "CalculiX C3D10, plate and nut elastic-plastic A36 (one body), a top corner's deflection 3 times the elastic line: 20,070 lbf at mesh factor 1 (results/tables/fea_recess_base_collapse.csv, case f6e; all meshes: [20070] lbf). First local yield by the elastic run: 36 ksi over the keep-out stress, about 9,960 lbf"
+   }
+  ]
+ }
+}

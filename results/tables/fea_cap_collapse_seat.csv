@@ -1,4 +1,6 @@
 variant,load,fe_collapse_lb,fe_max_load_run_lb,fe_defl_ratio_at_max,first_yield_lb,plate_h_in,nodes,finished
+C1,"seat, nut loose",25620,34810,16.27,,0.085,119299.0,True
 C1,"seat, nut loose",25980,34810,15.51,,0.14,45733.0,True
 C1,"seat, nut loose, seat yields",23020,34810,72.54,,0.14,45733.0,True
-C1,"seat, nut loose",25620,34810,16.27,,0.085,119299.0,True
+C1A,"seat, nut loose, seat yields",,34810,1.94,,0.14,53054.0,True
+S1,"seat, nut loose, seat yields",,34810,1.11,,0.14,56410.0,True

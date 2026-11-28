@@ -128,10 +128,80 @@ class Solid:
         return loads, float(area.sum())
 
     # ---- deck ----
+    def split(self, surf_tags, upper_mats):
+        """Unbond an interface: the nodes on the given surfaces are duplicated and the elements of the materials in
+        upper_mats are rewired to the copies, so the two sides can part. Returns (master_faces, slave_faces): lists of
+        (element id, ccx face number) on the lower and upper side, for a CalculiX contact pair."""
+        FACES = ((0, 1, 2), (0, 3, 1), (1, 3, 2), (2, 3, 0))          # S1..S4 of a C3D10, corner positions
+        tris = set(); nodes = set()
+        for t in surf_tags:
+            et, _, en = gmsh.model.mesh.getElements(2, t)
+            for ty, n in zip(et, en):
+                if ty == 9:
+                    for row in np.asarray(n, dtype=np.int64).reshape(-1, 6):
+                        tris.add(frozenset(int(v) for v in row[:3])); nodes.update(int(v) for v in row)
+        lower, upper = {}, {}                          # triangle -> (element, face) on each side
+        for mat, (ids, conn) in self.elems.items():
+            out = upper if mat in upper_mats else lower
+            for f, loc in enumerate(FACES):
+                cc = conn[:, loc]
+                for e, row in zip(ids, cc):
+                    key = frozenset(int(v) for v in row)
+                    if key in tris:
+                        out.setdefault(key, []).append((int(e), f + 1))
+        # a true interface triangle has exactly one element below and one above; anything else (a plane that
+        # only cuts through one body) is left bonded
+        keep = [k for k in tris if len(lower.get(k, [])) == 1 and len(upper.get(k, [])) == 1]
+        master = [lower[k][0] for k in keep]; slave = [upper[k][0] for k in keep]
+        keepset = set(keep)
+        nodes6 = set()
+        for t in surf_tags:
+            et, _, en = gmsh.model.mesh.getElements(2, t)
+            for ty, n in zip(et, en):
+                if ty == 9:
+                    for row in np.asarray(n, dtype=np.int64).reshape(-1, 6):
+                        if frozenset(int(v) for v in row[:3]) in keepset:
+                            nodes6.update(int(v) for v in row)
+        nodes = nodes6
+        nxt = int(self.nid.max()) + 1
+        dup = {n: nxt + i for i, n in enumerate(sorted(nodes))}
+        self.xyz = np.vstack([self.xyz, np.array([self.xyz[self.idx[n]] for n in sorted(nodes)])])
+        self.nid = np.concatenate([self.nid, np.array([dup[n] for n in sorted(nodes)], dtype=np.int64)])
+        self.idx = {int(t): i for i, t in enumerate(self.nid)}
+        for mat in upper_mats:
+            ids, conn = self.elems[mat]
+            self.elems[mat] = (ids, np.vectorize(lambda v: dup.get(int(v), int(v)))(conn))
+        self.dup = dup
+        return master, slave
+
+    @staticmethod
+    def contact_cards(master, slave, k=1.0e8, mu=0.0, name="C1", stick=None):
+        """Deck text for a surface-to-surface contact pair with linear pressure-overclosure (k in psi per in)."""
+        L = [f"*SURFACE, NAME=M{name}, TYPE=ELEMENT"] + [f"{e}, S{f}" for e, f in master]
+        L += [f"*SURFACE, NAME=S{name}, TYPE=ELEMENT"] + [f"{e}, S{f}" for e, f in slave]
+        L += [f"*SURFACE INTERACTION, NAME=I{name}", "*SURFACE BEHAVIOR, PRESSURE-OVERCLOSURE=LINEAR", f"{k:.6g}, 0., 1.e-4"]
+        if mu > 0:
+            L += ["*FRICTION", f"{mu:g}, {(k / 10 if stick is None else stick):.6g}"]
+        L += [f"*CONTACT PAIR, INTERACTION=I{name}, TYPE=SURFACE TO SURFACE", f"S{name}, M{name}"]
+        return "\n".join(L)
+
+    @staticmethod
+    def contact_cards_tab(master, slave, ks, fu, mu=0.0, name="C2"):
+        """Contact pair with a tabular pressure-overclosure law: stiffness ks (psi per in) up to the crushing
+        pressure fu, then flat (a no-tension bearing interface on wood)."""
+        L = [f"*SURFACE, NAME=M{name}, TYPE=ELEMENT"] + [f"{e}, S{f}" for e, f in master]
+        L += [f"*SURFACE, NAME=S{name}, TYPE=ELEMENT"] + [f"{e}, S{f}" for e, f in slave]
+        L += [f"*SURFACE INTERACTION, NAME=I{name}", "*SURFACE BEHAVIOR, PRESSURE-OVERCLOSURE=TABULAR",
+              "0., 0.", f"{fu:.6g}, {fu / ks:.6g}", f"{1.02 * fu:.6g}, {fu / ks + 5.0:.6g}"]
+        if mu > 0:
+            L += ["*FRICTION", f"{mu:g}, {ks:.6g}"]
+        L += [f"*CONTACT PAIR, INTERACTION=I{name}, TYPE=SURFACE TO SURFACE", f"S{name}, M{name}"]
+        return "\n".join(L)
+
     def nearest(self, x, y, z):
         return int(self.nid[np.argmin(((self.xyz - np.array([x, y, z]))**2).sum(1))])
 
-    def write(self, materials, fix_pred, steps, orient=None, job=None, monitor=None):
+    def write(self, materials, fix_pred, steps, orient=None, job=None, monitor=None, extra=""):
         """steps: list of dict(kind='static'|'buckle'|'plastic', loads={node: fvec}, nmodes=3)."""
         job = job or self.name
         L = ["*NODE, NSET=NALL"]
@@ -152,11 +222,17 @@ class Solid:
         L.append("*BOUNDARY\nFIX, 1, 3")
         if monitor:
             L.append(f"*NSET, NSET=MON\n{monitor}")
+        if extra:                                    # contact pairs, springs, extra boundary conditions
+            L.append(extra.rstrip("\n"))
         for st in steps:
+            if st["kind"] == "raw":                  # a complete step written by the caller
+                L.append(st["text"].rstrip("\n")); continue
             if st["kind"] == "buckle":
                 L.append(f"*STEP\n*BUCKLE\n{st.get('nmodes', 3)}")
             elif st["kind"] == "plastic":
                 L.append("*STEP, INC=200\n*STATIC\n0.05, 1.0, 1e-4, 0.05")
+            elif st["kind"] == "nl":                  # nonlinear static (contact): header from the caller
+                L.append(st.get("head", "*STEP, INC=100\n*STATIC\n0.25, 1.0, 1e-5, 0.5"))
             else:
                 L.append("*STEP\n*STATIC" + (", SOLVER=ITERATIVE CHOLESKY" if st.get("iterative") else ""))   # iterative: less memory on big meshes
             L.append("*CLOAD")

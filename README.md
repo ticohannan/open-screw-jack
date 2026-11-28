@@ -164,6 +164,8 @@ python analysis/18_cad_crosscheck.py
 `10_optimize.py` reads the demand written by `09`; `11`, `12` and `15` read the tables of `01`, `02`, `03` and `09`; `16` reads `15`; run `06` again before `13`.
 `python analysis/03_solid_fea.py f6` runs one solid case alone (here the recessed-nut base plates); `OSJ_F2_KEYS=C1` limits the cap-plate case to one design, and `OSJ_STACK_KEYS=C1A` reruns the stack model for one design.
 
+The plastic and contact cases (`f2e`, `f6e`, `f10`, `f11`) and the tall bonded model (`f5t`) are heavy; their options and coarse first results are in `docs/methods.md` (addenda of 2026-11-28).
+
 Validation of each tool against a known answer is in `results/tables/validation_cross_solver.csv`.
 
 ## Sources

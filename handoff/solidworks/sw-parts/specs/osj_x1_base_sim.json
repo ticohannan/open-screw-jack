@@ -1,0 +1,70 @@
+{
+ "name": "osj_x1_base_sim",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "af": 34.925,
+  "bore": 25.599999999999998,
+  "nut_h": 69.85,
+  "base_w": 101.6,
+  "base_t": 9.525,
+  "proud": 6.35
+ },
+ "features": [
+  {
+   "id": "nut",
+   "op": "extrude",
+   "profile": [
+    {
+     "hex": {
+      "af": "af"
+     }
+    },
+    {
+     "circle": {
+      "d": "bore"
+     }
+    }
+   ],
+   "depth": "nut_h"
+  },
+  {
+   "id": "plate",
+   "op": "extrude",
+   "plane": {
+    "z": "nut_h - proud - base_t"
+   },
+   "profile": [
+    {
+     "rect": {
+      "w": "base_w",
+      "h": "base_w"
+     }
+    },
+    {
+     "circle": {
+      "d": "bore"
+     }
+    }
+   ],
+   "depth": "base_t"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

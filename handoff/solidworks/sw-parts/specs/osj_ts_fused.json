@@ -1,0 +1,168 @@
+{
+ "name": "osj_ts_fused",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "base_w": 203.2,
+  "base_t": 12.7,
+  "outer_od": 73.025,
+  "outer_id": 62.713,
+  "outer_len": 1524.0,
+  "lap": 762.0,
+  "inner_od": 60.325,
+  "inner_id": 52.502,
+  "ext": 711.2,
+  "cap_w": 101.6,
+  "cap_t": 12.7,
+  "nut_d": 50.8,
+  "nut_h": 63.5,
+  "root_d": 25.375,
+  "screw_h": 165.1,
+  "head_w": 101.6,
+  "head_t": 12.7
+ },
+ "features": [
+  {
+   "id": "base",
+   "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "base_w",
+     "h": "base_w"
+    }
+   },
+   "depth": "base_t"
+  },
+  {
+   "id": "outer",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "outer_od"
+     }
+    },
+    {
+     "circle": {
+      "d": "outer_id"
+     }
+    }
+   ],
+   "depth": "outer_len - lap"
+  },
+  {
+   "id": "lap_fused",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + outer_len - lap"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "outer_od"
+     }
+    },
+    {
+     "circle": {
+      "d": "inner_id"
+     }
+    }
+   ],
+   "depth": "lap"
+  },
+  {
+   "id": "inner",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + outer_len"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "inner_od"
+     }
+    },
+    {
+     "circle": {
+      "d": "inner_id"
+     }
+    }
+   ],
+   "depth": "ext"
+  },
+  {
+   "id": "cap",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + outer_len + ext"
+   },
+   "profile": {
+    "rect": {
+     "w": "cap_w",
+     "h": "cap_w"
+    }
+   },
+   "depth": "cap_t"
+  },
+  {
+   "id": "nut",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + outer_len + ext + cap_t"
+   },
+   "profile": {
+    "circle": {
+     "d": "nut_d"
+    }
+   },
+   "depth": "nut_h"
+  },
+  {
+   "id": "screw",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + outer_len + ext + cap_t + nut_h"
+   },
+   "profile": {
+    "circle": {
+     "d": "root_d"
+    }
+   },
+   "depth": "screw_h - nut_h"
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + outer_len + ext + cap_t + screw_h"
+   },
+   "profile": {
+    "rect": {
+     "w": "head_w",
+     "h": "head_w"
+    }
+   },
+   "depth": "head_t"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

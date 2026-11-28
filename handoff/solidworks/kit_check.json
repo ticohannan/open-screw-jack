@@ -593,6 +593,29 @@
    },
    "notes": []
   },
+  "osj_ts_fused": {
+   "ok": true,
+   "volume_mm3": 3839169.7785,
+   "bbox_mm": [
+    -101.6,
+    -101.6,
+    0.0,
+    101.6,
+    101.6,
+    2438.4
+   ],
+   "steps": {
+    "base": 524386.048,
+    "outer": 1362087.3741,
+    "lap_fused": 2903868.9354,
+    "inner": 3396892.8666,
+    "cap": 3527989.3786,
+    "nut": 3656693.0783,
+    "screw": 3708073.2665,
+    "head": 3839169.7785
+   },
+   "notes": []
+  },
   "osj_ts_inner": {
    "ok": true,
    "volume_mm3": 1175639.6794,
@@ -717,6 +740,23 @@
    },
    "notes": []
   },
+  "osj_x1_base_sim": {
+   "ok": true,
+   "volume_mm3": 126092.9657,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    69.85
+   ],
+   "steps": {
+    "nut": 37832.2141,
+    "plate": 126092.9657
+   },
+   "notes": []
+  },
   "osj_x1_head": {
    "ok": true,
    "volume_mm3": 142035.2375,
@@ -752,6 +792,23 @@
    "notes": []
   },
   "osj_x2_base": {
+   "ok": true,
+   "volume_mm3": 407301.6152,
+   "bbox_mm": [
+    -76.2,
+    -76.2,
+    0.0,
+    76.2,
+    76.2,
+    76.2
+   ],
+   "steps": {
+    "nut": 152359.2487,
+    "plate": 407301.6152
+   },
+   "notes": []
+  },
+  "osj_x2_base_sim": {
    "ok": true,
    "volume_mm3": 407301.6152,
    "bbox_mm": [
@@ -1764,6 +1821,12 @@
     "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
    ]
   },
+  "osj_ts_fused_buckling": {
+   "ok": true,
+   "studies": [
+    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  },
   "osj_v1_pipe_cantilever": {
    "ok": true,
    "studies": [
@@ -1779,10 +1842,22 @@
     "{'id': 'collapse', 'type': 'nonlinear', 'load_case': 'press', 'load_steps': 100, 'max_factor': 24, 'limit_ratio': 3, 'probe': 'centre', 'plasticity_tol': 0.05}"
    ]
   },
+  "osj_x1_base_collapse": {
+   "ok": true,
+   "studies": [
+    "{'id': 'collapse', 'type': 'nonlinear', 'load_case': 'pad', 'load_steps': 100, 'max_factor': 36, 'limit_ratio': 3, 'probe': 'corner', 'plasticity_tol': 0.05}"
+   ]
+  },
   "osj_x1_base_plate": {
    "ok": true,
    "studies": [
     "{'id': 'static', 'type': 'static', 'load_case': 'pad'}"
+   ]
+  },
+  "osj_x2_base_collapse": {
+   "ok": true,
+   "studies": [
+    "{'id': 'collapse', 'type': 'nonlinear', 'load_case': 'pad', 'load_steps': 100, 'max_factor': 69, 'limit_ratio': 3, 'probe': 'corner', 'plasticity_tol': 0.05}"
    ]
   },
   "osj_x2_base_plate": {

@@ -373,6 +373,45 @@ for k in buck.index:
                [{"study": "buck", "quantity": "blf", "mode": 1, "value": float(buck.loc[k, "solid_fe_pcr_kip"]), "tol_pct": 10,
                  "closed_form": f"CalculiX C3D10 solid model {buck.loc[k, 'solid_fe_pcr_kip']} kip; stepped beam model {buck.loc[k, 'beam_fe_pcr_kip']} kip (results/tables/fea_whole_jack_buckling.csv)"}], 8)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+# F5t: TS at full extension, bonded: buckling
+def ts_fused_spec(j, name):
+    o, i = j.body, j.tele["inner"]; lap, ext = j.tele["lap"], j.tele["ext"]
+    p = {"base_w": mm(j.base[0]), "base_t": mm(j.base[1]), "outer_od": mm(o.OD), "outer_id": mm(o.ID), "outer_len": mm(j.body_len), "lap": mm(lap),
+         "inner_od": mm(i.OD), "inner_id": mm(i.ID), "ext": mm(ext), "cap_w": mm(j.cap[0]), "cap_t": mm(j.cap[1]), "nut_d": mm(j.af), "nut_h": mm(j.nut_h),
+         "root_d": mm(j.screw.d_minor), "screw_h": mm(j.h_screw), "head_w": mm(j.top[1]), "head_t": mm(j.top[2])}
+    f = [{"id": "base", "op": "extrude", "profile": {"rect": {"w": "base_w", "h": "base_w"}}, "depth": "base_t"},
+         {"id": "outer", "op": "extrude", "plane": {"z": "base_t"}, "profile": [{"circle": {"d": "outer_od"}}, {"circle": {"d": "outer_id"}}], "depth": "outer_len - lap"},
+         {"id": "lap_fused", "op": "extrude", "plane": {"z": "base_t + outer_len - lap"}, "profile": [{"circle": {"d": "outer_od"}}, {"circle": {"d": "inner_id"}}], "depth": "lap"},
+         {"id": "inner", "op": "extrude", "plane": {"z": "base_t + outer_len"}, "profile": [{"circle": {"d": "inner_od"}}, {"circle": {"d": "inner_id"}}], "depth": "ext"},
+         {"id": "cap", "op": "extrude", "plane": {"z": "base_t + outer_len + ext"}, "profile": {"rect": {"w": "cap_w", "h": "cap_w"}}, "depth": "cap_t"},
+         {"id": "nut", "op": "extrude", "plane": {"z": "base_t + outer_len + ext + cap_t"}, "profile": {"circle": {"d": "nut_d"}}, "depth": "nut_h"},
+         {"id": "screw", "op": "extrude", "plane": {"z": "base_t + outer_len + ext + cap_t + nut_h"}, "profile": {"circle": {"d": "root_d"}}, "depth": "screw_h - nut_h"},
+         {"id": "head", "op": "extrude", "plane": {"z": "base_t + outer_len + ext + cap_t + screw_h"}, "profile": {"rect": {"w": "head_w", "h": "head_w"}}, "depth": "head_t"}]
+    return spec(name, p, f, "ASTM A36 Steel")
+
+
+if "TS" in dz.BY_KEY:
+    from osj import checks as _ck
+    jts = dz.BY_KEY["TS"]; o_, i_ = jts.body, jts.tele["inner"]
+    I_ = lambda od, idd: math.pi / 64 * (od**4 - idd**4)
+    segs = [(jts.base[1] + jts.body_len - jts.tele["lap"], E_STEEL * I_(o_.OD, o_.ID)), (jts.tele["lap"], E_STEEL * I_(o_.OD, i_.ID)),
+            (jts.tele["ext"] + jts.cap[1], E_STEEL * I_(i_.OD, i_.ID)), (jts.nut_h, E_STEEL * math.pi / 64 * jts.af**4),
+            (jts.h_screw - jts.nut_h, E_STEEL * jts.screw.I_root), (jts.top[2], 50 * E_STEEL * I_(o_.OD, o_.ID))]
+    beam_ts = _ck.stepped_cantilever_pcr(segs, n=120)
+    tsf = pd.read_csv(TAB / "fea_ts_buckling.csv").iloc[0] if (TAB / "fea_ts_buckling.csv").exists() else None
+    ref = float(tsf.solid_fe_pcr_lb) if tsf is not None and tsf.finished else beam_ts
+    dump(WS / "specs" / "osj_ts_fused.json", ts_fused_spec(jts, "osj_ts_fused"))
+    st = study("osj_ts_fused_buckling", "osj_ts_fused",
+               "Design TS (telescoping tall build) at full extension with every joint bonded and the telescope's lap filled: elastic buckling load, base fixed, head free. "
+               "An upper bound for the real jack, whose telescope has clearance and a pin.",
+               {"axial": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "underside of the base plate fixed"}],
+                          "loads": [{"type": "force", "on": "top", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf spread over the head plate"}]}},
+               [{"id": "buck", "type": "buckling", "load_case": "axial", "modes": 2}], reg, {},
+               [{"study": "buck", "quantity": "blf", "mode": 1, "value": round(ref / 1000, 2), "tol_pct": 10,
+                 "closed_form": (f"CalculiX C3D10 solid model {tsf.solid_fe_pcr_lb:,.0f} lbf (results/tables/fea_ts_buckling.csv, case f5t); " if tsf is not None and tsf.finished else "")
+                                + f"stepped-beam eigenvalue of the same bonded sections: {beam_ts:,.0f} lbf. The design check itself (inner pipe column, K = 2.1, with "
+                                  "safety factor) allows 2,322 lbf at this extension"}], 10)
+    dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 # F2: cap plate under the nut, on the welded body
 cap = pd.read_csv(TAB / "fea_cap_plate.csv").set_index("variant")
 seat = pd.read_csv(TAB / "fea_cap_plate_seat.csv")      # case f2d, C1 only
@@ -397,7 +436,9 @@ for k in [x for x in ("C1",) if x in cap.index]:
     col = col[col.get("finished", True) != False]
     if col["load"].str.contains("seat yields").any():          # the seat yields with the plate, as the one-body part does (methods.md, 2026-11-28)
         col = col[col["load"].str.contains("seat yields")]
-    col = col.sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")   # finest finished mesh
+    col = col[col.fe_collapse_lb.notna()].sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")   # finest finished mesh
+for k in [x for x in ("C1", "C1A", "S1") if x in col.index]:
+    j = dz.BY_KEY[k]; n = nm(k)
     body = json.loads((WS / "specs" / f"{n}_body.json").read_text())
     stub_p = {kk: body["params"][kk] for kk in ("pipe_od", "pipe_id", "cap_w", "cap_t", "cap_hole", "pad_d", "pad_h")}
     stub_p["pipe_len"] = mm(3.0)
@@ -411,14 +452,15 @@ for k in [x for x in ("C1",) if x in cap.index]:
                f"Reproduction of open-screw-jack case F2e for design {k}: plastic collapse of the cap plate with the nut loose, on a 3 in pipe stub.",
                {"seat": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "lower end of the pipe stub fixed"}],
                          "loads": [{"type": "force", "on": "seat", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf on the 0.5 mm nut seat, scaled by the load factor"}]}},
-               [{"id": "collapse", "type": "nonlinear", "load_case": "seat", "load_steps": 100, "max_factor": 40, "limit_ratio": 3, "probe": "seat", "plasticity_tol": 0.05}],
+               [{"id": "collapse", "type": "nonlinear", "load_case": "seat", "load_steps": 100, "max_factor": max(40, round(1.6 * float(col.loc[k, "fe_collapse_lb"]) / 1000)), "limit_ratio": 3, "probe": "seat", "plasticity_tol": 0.05}],
                {"bottom": {"normal": "-z", "at": "zmin"}, "seat": {"feature": "nut_pad", "normal": "+z", "at": "zmax"}},
                {"seat": {"region": "seat", "stat": "max"}},
                [{"study": "collapse", "quantity": "limit_load_n", "at": "seat", "value": round(float(col.loc[k, "fe_collapse_lb"]) * LBF, 0), "tol_pct": 10,
                  "closed_form": f"CalculiX C3D10, elastic-plastic A36 plate, pipe stub and seat (the seat yields with the plate), load on the seat, collapse where the seat's deflection is 3 times "
                                 f"the elastic line: {col.loc[k, 'fe_collapse_lb']:,.0f} lbf (results/tables/fea_cap_collapse_seat.csv, case f2e). "
                                 "The CalculiX run follows one node near the seat's outer edge; this study takes the seat's largest deflection. "
-                                "Hand yield-line limits: 20,880 lbf (edge free to rotate), 41,750 lbf (edge clamped)"}], 4)
+                                + ("Hand yield-line limits: 20,880 lbf (edge free to rotate), 41,750 lbf (edge clamped)" if k == "C1" else
+                                   f"Squash load of the pipe under the plate, for scale: {j.body.Fy * j.body.A:,.0f} lbf")}], 4)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
 # F6: base plate round a recessed nut
@@ -440,6 +482,27 @@ for k in rec.index:
                                 f"For scale: 99.5th percentile over all plate nodes {rec.loc[k, 'plate_vm_psi_per_kip'] * PSI:.1f} MPa (f6), strip-cantilever hand value "
                                 f"{rec.loc[k, 'strip_cantilever_psi_per_kip']} psi per kip."}], 3)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+    # F6e: plastic collapse of the base plate (same part, its own study so the elastic results stay)
+    rc_all = pd.read_csv(TAB / "fea_recess_base_collapse.csv") if (TAB / "fea_recess_base_collapse.csv").exists() else pd.DataFrame()
+    rcx = rc_all[(rc_all.variant == k) & rc_all.collapse_lb.notna()].sort_values("mesh_factor") if len(rc_all) else rc_all
+    if len(rcx):
+        r = rcx.iloc[-1]
+        sim = json.loads((WS / "specs" / f"{n}_base.json").read_text()); sim["name"] = f"{n}_base_sim"      # a copy to load, so the published base stays as built
+        dump(WS / "specs" / f"{n}_base_sim.json", sim)
+        st = study(f"{n}_base_collapse", f"{n}_base_sim",
+                   f"Reproduction of open-screw-jack case F6e for design {k}: plastic collapse of the base plate round the recessed nut when the pad pushes up on the plate.",
+                   {"pad": {"fixtures": [{"type": "fixed", "on": "bore", "note": "nut held along its bore (the screw)"}],
+                            "loads": [{"type": "force", "on": "under", "n": round(1000 * LBF, 1), "dir": [0, 0, 1], "note": "1,000 lbf on the plate's underside, scaled by the load factor"}]}},
+                   [{"id": "collapse", "type": "nonlinear", "load_case": "pad", "load_steps": 100, "max_factor": round(1.8 * r.collapse_lb / 1000), "limit_ratio": 3,
+                     "probe": "corner", "plasticity_tol": 0.05}],
+                   {"bore": {"type": "cylinder", "d": "bore"}, "under": {"feature": "plate", "normal": "-z"}, "top": {"feature": "plate", "normal": "+z"}},
+                   {"corner": {"region": "top", "stat": "max"}},
+                   [{"study": "collapse", "quantity": "limit_load_n", "at": "corner", "value": round(float(r.collapse_lb) * LBF, 0), "tol_pct": 10,
+                     "closed_form": f"CalculiX C3D10, plate and nut elastic-plastic A36 (one body), a top corner's deflection 3 times the elastic line: "
+                                    f"{r.collapse_lb:,.0f} lbf at mesh factor {r.mesh_factor:g} (results/tables/fea_recess_base_collapse.csv, case f6e; all meshes: "
+                                    f"{rcx.collapse_lb.astype(int).tolist()} lbf). First local yield by the elastic run: 36 ksi over the keep-out stress, "
+                                    f"about {36e3 / (float(rko.loc[k, 'top_max_keepout_mpa']) / PSI) * 1000:,.0f} lbf"}], 3)
+        dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
 # %% everything about every design, in inches and pounds
 def clean(o):

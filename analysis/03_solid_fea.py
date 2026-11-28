@@ -22,6 +22,26 @@ ONLY = sys.argv[1:]          # optionally name the cases to run: v1 f2 f3 f4 f5
 def want(k):
     return not ONLY or k in ONLY
 
+def limit3(f, u):
+    """Load factor where u reaches 3 times the elastic line through the first increment, interpolated; None if never."""
+    k0 = u[0] / f[0]; i = np.where(u > 3 * k0 * f)[0]
+    if not len(i) or i[0] == 0:
+        return None
+    i = i[0]; g0 = u[i - 1] - 3 * k0 * f[i - 1]; g1 = u[i] - 3 * k0 * f[i]
+    return float(f[i - 1] + (f[i] - f[i - 1]) * (-g0) / (g1 - g0))
+
+
+def merge_rows(name, df, keys):
+    """Write df into results/tables/<name>, replacing rows with the same keys and keeping the others."""
+    old = pd.read_csv(TAB / name) if (TAB / name).exists() else pd.DataFrame()
+    if len(old) and all(k in old.columns for k in keys):
+        kk = lambda d: d[keys].astype(str).agg("|".join, axis=1)
+        old = old[~kk(old).isin(set(kk(df)))]
+    out = pd.concat([old, df]) if len(old) else df
+    out.sort_values(keys).to_csv(TAB / name, index=False)
+    return out
+
+
 # %% [markdown]
 # ## V1. Validation: cantilever 2" Sch 40 pipe, tip deflection and Euler buckling
 
@@ -368,10 +388,11 @@ if want("f6"):
 # %%
 if want("f6c"):
     rows = []; KO = 3.0 / 25.4
-    for key in ["X1", "X2"]:
+    F6C_F = [float(x) for x in os.environ.get("OSJ_F6C_F", "1.0,1.5").split(",")]      # OSJ_F6C_F=2.0 with OSJ_F6C_KEYS=X2: one finer workstation run
+    for key in os.environ.get("OSJ_F6C_KEYS", "X1,X2").split(","):
         j = dz.BY_KEY[key]; b, t = j.base
         zn0 = t + dz.RECESS_PROUD - j.nut_h
-        for f in (1.0, 1.5):                         # the finer mesh uses the iterative solver (direct runs out of 8 GB on X2)
+        for f in F6C_F:                              # the finer meshes use the iterative solver (direct runs out of 8 GB on X2)
             h = min(t / 2.5, 0.14) / f
             s = fea.Solid(f"f6c_recess_{key}_{int(f * 10)}", FEA / f"f6c_recess_{key}_{int(f * 10)}")
             s.box(-b / 2, -b / 2, 0.0, b, b, t, "STEEL", h, hole_hex_af=j.af)       # hex nut, as the SolidWorks part
@@ -395,7 +416,7 @@ if want("f6c"):
     f6c = pd.DataFrame(rows)
     for c in [c for c in f6c.columns if c.endswith("_psi")]:
         f6c[c.replace("_psi", "_mpa")] = (f6c[c] * 0.00689476).round(2)
-    f6c.to_csv(TAB / "fea_recess_base_keepout.csv", index=False); print(f6c.to_string(index=False))
+    print(merge_rows("fea_recess_base_keepout.csv", f6c, ["variant", "mesh_factor"]).to_string(index=False))
 
 # %% [markdown]
 # ## f2e - C1 cap plate collapse with the nut loose (load on a thin seat)
@@ -406,52 +427,48 @@ if want("f6c"):
 
 # %%
 if want("f2e"):
-    j = dz.BY_KEY["C1"]; hole = j.screw.D + j.hole_clear
-    z0 = 3.0; t = j.cap[1]; PAD = 0.5 / 25.4
-    rows, curves = [], []
-    SEAT_PL = os.environ.get("OSJ_F2E_SEAT", "elastic") == "plastic"
-    # plate mesh sizes, in: OSJ_F2E_H=0.14,0.085 (the finer run needs a workstation: about 130k nodes, hours on 2 threads)
-    for h in [float(x) for x in os.environ.get("OSJ_F2E_H", "0.14").split(",")]:
-        tag = ("" if abs(h - 0.14) < 1e-9 else f"_{int(round(h * 1000))}") + ("_plseat" if SEAT_PL else "")
-        s = fea.Solid(f"f2e_seat_C1_plastic{tag}", FEA / f"f2e_seat_C1_plastic{tag}")
-        s.cyl(0, z0, j.body.OD / 2, "STEEL", min(0.16, 1.4 * h), r_in=j.body.ID / 2)
-        s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", h, hole_r=hole / 2)
-        seat_mat = "STEEL" if SEAT_PL else "BOLT"     # OSJ_F2E_SEAT=plastic: the seat yields with the plate, as in the SOLIDWORKS part (one body)
-        s.cyl(z0 + t, PAD, j.af / 2, seat_mat, min(0.06, h), r_in=hole / 2)          # round seat, as f2d and the SOLIDWORKS body part (pad_d = across flats)
-        nn, ne = s.mesh(hmax=0.35 if h >= 0.14 else 0.3)
-        ztop = z0 + t + PAD
-        top = lambda x, y, z, zt=ztop: abs(z - zt) < 1e-6
-        base = lambda x, y, z: abs(z) < 1e-6
-        Papp = 0.9 * 36e3 * math.pi / 4 * (j.body.OD**2 - j.body.ID**2)           # below squash of the pipe stub
-        ax, _ = s.traction(top, (0, 0, -Papp))
-        mon = s.nearest(hole / 2, 0, ztop)        # seat's inner edge: where it deflects most (the SOLIDWORKS study takes the seat's largest deflection)
-        job = s.write([fea.STEEL_PL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=BOLT")], base, [dict(kind="plastic", loads=ax)], monitor=mon)
-        rc = s.run(job, timeout=1500)
-        f, u = np.array(s.monitor_curve(job)).T
-        k0 = u[0] / f[0]
-        soft = np.where(u > 3.0 * k0 * f)[0]
-        lim = None
-        if len(soft):     # crossing of u = 3 k f, interpolated between the increments either side
-            i = soft[0]; g0 = u[i - 1] - 3 * k0 * f[i - 1]; g1 = u[i] - 3 * k0 * f[i]
-            lim = (f[i - 1] + (f[i] - f[i - 1]) * (-g0) / (g1 - g0)) * Papp
-        rows.append(dict(variant="C1", load="seat, nut loose" + (", seat yields" if SEAT_PL else ""), plate_h_in=h, nodes=nn, finished=rc == 0,
-                         fe_collapse_lb=None if lim is None else int(round(lim, -1)),
-                         fe_max_load_run_lb=int(round(f[-1] * Papp, -1)), fe_defl_ratio_at_max=round(float(u[-1] / (k0 * f[-1])), 2),
-                         first_yield_lb=None))
-        curves.append(pd.DataFrame(dict(plate_h_in=h, seat="plastic" if SEAT_PL else "elastic", load_lb=f * Papp, defl_in=u)))
-        print(rows[-1], flush=True)
-    new_rows, new_curves = pd.DataFrame(rows), pd.concat(curves)
-    for name, df in (("fea_cap_collapse_seat.csv", new_rows), ("cap_plastic_curve_C1_seat.csv", new_curves)):
-        old = pd.read_csv(TAB / name) if (TAB / name).exists() else pd.DataFrame()
-        if "plate_h_in" not in old.columns and len(old):
-            old["plate_h_in"] = 0.14
-        if len(old) and "seat" not in old.columns and "load_lb" in old.columns:
-            old["seat"] = "elastic"
-        if len(old):
-            key = (lambda d: d.plate_h_in.round(4).astype(str) + (d["load"] if "load" in d else d["seat"]))
-            newk = set(key(df))
-            old = old[~key(old).isin(newk)]
-        pd.concat([old, df]).sort_values(["plate_h_in"] + (["load_lb"] if "load_lb" in df else []), ascending=[False] + ([True] if "load_lb" in df else [])).to_csv(TAB / name, index=False)
+    z0 = 3.0; PAD = 0.5 / 25.4
+    SEAT_PL = os.environ.get("OSJ_F2E_SEAT", "plastic") == "plastic"      # default since 2026-11-28: the seat yields with the plate
+    rows = []
+    # designs from OSJ_F2E_KEYS (default C1); plate mesh sizes, in, from OSJ_F2E_H=0.14,0.085 (the finer run needs a workstation)
+    for key in os.environ.get("OSJ_F2E_KEYS", "C1").split(","):
+        j = dz.BY_KEY[key]; hole = j.screw.D + j.hole_clear; t = j.cap[1]
+        curves = []
+        for h in [float(x) for x in os.environ.get("OSJ_F2E_H", "0.14").split(",")]:
+            tag = ("" if abs(h - 0.14) < 1e-9 else f"_{int(round(h * 1000))}") + ("_plseat" if SEAT_PL else "")
+            s = fea.Solid(f"f2e_seat_{key}_plastic{tag}", FEA / f"f2e_seat_{key}_plastic{tag}")
+            s.cyl(0, z0, j.body.OD / 2, "STEEL", min(0.16, 1.4 * h), r_in=j.body.ID / 2)
+            s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", h, hole_r=hole / 2)
+            seat_mat = "STEEL" if SEAT_PL else "BOLT"     # plastic: the seat yields with the plate, as in the SOLIDWORKS part (one body)
+            s.cyl(z0 + t, PAD, j.af / 2, seat_mat, min(0.06, h), r_in=hole / 2)          # round seat (pad_d = across flats)
+            nn, ne = s.mesh(hmax=0.35 if h >= 0.14 else 0.3)
+            ztop = z0 + t + PAD
+            top = lambda x, y, z, zt=ztop: abs(z - zt) < 1e-6
+            base = lambda x, y, z: abs(z) < 1e-6
+            Papp = 0.9 * 36e3 * math.pi / 4 * (j.body.OD**2 - j.body.ID**2)           # below squash of the pipe stub
+            ax, _ = s.traction(top, (0, 0, -Papp))
+            mon = s.nearest(hole / 2, 0, ztop)        # seat's inner edge: where it deflects most
+            job = s.write([fea.STEEL_PL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=BOLT")], base, [dict(kind="plastic", loads=ax)], monitor=mon)
+            rc = s.run(job, timeout=1500)
+            f, u = np.array(s.monitor_curve(job)).T
+            lim = limit3(f, u); k0 = u[0] / f[0]
+            rows.append(dict(variant=key, load="seat, nut loose" + (", seat yields" if SEAT_PL else ""), plate_h_in=h, nodes=nn, finished=rc == 0,
+                             fe_collapse_lb=None if lim is None else int(round(lim * Papp, -1)),
+                             fe_max_load_run_lb=int(round(f[-1] * Papp, -1)), fe_defl_ratio_at_max=round(float(u[-1] / (k0 * f[-1])), 2),
+                             first_yield_lb=None))
+            curves.append(pd.DataFrame(dict(plate_h_in=h, seat="plastic" if SEAT_PL else "elastic", load_lb=f * Papp, defl_in=u)))
+            print(rows[-1], flush=True)
+        cname = f"cap_plastic_curve_{key}_seat.csv"
+        oldc = pd.read_csv(TAB / cname) if (TAB / cname).exists() else pd.DataFrame()
+        newc = pd.concat(curves)
+        if len(oldc):
+            kk = lambda d: d.plate_h_in.round(4).astype(str) + d.seat
+            oldc = oldc[~kk(oldc).isin(set(kk(newc)))]
+        pd.concat([oldc, newc]).sort_values(["plate_h_in", "seat", "load_lb"]).to_csv(TAB / cname, index=False)
+    nr = pd.DataFrame(rows); nr["plate_h_in"] = nr.plate_h_in.round(4)
+    old = pd.read_csv(TAB / "fea_cap_collapse_seat.csv"); old["plate_h_in"] = old.plate_h_in.round(4)
+    kk = lambda d: d.variant + "|" + d["load"] + "|" + d.plate_h_in.astype(str)
+    pd.concat([old[~kk(old).isin(set(kk(nr)))], nr]).sort_values(["variant", "load", "plate_h_in"]).to_csv(TAB / "fea_cap_collapse_seat.csv", index=False)
 
 
 # %% [markdown]
@@ -539,4 +556,217 @@ if want("f9"):
         pd.DataFrame(dict(mesh_h_in=h, pressure_psi=f * pmax, centre_defl_in=u)).to_csv(TAB / f"plate_plastic_curve_{tag}.csv", index=False)
         print(rows[-1], flush=True)
     pd.DataFrame(rows).to_csv(TAB / "fea_plate_benchmark.csv", index=False)
+
+
+
+# %% [markdown]
+# ## f6e - X1 and X2 base plates: plastic collapse
+# The f6c model (hex nut through the plate, held along its bore, load on the plate's underside) with plate and nut
+# elastic-plastic (A36 bilinear; one body, so the nut yields with the plate, as the SOLIDWORKS part does). The
+# deflection of a top corner of the plate is followed; collapse where it is 3 times the elastic line.
+# Mesh factors from OSJ_F6E_F (default 1.0; 1.5 and 2.0 are workstation runs), designs from OSJ_F6E_KEYS.
+# Writes results/tables/fea_recess_base_collapse.csv.
+
+# %%
+if want("f6e"):
+    rows = []
+    for key in os.environ.get("OSJ_F6E_KEYS", "X1,X2").split(","):
+        j = dz.BY_KEY[key]; b, t = j.base
+        zn0 = t + dz.RECESS_PROUD - j.nut_h
+        for f in [float(x) for x in os.environ.get("OSJ_F6E_F", "1.0").split(",")]:
+            h = min(t / 2.5, 0.14) / f
+            tag = f"f6e_recess_{key}_{int(round(f * 10))}"
+            s = fea.Solid(tag, FEA / tag)
+            s.box(-b / 2, -b / 2, 0.0, b, b, t, "STEEL", h, hole_hex_af=j.af)
+            s.hexprism(zn0, j.nut_h, j.af, "STEEL", h, r_in=(j.screw.D + 0.2 / 25.4) / 2)
+            nn, ne = s.mesh(hmax=0.25 / f)
+            bore = lambda x, y, z, zm=zn0 + j.nut_h / 2: math.hypot(x, y) < 1e-3 and abs(z - zm) < 1e-3
+            under = lambda x, y, z: abs(z) < 1e-6
+            Pmax = 60e3 if key == "X1" else 120e3
+            up, _ = s.traction(under, (0, 0, Pmax))
+            mon = s.nearest(b / 2, b / 2, t)
+            job = s.write([fea.STEEL_PL], bore, [dict(kind="plastic", loads=up)], monitor=mon)
+            rc = s.run(job, timeout=1500)
+            ff, u = np.array(s.monitor_curve(job)).T
+            lim = limit3(ff, u)
+            rows.append(dict(variant=key, mesh_factor=f, plate_h_in=round(h, 4), nodes=nn, finished=rc == 0,
+                             collapse_lb=None if lim is None else int(round(lim * Pmax, -1)), max_load_run_lb=int(round(ff[-1] * Pmax, -1)),
+                             elastic_corner_defl_per_kip_in=float(u[0] / (ff[0] * Pmax) * 1000)))
+            pd.DataFrame(dict(load_lb=ff * Pmax, corner_defl_in=u)).to_csv(TAB / f"recess_plastic_curve_{key}_{int(round(f * 10))}.csv", index=False)
+            print(rows[-1], flush=True)
+    print(merge_rows("fea_recess_base_collapse.csv", pd.DataFrame(rows), ["variant", "mesh_factor"]).to_string(index=False))
+
+
+# %% [markdown]
+# ## f5t - TS (telescoping tall build) at full extension, everything bonded: elastic buckling
+# Outer 2-1/2 in pipe 60 in, inner 2 in pipe lapped 30 in and standing 28 in above it, the lap's gap filled (bonded),
+# cap plate, nut, screw at its root diameter, head plate. Base fixed, head free. This is an upper bound for the real
+# jack, whose telescope has clearance and a pin. Compared with the stepped-beam eigenvalue. Mesh from OSJ_F5T_H
+# (default 0.35 in; a workstation run). Writes results/tables/fea_ts_buckling.csv.
+
+# %%
+def ts_segments(j):
+    """[(length, EI)] from the base up for the bonded TS model."""
+    o, i = j.body, j.tele["inner"]; lap, ext = j.tele["lap"], j.tele["ext"]
+    I = lambda od, idd: math.pi / 64 * (od**4 - idd**4)
+    EIo, EIi = E_STEEL * I(o.OD, o.ID), E_STEEL * I(i.OD, i.ID)
+    EIlap = E_STEEL * I(o.OD, i.ID)
+    return [(j.base[1] + j.body_len - lap, EIo), (lap, EIlap), (ext + j.cap[1], EIi), (j.nut_h, E_STEEL * math.pi / 64 * j.af**4),
+            (j.h_screw - j.nut_h, E_STEEL * j.screw.I_root), (j.top[2], 50 * EIo)]
+
+
+if want("f5t"):
+    j = dz.BY_KEY["TS"]; o, inn = j.body, j.tele["inner"]; lap, ext = j.tele["lap"], j.tele["ext"]
+    h = float(os.environ.get("OSJ_F5T_H", "0.35"))
+    s = fea.Solid("f5t_buckle_TS", FEA / "f5t_buckle_TS")
+    z = 0.0
+    s.box(-j.base[0] / 2, -j.base[0] / 2, z, j.base[0], j.base[0], j.base[1], "STEEL", h); z += j.base[1]
+    s.cyl(z, j.body_len - lap, o.OD / 2, "STEEL", h, r_in=o.ID / 2)
+    s.cyl(z + j.body_len - lap, lap, o.OD / 2, "STEEL", h, r_in=inn.ID / 2)          # lap: outer wall, filled gap and inner wall as one
+    z += j.body_len
+    s.cyl(z, ext, inn.OD / 2, "STEEL", h, r_in=inn.ID / 2); z += ext
+    s.box(-j.cap[0] / 2, -j.cap[0] / 2, z, j.cap[0], j.cap[0], j.cap[1], "STEEL", h); z += j.cap[1]
+    s.cyl(z, j.nut_h, j.af / 2, "STEEL", min(h, 0.25))
+    s.cyl(z + j.nut_h, j.h_screw - j.nut_h, j.screw.d_minor / 2, "STEEL", min(h, 0.2)); z += j.h_screw
+    s.box(-j.top[1] / 2, -j.top[1] / 2, z, j.top[1], j.top[1], j.top[2], "STEEL", h); z += j.top[2]
+    nn, ne = s.mesh(hmax=1.3 * h)
+    ax, _ = s.traction(lambda x, y, zz, zt=z: abs(zz - zt) < 1e-6, (0, 0, -1000.0))
+    job = s.write([fea.STEEL_EL], lambda x, y, zz: abs(zz) < 1e-6, [dict(kind="buckle", loads=ax, nmodes=2)])
+    rc = s.run(job)
+    bf = s.buckling_factors(job) if rc == 0 else [float("nan")]
+    beam = ck.stepped_cantilever_pcr(ts_segments(j), n=120)
+    row = dict(variant="TS", height_in=round(z, 1), mesh_h_in=h, nodes=nn, solid_fe_pcr_lb=round(bf[0] * 1000), beam_fe_pcr_lb=round(beam), finished=rc == 0)
+    pd.DataFrame([row]).to_csv(TAB / "fea_ts_buckling.csv", index=False); print(row)
+
+
+# %% [markdown]
+# ## f10 - C1 cap plate under a loose nut, with contact
+# The pipe stub and cap plate of f2d, but the nut is its own body (1 in of the hex coupling nut) resting on the plate:
+# surface-to-surface contact, no tension, friction 0.2. The nut's top face is held sideways (the screw) and carries the
+# load. Reports the same plate stress measures as f2d, per kip, at OSJ_F10_LB (default 5,000 lb), so the thin-seat
+# stand-in of f2d can be judged. Mesh from OSJ_F10_H. Writes results/tables/fea_cap_plate_contact.csv.
+
+# %%
+if want("f10"):
+    import gmsh
+    j = dz.BY_KEY["C1"]; hole = j.screw.D + j.hole_clear
+    KO = 3.0 / 25.4; z0 = 3.0; t = j.cap[1]; NUT = 1.0
+    P = float(os.environ.get("OSJ_F10_LB", "5000"))
+    rows = []
+    for h in [float(x) for x in os.environ.get("OSJ_F10_H", "0.14").split(",")]:
+        tag = f"f10_contact_C1_{int(round(h * 1000))}"
+        s = fea.Solid(tag, FEA / tag)
+        s.cyl(0, z0, j.body.OD / 2, "STEEL", min(0.16, 1.4 * h), r_in=j.body.ID / 2)
+        s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", h, hole_r=hole / 2)
+        s.hexprism(z0 + t, NUT, j.af, "NUT", min(h, 0.1), r_in=hole / 2)
+        nn, ne = s.mesh(hmax=0.3)
+        iface = [tg for d, tg in gmsh.model.getEntities(2)
+                 if abs(gmsh.model.occ.getCenterOfMass(2, tg)[2] - (z0 + t)) < 1e-6 and gmsh.model.getBoundingBox(2, tg)[3] < 0.9 * j.af]
+        master, slave = s.split(iface, {"NUT"})
+        ztop = z0 + t + NUT
+        top = lambda x, y, z, zt=ztop: abs(z - zt) < 1e-6
+        ax, _ = s.traction(top, (0, 0, -P))
+        hold = "*BOUNDARY\n" + "\n".join(f"{n}, 1, 2" for n in s.surf_nodes(top))
+        extra = s.contact_cards(master, slave, k=1.0e8, mu=0.2) + "\n" + hold
+        job = s.write([fea.STEEL_EL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=NUT")], lambda x, y, z: abs(z) < 1e-6,
+                      [dict(kind="nl", loads=ax)], extra=extra)
+        rc = s.run(job, timeout=1500)
+        row = dict(variant="C1", plate_h_in=h, nodes=nn, load_lb=P, finished=rc == 0)
+        if rc == 0:
+            b = [blk for blk in s.read_frd(job) if blk["name"] == "STRESS"]; S = s.field(b[-1], 6); vm = s.mises(S) * 1000.0 / P          # per kip, last increment
+            x, y, z = s.xyz.T; r = np.hypot(x, y)
+            inplate = (z >= z0 - 1e-6) & (z <= z0 + t + 1e-6) & (r > hole / 2 - 1e-6)
+            inplate[len(x) - len(s.dup):] = False                                             # the copies belong to the nut
+            d_junc = np.minimum(np.hypot(r - j.body.OD / 2, z - z0), np.hypot(r - j.body.ID / 2, z - z0))
+            clear = (d_junc > KO) & (r - hole / 2 > KO)
+            under = inplate & (np.abs(z - z0) < 1e-6) & ((r > j.body.OD / 2) | (r < j.body.ID / 2))
+            um = float(np.nanmax(vm[under & clear]))
+            row.update(under_max_keepout_psi_per_kip=round(um), under_max_keepout_mpa_per_kip=round(um * 0.00689476, 2),
+                       p995_all_psi_per_kip=round(float(np.nanpercentile(vm[inplate], 99.5))), first_yield_lb=round(36e3 / um * 1000, -1))
+        rows.append(row); print(row, flush=True)
+    print(merge_rows("fea_cap_plate_contact.csv", pd.DataFrame(rows), ["variant", "plate_h_in"]).to_string(index=False))
+
+
+# %% [markdown]
+# ## f11 - rocking of the screw between the nut seat and the beam (free-standing check)
+# The closed-form free-standing rating (`designs.sway_tip_angle`) says the stack tips by the screw rocking on two
+# no-tension seats: the nut on the cap plate and the head plate under the beam. Here that link is modelled: pipe stub
+# and cap plate (fixed below), the nut, screw (root diameter, elastic-plastic) and head plate as a second body, and a
+# rigid level platen for the beam. Contact nut / cap plate: steel, friction 0.3. Contact head / platen: the wood's
+# bearing stiffness (linear, no tension), friction 0.3. The formula caps the wood pressure at its crushing value; this
+# model does not (a capped pressure law did not converge in CalculiX 2.21), so where the wood would crush the model
+# tips later than the formula. Step 1 puts the load on
+# the platen; step 2 moves the platen sideways. The sideways force needed falls to zero where the stack tips. Large
+# displacements on. Designs from OSJ_F11_KEYS, loads from OSJ_F11_LB, mesh from OSJ_F11_H.
+# Writes results/tables/fea_rocking.csv.
+
+# %%
+if want("f11"):
+    import gmsh, re
+    site = dz.Site()
+    rows = []
+    for key in os.environ.get("OSJ_F11_KEYS", "C1").split(","):
+        j = dz.BY_KEY[key]; hole = j.screw.D + j.hole_clear
+        lay = dz.layout(j, site, "mean")
+        Htot = sum(it["L"] for it in lay if "L" in it)
+        hb = [it for it in lay if it["name"] == "head/beam"][0]
+        for P in [float(x) for x in os.environ.get("OSJ_F11_LB", "9000").split(",")]:
+            h = float(os.environ.get("OSJ_F11_H", "0.2"))
+            ang, pair = dz.sway_tip_angle(j, site, P)
+            d_cf = math.tan(math.radians(ang)) * Htot
+            tag = f"f11_rock_{key}_{int(P)}_{int(round(h * 1000))}"
+            s = fea.Solid(tag, FEA / tag)
+            z0 = 2.0; t = j.cap[1]; zc = z0 + t; zh = zc + j.h_screw; ht = j.top[2]; hl = j.head_len; hw = j.top[1]; bw = site.beam["w"]
+            s.cyl(0, z0, j.body.OD / 2, "STEEL", 1.5 * h, r_in=j.body.ID / 2)
+            s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", h, hole_r=hole / 2)
+            s.hexprism(zc, j.nut_h, j.af, "NUT", h, r_in=j.screw.d_minor / 2)
+            s.cyl(z0 - 0.5, 0.5 + t + j.h_screw, j.screw.d_minor / 2, "NUT", min(h, 0.15))
+            s.vols.append((s.occ.addBox(-hw / 2, -hl / 2, zh, hw, hl, ht), "NUT", 1.5 * h))
+            s.vols.append((s.occ.addBox(-bw / 2, -hl / 2 - 0.25, zh + ht, bw, hl + 0.5, 0.3), "PLAT", 2.5 * h))
+            nn, ne = s.mesh(hmax=0.4)
+            com = lambda tg: gmsh.model.occ.getCenterOfMass(2, tg); bb = lambda tg: gmsh.model.getBoundingBox(2, tg)
+            i1 = [tg for d, tg in gmsh.model.getEntities(2) if abs(com(tg)[2] - zc) < 1e-6 and abs(bb(tg)[5] - bb(tg)[2]) < 1e-6 and bb(tg)[3] < j.cap[0] / 2 - 1e-3]
+            i2 = [tg for d, tg in gmsh.model.getEntities(2) if abs(com(tg)[2] - (zh + ht)) < 1e-6 and abs(bb(tg)[5] - bb(tg)[2]) < 1e-6
+                  and bb(tg)[3] < bw / 2 + 1e-3 and bb(tg)[4] < hl / 2 + 1e-3]
+            m1, s1 = s.split(i1, {"NUT"})
+            m2, s2 = s.split(i2, {"PLAT"})                 # m2: head top faces, s2: platen faces
+            plat = sorted({int(v) for v in s.elems["PLAT"][1].ravel()})
+            R, Q = int(s.nid.max()) + 1, int(s.nid.max()) + 2
+            s.xyz = np.vstack([s.xyz, [[0, 0, zh + ht + 0.3], [0, 0, zh + ht + 0.3]]]); s.nid = np.concatenate([s.nid, [R, Q]])
+            s.idx = {int(tg): i for i, tg in enumerate(s.nid)}
+            wk = [s.nearest(j.af / 2, 0, zc + j.nut_h / 2), s.nearest(-j.af / 2, 0, zc + j.nut_h / 2)]
+            e0 = ne + 1
+            extra = "\n".join([
+                s.contact_cards(m1, s1, k=1.0e7, mu=0.3, name="C1", stick=2.0e5),
+                s.contact_cards(s2, m2, k=hb["ks"], mu=0.3, name="C2", stick=hb["ks"]),      # slave: head top; master: platen
+                "*NSET, NSET=PLAT"] + [", ".join(str(v) for v in plat[i:i + 12]) for i in range(0, len(plat), 12)] + [
+                f"*NSET, NSET=NREF\n{R}", f"*RIGID BODY, NSET=PLAT, REF NODE={R}, ROT NODE={Q}",
+                f"*BOUNDARY\n{Q}, 1, 3\n{R}, 1, 2",
+                f"*ELEMENT, TYPE=SPRING1, ELSET=WKX\n{e0}, {wk[0]}\n{e0 + 1}, {wk[1]}", "*SPRING, ELSET=WKX\n1\n20.",
+                f"*ELEMENT, TYPE=SPRING1, ELSET=WKY\n{e0 + 2}, {wk[0]}\n{e0 + 3}, {wk[1]}", "*SPRING, ELSET=WKY\n2\n20."])
+            dmax = max(3.0 * d_cf, 0.4)
+            st1 = f"*STEP, NLGEOM, INC=100\n*STATIC\n0.25, 1., 1e-6, 0.5\n*CLOAD\n{R}, 3, {-P:.6g}\n*NODE PRINT, NSET=NREF\nU, RF\n*END STEP"
+            st2 = f"*STEP, NLGEOM, INC=400\n*STATIC\n0.005, 1., 1e-7, 0.015\n*BOUNDARY\n{R}, 1, 1, {dmax:.6g}\n*NODE PRINT, NSET=NREF\nU, RF\n*NODE FILE\nU\n*END STEP"
+            mats = [fea.STEEL_PL, fea.STEEL_PL.replace("NAME=STEEL", "NAME=NUT"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=PLAT")]
+            job = s.write(mats, lambda x, y, z: abs(z) < 1e-6, [dict(kind="raw", text=st1), dict(kind="raw", text=st2)], extra=extra)
+            rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000")))
+            txt = (FEA / tag / f"{job}.dat").read_text()
+            num = r"([-0-9.E+]+)"
+            U = [(float(m.group(1)), float(m.group(2))) for m in re.finditer(rf"displacements.*?time\s+{num}\s*\n\s*\n\s*\d+\s+{num}", txt)]
+            F = [(float(m.group(1)), float(m.group(2))) for m in re.finditer(rf"forces.*?time\s+{num}\s*\n\s*\n\s*\d+\s+{num}", txt)]
+            n1 = next((i for i, (tm, _) in enumerate(U) if abs(tm - 1.0) < 1e-9), len(U) - 1) + 1      # end of step 1
+            d = np.array([u for _, u in U[n1:]]); H = np.array([f for _, f in F[n1:]])
+            n = min(len(d), len(H)); d, H = d[:n], H[:n]
+            tip = None
+            if n > 1:
+                sg = np.where((H[:-1] > 0) & (H[1:] <= 0))[0]
+                if len(sg):
+                    i = sg[0]; tip = float(d[i] + (d[i + 1] - d[i]) * H[i] / (H[i] - H[i + 1]))
+            rows.append(dict(variant=key, load_lb=P, mesh_h_in=h, nodes=nn, finished=rc == 0, steps_read=int(n),
+                             fe_tip_offset_in=None if tip is None else round(tip, 4), fe_tip_lean_deg=None if tip is None else round(math.degrees(math.atan(tip / Htot)), 2),
+                             fe_peak_side_force_lb=round(float(H.max()), 1) if n else None, fe_last_offset_in=round(float(d[-1]), 4) if n else None,
+                             formula_tip_offset_in=round(d_cf, 4), formula_tip_lean_deg=round(ang, 2), formula_pair=pair))
+            pd.DataFrame(dict(offset_in=d, side_force_lb=H)).to_csv(TAB / f"rocking_curve_{key}_{int(P)}.csv", index=False)
+            print(rows[-1], flush=True)
+    print(merge_rows("fea_rocking.csv", pd.DataFrame(rows), ["variant", "load_lb", "mesh_h_in"]).to_string(index=False))
 

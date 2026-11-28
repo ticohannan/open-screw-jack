@@ -246,3 +246,32 @@ f2e the 0.5 mm seat was an elastic ring bonded to the plate's top face. Once the
 yield holds the top face in, which stiffens the plate. Run with the seat yielding like the plate (`OSJ_F2E_SEAT=plastic`,
 as one body would), C1's cap plate collapses at about 23 kip instead of 26 kip. A real nut is loose and does not hold
 the face at all, so the yielding-seat figure is the one to use: about 2.6 times C1's braced allowable (8,800 lb).
+
+## Addendum 2026-11-28 (2): collapse of the X base plates, contact cases, first coarse results
+
+New solid cases in `analysis/03_solid_fea.py`. The figures below are coarse first runs (mesh sizes given); finer
+meshes replace them in the tables as they finish.
+
+| case | question | coarse result |
+|---|---|---|
+| f6e | plastic collapse of the X1 and X2 base plates round the recessed nut (A36 bilinear, 3-times rule, a top corner followed) | X1 20,070 lb, X2 38,600 lb (plate mesh 0.14 in; both runs stopped on their time limit after the crossing) |
+| f2e for C1A and S1 | the same cap-plate collapse as C1 | no collapse up to 34,810 lb (deflection 1.9 and 1.1 times the elastic line there); the 3 in pipe under the plate squashes at about 35,100 lb, so the plate is not the weak part |
+| f10 | C1 cap plate with the nut as a separate body in contact (friction 0.2), elastic | underside stress 14.6 MPa per kip with the 3 mm keep-out (mesh 0.2 in), against 19.4 MPa per kip for load on a thin seat (f2d): a real nut spreads the load |
+| f5t | TS at full extension, every joint bonded: elastic buckling | stepped-beam value 12,020 lb; solid run pending |
+| f11 | rocking of the screw between the nut seat and the beam under a sideways push (the free-standing check) | C1 at 9,000 lb, mesh 0.3 in: side force peaks at 1,320 lb at 0.16 in offset and is still 810 lb at 0.60 in, where the run stopped on its time limit; the formula tips at 0.65 in |
+
+For X1 and X2 the first-yield ratings (7.1 and 14.4 kip) are a local yield at the nut weld line; the plate carries
+about 2.7 times that before it deflects three times the elastic line. Ratings are unchanged until the finer meshes
+and the second analysis are in.
+
+Case f11's model: pipe stub and cap plate fixed below; nut, screw (root diameter) and head plate as one
+elastic-plastic body; a rigid level platen for the beam. Steel contact at the nut seat (friction 0.3) and the wood's
+bearing stiffness at the head (linear, no tension, friction 0.3). Step 1 loads the platen, step 2 moves it sideways
+with large displacements on; the stack tips where the side force falls to zero. The formula
+(`designs.sway_tip_angle`) caps the wood pressure at its crushing value. The solid model does not: a capped
+pressure-overclosure table did not converge in CalculiX 2.21. Where the wood would crush, the model therefore tips
+later than the formula, and the formula stays the rating.
+
+Options: `OSJ_F6E_KEYS`, `OSJ_F6E_F` (mesh factors), `OSJ_F2E_KEYS`, `OSJ_F2E_SEAT`, `OSJ_F6C_KEYS`, `OSJ_F6C_F`,
+`OSJ_F5T_H`, `OSJ_F10_H`, `OSJ_F10_LB`, `OSJ_F11_KEYS`, `OSJ_F11_LB`, `OSJ_F11_H`, and for all cases `OSJ_THREADS`
+and `OSJ_CCX_TIMEOUT` (seconds).

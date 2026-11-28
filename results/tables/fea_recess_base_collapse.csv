@@ -1,0 +1,3 @@
+variant,mesh_factor,plate_h_in,nodes,finished,collapse_lb,max_load_run_lb,elastic_corner_defl_per_kip_in
+X1,1.0,0.14,28591,False,20070,35730,0.0008155656666666
+X2,1.0,0.14,76798,False,38600,54000,0.0006707885
