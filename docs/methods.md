@@ -153,6 +153,9 @@ not on PyPI; FreeCAD and PrePoMax both ship a Windows `ccx` executable. Set the 
 to its full path before running `03_solid_fea.py`. The STEP files in `cad/step/` open directly in SolidWorks.
 Each CalculiX deck is a plain text `.inp` in `results/fea/<case>/` and can be re-run alone with `ccx -i <case>`
 or opened in PrePoMax or CalculiX CGX.
+`OSJ_THREADS` sets the CalculiX thread count (default 2) and `OSJ_CCX_TIMEOUT` the run limit in seconds. The `.frd`,
+`.12d`, `.cvg` and log files are not tracked; for a light copy of this repository,
+`git sparse-checkout set --no-cone '/*' '!/results/fea/'` leaves out `results/fea/`.
 
 The scripts are in Jupytext "percent" format: `jupytext --to ipynb analysis/*.py` turns each into a notebook
 (copies are in `notebooks/`).
