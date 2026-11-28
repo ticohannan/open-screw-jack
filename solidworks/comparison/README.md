@@ -4,6 +4,7 @@ Each row is one result for one design, from the open tools in this repo and from
 
 | Design | Study | Result | Unit | Open tools | Source | SOLIDWORKS Simulation |
 |---|---|---|---|---|---|---|
+| C1 | [osj_c1_cap_collapse](../studies/osj_c1_cap_collapse/README.md) | plastic limit load (deflection 3 times the elastic line) | N | 113963.0 | CalculiX | 104278.8 |
 | C1 | [osj_c1_cap_plate](../studies/osj_c1_cap_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 19.44 | CalculiX | 19.00 |
 | C1 | [osj_c1_fused_buckling](../studies/osj_c1_fused_buckling/README.md) | elastic buckling load | kip | 74.4 | CalculiX | 76.06 |
 | C1A | [osj_c1a_fused_buckling](../studies/osj_c1a_fused_buckling/README.md) | elastic buckling load | kip | 115.2 | CalculiX | 114.3 |
