@@ -335,6 +335,32 @@ st = study("osj_v1_pipe_cantilever", "osj_v1_pipe",
                             "yield 248.2 MPa, bilinear to the plastic point above), load where the tip deflection is 3 times the elastic line; "
                             "first yield 2,494 N, fully plastic section 3,385 N"}], 6)
 dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+# V2: clamped circular plate, plate plasticity benchmark (case f9)
+pb = pd.read_csv(TAB / "fea_plate_benchmark.csv").sort_values("mesh_h_in")
+pb = pb[pb.finished != False].iloc[0]
+a_in, t_in = 3.75, 0.375
+A_in2 = math.pi * a_in**2
+v2 = spec("osj_v2_disk", {"disk_d": mm(2 * a_in), "t": mm(t_in)},
+          [{"id": "disk", "op": "extrude", "profile": {"circle": {"d": "disk_d"}}, "depth": "t"}], "ASTM A36 Steel")
+dump(WS / "specs" / "osj_v2_disk.json", v2)
+F100 = 100 * A_in2                     # 100 psi on the top face, as a force
+st = study("osj_v2_clamped_plate", "osj_v2_disk",
+           "Benchmark from open-screw-jack: a solid steel disc 7.5 in across and 3/8 in thick, rim clamped, uniform pressure on top. "
+           "Centre deflection while elastic, and the pressure at which the centre deflects 3 times the elastic line (A36, bilinear).",
+           {"press": {"fixtures": [{"type": "fixed", "on": "rim", "note": "rim fixed through the thickness (clamped)"}],
+                      "loads": [{"type": "force", "on": "top", "n": round(F100 * LBF, 1), "dir": [0, 0, -1], "note": "100 psi on the top face, as a force spread by area"}]}},
+           [{"id": "static", "type": "static", "load_case": "press"},
+            {"id": "collapse", "type": "nonlinear", "load_case": "press", "load_steps": 100, "max_factor": 24, "limit_ratio": 3, "probe": "centre", "plasticity_tol": 0.05}],
+           {"rim": {"type": "cylinder", "d": "disk_d"}, "top": {"normal": "+z", "at": "zmax"}},
+           {"centre": {"region": "top", "stat": "max"}},
+           [{"study": "static", "quantity": "disp_mm", "at": "centre", "value": round(float(pb.centre_defl_per_100psi_in) * IN, 4), "tol_pct": 5,
+             "closed_form": f"CalculiX C3D10 (results/tables/fea_plate_benchmark.csv, case f9, mesh {pb.mesh_h_in} in); thin-plate theory p a^4 / (64 D) = "
+                            f"{pb.thin_plate_theory_in * IN:.4f} mm (shear adds a few percent at radius / thickness 10)"},
+            {"study": "collapse", "quantity": "limit_load_n", "at": "centre", "value": round(float(pb.limit_pressure_psi) * A_in2 * LBF, 0), "tol_pct": 10,
+             "closed_form": f"CalculiX, same model, A36 bilinear, centre deflection 3 times the elastic line: {pb.limit_pressure_psi:.0f} psi "
+                            f"(mesh {pb.mesh_h_in} in). Perfectly plastic Tresca plate, clamped: 11.26 M0 / a^2 = {pb.tresca_limit_psi:.0f} psi "
+                            "(Hopkins and Prager 1953), a lower figure because it has no hardening and no 3-times rule"}], 8)
+dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 # F5: whole jack, bonded, buckling
 for k in buck.index:
     j = dz.BY_KEY[k]; n = nm(k)

@@ -96,6 +96,7 @@
  ],
  "studies": [
   "osj_v1_pipe_cantilever",
+  "osj_v2_clamped_plate",
   "osj_d1b_fused_buckling",
   "osj_d1d_fused_buckling",
   "osj_d3b_fused_buckling",

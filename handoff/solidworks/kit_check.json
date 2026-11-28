@@ -684,6 +684,22 @@
    },
    "notes": []
   },
+  "osj_v2_disk": {
+   "ok": true,
+   "volume_mm3": 271484.3665,
+   "bbox_mm": [
+    -95.25,
+    -95.25,
+    0.0,
+    95.25,
+    95.25,
+    9.525
+   ],
+   "steps": {
+    "disk": 271484.3665
+   },
+   "notes": []
+  },
   "osj_x1_base": {
    "ok": true,
    "volume_mm3": 126092.9657,
@@ -1754,6 +1770,13 @@
     "{'id': 'static', 'type': 'static', 'load_case': 'side'}",
     "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}",
     "{'id': 'hinge', 'type': 'nonlinear', 'load_case': 'side', 'load_steps': 100, 'max_factor': 9, 'limit_ratio': 3, 'probe': 'tip', 'plasticity_tol': 0.05}"
+   ]
+  },
+  "osj_v2_clamped_plate": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'press'}",
+    "{'id': 'collapse', 'type': 'nonlinear', 'load_case': 'press', 'load_steps': 100, 'max_factor': 24, 'limit_ratio': 3, 'probe': 'centre', 'plasticity_tol': 0.05}"
    ]
   },
   "osj_x1_base_plate": {

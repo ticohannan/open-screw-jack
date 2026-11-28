@@ -480,3 +480,57 @@ if want("f8"):
                beam_theory_n=3628.8, max_load_n=round(f[-1] * Pmax * 4.44822, 1))
     pd.DataFrame([row]).to_csv(TAB / "fea_pipe_hinge.csv", index=False); print(row)
 
+
+# %% [markdown]
+# ## f9 - clamped circular plate under pressure (plate plasticity benchmark)
+# Solid disc 3.75 in radius, 3/8 in thick (radius / thickness 10), edge clamped (its rim fixed through the thickness),
+# uniform pressure on the top face. Elastic: centre deflection against thin-plate theory p a^4 / (64 D). Plastic:
+# A36 bilinear (STEEL_PL), centre deflection followed, limit where it is 3 times the elastic line (interpolated).
+# Theory for a perfectly plastic plate: Tresca, clamped, 11.26 M0 / a^2 with M0 = fy t^2 / 4 (Hopkins and Prager 1953,
+# recalled). Mesh from OSJ_F9_H (in), default 0.12. Writes results/tables/fea_plate_benchmark.csv.
+
+# %%
+if want("f9"):
+    import re
+    a, t = 3.75, 0.375
+    rows = []
+    for h in [float(x) for x in os.environ.get("OSJ_F9_H", "0.12").split(",")]:
+        tag = f"{int(round(h * 1000))}"
+        s = fea.Solid(f"f9_plate_{tag}", FEA / f"f9_plate_{tag}")
+        s.cyl(0, t, a, "STEEL", h)
+        nn, ne = s.mesh(hmax=0.3)
+        rim = lambda x, y, z: abs(z - t / 2) < 1e-4 and math.hypot(x, y) < 1e-4    # the side face: its centre of mass is on the axis at mid-thickness
+        p_el = 100.0
+        top = lambda x, y, z: abs(z - t) < 1e-6
+        A = math.pi * a**2
+        ax, _ = s.traction(top, (0, 0, -p_el * A))
+        job = s.write([fea.STEEL_EL], rim, [dict(kind="static", loads=ax)])
+        assert s.run(job) == 0
+        U = s.field(s.read_frd(job)[0], 3)
+        c = s.nearest(0, 0, t)
+        w_fe = abs(U[c, 2])
+        D = E_STEEL * t**3 / (12 * (1 - 0.3**2))
+        w_th = p_el * a**4 / (64 * D)
+        # plastic
+        sp = fea.Solid(f"f9_plate_pl_{tag}", FEA / f"f9_plate_pl_{tag}")
+        sp.cyl(0, t, a, "STEEL", h)
+        sp.mesh(hmax=0.3)
+        M0 = 36e3 * t**2 / 4
+        p_tr = 11.26 * M0 / a**2
+        pmax = 2.0 * p_tr
+        ax, _ = sp.traction(top, (0, 0, -pmax * A))
+        mon = sp.nearest(0, 0, t)
+        job = sp.write([fea.STEEL_PL], rim, [dict(kind="plastic", loads=ax)], monitor=mon)
+        rc = sp.run(job, timeout=1500)
+        f, u = np.array(sp.monitor_curve(job)).T
+        k0 = u[0] / f[0]; i = np.where(u > 3 * k0 * f)[0]
+        lim = None
+        if len(i):
+            i = i[0]; g0 = u[i - 1] - 3 * k0 * f[i - 1]; g1 = u[i] - 3 * k0 * f[i]
+            lim = (f[i - 1] + (f[i] - f[i - 1]) * (-g0) / (g1 - g0)) * pmax
+        rows.append(dict(case="f9 clamped plate", mesh_h_in=h, nodes=nn, centre_defl_per_100psi_in=w_fe, thin_plate_theory_in=w_th,
+                         limit_pressure_psi=None if lim is None else round(lim, 1), tresca_limit_psi=round(p_tr, 1), finished=rc == 0))
+        pd.DataFrame(dict(mesh_h_in=h, pressure_psi=f * pmax, centre_defl_in=u)).to_csv(TAB / f"plate_plastic_curve_{tag}.csv", index=False)
+        print(rows[-1], flush=True)
+    pd.DataFrame(rows).to_csv(TAB / "fea_plate_benchmark.csv", index=False)
+

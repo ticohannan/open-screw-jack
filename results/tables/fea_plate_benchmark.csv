@@ -1,0 +1,2 @@
+case,mesh_h_in,nodes,centre_defl_per_100psi_in,thin_plate_theory_in,limit_pressure_psi,tresca_limit_psi,finished
+f9 clamped plate,0.25,11187,0.00225674,0.0022063577586206896,1319.5,1013.4,True

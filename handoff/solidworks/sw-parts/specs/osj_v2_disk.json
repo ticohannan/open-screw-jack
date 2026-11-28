@@ -1,0 +1,38 @@
+{
+ "name": "osj_v2_disk",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "disk_d": 190.5,
+  "t": 9.525
+ },
+ "features": [
+  {
+   "id": "disk",
+   "op": "extrude",
+   "profile": {
+    "circle": {
+     "d": "disk_d"
+    }
+   },
+   "depth": "t"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}
