@@ -409,13 +409,15 @@ if want("f2e"):
     j = dz.BY_KEY["C1"]; hole = j.screw.D + j.hole_clear
     z0 = 3.0; t = j.cap[1]; PAD = 0.5 / 25.4
     rows, curves = [], []
+    SEAT_PL = os.environ.get("OSJ_F2E_SEAT", "elastic") == "plastic"
     # plate mesh sizes, in: OSJ_F2E_H=0.14,0.085 (the finer run needs a workstation: about 130k nodes, hours on 2 threads)
     for h in [float(x) for x in os.environ.get("OSJ_F2E_H", "0.14").split(",")]:
-        tag = "" if abs(h - 0.14) < 1e-9 else f"_{int(round(h * 1000))}"
+        tag = ("" if abs(h - 0.14) < 1e-9 else f"_{int(round(h * 1000))}") + ("_plseat" if SEAT_PL else "")
         s = fea.Solid(f"f2e_seat_C1_plastic{tag}", FEA / f"f2e_seat_C1_plastic{tag}")
         s.cyl(0, z0, j.body.OD / 2, "STEEL", min(0.16, 1.4 * h), r_in=j.body.ID / 2)
         s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", h, hole_r=hole / 2)
-        s.cyl(z0 + t, PAD, j.af / 2, "BOLT", min(0.06, h), r_in=hole / 2)          # round seat, as f2d and the SOLIDWORKS body part (pad_d = across flats)
+        seat_mat = "STEEL" if SEAT_PL else "BOLT"     # OSJ_F2E_SEAT=plastic: the seat yields with the plate, as in the SOLIDWORKS part (one body)
+        s.cyl(z0 + t, PAD, j.af / 2, seat_mat, min(0.06, h), r_in=hole / 2)          # round seat, as f2d and the SOLIDWORKS body part (pad_d = across flats)
         nn, ne = s.mesh(hmax=0.35 if h >= 0.14 else 0.3)
         ztop = z0 + t + PAD
         top = lambda x, y, z, zt=ztop: abs(z - zt) < 1e-6
@@ -432,19 +434,23 @@ if want("f2e"):
         if len(soft):     # crossing of u = 3 k f, interpolated between the increments either side
             i = soft[0]; g0 = u[i - 1] - 3 * k0 * f[i - 1]; g1 = u[i] - 3 * k0 * f[i]
             lim = (f[i - 1] + (f[i] - f[i - 1]) * (-g0) / (g1 - g0)) * Papp
-        rows.append(dict(variant="C1", load="seat, nut loose", plate_h_in=h, nodes=nn, finished=rc == 0,
+        rows.append(dict(variant="C1", load="seat, nut loose" + (", seat yields" if SEAT_PL else ""), plate_h_in=h, nodes=nn, finished=rc == 0,
                          fe_collapse_lb=None if lim is None else int(round(lim, -1)),
                          fe_max_load_run_lb=int(round(f[-1] * Papp, -1)), fe_defl_ratio_at_max=round(float(u[-1] / (k0 * f[-1])), 2),
                          first_yield_lb=None))
-        curves.append(pd.DataFrame(dict(plate_h_in=h, load_lb=f * Papp, defl_in=u)))
+        curves.append(pd.DataFrame(dict(plate_h_in=h, seat="plastic" if SEAT_PL else "elastic", load_lb=f * Papp, defl_in=u)))
         print(rows[-1], flush=True)
     new_rows, new_curves = pd.DataFrame(rows), pd.concat(curves)
     for name, df in (("fea_cap_collapse_seat.csv", new_rows), ("cap_plastic_curve_C1_seat.csv", new_curves)):
         old = pd.read_csv(TAB / name) if (TAB / name).exists() else pd.DataFrame()
         if "plate_h_in" not in old.columns and len(old):
             old["plate_h_in"] = 0.14
+        if len(old) and "seat" not in old.columns and "load_lb" in old.columns:
+            old["seat"] = "elastic"
         if len(old):
-            old = old[~old.plate_h_in.round(4).isin(new_rows.plate_h_in.round(4))]
+            key = (lambda d: d.plate_h_in.round(4).astype(str) + (d["load"] if "load" in d else d["seat"]))
+            newk = set(key(df))
+            old = old[~key(old).isin(newk)]
         pd.concat([old, df]).sort_values(["plate_h_in"] + (["load_lb"] if "load_lb" in df else []), ascending=[False] + ([True] if "load_lb" in df else [])).to_csv(TAB / name, index=False)
 
 

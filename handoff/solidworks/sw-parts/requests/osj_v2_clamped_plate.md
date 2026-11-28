@@ -22,8 +22,8 @@ None: this is a reproduction, not a design check. Compare with:
 
 | Study | Quantity | Expected | Tolerance | Where the number comes from |
 |---|---|---|---|---|
-| static | disp_mm at centre | 0.0573 | 5 % | CalculiX C3D10 (results/tables/fea_plate_benchmark.csv, case f9, mesh 0.25 in); thin-plate theory p a^4 / (64 D) = 0.0560 mm (shear adds a few percent at radius / thickness 10) |
-| collapse | limit_load_n at centre | 259303.0 | 10 % | CalculiX, same model, A36 bilinear, centre deflection 3 times the elastic line: 1320 psi (mesh 0.25 in). Perfectly plastic Tresca plate, clamped: 11.26 M0 / a^2 = 1013 psi (Hopkins and Prager 1953), a lower figure because it has no hardening and no 3-times rule |
+| static | disp_mm at centre | 0.058 | 5 % | CalculiX C3D10 (results/tables/fea_plate_benchmark.csv, case f9, mesh 0.085 in); thin-plate theory p a^4 / (64 D) = 0.0560 mm (shear adds a few percent at radius / thickness 10) |
+| collapse | limit_load_n at centre | 231948.0 | 10 % | CalculiX, same model, A36 bilinear, centre deflection 3 times the elastic line: 1180 psi (mesh 0.085 in). Perfectly plastic Tresca plate, clamped: 11.26 M0 / a^2 = 1013 psi (Hopkins and Prager 1953), a lower figure because it has no hardening and no 3-times rule |
 
 ## Report
 Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.

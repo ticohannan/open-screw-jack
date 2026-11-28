@@ -22,7 +22,7 @@ None: this is a reproduction, not a design check. Compare with:
 
 | Study | Quantity | Expected | Tolerance | Where the number comes from |
 |---|---|---|---|---|
-| collapse | limit_load_n at seat | 113963.0 | 10 % | CalculiX C3D10, elastic-plastic A36 plate and pipe stub, load on the seat, collapse where the seat's deflection is 3 times the elastic line: 25,620 lbf (results/tables/fea_cap_collapse_seat.csv, case f2e). The CalculiX run follows one node near the seat's outer edge; this study takes the seat's largest deflection. Hand yield-line limits: 20,880 lbf (edge free to rotate), 41,750 lbf (edge clamped) |
+| collapse | limit_load_n at seat | 102398.0 | 10 % | CalculiX C3D10, elastic-plastic A36 plate, pipe stub and seat (the seat yields with the plate), load on the seat, collapse where the seat's deflection is 3 times the elastic line: 23,020 lbf (results/tables/fea_cap_collapse_seat.csv, case f2e). The CalculiX run follows one node near the seat's outer edge; this study takes the seat's largest deflection. Hand yield-line limits: 20,880 lbf (edge free to rotate), 41,750 lbf (edge clamped) |
 
 ## Report
 Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.

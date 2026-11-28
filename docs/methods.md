@@ -229,3 +229,17 @@ Case f8 (2026-11-27): the 36 in pipe's plastic hinge, the same A36 bilinear mate
 gives 3,629.7 N in CalculiX against 3,628.8 N from beam theory (the run stopped on its time limit after the
 crossing). The plasticity set-up used for f2e is therefore right for bending of a section; the cap plate's lower
 collapse load in the second analysis comes from how the two programs treat the plate, not from the material input.
+
+## Addendum 2026-11-28: the clamped-plate benchmark (case f9) and the seat in f2e
+
+Case f9 is a solid A36 disc, 7.5 in across and 3/8 in thick, rim clamped, uniform pressure, with the same bilinear
+material and 3-times rule as f2e. Centre deflection per 100 psi: 0.00228 in at both meshes (thin-plate theory
+0.00221 in; shear adds the rest at radius / thickness 10). Limit pressure: 1,204 psi (mesh 0.12 in), 1,180 psi
+(0.085 in), against 1,013 psi for a perfectly plastic Tresca plate (no hardening, no 3-times rule). A second analysis
+of the same disc is in `solidworks/comparison/`.
+
+The disc has no seat, and on it the two analyses agree. On the C1 stub they did not until the seat was looked at: in
+f2e the 0.5 mm seat was an elastic ring bonded to the plate's top face. Once the plate yields, a ring that cannot
+yield holds the top face in, which stiffens the plate. Run with the seat yielding like the plate (`OSJ_F2E_SEAT=plastic`,
+as one body would), C1's cap plate collapses at about 23 kip instead of 26 kip. A real nut is loose and does not hold
+the face at all, so the yielding-seat figure is the one to use: about 2.6 times C1's braced allowable (8,800 lb).

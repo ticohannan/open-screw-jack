@@ -394,7 +394,10 @@ for k in [x for x in ("C1",) if x in cap.index]:
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
     # F2e: plastic collapse of the cap plate, nut loose (seat load), on a 3 in pipe stub as in the CalculiX model
     col = pd.read_csv(TAB / "fea_cap_collapse_seat.csv")
-    col = col[col.get("finished", True) != False].sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")   # finest finished mesh
+    col = col[col.get("finished", True) != False]
+    if col["load"].str.contains("seat yields").any():          # the seat yields with the plate, as the one-body part does (methods.md, 2026-11-28)
+        col = col[col["load"].str.contains("seat yields")]
+    col = col.sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")   # finest finished mesh
     body = json.loads((WS / "specs" / f"{n}_body.json").read_text())
     stub_p = {kk: body["params"][kk] for kk in ("pipe_od", "pipe_id", "cap_w", "cap_t", "cap_hole", "pad_d", "pad_h")}
     stub_p["pipe_len"] = mm(3.0)
@@ -412,7 +415,7 @@ for k in [x for x in ("C1",) if x in cap.index]:
                {"bottom": {"normal": "-z", "at": "zmin"}, "seat": {"feature": "nut_pad", "normal": "+z", "at": "zmax"}},
                {"seat": {"region": "seat", "stat": "max"}},
                [{"study": "collapse", "quantity": "limit_load_n", "at": "seat", "value": round(float(col.loc[k, "fe_collapse_lb"]) * LBF, 0), "tol_pct": 10,
-                 "closed_form": f"CalculiX C3D10, elastic-plastic A36 plate and pipe stub, load on the seat, collapse where the seat's deflection is 3 times "
+                 "closed_form": f"CalculiX C3D10, elastic-plastic A36 plate, pipe stub and seat (the seat yields with the plate), load on the seat, collapse where the seat's deflection is 3 times "
                                 f"the elastic line: {col.loc[k, 'fe_collapse_lb']:,.0f} lbf (results/tables/fea_cap_collapse_seat.csv, case f2e). "
                                 "The CalculiX run follows one node near the seat's outer edge; this study takes the seat's largest deflection. "
                                 "Hand yield-line limits: 20,880 lbf (edge free to rotate), 41,750 lbf (edge clamped)"}], 4)
