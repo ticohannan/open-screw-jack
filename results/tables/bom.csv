@@ -127,11 +127,13 @@ S1,jack_screw,1,ACME-LC,"1-1/2""-4 Acme rod x 10.4 long",5.2
 S1,stop_nut,1,steel,1.92 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
 S1,head_plate,1,A36,4 x 8 x 0.75 head plate welded to the screw,6.74
 X1,base_plate,1,A36,"4 x 4 x 0.375 plate, 1.625 hole in the centre",1.48
+X1,weld_fill,1,E7018,"weld metal filling the gap between the hole and the nut, the full plate thickness",0.05
 X1,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 long, welded through the base plate",0.66
 X1,jack_screw,1,LCROD,"1""-8 UNC rod x 7.38 long",1.64
 X1,wrench_nut,1,steel,"1""-8 UNC hex nut welded on the screw (wrench 1.5 in)",0.29
 X1,head_plate,1,A36,"4 x 6 x 0.375 head plate (loose: sits on the wrench nut, screw end in its hole)",2.46
 X2,base_plate,1,A36,"6 x 6 x 0.5 plate, 2.8125 hole in the centre",4.22
+X2,weld_fill,1,E7018,"weld metal filling the gap between the hole and the nut, the full plate thickness",0.19
 X2,jacking_nut,1,steel,"1-1/2""-4 Acme hex nut, upper of two, welded through the base plate",1.33
 X2,jacking_nut_2,1,steel,"1-1/2""-4 Acme hex nut, lower of two, welded to the upper",1.33
 X2,jack_screw,1,ACME-LC,"1-1/2""-4 Acme rod x 8.25 long",4.13

@@ -14,7 +14,7 @@ from .designs import Jack, Site
 STEEL_DENSITY = 0.2836  # lb/in^3
 WOOD_DENSITY = 0.0203   # lb/in^3 (about 35 pcf Southern Pine at 12 % MC)
 COL = dict(plate=(0.62, 0.64, 0.67), pipe=(0.35, 0.37, 0.40), screw=(0.16, 0.47, 0.84), nut=(0.92, 0.41, 0.20),
-           wood=(0.87, 0.72, 0.48), pin=(0.89, 0.29, 0.28), ctx=(0.80, 0.70, 0.55))
+           wood=(0.87, 0.72, 0.48), pin=(0.89, 0.29, 0.28), ctx=(0.80, 0.70, 0.55), weld=(0.70, 0.20, 0.20))
 
 
 def plate(b, t, hole=0.0, b2=None):
@@ -86,7 +86,10 @@ def parts(j: Jack, site: Site = None, context=True):
         from .designs import plate_hole_d, RECESS_PROUD
         from .cutlist import nut_kind, rod_length
         bp = drilled(bp, [(0, 0)], plate_hole_d(j))
-        add("base_plate", bp, "plate", "A36", f"{bb:g} x {bb:g} x {bt:g} plate, {plate_hole_d(j):g} hole in the centre"); z += bt
+        add("base_plate", bp, "plate", "A36", f"{bb:g} x {bb:g} x {bt:g} plate, {plate_hole_d(j):g} hole in the centre")
+        fill = cq.Workplane("XY").circle(plate_hole_d(j) / 2).extrude(bt).cut(cq.Workplane("XY").polygon(6, j.af / math.cos(math.radians(30))).extrude(bt)).val()
+        add("weld_fill", fill, "weld", "E7018", "weld metal filling the gap between the hole and the nut, the full plate thickness", zloc=None)
+        z += bt
         ztop_nut = z + RECESS_PROUD
         if nut_kind(j) == "double":
             add("jacking_nut", hexnut(D, j.af, j.nut_h / 2), "nut", "steel", f"{th.label} hex nut, upper of two, welded through the base plate", zloc=ztop_nut - j.nut_h / 2)

@@ -13,7 +13,7 @@ from .cutlist import welds, nut_kind
 from .data import Pipe
 
 INK, MUTED, PAPER = "#0b0b0b", "#6b6a65", "#ffffff"
-FILL = dict(plate="#c9ccd1", pipe="#9aa0a8", screw="#7fb0e6", nut="#f0a47f", wood="#e6cfa0", pin="#e58a8a", ctx="#f1e6cf")
+FILL = dict(plate="#c9ccd1", pipe="#9aa0a8", screw="#7fb0e6", nut="#f0a47f", wood="#e6cfa0", pin="#e58a8a", ctx="#f1e6cf", weld="#c0504d")
 
 
 def frac(x):

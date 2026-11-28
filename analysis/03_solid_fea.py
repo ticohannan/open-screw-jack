@@ -400,7 +400,8 @@ if want("f6c"):
 # %% [markdown]
 # ## f2e - C1 cap plate collapse with the nut loose (load on a thin seat)
 # As f2's plastic run, but loaded as in f2d: a 0.5 mm elastic seat the nut's size on an elastic-plastic plate and
-# pipe stub (A36, 36 ksi, 58 ksi at 20 %). Collapse is read the same way as f2 (deflection 3 times the elastic line).
+# pipe stub (A36, 36 ksi, 58 ksi at 20 %). Collapse is read the same way as f2 (deflection 3 times the elastic line),
+# with the deflection followed at the seat's inner edge, where it is largest.
 # Writes results/tables/fea_cap_collapse_seat.csv and cap_plastic_curve_C1_seat.csv.
 
 # %%
@@ -417,7 +418,7 @@ if want("f2e"):
     base = lambda x, y, z: abs(z) < 1e-6
     Papp = 0.9 * 36e3 * math.pi / 4 * (j.body.OD**2 - j.body.ID**2)           # below squash of the pipe stub
     ax, _ = s.traction(top, (0, 0, -Papp))
-    mon = s.nearest(j.af / 2 * 0.9, 0, ztop)
+    mon = s.nearest(hole / 2, 0, ztop)        # seat's inner edge: where it deflects most (the SOLIDWORKS study takes the seat's largest deflection)
     job = s.write([fea.STEEL_PL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=BOLT")], base, [dict(kind="plastic", loads=ax)], monitor=mon)
     s.run(job, timeout=1500)
     cur = s.monitor_curve(job)

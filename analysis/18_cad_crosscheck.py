@@ -39,8 +39,8 @@ NOTES = {
     "C1": "Agree. Both now follow the cut list at the screw end: a hex stop nut on all-thread (until 2026-11-27 the spec had a round collar, +0.5 %).",
     "C1A": "Agree. Both now have a round stop collar on the Acme screw (until 2026-11-27 CadQuery had a hex nut, +2.2 %). The two loose Acme nuts are two solids in CadQuery and one 2-1/2 in hex in the spec.",
     "S1": "Agree, as C1A (was +2.5 %).",
-    "X1": "CadQuery cuts the base plate with a clearance hole round the nut (the weld gap); the spec fuses the nut into a hex hole, so the gap is steel.",
-    "X2": "As X1.",
+    "X1": "Agree. The plate's round hole is filled with weld metal round the nut: the spec fuses the nut into a hex hole, CadQuery has the hole plus a weld-fill solid (until 2026-11-27 its gap was empty, -0.6 %). Neither model has the fillet beads top and bottom.",
+    "X2": "As X1 (was -0.9 %).",
     "J1": "Agree, as C1. The channel head, lugs and coupling nut agree.",
 }
 L = ["# The two open models of each jack", "",
@@ -50,9 +50,9 @@ L = ["# The two open models of each jack", "",
      "| " + " | ".join(tab.columns) + " | What differs |", "|" + "---|" * (len(tab.columns) + 1)]
 for _, r in tab.iterrows():
     L.append("| " + " | ".join(f"{v:,}" if isinstance(v, (int, float)) and not isinstance(v, bool) else str(v) for v in r.values) + f" | {NOTES[r.design]} |")
-L += ["", "## What to change", "",
-      "- **Weld gap round the recessed nut (X1, X2).** The real plate has a clearance hole and a fillet weld; both open models bond the nut to the plate, "
-      "the spec with no gap and CadQuery with an empty one. The finite-element base-plate checks use the bonded, no-gap form. A model of the weld itself would "
-      "settle which is closer; until then the weld is checked by hand (`docs/low_clearance.md`).", ""]
+L += ["", "## Not modelled", "",
+      "- **Fillet beads round the recessed nut (X1, X2).** The plate's hole is drilled round the nut's corners, the nut is set through it and the gap is "
+      "welded full and finished with a fillet top and bottom. Both models fill the gap; neither has the beads, which add a little steel and stiffen the "
+      "corner where the plate's stress peaks, so the base-plate stresses here are a little high. The weld itself is checked by hand (`docs/low_clearance.md`).", ""]
 (ROOT / "docs/cad_crosscheck.md").write_text("\n".join(L), encoding="utf-8")
 print("wrote docs/cad_crosscheck.md")

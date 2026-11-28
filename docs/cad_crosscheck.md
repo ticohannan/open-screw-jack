@@ -7,10 +7,10 @@ Each design is drawn twice with open tools: the CadQuery model in `cad/` (used f
 | C1 | 3 | 7 | 723,447 | 723,818 | 0.05 | Agree. Both now follow the cut list at the screw end: a hex stop nut on all-thread (until 2026-11-27 the spec had a round collar, +0.5 %). |
 | C1A | 3 | 8 | 840,258 | 840,321 | 0.01 | Agree. Both now have a round stop collar on the Acme screw (until 2026-11-27 CadQuery had a hex nut, +2.2 %). The two loose Acme nuts are two solids in CadQuery and one 2-1/2 in hex in the spec. |
 | S1 | 3 | 8 | 1,363,157 | 1,363,266 | 0.01 | Agree, as C1A (was +2.5 %). |
-| X1 | 3 | 5 | 379,725 | 377,602 | -0.56 | CadQuery cuts the base plate with a clearance hole round the nut (the weld gap); the spec fuses the nut into a hex hole, so the gap is steel. |
-| X2 | 3 | 6 | 1,092,567 | 1,082,604 | -0.91 | As X1. |
+| X1 | 3 | 6 | 379,725 | 380,285 | 0.15 | Agree. The plate's round hole is filled with weld metal round the nut: the spec fuses the nut into a hex hole, CadQuery has the hole plus a weld-fill solid (until 2026-11-27 its gap was empty, -0.6 %). Neither model has the fillet beads top and bottom. |
+| X2 | 3 | 7 | 1,092,567 | 1,093,482 | 0.08 | As X1 (was -0.9 %). |
 | J1 | 3 | 9 | 514,542 | 514,800 | 0.05 | Agree, as C1. The channel head, lugs and coupling nut agree. |
 
-## What to change
+## Not modelled
 
-- **Weld gap round the recessed nut (X1, X2).** The real plate has a clearance hole and a fillet weld; both open models bond the nut to the plate, the spec with no gap and CadQuery with an empty one. The finite-element base-plate checks use the bonded, no-gap form. A model of the weld itself would settle which is closer; until then the weld is checked by hand (`docs/low_clearance.md`).
+- **Fillet beads round the recessed nut (X1, X2).** The plate's hole is drilled round the nut's corners, the nut is set through it and the gap is welded full and finished with a fillet top and bottom. Both models fill the gap; neither has the beads, which add a little steel and stiffen the corner where the plate's stress peaks, so the base-plate stresses here are a little high. The weld itself is checked by hand (`docs/low_clearance.md`).
