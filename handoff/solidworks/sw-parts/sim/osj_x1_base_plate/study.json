@@ -15,7 +15,11 @@
    "nu": 0.3,
    "rho_kg_m3": 7850,
    "yield_mpa": 248.2,
-   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi)"
+   "plastic_point": [
+    0.2,
+    399.9
+   ],
+   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi); plastic_point: bilinear hardening to 58 ksi (A36 minimum tensile) at 20 % strain, as osj/fea.py STEEL_PL"
   },
   "allowables": {
    "yield_mpa": 248.2,

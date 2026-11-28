@@ -215,7 +215,9 @@ def fused_spec(j, name):
 
 
 STEEL = {"custom": {"e_mpa": round(E_STEEL * PSI), "nu": 0.30, "rho_kg_m3": 7850, "yield_mpa": round(36e3 * PSI, 1),
-                    "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi)"},
+                    "plastic_point": [0.2, round(58e3 * PSI, 1)],
+                    "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi); "
+                              "plastic_point: bilinear hardening to 58 ksi (A36 minimum tensile) at 20 % strain, as osj/fea.py STEEL_PL"},
          "allowables": {"yield_mpa": round(36e3 * PSI, 1), "source": "ASTM A36 minimum yield, as used in open-screw-jack"}}
 
 
@@ -321,12 +323,17 @@ st = study("osj_v1_pipe_cantilever", "osj_v1_pipe",
                      "loads": [{"type": "force", "on": "top", "n": round(100 * LBF, 2), "dir": [1, 0, 0], "note": "100 lbf sideways on the top face"}]},
             "axial": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "base fixed"}],
                       "loads": [{"type": "force", "on": "top", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf down on the top face"}]}},
-           [{"id": "static", "type": "static", "load_case": "side"}, {"id": "buck", "type": "buckling", "load_case": "axial", "modes": 2}],
+           [{"id": "static", "type": "static", "load_case": "side"}, {"id": "buck", "type": "buckling", "load_case": "axial", "modes": 2},
+            {"id": "hinge", "type": "nonlinear", "load_case": "side", "load_steps": 100, "max_factor": 9, "limit_ratio": 3, "probe": "tip", "plasticity_tol": 0.05}],
            reg, {"tip": {"region": "top", "stat": "max"}},
            [{"study": "static", "quantity": "disp_mm", "at": "tip", "value": round(tip * IN, 4), "tol_pct": 3,
              "closed_form": f"P L^3 / (3 E I) = {tip:.4f} in with nominal wall (beam; shear adds about 1 %). CalculiX here: validation_solid_fe.csv"},
             {"study": "buck", "quantity": "blf", "mode": 1, "value": round(pcr / 1000, 2), "tol_pct": 3,
-             "closed_form": f"Euler fixed-free pi^2 E I / (2L)^2 = {pcr / 1000:.1f} kip for a 1 kip load. CalculiX here: validation_solid_fe.csv"}], 6)
+             "closed_form": f"Euler fixed-free pi^2 E I / (2L)^2 = {pcr / 1000:.1f} kip for a 1 kip load. CalculiX here: validation_solid_fe.csv"},
+            {"study": "hinge", "quantity": "limit_load_n", "at": "tip", "value": 3628.8, "tol_pct": 6,
+             "closed_form": "beam theory: section moment-curvature of the pipe integrated along its length (the kit's fea.cantilever_limit_load, E 199,948 MPa, "
+                            "yield 248.2 MPa, bilinear to the plastic point above), load where the tip deflection is 3 times the elastic line; "
+                            "first yield 2,494 N, fully plastic section 3,385 N"}], 6)
 dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 # F5: whole jack, bonded, buckling
 for k in buck.index:
@@ -358,6 +365,30 @@ for k in [x for x in ("C1",) if x in cap.index]:
                                 "Without the keep-out the maximum and the 99.5th percentile keep rising with the mesh (singular corners) and are not a fair comparison. "
                                 "Case f2's figures fuse the nut to the plate, which stiffens it, so they are not comparable either. "
                                 "The reference model has a 3 in pipe stub, so expect the same stress within the tolerance, not the same deflection"}], 4)
+    dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+    # F2e: plastic collapse of the cap plate, nut loose (seat load), on a 3 in pipe stub as in the CalculiX model
+    col = pd.read_csv(TAB / "fea_cap_collapse_seat.csv").set_index("variant")
+    body = json.loads((WS / "specs" / f"{n}_body.json").read_text())
+    stub_p = {kk: body["params"][kk] for kk in ("pipe_od", "pipe_id", "cap_w", "cap_t", "cap_hole", "pad_d", "pad_h")}
+    stub_p["pipe_len"] = mm(3.0)
+    stub = spec(f"{n}_cap_stub", stub_p,
+                [{"id": "pipe", "op": "extrude", "profile": [{"circle": {"d": "pipe_od"}}, {"circle": {"d": "pipe_id"}}], "depth": "pipe_len"},
+                 {"id": "cap", "op": "extrude", "plane": {"z": "pipe_len"}, "profile": [{"rect": {"w": "cap_w", "h": "cap_w"}}, {"circle": {"d": "cap_hole"}}], "depth": "cap_t"},
+                 {"id": "nut_pad", "op": "extrude", "plane": {"z": "pipe_len + cap_t"}, "profile": [{"circle": {"d": "pad_d"}}, {"circle": {"d": "cap_hole"}}], "depth": "pad_h"}],
+                "ASTM A36 Steel")
+    dump(WS / "specs" / f"{n}_cap_stub.json", stub)
+    st = study(f"{n}_cap_collapse", f"{n}_cap_stub",
+               f"Reproduction of open-screw-jack case F2e for design {k}: plastic collapse of the cap plate with the nut loose, on a 3 in pipe stub.",
+               {"seat": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "lower end of the pipe stub fixed"}],
+                         "loads": [{"type": "force", "on": "seat", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf on the 0.5 mm nut seat, scaled by the load factor"}]}},
+               [{"id": "collapse", "type": "nonlinear", "load_case": "seat", "load_steps": 100, "max_factor": 40, "limit_ratio": 3, "probe": "seat", "plasticity_tol": 0.05}],
+               {"bottom": {"normal": "-z", "at": "zmin"}, "seat": {"feature": "nut_pad", "normal": "+z", "at": "zmax"}},
+               {"seat": {"region": "seat", "stat": "max"}},
+               [{"study": "collapse", "quantity": "limit_load_n", "at": "seat", "value": round(float(col.loc[k, "fe_collapse_lb"]) * LBF, 0), "tol_pct": 10,
+                 "closed_form": f"CalculiX C3D10, elastic-plastic A36 plate and pipe stub, load on the seat, collapse where the seat's deflection is 3 times "
+                                f"the elastic line: {col.loc[k, 'fe_collapse_lb']:,.0f} lbf (results/tables/fea_cap_collapse_seat.csv, case f2e). "
+                                "The CalculiX run follows one node near the seat's outer edge; this study takes the seat's largest deflection. "
+                                "Hand yield-line limits: 20,880 lbf (edge free to rotate), 41,750 lbf (edge clamped)"}], 4)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
 # F6: base plate round a recessed nut

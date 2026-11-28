@@ -211,13 +211,13 @@ f2 figures (D1, D3) use the same fused nut and are high by a similar ratio; only
 
 ## Addendum 2026-11-27: cap plate collapse with the nut loose (case f2e)
 
-The plastic run of case f2 is repeated with the load on a 0.5 mm elastic seat the nut's size (as f2d), on an
+The plastic run of case f2 is repeated with the load on a 0.5 mm elastic round seat the nut's size (as f2d), on an
 elastic-plastic plate and pipe stub (A36: 36 ksi, 58 ksi at 20 % strain). Collapse is read as in f2, where the
 deflection reaches three times the elastic line.
 
 | C1 cap plate | nut fused (f2) | nut loose, seat (f2e) | hand yield line, simple / clamped edge |
 |---|---|---|---|
-| collapse load | 33,070 lb | 27,850 lb | 20,880 / 41,750 lb |
+| collapse load | 33,070 lb | 26,110 lb | 20,880 / 41,750 lb |
 
-With the nut loose the plate collapses at about 28 kip, still above the simply supported yield-line estimate and
-3.2 times C1's braced allowable (8,800 lb). The rating does not change.
+With the nut loose the plate collapses at about 26 kip, still above the simply supported yield-line estimate and
+3.0 times C1's braced allowable (8,800 lb). The rating does not change.

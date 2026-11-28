@@ -15,7 +15,7 @@ Reproduction of open-screw-jack case F5 for design C1: elastic buckling load of 
 - `axial`: underside of the base plate fixed. 1,000 lbf spread over the head plate (4448.2 N). Source: open-screw-jack `analysis/03_solid_fea.py`.
 
 ## Material
-Custom, linear isotropic: E 199,948 MPa, Poisson 0.30, density 7,850 kg/m³, yield 248.2 MPa. Source: open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi).
+Custom, linear isotropic: E 199,948 MPa, Poisson 0.30, density 7,850 kg/m³, yield 248.2 MPa. Source: open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi); plastic_point: bilinear hardening to 58 ksi (A36 minimum tensile) at 20 % strain, as osj/fea.py STEEL_PL.
 
 ## Acceptance (check / size)
 None: this is a reproduction, not a design check. Compare with:

@@ -20,6 +20,24 @@
    },
    "notes": []
   },
+  "osj_c1_cap_stub": {
+   "ok": true,
+   "volume_mm3": 145891.033,
+   "bbox_mm": [
+    -50.8,
+    -50.8,
+    0.0,
+    50.8,
+    50.8,
+    86.225
+   ],
+   "steps": {
+    "pipe": 52823.9926,
+    "cap": 145698.0381,
+    "nut_pad": 145891.033
+   },
+   "notes": []
+  },
   "osj_c1_fused": {
    "ok": true,
    "volume_mm3": 610082.0602,
@@ -1676,6 +1694,12 @@
   }
  },
  "studies": {
+  "osj_c1_cap_collapse": {
+   "ok": true,
+   "studies": [
+    "{'id': 'collapse', 'type': 'nonlinear', 'load_case': 'seat', 'load_steps': 100, 'max_factor': 40, 'limit_ratio': 3, 'probe': 'seat', 'plasticity_tol': 0.05}"
+   ]
+  },
   "osj_c1_cap_plate": {
    "ok": true,
    "studies": [
@@ -1728,7 +1752,8 @@
    "ok": true,
    "studies": [
     "{'id': 'static', 'type': 'static', 'load_case': 'side'}",
-    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+    "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}",
+    "{'id': 'hinge', 'type': 'nonlinear', 'load_case': 'side', 'load_steps': 100, 'max_factor': 9, 'limit_ratio': 3, 'probe': 'tip', 'plasticity_tol': 0.05}"
    ]
   },
   "osj_x1_base_plate": {

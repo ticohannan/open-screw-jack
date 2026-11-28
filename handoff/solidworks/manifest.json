@@ -104,6 +104,7 @@
   "osj_c1a_fused_buckling",
   "osj_s1_fused_buckling",
   "osj_c1_cap_plate",
+  "osj_c1_cap_collapse",
   "osj_x1_base_plate",
   "osj_x2_base_plate"
  ]

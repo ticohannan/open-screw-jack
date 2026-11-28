@@ -410,7 +410,7 @@ if want("f2e"):
     s = fea.Solid("f2e_seat_C1_plastic", FEA / "f2e_seat_C1_plastic")
     s.cyl(0, z0, j.body.OD / 2, "STEEL", 0.16, r_in=j.body.ID / 2)
     s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", 0.14, hole_r=hole / 2)
-    s.hexprism(z0 + t, PAD, j.af, "BOLT", 0.06, r_in=hole / 2)
+    s.cyl(z0 + t, PAD, j.af / 2, "BOLT", 0.06, r_in=hole / 2)          # round seat, as f2d and the SOLIDWORKS body part (pad_d = across flats)
     s.mesh(hmax=0.35)
     ztop = z0 + t + PAD
     top = lambda x, y, z: abs(z - ztop) < 1e-6

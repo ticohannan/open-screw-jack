@@ -1,0 +1,102 @@
+{
+ "name": "osj_c1_cap_collapse",
+ "brief": {
+  "purpose": "explore",
+  "question": "Reproduction of open-screw-jack case F2e for design C1: plastic collapse of the cap plate with the nut loose, on a 3 in pipe stub.",
+  "requested_by": "ticohannan",
+  "request": "requests/osj_c1_cap_collapse.md"
+ },
+ "part": {
+  "spec": "../../specs/osj_c1_cap_stub.json"
+ },
+ "material": {
+  "custom": {
+   "e_mpa": 199948,
+   "nu": 0.3,
+   "rho_kg_m3": 7850,
+   "yield_mpa": 248.2,
+   "plastic_point": [
+    0.2,
+    399.9
+   ],
+   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi); plastic_point: bilinear hardening to 58 ksi (A36 minimum tensile) at 20 % strain, as osj/fea.py STEEL_PL"
+  },
+  "allowables": {
+   "yield_mpa": 248.2,
+   "source": "ASTM A36 minimum yield, as used in open-screw-jack"
+  }
+ },
+ "regions": {
+  "bottom": {
+   "normal": "-z",
+   "at": "zmin"
+  },
+  "seat": {
+   "feature": "nut_pad",
+   "normal": "+z",
+   "at": "zmax"
+  }
+ },
+ "load_cases": {
+  "seat": {
+   "fixtures": [
+    {
+     "type": "fixed",
+     "on": "bottom",
+     "note": "lower end of the pipe stub fixed"
+    }
+   ],
+   "loads": [
+    {
+     "type": "force",
+     "on": "seat",
+     "n": 4448.2,
+     "dir": [
+      0,
+      0,
+      -1
+     ],
+     "note": "1,000 lbf on the 0.5 mm nut seat, scaled by the load factor"
+    }
+   ]
+  }
+ },
+ "mesh": {
+  "start_mm": 4,
+  "refine_ratio": 1.5,
+  "levels": 3
+ },
+ "probes": {
+  "seat": {
+   "region": "seat",
+   "stat": "max"
+  }
+ },
+ "studies": [
+  {
+   "id": "collapse",
+   "type": "nonlinear",
+   "load_case": "seat",
+   "load_steps": 100,
+   "max_factor": 40,
+   "limit_ratio": 3,
+   "probe": "seat",
+   "plasticity_tol": 0.05
+  }
+ ],
+ "criteria": [],
+ "_benchmark": {
+  "phase": "P1/P2",
+  "source": "ticohannan/open-screw-jack",
+  "expected": [
+   {
+    "study": "collapse",
+    "quantity": "limit_load_n",
+    "at": "seat",
+    "value": 116143.0,
+    "tol_pct": 10,
+    "closed_form": "CalculiX C3D10, elastic-plastic A36 plate and pipe stub, load on the seat, collapse where the seat's deflection is 3 times the elastic line: 26,110 lbf (results/tables/fea_cap_collapse_seat.csv, case f2e). The CalculiX run follows one node near the seat's outer edge; this study takes the seat's largest deflection. Hand yield-line limits: 20,880 lbf (edge free to rotate), 41,750 lbf (edge clamped)"
+   }
+  ]
+ }
+}

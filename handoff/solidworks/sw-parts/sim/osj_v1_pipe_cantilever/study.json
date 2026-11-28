@@ -15,7 +15,11 @@
    "nu": 0.3,
    "rho_kg_m3": 7850,
    "yield_mpa": 248.2,
-   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi)"
+   "plastic_point": [
+    0.2,
+    399.9
+   ],
+   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi); plastic_point: bilinear hardening to 58 ksi (A36 minimum tensile) at 20 % strain, as osj/fea.py STEEL_PL"
   },
   "allowables": {
    "yield_mpa": 248.2,
@@ -100,6 +104,16 @@
    "type": "buckling",
    "load_case": "axial",
    "modes": 2
+  },
+  {
+   "id": "hinge",
+   "type": "nonlinear",
+   "load_case": "side",
+   "load_steps": 100,
+   "max_factor": 9,
+   "limit_ratio": 3,
+   "probe": "tip",
+   "plasticity_tol": 0.05
   }
  ],
  "criteria": [],
@@ -122,6 +136,14 @@
     "value": 36.76,
     "tol_pct": 3,
     "closed_form": "Euler fixed-free pi^2 E I / (2L)^2 = 36.8 kip for a 1 kip load. CalculiX here: validation_solid_fe.csv"
+   },
+   {
+    "study": "hinge",
+    "quantity": "limit_load_n",
+    "at": "tip",
+    "value": 3628.8,
+    "tol_pct": 6,
+    "closed_form": "beam theory: section moment-curvature of the pipe integrated along its length (the kit's fea.cantilever_limit_load, E 199,948 MPa, yield 248.2 MPa, bilinear to the plastic point above), load where the tip deflection is 3 times the elastic line; first yield 2,494 N, fully plastic section 3,385 N"
    }
   ]
  }

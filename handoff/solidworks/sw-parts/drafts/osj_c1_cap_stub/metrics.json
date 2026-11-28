@@ -1,0 +1,37 @@
+{
+ "volume_mm3": 145891.033,
+ "area_mm2": 51286.4565,
+ "bbox_mm": [
+  -50.8,
+  -50.8,
+  0.0,
+  50.8,
+  50.8,
+  86.225
+ ],
+ "size_mm": [
+  101.6,
+  101.6,
+  86.225
+ ],
+ "faces": 13,
+ "edges": 24,
+ "valid": true,
+ "steps": [
+  {
+   "id": "pipe",
+   "op": "extrude",
+   "volume_mm3": 52823.9926
+  },
+  {
+   "id": "cap",
+   "op": "extrude",
+   "volume_mm3": 145698.0381
+  },
+  {
+   "id": "nut_pad",
+   "op": "extrude",
+   "volume_mm3": 145891.033
+  }
+ ]
+}
