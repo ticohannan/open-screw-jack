@@ -82,6 +82,14 @@ def main(ws: Path):
             continue
         res = json.loads(res_f.read_text(encoding="utf-8"))
         st = json.loads((d / "study.json").read_text(encoding="utf-8"))
+        extra = {}            # a study run on its own writes results_<study id>.json
+        for sid in [x["id"] for x in st.get("studies", [])]:
+            f = d / f"results_{sid}.json"
+            if f.exists():
+                r2 = json.loads(f.read_text(encoding="utf-8"))
+                res.setdefault("verdicts", []).extend(v for v in r2.get("verdicts", []) if v["study"] == sid)
+                res.setdefault("studies", {}).update({k: v for k, v in r2.get("studies", {}).items() if k == sid})
+                extra[sid] = r2
         out = HERE / "studies" / d.name
         out.mkdir(parents=True, exist_ok=True)
         pngs = sorted(d.glob("*.png"))
@@ -96,7 +104,8 @@ def main(ws: Path):
             ladder = res["studies"][v["study"]]["ladder"]
             mesh = ", ".join(f"{l['size_mm']:g} mm ({l['elements']:,} elements)" for l in ladder if l.get("elements"))
             ref_src = e.get("closed_form", "")
-            ref_name = "closed form" if ref_src.startswith(("P L^3", "Euler", "closed form")) else "CalculiX"
+            ref_name = ("closed form" if ref_src.startswith(("P L^3", "Euler", "closed form")) else
+                        "beam theory" if ref_src.startswith(("fea.cantilever_limit_load", "beam theory")) else "CalculiX")
             rows.append((design_key(d.name), d.name, q[0], q[1], e.get("value"), ref_name, v["value"]))
             lines.append(f"- {q[0]}: {fmt(v['value'])} {q[1]} (SOLIDWORKS Simulation, finest of these meshes: {mesh}); "
                          f"{e.get('value', 'n/a')} {q[1]} ({ref_name}).")
