@@ -23,13 +23,13 @@ DROP = {"verdicts", "not_done", "saved_before", "saved_after"}
 NAMES = {"osj_v1_pipe_cantilever": ("V1", "36 in of 2 in Sch 40 pipe, fixed at the base, 1,000 lbf at the free end")}
 
 QTY = {"blf": ("elastic buckling load", "kip", lambda v: v),           # load factor on 1,000 lbf
-       "disp_mm": ("tip deflection under 1,000 lbf", "mm", lambda v: v),
+       "disp_mm": ("deflection under the study load (1,000 lbf; 100 psi for V2)", "mm", lambda v: v),
        "limit_load_n": ("plastic limit load (deflection 3 times the elastic line)", "N", lambda v: v),
        "von_mises_mpa": ("largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out", "MPa", lambda v: v)}
 
 
 def fmt(v):
-    return f"{v:.2f}" if abs(v) < 100 else f"{v:.1f}"
+    return f"{v:.4g}" if abs(v) < 1 else f"{v:.2f}" if abs(v) < 100 else f"{v:.1f}"
 
 
 def clean(o):
