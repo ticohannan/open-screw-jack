@@ -176,8 +176,9 @@ class Solid:
         (Gmsh meshes the same geometry identically, so node numbers match)."""
         if os.environ.get("OSJ_REUSE") and (self.dir / f"{job}.dat").exists() and (self.dir / f"{job}.frd").exists():
             return 0
-        env = dict(os.environ, OMP_NUM_THREADS="2")
+        env = dict(os.environ, OMP_NUM_THREADS=os.environ.get("OSJ_THREADS", "2"))          # OSJ_THREADS=8 on a bigger machine
         try:
+            timeout = int(os.environ.get("OSJ_CCX_TIMEOUT", timeout))                           # seconds; long plastic runs
             r = subprocess.run([CCX, "-i", job], cwd=self.dir, env=env, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:      # a collapse run that keeps cutting its increment back: keep what converged
             return -9

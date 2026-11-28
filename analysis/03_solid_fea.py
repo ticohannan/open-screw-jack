@@ -408,25 +408,37 @@ if want("f6c"):
 if want("f2e"):
     j = dz.BY_KEY["C1"]; hole = j.screw.D + j.hole_clear
     z0 = 3.0; t = j.cap[1]; PAD = 0.5 / 25.4
-    s = fea.Solid("f2e_seat_C1_plastic", FEA / "f2e_seat_C1_plastic")
-    s.cyl(0, z0, j.body.OD / 2, "STEEL", 0.16, r_in=j.body.ID / 2)
-    s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", 0.14, hole_r=hole / 2)
-    s.cyl(z0 + t, PAD, j.af / 2, "BOLT", 0.06, r_in=hole / 2)          # round seat, as f2d and the SOLIDWORKS body part (pad_d = across flats)
-    s.mesh(hmax=0.35)
-    ztop = z0 + t + PAD
-    top = lambda x, y, z: abs(z - ztop) < 1e-6
-    base = lambda x, y, z: abs(z) < 1e-6
-    Papp = 0.9 * 36e3 * math.pi / 4 * (j.body.OD**2 - j.body.ID**2)           # below squash of the pipe stub
-    ax, _ = s.traction(top, (0, 0, -Papp))
-    mon = s.nearest(hole / 2, 0, ztop)        # seat's inner edge: where it deflects most (the SOLIDWORKS study takes the seat's largest deflection)
-    job = s.write([fea.STEEL_PL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=BOLT")], base, [dict(kind="plastic", loads=ax)], monitor=mon)
-    s.run(job, timeout=1500)
-    cur = s.monitor_curve(job)
-    f, u = np.array(cur).T
-    k0 = u[0] / f[0]
-    soft = np.where(u > 3.0 * k0 * f)[0]
-    row = dict(variant="C1", load="seat, nut loose", fe_collapse_lb=int(round(f[soft[0]] * Papp, -1)) if len(soft) else None,
-               fe_max_load_run_lb=int(round(f[-1] * Papp, -1)), fe_defl_ratio_at_max=round(float(u[-1] / (k0 * f[-1])), 2),
-               first_yield_lb=None)
-    pd.DataFrame(dict(load_lb=f * Papp, defl_in=u)).to_csv(TAB / "cap_plastic_curve_C1_seat.csv", index=False)
-    pd.DataFrame([row]).to_csv(TAB / "fea_cap_collapse_seat.csv", index=False); print(row)
+    rows, curves = [], []
+    # plate mesh sizes, in: OSJ_F2E_H=0.14,0.085 (the finer run needs a workstation: about 130k nodes, hours on 2 threads)
+    for h in [float(x) for x in os.environ.get("OSJ_F2E_H", "0.14").split(",")]:
+        tag = "" if abs(h - 0.14) < 1e-9 else f"_{int(round(h * 1000))}"
+        s = fea.Solid(f"f2e_seat_C1_plastic{tag}", FEA / f"f2e_seat_C1_plastic{tag}")
+        s.cyl(0, z0, j.body.OD / 2, "STEEL", min(0.16, 1.4 * h), r_in=j.body.ID / 2)
+        s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", h, hole_r=hole / 2)
+        s.cyl(z0 + t, PAD, j.af / 2, "BOLT", min(0.06, h), r_in=hole / 2)          # round seat, as f2d and the SOLIDWORKS body part (pad_d = across flats)
+        nn, ne = s.mesh(hmax=0.35 if h >= 0.14 else 0.3)
+        ztop = z0 + t + PAD
+        top = lambda x, y, z, zt=ztop: abs(z - zt) < 1e-6
+        base = lambda x, y, z: abs(z) < 1e-6
+        Papp = 0.9 * 36e3 * math.pi / 4 * (j.body.OD**2 - j.body.ID**2)           # below squash of the pipe stub
+        ax, _ = s.traction(top, (0, 0, -Papp))
+        mon = s.nearest(hole / 2, 0, ztop)        # seat's inner edge: where it deflects most (the SOLIDWORKS study takes the seat's largest deflection)
+        job = s.write([fea.STEEL_PL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=BOLT")], base, [dict(kind="plastic", loads=ax)], monitor=mon)
+        rc = s.run(job, timeout=1500)
+        f, u = np.array(s.monitor_curve(job)).T
+        k0 = u[0] / f[0]
+        soft = np.where(u > 3.0 * k0 * f)[0]
+        rows.append(dict(variant="C1", load="seat, nut loose", plate_h_in=h, nodes=nn, finished=rc == 0,
+                         fe_collapse_lb=int(round(f[soft[0]] * Papp, -1)) if len(soft) else None,
+                         fe_max_load_run_lb=int(round(f[-1] * Papp, -1)), fe_defl_ratio_at_max=round(float(u[-1] / (k0 * f[-1])), 2),
+                         first_yield_lb=None))
+        curves.append(pd.DataFrame(dict(plate_h_in=h, load_lb=f * Papp, defl_in=u)))
+        print(rows[-1], flush=True)
+    new_rows, new_curves = pd.DataFrame(rows), pd.concat(curves)
+    for name, df in (("fea_cap_collapse_seat.csv", new_rows), ("cap_plastic_curve_C1_seat.csv", new_curves)):
+        old = pd.read_csv(TAB / name) if (TAB / name).exists() else pd.DataFrame()
+        if "plate_h_in" not in old.columns and len(old):
+            old["plate_h_in"] = 0.14
+        if len(old):
+            old = old[~old.plate_h_in.round(4).isin(new_rows.plate_h_in.round(4))]
+        pd.concat([old, df]).sort_values(["plate_h_in"] + (["load_lb"] if "load_lb" in df else []), ascending=[False] + ([True] if "load_lb" in df else [])).to_csv(TAB / name, index=False)

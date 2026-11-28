@@ -367,7 +367,8 @@ for k in [x for x in ("C1",) if x in cap.index]:
                                 "The reference model has a 3 in pipe stub, so expect the same stress within the tolerance, not the same deflection"}], 4)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
     # F2e: plastic collapse of the cap plate, nut loose (seat load), on a 3 in pipe stub as in the CalculiX model
-    col = pd.read_csv(TAB / "fea_cap_collapse_seat.csv").set_index("variant")
+    col = pd.read_csv(TAB / "fea_cap_collapse_seat.csv")
+    col = col[col.get("finished", True) != False].sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")   # finest finished mesh
     body = json.loads((WS / "specs" / f"{n}_body.json").read_text())
     stub_p = {kk: body["params"][kk] for kk in ("pipe_od", "pipe_id", "cap_w", "cap_t", "cap_hole", "pad_d", "pad_h")}
     stub_p["pipe_len"] = mm(3.0)
