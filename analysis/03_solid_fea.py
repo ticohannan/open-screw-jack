@@ -429,6 +429,8 @@ if want("f6c"):
 # pressure beyond the screw's edge, bending the full plate width as a cantilever (an average across the width, so
 # it is higher than the solid model's first yield).
 # Designs from OSJ_F12_KEYS; plate mesh sizes from OSJ_F12_H (in) or OSJ_F12_DIV (elements through the thickness). Writes results/tables/fea_head_plate.csv.
+# Meshes above OSJ_ITER_NODES nodes (default 150000, sized for 8 GB of memory) use CalculiX's iterative solver, which
+# runs on one thread; on a machine with more memory raise it so the direct solver (multithreaded) is used.
 
 # %%
 if want("f12"):
@@ -451,7 +453,7 @@ if want("f12"):
             s.vols.append((s.occ.addBox(-pw / 2, -pd_ / 2, ht, pw, pd_, PAD), "STEEL", h))
             nn, ne = s.mesh(hmax=2 * h)
             down, area = s.traction(lambda x, y, z: abs(z - ht - PAD) < 1e-6, (0, 0, -1000.0))
-            job = s.write([fea.STEEL_EL], lambda x, y, z: abs(z + Ls) < 1e-6, [dict(kind="static", loads=down, iterative=nn > 150000)])
+            job = s.write([fea.STEEL_EL], lambda x, y, z: abs(z + Ls) < 1e-6, [dict(kind="static", loads=down, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))])
             assert s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000"))) == 0
             vm = s.mises(s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6))
             x, y, z = s.xyz[:len(vm)].T; r = np.hypot(x, y)
