@@ -111,7 +111,7 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
     2 in pipe telescoping in 2-1/2 in (TS) is allowed 8.3 kip and 5.9 kip. Both held at both ends.
 
 13. **A 5 in gap needs the nut below the plate.** A screw standing above its nut gets about 1-3/4 in of lift from a 4-3/8 in jack.
-    X1 welds a coupling nut through the base plate so it hangs in a hole through the pad: 1-7/8 in above the pad, 3-1/2 in of lift,
+    X1 welds a coupling nut through the base plate so it hangs in a hole through the pad: 2 in above the pad, 3-1/2 in of lift,
     7.1 kip braced, about $35 each at ten. X2 is the same with the 1-1/2 in Acme screw. Both need a hole in the ground; a coring press turned down against the beam makes X1's (`docs/coring_press.md`).
 14. **A joist jack can be light.** Six inches of a 2x edge takes 5.1 kip, and a 12 ft joist reaches its own bending limit before the jack
     sees about 1.3 kip. J1 (1-1/4 in pipe, 3/4 in-10 rod, channel head) is sized to that, about $38 each at ten.

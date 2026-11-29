@@ -252,7 +252,7 @@ Portfolio pages with drawings, cut lists and build steps: [X1](portfolio/X1.md),
 ## Summary
 
 - **X1 stands {frac(x1_c := X[0].collapsed)} in above its pad and lifts {frac(X[0].travel)} in.** Its coupling nut is welded through the base plate and hangs below it, so only the base plate, a wrench nut and a loose head plate are above the pad. X2 is the same layout with the 1-1/2 in Acme screw: {frac(X[1].collapsed)} in and {frac(X[1].travel)} in.
-- **Both need a hole in the ground.** The nut and the screw tail pass through the pad: about {frac(dz.pad_hole_d(X[0]) + 0.25)} in across and {math.ceil(X[0].below[1] - PAD + 0.5)} in deep for X1, {frac(dz.pad_hole_d(X[1]) + 0.25)} in and {math.ceil(X[1].below[1] - PAD + 0.5)} in for X2. Without the hole the travel is under 1 in.
+- **Both need a hole in the ground.** The nut and the screw tail pass through the pad: about {frac(dz.pad_hole_d(X[0]) + 0.25)} in across and {math.ceil(X[0].below[1] - PAD + 0.5)} in deep for X1, {frac(dz.pad_hole_d(X[1]) + 0.25)} in and {math.ceil(X[1].below[1] - PAD + 0.5)} in for X2. Without the hole the travel is under 1 in. `docs/coring_press.md` describes a tool that cuts it under a low beam.
 - **From a 5 in gap, one stroke of X1 reaches {S1k[1][1]:.2f} in** (pad, jack, a {frac(p1)} in packer, full travel). A short bottle jack on a pad needs {PAD + BOTTLE[0][1]:.1f} to {PAD + BOTTLE[2][1]:.1f} in, so it fits next; a C1 with its shortest pipe needs {PAD + c1_min_pipe + c1_stack:.1f} in.
 - **X1 meets all three McIlhenny pier demands:** {x1['braced allowable, lb']:,.0f} lb braced, {x1['free-standing at 2 deg, lb']:,.0f} lb free-standing at 2 degrees, screw turned under {x1['turning limit, lb']:,.0f} lb. X2: {x2['braced allowable, lb']:,.0f} / {x2['free-standing at 2 deg, lb']:,.0f} / {x2['turning limit, lb']:,.0f} lb.
 - **The welds round the recessed nut carry the whole load.** One fillet is counted ({lims['X1'][lims['X1']['mode'].str.startswith('weld')].allowable.iloc[0]:,.0f} lb allowable on X1); a second is made on the other face.
@@ -282,7 +282,7 @@ X1 and X2 put the nut and the screw tail below the base plate instead, in a hole
 
 X2 uses a {frac(p2)} in packer in step 1. Rules for every step:
 
-1. Dig or bar the hole first, then bed the pad level over it. Grain of the pad across the beam.
+1. Make the hole first, then bed the pad level over it. Under a beam with a 5 in gap there is no room to dig straight down: the coring press (`docs/coring_press.md`) cuts X1's hole using the beam as its reaction. Grain of the pad across the beam.
 2. Put the packer between the head plate and the beam, not under the jack.
 3. Build a crib beside the jack before lifting and follow the beam up with shims, never more than 1/2 in behind.
 4. Lift one pier at most 1/4 in ahead of its neighbours unless the neighbours are free to follow (`docs/mcilhenny.md`).

@@ -6,7 +6,7 @@ Portfolio pages with drawings, cut lists and build steps: [X1](portfolio/X1.md),
 ## Summary
 
 - **X1 stands 2 in above its pad and lifts 3-1/2 in.** Its coupling nut is welded through the base plate and hangs below it, so only the base plate, a wrench nut and a loose head plate are above the pad. X2 is the same layout with the 1-1/2 in Acme screw: 3 in and 3-1/2 in.
-- **Both need a hole in the ground.** The nut and the screw tail pass through the pad: about 2 in across and 5 in deep for X1, 3-1/8 in and 5 in for X2. Without the hole the travel is under 1 in.
+- **Both need a hole in the ground.** The nut and the screw tail pass through the pad: about 2 in across and 5 in deep for X1, 3-1/8 in and 5 in for X2. Without the hole the travel is under 1 in. `docs/coring_press.md` describes a tool that cuts it under a low beam.
 - **From a 5 in gap, one stroke of X1 reaches 8.50 in** (pad, jack, a 1-1/2 in packer, full travel). A short bottle jack on a pad needs 7.5 to 9.0 in, so it fits next; a C1 with its shortest pipe needs 10.4 in.
 - **X1 meets all three McIlhenny pier demands:** 7,109 lb braced, 4,830 lb free-standing at 2 degrees, screw turned under 6,230 lb. X2: 14,415 / 9,090 / 9,395 lb.
 - **The welds round the recessed nut carry the whole load.** One fillet is counted (13,260 lb allowable on X1); a second is made on the other face.
@@ -49,7 +49,7 @@ X1 and X2 put the nut and the screw tail below the base plate instead, in a hole
 
 X2 uses a 1/2 in packer in step 1. Rules for every step:
 
-1. Dig or bar the hole first, then bed the pad level over it. Grain of the pad across the beam.
+1. Make the hole first, then bed the pad level over it. Under a beam with a 5 in gap there is no room to dig straight down: the coring press (`docs/coring_press.md`) cuts X1's hole using the beam as its reaction. Grain of the pad across the beam.
 2. Put the packer between the head plate and the beam, not under the jack.
 3. Build a crib beside the jack before lifting and follow the beam up with shims, never more than 1/2 in behind.
 4. Lift one pier at most 1/4 in ahead of its neighbours unless the neighbours are free to follow (`docs/mcilhenny.md`).
