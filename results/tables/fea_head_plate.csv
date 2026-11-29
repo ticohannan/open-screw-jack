@@ -1,5 +1,5 @@
 variant,head,patch_in,plate_h_in,nodes,under_keepout_psi_per_kip,top_keepout_psi_per_kip,max_mpa_per_kip,p995_all_psi_per_kip,first_yield_lb,strip_psi_per_kip,strip_first_yield_lb
-C1,"4 x 6 x 0.375, welded",3.50 x 4.08,0.125,66099,3556,3726,25.69,3525,9660.0,3411,10550.0
+C1,"4 x 6 x 0.375, welded",3.50 x 4.08,0.125,66097,3556,3726,25.69,3525,9660.0,3411,10550.0
 C1,"4 x 6 x 0.375, welded",3.50 x 4.08,0.15,40038,3677,3689,25.44,3578,9760.0,3411,10550.0
 C1A,"4 x 6 x 0.375, welded",3.50 x 4.28,0.15,45045,3425,3486,24.03,3374,10330.0,3348,10750.0
 S1,"4 x 8 x 0.75, welded",3.50 x 7.75,0.15,90137,2225,1704,15.34,1661,16180.0,1848,19480.0
