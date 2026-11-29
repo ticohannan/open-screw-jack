@@ -1,2 +1,4 @@
 variant,plate_h_in,nodes,load_lb,finished,under_max_keepout_psi_per_kip,under_max_keepout_mpa_per_kip,p995_all_psi_per_kip,first_yield_lb
+C1,0.09,100436,5000.0,True,2307,15.9,2792,15610.0
+C1,0.14,44521,5000.0,True,2247,15.49,2778,16020.0
 C1,0.2,29176,5000.0,True,2123,14.64,2792,16960.0
