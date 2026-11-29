@@ -1,0 +1,160 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.2500000E+00
+
+     66630  0.000000E+00  0.000000E+00 -4.622466E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.2500000E+00
+
+     66630 -3.467755E-02  1.103623E-01 -2.250001E+03
+
+                                INCREMENT     2
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.5000000E+00
+
+     66630  0.000000E+00  0.000000E+00 -9.415049E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.5000000E+00
+
+     66630 -6.785824E-02  2.186404E-01 -4.500000E+03
+
+                                INCREMENT     3
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.8750000E+00
+
+     66630  0.000000E+00  0.000000E+00 -1.630597E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.8750000E+00
+
+     66630 -1.192141E-01  3.800182E-01 -7.875000E+03
+
+                                INCREMENT     4
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1000000E+01
+
+     66630  0.000000E+00  0.000000E+00 -1.841519E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1000000E+01
+
+     66630 -1.384602E-01  4.334879E-01 -9.000000E+03
+
+                        S T E P       2
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1005000E+01
+
+     66630  1.791160E-02  0.000000E+00 -1.844038E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1005000E+01
+
+     66630  6.579313E+02  4.814368E-01 -9.000000E+03
+
+                                INCREMENT     2
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1010000E+01
+
+     66630  3.582320E-02  0.000000E+00 -1.850663E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1010000E+01
+
+     66630  1.159187E+03  5.543818E-01 -9.000000E+03
+
+                                INCREMENT     3
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1017500E+01
+
+     66630  6.269060E-02  0.000000E+00 -1.805839E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1017500E+01
+
+     66630  1.523158E+03  4.357768E-01 -9.000000E+03
+
+                                INCREMENT     4
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1028750E+01
+
+     66630  1.029917E-01  0.000000E+00 -1.736872E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1028750E+01
+
+     66630  1.750196E+03  5.238184E-02 -9.000000E+03
+
+                                INCREMENT     5
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1043750E+01
+
+     66630  1.567265E-01  0.000000E+00 -1.730590E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1043750E+01
+
+     66630  1.882555E+03 -2.324517E-01 -9.000000E+03
+
+                                INCREMENT     6
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1058750E+01
+
+     66630  2.104613E-01  0.000000E+00 -1.776660E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1058750E+01
+
+     66630  1.928608E+03 -5.332729E-01 -9.000000E+03
+
+                                INCREMENT     7
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1073750E+01
+
+     66630  2.641961E-01  0.000000E+00 -1.859599E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1073750E+01
+
+     66630  1.925202E+03 -7.431556E-01 -9.000000E+03
+
+                                INCREMENT     8
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1088750E+01
+
+     66630  3.179309E-01  0.000000E+00 -1.975375E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1088750E+01
+
+     66630  1.898123E+03 -9.451617E-01 -9.000000E+03
+
+                                INCREMENT     9
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1103750E+01
+
+     66630  3.716657E-01  0.000000E+00 -2.115622E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1103750E+01
+
+     66630  1.858201E+03 -1.476258E+00 -9.000001E+03
+
+                                INCREMENT    10
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1118750E+01
+
+     66630  4.254005E-01  0.000000E+00 -2.276676E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1118750E+01
+
+     66630  1.814104E+03 -2.835749E-01 -9.000000E+03
