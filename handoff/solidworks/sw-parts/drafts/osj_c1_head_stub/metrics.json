@@ -1,0 +1,42 @@
+{
+ "volume_mm3": 171415.896,
+ "area_mm2": 39271.8999,
+ "bbox_mm": [
+  -50.8,
+  -76.2,
+  0.0,
+  50.8,
+  76.2,
+  60.825
+ ],
+ "size_mm": [
+  101.6,
+  152.4,
+  60.825
+ ],
+ "faces": 14,
+ "edges": 29,
+ "valid": true,
+ "steps": [
+  {
+   "id": "stub",
+   "op": "extrude",
+   "volume_mm3": 18451.5344
+  },
+  {
+   "id": "weld",
+   "op": "revolve",
+   "volume_mm3": 19330.6337
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "volume_mm3": 166814.2097
+  },
+  {
+   "id": "pad",
+   "op": "extrude",
+   "volume_mm3": 171415.896
+  }
+ ]
+}

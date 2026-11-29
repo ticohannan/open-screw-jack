@@ -1,0 +1,115 @@
+{
+ "name": "osj_c1_head_plate",
+ "brief": {
+  "purpose": "explore",
+  "question": "Reproduction of open-screw-jack case F12 for design C1: bending stress in the head plate where it sits on the end of the screw.",
+  "requested_by": "ticohannan",
+  "request": "requests/osj_c1_head_plate.md"
+ },
+ "part": {
+  "spec": "../../specs/osj_c1_head_stub.json"
+ },
+ "material": {
+  "custom": {
+   "e_mpa": 199948,
+   "nu": 0.3,
+   "rho_kg_m3": 7850,
+   "yield_mpa": 248.2,
+   "plastic_point": [
+    0.2,
+    399.9
+   ],
+   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi); plastic_point: bilinear hardening to 58 ksi (A36 minimum tensile) at 20 % strain, as osj/fea.py STEEL_PL"
+  },
+  "allowables": {
+   "yield_mpa": 248.2,
+   "source": "ASTM A36 minimum yield, as used in open-screw-jack"
+  }
+ },
+ "regions": {
+  "bottom": {
+   "normal": "-z",
+   "at": "zmin"
+  },
+  "pad_top": {
+   "feature": "pad",
+   "normal": "+z",
+   "at": "zmax"
+  },
+  "head_under": {
+   "feature": "head",
+   "normal": "-z"
+  }
+ },
+ "load_cases": {
+  "bearing": {
+   "fixtures": [
+    {
+     "type": "fixed",
+     "on": "bottom",
+     "note": "lower end of the screw stub fixed"
+    }
+   ],
+   "loads": [
+    {
+     "type": "force",
+     "on": "pad_top",
+     "n": 4448.2,
+     "dir": [
+      0,
+      0,
+      -1
+     ],
+     "note": "1,000 lbf spread over the 0.5 mm bearing pad"
+    }
+   ]
+  }
+ },
+ "mesh": {
+  "start_mm": 4.0,
+  "refine_ratio": 1.5,
+  "levels": 3
+ },
+ "probes": {
+  "under": {
+   "region": "head_under",
+   "stat": "max",
+   "keep_out_mm": 3
+  },
+  "top": {
+   "region": "pad_top",
+   "stat": "max",
+   "keep_out_mm": 3
+  }
+ },
+ "studies": [
+  {
+   "id": "static",
+   "type": "static",
+   "load_case": "bearing"
+  }
+ ],
+ "criteria": [],
+ "_benchmark": {
+  "phase": "P1/P2",
+  "source": "ticohannan/open-screw-jack",
+  "expected": [
+   {
+    "study": "static",
+    "quantity": "von_mises_mpa",
+    "at": "under",
+    "value": 25.35,
+    "tol_pct": 15,
+    "closed_form": "CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the plate's underside, nodes within 3 mm of the face's edges left out (results/tables/fea_head_plate.csv, case f12, plate mesh 0.15 in). Hand strip value for scale: 23.5 MPa (an average across the plate's width)"
+   },
+   {
+    "study": "static",
+    "quantity": "von_mises_mpa",
+    "at": "top",
+    "value": 25.43,
+    "tol_pct": 15,
+    "closed_form": "CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the pad's top, nodes within 3 mm of the face's edges left out (results/tables/fea_head_plate.csv, case f12, plate mesh 0.15 in). Hand strip value for scale: 23.5 MPa (an average across the plate's width)"
+   }
+  ]
+ }
+}

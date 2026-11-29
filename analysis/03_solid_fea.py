@@ -225,7 +225,7 @@ if want("f4"):
 # %%
 if want("f5"):
     rows = []
-    F5_ALL = ["D1-B", "D1-D", "D3-B", "M1-F", "C1", "C1A", "S1"]
+    F5_ALL = ["D1-B", "D1-D", "D3-B", "M1-F", "C1", "C1A", "S1", "J1"]      # J1-C has the C1 stack: same model, same result
     F5_KEYS = [k for k in os.environ.get("OSJ_F5_KEYS", ",".join(F5_ALL)).split(",") if k]     # e.g. OSJ_F5_KEYS=C1A reruns one design and keeps the other rows
     for key in F5_KEYS:
         j = dz.BY_KEY[key]; hole = j.screw.D + j.hole_clear
@@ -417,6 +417,56 @@ if want("f6c"):
     for c in [c for c in f6c.columns if c.endswith("_psi")]:
         f6c[c.replace("_psi", "_mpa")] = (f6c[c] * 0.00689476).round(2)
     print(merge_rows("fea_recess_base_keepout.csv", f6c, ["variant", "mesh_factor"]).to_string(index=False))
+
+# %% [markdown]
+# ## f12 - bending of the head plate on the end of the screw
+# The head plate sits on the screw's end and the beam presses on it over the bearing patch of the layout (beam width
+# by the bearing length). Model: a stub of the screw at its root diameter, fixed 2 diameters below the plate; the
+# plate; for welded heads the fillet weld as a cone of the weld's leg; the load as a uniform pressure on a 0.5 mm
+# pad the size of the bearing patch. Elastic, 1,000 lb. Stress is read on the plate's underside and on the pad's
+# top, each with nodes within 3 mm of the face's edges left out (the junction with the screw or weld is a sharp
+# corner). First yield = 36 ksi over the larger of the two, per lb. The strip figure beside it is a hand value: the
+# pressure beyond the screw's edge, bending the full plate width as a cantilever (an average across the width, so
+# it is higher than the solid model's first yield).
+# Designs from OSJ_F12_KEYS; plate mesh sizes from OSJ_F12_H (in) or OSJ_F12_DIV (elements through the thickness). Writes results/tables/fea_head_plate.csv.
+
+# %%
+if want("f12"):
+    rows = []; KO = 3.0 / 25.4; PAD = 0.5 / 25.4
+    site = dz.Site()
+    for key in os.environ.get("OSJ_F12_KEYS", "C1,C1A,S1,X1,X2,TS").split(","):
+        j = dz.BY_KEY[key]; kind, hw, ht = j.top; hl = j.head_len or hw
+        hb = [it for it in dz.layout(j, site, "mean") if it["name"] == "head/beam"][0]
+        pw, pd_ = min(hb["w"], hw - 0.04), min(hb["d"], hl - 0.04)
+        rs = j.screw.d_minor / 2; leg = j.weld[0] if kind == "plate" else 0.0; Ls = 2 * j.screw.D
+        hs = ([round(ht / float(x), 4) for x in os.environ["OSJ_F12_DIV"].split(",")] if os.environ.get("OSJ_F12_DIV")
+              else [float(x) for x in os.environ.get("OSJ_F12_H", "0.15").split(",")])
+        for h in hs:
+            tag = f"f12_head_{key}_{int(round(h * 1000))}"
+            s = fea.Solid(tag, FEA / tag)
+            s.cyl(-Ls, Ls, rs, "STEEL", h)
+            if leg:
+                s.vols.append((s.occ.addCone(0, 0, -leg, 0, 0, leg, rs, rs + leg), "STEEL", h / 2))
+            s.vols.append((s.occ.addBox(-hw / 2, -hl / 2, 0, hw, hl, ht), "STEEL", h))
+            s.vols.append((s.occ.addBox(-pw / 2, -pd_ / 2, ht, pw, pd_, PAD), "STEEL", h))
+            nn, ne = s.mesh(hmax=2 * h)
+            down, area = s.traction(lambda x, y, z: abs(z - ht - PAD) < 1e-6, (0, 0, -1000.0))
+            job = s.write([fea.STEEL_EL], lambda x, y, z: abs(z + Ls) < 1e-6, [dict(kind="static", loads=down, iterative=nn > 150000)])
+            assert s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000"))) == 0
+            vm = s.mises(s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6))
+            x, y, z = s.xyz[:len(vm)].T; r = np.hypot(x, y)
+            under = (np.abs(z) < 1e-6) & (r > rs + leg + KO) & (np.abs(x) < hw / 2 - KO) & (np.abs(y) < hl / 2 - KO)
+            top = (np.abs(z - ht - PAD) < 1e-6) & (np.abs(x) < pw / 2 - KO) & (np.abs(y) < pd_ / 2 - KO)
+            su, st_ = float(np.nanmax(vm[under])), float(np.nanmax(vm[top])); sm = max(su, st_)
+            arm = pd_ / 2 - rs                                           # strip: pressure beyond the screw's edge on the full width
+            strip = 6 * (1000.0 / (pw * pd_)) * pw * arm**2 / 2 / (hw * ht**2)
+            rows.append(dict(variant=key, head=f"{hw:g} x {hl:g} x {ht:g}, {'welded' if leg else 'loose'}", patch_in=f"{pw:.2f} x {pd_:.2f}", plate_h_in=h, nodes=nn,
+                             under_keepout_psi_per_kip=round(su), top_keepout_psi_per_kip=round(st_), max_mpa_per_kip=round(sm * 0.00689476, 2),
+                             p995_all_psi_per_kip=round(float(np.nanpercentile(vm[(z >= -1e-6)], 99.5))),
+                             first_yield_lb=round(36e3 / sm * 1000, -1), strip_psi_per_kip=round(strip), strip_first_yield_lb=round(36e3 / strip * 1000, -1)))
+            print(rows[-1], flush=True)
+            merge_rows("fea_head_plate.csv", pd.DataFrame(rows[-1:]), ["variant", "plate_h_in"])        # saved after every run
+    print(pd.read_csv(TAB / "fea_head_plate.csv").to_string(index=False))
 
 # %% [markdown]
 # ## f2e - C1 cap plate collapse with the nut loose (load on a thin seat)

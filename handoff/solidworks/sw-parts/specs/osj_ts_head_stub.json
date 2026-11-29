@@ -1,0 +1,98 @@
+{
+ "name": "osj_ts_head_stub",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "rod_d": 25.375,
+  "stub_len": 63.5,
+  "head_w": 101.6,
+  "head_l": 203.2,
+  "head_t": 12.7,
+  "pad_w": 88.9,
+  "pad_l": 136.34,
+  "pad_h": 0.5,
+  "weld_leg": 4.762
+ },
+ "features": [
+  {
+   "id": "stub",
+   "op": "extrude",
+   "profile": {
+    "circle": {
+     "d": "rod_d"
+    }
+   },
+   "depth": "stub_len"
+  },
+  {
+   "id": "weld",
+   "op": "revolve",
+   "axis": "z",
+   "profile": {
+    "turned": [
+     {
+      "z": "stub_len - weld_leg",
+      "d": 0
+     },
+     {
+      "z": "stub_len - weld_leg",
+      "d": "rod_d"
+     },
+     {
+      "z": "stub_len",
+      "d": "rod_d + 2*weld_leg"
+     },
+     {
+      "z": "stub_len",
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "plane": {
+    "z": "stub_len"
+   },
+   "profile": {
+    "rect": {
+     "w": "head_w",
+     "h": "head_l"
+    }
+   },
+   "depth": "head_t"
+  },
+  {
+   "id": "pad",
+   "op": "extrude",
+   "plane": {
+    "z": "stub_len + head_t"
+   },
+   "profile": {
+    "rect": {
+     "w": "pad_w",
+     "h": "pad_l"
+    }
+   },
+   "depth": "pad_h"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

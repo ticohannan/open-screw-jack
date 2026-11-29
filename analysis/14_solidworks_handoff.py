@@ -465,6 +465,42 @@ for k in [x for x in ("C1", "C1A", "S1") if x in col.index]:
                                    f"Squash load of the pipe under the plate, for scale: {j.body.Fy * j.body.A:,.0f} lbf")}], 4)
     dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
+# F12: head plate on the end of the screw
+hp = pd.read_csv(TAB / "fea_head_plate.csv") if (TAB / "fea_head_plate.csv").exists() else pd.DataFrame()
+if len(hp):
+    hp = hp.sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")          # finest mesh
+site_ = dz.Site()
+for k in hp.index:
+    j = dz.BY_KEY[k]; n = nm(k); kind, hw, ht = j.top; hl = j.head_len or hw
+    hb = [it for it in dz.layout(j, site_, "mean") if it["name"] == "head/beam"][0]
+    pw, pdd = min(hb["w"], hw - 0.04), min(hb["d"], hl - 0.04)
+    leg = j.weld[0] if kind == "plate" else 0.0
+    prm = {"rod_d": mm(j.screw.d_minor), "stub_len": mm(2 * j.screw.D), "head_w": mm(hw), "head_l": mm(hl), "head_t": mm(ht),
+           "pad_w": mm(pw), "pad_l": mm(pdd), "pad_h": PAD_H}
+    feats = [{"id": "stub", "op": "extrude", "profile": {"circle": {"d": "rod_d"}}, "depth": "stub_len"}]
+    if leg:
+        prm["weld_leg"] = mm(leg)
+        feats.append({"id": "weld", "op": "revolve", "axis": "z", "profile": {"turned": [
+            {"z": "stub_len - weld_leg", "d": 0}, {"z": "stub_len - weld_leg", "d": "rod_d"},
+            {"z": "stub_len", "d": "rod_d + 2*weld_leg"}, {"z": "stub_len", "d": 0}]}})
+    feats += [{"id": "head", "op": "extrude", "plane": {"z": "stub_len"}, "profile": {"rect": {"w": "head_w", "h": "head_l"}}, "depth": "head_t"},
+              {"id": "pad", "op": "extrude", "plane": {"z": "stub_len + head_t"}, "profile": {"rect": {"w": "pad_w", "h": "pad_l"}}, "depth": "pad_h"}]
+    dump(WS / "specs" / f"{n}_head_stub.json", spec(f"{n}_head_stub", prm, feats, "ASTM A36 Steel"))
+    st = study(f"{n}_head_plate", f"{n}_head_stub",
+               f"Reproduction of open-screw-jack case F12 for design {k}: bending stress in the head plate where it sits on the end of the screw.",
+               {"bearing": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "lower end of the screw stub fixed"}],
+                            "loads": [{"type": "force", "on": "pad_top", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf spread over the 0.5 mm bearing pad"}]}},
+               [{"id": "static", "type": "static", "load_case": "bearing"}],
+               {"bottom": {"normal": "-z", "at": "zmin"}, "pad_top": {"feature": "pad", "normal": "+z", "at": "zmax"}, "head_under": {"feature": "head", "normal": "-z"}},
+               {"under": {"region": "head_under", "stat": "max", "keep_out_mm": 3}, "top": {"region": "pad_top", "stat": "max", "keep_out_mm": 3}},
+               [{"study": "static", "quantity": "von_mises_mpa", "at": w, "value": round(float(hp.loc[k, c]) * PSI, 2), "tol_pct": 15,
+                 "closed_form": f"CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the {d}, nodes within 3 mm of the face's edges left out "
+                                f"(results/tables/fea_head_plate.csv, case f12, plate mesh {hp.loc[k, 'plate_h_in']:g} in). "
+                                f"Hand strip value for scale: {float(hp.loc[k, 'strip_psi_per_kip']) * PSI:.1f} MPa (an average across the plate's width)"}
+                for w, c, d in (("under", "under_keepout_psi_per_kip", "plate's underside"), ("top", "top_keepout_psi_per_kip", "pad's top"))],
+               min(5.0, round(ht * 25.4 / 2.4, 1)))
+    dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+
 # F6: base plate round a recessed nut
 rec = pd.read_csv(TAB / "fea_recess_base.csv").set_index("variant") if (TAB / "fea_recess_base.csv").exists() else pd.DataFrame()
 rko_all = pd.read_csv(TAB / "fea_recess_base_keepout.csv").set_index("variant")           # case f6c, two meshes per design

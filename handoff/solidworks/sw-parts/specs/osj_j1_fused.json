@@ -1,0 +1,139 @@
+{
+ "name": "osj_j1_fused",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "base_w": 101.6,
+  "base_t": 6.35,
+  "pipe_od": 42.164,
+  "pipe_id": 35.052,
+  "pipe_len": 304.8,
+  "cap_w": 76.2,
+  "cap_t": 6.35,
+  "nut_d": 25.4,
+  "nut_h": 57.15,
+  "root_d": 15.934,
+  "screw_h": 133.35,
+  "head_w": 101.6,
+  "head_t": 6.35,
+  "dip": 25.4
+ },
+ "features": [
+  {
+   "id": "base",
+   "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "base_w",
+     "h": "base_w"
+    }
+   },
+   "depth": "base_t"
+  },
+  {
+   "id": "pipe",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "pipe_od"
+     }
+    },
+    {
+     "circle": {
+      "d": "pipe_id"
+     }
+    }
+   ],
+   "depth": "pipe_len"
+  },
+  {
+   "id": "cap",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + pipe_len"
+   },
+   "profile": {
+    "rect": {
+     "w": "cap_w",
+     "h": "cap_w"
+    }
+   },
+   "depth": "cap_t"
+  },
+  {
+   "id": "nut",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + pipe_len + cap_t"
+   },
+   "profile": {
+    "circle": {
+     "d": "nut_d"
+    }
+   },
+   "depth": "nut_h"
+  },
+  {
+   "id": "screw",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + pipe_len + cap_t + nut_h"
+   },
+   "profile": {
+    "circle": {
+     "d": "root_d"
+    }
+   },
+   "depth": "screw_h - nut_h"
+  },
+  {
+   "id": "stub",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + pipe_len"
+   },
+   "dir": "-z",
+   "profile": {
+    "circle": {
+     "d": "root_d"
+    }
+   },
+   "depth": "dip"
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "plane": {
+    "z": "base_t + pipe_len + cap_t + screw_h"
+   },
+   "profile": {
+    "rect": {
+     "w": "head_w",
+     "h": "head_w"
+    }
+   },
+   "depth": "head_t"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

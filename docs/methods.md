@@ -338,3 +338,26 @@ and a hand check before that figure is confirmed. S1's head plate is 3/4 in thic
 
 X2 base-plate collapse, CalculiX: unchanged (37,870 lb). The second analysis in `solidworks/comparison/` now has
 one finer mesh.
+
+## Addendum 2026-11-29 (3): head-plate bending (case f12), J1 buckling
+
+Case f12 (see its header in `analysis/03_solid_fea.py`): the head plate on a stub of the screw, the beam's pressure
+on the bearing patch, elastic. First coarse run, plate mesh 0.15 in (`results/tables/fea_head_plate.csv`):
+
+| design | head plate | first yield of the head plate | strip hand value | allowable now |
+|---|---|---|---|---|
+| C1 | 4 x 6 x 3/8, welded | 9,760 lb | 10,550 lb | 8,800 lb |
+| C1A | 4 x 6 x 3/8, welded | 10,330 lb | 10,750 lb | 9,200 lb |
+| S1 | 4 x 8 x 3/4, welded | 16,180 lb | 19,480 lb | 15,330 lb |
+| X1 | 4 x 6 x 3/8, loose | 6,630 lb | 9,180 lb | 7,110 lb |
+| X2 | 4 x 8 x 3/4, loose | 12,960 lb | 18,790 lb | 14,410 lb |
+| TS | 4 x 8 x 1/2, welded | 12,250 lb | 13,500 lb | |
+
+The first-yield column has no safety factor; the allowables do. For X1 and X2 the head plate yields below the
+present allowable, and for the others it is within 10 % above it, so the head plate will govern or nearly govern
+once it is in the checks. Nothing is changed in `osj/designs.py` until the finer meshes and the second analysis are
+in. The X heads are modelled as a plate resting on the screw's end with no weld; their swivel detail is not
+modelled. Lag holes in the plates are not modelled.
+
+J1 whole-jack buckling (case f5, bonded): 25.3 kip, stepped beam 27.5 kip. J1-C has the C1 stack and the same
+result as C1.

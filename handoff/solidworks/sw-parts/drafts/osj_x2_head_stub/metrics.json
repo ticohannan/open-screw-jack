@@ -1,0 +1,37 @@
+{
+ "volume_mm3": 457505.1097,
+ "area_mm2": 60466.374,
+ "bbox_mm": [
+  -50.8,
+  -101.6,
+  0.0,
+  50.8,
+  101.6,
+  95.75
+ ],
+ "size_mm": [
+  101.6,
+  203.2,
+  95.75
+ ],
+ "faces": 13,
+ "edges": 27,
+ "valid": true,
+ "steps": [
+  {
+   "id": "stub",
+   "op": "extrude",
+   "volume_mm3": 55228.4949
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "volume_mm3": 448518.0309
+  },
+  {
+   "id": "pad",
+   "op": "extrude",
+   "volume_mm3": 457505.1097
+  }
+ ]
+}

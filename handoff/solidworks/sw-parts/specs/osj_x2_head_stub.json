@@ -1,0 +1,72 @@
+{
+ "name": "osj_x2_head_stub",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "rod_d": 30.378,
+  "stub_len": 76.2,
+  "head_w": 101.6,
+  "head_l": 203.2,
+  "head_t": 19.05,
+  "pad_w": 88.9,
+  "pad_l": 202.184,
+  "pad_h": 0.5
+ },
+ "features": [
+  {
+   "id": "stub",
+   "op": "extrude",
+   "profile": {
+    "circle": {
+     "d": "rod_d"
+    }
+   },
+   "depth": "stub_len"
+  },
+  {
+   "id": "head",
+   "op": "extrude",
+   "plane": {
+    "z": "stub_len"
+   },
+   "profile": {
+    "rect": {
+     "w": "head_w",
+     "h": "head_l"
+    }
+   },
+   "depth": "head_t"
+  },
+  {
+   "id": "pad",
+   "op": "extrude",
+   "plane": {
+    "z": "stub_len + head_t"
+   },
+   "profile": {
+    "rect": {
+     "w": "pad_w",
+     "h": "pad_l"
+    }
+   },
+   "depth": "pad_h"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}
