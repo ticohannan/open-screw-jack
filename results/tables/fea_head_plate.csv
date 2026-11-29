@@ -36,6 +36,7 @@ X1,4 x 6 x 0.5,top of the 1.5 in nut,3.50 x 5.57,0.0833,216614,2224,2443,16.84,2
 X1,4 x 6 x 0.5,top of the 1.5 in nut,3.50 x 5.57,0.1111,101141,2217,2434,16.78,2302,14790.0,2229,16150.0
 X1,4 x 6 x 0.5,top of the 1.5 in nut,3.50 x 5.57,0.125,72911,2420,2432,16.77,2302,14810.0,2229,16150.0
 X1,4 x 6 x 0.5,top of the 1.5 in nut,3.50 x 5.57,0.1667,38228,2323,2410,16.62,2343,14940.0,2229,16150.0
+X1,4 x 6 x 0.5,"top of the 1.5 in nut, plate with its screw hole",3.50 x 5.57,0.1111,98863,2317,2896,19.97,2936,12430.0,2229,16150.0
 X1,4 x 6 x 0.5,"top of the 1.5 in nut, plate with its screw hole",3.50 x 5.57,0.125,71206,2614,2876,19.83,2957,12520.0,2229,16150.0
 X1,4 x 6 x 0.5,"top of the 1.5 in nut, plate with its screw hole",3.50 x 5.57,0.1667,38124,2430,2850,19.65,3062,12630.0,2229,16150.0
 X2,4 x 8 x 0.75,one edge of the 2.375 in nut,3.50 x 7.96,0.125,113151,2116,2288,15.77,2065,15740.0,2489,14460.0
@@ -59,3 +60,6 @@ X2,4 x 8 x 0.75,"top of the 2.375 in nut, plate with its screw hole",3.50 x 7.96
 X2,4 x 8 x 0.75,"top of the 2.375 in nut, plate with its screw hole",3.50 x 7.96,0.1667,68990,1519,1462,10.48,1580,23690.0,1306,27560.0
 X2,4 x 8 x 0.75,"top of the 2.375 in nut, plate with its screw hole",3.50 x 7.96,0.1875,51062,1550,1447,10.69,1585,23230.0,1306,27560.0
 X2,4 x 8 x 0.75,"top of the 2.375 in nut, plate with its screw hole",3.50 x 7.96,0.25,25493,1599,1455,11.03,1628,22510.0,1306,27560.0
+X2,4 x 8 x 1,"one edge of the 2.375 in nut, plate with its screw hole",3.50 x 7.96,0.1667,63284,1871,1668,12.9,1644,19240.0,1400,25710.0
+X2,4 x 8 x 1,"one edge of the 2.375 in nut, plate with its screw hole",3.50 x 7.96,0.2222,32810,1998,1665,13.77,1744,18020.0,1400,25710.0
+X2,4 x 8 x 1,"one edge of the 2.375 in nut, plate with its screw hole",3.50 x 7.96,0.3333,12749,1893,1664,13.05,1738,19020.0,1400,25710.0
