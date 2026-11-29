@@ -6,13 +6,13 @@ Source: Mother Earth News. Calculated, not tested. Units: inches and pounds.
 
 | | |
 |---|---|
-| Allowable, plumb with the house braced | **5,663 lb** (top: bearing on wood) |
+| Allowable, plumb with the house braced | **5,112 lb** (head plate: first yield in bending) |
 | Free-standing at 1, 2, 3, 5 degrees of lean | 3,020 / **2,680** / 2,330 / 1,580 lb |
 | Screw may be turned under | 1,982 lb |
 | Height at full extension | 17.6 in |
 | Weight | 7 lb |
 | Material cost each, batch of 4 / 10 / 16 | $44 / $26 / $27 (with surplus steel $23 / $18 / $17) |
-| Ranking among the short jacks | 10 of 18: safety 8.6, usability 6.6, cost 8.6 |
+| Ranking among the short jacks | 10 of 18: safety 8.2, usability 6.6, cost 8.6 |
 
 ## Where it is safe
 
@@ -97,6 +97,7 @@ Total $257 for 10, or $26 each; 48 % of that is estimated prices. Sources: [`doc
 | failure mode | expected onset, lb | safety factor | allowable, lb |
 |---|---|---|---|
 | threads: turning under load | 1,982 | 1 | 1,982 |
+| head plate: first yield in bending | 5,112 | 1 | 5,112 |
 | top: bearing on wood | 8,401 | - | 5,663 |
 | base: bearing on wood block | 8,492 | - | 5,721 |
 | cap plate: bending under the nut | 10,887 | 1.67 | 6,519 |
@@ -108,7 +109,7 @@ Total $257 for 10, or $26 each; 48 % of that is estimated prices. Sources: [`doc
 | nut seat: bearing on cap plate | 57,057 | 2 | 28,528 |
 | threads: stripping | 64,177 | 2 | 32,088 |
 
-**Reading.** Top: bearing on wood sets the allowable at 5,663 lb; the next limit is base: bearing on wood block at 5,721 lb. Wood crushing is a slow, visible failure: the plate sinks into the beam before anything breaks.
+**Reading.** Head plate: first yield in bending sets the allowable at 5,112 lb; the next limit is top: bearing on wood at 5,663 lb. This is a steel limit: it gives less warning than wood crushing.
 
 ### 2. Lean and racking (OpenSeesPy stack model, checked against a closed-form rocking estimate)
 
@@ -127,7 +128,7 @@ Free-standing allowable (tip-over load / 2.5, capped by the plumb allowable), lb
 |---|---|---|---|---|---|---|---|
 | 3,190 | 3,020 | 2,680 | 2,330 | 1,980 | 1,580 | 0 | 0 |
 
-**Reading.** Under 3,000 lb it tips at 5.5 degrees of lean if nothing else holds the house. The screw yields in bending well before that, so a racked jack should be re-plumbed, not forced. At 2 degrees it is allowed 2,680 lb standing alone, against 5,663 lb braced.
+**Reading.** Under 3,000 lb it tips at 5.5 degrees of lean if nothing else holds the house. The screw yields in bending well before that, so a racked jack should be re-plumbed, not forced. At 2 degrees it is allowed 2,680 lb standing alone, against 5,112 lb braced.
 
 Sideways force the leaning jack returns to the house (positive) or needs from it (negative), % of the vertical load:
 
@@ -140,10 +141,10 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 | against | allowable, lb | governed by |
 |---|---|---|
-| 4x beam (3.5 in wide) | 5,663 | top: bearing on wood |
+| 4x beam (3.5 in wide) | 5,112 | head plate: first yield in bending |
 | 2x joist or rafter on edge (1.5 in wide) | 2,847 | top: bearing on wood |
-| doubled 2x on edge (3 in wide) | 5,663 | top: bearing on wood |
-| 2x4 wall plate, flat (3.5 in wide) | 5,663 | top: bearing on wood |
+| doubled 2x on edge (3 in wide) | 5,112 | head plate: first yield in bending |
+| 2x4 wall plate, flat (3.5 in wide) | 5,112 | head plate: first yield in bending |
 
 **Reading.** Against a single 2x on edge the allowable is 2,847 lb, not enough for a 3,040 lb pier. For joists use a joist jack (J1), the 8 in saddle head (6,780 lb on a single 2x) or a 4x6 spreader on edge under two or three joists (`docs/mcilhenny.md`).
 
@@ -171,7 +172,7 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ## Against the McIlhenny house demands
 
-- Braced allowable 5,663 lb against 6,080 lb (a pier with both neighbours unloaded): short of it.
+- Braced allowable 5,112 lb against 6,080 lb (a pier with both neighbours unloaded): short of it.
 - Free-standing allowable at 2 degrees 2,680 lb against 3,040 lb (one pier while lifting): short of it.
 - Turning limit 1,982 lb against 4,560 lb (leading the lift): short of it; lift with a bottle jack and use this jack to hold.
 

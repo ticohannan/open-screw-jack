@@ -104,6 +104,7 @@ Total $559 for 10, or $56 each; 13 % of that is estimated prices. Sources: [`doc
 |---|---|---|---|
 | threads: turning under load | 6,548 | 1 | 6,548 |
 | top: bearing on wood | 14,120 | - | 9,197 |
+| head plate: first yield in bending | 9,349 | 1 | 9,349 |
 | base: bearing on wood block | 15,097 | - | 9,888 |
 | screw: yield/buckling | 25,478 | 1.67 | 15,257 |
 | weld: pipe to plates | 34,120 | 2 | 17,060 |
@@ -112,7 +113,7 @@ Total $559 for 10, or $56 each; 13 % of that is estimated prices. Sources: [`doc
 | nut seat: bearing on cap plate | 115,903 | 2 | 57,951 |
 | threads: stripping | 180,513 | 2 | 90,257 |
 
-**Reading.** Top: bearing on wood sets the allowable at 9,197 lb; the next limit is base: bearing on wood block at 9,888 lb. Wood crushing is a slow, visible failure: the plate sinks into the beam before anything breaks.
+**Reading.** Top: bearing on wood sets the allowable at 9,197 lb; the next limit is head plate: first yield in bending at 9,349 lb. Wood crushing is a slow, visible failure: the plate sinks into the beam before anything breaks.
 
 ### 2. Lean and racking (OpenSeesPy stack model, checked against a closed-form rocking estimate)
 

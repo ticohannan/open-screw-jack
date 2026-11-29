@@ -43,6 +43,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | screw: yield/buckling (K=2.0) | 18,125 | 1.67 | 10,853 | root dia 0.847 in, free length 4.88 in |
 | body pipe: column, sway mode (K=2.1 on full height) | 18,379 | 1.67 | 11,005 | 2" Sch 40, KL = 89 in |
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 29,245 | 2 | 14,623 | 0.154 in effective leg, E6011 |
+| head plate: first yield in bending | 16,790 | 1 | 16,790 | welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 1.58 in |
 | body pipe: column, top held (K=1.0) | 30,341 | 1.67 | 18,168 | KL = 42 in |
 | cap plate: bending under the nut (yield line, simply supported edge) | 43,549 | 1.67 | 26,077 | t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 87.1 kip |
 | nut seat: bearing on cap plate | 57,057 | 2 | 28,528 | seat area 0.88 in^2 |

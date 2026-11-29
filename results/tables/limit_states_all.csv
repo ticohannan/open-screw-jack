@@ -10,6 +10,7 @@ D1-A,"body pipe: column, top held (K=1.0)",34263.20918920786,1.67,20516.89173006
 D1-A,"weld: pipe to plates (fillet all round, no end bearing assumed)",29245.30278216048,2.0,14622.65139108024,"0.154 in effective leg, E6011",strength
 D1-A,base: bearing on wood block (side grain),8491.949999999999,,5720.625,effective footprint 3.00 x 3.00 in (plate 3 x 0.25),wood
 D1-A,top: bearing on wood (side grain),8400.794201083912,,5662.619965247279,effective footprint 2.98 x 2.98 in (plate 3 x 0.25),wood
+D1-A,head plate: first yield in bending,5112.419917730451,1.0,5112.419917730451,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.25 in, overhang 1.07 in",strength
 D1-B,screw: yield/buckling (K=2.0),18124.97294342401,1.67,10853.277211631144,"root dia 0.847 in, free length 4.88 in",strength
 D1-B,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 D1-B,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -21,6 +22,7 @@ D1-B,"body pipe: column, top held (K=1.0)",34187.55511892211,1.67,20471.58989157
 D1-B,"weld: pipe to plates (fillet all round, no end bearing assumed)",29245.30278216048,2.0,14622.65139108024,"0.154 in effective leg, E6011",strength
 D1-B,base: bearing on wood block (side grain),15096.8,,9887.5,effective footprint 4.00 x 4.00 in (plate 4 x 0.5),wood
 D1-B,top: bearing on wood (side grain),13209.699999999999,,8651.5625,effective footprint 3.50 x 4.00 in (plate 4 x 0.5),wood
+D1-B,head plate: first yield in bending,16790.230504943032,1.0,16790.230504943032,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 1.58 in",strength
 D1-C,screw: yield/buckling (K=2.0),18124.97294342401,1.67,10853.277211631144,"root dia 0.847 in, free length 4.88 in",strength
 D1-C,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 D1-C,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -43,6 +45,7 @@ D1-D,"body pipe: column, top held (K=1.0)",30340.893944521085,1.67,18168.1999667
 D1-D,"weld: pipe to plates (fillet all round, no end bearing assumed)",29245.30278216048,2.0,14622.65139108024,"0.154 in effective leg, E6011",strength
 D1-D,base: bearing on wood block (side grain),15096.8,,9887.5,effective footprint 4.00 x 4.00 in (plate 4 x 0.5),wood
 D1-D,top: bearing on wood (side grain),13209.699999999999,,8651.5625,effective footprint 3.50 x 4.00 in (plate 4 x 0.5),wood
+D1-D,head plate: first yield in bending,16790.230504943032,1.0,16790.230504943032,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 1.58 in",strength
 D2-A,screw: yield/buckling (K=2.0),18124.97294342401,1.67,10853.277211631144,"root dia 0.847 in, free length 4.88 in",strength
 D2-A,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 D2-A,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -59,6 +62,7 @@ D2-A,telescope: inner pipe net section at holes,29506.474826528945,1.67,17668.54
 D2-A,telescope: inner pipe column (K=2.1 on full height),18378.848684863056,1.67,11005.298613690453,"2"" Sch 40",strength
 D2-A,base: bearing on wood block (side grain),15096.8,,9887.5,effective footprint 4.00 x 4.00 in (plate 4 x 0.5),wood
 D2-A,top: bearing on wood (side grain),13209.699999999999,,8651.5625,effective footprint 3.50 x 4.00 in (plate 4 x 0.5),wood
+D2-A,head plate: first yield in bending,16790.230504943032,1.0,16790.230504943032,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 1.58 in",strength
 D2-B,screw: yield/buckling (K=2.0),18124.97294342401,1.67,10853.277211631144,"root dia 0.847 in, free length 4.88 in",strength
 D2-B,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 D2-B,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -75,6 +79,7 @@ D2-B,telescope: inner pipe net section at holes,48328.20410185159,1.67,28939.044
 D2-B,telescope: inner pipe column (K=2.1 on full height),35657.03579933585,1.67,21351.51844271608,"2-1/2"" Sch 40",strength
 D2-B,base: bearing on wood block (side grain),15096.8,,9887.5,effective footprint 4.00 x 4.00 in (plate 4 x 0.5),wood
 D2-B,top: bearing on wood (side grain),13209.699999999999,,8651.5625,effective footprint 3.50 x 4.00 in (plate 4 x 0.5),wood
+D2-B,head plate: first yield in bending,16790.230504943032,1.0,16790.230504943032,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 1.58 in",strength
 D3-A,screw: yield/buckling (K=2.0),25444.920428576712,1.67,15236.47929854893,"root dia 1.075 in, free length 9.25 in",strength
 D3-A,threads: stripping,112267.57067238375,2.0,56133.785336191875,"engaged length 1.25 in, nut Fu 60 ksi assumed",strength
 D3-A,threads: turning under load (wear/galling),3566.575345015518,1.0,3566.575345015518,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -97,6 +102,7 @@ D3-B,"body pipe: column, top held (K=1.0)",71516.05152559998,1.67,42823.98294946
 D3-B,"weld: pipe to plates (fillet all round, no end bearing assumed)",52473.62939382862,2.0,26236.81469691431,"0.188 in effective leg, E6011",strength
 D3-B,base: bearing on wood block (side grain),33967.799999999996,,20340.0,effective footprint 6.00 x 6.00 in (plate 6 x 0.375),wood
 D3-B,top: bearing on wood (side grain),13209.699999999999,,8651.5625,effective footprint 3.50 x 4.00 in (plate 4 x 0.375),wood
+D3-B,head plate: first yield in bending,10974.756452630903,1.0,10974.756452630903,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.375 in, overhang 1.46 in",strength
 D3-M,screw: yield/buckling (K=2.0),9241.55840918468,1.67,5533.86731088903,"root dia 0.627 in, free length 4.66 in",strength
 D3-M,threads: stripping,34532.13326338006,2.0,17266.06663169003,"engaged length 0.66 in, nut Fu 60 ksi assumed",strength
 D3-M,threads: turning under load (wear/galling),1108.4573945381442,1.0,1108.4573945381442,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -110,6 +116,7 @@ D4,screw: yield/buckling (K=2.0),2049.4706645999995,1.67,1227.2279428742513,"roo
 D4,threads: stripping,8554.103829606112,2.0,4277.051914803056,"engaged length 0.33 in, nut Fu 60 ksi assumed",strength
 D4,threads: turning under load (wear/galling),270.54579401002303,1.0,270.54579401002303,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
 D4,top: bearing on wood (side grain),860.8232476219404,,717.8368053207504,effective footprint 0.96 x 0.96 in (plate 1.5 x 0.075),wood
+D4,head plate: first yield in bending,779.6830152891662,1.0,779.6830152891662,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.075 in, overhang 0.33 in",strength
 D5,screw: yield/buckling (K=2.0),23629.66374951015,1.67,14149.499251203682,"root dia 0.999 in, free length 7.25 in",strength
 D5,threads: stripping,90256.62176075699,2.0,45128.31088037849,"engaged length 1.25 in, nut Fu 60 ksi assumed",strength
 D5,threads: turning under load (wear/galling),3274.1285936631116,1.0,3274.1285936631116,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -127,6 +134,7 @@ M1,"body pipe: column, top held (K=1.0)",71813.066022091,1.67,43001.835941371864
 M1,"weld: pipe to plates (fillet all round, no end bearing assumed)",61219.23429280005,2.0,30609.617146400025,"0.188 in effective leg, E7018",strength
 M1,base: bearing on wood block (side grain),33967.799999999996,,20340.0,effective footprint 6.00 x 6.00 in (plate 6 x 0.5),wood
 M1,top: bearing on wood (side grain),16512.125,,10629.0625,effective footprint 3.50 x 5.00 in (swivel 5 x 0.5),wood
+M1,head plate: first yield in bending,10227.999147666736,1.0,10227.999147666736,"loose plate bearing on one edge of its nut, strip formula x 1.30, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 2.38 in",strength
 M1-F,screw: yield/buckling (K=2.0),24731.525327484695,1.67,14809.296603284249,"root dia 0.999 in, free length 6.25 in",strength
 M1-F,threads: stripping,90256.62176075699,2.0,45128.31088037849,"engaged length 1.25 in, nut Fu 60 ksi assumed",strength
 M1-F,threads: turning under load (wear/galling),3274.1285936631116,1.0,3274.1285936631116,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -138,6 +146,7 @@ M1-F,"body pipe: column, top held (K=1.0)",71813.066022091,1.67,43001.8359413718
 M1-F,"weld: pipe to plates (fillet all round, no end bearing assumed)",61219.23429280005,2.0,30609.617146400025,"0.188 in effective leg, E7018",strength
 M1-F,base: bearing on wood block (side grain),33967.799999999996,,20340.0,effective footprint 6.00 x 6.00 in (plate 6 x 0.5),wood
 M1-F,top: bearing on wood (side grain),16512.125,,10629.0625,effective footprint 3.50 x 5.00 in (plate 5 x 0.5),wood
+M1-F,head plate: first yield in bending,16296.198708220425,1.0,16296.198708220425,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 2.00 in",strength
 M1-H,screw: yield/buckling (K=2.0),24731.525327484695,1.67,14809.296603284249,"root dia 0.999 in, free length 6.25 in",strength
 M1-H,threads: stripping,90256.62176075699,2.0,45128.31088037849,"engaged length 1.25 in, nut Fu 60 ksi assumed",strength
 M1-H,threads: turning under load (wear/galling),3274.1285936631116,1.0,3274.1285936631116,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -149,6 +158,7 @@ M1-H,"body pipe: column, top held (K=1.0)",71786.32337769038,1.67,42985.82238185
 M1-H,"weld: pipe to plates (fillet all round, no end bearing assumed)",61219.23429280005,2.0,30609.617146400025,"0.188 in effective leg, E7018",strength
 M1-H,base: bearing on wood block (side grain),33967.799999999996,,20340.0,effective footprint 6.00 x 6.00 in (plate 6 x 0.5),wood
 M1-H,top: bearing on wood (side grain),24938.476944613183,,14933.219727313284,effective footprint 3.50 x 7.55 in (plate 8 x 0.75),wood
+M1-H,head plate: first yield in bending,33034.68747540859,1.0,33034.68747540859,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.75 in, overhang 3.28 in",strength
 M2,screw: yield/buckling (K=2.0),18885.96548974201,1.67,11308.961371103002,"root dia 0.847 in, free length 3.88 in",strength
 M2,threads: stripping,64176.91870149732,2.0,32088.45935074866,"engaged length 0.88 in, nut Fu 60 ksi assumed",strength
 M2,threads: turning under load (wear/galling),1982.2683540669461,1.0,1982.2683540669461,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -160,6 +170,7 @@ M2,"body pipe: column, top held (K=1.0)",34287.76261300179,1.67,20531.5943790429
 M2,"weld: pipe to plates (fillet all round, no end bearing assumed)",34119.51991252056,2.0,17059.75995626028,"0.154 in effective leg, E7018",strength
 M2,base: bearing on wood block (side grain),33967.799999999996,,20340.0,effective footprint 6.00 x 6.00 in (plate 6 x 0.5),wood
 M2,top: bearing on wood (side grain),13209.699999999999,,8651.5625,effective footprint 3.50 x 4.00 in (plate 4 x 0.5),wood
+M2,head plate: first yield in bending,16790.230504943032,1.0,16790.230504943032,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 1.58 in",strength
 C1,screw: yield/buckling (K=2.0),17349.987972344737,1.67,10389.214354697448,"root dia 0.847 in, free length 5.75 in",strength
 C1,threads: stripping,194975.59110264425,2.0,97487.79555132212,"engaged length 2.75 in, nut Fu 60 ksi assumed",strength
 C1,threads: turning under load (wear/galling),6229.9862556389735,1.0,6229.9862556389735,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -171,6 +182,7 @@ C1,"body pipe: column, top held (K=1.0)",34135.46520214959,1.67,20440.3983246404
 C1,"weld: pipe to plates (fillet all round, no end bearing assumed)",34119.51991252056,2.0,17059.75995626028,"0.154 in effective leg, E7018",strength
 C1,base: bearing on wood block (side grain),15096.8,,9887.5,effective footprint 4.00 x 4.00 in (plate 4 x 0.375),wood
 C1,top: bearing on wood (side grain),13459.96597230659,,8801.422363656638,effective footprint 3.50 x 4.08 in (plate 4 x 0.375),wood
+C1,head plate: first yield in bending,9177.045294819118,1.0,9177.045294819118,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.375 in, overhang 1.61 in",strength
 C1A,screw: yield/buckling (K=2.0),25478.36579849322,1.67,15256.506466163606,"root dia 0.999 in, free length 5.50 in",strength
 C1A,threads: stripping,180513.24352151397,2.0,90256.62176075699,"engaged length 2.50 in, nut Fu 60 ksi assumed",strength
 C1A,threads: turning under load (wear/galling),6548.257187326223,1.0,6548.257187326223,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -180,6 +192,7 @@ C1A,"body pipe: column, top held (K=1.0)",34161.67503091995,1.67,20456.092832886
 C1A,"weld: pipe to plates (fillet all round, no end bearing assumed)",34119.51991252056,2.0,17059.75995626028,"0.154 in effective leg, E7018",strength
 C1A,base: bearing on wood block (side grain),15096.8,,9887.5,effective footprint 4.00 x 4.00 in (plate 4 x 0.375),wood
 C1A,top: bearing on wood (side grain),14120.450972306591,,9196.922363656642,effective footprint 3.50 x 4.28 in (plate 4 x 0.375),wood
+C1A,head plate: first yield in bending,9349.455106920595,1.0,9349.455106920595,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.375 in, overhang 1.64 in",strength
 S1,screw: yield/buckling (K=2.0),37155.964803348776,1.67,22249.08072056813,"root dia 1.196 in, free length 6.00 in",strength
 S1,threads: stripping,257876.06217359137,2.0,128938.03108679569,"engaged length 3.00 in, nut Fu 60 ksi assumed",strength
 S1,threads: turning under load (wear/galling),9395.325529641974,1.0,9395.325529641974,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -189,6 +202,7 @@ S1,"body pipe: column, top held (K=1.0)",34068.503216968544,1.67,20400.301327526
 S1,"weld: pipe to plates (fillet all round, no end bearing assumed)",34119.51991252056,2.0,17059.75995626028,"0.154 in effective leg, E7018",strength
 S1,base: bearing on wood block (side grain),25276.50084136144,,16232.248160287432,effective footprint 5.18 x 5.18 in (plate 6 x 0.375),wood
 S1,top: bearing on wood (side grain),25598.961944613184,,15328.719727313284,effective footprint 3.50 x 7.75 in (plate 4 x 0.75),wood
+S1,head plate: first yield in bending,16939.284212954244,1.0,16939.284212954244,"welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.75 in, overhang 3.28 in",strength
 X1,screw: yield/buckling (K=2.0),18523.310947190457,1.67,11091.802962389496,"root dia 0.847 in, free length 4.38 in",strength
 X1,threads: stripping,194975.59110264425,2.0,97487.79555132212,"engaged length 2.75 in, nut Fu 60 ksi assumed",strength
 X1,threads: turning under load (wear/galling),6229.9862556389735,1.0,6229.9862556389735,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -197,7 +211,8 @@ X1,wrench nut: bearing on the loose head plate,68808.46997821603,2.0,34404.23498
 X1,base plate: shear around the nut,34989.488179356325,1.5,23326.325452904217,t = 0.375 in,strength
 X1,base plate: first yield round the nut (uniform pad pressure),7109.439966037568,1.0,7109.439966037568,"strip formula x 2, the factor the solid model shows (results/tables/fea_recess_base.csv); plastic collapse is about 2.5 times higher",strength
 X1,base: bearing on wood block (side grain),12827.296286461908,,8401.11096605851,"effective footprint 4.00 x 4.00 in (plate 4 x 0.375), less the 1.75 in pad hole",wood
-X1,top: bearing on wood (side grain),14780.935972306592,,9592.422363656644,effective footprint 3.50 x 4.48 in (swivel 4 x 0.375),wood
+X1,top: bearing on wood (side grain),18386.944629742124,,11751.708984875524,effective footprint 3.50 x 5.57 in (swivel 4 x 0.5),wood
+X1,head plate: first yield in bending,7878.125017177128,1.0,7878.125017177128,"loose plate bearing on one edge of its nut, strip formula x 1.20, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 2.66 in",strength
 X2,screw: yield/buckling (K=2.0),38131.24561497554,1.67,22833.08120657218,"root dia 1.196 in, free length 5.00 in",strength
 X2,threads: stripping,257876.06217359137,2.0,128938.03108679569,"engaged length 3.00 in, nut Fu 60 ksi assumed",strength
 X2,threads: turning under load (wear/galling),9395.325529641974,1.0,9395.325529641974,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -207,6 +222,7 @@ X2,base plate: shear around the nut,80581.8515645782,1.5,53721.234376385466,t = 
 X2,base plate: first yield round the nut (uniform pad pressure),14414.777143972802,1.0,14414.777143972802,"strip formula x 2, the factor the solid model shows (results/tables/fea_recess_base.csv); plastic collapse is about 2.5 times higher",strength
 X2,base: bearing on wood block (side grain),27842.455793563007,,16672.1292177024,"effective footprint 6.00 x 6.00 in (plate 6 x 0.5), less the 2.875 in pad hole",wood
 X2,top: bearing on wood (side grain),26419.399999999998,,15820.0,effective footprint 3.50 x 8.00 in (swivel 4 x 0.75),wood
+X2,head plate: first yield in bending,15142.121693411471,1.0,15142.121693411471,"loose plate bearing on one edge of its nut, strip formula x 0.95, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.75 in, overhang 3.88 in",strength
 J1,screw: yield/buckling (K=2.0),8787.68741626512,1.67,5262.088273212647,"root dia 0.627 in, free length 5.25 in",strength
 J1,threads: stripping,118395.88547444594,2.0,59197.94273722297,"engaged length 2.25 in, nut Fu 60 ksi assumed",strength
 J1,threads: turning under load (wear/galling),3800.425352702208,1.0,3800.425352702208,flank pressure limit 1450 psi; holding a static load is not limited by this,operation

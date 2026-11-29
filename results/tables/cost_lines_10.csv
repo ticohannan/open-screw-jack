@@ -121,8 +121,9 @@ flat bar 3/4 x 4,80.0,2 x 4 ft,138.08,53.6,16.0,estimate,"by weight at the 1/2 x
 stop collar,0.0,10 each,5.0,5.0,0.0,estimate,a cut ring of scrap pipe or a flat washer,S1
 lag 3/8 x 4,0.0,60 each,65.4,65.4,0.0,excerpt,HILLMAN,S1
 "electrodes, cut-off wheels, paint, one large drill bit",0.0,,67.26,67.26,0.0,estimate,see osj/cost.py,S1
-flat bar 3/8 x 4,100.0,1 x 10 ft,76.15,33.5,20.0,listed,SSLP,X1
+flat bar 3/8 x 4,40.0,1 x 4 ft,41.75,13.4,8.0,listed,SSLP,X1
 "1""-8 UNC rod",73.8,3 x 3 ft,89.13,89.13,34.2,excerpt,BOLTDEPOT,X1
+flat bar 1/2 x 4,60.0,1 x 10 ft,95.77,26.8,60.0,listed,SSLP,X1
 "coupling nut 1""-8 UNC",0.0,10 each,113.9,113.9,0.0,excerpt,ZORO-CN,X1
 "hex nut 1""-8 UNC",0.0,10 each,13.9,13.9,0.0,excerpt,USCC,X1
 "electrodes, cut-off wheels, paint, one large drill bit",0.0,,59.15,59.15,0.0,estimate,see osj/cost.py,X1

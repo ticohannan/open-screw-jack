@@ -100,6 +100,7 @@ Total $656 for 10, or $66 each; 19 % of that is estimated prices. Sources: [`doc
 | screw: yield/buckling | 18,125 | 1.67 | 10,853 |
 | body pipe: column, sway mode | 18,379 | 1.67 | 11,005 |
 | weld: pipe to plates | 29,245 | 2 | 14,623 |
+| head plate: first yield in bending | 16,790 | 1 | 16,790 |
 | body pipe: column, top held (K=1.0) | 30,341 | 1.67 | 18,168 |
 | cap plate: bending under the nut | 43,549 | 1.67 | 26,077 |
 | nut seat: bearing on cap plate | 57,057 | 2 | 28,528 |

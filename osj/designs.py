@@ -14,6 +14,9 @@ from .data import (Pipe, Thread, STEEL, WOOD, CM_WET, ELECTRODE, E_STEEL, E_perp
 
 LAG_TIP_FACTOR = 2.0   # lag tension used in the tip-over estimate, as a multiple of the NDS reference withdrawal value
 RECESS_PROUD = 0.25    # in, how far a recessed nut stands above the base plate (room for the top fillet weld)
+HEAD_SCF_WELDED = 1.15  # head plate welded on the screw end: peak stress / strip value; 1.05 to 1.12 in the CalculiX models (C1, C1A, S1, TS)
+HEAD_SCF_EDGE = ((0.55, 1.30), (0.95, 0.95))   # loose head plate bearing on one edge of its nut: (overhang / plate width, factor),
+                        # straight line between; 1.20 and 1.18 (X1 with a 3/8 and a 1/2 in plate) and 0.94 (X2) in the CalculiX models
 RECESS_SCF = 2.0       # peak plate stress round a recessed nut / strip-cantilever value: 1.88 (X1) and 1.95 (X2) in the CalculiX models
 P_WEAR = 1450.0   # psi, flank pressure limit for turning a steel screw in a steel nut under load:
                   # upper end of the 1100-1450 psi steel-on-steel range [INV-PS]; bronze nuts allow up to 2200 psi
@@ -274,6 +277,21 @@ def evaluate(j: Jack, site: Site = None):
     add("top: bearing on wood (side grain)", FC_PERP_MEAN_FACTOR * fpt * w_ * d_, None,
         f"effective footprint {w_:.2f} x {d_:.2f} in ({j.top[0]} {j.top[1]} x {j.top[2]})",
         allowable=fpt * ck.bearing_area_factor(max(w_, d_)) * w_ * d_, kind="wood")
+    # head plate bending: the beam's pressure on the bearing patch bends the plate over its support as a strip
+    kind_, hw_, ht_ = j.top
+    if kind_ in ("plate", "swivel") and not j.head_stiff and not j.post:
+        if kind_ == "plate":                         # welded on the screw end: overhang from the screw's root radius
+            arm = d_ / 2 - th.d_minor / 2; scf = HEAD_SCF_WELDED
+            how = f"welded on the screw end, strip formula x {scf:g}"
+        else:                                        # loose on its nut: taken bearing on one edge of the nut (beam out of square)
+            arm = d_ / 2 - 0.125
+            (x0, f0), (x1, f1) = HEAD_SCF_EDGE
+            scf = f0 + (f1 - f0) * min(1.0, max(0.0, (arm / hw_ - x0) / (x1 - x0)))
+            how = f"loose plate bearing on one edge of its nut, strip formula x {scf:.2f}"
+        if arm > 0:
+            sig1 = 3 * arm**2 / (d_ * hw_ * ht_**2)  # psi per lb
+            add("head plate: first yield in bending", 36e3 / (scf * sig1), 1.00,
+                f"{how}, the factor the solid models show (results/tables/fea_head_plate.csv); t = {ht_:g} in, overhang {arm:.2f} in")
     return rows
 
 
@@ -508,9 +526,11 @@ VARIANTS += [
 VARIANTS += [
     Jack("X1", 'Low-clearance cost build: 1"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head',
          "this study", screw=UNC_1, screw_mat="LCROD", recess=True, role="low", nut_len=2.75, af_nut=1.375, wrench_h=0.875, head_af=1.5,
-         ext=0.875 + 3.5, base=(4, .375), top=("swivel", 4, .375), head_len=6.0, weld=(0.1875, "E7018"),
+         ext=0.875 + 3.5, base=(4, .375), top=("swivel", 4, .5), head_len=6.0, weld=(0.1875, "E7018"),
          assumed=["1 in-8 plain-finish coupling nut 2-3/4 long, 1-3/8 across flats", "low-carbon plain all-thread at 36 ksi yield",
-                  "a 2 in hole about 5 in deep can be made in the ground under the pad"],
+                  "a 2 in hole about 5 in deep can be made in the ground under the pad",
+                  "the loose head plate is 1/2 in thick so that it stays below yield when a beam out of square puts it on one edge of the wrench nut; "
+                  "a 1/4 in slice of 2 in pipe welded under it, round the nut, keeps it centred"],
          notes="the nut hangs below the base plate, so only the base plate, the wrench nut and the head plate stand above the pad"),
     Jack("X2", 'Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head',
          "this study", screw=ACME_1_1_2, screw_mat="ACME-LC", recess=True, role="low", nut_heavy=True, nut_len=3.0, wrench_h=1.5, head_af=2.375,

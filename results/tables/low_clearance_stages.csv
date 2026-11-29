@@ -1,7 +1,7 @@
 jack,step,what,gap_in
 X1,0,start,5.0
-X1,1,"X1: pad, jack, 1-1/2 in packer, full stroke",8.375
-X1,2,crib and shim beside it; let down 1/8 in onto the crib,8.25
+X1,1,"X1: pad, jack, 1-1/2 in packer, full stroke",8.5
+X1,2,crib and shim beside it; let down 1/8 in onto the crib,8.375
 X1,3,"short bottle jack on the pad, full stroke",12.0
 X1,4,crib and shim; let down 1/8 in,11.875
 X1,5,C1 with a 5 in pipe fits (needs 10.4 in),11.875

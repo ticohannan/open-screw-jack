@@ -467,8 +467,10 @@ for k in [x for x in ("C1", "C1A", "S1") if x in col.index]:
 
 # F12: head plate on the end of the screw
 hp = pd.read_csv(TAB / "fea_head_plate.csv") if (TAB / "fea_head_plate.csv").exists() else pd.DataFrame()
-if len(hp):
-    hp = hp.sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")          # finest mesh
+if len(hp):     # the design's own support and thickness, finest mesh
+    own = [(dz.BY_KEY[v].top[0] == "plate" and sp == "screw end, welded" or dz.BY_KEY[v].top[0] == "swivel" and sp.startswith("top of the"))
+           and hd.endswith(f" x {dz.BY_KEY[v].top[2]:g}") for v, sp, hd in zip(hp.variant, hp.support, hp["head"])]
+    hp = hp[own].sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")
 site_ = dz.Site()
 for k in hp.index:
     j = dz.BY_KEY[k]; n = nm(k); kind, hw, ht = j.top; hl = j.head_len or hw
@@ -478,6 +480,9 @@ for k in hp.index:
     prm = {"rod_d": mm(j.screw.d_minor), "stub_len": mm(2 * j.screw.D), "head_w": mm(hw), "head_l": mm(hl), "head_t": mm(ht),
            "pad_w": mm(pw), "pad_l": mm(pdd), "pad_h": PAD_H}
     feats = [{"id": "stub", "op": "extrude", "profile": {"circle": {"d": "rod_d"}}, "depth": "stub_len"}]
+    if kind == "swivel":                             # the loose plate rests on the top of its wrench nut
+        del prm["rod_d"]; prm.update({"nut_af": mm(j.head_af or j.af), "bore_d": mm(j.screw.D)})
+        feats = [{"id": "stub", "op": "extrude", "profile": [{"hex": {"af": "nut_af"}}, {"circle": {"d": "bore_d"}}], "depth": "stub_len"}]
     if leg:
         prm["weld_leg"] = mm(leg)
         feats.append({"id": "weld", "op": "revolve", "axis": "z", "profile": {"turned": [
@@ -487,8 +492,8 @@ for k in hp.index:
               {"id": "pad", "op": "extrude", "plane": {"z": "stub_len + head_t"}, "profile": {"rect": {"w": "pad_w", "h": "pad_l"}}, "depth": "pad_h"}]
     dump(WS / "specs" / f"{n}_head_stub.json", spec(f"{n}_head_stub", prm, feats, "ASTM A36 Steel"))
     st = study(f"{n}_head_plate", f"{n}_head_stub",
-               f"Reproduction of open-screw-jack case F12 for design {k}: bending stress in the head plate where it sits on the end of the screw.",
-               {"bearing": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "lower end of the screw stub fixed"}],
+               f"Reproduction of open-screw-jack case F12 for design {k}: bending stress in the head plate where it sits on " + ("the end of the screw." if kind == "plate" else "the top of its wrench nut."),
+               {"bearing": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "lower end of the stub (screw, or the nut for a loose head) fixed"}],
                             "loads": [{"type": "force", "on": "pad_top", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf spread over the 0.5 mm bearing pad"}]}},
                [{"id": "static", "type": "static", "load_case": "bearing"}],
                {"bottom": {"normal": "-z", "at": "zmin"}, "pad_top": {"feature": "pad", "normal": "+z", "at": "zmax"}, "head_under": {"feature": "head", "normal": "-z"}},

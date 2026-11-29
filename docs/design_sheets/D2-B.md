@@ -44,6 +44,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | screw: yield/buckling (K=2.0) | 18,125 | 1.67 | 10,853 | root dia 0.847 in, free length 4.88 in |
 | telescope: pin bearing in inner pipe holes | 27,186 | 2 | 13,593 | - |
 | telescope: pin bearing in outer pipe holes | 28,927 | 2 | 14,463 | - |
+| head plate: first yield in bending | 16,790 | 1 | 16,790 | welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 1.58 in |
 | cap plate: bending under the nut (yield line, simply supported edge) | 32,231 | 1.67 | 19,300 | t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 64.5 kip |
 | telescope: inner pipe column (K=2.1 on full height) | 35,657 | 1.67 | 21,352 | 2-1/2" Sch 40 |
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 52,474 | 2 | 26,237 | 0.188 in effective leg, E6011 |

@@ -361,3 +361,35 @@ modelled. Lag holes in the plates are not modelled.
 
 J1 whole-jack buckling (case f5, bonded): 25.3 kip, stepped beam 27.5 kip. J1-C has the C1 stack and the same
 result as C1.
+
+## Addendum 2026-11-29 (4): head-plate check in the design checks; X1 head plate 1/2 in
+
+Finer meshes and the second analysis (`solidworks/comparison/`) for case f12, head plate on the welded screw end:
+first yield C1 9,680 lb, C1A 10,240 lb, TS 12,760 lb (within 2 to 4 % over three meshes); S1 17,460 lb, still
+changing on the finest mesh. In the thin plates the largest stress is on the smooth top face.
+
+Correction for X1 and X2: their loose head plate rests on the top of the wrench nut (1-1/2 and 2-3/8 in across
+flats), not on the bare screw end, which is what the first f12 rows for them modelled (kept in the table, support
+"screw end at root diameter"). With the right support, at 4 elements through the plate:
+
+| head plate | flat on the nut | on one edge of the nut | 0.5 in contact (rounded screw end) |
+|---|---|---|---|
+| X1, 4 x 6 x 3/8 | 11,360 lb | 5,660 lb | 4,700 lb |
+| X1, 4 x 6 x 1/2 | 14,810 lb | 8,000 lb | |
+| X2, 4 x 8 x 3/4 | 25,710 lb | 15,330 lb | 11,720 lb |
+
+"On one edge" is the worst case of a beam out of square: all the load on a 1/4 in strip at one flat of the nut,
+the beam's pressure rising linearly so that its resultant is over the strip. The bearing patch grows with the
+plate's thickness (the effective-footprint rule), which is why the 1/2 in plate gains less than its thickness
+squared.
+
+Changes made:
+- X1's loose head plate is 1/2 in (was 3/8 in), with a 1/4 in slice of 2 in pipe welded under it round the nut to
+  keep it centred. X1 stands 2 in above its pad (was 1-7/8 in). Its allowable is unchanged (7,110 lb, base plate).
+- `osj/designs.py` has a new check, "head plate: first yield in bending": the strip formula times the factor the
+  solid models show (1.15 for a plate welded on the screw end; 1.30 falling to 0.95 with overhang for a loose plate
+  on one edge of its nut), no further factor, as for the X base plates. The effective-footprint rule already kept
+  the bearing patch to what the plate can spread, which is why wood bearing still governs most designs.
+- Allowables that change: D1-A 5,660 to 5,110 lb (1/4 in head plate) and M1 10,630 to 10,230 lb (loose 1/2 in
+  head); both are now governed by the head plate. The steel-only figures of C1, C1A, S1, D3-B and D4 drop without
+  changing what governs. Heads with stiffeners (J1, J1-C) and nut-only tops have no such check.

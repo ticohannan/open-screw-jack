@@ -47,6 +47,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | telescope: pin bearing in inner pipe holes | 20,624 | 2 | 10,312 | - |
 | screw: yield/buckling (K=2.0) | 18,125 | 1.67 | 10,853 | root dia 0.847 in, free length 4.88 in |
 | telescope: inner pipe column (K=2.1 on full height) | 18,379 | 1.67 | 11,005 | 2" Sch 40 |
+| head plate: first yield in bending | 16,790 | 1 | 16,790 | welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 1.58 in |
 | telescope: inner pipe net section at holes | 29,506 | 1.67 | 17,669 | - |
 | body pipe: column, sway mode (K=2.1 on full height) | 35,657 | 1.67 | 21,352 | 2-1/2" Sch 40, KL = 89 in |
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 43,103 | 2 | 21,552 | 0.188 in effective leg, E6011 |

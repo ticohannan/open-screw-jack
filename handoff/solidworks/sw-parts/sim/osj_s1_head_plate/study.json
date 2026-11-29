@@ -47,7 +47,7 @@
     {
      "type": "fixed",
      "on": "bottom",
-     "note": "lower end of the screw stub fixed"
+     "note": "lower end of the stub (screw, or the nut for a loose head) fixed"
     }
    ],
    "loads": [
@@ -98,17 +98,17 @@
     "study": "static",
     "quantity": "von_mises_mpa",
     "at": "under",
-    "value": 15.34,
+    "value": 14.22,
     "tol_pct": 15,
-    "closed_form": "CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the plate's underside, nodes within 3 mm of the face's edges left out (results/tables/fea_head_plate.csv, case f12, plate mesh 0.15 in). Hand strip value for scale: 12.7 MPa (an average across the plate's width)"
+    "closed_form": "CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the plate's underside, nodes within 3 mm of the face's edges left out (results/tables/fea_head_plate.csv, case f12, plate mesh 0.125 in). Hand strip value for scale: 12.7 MPa (an average across the plate's width)"
    },
    {
     "study": "static",
     "quantity": "von_mises_mpa",
     "at": "top",
-    "value": 11.75,
+    "value": 11.76,
     "tol_pct": 15,
-    "closed_form": "CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the pad's top, nodes within 3 mm of the face's edges left out (results/tables/fea_head_plate.csv, case f12, plate mesh 0.15 in). Hand strip value for scale: 12.7 MPa (an average across the plate's width)"
+    "closed_form": "CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the pad's top, nodes within 3 mm of the face's edges left out (results/tables/fea_head_plate.csv, case f12, plate mesh 0.125 in). Hand strip value for scale: 12.7 MPa (an average across the plate's width)"
    }
   ]
  }

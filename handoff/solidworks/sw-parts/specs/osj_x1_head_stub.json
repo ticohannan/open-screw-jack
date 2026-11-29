@@ -4,24 +4,32 @@
  "document_units": "IPS",
  "base_plane": "top",
  "params": {
-  "rod_d": 21.505,
   "stub_len": 50.8,
   "head_w": 101.6,
   "head_l": 152.4,
-  "head_t": 9.525,
+  "head_t": 12.7,
   "pad_w": 88.9,
-  "pad_l": 113.685,
-  "pad_h": 0.5
+  "pad_l": 141.42,
+  "pad_h": 0.5,
+  "nut_af": 38.1,
+  "bore_d": 25.4
  },
  "features": [
   {
    "id": "stub",
    "op": "extrude",
-   "profile": {
-    "circle": {
-     "d": "rod_d"
+   "profile": [
+    {
+     "hex": {
+      "af": "nut_af"
+     }
+    },
+    {
+     "circle": {
+      "d": "bore_d"
+     }
     }
-   },
+   ],
    "depth": "stub_len"
   },
   {

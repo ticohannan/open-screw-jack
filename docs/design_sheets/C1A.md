@@ -42,6 +42,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 |---|---|---|---|---|
 | threads: turning under load (wear/galling) | 6,548 | 1 | 6,548 | flank pressure limit 1450 psi; holding a static load is not limited by this |
 | top: bearing on wood (side grain) | 14,120 | - | 9,197 | effective footprint 3.50 x 4.28 in (plate 4 x 0.375) |
+| head plate: first yield in bending | 9,349 | 1 | 9,349 | welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.375 in, overhang 1.64 in |
 | base: bearing on wood block (side grain) | 15,097 | - | 9,888 | effective footprint 4.00 x 4.00 in (plate 4 x 0.375) |
 | screw: yield/buckling (K=2.0) | 25,478 | 1.67 | 15,257 | root dia 0.999 in, free length 5.50 in |
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 34,120 | 2 | 17,060 | 0.154 in effective leg, E7018 |

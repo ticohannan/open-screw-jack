@@ -131,7 +131,7 @@ X1,weld_fill,1,E7018,"weld metal filling the gap between the hole and the nut, t
 X1,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 long, welded through the base plate",0.66
 X1,jack_screw,1,LCROD,"1""-8 UNC rod x 7.38 long",1.64
 X1,wrench_nut,1,steel,"1""-8 UNC hex nut welded on the screw (wrench 1.5 in)",0.29
-X1,head_plate,1,A36,"4 x 6 x 0.375 head plate (loose: sits on the wrench nut, screw end in its hole)",2.46
+X1,head_plate,1,A36,"4 x 6 x 0.5 head plate (loose: sits on the wrench nut, screw end in its hole)",3.28
 X2,base_plate,1,A36,"6 x 6 x 0.5 plate, 2.8125 hole in the centre",4.22
 X2,weld_fill,1,E7018,"weld metal filling the gap between the hole and the nut, the full plate thickness",0.19
 X2,jacking_nut,1,steel,"1-1/2""-4 Acme hex nut, upper of two, welded through the base plate",1.33

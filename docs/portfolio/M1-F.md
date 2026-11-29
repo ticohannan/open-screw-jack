@@ -106,6 +106,7 @@ Total $937 for 10, or $94 each; 14 % of that is estimated prices. Sources: [`doc
 | threads: turning under load | 3,274 | 1 | 3,274 |
 | top: bearing on wood | 16,512 | - | 10,629 |
 | screw: yield/buckling | 24,732 | 1.67 | 14,809 |
+| head plate: first yield in bending | 16,296 | 1 | 16,296 |
 | base: bearing on wood block | 33,968 | - | 20,340 |
 | cap plate: bending under the nut | 36,158 | 1.67 | 21,651 |
 | weld: pipe to plates | 61,219 | 2 | 30,610 |

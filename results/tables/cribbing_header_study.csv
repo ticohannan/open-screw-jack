@@ -2,39 +2,39 @@ site,variant,height_in,plumb_allow_lb,governs,tip_deg_at_3kip,tip_deg_at_6kip,al
 "S0 wood pad, 4x6 beam",D1-B,18.4,8650,top: bearing on wood (side grain),6.02,3.45,3670,1630
 "S0 wood pad, 4x6 beam",D3-B,22.4,8650,top: bearing on wood (side grain),6.0,4.99,4630,2390
 "S0 wood pad, 4x6 beam",M1-F,19.8,10630,top: bearing on wood (side grain),9.67,5.4,5090,2580
-"S0 wood pad, 4x6 beam",M1,19.8,10630,top: bearing on wood (side grain),5.59,2.65,3060,1360
+"S0 wood pad, 4x6 beam",M1,19.8,10230,head plate: first yield in bending,5.59,2.65,3060,1360
 S1 one 4x4 block (3.5 wide),D1-B,21.9,8650,base: bearing on wood block (side grain),5.06,2.9,3220,1230
 S1 one 4x4 block (3.5 wide),D3-B,25.9,8650,top: bearing on wood (side grain),5.2,4.32,4390,1470
 S1 one 4x4 block (3.5 wide),M1-F,23.2,10630,top: bearing on wood (side grain),7.06,4.59,4680,2240
-S1 one 4x4 block (3.5 wide),M1,23.2,10630,top: bearing on wood (side grain),3.56,2.25,2670,0
+S1 one 4x4 block (3.5 wide),M1,23.2,10230,head plate: first yield in bending,3.56,2.25,2670,0
 S2 three 4x4 blocks stacked in line,D1-B,28.9,8650,base: bearing on wood block (side grain),3.84,2.2,2610,0
 S2 three 4x4 blocks stacked in line,D3-B,32.9,8650,top: bearing on wood (side grain),4.09,3.4,3920,0
 S2 three 4x4 blocks stacked in line,M1-F,30.2,10630,top: bearing on wood (side grain),5.44,3.53,3880,1640
-S2 three 4x4 blocks stacked in line,M1,30.2,10630,top: bearing on wood (side grain),2.74,1.73,2130,0
+S2 three 4x4 blocks stacked in line,M1,30.2,10230,head plate: first yield in bending,2.74,1.73,2130,0
 S3 two 2x6 flat shims,D1-B,21.4,8650,top: bearing on wood (side grain),5.18,2.97,3280,1290
 S3 two 2x6 flat shims,D3-B,25.4,8650,top: bearing on wood (side grain),5.3,4.41,4420,1600
 S3 two 2x6 flat shims,M1-F,22.8,10630,top: bearing on wood (side grain),8.42,4.69,4750,2280
-S3 two 2x6 flat shims,M1,22.8,10630,top: bearing on wood (side grain),4.86,2.3,2720,1160
+S3 two 2x6 flat shims,M1,22.8,10230,head plate: first yield in bending,4.86,2.3,2720,1160
 S3b two 2x4 flat shims (3.5 wide),D1-B,21.4,8650,base: bearing on wood block (side grain),5.18,2.97,3280,1290
 S3b two 2x4 flat shims (3.5 wide),D3-B,25.4,8650,top: bearing on wood (side grain),5.3,4.41,4420,1600
 S3b two 2x4 flat shims (3.5 wide),M1-F,22.8,10630,top: bearing on wood (side grain),7.21,4.69,4750,2280
-S3b two 2x4 flat shims (3.5 wide),M1,22.8,10630,top: bearing on wood (side grain),3.64,2.3,2720,0
+S3b two 2x4 flat shims (3.5 wide),M1,22.8,10230,head plate: first yield in bending,3.64,2.3,2720,0
 S4 one 6x6 block,D1-B,23.9,6560,base: bearing on wood block (side grain),4.64,2.66,3020,1000
 S4 one 6x6 block,D3-B,27.9,8650,top: bearing on wood (side grain),4.82,4.01,4250,940
 S4 one 6x6 block,M1-F,25.2,10630,top: bearing on wood (side grain),7.59,4.23,4440,2070
-S4 one 6x6 block,M1,25.2,10630,top: bearing on wood (side grain),4.38,2.07,2490,980
+S4 one 6x6 block,M1,25.2,10230,head plate: first yield in bending,4.38,2.07,2490,980
 "S5 crossed 4x4 crib, 3 per layer, 2 layers",D1-B,25.4,8650,top: bearing on wood (side grain),4.37,2.5,2880,820
 "S5 crossed 4x4 crib, 3 per layer, 2 layers",D3-B,29.4,8650,top: bearing on wood (side grain),4.58,3.81,4150,540
 "S5 crossed 4x4 crib, 3 per layer, 2 layers",M1-F,26.8,10630,top: bearing on wood (side grain),7.17,3.99,4260,1950
-"S5 crossed 4x4 crib, 3 per layer, 2 layers",M1,26.8,10630,top: bearing on wood (side grain),4.13,1.96,2360,1010
+"S5 crossed 4x4 crib, 3 per layer, 2 layers",M1,26.8,10230,head plate: first yield in bending,4.13,1.96,2360,1010
 "S6 as S5, 4 layers",D1-B,32.4,8650,top: bearing on wood (side grain),3.42,1.96,2360,0
 "S6 as S5, 4 layers",D3-B,36.4,8650,top: bearing on wood (side grain),3.7,3.08,3710,0
 "S6 as S5, 4 layers",M1-F,33.8,10630,top: bearing on wood (side grain),5.69,3.16,3590,1470
-"S6 as S5, 4 layers",M1,33.8,10630,top: bearing on wood (side grain),3.28,1.55,1920,0
+"S6 as S5, 4 layers",M1,33.8,10230,head plate: first yield in bending,3.28,1.55,1920,0
 S7 wood pad + 4x6 header flat under beam,D1-B,21.9,9890,base: bearing on wood block (side grain),5.06,2.9,3220,1230
 S7 wood pad + 4x6 header flat under beam,D3-B,25.9,9890,top: bearing on wood (side grain),5.74,4.86,4900,2210
 S7 wood pad + 4x6 header flat under beam,M1-F,23.2,14810,screw: yield/buckling (K=2.0),8.74,4.54,4620,2220
-S7 wood pad + 4x6 header flat under beam,M1,23.2,14810,screw: yield/buckling (K=2.0),3.95,2.2,2620,0
+S7 wood pad + 4x6 header flat under beam,M1,23.2,10230,head plate: first yield in bending,3.95,2.2,2620,0
 S7b wood pad + 6x6 header under beam,D1-B,23.9,6560,top: bearing on wood (side grain),4.64,2.66,3020,1050
 S7b wood pad + 6x6 header under beam,D3-B,27.9,6560,top: bearing on wood (side grain),4.92,3.7,3610,1120
 S7b wood pad + 6x6 header under beam,M1-F,25.2,10080,top: bearing on wood (side grain),7.94,4.16,4330,2040

@@ -22,7 +22,7 @@ CAD: [`cad/step/D1-A.step`](../../cad/step/D1-A.step) (with pad and beam for con
 
 | condition | allowable load |
 |---|---|
-| plumb, house braced sideways | **5,660 lb** (top: bearing on wood (side grain)) |
+| plumb, house braced sideways | **5,110 lb** (head plate: first yield in bending) |
 | free-standing, 0.5 degrees out of plumb | 3,190 lb |
 | free-standing, 1 degree out of plumb | 3,020 lb |
 | free-standing, 2 degrees out of plumb | 2,680 lb |
@@ -40,6 +40,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | failure mode | expected onset, lb | safety factor | allowable, lb | note |
 |---|---|---|---|---|
 | threads: turning under load (wear/galling) | 1,982 | 1 | 1,982 | flank pressure limit 1450 psi; holding a static load is not limited by this |
+| head plate: first yield in bending | 5,112 | 1 | 5,112 | welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.25 in, overhang 1.07 in |
 | top: bearing on wood (side grain) | 8,401 | - | 5,663 | effective footprint 2.98 x 2.98 in (plate 3 x 0.25) |
 | base: bearing on wood block (side grain) | 8,492 | - | 5,721 | effective footprint 3.00 x 3.00 in (plate 3 x 0.25) |
 | cap plate: bending under the nut (yield line, simply supported edge) | 10,887 | 1.67 | 6,519 | t = 0.25 in; allowable stays below first yield in the solid FE models; clamped-edge bound 21.8 kip |

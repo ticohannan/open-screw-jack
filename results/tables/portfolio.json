@@ -2,7 +2,7 @@
  "D1-A": {
   "title": "Welded pipe jack, minimum build: 2\" pipe, 3 x 1/4 plates, 1\"-8 bolt",
   "tall": false,
-  "braced": 5663,
+  "braced": 5112,
   "free2": 2680,
   "turn": 1982,
   "weight": 7.3,
@@ -255,7 +255,7 @@
  "M1": {
   "title": "Proposed: guided Acme jack, 3\" pipe, 1-1/4\"-5 Acme, 6 x 1/2 base, swivel head",
   "tall": false,
-  "braced": 10629,
+  "braced": 10228,
   "free2": 3060,
   "turn": 3274,
   "weight": 25.5,
@@ -417,22 +417,22 @@
   "title": "Low-clearance cost build: 1\"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head",
   "tall": false,
   "braced": 7109,
-  "free2": 4860,
+  "free2": 4830,
   "turn": 6230,
-  "weight": 6.9,
-  "height": 5.4,
+  "weight": 7.8,
+  "height": 5.5,
   "cost": {
    "4": {
-    "each": 43.86,
-    "surplus": 36.77
+    "each": 67.8,
+    "surplus": 37.44
    },
    "10": {
-    "each": 35.22,
-    "surplus": 30.96
+    "each": 41.36,
+    "surplus": 31.63
    },
    "16": {
-    "each": 34.84,
-    "surplus": 28.67
+    "each": 36.07,
+    "surplus": 29.34
    }
   }
  },

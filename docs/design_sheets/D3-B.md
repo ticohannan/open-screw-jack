@@ -41,6 +41,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 |---|---|---|---|---|
 | threads: turning under load (wear/galling) | 3,567 | 1 | 3,567 | flank pressure limit 1450 psi; holding a static load is not limited by this |
 | top: bearing on wood (side grain) | 13,210 | - | 8,652 | effective footprint 3.50 x 4.00 in (plate 4 x 0.375) |
+| head plate: first yield in bending | 10,975 | 1 | 10,975 | welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.375 in, overhang 1.46 in |
 | cap plate: bending under the nut (yield line, simply supported edge) | 20,339 | 1.67 | 12,179 | t = 0.375 in; allowable stays below first yield in the solid FE models; clamped-edge bound 40.7 kip |
 | screw: yield/buckling (K=2.0) | 25,445 | 1.67 | 15,236 | root dia 1.075 in, free length 9.25 in |
 | base: bearing on wood block (side grain) | 33,968 | - | 20,340 | effective footprint 6.00 x 6.00 in (plate 6 x 0.375) |

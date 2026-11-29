@@ -109,6 +109,7 @@ Total $949 for 10, or $95 each; 28 % of that is estimated prices. Sources: [`doc
 | base: bearing on wood block | 33,968 | - | 20,340 |
 | cap plate: bending under the nut | 36,158 | 1.67 | 21,651 |
 | weld: pipe to plates | 61,219 | 2 | 30,610 |
+| head plate: first yield in bending | 33,035 | 1 | 33,035 |
 | body pipe: column, sway mode | 68,209 | 1.67 | 40,843 |
 | body pipe: column, top held (K=1.0) | 71,786 | 1.67 | 42,986 |
 | threads: stripping | 90,257 | 2 | 45,128 |

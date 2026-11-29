@@ -25,7 +25,9 @@ Each solver was made to reproduce a known answer before it was used on the jacks
 | D3-B: whole-jack elastic buckling, fixed base, free head, kip | CalculiX solids vs beam eigen-solver | 55.2 | 60.9 | 0.906 |
 | M1-F: whole-jack elastic buckling, fixed base, free head, kip | CalculiX solids vs beam eigen-solver | 92.8 | 104 | 0.894 |
 | C1: whole-jack elastic buckling, fixed base, free head, kip | CalculiX solids vs beam eigen-solver | 74.4 | 84.2 | 0.884 |
+| C1A: whole-jack elastic buckling, fixed base, free head, kip | CalculiX solids vs beam eigen-solver | 115 | 119 | 0.971 |
 | S1: whole-jack elastic buckling, fixed base, free head, kip | CalculiX solids vs beam eigen-solver | 121 | 120 | 1.002 |
+| J1: whole-jack elastic buckling, fixed base, free head, kip | CalculiX solids vs beam eigen-solver | 25.3 | 27.5 | 0.92 |
 | 4x4 DF-L No.1 shore, 4 ft: allowable load, lb | NDS column formula (osj.checks) vs Ellis published table | 17,339 | 15,000 | 1.156 |
 | 4x4 DF-L No.1 shore, 6 ft: allowable load, lb | NDS column formula (osj.checks) vs Ellis published table | 11,783 | 12,000 | 0.982 |
 | 4x4 DF-L No.1 shore, 8 ft: allowable load, lb | NDS column formula (osj.checks) vs Ellis published table | 7,479 | 7,200 | 1.039 |
@@ -45,29 +47,30 @@ Each solver was made to reproduce a known answer before it was used on the jacks
 
 | variant | height, in | allowable, lb | governed by | steel-only allowable, lb | steel part that governs | turning limit, lb |
 |---|---|---|---|---|---|---|
-| D1-A | 17.6 | 5,660 | top: bearing on wood (side grain) | 6,520 | cap plate: bending under the nut (yield line, simply supported edge) | 1,980 |
+| D1-A | 17.6 | 5,110 | head plate: first yield in bending | 5,110 | head plate: first yield in bending | 1,980 |
 | D1-B | 18.4 | 8,650 | top: bearing on wood (side grain) | 10,850 | screw: yield/buckling (K=2.0) | 1,980 |
 | D1-C | 18.8 | 1,380 | top: bearing on wood (side grain) | 10,850 | screw: yield/buckling (K=2.0) | 1,980 |
 | D1-D | 42.4 | 8,650 | top: bearing on wood (side grain) | 10,850 | screw: yield/buckling (K=2.0) | 1,980 |
 | D2-A | 42.4 | 5,300 | telescope: pin double shear | 5,300 | telescope: pin double shear | 1,980 |
 | D2-B | 42.4 | 5,300 | telescope: pin double shear | 5,300 | telescope: pin double shear | 1,980 |
 | D3-A | 23 | 2,320 | top: bearing on wood (side grain) | 5,410 | cap plate: bending under the nut (yield line, simply supported edge) | 3,570 |
-| D3-B | 22.4 | 8,650 | top: bearing on wood (side grain) | 12,180 | cap plate: bending under the nut (yield line, simply supported edge) | 3,570 |
+| D3-B | 22.4 | 8,650 | top: bearing on wood (side grain) | 10,970 | head plate: first yield in bending | 3,570 |
 | D3-M | 13.8 | 830 | top: bearing on wood (side grain) | 4,470 | body pipe: column, sway mode (K=2.1 on full height) | 1,110 |
-| D4 | 5.9 | 720 | top: bearing on wood (side grain) | 1,230 | screw: yield/buckling (K=2.0) | 270 |
+| D4 | 5.9 | 720 | top: bearing on wood (side grain) | 780 | head plate: first yield in bending | 270 |
 | D5 | 71.8 | 6,400 | base: bearing on wood block (side grain) | 9,900 | timber post: NDS column (Ke=1.0, CD=1.0) | 3,270 |
-| M1 | 19.8 | 10,630 | top: bearing on wood (side grain) | 14,810 | screw: yield/buckling (K=2.0) | 3,270 |
+| M1 | 19.8 | 10,230 | head plate: first yield in bending | 10,230 | head plate: first yield in bending | 3,270 |
 | M1-F | 19.8 | 10,630 | top: bearing on wood (side grain) | 14,810 | screw: yield/buckling (K=2.0) | 3,270 |
 | M1-H | 20 | 14,810 | screw: yield/buckling (K=2.0) | 14,810 | screw: yield/buckling (K=2.0) | 3,270 |
 | M2 | 17.4 | 8,650 | top: bearing on wood (side grain) | 11,310 | screw: yield/buckling (K=2.0) | 1,980 |
-| C1 | 18.9 | 8,800 | top: bearing on wood (side grain) | 10,390 | screw: yield/buckling (K=2.0) | 6,230 |
-| S1 | 19.5 | 15,330 | top: bearing on wood (side grain) | 17,060 | weld: pipe to plates (fillet all round, no end bearing assumed) | 9,400 |
-| X1 | 5.4 | 7,110 | base plate: first yield round the nut (uniform pad pressure) | 7,110 | base plate: first yield round the nut (uniform pad pressure) | 6,230 |
+| C1 | 18.9 | 8,800 | top: bearing on wood (side grain) | 9,180 | head plate: first yield in bending | 6,230 |
+| C1A | 18.6 | 9,200 | top: bearing on wood (side grain) | 9,350 | head plate: first yield in bending | 6,550 |
+| S1 | 19.5 | 15,330 | top: bearing on wood (side grain) | 16,940 | head plate: first yield in bending | 9,400 |
+| X1 | 5.5 | 7,110 | base plate: first yield round the nut (uniform pad pressure) | 7,110 | base plate: first yield round the nut (uniform pad pressure) | 6,230 |
 | X2 | 6.5 | 14,410 | base plate: first yield round the nut (uniform pad pressure) | 14,410 | base plate: first yield round the nut (uniform pad pressure) | 9,400 |
 | J1 | 18 | 5,080 | top: bearing on wood (side grain) | 5,260 | screw: yield/buckling (K=2.0) | 3,800 |
 | J1-C | 18.9 | 5,080 | top: bearing on wood (side grain) | 10,390 | screw: yield/buckling (K=2.0) | 6,230 |
 
-**F1. The wood governs.** For every design with a real head plate the pine beam reaches its NDS bearing value before any steel part reaches its allowable: D1-B 8.7 kip against 10.8 kip for its steel, D3-B 8.7 kip against 12.2 kip. The exceptions are the telescoping jacks, where the 1/2 in pin governs at 5.3 kip.
+**F1. The wood governs.** For every design with a real head plate the pine beam reaches its NDS bearing value before any steel part reaches its allowable: D1-B 8.7 kip against 10.8 kip for its steel, D3-B 8.7 kip against 11.0 kip. The exceptions are the telescoping jacks, where the 1/2 in pin governs at 5.3 kip.
 
 **F2. A bare nut is not a head.** The "second nut flush with the bolt top" option (D1-C) and the welded top nut of the first threaded-rod jacks (D3-A) bear on about 2 to 3.5 square inches and are limited to 1.4 kip and 2.3 kip. The mini jack D3-M is limited to 0.8 kip the same way.
 
@@ -132,7 +135,7 @@ Greased, every thread here needs about 12 to 24 ft-lb per kip. All are self-lock
 
 | variant | plumb and braced | 0.5° | 1° | 2° | 3° | 4° | 5° | 7.5° | 10° |
 |---|---|---|---|---|---|---|---|---|---|
-| D1-A | 5,660 | 3,190 | 3,020 | 2,680 | 2,330 | 1,980 | 1,580 | 0 | 0 |
+| D1-A | 5,110 | 3,190 | 3,020 | 2,680 | 2,330 | 1,980 | 1,580 | 0 | 0 |
 | D1-B | 8,650 | 5,460 | 4,920 | 3,670 | 2,700 | 2,130 | 1,630 | 240 | 0 |
 | D1-C | 1,380 | 1,380 | 1,380 | 1,380 | 550 | 240 | 0 | 0 | 0 |
 | D1-D | 8,650 | 4,740 | 3,310 | 1,830 | 820 | 0 | 0 | 0 | 0 |
@@ -142,13 +145,14 @@ Greased, every thread here needs about 12 to 24 ft-lb per kip. All are self-lock
 | D3-B | 8,650 | 8,650 | 6,000 | 4,630 | 3,880 | 3,200 | 2,390 | 0 | 0 |
 | D3-M | 830 | 830 | 830 | 830 | 320 | 0 | 0 | 0 | 0 |
 | D5 | 6,400 | 2,920 | 2,450 | 1,020 | 0 | 0 | 0 | 0 | 0 |
-| M1 | 10,630 | 5,760 | 4,920 | 3,060 | 2,170 | 1,660 | 1,360 | 890 | 0 |
+| M1 | 10,230 | 5,760 | 4,920 | 3,060 | 2,170 | 1,660 | 1,360 | 890 | 0 |
 | M1-F | 10,630 | 7,590 | 6,440 | 5,090 | 3,930 | 3,120 | 2,580 | 1,730 | 1,150 |
 | M1-H | 14,810 | 8,690 | 7,340 | 5,190 | 3,900 | 3,090 | 2,550 | 1,770 | 1,180 |
 | M2 | 8,650 | 5,800 | 5,060 | 3,800 | 2,820 | 2,240 | 1,760 | 640 | 0 |
 | C1 | 8,800 | 5,490 | 4,970 | 3,600 | 2,650 | 2,070 | 1,490 | 0 | 0 |
+| C1A | 9,200 | 5,710 | 5,420 | 4,830 | 4,130 | 3,370 | 2,770 | 960 | 0 |
 | S1 | 15,330 | 9,700 | 9,220 | 8,250 | 6,770 | 5,420 | 4,480 | 2,160 | 0 |
-| X1 | 7,110 | 5,710 | 5,430 | 4,860 | 3,950 | 3,260 | 2,750 | 1,950 | 1,510 |
+| X1 | 7,110 | 5,770 | 5,460 | 4,830 | 3,910 | 3,200 | 2,700 | 1,920 | 1,480 |
 | X2 | 14,410 | 10,800 | 9,870 | 9,090 | 8,320 | 7,340 | 6,210 | 4,470 | 3,460 |
 | J1 | 5,080 | 3,120 | 2,550 | 1,640 | 1,130 | 0 | 0 | 0 | 0 |
 | J1-C | 5,080 | 5,000 | 3,720 | 2,650 | 2,010 | 540 | 0 | 0 | 0 |
@@ -182,6 +186,7 @@ Sensitivity to the one wood property that was not confirmed (mean crushing stres
 | variant | weakest pair of hinges at 2 kip | at 4 kip | at 8 kip |
 |---|---|---|---|
 | C1 | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
+| C1A | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
 | D1-A | nut/cap plate + head/beam | nut/cap plate + head/beam | base plate/wood pad + head/beam |
 | D1-B | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
 | D1-C | nut/cap plate + head/beam | nut/cap plate + head/beam | nut/cap plate + head/beam |
@@ -230,9 +235,11 @@ The solid model confirms the bending stress the hand formula predicts when the l
 | D3-B | 22.4 | 47,703 | 55.2 | 60.9 | 0.905 | 54.8 | 32.7 |
 | M1-F | 19.8 | 50,511 | 92.8 | 104 | 0.895 | 89.6 | 28.2 |
 | C1 | 18.9 | 33,730 | 74.4 | 84.2 | 0.884 | 54.6 | 20.3 |
+| C1A | 18.6 | 36,385 | 115 | 119 | 0.97 | 116 | 28.2 |
 | S1 | 19.5 | 44,734 | 121 | 120 | 1.002 | 200 | 40.4 |
+| J1 | 18 | 24,501 | 25.3 | 27.5 | 0.918 | 19.7 | 11.1 |
 
-**F10. Elastic buckling does not govern short jacks.** Whole-jack elastic buckling loads (fixed base, free head) are 1.7 to 3.7 times the screw's yield load for the jacks under 2 ft, and 1.2 times for the 42 in D1-D. Yield of the screw, crushing of the wood and rocking come first. Column buckling of the pipe body starts to matter above about 3 ft for 2 in pipe when free to sway, and for timber posts at any practical height; the AISC and NDS column curves in Layer 1 cover both.
+**F10. Elastic buckling does not govern short jacks.** Whole-jack elastic buckling loads (fixed base, free head) are 1.7 to 4.1 times the screw's yield load for the jacks under 2 ft, and 1.2 times for the 42 in D1-D. Yield of the screw, crushing of the wood and rocking come first. Column buckling of the pipe body starts to matter above about 3 ft for 2 in pipe when free to sway, and for timber posts at any practical height; the AISC and NDS column curves in Layer 1 cover both.
 
 ![pipe columns](../results/figs/L1_pipe_columns.png)
 
@@ -245,39 +252,39 @@ The solid model confirms the bending stress the hand formula predicts when the l
 | S0 wood pad, 4x6 beam | D1-B | 18.4 | 8,650 | 6.02 | 3.45 | 3,670 | 1,630 |
 | S0 wood pad, 4x6 beam | D3-B | 22.4 | 8,650 | 6 | 4.99 | 4,630 | 2,390 |
 | S0 wood pad, 4x6 beam | M1-F | 19.8 | 10,630 | 9.67 | 5.4 | 5,090 | 2,580 |
-| S0 wood pad, 4x6 beam | M1 | 19.8 | 10,630 | 5.59 | 2.65 | 3,060 | 1,360 |
+| S0 wood pad, 4x6 beam | M1 | 19.8 | 10,230 | 5.59 | 2.65 | 3,060 | 1,360 |
 | S1 one 4x4 block (3.5 wide) | D1-B | 21.9 | 8,650 | 5.06 | 2.9 | 3,220 | 1,230 |
 | S1 one 4x4 block (3.5 wide) | D3-B | 25.9 | 8,650 | 5.2 | 4.32 | 4,390 | 1,470 |
 | S1 one 4x4 block (3.5 wide) | M1-F | 23.2 | 10,630 | 7.06 | 4.59 | 4,680 | 2,240 |
-| S1 one 4x4 block (3.5 wide) | M1 | 23.2 | 10,630 | 3.56 | 2.25 | 2,670 | 0 |
+| S1 one 4x4 block (3.5 wide) | M1 | 23.2 | 10,230 | 3.56 | 2.25 | 2,670 | 0 |
 | S2 three 4x4 blocks stacked in line | D1-B | 28.9 | 8,650 | 3.84 | 2.2 | 2,610 | 0 |
 | S2 three 4x4 blocks stacked in line | D3-B | 32.9 | 8,650 | 4.09 | 3.4 | 3,920 | 0 |
 | S2 three 4x4 blocks stacked in line | M1-F | 30.2 | 10,630 | 5.44 | 3.53 | 3,880 | 1,640 |
-| S2 three 4x4 blocks stacked in line | M1 | 30.2 | 10,630 | 2.74 | 1.73 | 2,130 | 0 |
+| S2 three 4x4 blocks stacked in line | M1 | 30.2 | 10,230 | 2.74 | 1.73 | 2,130 | 0 |
 | S3 two 2x6 flat shims | D1-B | 21.4 | 8,650 | 5.18 | 2.97 | 3,280 | 1,290 |
 | S3 two 2x6 flat shims | D3-B | 25.4 | 8,650 | 5.3 | 4.41 | 4,420 | 1,600 |
 | S3 two 2x6 flat shims | M1-F | 22.8 | 10,630 | 8.42 | 4.69 | 4,750 | 2,280 |
-| S3 two 2x6 flat shims | M1 | 22.8 | 10,630 | 4.86 | 2.3 | 2,720 | 1,160 |
+| S3 two 2x6 flat shims | M1 | 22.8 | 10,230 | 4.86 | 2.3 | 2,720 | 1,160 |
 | S3b two 2x4 flat shims (3.5 wide) | D1-B | 21.4 | 8,650 | 5.18 | 2.97 | 3,280 | 1,290 |
 | S3b two 2x4 flat shims (3.5 wide) | D3-B | 25.4 | 8,650 | 5.3 | 4.41 | 4,420 | 1,600 |
 | S3b two 2x4 flat shims (3.5 wide) | M1-F | 22.8 | 10,630 | 7.21 | 4.69 | 4,750 | 2,280 |
-| S3b two 2x4 flat shims (3.5 wide) | M1 | 22.8 | 10,630 | 3.64 | 2.3 | 2,720 | 0 |
+| S3b two 2x4 flat shims (3.5 wide) | M1 | 22.8 | 10,230 | 3.64 | 2.3 | 2,720 | 0 |
 | S4 one 6x6 block | D1-B | 23.9 | 6,560 | 4.64 | 2.66 | 3,020 | 1,000 |
 | S4 one 6x6 block | D3-B | 27.9 | 8,650 | 4.82 | 4.01 | 4,250 | 940 |
 | S4 one 6x6 block | M1-F | 25.2 | 10,630 | 7.59 | 4.23 | 4,440 | 2,070 |
-| S4 one 6x6 block | M1 | 25.2 | 10,630 | 4.38 | 2.07 | 2,490 | 980 |
+| S4 one 6x6 block | M1 | 25.2 | 10,230 | 4.38 | 2.07 | 2,490 | 980 |
 | S5 crossed 4x4 crib, 3 per layer, 2 layers | D1-B | 25.4 | 8,650 | 4.37 | 2.5 | 2,880 | 820 |
 | S5 crossed 4x4 crib, 3 per layer, 2 layers | D3-B | 29.4 | 8,650 | 4.58 | 3.81 | 4,150 | 540 |
 | S5 crossed 4x4 crib, 3 per layer, 2 layers | M1-F | 26.8 | 10,630 | 7.17 | 3.99 | 4,260 | 1,950 |
-| S5 crossed 4x4 crib, 3 per layer, 2 layers | M1 | 26.8 | 10,630 | 4.13 | 1.96 | 2,360 | 1,010 |
+| S5 crossed 4x4 crib, 3 per layer, 2 layers | M1 | 26.8 | 10,230 | 4.13 | 1.96 | 2,360 | 1,010 |
 | S6 as S5, 4 layers | D1-B | 32.4 | 8,650 | 3.42 | 1.96 | 2,360 | 0 |
 | S6 as S5, 4 layers | D3-B | 36.4 | 8,650 | 3.7 | 3.08 | 3,710 | 0 |
 | S6 as S5, 4 layers | M1-F | 33.8 | 10,630 | 5.69 | 3.16 | 3,590 | 1,470 |
-| S6 as S5, 4 layers | M1 | 33.8 | 10,630 | 3.28 | 1.55 | 1,920 | 0 |
+| S6 as S5, 4 layers | M1 | 33.8 | 10,230 | 3.28 | 1.55 | 1,920 | 0 |
 | S7 wood pad + 4x6 header flat under beam | D1-B | 21.9 | 9,890 | 5.06 | 2.9 | 3,220 | 1,230 |
 | S7 wood pad + 4x6 header flat under beam | D3-B | 25.9 | 9,890 | 5.74 | 4.86 | 4,900 | 2,210 |
 | S7 wood pad + 4x6 header flat under beam | M1-F | 23.2 | 14,810 | 8.74 | 4.54 | 4,620 | 2,220 |
-| S7 wood pad + 4x6 header flat under beam | M1 | 23.2 | 14,810 | 3.95 | 2.2 | 2,620 | 0 |
+| S7 wood pad + 4x6 header flat under beam | M1 | 23.2 | 10,230 | 3.95 | 2.2 | 2,620 | 0 |
 | S7b wood pad + 6x6 header under beam | D1-B | 23.9 | 6,560 | 4.64 | 2.66 | 3,020 | 1,050 |
 | S7b wood pad + 6x6 header under beam | D3-B | 27.9 | 6,560 | 4.92 | 3.7 | 3,610 | 1,120 |
 | S7b wood pad + 6x6 header under beam | M1-F | 25.2 | 10,080 | 7.94 | 4.16 | 4,330 | 2,040 |
@@ -373,7 +380,7 @@ All use material from a steel yard and a fastener house: A53-B Schedule 40 and 8
 |---|---|---|---|---|---|---|
 | D1-B | 8,650 | 4,920 | 3,670 | 2,700 | 1,630 | 1,980 |
 | M2 | 8,650 | 5,060 | 3,800 | 2,820 | 1,760 | 1,980 |
-| M1 | 10,630 | 4,920 | 3,060 | 2,170 | 1,360 | 3,270 |
+| M1 | 10,230 | 4,920 | 3,060 | 2,170 | 1,360 | 3,270 |
 | M1-F | 10,630 | 6,440 | 5,090 | 3,930 | 2,580 | 3,270 |
 | M1-H | 14,810 | 7,340 | 5,190 | 3,900 | 2,550 | 3,270 |
 | C1 | 8,800 | 4,970 | 3,600 | 2,650 | 1,490 | 6,230 |

@@ -44,6 +44,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | base: bearing on wood block (side grain) | 33,968 | - | 20,340 | effective footprint 6.00 x 6.00 in (plate 6 x 0.5) |
 | cap plate: bending under the nut (yield line, simply supported edge) | 36,158 | 1.67 | 21,651 | t = 0.5 in; allowable stays below first yield in the solid FE models; clamped-edge bound 72.3 kip |
 | weld: pipe to plates (fillet all round, no end bearing assumed) | 61,219 | 2 | 30,610 | 0.188 in effective leg, E7018 |
+| head plate: first yield in bending | 33,035 | 1 | 33,035 | welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.75 in, overhang 3.28 in |
 | body pipe: column, sway mode (K=2.1 on full height) | 68,209 | 1.67 | 40,843 | 3" Sch 40, KL = 42 in |
 | body pipe: column, top held (K=1.0) | 71,786 | 1.67 | 42,986 | KL = 20 in |
 | threads: stripping | 90,257 | 2 | 45,128 | engaged length 1.25 in, nut Fu 60 ksi assumed |

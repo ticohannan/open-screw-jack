@@ -111,6 +111,7 @@ Total $2,006 for 10, or $201 each; 6 % of that is estimated prices. Sources: [`d
 | column: with bow, off-centre load and the soft screw | 29,851 | - | 7,100 |
 | telescope: pin double shear | 16,567 | 2 | 8,283 |
 | top: bearing on wood | 17,726 | - | 11,356 |
+| head plate: first yield in bending | 11,739 | 1 | 11,739 |
 | telescope: pin bearing in inner pipe holes | 25,780 | 2 | 12,890 |
 | screw: yield/buckling | 24,467 | 1.67 | 14,651 |
 | telescope: inner pipe net section at holes | 28,253 | 1.67 | 16,918 |

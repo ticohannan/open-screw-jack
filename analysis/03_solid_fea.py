@@ -452,7 +452,7 @@ if want("f12"):
         haf = j.head_af or j.af                                          # the nut the loose plate rests on
         ecc = 0.0
         if sup == "root":
-            label, r_sup = ("screw end, welded" if leg else "screw end at root diameter"), rs + leg
+            label, r_sup = ("screw end, welded" if leg else "screw end at root diameter"), rs      # strip overhang from the root radius
         elif sup == "nut":
             label, r_sup, leg = f"top of the {haf:g} in nut", haf / 2, 0.0
         elif sup == "edge":                                              # beam out of square: the plate bears on one edge of the nut
@@ -490,7 +490,7 @@ if want("f12"):
             if sup == "edge":
                 clear = (np.abs(x) > 0.2887 * haf + KO) | (y > haf / 2 + KO) | (y < haf / 2 - 0.25 - KO)
             else:
-                clear = r > (r_sup / (0.866 if sup == "nut" else 1.0)) + KO          # outside the hex's corners
+                clear = r > (r_sup / (0.866 if sup == "nut" else 1.0)) + leg + KO    # outside the weld toe or the hex's corners
             under = (np.abs(z) < 1e-6) & clear & (np.abs(x) < hw / 2 - KO) & (np.abs(y) < hl / 2 - KO)
             top = (np.abs(z - ht - PAD) < 1e-6) & (np.abs(x) < pw / 2 - KO) & (np.abs(y) < pd_ / 2 - KO)
             su, st_ = float(np.nanmax(vm[under])), float(np.nanmax(vm[top])); sm = max(su, st_)

@@ -106,6 +106,7 @@ Total $914 for 10, or $91 each; 17 % of that is estimated prices. Sources: [`doc
 | screw: yield/buckling | 18,125 | 1.67 | 10,853 |
 | telescope: pin bearing in inner pipe holes | 27,186 | 2 | 13,593 |
 | telescope: pin bearing in outer pipe holes | 28,927 | 2 | 14,463 |
+| head plate: first yield in bending | 16,790 | 1 | 16,790 |
 | cap plate: bending under the nut | 32,231 | 1.67 | 19,300 |
 | telescope: inner pipe column | 35,657 | 1.67 | 21,352 |
 | weld: pipe to plates | 52,474 | 2 | 26,237 |

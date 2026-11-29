@@ -101,6 +101,7 @@ Total $410 for 10, or $41 each; 30 % of that is estimated prices. Sources: [`doc
 | base: bearing on wood block | 15,097 | - | 9,888 |
 | screw: yield/buckling | 18,125 | 1.67 | 10,853 |
 | weld: pipe to plates | 29,245 | 2 | 14,623 |
+| head plate: first yield in bending | 16,790 | 1 | 16,790 |
 | body pipe: column, sway mode | 31,112 | 1.67 | 18,630 |
 | body pipe: column, top held (K=1.0) | 34,188 | 1.67 | 20,472 |
 | cap plate: bending under the nut | 43,549 | 1.67 | 26,077 |

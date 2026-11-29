@@ -10,7 +10,7 @@ labour and tools are not counted.
 - **Batch size matters because steel is sold in sticks.** At 4 jacks most of what you pay for is left over. At 10 to 16 the cost per jack settles.
 - **Surplus (less-than-prime) steel roughly halves the steel cost.** Texas Iron & Metal listed plate at $59.50 to $73.50 per 100 lb in its July 2026 specials; $0.75 per lb is used here to allow for small pieces. Retail cut lengths at Steel Supply L.P. work out near $1.47 per lb for flat bar and $2.05 per lb for pipe.
 - **Rod and nuts cost more than first priced.** The 1 in rod is now the plain-finish one ($37.91, or $89.13 for three) because it is welded; the first table used a zinc-plated rod at $18.94. The 1-1/2 in Acme rod ($22.31 per ft) and nut ($21.86) are now the maker's listed prices. C1 rose about $10 a jack at ten and S1 about $24.
-- **Low-clearance and joist jacks:** X1 about $35 and X2 about $116 each at ten; J1 about $38 and J1-C about $61 (`low_clearance.md`).
+- **Low-clearance and joist jacks:** X1 about $41 and X2 about $116 each at ten; J1 about $38 and J1-C about $61 (`low_clearance.md`).
 - **For a tall 4x4 post, buying the screw hardware is cheaper than building it.** Import 4x4 shore jacks were listed near $39 and the Akron near $94, against $96 per TC including its post, lagged base and cap. Seller ratings were not verified.
 
 ## Cost per jack
@@ -37,7 +37,7 @@ labour and tools are not counted.
 | C1 | 85.3 | 53.4 | 57.7 | 41.9 | 0.11 | 51.2 | 39 | 46.1 | 12.9 |
 | C1A | 79.2 | 47.2 | 55.9 | 40.1 | 0.13 | 50.5 | 38.3 | 41.1 | 14.6 |
 | S1 | 158.00 | 94.6 | 114.07 | 89.4 | 0.18 | 114.67 | 88.1 | 100.09 | 24.1 |
-| X1 | 43.9 | 36.8 | 35.2 | 31 | 0.17 | 34.8 | 28.7 | 30.6 | 6.9 |
+| X1 | 67.8 | 37.4 | 41.4 | 31.6 | 0.14 | 36.1 | 29.3 | 31.6 | 7.8 |
 | X2 | 147.50 | 102.16 | 116.32 | 96.9 | 0.18 | 112.84 | 95.6 | 103.02 | 19.4 |
 | J1 | 56.5 | 34.8 | 37.7 | 27.5 | 0.44 | 35.6 | 25.7 | 27.4 | 9.8 |
 | J1-C | 90.8 | 54.5 | 60.9 | 42.9 | 0.19 | 54 | 40.1 | 47.7 | 14.6 |
