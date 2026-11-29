@@ -714,7 +714,9 @@ if want("f11"):
             h = float(os.environ.get("OSJ_F11_H", "0.2"))
             ang, pair = dz.sway_tip_angle(j, site, P)
             d_cf = math.tan(math.radians(ang)) * Htot
-            tag = f"f11_rock_{key}_{int(P)}_{int(round(h * 1000))}"
+            wood = os.environ.get("OSJ_F11_WOOD", "columns")          # columns: the wood can crush; linear: it cannot
+            hc = 1.0 if wood == "columns" else 0.0                    # height of the crushable wood layer
+            tag = f"f11_rock_{key}_{int(P)}_{int(round(h * 1000))}" + ("_col" if hc else "")
             s = fea.Solid(tag, FEA / tag)
             z0 = 2.0; t = j.cap[1]; zc = z0 + t; zh = zc + j.h_screw; ht = j.top[2]; hl = j.head_len; hw = j.top[1]; bw = site.beam["w"]
             s.cyl(0, z0, j.body.OD / 2, "STEEL", 1.5 * h, r_in=j.body.ID / 2)
@@ -722,23 +724,30 @@ if want("f11"):
             s.hexprism(zc, j.nut_h, j.af, "NUT", h, r_in=j.screw.d_minor / 2)
             s.cyl(z0 - 0.5, 0.5 + t + j.h_screw, j.screw.d_minor / 2, "NUT", min(h, 0.15))
             s.vols.append((s.occ.addBox(-hw / 2, -hl / 2, zh, hw, hl, ht), "NUT", 1.5 * h))
-            s.vols.append((s.occ.addBox(-bw / 2, -hl / 2 - 0.25, zh + ht, bw, hl + 0.5, 0.3), "PLAT", 2.5 * h))
+            if hc:                                                    # separate square wood columns, free to bulge sideways
+                pc, gap = 0.5, 0.04
+                nx, ny = int(round(bw / pc)), int(round((hl + 0.5) / pc))
+                for a in range(nx):
+                    for b in range(ny):
+                        s.vols.append((s.occ.addBox(-bw / 2 + a * bw / nx + gap / 2, -hl / 2 - 0.25 + b * (hl + 0.5) / ny + gap / 2, zh + ht,
+                                                    bw / nx - gap, (hl + 0.5) / ny - gap, hc), "WOOD", max(h, 0.25)))
+            s.vols.append((s.occ.addBox(-bw / 2, -hl / 2 - 0.25, zh + ht + hc, bw, hl + 0.5, 0.3), "PLAT", 2.5 * h))
             nn, ne = s.mesh(hmax=0.4)
             com = lambda tg: gmsh.model.occ.getCenterOfMass(2, tg); bb = lambda tg: gmsh.model.getBoundingBox(2, tg)
             i1 = [tg for d, tg in gmsh.model.getEntities(2) if abs(com(tg)[2] - zc) < 1e-6 and abs(bb(tg)[5] - bb(tg)[2]) < 1e-6 and bb(tg)[3] < j.cap[0] / 2 - 1e-3]
             i2 = [tg for d, tg in gmsh.model.getEntities(2) if abs(com(tg)[2] - (zh + ht)) < 1e-6 and abs(bb(tg)[5] - bb(tg)[2]) < 1e-6
                   and bb(tg)[3] < bw / 2 + 1e-3 and bb(tg)[4] < hl / 2 + 1e-3]
             m1, s1 = s.split(i1, {"NUT"})
-            m2, s2 = s.split(i2, {"PLAT"})                 # m2: head top faces, s2: platen faces
+            m2, s2 = s.split(i2, {"PLAT", "WOOD"})         # m2: head top faces, s2: platen or wood faces
             plat = sorted({int(v) for v in s.elems["PLAT"][1].ravel()})
             R, Q = int(s.nid.max()) + 1, int(s.nid.max()) + 2
-            s.xyz = np.vstack([s.xyz, [[0, 0, zh + ht + 0.3], [0, 0, zh + ht + 0.3]]]); s.nid = np.concatenate([s.nid, [R, Q]])
+            s.xyz = np.vstack([s.xyz, [[0, 0, zh + ht + hc + 0.3], [0, 0, zh + ht + hc + 0.3]]]); s.nid = np.concatenate([s.nid, [R, Q]])
             s.idx = {int(tg): i for i, tg in enumerate(s.nid)}
             wk = [s.nearest(j.af / 2, 0, zc + j.nut_h / 2), s.nearest(-j.af / 2, 0, zc + j.nut_h / 2)]
             e0 = ne + 1
             extra = "\n".join([
                 s.contact_cards(m1, s1, k=1.0e7, mu=0.3, name="C1", stick=2.0e5),
-                s.contact_cards(s2, m2, k=hb["ks"], mu=0.3, name="C2", stick=hb["ks"]),      # slave: head top; master: platen
+                s.contact_cards(s2, m2, k=1.0e6 if hc else hb["ks"], mu=0.3, name="C2", stick=1.0e5 if hc else hb["ks"]),      # slave: head top; master: platen
                 "*NSET, NSET=PLAT"] + [", ".join(str(v) for v in plat[i:i + 12]) for i in range(0, len(plat), 12)] + [
                 f"*NSET, NSET=NREF\n{R}", f"*RIGID BODY, NSET=PLAT, REF NODE={R}, ROT NODE={Q}",
                 f"*BOUNDARY\n{Q}, 1, 3\n{R}, 1, 2",
@@ -748,6 +757,8 @@ if want("f11"):
             st1 = f"*STEP, NLGEOM, INC=100\n*STATIC\n0.25, 1., 1e-6, 0.5\n*CLOAD\n{R}, 3, {-P:.6g}\n*NODE PRINT, NSET=NREF\nU, RF\n*END STEP"
             st2 = f"*STEP, NLGEOM, INC=400\n*STATIC\n0.005, 1., 1e-7, 0.015\n*BOUNDARY\n{R}, 1, 1, {dmax:.6g}\n*NODE PRINT, NSET=NREF\nU, RF\n*NODE FILE\nU\n*END STEP"
             mats = [fea.STEEL_PL, fea.STEEL_PL.replace("NAME=STEEL", "NAME=NUT"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=PLAT")]
+            if hc:      # stiffness ks over the layer's height; yields at the crushing pressure fu, nearly flat after
+                mats.append(f"*MATERIAL, NAME=WOOD\n*ELASTIC\n{hb['ks'] * hc:.6g}, 0.\n*PLASTIC\n{hb['fu']:.6g}, 0.\n{1.1 * hb['fu']:.6g}, 1.\n")
             job = s.write(mats, lambda x, y, z: abs(z) < 1e-6, [dict(kind="raw", text=st1), dict(kind="raw", text=st2)], extra=extra)
             rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000")))
             txt = (FEA / tag / f"{job}.dat").read_text()
@@ -762,11 +773,11 @@ if want("f11"):
                 sg = np.where((H[:-1] > 0) & (H[1:] <= 0))[0]
                 if len(sg):
                     i = sg[0]; tip = float(d[i] + (d[i + 1] - d[i]) * H[i] / (H[i] - H[i + 1]))
-            rows.append(dict(variant=key, load_lb=P, mesh_h_in=h, nodes=nn, finished=rc == 0, steps_read=int(n),
+            rows.append(dict(variant=key, load_lb=P, mesh_h_in=h, wood=wood, nodes=nn, finished=rc == 0, steps_read=int(n),
                              fe_tip_offset_in=None if tip is None else round(tip, 4), fe_tip_lean_deg=None if tip is None else round(math.degrees(math.atan(tip / Htot)), 2),
                              fe_peak_side_force_lb=round(float(H.max()), 1) if n else None, fe_last_offset_in=round(float(d[-1]), 4) if n else None,
                              formula_tip_offset_in=round(d_cf, 4), formula_tip_lean_deg=round(ang, 2), formula_pair=pair))
-            pd.DataFrame(dict(offset_in=d, side_force_lb=H)).to_csv(TAB / f"rocking_curve_{key}_{int(P)}.csv", index=False)
+            pd.DataFrame(dict(offset_in=d, side_force_lb=H)).to_csv(TAB / (f"rocking_curve_{key}_{int(P)}" + ("_col" if hc else "") + ".csv"), index=False)
             print(rows[-1], flush=True)
-    print(merge_rows("fea_rocking.csv", pd.DataFrame(rows), ["variant", "load_lb", "mesh_h_in"]).to_string(index=False))
+    print(merge_rows("fea_rocking.csv", pd.DataFrame(rows), ["variant", "load_lb", "mesh_h_in", "wood"]).to_string(index=False))
 

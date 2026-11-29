@@ -275,3 +275,35 @@ later than the formula, and the formula stays the rating.
 Options: `OSJ_F6E_KEYS`, `OSJ_F6E_F` (mesh factors), `OSJ_F2E_KEYS`, `OSJ_F2E_SEAT`, `OSJ_F6C_KEYS`, `OSJ_F6C_F`,
 `OSJ_F5T_H`, `OSJ_F10_H`, `OSJ_F10_LB`, `OSJ_F11_KEYS`, `OSJ_F11_LB`, `OSJ_F11_H`, and for all cases `OSJ_THREADS`
 and `OSJ_CCX_TIMEOUT` (seconds).
+
+## Addendum 2026-11-29: finer meshes for the new cases; what is reported as a rating
+
+Ratings stay on first yield. A plastic collapse load is worked out to show how far a part is from failing once it
+has started to yield; it is never the number to load a jack to.
+
+| case | result at the finest mesh run | meshes |
+|---|---|---|
+| f6e, X1 base-plate collapse | 19,050 lb | 20,070 / 19,360 / 19,050 lb at plate mesh 0.14 / 0.093 / 0.07 in |
+| f6e, X2 base-plate collapse | 37,870 lb | 38,600 / 37,870 lb at 0.14 / 0.093 in |
+| f6c, X2 elastic stress, keep-out | 14.17 MPa per kip | 15.68 / 14.38 / 14.17 at mesh factor 1 / 1.5 / 2 |
+| f2e, C1A and S1 cap plate | no collapse up to 34,810 lb | the same at 0.14 and 0.085 in |
+| f5t, TS bonded buckling | 12,037 lb | one mesh (0.3 in, 135k nodes); stepped beam 12,024 lb |
+| f10, C1 nut in contact | 15.9 MPa per kip under the plate, first local yield about 15,600 lb | 14.6 / 15.5 / 15.9 MPa per kip at 0.2 / 0.14 / 0.09 in, still rising about 3 % a step |
+
+X1 and X2: the plates collapse at about 2.7 and 2.6 times their first-yield figures (7.1 and 14.4 kip). The ratings
+stay at first yield. A second analysis of both plates is in `solidworks/comparison/`.
+
+C1 cap plate: with the nut modelled as a separate body in contact, the plate first yields locally at about 15.6 kip.
+The thin-seat model of 2026-11-27 (9.9 kip) puts the whole load on a 0.5 mm ring and is the lower bound; the fused
+nut of case f2 (15.2 kip) happens to land near the contact value. C1's braced allowable (8,800 lb) is below all
+three, so nothing in the rating changes; the contact figure is the one to quote for the plate itself once the next
+mesh confirms it.
+
+Rocking (f11) with the wood modelled by a linear bearing stiffness: C1 at 9,000 lb tips at 1.14 in of offset (3.5
+degrees), C1 at 6,000 lb at 1.48 in and C1A at 9,000 lb at 2.05 in, all later than the formula (0.65, 1.11 and
+1.19 in), as expected for wood that cannot crush. C1 at 12,000 lb did not converge and S1 stopped after four
+increments. Since 2026-11-29 the case has a wood layer that can crush (`OSJ_F11_WOOD=columns`, the default): 1 in
+tall separate square columns, 0.5 in pitch, stiffness equal to the bearing stiffness, yielding at the crushing
+pressure, in contact with the head (friction 0.3). `OSJ_F11_WOOD=linear` gives the earlier model. First coarse run
+(C1, 9,000 lb, mesh 0.3 in): side force 1,150 lb at 0.11 in against 1,270 lb for the linear law at the same offset (mesh 0.2 in);
+the run stopped on its time limit there. The free-standing ratings stay on the formula.

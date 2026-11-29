@@ -1,0 +1,140 @@
+{
+ "study": "osj_ts_fused_buckling",
+ "document": "osj_ts_fused.SLDPRT",
+ "base_plane": "top",
+ "studies": {
+  "buck": {
+   "type": "buckling",
+   "load_case": "axial",
+   "create": "ok",
+   "material": {
+    "stand_in": true,
+    "attempts": 1,
+    "apply": 0,
+    "name_after": "User Defined",
+    "e_scale": 1.0
+   },
+   "fix_err": [
+    0
+   ],
+   "loads": [
+    {
+     "end": 0,
+     "components_n": {
+      "dir1_x": 0.0,
+      "dir2_z": 0.0,
+      "normal_y": -4448.2
+     }
+    }
+   ],
+   "ladder": [
+    {
+     "size_mm": 10.0,
+     "error": "ok",
+     "state": 1,
+     "nodes": 86166,
+     "elements": 46740,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 4.421915608424531,
+     "run_error": 0,
+     "run": "ok",
+     "blf": [
+      1.0,
+      12.039227485656738,
+      2.0,
+      12.04000473022461
+     ]
+    },
+    {
+     "size_mm": 6.67,
+     "error": "ok",
+     "state": 1,
+     "nodes": 210744,
+     "elements": 117933,
+     "failed": false,
+     "quality": 1,
+     "mesher": 2,
+     "max_aspect": 3.3131529824583117,
+     "run_error": 0,
+     "run": "ok",
+     "blf": [
+      1.0,
+      12.031696319580078,
+      2.0,
+      12.032975196838379
+     ]
+    }
+   ],
+   "stopped": "mesh stable: last change -0.06 % < 3.33 % and 0.1 % from the reference (tolerance 10 %)",
+   "plots": [
+    {
+     "file": "buck_mode1.png",
+     "mode": 1,
+     "plot_error": "ok",
+     "mode_set": 0,
+     "deformed": 0,
+     "activated": 0,
+     "saved": true
+    },
+    {
+     "file": "buck_mode2.png",
+     "mode": 2,
+     "plot_error": "ok",
+     "mode_set": 0,
+     "deformed": 0,
+     "activated": 0,
+     "saved": true
+    }
+   ]
+  }
+ },
+ "selections": {
+  "axial.fixtures[0]": [
+   {
+    "kind": "plane",
+    "area_mm2": 41290.24,
+    "bbox": [
+     -101.6,
+     -101.6,
+     0.0,
+     101.6,
+     101.6,
+     0.0
+    ]
+   }
+  ],
+  "axial.loads[0]": [
+   {
+    "kind": "plane",
+    "area_mm2": 10322.56,
+    "bbox": [
+     -50.8,
+     -50.8,
+     2438.4,
+     50.8,
+     50.8,
+     2438.4
+    ]
+   }
+  ]
+ },
+ "warnings": [],
+ "faces_matched": {
+  "bottom": 1,
+  "top": 1,
+  "axial.fixtures[0]": 1,
+  "axial.loads[0]": 1
+ },
+ "sandbox_gc": {
+  "applied": true,
+  "deleted": [
+   "osj_ts_fused-axial_buckling_99775.CWR"
+  ],
+  "freed_gb": 0.09,
+  "kept": 0,
+  "kept_gb": 0.0,
+  "in_use": []
+ }
+}

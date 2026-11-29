@@ -81,7 +81,7 @@
    "type": "nonlinear",
    "load_case": "pad",
    "load_steps": 100,
-   "max_factor": 36,
+   "max_factor": 34,
    "limit_ratio": 3,
    "probe": "corner",
    "plasticity_tol": 0.05
@@ -96,9 +96,9 @@
     "study": "collapse",
     "quantity": "limit_load_n",
     "at": "corner",
-    "value": 89276.0,
+    "value": 84739.0,
     "tol_pct": 10,
-    "closed_form": "CalculiX C3D10, plate and nut elastic-plastic A36 (one body), a top corner's deflection 3 times the elastic line: 20,070 lbf at mesh factor 1 (results/tables/fea_recess_base_collapse.csv, case f6e; all meshes: [20070] lbf). First local yield by the elastic run: 36 ksi over the keep-out stress, about 9,960 lbf"
+    "closed_form": "CalculiX C3D10, plate and nut elastic-plastic A36 (one body), a top corner's deflection 3 times the elastic line: 19,050 lbf at mesh factor 2 (results/tables/fea_recess_base_collapse.csv, case f6e; all meshes: [20070, 19360, 19050] lbf). First local yield by the elastic run: 36 ksi over the keep-out stress, about 9,960 lbf"
    }
   ]
  }
