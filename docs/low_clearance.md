@@ -6,7 +6,7 @@ Portfolio pages with drawings, cut lists and build steps: [X1](portfolio/X1.md),
 ## Summary
 
 - **X1 stands 2 in above its pad and lifts 3-1/2 in.** Its coupling nut is welded through the base plate and hangs below it, so only the base plate, a wrench nut and a loose head plate are above the pad. X2 is the same layout with the 1-1/2 in Acme screw: 3 in and 3-1/2 in.
-- **Both need a hole in the ground.** The nut and the screw tail pass through the pad: about 2 in across and 5 in deep for X1, 3-1/8 in and 5 in for X2. Without the hole the travel is under 1 in. `docs/coring_press.md` describes a tool that cuts it under a low beam.
+- **Both need a hole in the ground.** The nut and the screw tail pass through the pad: about 2 in across and 5 in deep for X1, 3 in and 5 in for X2. Without the hole the travel is under 1 in. `docs/coring_press.md` describes a tool that cuts it under a low beam.
 - **From a 5 in gap, one stroke of X1 reaches 8.50 in** (pad, jack, a 1-1/2 in packer, full travel). A short bottle jack on a pad needs 7.5 to 9.0 in, so it fits next; a C1 with its shortest pipe needs 10.4 in.
 - **X1 meets all three McIlhenny pier demands:** 7,109 lb braced, 4,830 lb free-standing at 2 degrees, screw turned under 6,230 lb. X2: 14,415 / 9,090 / 9,395 lb.
 - **The welds round the recessed nut carry the whole load.** One fillet is counted (13,260 lb allowable on X1); a second is made on the other face.
@@ -26,8 +26,8 @@ X1 and X2 put the nut and the screw tail below the base plate instead, in a hole
 
 | tool | closed height, in | gap it needs, in | lift, in | gap it can reach, in | note |
 |---|---|---|---|---|---|
-| X1 on a 2x12 pad | 2 | 3.5 | 3.5 | 7 | needs a 2 in hole 5 in deep in the ground under the pad; with a packer on the head it reaches 8.50 in from a 5 in gap |
-| X2 on a 2x12 pad | 3 | 4.5 | 3.5 | 8 | needs a 3-1/8 in hole 5 in deep in the ground under the pad; with a packer on the head it reaches 8.50 in from a 5 in gap |
+| X1 on a 2x12 pad | 2 | 3.5 | 3.5 | 7 | needs a 1.9 in hole 5 in deep in the ground under the pad; with a packer on the head it reaches 8.50 in from a 5 in gap |
+| X2 on a 2x12 pad | 3 | 4.5 | 3.5 | 8 | needs a 2.875 in hole 5 in deep in the ground under the pad; with a packer on the head it reaches 8.50 in from a 5 in gap |
 | Pro-Lift B-S12D 12 ton shorty on a 2x12 pad | 6 | 7.5 | 4.5 | 12 | seller's heights [ZORO-BJ]; ram and screw together |
 | JET JHJ-12-1/2L 12-1/2 ton low profile on a 2x12 pad | 6.75 | 8.25 | 6.62 | 14.9 | seller's heights [JET-BJ]; ram and screw together |
 | Sunex 4412S 12 ton short on a 2x12 pad | 7.5 | 9 | 6.88 | 15.9 | seller's heights [ZORO-BJ]; ram and screw together |
@@ -51,7 +51,7 @@ X2 uses a 1/2 in packer in step 1. Rules for every step:
 
 1. Make the hole first, then bed the pad level over it. Under a beam with a 5 in gap there is no room to dig straight down: the coring press (`docs/coring_press.md`) cuts X1's hole using the beam as its reaction. Grain of the pad across the beam.
 2. Put the packer between the head plate and the beam, not under the jack.
-3. Build a crib beside the jack before lifting and follow the beam up with shims, never more than 1/2 in behind.
+3. Build a crib beside the jack before lifting and follow the beam up with shims, never more than 1/2 in behind. The pad, the packer and the crib are each one defined piece: `docs/site_kit.md` (pad A is the 1-1/2 in pad these heights assume; pad B is the 3 in pad that keeps the soil within its presumptive value).
 4. Lift one pier at most 1/4 in ahead of its neighbours unless the neighbours are free to follow (`docs/mcilhenny.md`).
 5. Let the beam down onto the crib before moving the jack. Nobody reaches under a beam that is held by a jack alone.
 
@@ -62,7 +62,7 @@ If the hole cannot be made (rock, a footing, a pipe), stack two pads with the ho
 | design | lumber | braced allowable, lb | governed by | free-standing at 2 deg, lb | turning limit, lb | tips at, deg, under 3,040 lb | meets all three |
 |---|---|---|---|---|---|---|---|
 | X1 | dry | 7,109 | base plate: first yield round the nut | 4,830 | 6,230 | 12 | yes |
-| X1 | wet pad and beam | 5,629 | base: bearing on wood block | 3,657 | 6,230 | 12 | no |
+| X1 | wet pad and beam | 5,324 | base: bearing on wood block | 3,657 | 6,230 | 12 | no |
 | X2 | dry | 14,415 | base plate: first yield round the nut | 9,090 | 9,395 | 22.8 | yes |
 | X2 | wet pad and beam | 10,599 | top: bearing on wood | 6,162 | 9,395 | 21.8 | yes |
 
@@ -75,7 +75,7 @@ Demands: 6,080 lb braced, 3,040 lb free-standing at 2 degrees, 4,560 lb while tu
 | threads: turning under load (wear/galling) | 6,230 | flank pressure limit 1450 psi; holding a static load is not limited by this |
 | base plate: first yield round the nut (uniform pad pressure) | 7,109 | strip formula x 2, the factor the solid model shows (results/tables/fea_recess_base.csv); plastic collapse is about 2.5 times higher |
 | head plate: first yield in bending | 7,878 | loose plate bearing on one edge of its nut, strip formula x 1.20, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 2.66 in |
-| base: bearing on wood block (side grain) | 8,401 | effective footprint 4.00 x 4.00 in (plate 4 x 0.375), less the 1.75 in pad hole |
+| base: bearing on wood block (side grain) | 7,946 | effective footprint 4.00 x 4.00 in (plate 4 x 0.375), less the 2 in pad hole |
 | screw: yield/buckling (K=2.0) | 11,092 | root dia 0.847 in, free length 4.38 in |
 | top: bearing on wood (side grain) | 11,752 | effective footprint 3.50 x 5.57 in (swivel 4 x 0.5) |
 | weld: jacking nut to base plate (one fillet all round counted; a second is made on the other face) | 13,260 | 0.188 in leg, 4.8 in round the hex, E7018; this weld carries the whole load |
@@ -91,7 +91,7 @@ Demands: 6,080 lb braced, 3,040 lb free-standing at 2 degrees, 4,560 lb while tu
 | base plate: first yield round the nut (uniform pad pressure) | 14,415 | strip formula x 2, the factor the solid model shows (results/tables/fea_recess_base.csv); plastic collapse is about 2.5 times higher |
 | head plate: first yield in bending | 15,142 | loose plate bearing on one edge of its nut, strip formula x 0.95, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.75 in, overhang 3.88 in |
 | top: bearing on wood (side grain) | 15,820 | effective footprint 3.50 x 8.00 in (swivel 4 x 0.75) |
-| base: bearing on wood block (side grain) | 16,672 | effective footprint 6.00 x 6.00 in (plate 6 x 0.5), less the 2.875 in pad hole |
+| base: bearing on wood block (side grain) | 16,346 | effective footprint 6.00 x 6.00 in (plate 6 x 0.5), less the 3 in pad hole |
 | screw: yield/buckling (K=2.0) | 22,833 | root dia 1.196 in, free length 5.00 in |
 | weld: jacking nut to base plate (one fillet all round counted; a second is made on the other face) | 30,537 | 0.250 in leg, 8.2 in round the hex, E7018; this weld carries the whole load |
 | base plate: shear around the nut | 53,721 | t = 0.5 in |
@@ -99,7 +99,7 @@ Demands: 6,080 lb braced, 3,040 lb free-standing at 2 degrees, 4,560 lb while tu
 | threads: stripping | 128,938 | engaged length 3.00 in, nut Fu 60 ksi assumed |
 
 - **The base plate governs when dry.** Its first yield round the nut sets the allowable; the wood bearing limits are next.
-- **The base plate bears on less wood than it looks:** the pad hole takes 2.4 sq in of X1's 16 and 6.5 of X2's 36. That is counted.
+- **The base plate bears on less wood than it looks:** the pad hole takes 3.1 sq in of X1's 16 and 7.1 of X2's 36. That is counted.
 - **Lean matters little at this height.** At full travel X1 is 5.5 in tall on a 4 in base; under 3,040 lb the closed form tips it at about 12 degrees. The loose head plate is a hinge, so the screw is not bent by a beam that is out of square.
 - **The base plate was checked in a solid model** (`analysis/03_solid_fea.py f6`): the peak stress round the nut is 1.88 (X1) and 1.92 (X2) times a simple strip value; first yield at 7,540 and 15,050 lb. The allowable is held at or below that. The welds are checked by hand only.
 
@@ -109,12 +109,12 @@ Demands: 6,080 lb braced, 3,040 lb free-standing at 2 degrees, 4,560 lb while tu
 
 | design | 2x12 pad length, in | length that works, in | soil pressure under 3,040 lb, psf | against 1,500 psf |
 |---|---|---|---|---|
-| X1 | 12 | 12 | 3,301 | over |
-| X1 | 16 | 16 | 2,465 | over |
-| X1 | 24 | 21.3 | 1,848 | over |
-| X2 | 12 | 12 | 3,406 | over |
-| X2 | 16 | 16 | 2,523 | over |
-| X2 | 24 | 23.3 | 1,715 | over |
+| X1 | 12 | 12 | 3,320 | over |
+| X1 | 16 | 16 | 2,475 | over |
+| X1 | 24 | 21.3 | 1,854 | over |
+| X2 | 12 | 12 | 3,422 | over |
+| X2 | 16 | 16 | 2,531 | over |
+| X2 | 24 | 23.3 | 1,719 | over |
 
 A 2x pad spreads load only about 9 in past the base plate before it bends or shears (`osj/house.py`), so a longer pad does not help.
 Every case is over the 1,500 psf presumptive value [IRC-SOIL]*. That value is for permanent footings; under a jack the pad will bed in, and part of the first stroke goes into the ground.

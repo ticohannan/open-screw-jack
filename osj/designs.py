@@ -169,8 +169,16 @@ def plate_hole_d(j: Jack):
 
 
 def pad_hole_d(j: Jack):
-    """Hole through the pad for a recessed nut: across corners plus 1/8, rounded up to the next 1/8 in."""
-    return math.ceil((j.af / math.cos(math.radians(30)) + 0.125) * 8) / 8
+    """Hole through the pad for a recessed nut: across corners plus 1/4, up to the next 1/4 in (a hole-saw size).
+    X1: 2 in; X2: 3 in. The hole in the ground under it is the coring cup's size (docs/coring_press.md)."""
+    return math.ceil((j.af / math.cos(math.radians(30)) + 0.25) * 4) / 4
+
+
+def ground_hole_d(j: Jack):
+    """Hole in the ground under the pad of a recess build: the outside diameter of the Sch 40 pipe its coring cup is
+    cut from (docs/coring_press.md): the smallest that clears the nut's corners by 1/8 in."""
+    need = j.af / math.cos(math.radians(30)) + 0.125
+    return next(od for od in (1.660, 1.900, 2.375, 2.875, 3.500, 4.000) if od >= need)
 
 
 def evaluate(j: Jack, site: Site = None):

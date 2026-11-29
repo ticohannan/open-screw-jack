@@ -210,7 +210,7 @@ X1,weld: jacking nut to base plate (one fillet all round counted; a second is ma
 X1,wrench nut: bearing on the loose head plate,68808.46997821603,2.0,34404.234989108016,ring area 1.06 in^2,strength
 X1,base plate: shear around the nut,34989.488179356325,1.5,23326.325452904217,t = 0.375 in,strength
 X1,base plate: first yield round the nut (uniform pad pressure),7109.439966037568,1.0,7109.439966037568,"strip formula x 2, the factor the solid model shows (results/tables/fea_recess_base.csv); plastic collapse is about 2.5 times higher",strength
-X1,base: bearing on wood block (side grain),12827.296286461908,,8401.11096605851,"effective footprint 4.00 x 4.00 in (plate 4 x 0.375), less the 1.75 in pad hole",wood
+X1,base: bearing on wood block (side grain),12132.55025170535,,7946.093914851933,"effective footprint 4.00 x 4.00 in (plate 4 x 0.375), less the 2 in pad hole",wood
 X1,top: bearing on wood (side grain),18386.944629742124,,11751.708984875524,effective footprint 3.50 x 5.57 in (swivel 4 x 0.5),wood
 X1,head plate: first yield in bending,7878.125017177128,1.0,7878.125017177128,"loose plate bearing on one edge of its nut, strip formula x 1.20, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 2.66 in",strength
 X2,screw: yield/buckling (K=2.0),38131.24561497554,1.67,22833.08120657218,"root dia 1.196 in, free length 5.00 in",strength
@@ -220,7 +220,7 @@ X2,weld: jacking nut to base plate (one fillet all round counted; a second is ma
 X2,wrench nut: bearing on the loose head plate,192281.38118126304,2.0,96140.69059063152,ring area 2.97 in^2,strength
 X2,base plate: shear around the nut,80581.8515645782,1.5,53721.234376385466,t = 0.5 in,strength
 X2,base plate: first yield round the nut (uniform pad pressure),14414.777143972802,1.0,14414.777143972802,"strip formula x 2, the factor the solid model shows (results/tables/fea_recess_base.csv); plastic collapse is about 2.5 times higher",strength
-X2,base: bearing on wood block (side grain),27842.455793563007,,16672.1292177024,"effective footprint 6.00 x 6.00 in (plate 6 x 0.5), less the 2.875 in pad hole",wood
+X2,base: bearing on wood block (side grain),27298.23806633704,,16346.250339123975,"effective footprint 6.00 x 6.00 in (plate 6 x 0.5), less the 3 in pad hole",wood
 X2,top: bearing on wood (side grain),26419.399999999998,,15820.0,effective footprint 3.50 x 8.00 in (swivel 4 x 0.75),wood
 X2,head plate: first yield in bending,15142.121693411471,1.0,15142.121693411471,"loose plate bearing on one edge of its nut, strip formula x 0.95, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.75 in, overhang 3.88 in",strength
 J1,screw: yield/buckling (K=2.0),8787.68741626512,1.67,5262.088273212647,"root dia 0.627 in, free length 5.25 in",strength

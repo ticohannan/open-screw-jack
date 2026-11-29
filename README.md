@@ -32,6 +32,8 @@ Start here:
 | what it costs for 4, 10 or 16 | [`docs/cost.md`](docs/cost.md), prices read 2026-11-24 and 2026-11-25 |
 | why those two | [`docs/optimization.md`](docs/optimization.md) |
 | to start from a 5 in gap, or lift a joist | [`docs/low_clearance.md`](docs/low_clearance.md) |
+| pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
+| to make the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
 | to repeat it in SolidWorks | [`handoff/solidworks/HANDOVER.md`](handoff/solidworks/HANDOVER.md), the step-by-step runbook; overview in [`handoff/solidworks/`](handoff/solidworks/README.md) |
 
 ## Which design is safe where
@@ -124,7 +126,7 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 | Path | Content |
 |---|---|
 | `osj/` | Python package: `data.py` (materials, pipe, threads, lumber), `designs.py` (the variants and Layer 1 evaluation), `checks.py` (closed-form formulas, lag screws), `stack.py` (OpenSeesPy stack model), `fea.py` (Gmsh + CalculiX), `cad.py` (CadQuery), `tall.py` (tall columns), `house.py` (load take-down, pads, spreaders, joist props), `supplies.py` (sellers and item numbers), `cutlist.py`, `cost.py`, `drawings.py` |
-| `analysis/` | Numbered scripts `00` to `16`, one per step, Jupytext percent format |
+| `analysis/` | Numbered scripts `00` to `19`, one per step, Jupytext percent format |
 | `notebooks/` | Some of the scripts as executed `.ipynb` |
 | `cad/step/` | STEP assemblies, with and without the pad and beam shown for context |
 | `cad/img/` | Renders: outside view and half section |
@@ -159,6 +161,7 @@ python analysis/13_site.py
 python analysis/14_solidworks_handoff.py
 python analysis/17_coring_cup.py
 python analysis/18_cad_crosscheck.py
+python analysis/19_site_kit.py
 ```
 
 `10_optimize.py` reads the demand written by `09`; `11`, `12` and `15` read the tables of `01`, `02`, `03` and `09`; `16` reads `15`; run `06` again before `13`.

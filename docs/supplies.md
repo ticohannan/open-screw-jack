@@ -202,7 +202,7 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 | 2-13/16 in | X2 base plate | hole saw or annular cutter; or torch and grind |
 | 7/16 in | plates drilled for 3/8 lags | twist drill |
 | 5/16 in | J1 lugs, for 1/4 lags | twist drill |
-| 1-3/4 and 2-7/8 in | 2x12 pads under X1 and X2 | wood hole saw or spade bit |
+| 2 and 3 in | 2x12 pads under X1 and X2 | wood hole saw or spade bit |
 
 Drill the screw holes; do not torch them. The two large base-plate holes on X1 and X2 are the exception, because the weld closes the gap.
 

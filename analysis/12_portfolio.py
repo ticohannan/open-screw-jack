@@ -94,7 +94,7 @@ def build_steps(j):
         S.append(f"**Screw:** thread the screw down through the nut from the top until the wrench nut touches. Mark the screw with paint where it leaves the bottom of the nut "
                  f"at {dr.frac(j.travel)} in of lift, then lay a weld bead across its bottom end as the over-travel stop.")
         S.append("**Head plate:** leave it loose. It sits on the wrench nut with the screw end in its hole, long side along the beam, and stays still while the screw turns under it.")
-        S.append(f"**Pad:** bore a {dr.frac(dz.pad_hole_d(j))} in hole through the middle of a 2x12 pad at least 16 in long (grain across the beam).")
+        S.append(f"**Pad:** bore a {dr.frac(dz.pad_hole_d(j))} in hole through the middle of pad A or pad B (`docs/site_kit.md`), grain of the top board across the beam.")
     elif j.body:
         S.append("**Base:** stand the pipe on the centre of the base plate, tack at four points, check it is square both ways, then weld all round.")
         if j.guide_plate:
@@ -285,7 +285,7 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
     if j.recess:
         S += ["### Fitting it under a low beam", "",
               f"Pad 1-1/2 in + jack {dr.frac(j.collapsed)} in = {dr.frac(1.5 + j.collapsed)} in. Fill the rest of the gap with a packer on the head plate, then lift {dr.frac(j.travel)} in. "
-              f"The hole in the ground under the pad must be {dr.frac(dz.pad_hole_d(j) + 0.25)} in across and {math.ceil(j.below[1] - 1.5 + 0.5)} in deep. "
+              f"The hole in the ground under the pad must be {f'{dz.ground_hole_d(j):g}'} in across and {math.ceil(j.below[1] - 1.5 + 0.5)} in deep. "
               "The staged lift from a 5 in gap is worked through in [`docs/low_clearance.md`](../low_clearance.md).", ""]
     if j.body and not is_tall:
         stack = j.base[1] + j.cap[1] + j.nut_h + (j.top[2] if j.top[0] != "nut" else j.nut_h)

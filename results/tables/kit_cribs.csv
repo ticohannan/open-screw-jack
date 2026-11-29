@@ -1,0 +1,3 @@
+crib,piece,per_layer,contacts,capacity_lb,max_height_in,layers_to_max,base_soil_psf_work,base_soil_psf_braced
+short,4x4 x 18 in,2,4,18550.0,30.0,8,1081,2162
+long,4x4 x 24 in,2,4,18550.0,48.0,13,811,1621

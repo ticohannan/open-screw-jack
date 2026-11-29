@@ -88,7 +88,11 @@ views = f"""
   <section><article class="doc">{convert(ROOT / "docs/cost.md")}</article></section>
   <section><article class="doc">{convert(ROOT / "docs/optimization.md")}</article></section>
 </div>
-<div class="view" id="view-low" hidden><section><article class="doc">{convert(ROOT / "docs/low_clearance.md")}</article></section></div>
+<div class="view" id="view-low" hidden>
+  <section><article class="doc">{convert(ROOT / "docs/low_clearance.md")}</article></section>
+  <section><article class="doc">{convert(ROOT / "docs/site_kit.md")}</article></section>
+  <section><article class="doc">{convert(ROOT / "docs/coring_press.md")}</article></section>
+</div>
 <div class="view" id="view-supplies" hidden><section><article class="doc">{convert(ROOT / "docs/supplies.md")}</article></section></div>
 <div class="view" id="view-tall" hidden><section><article class="doc">{convert(ROOT / "docs/tall_lifts.md")}</article></section></div>
 <div class="view" id="view-solidworks" hidden>

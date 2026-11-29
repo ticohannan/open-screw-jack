@@ -136,3 +136,13 @@ What changed in earlier numbers because of these sources: C1, J1-C and TC use a 
 
 Not confirmed and used: Southern Pine bending values for 2x6 to 2x12, 4x6 and 6x6 and the shear value 175 psi (`osj/house.py`); the standard thread length of a hex bolt (2D + 1/4 in up to 6 in long), which is why the published D1 bolt needs a fully threaded tap bolt.
 
+## 10. Added for pads, packers, cribs and the coring press (read 2026-11-29)
+
+Used by `osj/kit.py`, `docs/site_kit.md` and `docs/coring_press.md`. "excerpt" = read from a search-result excerpt of the page.
+
+| Tag | Source | What was taken | Status |
+|---|---|---|---|
+| HD-PT | The Home Depot, ground-contact pressure-treated Southern Yellow Pine lumber. 2x4: https://www.homedepot.com/p/WeatherShield-2-in-x-4-in-x-8-ft-2-Prime-Ground-Contact-Pressure-Treated-Southern-Yellow-Pine-Lumber-291224/301836994 ; 2x6: https://www.homedepot.com/p/2-in-x-6-in-x-8-ft-Ground-Contact-Pressure-Treated-Southern-Yellow-Pine-Lumber-106149/309676809 ; 2x12: https://www.homedepot.com/p/301880820 ; 4x4: see [HD] | Ground-contact treated SYP No.2 and No.2 Prime is listed in 2x4, 2x6, 2x12 and 4x timbers; actual 2x4 = 1.5 x 3.5 in; a 2x12 is 11.25 in wide; ground-contact grade is required within 6 in of the ground; hot-dip galvanized fasteners recommended. Stock at a given Houston store was not checked. | excerpt |
+| TXDOT-GEO | Texas Department of Transportation, Geotechnical Manual (LRFD), chapter 4, "Relative Density or Consistency, Hardness". https://www.txdot.gov/manuals/brg/geo_lrfd/chapter-4-/soil-and-bedrock-logging-/relative-density-or-consistency--hardness-.html | Cohesive soil consistency against approximate undrained shear strength: stiff 0.50 to 1.0 ton per sq ft, very stiff 1.0 to 2.0, with field identification tests. | excerpt |
+
+The crib rules (capacity per crossing, 4 in overhang, height no more than three times the width) are [CRIB] in section 3. The end-bearing factor 9 and adhesion factor 0.5 used for the coring press push are textbook pile factors for clay, recalled and not re-read.
