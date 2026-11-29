@@ -428,6 +428,11 @@ if want("f6c"):
 # corner). First yield = 36 ksi over the larger of the two, per lb. The strip figure beside it is a hand value: the
 # pressure beyond the screw's edge, bending the full plate width as a cantilever (an average across the width, so
 # it is higher than the solid model's first yield).
+# Support (OSJ_F12_SUPPORT): "design" takes the design's own: welded heads sit on the screw end with the weld; the
+# loose heads of the recess builds sit on the top of the wrench nut. "root" = bare screw end; "nut" = top of the nut;
+# "edge" = a 1/4 in strip at one flat of the nut, with the beam's pressure rising linearly so that its resultant is
+# over the strip (a beam out of square); "point" = a 0.5 in contact (rounded screw end). OSJ_F12_T tries another
+# plate thickness. The supports are bonded to the plate.
 # Designs from OSJ_F12_KEYS; plate mesh sizes from OSJ_F12_H (in) or OSJ_F12_DIV (elements through the thickness). Writes results/tables/fea_head_plate.csv.
 # Meshes above OSJ_ITER_NODES nodes (default 150000, sized for 8 GB of memory) use CalculiX's iterative solver, which
 # runs on one thread; on a machine with more memory raise it so the direct solver (multithreaded) is used.
@@ -436,38 +441,67 @@ if want("f6c"):
 if want("f12"):
     rows = []; KO = 3.0 / 25.4; PAD = 0.5 / 25.4
     site = dz.Site()
+    SUP = os.environ.get("OSJ_F12_SUPPORT", "design")       # design | root | nut | edge | point
     for key in os.environ.get("OSJ_F12_KEYS", "C1,C1A,S1,X1,X2,TS").split(","):
         j = dz.BY_KEY[key]; kind, hw, ht = j.top; hl = j.head_len or hw
+        ht = float(os.environ.get("OSJ_F12_T", ht))                      # plate thickness to try instead of the design's
         hb = [it for it in dz.layout(j, site, "mean") if it["name"] == "head/beam"][0]
         pw, pd_ = min(hb["w"], hw - 0.04), min(hb["d"], hl - 0.04)
         rs = j.screw.d_minor / 2; leg = j.weld[0] if kind == "plate" else 0.0; Ls = 2 * j.screw.D
+        sup = SUP if SUP != "design" else ("root" if kind == "plate" else "nut")
+        haf = j.head_af or j.af                                          # the nut the loose plate rests on
+        ecc = 0.0
+        if sup == "root":
+            label, r_sup = ("screw end, welded" if leg else "screw end at root diameter"), rs + leg
+        elif sup == "nut":
+            label, r_sup, leg = f"top of the {haf:g} in nut", haf / 2, 0.0
+        elif sup == "edge":                                              # beam out of square: the plate bears on one edge of the nut
+            label, r_sup, leg, ecc = f"one edge of the {haf:g} in nut", haf / 2, 0.0, haf / 2 - 0.125
+        else:
+            label, r_sup, leg = "rounded screw end, 0.5 in contact", 0.25, 0.0
         hs = ([round(ht / float(x), 4) for x in os.environ["OSJ_F12_DIV"].split(",")] if os.environ.get("OSJ_F12_DIV")
               else [float(x) for x in os.environ.get("OSJ_F12_H", "0.15").split(",")])
         for h in hs:
-            tag = f"f12_head_{key}_{int(round(h * 1000))}"
+            tag = f"f12_head_{key}_{int(round(h * 1000))}" + ("" if SUP == "design" and kind == "plate" and ht == j.top[2] else f"_{sup}_{int(round(ht * 1000))}")
             s = fea.Solid(tag, FEA / tag)
-            s.cyl(-Ls, Ls, rs, "STEEL", h)
-            if leg:
-                s.vols.append((s.occ.addCone(0, 0, -leg, 0, 0, leg, rs, rs + leg), "STEEL", h / 2))
+            if sup == "root":
+                s.cyl(-Ls, Ls, rs, "STEEL", h)
+                if leg:
+                    s.vols.append((s.occ.addCone(0, 0, -leg, 0, 0, leg, rs, rs + leg), "STEEL", h / 2))
+            elif sup == "nut":
+                s.hexprism(-Ls, Ls, haf, "STEEL", h, r_in=j.screw.D / 2)
+            elif sup == "edge":                                          # a 1/4 in strip of the nut's top at its +y flat
+                s.vols.append((s.occ.addBox(-0.2887 * haf, haf / 2 - 0.25, -Ls, 0.5774 * haf, 0.25, Ls), "STEEL", h))
+            else:
+                s.cyl(-Ls, Ls, 0.25, "STEEL", h)
             s.vols.append((s.occ.addBox(-hw / 2, -hl / 2, 0, hw, hl, ht), "STEEL", h))
             s.vols.append((s.occ.addBox(-pw / 2, -pd_ / 2, ht, pw, pd_, PAD), "STEEL", h))
             nn, ne = s.mesh(hmax=2 * h)
             down, area = s.traction(lambda x, y, z: abs(z - ht - PAD) < 1e-6, (0, 0, -1000.0))
+            if ecc:                                                      # pressure rising linearly towards the bearing edge: resultant over it
+                for n in down:
+                    down[n] = down[n] * (1 + 12 * ecc * s.xyz[s.idx[n]][1] / pd_**2)
+                tot = sum(v[2] for v in down.values())
+                down = {n: v * (-1000.0 / tot) for n, v in down.items()}
             job = s.write([fea.STEEL_EL], lambda x, y, z: abs(z + Ls) < 1e-6, [dict(kind="static", loads=down, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))])
             assert s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000"))) == 0
             vm = s.mises(s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6))
             x, y, z = s.xyz[:len(vm)].T; r = np.hypot(x, y)
-            under = (np.abs(z) < 1e-6) & (r > rs + leg + KO) & (np.abs(x) < hw / 2 - KO) & (np.abs(y) < hl / 2 - KO)
+            if sup == "edge":
+                clear = (np.abs(x) > 0.2887 * haf + KO) | (y > haf / 2 + KO) | (y < haf / 2 - 0.25 - KO)
+            else:
+                clear = r > (r_sup / (0.866 if sup == "nut" else 1.0)) + KO          # outside the hex's corners
+            under = (np.abs(z) < 1e-6) & clear & (np.abs(x) < hw / 2 - KO) & (np.abs(y) < hl / 2 - KO)
             top = (np.abs(z - ht - PAD) < 1e-6) & (np.abs(x) < pw / 2 - KO) & (np.abs(y) < pd_ / 2 - KO)
             su, st_ = float(np.nanmax(vm[under])), float(np.nanmax(vm[top])); sm = max(su, st_)
-            arm = pd_ / 2 - rs                                           # strip: pressure beyond the screw's edge on the full width
+            arm = pd_ / 2 - r_sup + ecc                                  # strip: pressure beyond the support's edge on the full width
             strip = 6 * (1000.0 / (pw * pd_)) * pw * arm**2 / 2 / (hw * ht**2)
-            rows.append(dict(variant=key, head=f"{hw:g} x {hl:g} x {ht:g}, {'welded' if leg else 'loose'}", patch_in=f"{pw:.2f} x {pd_:.2f}", plate_h_in=h, nodes=nn,
+            rows.append(dict(variant=key, head=f"{hw:g} x {hl:g} x {ht:g}", support=label, patch_in=f"{pw:.2f} x {pd_:.2f}", plate_h_in=h, nodes=nn,
                              under_keepout_psi_per_kip=round(su), top_keepout_psi_per_kip=round(st_), max_mpa_per_kip=round(sm * 0.00689476, 2),
                              p995_all_psi_per_kip=round(float(np.nanpercentile(vm[(z >= -1e-6)], 99.5))),
                              first_yield_lb=round(36e3 / sm * 1000, -1), strip_psi_per_kip=round(strip), strip_first_yield_lb=round(36e3 / strip * 1000, -1)))
             print(rows[-1], flush=True)
-            merge_rows("fea_head_plate.csv", pd.DataFrame(rows[-1:]), ["variant", "plate_h_in"])        # saved after every run
+            merge_rows("fea_head_plate.csv", pd.DataFrame(rows[-1:]), ["variant", "head", "support", "plate_h_in"])        # saved after every run
     print(pd.read_csv(TAB / "fea_head_plate.csv").to_string(index=False))
 
 # %% [markdown]
