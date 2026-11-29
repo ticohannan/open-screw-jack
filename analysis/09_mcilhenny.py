@@ -10,6 +10,7 @@
 import sys, pathlib, math, json, copy
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
+from osj.units import dual          # metric values in brackets after inch-pound ones
 import numpy as np, pandas as pd
 from osj import house as hs, designs as dz, checks as ck, tall
 from osj.data import WOOD
@@ -330,5 +331,5 @@ Other columns with the 1-1/4 in Acme screw, held at both ends, lb:
 - At 9 ft a treated 4x4 is good for one post every 4 to 6 ft under the eave plate, not every 8 ft. Use TS, a 4x6 braced in its weak direction, or closer posts for more.
 - None of the tall builds may stand free. Lag both ends and brace in two directions (`tall_lifts.md`).
 """
-(DOC / "mcilhenny.md").write_text(S)
+(DOC / "mcilhenny.md").write_text(dual(S))
 print("wrote docs/mcilhenny.md")

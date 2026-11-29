@@ -10,6 +10,7 @@
 import sys, pathlib, math, os, copy, contextlib
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
+from osj.units import dual          # metric values in brackets after inch-pound ones
 import numpy as np, pandas as pd
 import openseespy.opensees as ops
 from osj import tall, checks as ck, designs as dz, stack as st
@@ -328,4 +329,4 @@ A("- Initial bow (length/500 and length/240) and end eccentricity (depth/6) are 
   "- NDS 15.4 interaction, the 2 % brace rule, the creep factor of 1.5 and the bending values for 4x6 (1,000 psi) and 6x6 (850 psi) are recalled, not re-read this session.\n"
   "- Knots, splits and grade below No.2 are not covered. Spliced posts are not covered.\n"
   "- CAD for three representative assemblies is in `cad/step/T-*.step`.\n")
-(DOC / "tall_lifts.md").write_text("\n".join(S)); print("wrote docs/tall_lifts.md")
+(DOC / "tall_lifts.md").write_text(dual("\n".join(S))); print("wrote docs/tall_lifts.md")

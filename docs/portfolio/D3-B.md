@@ -2,27 +2,27 @@
 
 Source: Everlast forum. Calculated, not tested. Units: inches and pounds.
 
-**Verdict.** With the wider base and a head plate this is a sound hold-only jack to about 8.6 kip. The 1-1/4 in rod is strong, but 8 in of it exposed starts to yield in bending near half a degree of racking at 5 kip.
+**Verdict.** With the wider base and a head plate this is a sound hold-only jack to about 8.6 kip (38.3 kN). The 1-1/4 in (31.8 mm) rod is strong, but 8 in (203 mm) of it exposed starts to yield in bending near half a degree of racking at 5 kip (22.2 kN).
 
-| | |
+|  |  |
 |---|---|
-| Allowable, plumb with the house braced | **8,652 lb** (top: bearing on wood) |
-| Free-standing at 1, 2, 3, 5 degrees of lean | 6,000 / **4,630** / 3,880 / 2,390 lb |
-| Screw may be turned under | 3,567 lb |
-| Height at full extension | 22.4 in |
-| Weight | 20 lb |
+| Allowable, plumb with the house braced | **8,652 lb (38.5 kN)** (top: bearing on wood) |
+| Free-standing at 1, 2, 3, 5 degrees of lean | 6,000 / **4,630** / 3,880 / 2,390 lb (17.3 / 10.6 kN) |
+| Screw may be turned under | 3,567 lb (15.9 kN) |
+| Height at full extension | 22.4 in (569 mm) |
+| Weight | 20 lb (89 N) |
 | Material cost each, batch of 4 / 10 / 16 | $120 / $72 / $70 (with surplus steel $54 / $49 / $48) |
 | Ranking among the short jacks | 6 of 18: safety 9.4, usability 7.0, cost 4.1 |
 
 ## Where it is safe
 
-- Holding piers to about 6 kip on a pad or crib when braced.
-- Free-standing to about 4.6 kip at 2 degrees of lean.
+- Holding piers to about 6 kip (26.7 kN) on a pad or crib when braced.
+- Free-standing to about 4.6 kip (20.5 kN) at 2 degrees of lean.
 
 ## Where it is not
 
-- Running the rod out 8 in when a taller pipe would do.
-- Turning the rod under more than about 3.5 kip.
+- Running the rod out 8 in (203 mm) when a taller pipe would do.
+- Turning the rod under more than about 3.5 kip (15.6 kN).
 
 ## Views
 
@@ -42,40 +42,40 @@ CAD: [`D3-B.step`](../../cad/step/D3-B.step) with pad and beam, [`D3-B_jack_only
 
 ### Cut list
 
-| part | qty | stock | length, in | holes | description | weight, lb |
+| part | qty | stock | length, in (mm) | holes | description | weight, lb (kN) |
 |---|---|---|---|---|---|---|
-| base plate | 1 | flat bar 3/8 x 6 | 6 |  | 6 x 6 x 0.375 plate | 3.83 |
-| body pipe | 1 | 3" Sch 40 pipe | 12 |  | 3" Sch 40 pipe, square ends | 7.58 |
-| cap plate | 1 | flat bar 3/8 x 4 | 4 | 1 x 1.312 hole, centred | 4 x 4 x 0.375 plate | 1.7 |
-| jacking nut | 1 | heavy hex nut 1-1/4"-7 UNC | 0 |  | 1-1/4"-7 UNC heavy hex nut | 0.76 |
-| jack screw | 1 | 1-1/4"-7 UNC rod | 13.6 |  | 1-1/4"-7 UNC rod | 4.19 |
-| stop nut | 1 | hex nut 1-1/4"-7 UNC | 0 |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 |
-| head plate | 1 | flat bar 3/8 x 4 | 4 |  | 4 x 4 x 0.375 head plate | 1.7 |
+| base plate | 1 | flat bar 3/8 x 6 | 6 (152) |  | 6 x 6 x 0.375 plate | 3.83 (0.0170) |
+| body pipe | 1 | 3" Sch 40 pipe | 12 (305) |  | 3" Sch 40 pipe, square ends | 7.58 (0.0337) |
+| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.312 hole, centred | 4 x 4 x 0.375 plate | 1.7 (0.00756) |
+| jacking nut | 1 | heavy hex nut 1-1/4"-7 UNC | 0 (0) |  | 1-1/4"-7 UNC heavy hex nut | 0.76 (0.00338) |
+| jack screw | 1 | 1-1/4"-7 UNC rod | 13.6 (345) |  | 1-1/4"-7 UNC rod | 4.19 (0.0186) |
+| stop nut | 1 | hex nut 1-1/4"-7 UNC | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.000890) |
+| head plate | 1 | flat bar 3/8 x 4 | 4 (102) |  | 4 x 4 x 0.375 head plate | 1.7 (0.00756) |
 
 ### Weld schedule
 
-| joint | size | length, in |
+| joint | size | length, in (mm) |
 |---|---|---|
-| body pipe to base plate, all round | 3/16 in fillet | 11 |
-| cap plate to pipe, all round | 3/16 in fillet | 11 |
-| stop nut or collar to the screw end | 1/8 in fillet | 3.9 |
-| head plate to the screw end, all round | 1/4 in fillet | 3.9 |
+| body pipe to base plate, all round | 3/16 in (4.8 mm) fillet | 11 (279) |
+| cap plate to pipe, all round | 3/16 in (4.8 mm) fillet | 11 (279) |
+| stop nut or collar to the screw end | 1/8 in (3.2 mm) fillet | 3.9 (99.1) |
+| head plate to the screw end, all round | 1/4 in (6.3 mm) fillet | 3.9 (99.1) |
 
 ### Steps
 
-1. **Cut** every piece in the cut list. Square the pipe ends: a 1/16 in gap under a square is the limit. Break all sharp edges.
-2. **Drill** (do not torch): one 1-5/16 in hole in the centre of the cap plate.
+1. **Cut** every piece in the cut list. Square the pipe ends: a 1/16 in (1.6 mm) gap under a square is the limit. Break all sharp edges.
+2. **Drill** (do not torch): one 1-5/16 in (33.3 mm) hole in the centre of the cap plate.
 3. **Base:** stand the pipe on the centre of the base plate, tack at four points, check it is square both ways, then weld all round.
 4. **Screw:** weld the stop nut or collar on the bottom end of the screw, pass the screw up through the cap plate from below, then thread the jacking nut on from the top.
 5. **Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round. Keep spatter off the threads with a wet rag or anti-spatter.
 6. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
-7. **Welds:** E6011 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in back from the joint and weld outdoors.
+7. **Welds:** E6011 1/8 in (3.2 mm) stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in (25.4 mm) back from the joint and weld outdoors.
 8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
-9. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
+9. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in (1.6 mm) across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
 
 ### Body length for the space you have
 
-Closed height = pipe length + 2.38 in of plates and nut. Cut the pipe to: clear height under the beam, less the pad, less 3.4 in (that leaves 1 in of screw to start on). The pipe must be at least 5 in long to swallow the screw. The 12 in pipe drawn here suits 15 to 22 in of clear height.
+Closed height = pipe length + 2.38 in (60.5 mm) of plates and nut. Cut the pipe to: clear height under the beam, less the pad, less 3.4 in (86.4 mm) (that leaves 1 in (25.4 mm) of screw to start on). The pipe must be at least 5 in (127 mm) long to swallow the screw. The 12 in (305 mm) pipe drawn here suits 15 to 22 in (559 mm) of clear height.
 
 ### What to buy for 10
 
@@ -97,33 +97,33 @@ Total $719 for 10, or $72 each; 14 % of that is estimated prices. Sources: [`doc
 
 ### 1. Limit states when plumb (hand checks to AISC 360 and NDS)
 
-| failure mode | expected onset, lb | safety factor | allowable, lb |
+| failure mode | expected onset, lb (kN) | safety factor | allowable, lb (kN) |
 |---|---|---|---|
-| threads: turning under load | 3,567 | 1 | 3,567 |
-| top: bearing on wood | 13,210 | - | 8,652 |
-| head plate: first yield in bending | 10,975 | 1 | 10,975 |
-| cap plate: bending under the nut | 20,339 | 1.67 | 12,179 |
-| screw: yield/buckling | 25,445 | 1.67 | 15,236 |
-| base: bearing on wood block | 33,968 | - | 20,340 |
-| weld: pipe to plates | 52,474 | 2 | 26,237 |
-| cap plate: punching shear around the nut | 50,894 | 1.5 | 33,929 |
-| body pipe: column, sway mode | 67,083 | 1.67 | 40,170 |
-| body pipe: column, top held (K=1.0) | 71,516 | 1.67 | 42,824 |
-| threads: stripping | 112,268 | 2 | 56,134 |
-| nut seat: bearing on cap plate | 115,903 | 2 | 57,951 |
+| threads: turning under load | 3,567 (15.9) | 1 | 3,567 (15.9) |
+| top: bearing on wood | 13,210 (58.8) | - | 8,652 (38.5) |
+| head plate: first yield in bending | 10,975 (48.8) | 1 | 10,975 (48.8) |
+| cap plate: bending under the nut | 20,339 (90.5) | 1.67 | 12,179 (54.2) |
+| screw: yield/buckling | 25,445 (113) | 1.67 | 15,236 (67.8) |
+| base: bearing on wood block | 33,968 (151) | - | 20,340 (90.5) |
+| weld: pipe to plates | 52,474 (233) | 2 | 26,237 (117) |
+| cap plate: punching shear around the nut | 50,894 (226) | 1.5 | 33,929 (151) |
+| body pipe: column, sway mode | 67,083 (298) | 1.67 | 40,170 (179) |
+| body pipe: column, top held (K=1.0) | 71,516 (318) | 1.67 | 42,824 (190) |
+| threads: stripping | 112,268 (499) | 2 | 56,134 (250) |
+| nut seat: bearing on cap plate | 115,903 (516) | 2 | 57,951 (258) |
 
-**Reading.** Top: bearing on wood sets the allowable at 8,652 lb; the next limit is head plate: first yield in bending at 10,975 lb. Wood crushing is a slow, visible failure: the plate sinks into the beam before anything breaks.
+**Reading.** Top: bearing on wood sets the allowable at 8,652 lb (38.5 kN); the next limit is head plate: first yield in bending at 10,975 lb (48.8 kN). Wood crushing is a slow, visible failure: the plate sinks into the beam before anything breaks.
 
 ### 2. Lean and racking (OpenSeesPy stack model, checked against a closed-form rocking estimate)
 
-| load, lb | tips at, deg | screw first yields at, deg | most sideways force it resists, % of load |
+| load, lb (kN) | tips at, deg | screw first yields at, deg | most sideways force it resists, % of load |
 |---|---|---|---|
-| 1,000 | 6.67 | - | 17.7 |
-| 2,000 | 6.34 | - | 16.7 |
-| 3,000 | 6 | - | 15.8 |
-| 4,000 | 5.67 | 0.77 | 15 |
-| 6,000 | 4.99 | 0.36 | 13.4 |
-| 8,000 | 4 | 0.2 | 11.7 |
+| 1,000 (4.45) | 6.67 | - | 17.7 |
+| 2,000 (8.90) | 6.34 | - | 16.7 |
+| 3,000 (13.3) | 6 | - | 15.8 |
+| 4,000 (17.8) | 5.67 | 0.77 | 15 |
+| 6,000 (26.7) | 4.99 | 0.36 | 13.4 |
+| 8,000 (35.6) | 4 | 0.2 | 11.7 |
 
 Free-standing allowable (tip-over load / 2.5, capped by the plumb allowable), lb:
 
@@ -131,7 +131,7 @@ Free-standing allowable (tip-over load / 2.5, capped by the plumb allowable), lb
 |---|---|---|---|---|---|---|---|
 | 8,650 | 6,000 | 4,630 | 3,880 | 3,200 | 2,390 | 0 | 0 |
 
-**Reading.** Under 3,000 lb it tips at 6.0 degrees of lean if nothing else holds the house. The screw yields in bending well before that, so a racked jack should be re-plumbed, not forced. At 2 degrees it is allowed 4,630 lb standing alone, against 8,652 lb braced.
+**Reading.** Under 3,000 lb (13.3 kN) it tips at 6.0 degrees of lean if nothing else holds the house. The screw yields in bending well before that, so a racked jack should be re-plumbed, not forced. At 2 degrees it is allowed 4,630 lb (20.6 kN) standing alone, against 8,652 lb (38.5 kN) braced.
 
 Sideways force the leaning jack returns to the house (positive) or needs from it (negative), % of the vertical load:
 
@@ -142,32 +142,32 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ### 3. Bearing against 4x and 2x lumber (NDS, Southern Pine No.2, dry)
 
-| against | allowable, lb | governed by |
+| against | allowable, lb (kN) | governed by |
 |---|---|---|
-| 4x beam (3.5 in wide) | 8,652 | top: bearing on wood |
-| 2x joist or rafter on edge (1.5 in wide) | 3,708 | top: bearing on wood |
-| doubled 2x on edge (3 in wide) | 7,416 | top: bearing on wood |
-| 2x4 wall plate, flat (3.5 in wide) | 8,652 | top: bearing on wood |
+| 4x beam (3.5 in (88.9 mm) wide) | 8,652 (38.5) | top: bearing on wood |
+| 2x joist or rafter on edge (1.5 in (38.1 mm) wide) | 3,708 (16.5) | top: bearing on wood |
+| doubled 2x on edge (3 in (76.2 mm) wide) | 7,416 (33.0) | top: bearing on wood |
+| 2x4 wall plate, flat (3.5 in (88.9 mm) wide) | 8,652 (38.5) | top: bearing on wood |
 
-**Reading.** Against a single 2x on edge the allowable is 3,708 lb, enough for a 3,040 lb pier. For joists use a joist jack (J1), the 8 in saddle head (6,780 lb on a single 2x) or a 4x6 spreader on edge under two or three joists (`docs/mcilhenny.md`).
+**Reading.** Against a single 2x on edge the allowable is 3,708 lb (16.5 kN), enough for a 3,040 lb (13.5 kN) pier. For joists use a joist jack (J1), the 8 in (203 mm) saddle head (6,780 lb (30.2 kN) on a single 2x) or a 4x6 spreader on edge under two or three joists (`docs/mcilhenny.md`).
 
-### 4. Turning the screw under load (power-screw formula; flank pressure limit 1,450 psi)
+### 4. Turning the screw under load (power-screw formula; flank pressure limit 1,450 psi (10.00 MPa))
 
-| friction | load, lb | torque, ft-lb | pull on an 18 in wrench, lb | holds without creeping back |
+| friction | load, lb (kN) | torque, ft-lb (N-m) | pull on an 18 in (457 mm) wrench, lb (kN) | holds without creeping back |
 |---|---|---|---|---|
-| 0.15 | 2,000 | 41.3 | 27.6 | yes |
-| 0.15 | 3,000 | 62 | 41.3 | yes |
-| 0.15 | 6,000 | 124 | 82.7 | yes |
-| 0.3 | 2,000 | 79.1 | 52.7 | yes |
-| 0.3 | 3,000 | 119 | 79.1 | yes |
-| 0.3 | 6,000 | 237 | 158 | yes |
+| 0.15 | 2,000 (8.90) | 41.3 (56.0) | 27.6 (0.123) | yes |
+| 0.15 | 3,000 (13.3) | 62 (84.1) | 41.3 (0.184) | yes |
+| 0.15 | 6,000 (26.7) | 124 (168) | 82.7 (0.368) | yes |
+| 0.3 | 2,000 (8.90) | 79.1 (107) | 52.7 (0.234) | yes |
+| 0.3 | 3,000 (13.3) | 119 (161) | 79.1 (0.352) | yes |
+| 0.3 | 6,000 (26.7) | 237 (321) | 158 (0.703) | yes |
 
-**Reading.** Thread wear, not strength, limits turning under load to 3,567 lb. That is below the 4,560 lb of a leading pier: raise the load with a bottle jack and run the nut up behind it. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.
+**Reading.** Thread wear, not strength, limits turning under load to 3,567 lb (15.9 kN). That is below the 4,560 lb (20.3 kN) of a leading pier: raise the load with a bottle jack and run the nut up behind it. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.
 
 ### 5. Cap plate under the nut (CalculiX solid model, 10-node tetrahedra)
 
-- von Mises stress in the plate: 2,069 psi per kip; first yield at 17,400 lb. This model fuses the nut to the plate.
-- Hand yield-line value 20,340 lb (simply supported) to 40,680 lb (clamped); punching shear 50,890 lb.
+- von Mises stress in the plate: 2,069 psi (14.3 MPa) per kip; first yield at 17,400 lb (77.4 kN). This model fuses the nut to the plate.
+- Hand yield-line value 20,340 lb (90.5 kN) (simply supported) to 40,680 lb (181 kN) (clamped); punching shear 50,890 lb (226 kN).
 
 ![cap plate](../../results/figs/L3_cap_D3-B.png)
 
@@ -175,7 +175,7 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ### 6. Whole-jack elastic buckling (CalculiX solid model against a beam model)
 
-- Solid model 55.2 kip, beam model 60.9 kip (ratio 0.91). The screw alone yields at 32.7 kip.
+- Solid model 55.2 kip (246 kN), beam model 60.9 kip (271 kN) (ratio 0.91). The screw alone yields at 32.7 kip (145 kN).
 
 ![buckling mode](../../results/figs/L3_buckle_D3-B.png)
 
@@ -183,9 +183,9 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ## Against the McIlhenny house demands
 
-- Braced allowable 8,652 lb against 6,080 lb (a pier with both neighbours unloaded): meets it.
-- Free-standing allowable at 2 degrees 4,630 lb against 3,040 lb (one pier while lifting): meets it.
-- Turning limit 3,567 lb against 4,560 lb (leading the lift): short of it; lift with a bottle jack and use this jack to hold.
+- Braced allowable 8,652 lb (38.5 kN) against 6,080 lb (27.0 kN) (a pier with both neighbours unloaded): meets it.
+- Free-standing allowable at 2 degrees 4,630 lb (20.6 kN) against 3,040 lb (13.5 kN) (one pier while lifting): meets it.
+- Turning limit 3,567 lb (15.9 kN) against 4,560 lb (20.3 kN) (leading the lift): short of it; lift with a bottle jack and use this jack to hold.
 
 ## Assumed
 
@@ -196,5 +196,5 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ## Changes that address the weak points
 
-- A 1/2 in cap plate.
+- A 1/2 in (12.7 mm) cap plate.
 - A guide sleeve under the cap plate so the rod cannot rock on its nut (M1).

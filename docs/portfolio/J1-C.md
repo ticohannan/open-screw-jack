@@ -2,20 +2,20 @@
 
 Source: this study. Calculated, not tested. Units: inches and pounds.
 
-**Verdict.** The joist jack built from C1 stock: C1 with the channel head. Stronger than the joist needs (the 2x edge still limits it to about 5.1 kip), and it costs about as much as a C1.
+**Verdict.** The joist jack built from C1 stock: C1 with the channel head. Stronger than the joist needs (the 2x edge still limits it to about 5.1 kip (22.7 kN)), and it costs about as much as a C1.
 
-| | |
+|  |  |
 |---|---|
-| Allowable, under one 2x joist on edge, lagged to it | **5,085 lb** (top: bearing on wood) |
-| Free-standing at 1, 2, 3, 5 degrees of lean | 3,720 / **2,650** / 2,010 / 0 lb |
-| Screw may be turned under | 6,230 lb |
-| Height at full extension | 18.9 in |
-| Weight | 15 lb |
+| Allowable, under one 2x joist on edge, lagged to it | **5,085 lb (22.6 kN)** (top: bearing on wood) |
+| Free-standing at 1, 2, 3, 5 degrees of lean | 3,720 / **2,650** / 2,010 / 0 lb (8.94 / 0 kN) |
+| Screw may be turned under | 6,230 lb (27.7 kN) |
+| Height at full extension | 18.9 in (480 mm) |
+| Weight | 15 lb (67 N) |
 | Material cost each, batch of 4 / 10 / 16 | $91 / $61 / $54 (with surplus steel $54 / $43 / $40) |
 
 ## Where it is safe
 
-- The same joist work as J1, with a screw that may be turned under about 6.2 kip.
+- The same joist work as J1, with a screw that may be turned under about 6.2 kip (27.6 kN).
 - A shop that is already cutting C1 parts: no new stock except the 1/4 x 2 flat for the lugs.
 
 ## Where it is not
@@ -41,44 +41,44 @@ CAD: [`J1-C.step`](../../cad/step/J1-C.step) with pad and beam, [`J1-C_jack_only
 
 ### Cut list
 
-| part | qty | stock | length, in | holes | description | weight, lb |
+| part | qty | stock | length, in (mm) | holes | description | weight, lb (kN) |
 |---|---|---|---|---|---|---|
-| base plate | 1 | flat bar 3/8 x 4 | 4 |  | 4 x 4 x 0.375 plate | 1.7 |
-| body pipe | 1 | 2" Sch 40 pipe | 12 |  | 2" Sch 40 pipe, square ends | 3.66 |
-| cap plate | 1 | flat bar 3/8 x 4 | 4 | 1 x 1.062 hole, centred | 4 x 4 x 0.375 plate | 1.7 |
-| jacking nut | 1 | coupling nut 1"-8 UNC | 0 |  | 1"-8 UNC coupling nut, 2.75 long | 0.9 |
-| jack screw | 1 | 1"-8 UNC rod | 10.1 |  | 1"-8 UNC rod | 1.99 |
-| stop nut | 1 | hex nut 1"-8 UNC | 0 |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 |
-| head plate | 1 | flat bar 3/8 x 4 | 6 |  | 4 x 6 x 0.375 head plate | 2.55 |
-| saddle lug | 2 | flat bar 1/4 x 2 | 6 | 1 x 5/16 hole each, centred | 0.25 x 2 flat on edge, 2.125 in clear between the pair | 1.7 |
-| joist lags | 2 | lag 1/4 x 1-1/2 | 0 |  | 1/4 x 1-1/2 hex lag screws, one through each lug into the joist | 0.04 |
-| side shims | 1 | shim set | 0 |  | strips 2 x 6: two each of 1/16, 1/8 and 1/4 (sheet metal, hardboard, plywood) | 0.2 |
+| base plate | 1 | flat bar 3/8 x 4 | 4 (102) |  | 4 x 4 x 0.375 plate | 1.7 (0.00756) |
+| body pipe | 1 | 2" Sch 40 pipe | 12 (305) |  | 2" Sch 40 pipe, square ends | 3.66 (0.0163) |
+| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.062 hole, centred | 4 x 4 x 0.375 plate | 1.7 (0.00756) |
+| jacking nut | 1 | coupling nut 1"-8 UNC | 0 (0) |  | 1"-8 UNC coupling nut, 2.75 long | 0.9 (0.00400) |
+| jack screw | 1 | 1"-8 UNC rod | 10.1 (257) |  | 1"-8 UNC rod | 1.99 (0.00885) |
+| stop nut | 1 | hex nut 1"-8 UNC | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.000890) |
+| head plate | 1 | flat bar 3/8 x 4 | 6 (152) |  | 4 x 6 x 0.375 head plate | 2.55 (0.0113) |
+| saddle lug | 2 | flat bar 1/4 x 2 | 6 (152) | 1 x 5/16 hole each, centred | 0.25 x 2 flat on edge, 2.125 in (54 mm) clear between the pair | 1.7 (0.00756) |
+| joist lags | 2 | lag 1/4 x 1-1/2 | 0 (0) |  | 1/4 x 1-1/2 hex lag screws, one through each lug into the joist | 0.04 (0.000178) |
+| side shims | 1 | shim set | 0 (0) |  | strips 2 x 6: two each of 1/16, 1/8 and 1/4 (sheet metal, hardboard, plywood) | 0.2 (0.000890) |
 
 ### Weld schedule
 
-| joint | size | length, in |
+| joint | size | length, in (mm) |
 |---|---|---|
-| body pipe to base plate, all round | 5/32 in fillet | 7.5 |
-| cap plate to pipe, all round | 5/32 in fillet | 7.5 |
-| stop nut or collar to the screw end | 1/8 in fillet | 3.1 |
-| head plate to the screw end, all round | 1/4 in fillet | 3.1 |
-| saddle lugs to the head plate, both sides | 3/16 in fillet | 24 |
+| body pipe to base plate, all round | 5/32 in (4 mm) fillet | 7.5 (190) |
+| cap plate to pipe, all round | 5/32 in (4 mm) fillet | 7.5 (190) |
+| stop nut or collar to the screw end | 1/8 in (3.2 mm) fillet | 3.1 (78.7) |
+| head plate to the screw end, all round | 1/4 in (6.3 mm) fillet | 3.1 (78.7) |
+| saddle lugs to the head plate, both sides | 3/16 in (4.8 mm) fillet | 24 (610) |
 
 ### Steps
 
-1. **Cut** every piece in the cut list. Square the pipe ends: a 1/16 in gap under a square is the limit. Break all sharp edges.
-2. **Drill** (do not torch): one 5/16 in hole in the centre of each lug; one 1-1/16 in hole in the centre of the cap plate.
+1. **Cut** every piece in the cut list. Square the pipe ends: a 1/16 in (1.6 mm) gap under a square is the limit. Break all sharp edges.
+2. **Drill** (do not torch): one 5/16 in (7.9 mm) hole in the centre of each lug; one 1-1/16 in (27 mm) hole in the centre of the cap plate.
 3. **Base:** stand the pipe on the centre of the base plate, tack at four points, check it is square both ways, then weld all round.
 4. **Screw:** weld the stop nut or collar on the bottom end of the screw, pass the screw up through the cap plate from below, then thread the jacking nut on from the top.
-5. **Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round. Weld the two lugs on edge along the plate, 2-1/8 in clear between them and square to it: a 2x offcut with a shim each side makes the spacer. Keep spatter off the threads with a wet rag or anti-spatter.
+5. **Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round. Weld the two lugs on edge along the plate, 2-1/8 in (54 mm) clear between them and square to it: a 2x offcut with a shim each side makes the spacer. Keep spatter off the threads with a wet rag or anti-spatter.
 6. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
-7. **Welds:** E7018 1/8 in stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in back from the joint and weld outdoors.
+7. **Welds:** E7018 1/8 in (3.2 mm) stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in (25.4 mm) back from the joint and weld outdoors.
 8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
-9. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
+9. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in (1.6 mm) across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
 
 ### Body length for the space you have
 
-Closed height = pipe length + 3.88 in of plates and nut. Cut the pipe to: clear height under the beam, less the pad, less 4.9 in (that leaves 1 in of screw to start on). The pipe must be at least 5 in long to swallow the screw. The 12 in pipe drawn here suits 17 to 19 in of clear height.
+Closed height = pipe length + 3.88 in (98.6 mm) of plates and nut. Cut the pipe to: clear height under the beam, less the pad, less 4.9 in (124 mm) (that leaves 1 in (25.4 mm) of screw to start on). The pipe must be at least 5 in (127 mm) long to swallow the screw. The 12 in (305 mm) pipe drawn here suits 17 to 19 in (483 mm) of clear height.
 
 ### What to buy for 10
 
@@ -102,32 +102,32 @@ Total $609 for 10, or $61 each; 19 % of that is estimated prices. Sources: [`doc
 
 ### 1. Limit states when plumb (hand checks to AISC 360 and NDS)
 
-| failure mode | expected onset, lb | safety factor | allowable, lb |
+| failure mode | expected onset, lb (kN) | safety factor | allowable, lb (kN) |
 |---|---|---|---|
-| top: bearing on wood | 8,492 | - | 5,085 |
-| threads: turning under load | 6,230 | 1 | 6,230 |
-| base: bearing on wood block | 15,097 | - | 9,888 |
-| screw: yield/buckling | 17,350 | 1.67 | 10,389 |
-| cap plate: bending under the nut | 20,877 | 1.67 | 12,501 |
-| weld: pipe to plates | 34,120 | 2 | 17,060 |
-| body pipe: column, sway mode | 30,904 | 1.67 | 18,505 |
-| nut seat: bearing on cap plate | 38,767 | 2 | 19,383 |
-| body pipe: column, top held (K=1.0) | 34,135 | 1.67 | 20,440 |
-| cap plate: punching shear around the nut | 34,989 | 1.5 | 23,326 |
-| threads: stripping | 194,976 | 2 | 97,488 |
+| top: bearing on wood | 8,492 (37.8) | - | 5,085 (22.6) |
+| threads: turning under load | 6,230 (27.7) | 1 | 6,230 (27.7) |
+| base: bearing on wood block | 15,097 (67.2) | - | 9,888 (44.0) |
+| screw: yield/buckling | 17,350 (77.2) | 1.67 | 10,389 (46.2) |
+| cap plate: bending under the nut | 20,877 (92.9) | 1.67 | 12,501 (55.6) |
+| weld: pipe to plates | 34,120 (152) | 2 | 17,060 (75.9) |
+| body pipe: column, sway mode | 30,904 (137) | 1.67 | 18,505 (82.3) |
+| nut seat: bearing on cap plate | 38,767 (172) | 2 | 19,383 (86.2) |
+| body pipe: column, top held (K=1.0) | 34,135 (152) | 1.67 | 20,440 (90.9) |
+| cap plate: punching shear around the nut | 34,989 (156) | 1.5 | 23,326 (104) |
+| threads: stripping | 194,976 (867) | 2 | 97,488 (434) |
 
-**Reading.** Top: bearing on wood sets the allowable at 5,085 lb; the next limit is base: bearing on wood block at 9,888 lb. Wood crushing is a slow, visible failure: the plate sinks into the beam before anything breaks.
+**Reading.** Top: bearing on wood sets the allowable at 5,085 lb (22.6 kN); the next limit is base: bearing on wood block at 9,888 lb (44.0 kN). Wood crushing is a slow, visible failure: the plate sinks into the beam before anything breaks.
 
 ### 2. Lean and racking (OpenSeesPy stack model, checked against a closed-form rocking estimate)
 
-| load, lb | tips at, deg | screw first yields at, deg | most sideways force it resists, % of load |
+| load, lb (kN) | tips at, deg | screw first yields at, deg | most sideways force it resists, % of load |
 |---|---|---|---|
-| 1,000 | 4.09 | - | 10.6 |
-| 2,000 | 3.82 | - | 9.5 |
-| 3,000 | 3.55 | - | 8.5 |
-| 4,000 | 3.29 | - | 7.5 |
-| 6,000 | 2.35 | 0.41 | 5.8 |
-| 8,000 | 1.3 | 0.31 | 3.8 |
+| 1,000 (4.45) | 4.09 | - | 10.6 |
+| 2,000 (8.90) | 3.82 | - | 9.5 |
+| 3,000 (13.3) | 3.55 | - | 8.5 |
+| 4,000 (17.8) | 3.29 | - | 7.5 |
+| 6,000 (26.7) | 2.35 | 0.41 | 5.8 |
+| 8,000 (35.6) | 1.3 | 0.31 | 3.8 |
 
 Free-standing allowable (tip-over load / 2.5, capped by the plumb allowable), lb:
 
@@ -135,7 +135,7 @@ Free-standing allowable (tip-over load / 2.5, capped by the plumb allowable), lb
 |---|---|---|---|---|---|---|---|
 | 5,000 | 3,720 | 2,650 | 2,010 | 540 | 0 | 0 | 0 |
 
-**Reading.** Under 3,000 lb it tips at 3.5 degrees of lean if nothing else holds the house. The screw yields in bending well before that, so a racked jack should be re-plumbed, not forced. At 2 degrees it is allowed 2,650 lb standing alone, against 5,085 lb braced.
+**Reading.** Under 3,000 lb (13.3 kN) it tips at 3.5 degrees of lean if nothing else holds the house. The screw yields in bending well before that, so a racked jack should be re-plumbed, not forced. At 2 degrees it is allowed 2,650 lb (11.8 kN) standing alone, against 5,085 lb (22.6 kN) braced.
 
 Sideways force the leaning jack returns to the house (positive) or needs from it (negative), % of the vertical load:
 
@@ -146,27 +146,27 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ### 3. Bearing against 4x and 2x lumber (NDS, Southern Pine No.2, dry)
 
-| against | allowable, lb | governed by |
+| against | allowable, lb (kN) | governed by |
 |---|---|---|
-| 4x beam (3.5 in wide) | 9,888 | base: bearing on wood block |
-| 2x joist or rafter on edge (1.5 in wide) | 5,085 | top: bearing on wood |
-| doubled 2x on edge (3 in wide) | 9,888 | base: bearing on wood block |
-| 2x4 wall plate, flat (3.5 in wide) | 9,888 | base: bearing on wood block |
+| 4x beam (3.5 in (88.9 mm) wide) | 9,888 (44.0) | base: bearing on wood block |
+| 2x joist or rafter on edge (1.5 in (38.1 mm) wide) | 5,085 (22.6) | top: bearing on wood |
+| doubled 2x on edge (3 in (76.2 mm) wide) | 9,888 (44.0) | base: bearing on wood block |
+| 2x4 wall plate, flat (3.5 in (88.9 mm) wide) | 9,888 (44.0) | base: bearing on wood block |
 
-**Reading.** One 2x on edge is what this jack is made for: 5,085 lb, set by 6 in of the joist's edge. The channel will not seat on a 4x beam; those rows show the plate alone.
+**Reading.** One 2x on edge is what this jack is made for: 5,085 lb (22.6 kN), set by 6 in (152 mm) of the joist's edge. The channel will not seat on a 4x beam; those rows show the plate alone.
 
-### 4. Turning the screw under load (power-screw formula; flank pressure limit 1,450 psi)
+### 4. Turning the screw under load (power-screw formula; flank pressure limit 1,450 psi (10.00 MPa))
 
-| friction | load, lb | torque, ft-lb | pull on an 18 in wrench, lb | holds without creeping back |
+| friction | load, lb (kN) | torque, ft-lb (N-m) | pull on an 18 in (457 mm) wrench, lb (kN) | holds without creeping back |
 |---|---|---|---|---|
-| 0.15 | 2,000 | 31.9 | 21.3 | yes |
-| 0.15 | 3,000 | 47.9 | 31.9 | yes |
-| 0.15 | 6,000 | 95.8 | 63.9 | yes |
-| 0.3 | 2,000 | 60.8 | 40.5 | yes |
-| 0.3 | 3,000 | 91.1 | 60.8 | yes |
-| 0.3 | 6,000 | 182 | 122 | yes |
+| 0.15 | 2,000 (8.90) | 31.9 (43.3) | 21.3 (0.0947) | yes |
+| 0.15 | 3,000 (13.3) | 47.9 (64.9) | 31.9 (0.142) | yes |
+| 0.15 | 6,000 (26.7) | 95.8 (130) | 63.9 (0.284) | yes |
+| 0.3 | 2,000 (8.90) | 60.8 (82.4) | 40.5 (0.180) | yes |
+| 0.3 | 3,000 (13.3) | 91.1 (124) | 60.8 (0.270) | yes |
+| 0.3 | 6,000 (26.7) | 182 (247) | 122 (0.543) | yes |
 
-**Reading.** Thread wear, not strength, limits turning under load to 6,230 lb. That covers a leading pier. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.
+**Reading.** Thread wear, not strength, limits turning under load to 6,230 lb (27.7 kN). That covers a leading pier. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.
 
 ### 5. Solid finite-element checks
 
@@ -174,16 +174,16 @@ No solid model was run for this design. The cap-plate and whole-jack models were
 
 ## Against joist loads (estimated)
 
-- 2x6 at 24 in centres spanning 12 ft: 750 lb holds it level under 50 psf; the joist reaches its own allowable bending stress 0.52 in past level, at 992 lb on the jack. Turning limit 6,230 lb and allowable 5,085 lb both cover that.
-- 2x8 at 24 in centres spanning 12 ft: 750 lb holds it level under 50 psf; the joist reaches its own allowable bending stress 0.36 in past level, at 1,138 lb on the jack. Turning limit 6,230 lb and allowable 5,085 lb both cover that.
-- 2x10 at 24 in centres spanning 12 ft: 750 lb holds it level under 50 psf; the joist reaches its own allowable bending stress 0.25 in past level, at 1,297 lb on the jack. Turning limit 6,230 lb and allowable 5,085 lb both cover that.
+- 2x6 at 24 in (610 mm) centres spanning 12 ft (3.66 m): 750 lb (3.34 kN) holds it level under 50 psf (2.39 kPa); the joist reaches its own allowable bending stress 0.52 in (13.2 mm) past level, at 992 lb (4.41 kN) on the jack. Turning limit 6,230 lb (27.7 kN) and allowable 5,085 lb (22.6 kN) both cover that.
+- 2x8 at 24 in (610 mm) centres spanning 12 ft (3.66 m): 750 lb (3.34 kN) holds it level under 50 psf (2.39 kPa); the joist reaches its own allowable bending stress 0.36 in (9.1 mm) past level, at 1,138 lb (5.06 kN) on the jack. Turning limit 6,230 lb (27.7 kN) and allowable 5,085 lb (22.6 kN) both cover that.
+- 2x10 at 24 in (610 mm) centres spanning 12 ft (3.66 m): 750 lb (3.34 kN) holds it level under 50 psf (2.39 kPa); the joist reaches its own allowable bending stress 0.25 in (6.3 mm) past level, at 1,297 lb (5.77 kN) on the jack. Turning limit 6,230 lb (27.7 kN) and allowable 5,085 lb (22.6 kN) both cover that.
 
 Worked through in [`docs/low_clearance.md`](../low_clearance.md).
 
 ## Assumed
 
-- joists 1-1/2 to 2 in thick: the 2-1/8 in channel is packed with shims
-- low-carbon plain all-thread at 36 ksi yield
+- joists 1-1/2 to 2 in (50.8 mm) thick: the 2-1/8 in (54 mm) channel is packed with shims
+- low-carbon plain all-thread at 36 ksi (248 MPa) yield
 
 ## Notes
 

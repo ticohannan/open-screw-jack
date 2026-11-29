@@ -10,6 +10,7 @@
 import sys, pathlib, math
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
+from osj.units import dual          # metric values in brackets after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, checks as ck
 TAB, DOC = ROOT / "results/tables", ROOT / "docs"
@@ -108,7 +109,7 @@ for j in dz.VARIANTS:
     if j.assumed:
         S += ["## Assumed where the source is silent", ""] + [f"- {a}" for a in j.assumed] + [""]
     S += ["## Changes that address the weak points", ""] + [f"- {f}" for f in n["fix"]] + [""]
-    (DOC / "design_sheets" / f"{k}.md").write_text("\n".join(S))
+    (DOC / "design_sheets" / f"{k}.md").write_text(dual("\n".join(S)))
 
 dec = pd.DataFrame(dec)
 dec.to_csv(TAB / "decision_table.csv", index=False)
@@ -116,7 +117,7 @@ show = dec.copy()
 show["variant"] = [f"[{k}](docs/design_sheets/{k}.md)" for k in show.variant]
 show.columns = ["variant", "height, in", "plumb and braced, lb", "governed by", "free-standing 1 deg, lb", "2 deg, lb", "3 deg, lb", "5 deg, lb", "turn under load, lb"]
 table = md(show)
-(DOC / "decision_table.md").write_text(table.replace("docs/design_sheets/", "design_sheets/") + "\n")
+(DOC / "decision_table.md").write_text(dual(table.replace("docs/design_sheets/", "design_sheets/")) + "\n")
 readme = ROOT / "README.md"
 if readme.exists():
     txt = readme.read_text()

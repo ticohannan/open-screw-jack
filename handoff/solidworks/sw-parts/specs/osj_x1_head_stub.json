@@ -12,7 +12,8 @@
   "pad_l": 141.42,
   "pad_h": 0.5,
   "nut_af": 38.1,
-  "bore_d": 25.4
+  "bore_d": 25.4,
+  "hole_d": 26.987
  },
  "features": [
   {
@@ -38,12 +39,19 @@
    "plane": {
     "z": "stub_len"
    },
-   "profile": {
-    "rect": {
-     "w": "head_w",
-     "h": "head_l"
+   "profile": [
+    {
+     "rect": {
+      "w": "head_w",
+      "h": "head_l"
+     }
+    },
+    {
+     "circle": {
+      "d": "hole_d"
+     }
     }
-   },
+   ],
    "depth": "head_t"
   },
   {
@@ -52,12 +60,19 @@
    "plane": {
     "z": "stub_len + head_t"
    },
-   "profile": {
-    "rect": {
-     "w": "pad_w",
-     "h": "pad_l"
+   "profile": [
+    {
+     "rect": {
+      "w": "pad_w",
+      "h": "pad_l"
+     }
+    },
+    {
+     "circle": {
+      "d": "hole_d"
+     }
     }
-   },
+   ],
    "depth": "pad_h"
   }
  ],

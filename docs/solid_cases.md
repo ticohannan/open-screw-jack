@@ -15,12 +15,16 @@ Written by `analysis/20_solid_cases.py` from the tables in `results/tables/`. Ea
 | X1 | 4 x 6 x 0.375 in (not the design) | screw end at root diameter | 6,790 lb (30.2 kN) | 6,630 / 6,670 / 6,810 / 6,790 | 2.5 / 3.0 / 4.5 / 6.0 | 7,110 lb (31.6 kN) |
 | X1 | 4 x 6 x 0.375 in (not the design) | top of the 1.5 in nut | 11,360 lb (50.5 kN) | 11,360 | 4.0 | 7,110 lb (31.6 kN) |
 | X1 | 4 x 6 x 0.5 in | one edge of the 1.5 in nut | 7,930 lb (35.3 kN) | 7,960 / 8,000 / 7,940 / 7,930 | 3.0 / 4.0 / 4.5 / 6.0 | 7,110 lb (31.6 kN) |
+| X1 | 4 x 6 x 0.5 in | one edge of the 1.5 in nut, plate with its screw hole | 5,980 lb (26.6 kN) | 5,980 | 4.0 | 7,110 lb (31.6 kN) |
 | X1 | 4 x 6 x 0.5 in | rounded screw end, 0.5 in contact | 7,720 lb (34.3 kN) | 7,720 | 4.0 | 7,110 lb (31.6 kN) |
 | X1 | 4 x 6 x 0.5 in | top of the 1.5 in nut | 14,740 lb (65.6 kN) | 14,940 / 14,810 / 14,790 / 14,740 | 3.0 / 4.0 / 4.5 / 6.0 | 7,110 lb (31.6 kN) |
+| X1 | 4 x 6 x 0.5 in | top of the 1.5 in nut, plate with its screw hole | 12,520 lb (55.7 kN) | 12,520 | 4.0 | 7,110 lb (31.6 kN) |
 | X2 | 4 x 8 x 0.75 in | one edge of the 2.375 in nut | 15,740 lb (70.0 kN) | 15,990 / 15,330 / 14,280 / 15,740 | 3.0 / 4.0 / 4.5 / 6.0 | 14,410 lb (64.1 kN) |
+| X2 | 4 x 8 x 0.75 in | one edge of the 2.375 in nut, plate with its screw hole | 11,890 lb (52.9 kN) | 11,890 | 4.0 | 14,410 lb (64.1 kN) |
 | X2 | 4 x 8 x 0.75 in | rounded screw end, 0.5 in contact | 11,720 lb (52.1 kN) | 11,720 | 4.0 | 14,410 lb (64.1 kN) |
 | X2 | 4 x 8 x 0.75 in | screw end at root diameter | 15,080 lb (67.1 kN) | 13,490 / 13,510 / 12,960 / 15,080 | 3.0 / 4.5 / 5.0 / 6.0 | 14,410 lb (64.1 kN) |
 | X2 | 4 x 8 x 0.75 in | top of the 2.375 in nut | 25,300 lb (112.5 kN) | 24,180 / 25,710 / 25,440 / 25,300 | 3.0 / 4.0 / 4.5 / 6.0 | 14,410 lb (64.1 kN) |
+| X2 | 4 x 8 x 0.75 in | top of the 2.375 in nut, plate with its screw hole | 23,230 lb (103.3 kN) | 23,230 | 4.0 | 14,410 lb (64.1 kN) |
 
 Welded heads sit on the screw end; the loose heads of X1 and X2 sit on their wrench nut, and the row that sets their check is "one edge of the nut" (a beam out of square). Rows marked "screw end at root diameter" for X1 and X2, and rows marked "not the design", are kept for comparison only.
 

@@ -8,8 +8,8 @@ labour and tools are not counted.
 
 - **The cost builds: C1A is about $56 per jack in a batch of 10 and $79 in a batch of 4; C1 is about $58 per jack in a batch of 10 and $85 in a batch of 4; with surplus steel about $42.** The strength build (S1) is about $114 and $158; with surplus steel about $89.
 - **Batch size matters because steel is sold in sticks.** At 4 jacks most of what you pay for is left over. At 10 to 16 the cost per jack settles.
-- **Surplus (less-than-prime) steel roughly halves the steel cost.** Texas Iron & Metal listed plate at $59.50 to $73.50 per 100 lb in its July 2026 specials; $0.75 per lb is used here to allow for small pieces. Retail cut lengths at Steel Supply L.P. work out near $1.47 per lb for flat bar and $2.05 per lb for pipe.
-- **Rod and nuts cost more than first priced.** The 1 in rod is now the plain-finish one ($37.91, or $89.13 for three) because it is welded; the first table used a zinc-plated rod at $18.94. The 1-1/2 in Acme rod ($22.31 per ft) and nut ($21.86) are now the maker's listed prices. C1 rose about $10 a jack at ten and S1 about $24.
+- **Surplus (less-than-prime) steel roughly halves the steel cost.** Texas Iron & Metal listed plate at $59.50 to $73.50 per 100 lb (445 N) in its July 2026 specials; $0.75 per lb is used here to allow for small pieces. Retail cut lengths at Steel Supply L.P. work out near $1.47 per lb for flat bar and $2.05 per lb for pipe.
+- **Rod and nuts cost more than first priced.** The 1 in (25.4 mm) rod is now the plain-finish one ($37.91, or $89.13 for three) because it is welded; the first table used a zinc-plated rod at $18.94. The 1-1/2 in (38.1 mm) Acme rod ($22.31 per ft) and nut ($21.86) are now the maker's listed prices. C1 rose about $10 a jack at ten and S1 about $24.
 - **Low-clearance and joist jacks:** X1 about $41 and X2 about $116 each at ten; J1 about $38 and J1-C about $61 (`low_clearance.md`).
 - **For a tall 4x4 post, buying the screw hardware is cheaper than building it.** Import 4x4 shore jacks were listed near $39 and the Akron near $94, against $96 per TC including its post, lagged base and cap. Seller ratings were not verified.
 
@@ -47,7 +47,7 @@ labour and tools are not counted.
 "Each" buys whole sticks at the listed cut lengths and divides by the batch. "Surplus steel" prices plate and pipe by weight at $0.75 per lb and everything else as listed.
 "Stock used only" charges just the inches used, which a large batch approaches. Each batch also carries $35 for one large drill bit or cutter, plus electrodes, cut-off wheels and paint.
 
-### Tall builds at 7, 8 and 9 ft
+### Tall builds at 7, 8 and 9 ft (2.74 m)
 
 | design | height, ft | allowable held at both ends, lb | weight, lb | 4: each, $ | 4: surplus, each, $ | 10: each, $ | 10: surplus, each, $ | 16: each, $ | 16: surplus, each, $ | $ per kip (10) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -167,6 +167,6 @@ Any flat bar or pipe size not in the table is priced by weight at the retail rat
 ## How the estimates were made
 
 - **No listing for a size:** price by weight at the listed rate for the nearest listed size from the same seller.
-- **Common hardware with no listing read** (bolts, 1-1/4 in nuts): typical hardware-store prices from memory. Replace them with the shelf price.
+- **Common hardware with no listing read** (bolts, 1-1/4 in (31.8 mm) nuts): typical hardware-store prices from memory. Replace them with the shelf price.
 - **Surplus steel:** $0.75 per lb against listed specials of $0.60 to $0.74 per lb for full plates. Yard prices for small pieces vary; older forum reports for Houston range from $0.50 to $1.50 per lb.
-- **Consumables:** weld metal from the weld schedule at 60 % electrode efficiency and $2.70 per lb (E7018, 10 lb box at $26.95); $0.35 of cut-off wheel per cut; $1 of paint per jack.
+- **Consumables:** weld metal from the weld schedule at 60 % electrode efficiency and $2.70 per lb (E7018, 10 lb (44 N) box at $26.95); $0.35 of cut-off wheel per cut; $1 of paint per jack.

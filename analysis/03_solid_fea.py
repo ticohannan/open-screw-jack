@@ -464,14 +464,16 @@ if want("f12"):
             label, r_sup = ("screw end, welded" if leg else "screw end at root diameter"), rs      # strip overhang from the root radius
         elif sup == "nut":
             label, r_sup, leg = f"top of the {haf:g} in nut", haf / 2, 0.0
+            if os.environ.get("OSJ_F12_HOLE", "1") == "1": label += ", plate with its screw hole"
         elif sup == "edge":                                              # beam out of square: the plate bears on one edge of the nut
             label, r_sup, leg, ecc = f"one edge of the {haf:g} in nut", haf / 2, 0.0, haf / 2 - 0.125
+            if os.environ.get("OSJ_F12_HOLE", "1") == "1": label += ", plate with its screw hole"
         else:
             label, r_sup, leg = "rounded screw end, 0.5 in contact", 0.25, 0.0
         hs = ([round(ht / float(x), 4) for x in os.environ["OSJ_F12_DIV"].split(",")] if os.environ.get("OSJ_F12_DIV")
               else [float(x) for x in os.environ.get("OSJ_F12_H", "0.15").split(",")])
         for h in hs:
-            tag = f"f12_head_{key}_{int(round(h * 1000))}" + ("" if SUP == "design" and kind == "plate" and ht == j.top[2] else f"_{sup}_{int(round(ht * 1000))}")
+            tag = f"f12_head_{key}_{int(round(h * 1000))}" + ("" if SUP == "design" and kind == "plate" and ht == j.top[2] else f"_{sup}_{int(round(ht * 1000))}" + ("h" if kind == "swivel" and sup in ("nut", "edge") and os.environ.get("OSJ_F12_HOLE", "1") == "1" else ""))
             s = fea.Solid(tag, FEA / tag)
             if sup == "root":
                 s.cyl(-Ls, Ls, rs, "STEEL", h)
@@ -483,8 +485,13 @@ if want("f12"):
                 s.vols.append((s.occ.addBox(-0.2887 * haf, haf / 2 - 0.25, -Ls, 0.5774 * haf, 0.25, Ls), "STEEL", h))
             else:
                 s.cyl(-Ls, Ls, 0.25, "STEEL", h)
-            s.vols.append((s.occ.addBox(-hw / 2, -hl / 2, 0, hw, hl, ht), "STEEL", h))
-            s.vols.append((s.occ.addBox(-pw / 2, -pd_ / 2, ht, pw, pd_, PAD), "STEEL", h))
+            pl = s.occ.addBox(-hw / 2, -hl / 2, 0, hw, hl, ht); pa = s.occ.addBox(-pw / 2, -pd_ / 2, ht, pw, pd_, PAD)
+            rh = 0.0
+            if kind == "swivel" and os.environ.get("OSJ_F12_HOLE", "1") == "1":      # a loose head has a hole for the screw's end
+                rh = (j.screw.D + j.hole_clear) / 2
+                cut = s.occ.addCylinder(0, 0, -1, 0, 0, ht + PAD + 2, rh)
+                (pl, pa) = [t[1] for t in s.occ.cut([(3, pl), (3, pa)], [(3, cut)])[0]]
+            s.vols.append((pl, "STEEL", h)); s.vols.append((pa, "STEEL", h))
             nn, ne = s.mesh(hmax=2 * h)
             down, area = s.traction(lambda x, y, z: abs(z - ht - PAD) < 1e-6, (0, 0, -1000.0))
             if ecc:                                                      # pressure rising linearly towards the bearing edge: resultant over it
@@ -501,7 +508,8 @@ if want("f12"):
             else:
                 clear = r > (r_sup / (0.866 if sup == "nut" else 1.0)) + leg + KO    # outside the weld toe or the hex's corners
             under = (np.abs(z) < 1e-6) & clear & (np.abs(x) < hw / 2 - KO) & (np.abs(y) < hl / 2 - KO)
-            top = (np.abs(z - ht - PAD) < 1e-6) & (np.abs(x) < pw / 2 - KO) & (np.abs(y) < pd_ / 2 - KO)
+            top = (np.abs(z - ht - PAD) < 1e-6) & (np.abs(x) < pw / 2 - KO) & (np.abs(y) < pd_ / 2 - KO) & (r > rh + (KO if rh else 0.0))
+            under = under & (r > rh + (KO if rh else 0.0))
             su, st_ = float(np.nanmax(vm[under])), float(np.nanmax(vm[top])); sm = max(su, st_)
             arm = pd_ / 2 - r_sup + ecc                                  # strip: pressure beyond the support's edge on the full width
             strip = 6 * (1000.0 / (pw * pd_)) * pw * arm**2 / 2 / (hw * ht**2)

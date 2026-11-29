@@ -5,10 +5,10 @@ Sellers are proposals from what was found online; a Houston fastener counter may
 
 ## Summary
 
-- **Buy threaded rod and every welded nut in plain (black) finish.** The 1 in rod priced in the first cost table was zinc-plated; that was wrong for a welded part and is corrected here. Plain 1"-8 x 3 ft rod is Bolt Depot product 23615, $37.91, or $89.13 for three.
+- **Buy threaded rod and every welded nut in plain (black) finish.** The 1 in (25.4 mm) rod priced in the first cost table was zinc-plated; that was wrong for a welded part and is corrected here. Plain 1"-8 x 3 ft (0.914 m) rod is Bolt Depot product 23615, $37.91, or $89.13 for three.
 - **Nothing here is hot-dip galvanized.** Zinc-plated parts appear only where they are not welded: lag screws, and the loose coupling nut on J1.
 - **Lubricant: a moly EP grease, about $5 a cartridge.** SAE 30 engine oil works and is in the sourced friction range; it takes about 1.4 times the torque of grease by this estimate and has to be re-applied, because it runs off a vertical thread.
-- **Wrenches:** 1-3/8 in for C1, J1-C and TC; 1-1/2 in for X1; 2-3/8 in for S1 and X2; 1 in or 1-1/8 in for J1 (coupling nuts differ).
+- **Wrenches:** 1-3/8 in (34.9 mm) for C1, J1-C and TC; 1-1/2 in (38.1 mm) for X1; 2-3/8 in (60.3 mm) for S1 and X2; 1 in (25.4 mm) or 1-1/8 in (28.6 mm) for J1 (coupling nuts differ).
 - **Acme parts are mail-order** and the maker's page does not state the steel grade or finish. Ask before welding them.
 
 ## Is the all-thread galvanized?
@@ -25,7 +25,7 @@ No, but the answer needed checking. What was priced before was Mutual Screw's zi
 | lag screws | zinc-plated is fine | not welded |
 | pipe | black (not galvanized) | wire-brush the mill varnish at the joint |
 
-If a plated part must be welded, grind the plating off to bright steel 1 in back from the joint, weld outdoors or with extraction, and stay out of the plume.
+If a plated part must be welded, grind the plating off to bright steel 1 in (25.4 mm) back from the joint, weld outdoors or with extraction, and stay out of the plume.
 Cost effect of the correction: C1 rises about $6 a jack at ten.
 
 ## Shopping lists, 10 jacks
@@ -171,38 +171,38 @@ Lists for other quantities: `python -c "from osj import designs as dz, cost; pri
 
 ## Wrenches
 
-| design | what you turn | across flats, in | to lift | size from |
+| design | what you turn | across flats, in (mm) | to lift | size from |
 |---|---|---|---|---|
-| C1 | 1"-8 coupling nut | 1-3/8 | the nut, on the cap plate | two sellers' listings [ZORO-CN], [USCC] |
-| C1A | 1-1/4"-5 Acme heavy hex nuts (pair) | 2 | the nut, on the cap plate | seller's listing [ZORO], maker's page [ROTON] |
-| S1 | 1-1/2"-4 Acme hex nuts (pair) | 2-3/8 | the nut, on the cap plate | maker's page [ROTON-150] |
-| X1 | 1"-8 hex nut welded on the screw | 1-1/2 | the screw, under the loose head plate | seller's listing [USCC] |
-| X2 | 1-1/2"-4 Acme hex nut welded on the screw | 2-3/8 | the screw, under the loose head plate | maker's page [ROTON-150] |
-| J1 | 3/4"-10 coupling nut | 1 | the nut, on the cap plate | listings show 1 in (plain Grade A) and 1-1/8 in (zinc Grade 2) [ZORO-CN]: measure yours |
-| J1-C | 1"-8 coupling nut | 1-3/8 | the nut, on the cap plate | [ZORO-CN], [USCC] |
-| TC | 1"-8 coupling nut under the post socket | 1-3/8 | the nut | [ZORO-CN], [USCC] |
-| TS | 1-1/4"-5 Acme hex nut (pair) | 2 | the nut, on the cap plate | maker's page [ROTON] |
-| M1 family | 1-1/4"-5 Acme hex nut | 2 | the nut, on the cap plate | maker's page [ROTON] |
-| TS pin | 5/8 in bolt used as the pin | 15/16 | not turned under load | standard hex head, recalled* |
-| 3/8 lag screws | base and head lags | 9/16 | - | standard hex head, recalled* |
-| 1/4 lag screws | joist lags on J1 | 7/16 | - | standard hex head, recalled* |
+| C1 | 1"-8 coupling nut | 1-3/8 (34.9) | the nut, on the cap plate | two sellers' listings [ZORO-CN], [USCC] |
+| C1A | 1-1/4"-5 Acme heavy hex nuts (pair) | 2 (50.8) | the nut, on the cap plate | seller's listing [ZORO], maker's page [ROTON] |
+| S1 | 1-1/2"-4 Acme hex nuts (pair) | 2-3/8 (60.3) | the nut, on the cap plate | maker's page [ROTON-150] |
+| X1 | 1"-8 hex nut welded on the screw | 1-1/2 (38.1) | the screw, under the loose head plate | seller's listing [USCC] |
+| X2 | 1-1/2"-4 Acme hex nut welded on the screw | 2-3/8 (60.3) | the screw, under the loose head plate | maker's page [ROTON-150] |
+| J1 | 3/4"-10 coupling nut | 1 (25.4) | the nut, on the cap plate | listings show 1 in (25.4 mm) (plain Grade A) and 1-1/8 in (28.6 mm) (zinc Grade 2) [ZORO-CN]: measure yours |
+| J1-C | 1"-8 coupling nut | 1-3/8 (34.9) | the nut, on the cap plate | [ZORO-CN], [USCC] |
+| TC | 1"-8 coupling nut under the post socket | 1-3/8 (34.9) | the nut | [ZORO-CN], [USCC] |
+| TS | 1-1/4"-5 Acme hex nut (pair) | 2 (50.8) | the nut, on the cap plate | maker's page [ROTON] |
+| M1 family | 1-1/4"-5 Acme hex nut | 2 (50.8) | the nut, on the cap plate | maker's page [ROTON] |
+| TS pin | 5/8 in (15.9 mm) bolt used as the pin | 15/16 (23.8) | not turned under load | standard hex head, recalled* |
+| 3/8 lag screws | base and head lags | 9/16 (14.3) | - | standard hex head, recalled* |
+| 1/4 lag screws | joist lags on J1 | 7/16 (11.1) | - | standard hex head, recalled* |
 
 Values marked * are standard sizes from memory, not read from a listing. Measure the nut you receive: coupling nuts of the same thread are sold in more than one width.
-A 15 in adjustable wrench usually opens far enough for 1-1/2 in and a 24 in for 2-3/8 in, but jaw capacity varies by maker; check before relying on one.
-Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in open-end is a large tool; a pipe wrench on the hex works and marks it.
+A 15 in (381 mm) adjustable wrench usually opens far enough for 1-1/2 in (38.1 mm) and a 24 in (610 mm) for 2-3/8 in (60.3 mm), but jaw capacity varies by maker; check before relying on one.
+Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in (60.3 mm) open-end is a large tool; a pipe wrench on the hex works and marks it.
 
 ### Holes
 
 | hole | where | tool |
 |---|---|---|
-| 1-1/16 in | C1 and J1-C cap plates; X1 head plate | 1-1/16 twist drill or annular cutter |
-| 13/16 in | J1 cap plate | 13/16 twist drill |
-| 1-9/16 in | S1 cap plate; X2 head plate | annular cutter or hole saw |
-| 1-5/8 in | X1 base plate (the coupling nut passes through) | bi-metal hole saw or annular cutter; or torch and grind |
-| 2-13/16 in | X2 base plate | hole saw or annular cutter; or torch and grind |
-| 7/16 in | plates drilled for 3/8 lags | twist drill |
-| 5/16 in | J1 lugs, for 1/4 lags | twist drill |
-| 2 and 3 in | 2x12 pads under X1 and X2 | wood hole saw or spade bit |
+| 1-1/16 in (27 mm) | C1 and J1-C cap plates; X1 head plate | 1-1/16 twist drill or annular cutter |
+| 13/16 in (20.6 mm) | J1 cap plate | 13/16 twist drill |
+| 1-9/16 in (39.7 mm) | S1 cap plate; X2 head plate | annular cutter or hole saw |
+| 1-5/8 in (41.3 mm) | X1 base plate (the coupling nut passes through) | bi-metal hole saw or annular cutter; or torch and grind |
+| 2-13/16 in (71.4 mm) | X2 base plate | hole saw or annular cutter; or torch and grind |
+| 7/16 in (11.1 mm) | plates drilled for 3/8 lags | twist drill |
+| 5/16 in (7.9 mm) | J1 lugs, for 1/4 lags | twist drill |
+| 2 and 3 in (76.2 mm) | 2x12 pads under X1 and X2 | wood hole saw or spade bit |
 
 Drill the screw holes; do not torch them. The two large base-plate holes on X1 and X2 are the exception, because the weld closes the gap.
 
@@ -215,16 +215,16 @@ Drill the screw holes; do not torch them. The two large base-plate holes on X1 a
 
 ### Torque at the wrench
 
-| design | screw | load, lb | torque, ft-lb: dry, rusty or dirty | torque, ft-lb: dry, clean | torque, ft-lb: SAE 30 engine oil | torque, ft-lb: moly EP grease or anti-seize |
+| design | screw | load, lb (kN) | torque, ft-lb: dry, rusty or dirty | torque, ft-lb: dry, clean | torque, ft-lb: SAE 30 engine oil | torque, ft-lb: moly EP grease or anti-seize |
 |---|---|---|---|---|---|---|
-| X1 | 1"-8 UNC | 3,040 | 95 | 65 | 47 | 33 |
-| X2 | 1-1/2"-4 Acme | 3,040 | 140 | 96 | 70 | 51 |
-| C1 | 1"-8 UNC | 3,040 | 92 | 63 | 46 | 33 |
-| S1 | 1-1/2"-4 Acme | 3,040 | 140 | 96 | 70 | 51 |
-| J1 | 3/4"-10 UNC | 1,500 | 34 | 23 | 17 | 12 |
-| J1-C | 1"-8 UNC | 1,500 | 46 | 31 | 23 | 16 |
+| X1 | 1"-8 UNC | 3,040 (13.5) | 95 | 65 | 47 | 33 |
+| X2 | 1-1/2"-4 Acme | 3,040 (13.5) | 140 | 96 | 70 | 51 |
+| C1 | 1"-8 UNC | 3,040 (13.5) | 92 | 63 | 46 | 33 |
+| S1 | 1-1/2"-4 Acme | 3,040 (13.5) | 140 | 96 | 70 | 51 |
+| J1 | 3/4"-10 UNC | 1,500 (6.67) | 34 | 23 | 17 | 12 |
+| J1-C | 1"-8 UNC | 1,500 (6.67) | 46 | 31 | 23 | 16 |
 
-| design | pull on an 18 in wrench, lb: dry, rusty or dirty | pull on an 18 in wrench, lb: dry, clean | pull on an 18 in wrench, lb: SAE 30 engine oil | pull on an 18 in wrench, lb: moly EP grease or anti-seize |
+| design | pull on an 18 in (457 mm) wrench, lb: dry, rusty or dirty | pull on an 18 in (457 mm) wrench, lb: dry, clean | pull on an 18 in (457 mm) wrench, lb: SAE 30 engine oil | pull on an 18 in (457 mm) wrench, lb: moly EP grease or anti-seize |
 |---|---|---|---|---|
 | X1 | 63 | 43 | 31 | 22 |
 | X2 | 93 | 64 | 47 | 34 |
@@ -233,7 +233,7 @@ Drill the screw holes; do not torch them. The two large base-plate holes on X1 a
 | J1 | 23 | 16 | 11 | 8 |
 | J1-C | 30 | 21 | 15 | 11 |
 
-Pier jacks at 3,040 lb, joist jacks at 1,500 lb. Greased, X1 takes about 33 ft-lb; oiled 47; dry 65.
+Pier jacks at 3,040 lb (13.5 kN), joist jacks at 1,500 lb (6.67 kN). Greased, X1 takes about 33 ft-lb (44.7 N-m); oiled 47; dry 65.
 
 ### What to use
 
@@ -245,7 +245,7 @@ Pier jacks at 3,040 lb, joist jacks at 1,500 lb. Greased, X1 takes about 33 ft-l
 | Anti-seize paste (Permatex, aluminium-copper-graphite) | 11.57 | 8 oz brush-top | [Walmart](https://www.walmart.com/ip/Permatex-Anti-Seize-Lubricant-8-00-oz-Brush-Top-Bottle-Each/20056284) |
 
 1. **Moly EP grease is the recommendation.** It stays on a vertical thread, keeps water out between uses, and its extreme-pressure solids are made for slow sliding under high contact pressure, which is what a jack thread is. One cartridge does every jack here many times over. Brush it into the thread and onto the face the nut turns on.
-2. **SAE 30 engine oil is acceptable.** It is inside the sourced range, and the turning limit used in this study (1,450 psi flank pressure) does not depend on which of the two is used. It drains and washes off, so oil the thread before every lift and expect the effort to climb as it thins out.
+2. **SAE 30 engine oil is acceptable.** It is inside the sourced range, and the turning limit used in this study (1,450 psi (10.00 MPa) flank pressure) does not depend on which of the two is used. It drains and washes off, so oil the thread before every lift and expect the effort to climb as it thins out.
 3. **Anti-seize has the lowest friction and the best protection against galling** of plain steel on plain steel. It costs about twice as much per ounce, stains everything, and holds grit.
 4. **Dry is the case to avoid.** Rust or dirt on a dry thread roughly doubles the effort over oil and is where galling starts.
 
@@ -260,7 +260,7 @@ Self-locking: every screw here holds its load with any of these. Margin (frictio
 | J1 | 3.5 | 2.4 |
 | J1-C | 3.7 | 2.5 |
 
-The 1-1/2 in Acme screws (S1, X2) have the least margin. They still hold, but use grease, not a thin low-friction paste, and never leave a loaded jack as the only support.
+The 1-1/2 in (38.1 mm) Acme screws (S1, X2) have the least margin. They still hold, but use grease, not a thin low-friction paste, and never leave a loaded jack as the only support.
 
 ## Bottle jacks that fit after the first stroke
 
@@ -271,7 +271,7 @@ The 1-1/2 in Acme screws (S1, X2) have the least margin. They still hold, but us
 | Sunex 4412S, 12 ton short | 7.50 | 14.38 | 182.99 | [link](https://www.zoro.com/sunex-fully-welded-short-bottle-jack-12-tons-4412s/i/G1703989) |
 | 4 ton bottle jack (Walmart listing) | 6.75 | 12.25 | 34.99 | [link](https://www.walmart.com/ip/4-Ton-Bottle-Jack/45083198) |
 
-Heights are the sellers' figures. With a 1-1/2 in pad they need 7-1/2 to 9 in under the beam (`docs/low_clearance.md`).
+Heights are the sellers' figures. With a 1-1/2 in (38.1 mm) pad they need 7-1/2 to 9 in (229 mm) under the beam (`docs/low_clearance.md`).
 
 ## Not looked up
 

@@ -12,6 +12,7 @@
 import sys, pathlib, math, json, dataclasses
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
+from osj.units import dual          # metric values in brackets after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, checks as ck, house as hs, cutlist as cl, cost
 from osj.drawings import frac
@@ -377,5 +378,5 @@ Drive the lags after the shims are in. For a sister, set the jack 6 to 12 in to 
 - Soil bearing is a presumptive code value, not measured.
 - A wedge-type low jack was not designed; it would need no hole but has about 1 in of lift.
 """
-(DOC / "low_clearance.md").write_text(doc)
+(DOC / "low_clearance.md").write_text(dual(doc))
 print("wrote docs/low_clearance.md")

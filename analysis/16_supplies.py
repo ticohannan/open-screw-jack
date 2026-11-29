@@ -9,6 +9,7 @@
 import sys, pathlib, math
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
+from osj.units import dual          # metric values in brackets after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, cost, cutlist as cl, supplies as sp
 from osj.drawings import frac
@@ -183,5 +184,5 @@ Heights are the sellers' figures. With a 1-1/2 in pad they need 7-1/2 to 9 in un
 - 1/4 x 2 and 3/4 x 4 flat bar, and 1-1/4 in Schedule 40 pipe, at Steel Supply: priced by weight.
 - The steel grade of Roton's Acme screws and nuts.
 """
-(DOC / "supplies.md").write_text(doc)
+(DOC / "supplies.md").write_text(dual(doc))
 print("wrote docs/supplies.md")

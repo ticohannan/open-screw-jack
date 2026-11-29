@@ -11,6 +11,7 @@
 import sys, pathlib, math, json, os
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
+from osj.units import dual          # metric values in brackets after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, cost, cutlist as cl, drawings as dr, tall, checks as ck, house as hs
 from osj.notes import NOTES
@@ -410,7 +411,7 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
     if j.notes:
         S += ["## Notes", "", f"- {j.notes}", ""]
     S += ["## Changes that address the weak points", ""] + [f"- {f}" for f in n["fix"]] + [""]
-    (OUT / f"{k}.md").write_text("\n".join(S))
+    (OUT / f"{k}.md").write_text(dual("\n".join(S)))
     index.append(dict(design=f"[{k}]({k}.md)", what=j.title, allowable=round(braced, -1), free2=free2 if not is_tall else np.nan, turn=round(turn, -1),
                       weight=round(w), each10=cs[10]["retail_each"]))
     pjson[k] = dict(title=j.title, tall=is_tall, braced=round(braced), free2=round(free2), turn=round(turn), weight=round(w, 1), height=round(j.height, 1),

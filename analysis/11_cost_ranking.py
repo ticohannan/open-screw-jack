@@ -9,6 +9,7 @@
 import sys, pathlib, math, json
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
+from osj.units import dual          # metric values in brackets after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, cost, cutlist as cl, tall
 from osj.plotstyle import use, SERIES, MUTED, STATUS, INK2
@@ -243,7 +244,7 @@ Any flat bar or pipe size not in the table is priced by weight at the retail rat
 - **Surplus steel:** $0.75 per lb against listed specials of $0.60 to $0.74 per lb for full plates. Yard prices for small pieces vary; older forum reports for Houston range from $0.50 to $1.50 per lb.
 - **Consumables:** weld metal from the weld schedule at 60 % electrode efficiency and $2.70 per lb (E7018, 10 lb box at $26.95); $0.35 of cut-off wheel per cut; $1 of paint per jack.
 """
-(DOC / "cost.md").write_text(S)
+(DOC / "cost.md").write_text(dual(S))
 
 show = rk[["rank", "design", "meets_all_three", "meets_hold_only", "safety", "usability", "cost score", "overall", "rated_pier_lb", "rated_hold_only_lb",
            "10 jacks: each, $", "$ per kip of rated pier load (10)"]].rename(columns={
@@ -305,5 +306,5 @@ All capacities are calculated, not tested.
 - **TS** carries more than twice as much, adjusts from about 6 to 9 ft with one unit, and weighs about 70 lb: a two-person lift.
 - Both must be lagged at both ends and braced. Neither is rated to stand free.
 """
-(DOC / "ranking.md").write_text(R)
+(DOC / "ranking.md").write_text(dual(R))
 print("wrote docs/cost.md, docs/ranking.md")

@@ -9,6 +9,7 @@
 import sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
+from osj.units import dual          # metric values in brackets after inch-pound ones
 import numpy as np, pandas as pd
 TAB, DOC = ROOT / "results/tables", ROOT / "docs"
 
@@ -283,5 +284,5 @@ A("- No physical test. Weld quality, real material strength and thread fit are a
   "- Out-of-plane and torsional behaviour; the stack model is two-dimensional in the weak direction.\n"
   "- Soil or pier capacity under the jack, and the beam's own bending and shear at the lift point.\n"
   "- Repeat of selected cases in SolidWorks Simulation: the STEP assemblies in `cad/step/` are ready to import.\n")
-(DOC / "findings.md").write_text("\n".join(S))
+(DOC / "findings.md").write_text(dual("\n".join(S)))
 print("wrote docs/findings.md", len("\n".join(S)), "chars")

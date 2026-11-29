@@ -11,6 +11,7 @@
 import sys, pathlib, itertools, math
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
+from osj.units import dual          # metric values in brackets after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, cost, cutlist as cl
 from osj.data import Pipe
@@ -249,5 +250,5 @@ For several joists use a 4x6 on edge or a 6x6 as a spreader (`mcilhenny.md` sect
 - Anything above 3 in of pipe or 8 in of base.
 - Prices read from one listing each (`cost.md`). The lowest-cost pick turns on the price of the 1-1/4 in Acme nut.
 """
-(ROOT / "docs/optimization.md").write_text(S)
+(ROOT / "docs/optimization.md").write_text(dual(S))
 print("wrote docs/optimization.md")

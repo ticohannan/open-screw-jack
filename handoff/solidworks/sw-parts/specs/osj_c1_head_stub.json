@@ -56,12 +56,14 @@
    "plane": {
     "z": "stub_len"
    },
-   "profile": {
-    "rect": {
-     "w": "head_w",
-     "h": "head_l"
+   "profile": [
+    {
+     "rect": {
+      "w": "head_w",
+      "h": "head_l"
+     }
     }
-   },
+   ],
    "depth": "head_t"
   },
   {
@@ -70,12 +72,14 @@
    "plane": {
     "z": "stub_len + head_t"
    },
-   "profile": {
-    "rect": {
-     "w": "pad_w",
-     "h": "pad_l"
+   "profile": [
+    {
+     "rect": {
+      "w": "pad_w",
+      "h": "pad_l"
+     }
     }
-   },
+   ],
    "depth": "pad_h"
   }
  ],

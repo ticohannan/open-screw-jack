@@ -468,7 +468,7 @@ for k in [x for x in ("C1", "C1A", "S1") if x in col.index]:
 # F12: head plate on the end of the screw
 hp = pd.read_csv(TAB / "fea_head_plate.csv") if (TAB / "fea_head_plate.csv").exists() else pd.DataFrame()
 if len(hp):     # the design's own support and thickness, finest mesh
-    own = [(dz.BY_KEY[v].top[0] == "plate" and sp == "screw end, welded" or dz.BY_KEY[v].top[0] == "swivel" and sp.startswith("top of the"))
+    own = [(dz.BY_KEY[v].top[0] == "plate" and sp == "screw end, welded" or dz.BY_KEY[v].top[0] == "swivel" and sp.startswith("top of the") and "screw hole" in sp)
            and hd.endswith(f" x {dz.BY_KEY[v].top[2]:g}") for v, sp, hd in zip(hp.variant, hp.support, hp["head"])]
     hp = hp[own].sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")
 site_ = dz.Site()
@@ -488,8 +488,11 @@ for k in hp.index:
         feats.append({"id": "weld", "op": "revolve", "axis": "z", "profile": {"turned": [
             {"z": "stub_len - weld_leg", "d": 0}, {"z": "stub_len - weld_leg", "d": "rod_d"},
             {"z": "stub_len", "d": "rod_d + 2*weld_leg"}, {"z": "stub_len", "d": 0}]}})
-    feats += [{"id": "head", "op": "extrude", "plane": {"z": "stub_len"}, "profile": {"rect": {"w": "head_w", "h": "head_l"}}, "depth": "head_t"},
-              {"id": "pad", "op": "extrude", "plane": {"z": "stub_len + head_t"}, "profile": {"rect": {"w": "pad_w", "h": "pad_l"}}, "depth": "pad_h"}]
+    hole = [{"circle": {"d": "hole_d"}}] if kind == "swivel" else []          # a loose head has a hole for the screw's end
+    if hole:
+        prm["hole_d"] = mm(j.screw.D + j.hole_clear)
+    feats += [{"id": "head", "op": "extrude", "plane": {"z": "stub_len"}, "profile": [{"rect": {"w": "head_w", "h": "head_l"}}] + hole, "depth": "head_t"},
+              {"id": "pad", "op": "extrude", "plane": {"z": "stub_len + head_t"}, "profile": [{"rect": {"w": "pad_w", "h": "pad_l"}}] + hole, "depth": "pad_h"}]
     dump(WS / "specs" / f"{n}_head_stub.json", spec(f"{n}_head_stub", prm, feats, "ASTM A36 Steel"))
     st = study(f"{n}_head_plate", f"{n}_head_stub",
                f"Reproduction of open-screw-jack case F12 for design {k}: bending stress in the head plate where it sits on " + ("the end of the screw." if kind == "plate" else "the top of its wrench nut."),

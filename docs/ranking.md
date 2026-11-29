@@ -2,17 +2,17 @@
 
 Made by `analysis/11_cost_ranking.py`. The ranking covers the short pier jacks. The low-clearance jacks (X1, X2) and the joist jacks (J1, J1-C) do other jobs and are in `docs/low_clearance.md`.
 It is for the McIlhenny house demands (`docs/mcilhenny.md`):
-a pier carries about 3,040 lb while lifting. A jack must be allowed 6,080 lb when the house is braced,
-3,040 lb free-standing at 2 degrees of lean, and its screw must turn under 4,560 lb.
+a pier carries about 3,040 lb (13.5 kN) while lifting. A jack must be allowed 6,080 lb (27.0 kN) when the house is braced,
+3,040 lb (13.5 kN) free-standing at 2 degrees of lean, and its screw must turn under 4,560 lb (20.3 kN).
 All capacities are calculated, not tested.
 
 ## Summary
 
 - **C1A, C1, S1 meet all three demands.** D1-B, M2, D3-B, M1-F, M1-H, M1 meet the two holding demands but their screws should not be turned under a leading pier: lift with a bottle jack and use them to hold.
-- **Best overall that meets all three: C1A** (safety 9.6, usability 7.4), about $56 per jack in a batch of 10, rated for a 4,370 lb pier.
-- **C1A is C1 with a 1-1/4 in Acme screw in two heavy hex nuts.** It is rated 4,370 lb against C1's 3,600 lb at about $56 against $58. Its price rests on Zoro's 12-pack of nuts at $3.19 each; other listings are $8.66 (eBay, 3 for $25.99) and $11.99 (GoVets, minimum 3), and the maker's nut is $20.30. With the maker's nuts C1 is the cheaper build.
-- **M1-F and M1-H fail only on turning.** A second nut tack-welded to the first would bring their turning limit to about 6,500 lb.
-- **Most margin: S1**, rated for a 6,270 lb pier at about $114 per jack. Its Acme screw and nuts are mail-order.
+- **Best overall that meets all three: C1A** (safety 9.6, usability 7.4), about $56 per jack in a batch of 10, rated for a 4,370 lb (19.4 kN) pier.
+- **C1A is C1 with a 1-1/4 in (31.8 mm) Acme screw in two heavy hex nuts.** It is rated 4,370 lb (19.4 kN) against C1's 3,600 lb (16.0 kN) at about $56 against $58. Its price rests on Zoro's 12-pack of nuts at $3.19 each; other listings are $8.66 (eBay, 3 for $25.99) and $11.99 (GoVets, minimum 3), and the maker's nut is $20.30. With the maker's nuts C1 is the cheaper build.
+- **M1-F and M1-H fail only on turning.** A second nut tack-welded to the first would bring their turning limit to about 6,500 lb (28.9 kN).
+- **Most margin: S1**, rated for a 6,270 lb (27.9 kN) pier at about $114 per jack. Its Acme screw and nuts are mail-order.
 - The order of the top designs does not change between 4, 10 and 16 jacks; only the price per jack does.
 
 ![scores](../results/figs/R_scores.png)
@@ -44,9 +44,9 @@ All capacities are calculated, not tested.
 
 **Rated pier load** is the largest lifting-load pier the jack suits: the least of braced allowable / 2 (both neighbours may unload), free-standing allowable at 2 degrees, and turning limit / 1.5 (the leading jack).
 
-**Safety, 0 to 10:** 40 % braced allowable against 6,080 lb; 30 % free-standing allowable at 2 degrees against 3,040 lb; 15 % lean at which it tips under 3,040 lb, against 10 degrees; 15 % allowable on a single 2x on edge against 3,040 lb. Each ratio is capped at 1.
+**Safety, 0 to 10:** 40 % braced allowable against 6,080 lb (27.0 kN); 30 % free-standing allowable at 2 degrees against 3,040 lb (13.5 kN); 15 % lean at which it tips under 3,040 lb (13.5 kN), against 10 degrees; 15 % allowable on a single 2x on edge against 3,040 lb (13.5 kN). Each ratio is capped at 1.
 
-**Usability, 0 to 10:** 35 % turning limit against 4,560 lb; 15 % weight (full marks at 15 lb, none at 45 lb); 15 % screw travel against 5 in; 20 % build effort (weld inches + 3 per cut + 4 per drilled part, least is best); 15 % sourcing (1 if everything is on a local shelf, 0.6 if the screw is mail-order).
+**Usability, 0 to 10:** 35 % turning limit against 4,560 lb (20.3 kN); 15 % weight (full marks at 15 lb (67 N), none at 45 lb (200 N)); 15 % screw travel against 5 in (127 mm); 20 % build effort (weld inches + 3 per cut + 4 per drilled part, least is best); 15 % sourcing (1 if everything is on a local shelf, 0.6 if the screw is mail-order).
 
 **Cost, 0 to 10:** cheapest per jack in a batch of 10 scores 10, dearest 0.
 
@@ -54,26 +54,26 @@ All capacities are calculated, not tested.
 
 ## Inputs to the scores
 
-| design | braced allowable, lb | free-standing at 2 deg, lb | turning limit, lb | on a single 2x, lb | tips at, deg, under 3,040 lb | weight, lb | screw travel, in | weld, in | cuts | drilled parts | mail-order screw |
+| design | braced allowable, lb (kN) | free-standing at 2 deg, lb (kN) | turning limit, lb (kN) | on a single 2x, lb (kN) | tips at, deg, under 3,040 lb (13.5 kN) | weight, lb (kN) | screw travel, in (mm) | weld, in (mm) | cuts | drilled parts | mail-order screw |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| C1A | 9,200 | 4,830 | 6,550 | 3,940 | 7.3 | 14.6 | 3 | 24 | 5 | 2 | yes |
-| C1 | 8,800 | 3,600 | 6,230 | 3,770 | 5.6 | 12.9 | 3 | 21 | 5 | 2 | yes |
-| S1 | 15,330 | 8,250 | 9,400 | 6,570 | 8 | 24.1 | 3 | 26 | 5 | 3 | yes |
-| D1-B | 8,650 | 3,670 | 1,980 | 3,710 | 6 | 12.2 | 4 | 21 | 4 | 1 | no |
-| M2 | 8,650 | 3,800 | 1,980 | 3,710 | 6.3 | 15 | 3 | 21 | 4 | 1 | no |
-| D3-B | 8,650 | 4,630 | 3,570 | 3,710 | 6 | 20 | 8 | 30 | 5 | 1 | yes |
-| M1-F | 10,630 | 5,090 | 3,270 | 4,560 | 9.6 | 25.2 | 5 | 35 | 6 | 1 | yes |
-| M1-H | 14,810 | 5,190 | 3,270 | 6,400 | 9.8 | 28.5 | 5 | 35 | 6 | 1 | yes |
-| M1 | 10,230 | 3,060 | 3,270 | 4,560 | 5.5 | 25.5 | 5 | 37 | 7 | 1 | yes |
-| D1-A | 5,110 | 2,680 | 1,980 | 2,850 | 5.5 | 7.3 | 4 | 21 | 4 | 1 | no |
-| D1-D | 8,650 | 1,830 | 1,980 | 3,710 | 2.6 | 19.5 | 4 | 21 | 4 | 1 | no |
-| D5 | 6,400 | 1,020 | 3,270 | 3,280 | 1.9 | 30.9 | 6 | 44 | 7 | 1 | yes |
-| D3-A | 2,320 | 2,320 | 3,570 | 1,790 | 2.8 | 15.7 | 8 | 30 | 4 | 1 | yes |
-| D2-A | 5,300 | 1,620 | 1,980 | 3,710 | 2.4 | 28.2 | 4 | 23 | 5 | 2 | no |
-| D1-C | 1,380 | 1,380 | 1,980 | 1,380 | 2.4 | 10.2 | 4 | 21 | 3 | 1 | no |
-| D2-B | 5,300 | 1,450 | 1,980 | 3,710 | 2.2 | 36.2 | 4 | 26 | 5 | 2 | no |
-| D3-M | 830 | 830 | 1,110 | 830 | 2 | 3.1 | 4 | 11 | 4 | 1 | yes |
-| D4 | 720 | 0 | 270 | 720 | 0 | 7 | 2 | 0 | 0 | 0 | no |
+| C1A | 9,200 (40.9) | 4,830 (21.5) | 6,550 (29.1) | 3,940 (17.5) | 7.3 | 14.6 (0.0649) | 3 (76.2) | 24 (610) | 5 | 2 | yes |
+| C1 | 8,800 (39.1) | 3,600 (16.0) | 6,230 (27.7) | 3,770 (16.8) | 5.6 | 12.9 (0.0574) | 3 (76.2) | 21 (533) | 5 | 2 | yes |
+| S1 | 15,330 (68.2) | 8,250 (36.7) | 9,400 (41.8) | 6,570 (29.2) | 8 | 24.1 (0.107) | 3 (76.2) | 26 (660) | 5 | 3 | yes |
+| D1-B | 8,650 (38.5) | 3,670 (16.3) | 1,980 (8.81) | 3,710 (16.5) | 6 | 12.2 (0.0543) | 4 (102) | 21 (533) | 4 | 1 | no |
+| M2 | 8,650 (38.5) | 3,800 (16.9) | 1,980 (8.81) | 3,710 (16.5) | 6.3 | 15 (0.0667) | 3 (76.2) | 21 (533) | 4 | 1 | no |
+| D3-B | 8,650 (38.5) | 4,630 (20.6) | 3,570 (15.9) | 3,710 (16.5) | 6 | 20 (0.0890) | 8 (203) | 30 (762) | 5 | 1 | yes |
+| M1-F | 10,630 (47.3) | 5,090 (22.6) | 3,270 (14.5) | 4,560 (20.3) | 9.6 | 25.2 (0.112) | 5 (127) | 35 (889) | 6 | 1 | yes |
+| M1-H | 14,810 (65.9) | 5,190 (23.1) | 3,270 (14.5) | 6,400 (28.5) | 9.8 | 28.5 (0.127) | 5 (127) | 35 (889) | 6 | 1 | yes |
+| M1 | 10,230 (45.5) | 3,060 (13.6) | 3,270 (14.5) | 4,560 (20.3) | 5.5 | 25.5 (0.113) | 5 (127) | 37 (940) | 7 | 1 | yes |
+| D1-A | 5,110 (22.7) | 2,680 (11.9) | 1,980 (8.81) | 2,850 (12.7) | 5.5 | 7.3 (0.0325) | 4 (102) | 21 (533) | 4 | 1 | no |
+| D1-D | 8,650 (38.5) | 1,830 (8.14) | 1,980 (8.81) | 3,710 (16.5) | 2.6 | 19.5 (0.0867) | 4 (102) | 21 (533) | 4 | 1 | no |
+| D5 | 6,400 (28.5) | 1,020 (4.54) | 3,270 (14.5) | 3,280 (14.6) | 1.9 | 30.9 (0.137) | 6 (152) | 44 (1,118) | 7 | 1 | yes |
+| D3-A | 2,320 (10.3) | 2,320 (10.3) | 3,570 (15.9) | 1,790 (7.96) | 2.8 | 15.7 (0.0698) | 8 (203) | 30 (762) | 4 | 1 | yes |
+| D2-A | 5,300 (23.6) | 1,620 (7.21) | 1,980 (8.81) | 3,710 (16.5) | 2.4 | 28.2 (0.125) | 4 (102) | 23 (584) | 5 | 2 | no |
+| D1-C | 1,380 (6.14) | 1,380 (6.14) | 1,980 (8.81) | 1,380 (6.14) | 2.4 | 10.2 (0.0454) | 4 (102) | 21 (533) | 3 | 1 | no |
+| D2-B | 5,300 (23.6) | 1,450 (6.45) | 1,980 (8.81) | 3,710 (16.5) | 2.2 | 36.2 (0.161) | 4 (102) | 26 (660) | 5 | 2 | no |
+| D3-M | 830 (3.69) | 830 (3.69) | 1,110 (4.94) | 830 (3.69) | 2 | 3.1 (0.0138) | 4 (102) | 11 (279) | 4 | 1 | yes |
+| D4 | 720 (3.20) | 0 (0) | 270 (1.20) | 720 (3.20) | 0 | 7 (0.0311) | 2 (50.8) | 0 (0) | 0 | 0 | no |
 
 ## Cost-effectiveness at 4, 10 and 16 jacks
 
@@ -109,6 +109,6 @@ All capacities are calculated, not tested.
 | TS | 8 | 7,100.00 | 70.7 | 200.64 | 28.3 |
 | TS | 9 | 5,830.00 | 70.7 | 200.64 | 34.4 |
 
-- **TC** is the cheaper tall build and light enough to stand up alone, but at 9 ft it suits one post every 4 to 6 ft under the eave plate.
-- **TS** carries more than twice as much, adjusts from about 6 to 9 ft with one unit, and weighs about 70 lb: a two-person lift.
+- **TC** is the cheaper tall build and light enough to stand up alone, but at 9 ft (2.74 m) it suits one post every 4 to 6 ft (1.83 m) under the eave plate.
+- **TS** carries more than twice as much, adjusts from about 6 to 9 ft (2.74 m) with one unit, and weighs about 70 lb (311 N): a two-person lift.
 - Both must be lagged at both ends and braced. Neither is rated to stand free.
