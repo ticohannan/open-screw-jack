@@ -17,6 +17,9 @@
   "ROD": 330.2,
   "EXT": 101.6
  },
+ "counts": [
+  "N"
+ ],
  "components": [
   {
    "id": "outer",
