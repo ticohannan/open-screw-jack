@@ -16,7 +16,16 @@ from osj.data import E_STEEL, Pipe
 from osj.plotstyle import use, SERIES, SEQ, MUTED, INK2, note
 plt = use()
 TAB, FIG, FEA = ROOT / "results/tables", ROOT / "results/figs", ROOT / "results/fea"
-ONLY = sys.argv[1:]          # optionally name the cases to run: v1 f2 f3 f4 f5
+# Which cases run: names on the command line (v1 f2 f12 ...), or OSJ_CASES="v1 f12" / OSJ_CASES=all.
+# In a notebook with neither, the laptop set runs: the pipe benchmark and the head plates at their coarse mesh (a few
+# minutes, under 2 GB). The published tables come from finer meshes; docs/solid_cases.md shows which.
+LAPTOP_SET = ["v1", "f12"]
+if os.environ.get("OSJ_CASES"):
+    ONLY = [] if os.environ["OSJ_CASES"].strip() == "all" else os.environ["OSJ_CASES"].split()
+elif "ipykernel" in sys.modules:
+    ONLY = LAPTOP_SET
+else:
+    ONLY = sys.argv[1:]
 
 
 def want(k):

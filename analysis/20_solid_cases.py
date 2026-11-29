@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Tico Hannan
+# %% [markdown]
+# # 20 - Solid-model results as they stand
+# Run from the repo root:  `python analysis/20_solid_cases.py`   (after 03; reads its tables, runs no solver)
+# Writes `docs/solid_cases.md`: one section per solid case added after the first release, each with the finest
+# finished mesh and the mesh series beside it. The method for each case is in `docs/methods.md`, section 5.
+
+# %%
+import sys, pathlib
+ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
+sys.path.insert(0, str(ROOT))
+import pandas as pd
+from osj import designs as dz
+TAB, DOC = ROOT / "results/tables", ROOT / "docs"
+KN, MM, MPA = 4.448222e-3, 25.4, 6.894757e-3
+def lb(x): return f"{x:,.0f} lb ({x * KN:.1f} kN)"
+def per_kip(psi): return f"{psi * MPA:.1f} MPa ({psi / 1000:.2f} ksi) per kip"
+def series(v, f=lambda x: f"{x:,.0f}"): return " / ".join(f(x) for x in v)
+def rd(n):
+    p = TAB / n
+    return pd.read_csv(p) if p.exists() else pd.DataFrame()
+summ = rd("summary_layer1.csv").set_index("variant")
+L = ["# Solid-model results as they stand", "",
+     "Written by `analysis/20_solid_cases.py` from the tables in `results/tables/`. Each figure is from the finest finished mesh; the series beside it runs coarse to fine. "
+     "What each case models is in [`docs/methods.md`](methods.md), section 5. **Ratings are first yield; collapse loads are shown only as margin.** "
+     "Loads are in lb with kN in brackets; stresses are per 1,000 lb of load.", ""]
+
+# ---- head plates (f12)
+hp = rd("fea_head_plate.csv")
+if len(hp):
+    L += ["## Head plate in bending (case f12)", "",
+          "| design | head plate | support | first yield, finest mesh | over the meshes run, lb | plate elements through the thickness | allowable now |", "|---|---|---|---|---|---|---|"]
+    for (v, hd, sp), g in hp.groupby(["variant", "head", "support"], sort=False):
+        g = g.sort_values("plate_h_in", ascending=False); t = float(hd.split(" x ")[-1])
+        own = hd.endswith(f" x {dz.BY_KEY[v].top[2]:g}")
+        L.append(f"| {v} | {hd} in{'' if own else ' (not the design)'} | {sp} | {lb(g.first_yield_lb.iloc[-1])} | {series(g.first_yield_lb)} | {series(t / g.plate_h_in, lambda x: f'{x:.1f}')} | "
+                 f"{lb(summ.allow_lb[v]) if v in summ.index else ''} |")
+    L += ["", "Welded heads sit on the screw end; the loose heads of X1 and X2 sit on their wrench nut, and the row that sets their check is \"one edge of the nut\" (a beam out of square). "
+          "Rows marked \"screw end at root diameter\" for X1 and X2, and rows marked \"not the design\", are kept for comparison only.", ""]
+
+# ---- cap plate (f2d, f10, f2e)
+seat, con, col = rd("fea_cap_plate_seat.csv"), rd("fea_cap_plate_contact.csv"), rd("fea_cap_collapse_seat.csv")
+L += ["## C1 cap plate under the nut (cases f2d, f10, f2e)", "", "| model | stress under the plate, 3 mm keep-out | first local yield | meshes |", "|---|---|---|---|"]
+if len(seat):
+    s = seat.sort_values("plate_h_in").iloc[0]
+    L.append(f"| load on a thin seat the nut's size (f2d), lower bound | {per_kip(s.under_max_keepout_psi)} | {lb(36e3 / s.under_max_keepout_psi * 1000)} | plate mesh {series(sorted(seat.plate_h_in, reverse=True), str)} in |")
+if len(con):
+    c = con.sort_values("plate_h_in", ascending=False)
+    L.append(f"| nut as a separate body in contact (f10) | {per_kip(c.under_max_keepout_psi_per_kip.iloc[-1])} | {lb(c.first_yield_lb.iloc[-1])} | {series(c.first_yield_lb)} lb at {series(c.plate_h_in, str)} in |")
+if len(col):
+    L += ["", "| design | seat | plastic collapse (margin only) | largest load run | meshes |", "|---|---|---|---|---|"]
+    for (v, ld), g in col.groupby(["variant", "load"], sort=False):
+        g = g.sort_values("plate_h_in", ascending=False); f = g.fe_collapse_lb.iloc[-1]
+        L.append(f"| {v} | {ld} | {lb(f) if pd.notna(f) else 'none up to the largest load run'} | {lb(g.fe_max_load_run_lb.iloc[-1])} | {series(g.plate_h_in, str)} in |")
+L.append("")
+
+# ---- X base plates (f6c, f6e)
+ko, bc = rd("fea_recess_base_keepout.csv"), rd("fea_recess_base_collapse.csv")
+if len(ko):
+    L += ["## X1 and X2 base plates round the recessed nut (cases f6c, f6e)", "", "| design | stress on the top face, 3 mm keep-out | first yield | plastic collapse (margin only) | collapse over the meshes, lb |", "|---|---|---|---|---|"]
+    for v, g in ko.groupby("variant", sort=False):
+        g = g.sort_values("mesh_factor"); b = bc[bc.variant == v].sort_values("mesh_factor") if len(bc) else bc
+        L.append(f"| {v} | {per_kip(g.top_max_keepout_psi.iloc[-1])} | {lb(36e3 / g.top_max_keepout_psi.iloc[-1] * 1000)} | {lb(b.collapse_lb.iloc[-1]) if len(b) else ''} | {series(b.collapse_lb) if len(b) else ''} |")
+    L += ["", "The rating of each X jack is the design check's first yield (`docs/low_clearance.md`), not the collapse load.", ""]
+
+# ---- buckling
+wb, ts = rd("fea_whole_jack_buckling.csv"), rd("fea_ts_buckling.csv")
+L += ["## Whole-jack elastic buckling, every joint bonded (cases f5, f5t)", "", "| design | height | solid model | stepped beam | ratio |", "|---|---|---|---|---|"]
+for _, r in wb.iterrows():
+    L.append(f"| {r.variant} | {r.height_in:g} in ({r.height_in * MM:.0f} mm) | {lb(r.solid_fe_pcr_kip * 1000)} | {lb(r.beam_fe_pcr_kip * 1000)} | {r.ratio:.2f} |")
+for _, r in ts.iterrows():
+    L.append(f"| {r.variant} | {r.height_in:g} in ({r.height_in * MM:.0f} mm) | {lb(r.solid_fe_pcr_lb)} | {lb(r.beam_fe_pcr_lb)} | {r.solid_fe_pcr_lb / r.beam_fe_pcr_lb:.2f} |")
+L += ["", "Elastic buckling of a bonded model is an upper bound; the ratings use the column formulas of Layer 1.", ""]
+
+# ---- rocking
+rk = pd.concat([rd("fea_rocking.csv"), rd("fea_rocking_elastic.csv"), rd("fea_rocking_small.csv")], ignore_index=True)
+if len(rk):
+    rk = rk[(rk.mesh_h_in == rk.mesh_h_in.min())]
+    L += ["## Rocking under a sideways push (case f11)", "", "| design | load | wood | run | tips at, solid model | tips at, formula | reached without tipping |", "|---|---|---|---|---|---|---|"]
+    names = {"base": "steel yields", "el": "steel kept elastic", "inc4": "steel yields, steps a quarter the size"}
+    for _, r in rk.sort_values(["variant", "load_lb", "wood", "run"]).iterrows():
+        tip = f"{r.fe_tip_offset_in:.2f} in ({r.fe_tip_offset_in * MM:.0f} mm), {r.fe_tip_lean_deg:.1f} deg" if pd.notna(r.fe_tip_offset_in) else "not reached"
+        L.append(f"| {r.variant} | {lb(r.load_lb)} | {r.wood} | {names.get(r.run, r.run)} | {tip} | {r.formula_tip_offset_in:.2f} in ({r.formula_tip_offset_in * MM:.0f} mm), {r.formula_tip_lean_deg:.1f} deg | "
+                 f"{'' if pd.notna(r.fe_tip_offset_in) else (f'{r.fe_last_offset_in:.2f} in' if r.steps_read else 'no sideways step converged')} |")
+    L += ["", "Where the solid model tips, it tips later than the formula. The free-standing ratings use the formula.", ""]
+
+# ---- benchmarks
+ph, pb = rd("fea_pipe_hinge.csv"), rd("fea_plate_benchmark.csv")
+L += ["## Benchmarks for the plastic set-up (cases f8, f9)", ""]
+if len(ph):
+    r = ph.iloc[-1]; L.append(f"- Plastic hinge of the 36 in pipe: {r.limit_load_n:,.1f} N in the solid model against {r.beam_theory_n:,.1f} N from beam theory.")
+if len(pb):
+    L.append("- Clamped disc under pressure: `results/tables/fea_plate_benchmark.csv`.")
+L += ["", "A second analysis of the cases marked in `handoff/solidworks/TEST_MATRIX.md` is in `solidworks/comparison/`.", ""]
+(DOC / "solid_cases.md").write_text("\n".join(L)); print("wrote docs/solid_cases.md")

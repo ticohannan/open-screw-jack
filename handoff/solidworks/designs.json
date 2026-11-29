@@ -5039,9 +5039,9 @@
     },
     {
      "mode": "base: bearing on wood block (side grain)",
-     "expected_onset_lb": 12827,
+     "expected_onset_lb": 12133,
      "safety_factor": null,
-     "allowable_lb": 8401,
+     "allowable_lb": 7946,
      "kind": "wood"
     },
     {
@@ -5273,9 +5273,9 @@
     },
     {
      "mode": "base: bearing on wood block (side grain)",
-     "expected_onset_lb": 27842,
+     "expected_onset_lb": 27298,
      "safety_factor": null,
-     "allowable_lb": 16672,
+     "allowable_lb": 16346,
      "kind": "wood"
     },
     {

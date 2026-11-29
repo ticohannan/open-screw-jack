@@ -32,6 +32,7 @@ Start here:
 | what it costs for 4, 10 or 16 | [`docs/cost.md`](docs/cost.md), prices read 2026-11-24 and 2026-11-25 |
 | why those two | [`docs/optimization.md`](docs/optimization.md) |
 | to start from a 5 in gap, or lift a joist | [`docs/low_clearance.md`](docs/low_clearance.md) |
+| what the solid models say, case by case | [`docs/solid_cases.md`](docs/solid_cases.md) |
 | pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
 | to make the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
 | to repeat it in SolidWorks | [`handoff/solidworks/HANDOVER.md`](handoff/solidworks/HANDOVER.md), the step-by-step runbook; overview in [`handoff/solidworks/`](handoff/solidworks/README.md) |
@@ -126,8 +127,8 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 | Path | Content |
 |---|---|
 | `osj/` | Python package: `data.py` (materials, pipe, threads, lumber), `designs.py` (the variants and Layer 1 evaluation), `checks.py` (closed-form formulas, lag screws), `stack.py` (OpenSeesPy stack model), `fea.py` (Gmsh + CalculiX), `cad.py` (CadQuery), `tall.py` (tall columns), `house.py` (load take-down, pads, spreaders, joist props), `supplies.py` (sellers and item numbers), `cutlist.py`, `cost.py`, `drawings.py` |
-| `analysis/` | Numbered scripts `00` to `19`, one per step, Jupytext percent format |
-| `notebooks/` | Some of the scripts as executed `.ipynb` |
+| `analysis/` | Numbered scripts `00` to `20`, one per step, Jupytext percent format |
+| `notebooks/` | Every script as a notebook (`tools/make_notebooks.py`); the laptop-size solid run is described in `notebooks/README.md` |
 | `cad/step/` | STEP assemblies, with and without the pad and beam shown for context |
 | `cad/img/` | Renders: outside view and half section |
 | `results/tables/` | Every number as CSV or JSON |
@@ -162,12 +163,13 @@ python analysis/14_solidworks_handoff.py
 python analysis/17_coring_cup.py
 python analysis/18_cad_crosscheck.py
 python analysis/19_site_kit.py
+python analysis/20_solid_cases.py
 ```
 
 `10_optimize.py` reads the demand written by `09`; `11`, `12` and `15` read the tables of `01`, `02`, `03` and `09`; `16` reads `15`; run `06` again before `13`.
 `python analysis/03_solid_fea.py f6` runs one solid case alone (here the recessed-nut base plates); `OSJ_F2_KEYS=C1` limits the cap-plate case to one design, and `OSJ_STACK_KEYS=C1A` reruns the stack model for one design.
 
-The plastic and contact cases (`f2e`, `f6e`, `f10`, `f11`) and the tall bonded model (`f5t`) are heavy; their options and coarse first results are in `docs/methods.md` (addenda of 2026-11-28).
+The plastic and contact cases (`f2e`, `f6e`, `f10`, `f11`) and the tall bonded model (`f5t`) are heavy; each case's header in `analysis/03_solid_fea.py` lists its options, and `docs/solid_cases.md` shows which mesh made each published figure.
 
 Validation of each tool against a known answer is in `results/tables/validation_cross_solver.csv`.
 
