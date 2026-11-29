@@ -307,3 +307,34 @@ tall separate square columns, 0.5 in pitch, stiffness equal to the bearing stiff
 pressure, in contact with the head (friction 0.3). `OSJ_F11_WOOD=linear` gives the earlier model. First coarse run
 (C1, 9,000 lb, mesh 0.3 in): side force 1,150 lb at 0.11 in against 1,270 lb for the linear law at the same offset (mesh 0.2 in);
 the run stopped on its time limit there. The free-standing ratings stay on the formula.
+
+## Addendum 2026-11-29 (2): rocking load sweep, C1 head plate, X2 collapse
+
+Rocking (f11, mesh 0.2 in, wood columns scaled for their gaps; the runs of the addendum above had columns about
+15 % weak, which moved the 9,000 lb result by 1 %):
+
+| C1 load | tip offset, solid | lean | formula |
+|---|---|---|---|
+| 6,000 lb | 1.50 in | 4.5 deg | 1.11 in |
+| 9,000 lb | 1.15 in | 3.5 deg | 0.65 in |
+| 10,000 lb | 1.07 in | 3.3 deg | 0.55 in |
+| 11,000 and 12,000 lb | no sideways step converges | | 0.47 and 0.39 in |
+
+With the steel kept elastic (`OSJ_F11_MAT=elastic`) the 12,000 lb case runs past 1 in of offset, so the failure
+above 10,000 lb comes from yielding steel, not from the contact. C1A and S1 at 9,000 lb stop at 0.3 to 0.5 in of
+offset with yielding on or off and with sideways steps a quarter the size (`OSJ_F11_INC=0.004`); those two models
+are not yet usable. The formula tips earlier than the solid model in every finished case and stays the rating.
+Other options: `OSJ_F11_RUN` (label), `OSJ_F11_MU` (friction), `OSJ_F11_OUT` (table name).
+
+Where C1 yields under plain vertical load (`OSJ_F11_MAP=1`, mesh 0.3 in, load in ten steps to 12,000 lb,
+`results/tables/fea_rocking_yield_map.csv`): the 3/8 in head plate is first, between 6,000 and 7,200 lb, at its
+joint with the screw; the screw follows by 8,400 lb and the cap plate by 9,600 lb, all local. At 12,000 lb about
+9 % of the head plate's nodes have yielded against 3 % of the cap plate's. This is one coarse mesh with a sharp
+corner where the weld fillet would be, so the load is an indication, not a figure to quote. A strip estimate
+agrees in size: half the load at about 1 in from the centre across a 4 in line of 3/8 in plate gives 36 ksi at
+roughly 6.5 kip. The checks in `osj/designs.py` have bearing under the head plate but no bending check for it.
+C1's braced allowable is 8,800 lb, so the head plate needs its own case (fillet modelled, keep-out, mesh ladder)
+and a hand check before that figure is confirmed. S1's head plate is 3/4 in thick, four times as stiff in bending.
+
+X2 base-plate collapse, CalculiX: unchanged (37,870 lb). The second analysis in `solidworks/comparison/` now has
+one finer mesh.

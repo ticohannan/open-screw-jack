@@ -765,8 +765,26 @@ if want("f11"):
             mats = [st_, st_.replace("NAME=STEEL", "NAME=NUT"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=PLAT")]
             if hc:      # stiffness ks over the layer's height and crushing pressure fu, both per unit of plan area (gaps counted)
                 mats.append(f"*MATERIAL, NAME=WOOD\n*ELASTIC\n{hb['ks'] * hc / fill:.6g}, 0.\n*PLASTIC\n{hb['fu'] / fill:.6g}, 0.\n{1.1 * hb['fu'] / fill:.6g}, 1.\n")
-            job = s.write(mats, lambda x, y, z: abs(z) < 1e-6, [dict(kind="raw", text=st1), dict(kind="raw", text=st2)], extra=extra)
+            ymap = os.environ.get("OSJ_F11_MAP", "") == "1"           # vertical load only: where and when the steel yields
+            if ymap:
+                st1 = st1.replace("0.25, 1., 1e-6, 0.5", "0.1, 1., 1e-6, 0.1").replace("*END STEP", "*EL FILE\nS, PEEQ\n*END STEP")
+            job = s.write(mats, lambda x, y, z: abs(z) < 1e-6, [dict(kind="raw", text=st1)] + ([] if ymap else [dict(kind="raw", text=st2)]), extra=extra)
             rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000")))
+            if ymap:
+                x_, y_, z_ = s.xyz[:len(s.nid)].T; r_ = np.hypot(x_, y_)
+                reg = {"cap plate": (z_ >= z0 - 1e-6) & (z_ <= zc + 1e-6) & (r_ > hole / 2 - 1e-6),
+                       "nut": (z_ > zc - 1e-6) & (z_ <= zc + j.nut_h + 1e-6) & (r_ > j.screw.d_minor / 2 + 0.02),
+                       "screw": (r_ <= j.screw.d_minor / 2 + 1e-6) & (z_ < zh - 0.05),
+                       "head plate": (z_ >= zh - 1e-6) & (z_ <= zh + ht + 1e-6)}
+                pe = [b for b in s.read_frd(job) if b["name"] == "PE"]
+                mrows = []
+                for i, b in enumerate(pe):
+                    e = s.field(b, 1)[:, 0]
+                    mrows.append(dict(variant=key, mesh_h_in=h, load_lb=round(P * (i + 1) / len(pe)),
+                                      **{f"{k} max plastic strain": round(float(np.nanmax(e[m])), 5) for k, m in reg.items()},
+                                      **{f"{k} share of nodes yielded": round(float(np.nanmean(e[m] > 1e-5)), 3) for k, m in reg.items()}))
+                print(merge_rows("fea_rocking_yield_map.csv", pd.DataFrame(mrows), ["variant", "mesh_h_in", "load_lb"]).to_string(index=False))
+                continue
             txt = (FEA / tag / f"{job}.dat").read_text()
             num = r"([-0-9.E+]+)"
             U = [(float(m.group(1)), float(m.group(2))) for m in re.finditer(rf"displacements.*?time\s+{num}\s*\n\s*\n\s*\d+\s+{num}", txt)]
@@ -785,5 +803,6 @@ if want("f11"):
                              formula_tip_offset_in=round(d_cf, 4), formula_tip_lean_deg=round(ang, 2), formula_pair=pair))
             pd.DataFrame(dict(offset_in=d, side_force_lb=H)).to_csv(TAB / (f"rocking_curve_{key}_{int(P)}" + sfx + ".csv"), index=False)
             print(rows[-1], flush=True)
-    print(merge_rows(os.environ.get("OSJ_F11_OUT", "fea_rocking.csv"), pd.DataFrame(rows), ["variant", "load_lb", "mesh_h_in", "wood", "run"]).to_string(index=False))
+    if rows:
+        print(merge_rows(os.environ.get("OSJ_F11_OUT", "fea_rocking.csv"), pd.DataFrame(rows), ["variant", "load_lb", "mesh_h_in", "wood", "run"]).to_string(index=False))
 
