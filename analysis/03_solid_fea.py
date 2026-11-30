@@ -457,6 +457,8 @@ if want("f12"):
         ht = float(os.environ.get("OSJ_F12_T", ht))                      # plate thickness to try instead of the design's
         hb = [it for it in dz.layout(j, site, "mean") if it["name"] == "head/beam"][0]
         pw, pd_ = min(hb["w"], hw - 0.04), min(hb["d"], hl - 0.04)
+        if j.lugs:                                                       # a channel head: the 2x sits between the lugs
+            pw = 1.5
         rs = j.screw.d_minor / 2; leg = j.weld[0] if kind == "plate" else 0.0; Ls = 2 * j.screw.D
         sup = SUP if SUP != "design" else ("root" if kind == "plate" else "nut")
         haf = j.head_af or j.af                                          # the nut the loose plate rests on
@@ -487,6 +489,10 @@ if want("f12"):
             else:
                 s.cyl(-Ls, Ls, 0.25, "STEEL", h)
             pl = s.occ.addBox(-hw / 2, -hl / 2, 0, hw, hl, ht); pa = s.occ.addBox(-pw / 2, -pd_ / 2, ht, pw, pd_, PAD)
+            if j.lugs:                                                   # lugs on edge along the plate, welded to it (bonded)
+                lh, lt, gap = j.lugs
+                for sgn in (1, -1):
+                    s.vols.append((s.occ.addBox(sgn * gap / 2 if sgn > 0 else -gap / 2 - lt, -hl / 2, ht, lt, hl, lh), "STEEL", h))
             rh = 0.0
             if kind == "swivel" and os.environ.get("OSJ_F12_HOLE", "0") == "1":      # a loose head has a hole for the screw's end
                 rh = (j.screw.D + j.hole_clear) / 2
@@ -514,6 +520,7 @@ if want("f12"):
             su, st_ = float(np.nanmax(vm[under])), float(np.nanmax(vm[top])); sm = max(su, st_)
             arm = pd_ / 2 - r_sup + ecc                                  # strip: pressure beyond the support's edge on the full width
             strip = 6 * (1000.0 / (pw * pd_)) * pw * arm**2 / 2 / (hw * ht**2)
+            if j.lugs: label += ", lugs on the plate"
             rows.append(dict(variant=key, head=f"{hw:g} x {hl:g} x {ht:g}", support=label, patch_in=f"{pw:.2f} x {pd_:.2f}", plate_h_in=h, nodes=nn,
                              under_keepout_psi_per_kip=round(su), top_keepout_psi_per_kip=round(st_), max_mpa_per_kip=round(sm * 0.00689476, 2),
                              p995_all_psi_per_kip=round(float(np.nanpercentile(vm[(z >= -1e-6)], 99.5))),

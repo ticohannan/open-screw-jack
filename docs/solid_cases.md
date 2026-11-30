@@ -8,6 +8,7 @@ Written by `analysis/20_solid_cases.py` from the tables in `results/tables/`. Ea
 |---|---|---|---|---|---|---|
 | C1 | 4 x 6 x 0.375 in | screw end, welded | 9,680 lb (43.1 kN) | 9,760 / 9,660 / 9,700 / 9,680 | 2.5 / 3.0 / 4.5 / 6.0 | 8,800 lb (39.1 kN) |
 | C1A | 4 x 6 x 0.375 in | screw end, welded | 10,240 lb (45.5 kN) | 10,330 / 10,300 / 10,230 / 10,240 | 2.5 / 3.0 / 4.5 / 6.0 | 9,200 lb (40.9 kN) |
+| J1 | 4 x 6 x 0.25 in | screw end, welded, lugs on the plate | 6,080 lb (27.0 kN) | 6,080 | 1.7 | 5,080 lb (22.6 kN) |
 | S1 | 4 x 8 x 0.75 in | screw end, welded | 17,070 lb (75.9 kN) | 16,690 / 17,210 / 16,180 / 17,460 / 17,070 | 3.0 / 4.5 / 5.0 / 6.0 / 8.0 | 15,330 lb (68.2 kN) |
 | TS | 4 x 8 x 0.5 in | screw end, welded | 12,760 lb (56.8 kN) | 12,660 / 12,250 / 13,150 / 12,760 | 3.0 / 3.3 / 4.5 / 6.0 |  |
 | X1 | 4 x 6 x 0.375 in (not the design) | one edge of the 1.5 in nut | 5,660 lb (25.2 kN) | 5,660 | 4.0 | 7,110 lb (31.6 kN) |
