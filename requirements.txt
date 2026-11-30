@@ -2,6 +2,7 @@ cadquery==2.8.0
 gmsh==4.15.2
 ipykernel==7.4.0
 jupytext==1.19.7
+markdown==3.11.4
 matplotlib==3.11.2
 nbclient==0.11.0
 nbformat==5.11.1
