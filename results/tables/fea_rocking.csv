@@ -1,10 +1,13 @@
 variant,load_lb,mesh_h_in,wood,run,nodes,finished,steps_read,fe_tip_offset_in,fe_tip_lean_deg,fe_peak_side_force_lb,fe_last_offset_in,formula_tip_offset_in,formula_tip_lean_deg,formula_pair
+C1,6000.0,0.15,columns,base,84188,False,54,1.4874,4.51,1142.6,2.5871,1.1074,3.36,nut/cap plate + head/beam
 C1,6000.0,0.2,columns,base,57578,False,51,1.4962,4.53,1150.1,2.4376,1.1074,3.36,nut/cap plate + head/beam
 C1,6000.0,0.2,linear,base,30180,False,51,1.4839,4.5,1162.8,2.4376,1.1074,3.36,nut/cap plate + head/beam
+C1,9000.0,0.15,columns,base,84188,True,69,1.1378,3.45,1266.1,1.9488,0.6496,1.97,nut/cap plate + head/beam
 C1,9000.0,0.2,columns,base,57578,True,69,1.1476,3.48,1280.3,1.9488,0.6496,1.97,nut/cap plate + head/beam
 C1,9000.0,0.2,linear,base,30180,True,69,1.1367,3.45,1296.7,1.9488,0.6496,1.97,nut/cap plate + head/beam
 C1,9000.0,0.3,columns,base,44604,False,6,,,1151.8,0.1145,0.6496,1.97,nut/cap plate + head/beam
 C1,9000.0,0.3,linear,base,20125,False,26,,,1320.6,0.6049,0.6496,1.97,nut/cap plate + head/beam
+C1,10000.0,0.15,columns,base,84188,True,69,1.0611,3.22,1285.2,1.6529,0.551,1.67,nut/cap plate + head/beam
 C1,10000.0,0.2,columns,base,57578,True,69,1.0704,3.25,1302.8,1.6529,0.551,1.67,nut/cap plate + head/beam
 C1,11000.0,0.2,columns,base,57578,False,0,,,,,0.467,1.42,nut/cap plate + head/beam
 C1,12000.0,0.2,columns,base,57578,False,0,,,,,0.3869,1.17,nut/cap plate + head/beam
