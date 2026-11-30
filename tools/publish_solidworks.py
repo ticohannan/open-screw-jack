@@ -17,6 +17,8 @@ import json, re, shutil, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+import osj  # noqa: E402,F401  (text files as UTF-8 on every platform)
 HERE = REPO / "solidworks"
 PARTS_GLOB = ("*.SLDASM", "*.SLDPRT", "*.step", "*_sw_*.png")
 DROP = {"verdicts", "not_done", "saved_before", "saved_after"}

@@ -22,8 +22,8 @@ KEYS = ["C1", "C1A", "S1", "X1", "X2", "J1"]
 
 rows = []
 for k in KEYS:
-    asm = json.loads((D / "specs" / f"osj_{k.lower()}_asm.asm.json").read_text())
-    parts = {c["part"]: json.loads((D / "drafts" / c["part"] / "metrics.json").read_text())["volume_mm3"] for c in asm["components"]}
+    asm = json.loads((D / "specs" / f"osj_{k.lower()}_asm.asm.json").read_text(encoding="utf-8"))
+    parts = {c["part"]: json.loads((D / "drafts" / c["part"] / "metrics.json").read_text(encoding="utf-8"))["volume_mm3"] for c in asm["components"]}
     shp = cq.importers.importStep(str(ROOT / f"cad/step/{k}_jack_only.step")).val()
     solids = shp.Solids() if hasattr(shp, "Solids") else [shp]
     vc = sum(s.Volume() for s in solids) * IN3

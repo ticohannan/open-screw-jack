@@ -14,17 +14,22 @@ Written by `analysis/20_solid_cases.py` from the tables in `results/tables/`. Ea
 | X1 | 4 x 6 x 0.375 in (not the design) | rounded screw end, 0.5 in contact | 4,700 lb (20.9 kN) | 4,700 | 4.0 | 7,110 lb (31.6 kN) |
 | X1 | 4 x 6 x 0.375 in (not the design) | screw end at root diameter | 6,790 lb (30.2 kN) | 6,630 / 6,670 / 6,810 / 6,790 | 2.5 / 3.0 / 4.5 / 6.0 | 7,110 lb (31.6 kN) |
 | X1 | 4 x 6 x 0.375 in (not the design) | top of the 1.5 in nut | 11,360 lb (50.5 kN) | 11,360 | 4.0 | 7,110 lb (31.6 kN) |
-| X1 | 4 x 6 x 0.5 in | one edge of the 1.5 in nut | 7,930 lb (35.3 kN) | 7,960 / 8,000 / 7,940 / 7,930 | 3.0 / 4.0 / 4.5 / 6.0 | 7,110 lb (31.6 kN) |
-| X1 | 4 x 6 x 0.5 in | one edge of the 1.5 in nut, plate with its screw hole | 5,980 lb (26.6 kN) | 5,980 | 4.0 | 7,110 lb (31.6 kN) |
+| X1 | 4 x 6 x 0.5 in | one edge of the 1.5 in nut | 7,900 lb (35.1 kN) | 7,960 / 8,000 / 7,940 / 7,930 / 7,900 | 3.0 / 4.0 / 4.5 / 6.0 / 8.0 | 7,110 lb (31.6 kN) |
+| X1 | 4 x 6 x 0.5 in | one edge of the 1.5 in nut, plate with its screw hole | 5,860 lb (26.1 kN) | 5,990 / 5,980 / 5,940 / 5,890 / 5,860 | 3.0 / 4.0 / 4.5 / 6.0 / 8.0 | 7,110 lb (31.6 kN) |
 | X1 | 4 x 6 x 0.5 in | rounded screw end, 0.5 in contact | 7,720 lb (34.3 kN) | 7,720 | 4.0 | 7,110 lb (31.6 kN) |
 | X1 | 4 x 6 x 0.5 in | top of the 1.5 in nut | 14,740 lb (65.6 kN) | 14,940 / 14,810 / 14,790 / 14,740 | 3.0 / 4.0 / 4.5 / 6.0 | 7,110 lb (31.6 kN) |
-| X1 | 4 x 6 x 0.5 in | top of the 1.5 in nut, plate with its screw hole | 12,520 lb (55.7 kN) | 12,520 | 4.0 | 7,110 lb (31.6 kN) |
-| X2 | 4 x 8 x 0.75 in | one edge of the 2.375 in nut | 15,740 lb (70.0 kN) | 15,990 / 15,330 / 14,280 / 15,740 | 3.0 / 4.0 / 4.5 / 6.0 | 14,410 lb (64.1 kN) |
-| X2 | 4 x 8 x 0.75 in | one edge of the 2.375 in nut, plate with its screw hole | 11,890 lb (52.9 kN) | 11,890 | 4.0 | 14,410 lb (64.1 kN) |
+| X1 | 4 x 6 x 0.5 in | top of the 1.5 in nut, plate with its screw hole | 12,270 lb (54.6 kN) | 12,630 / 12,520 / 12,430 / 12,270 | 3.0 / 4.0 / 4.5 / 6.0 | 7,110 lb (31.6 kN) |
+| X1 | 4 x 6 x 0.625 in (not the design) | one edge of the 1.5 in nut, plate with its screw hole | 8,950 lb (39.8 kN) | 8,970 / 9,020 / 8,950 | 3.0 / 4.5 / 6.0 | 7,110 lb (31.6 kN) |
+| X1 | 4 x 6 x 0.625 in (not the design) | top of the 1.5 in nut, plate with its screw hole | 16,030 lb (71.3 kN) | 16,950 / 16,210 / 16,030 | 3.0 / 4.5 / 6.0 | 7,110 lb (31.6 kN) |
+| X1 | 4 x 6 x 0.75 in (not the design) | one edge of the 1.5 in nut, plate with its screw hole | 12,610 lb (56.1 kN) | 12,830 / 12,540 / 12,610 | 3.0 / 4.5 / 6.0 | 7,110 lb (31.6 kN) |
+| X2 | 4 x 8 x 0.75 in | one edge of the 2.375 in nut | 15,660 lb (69.7 kN) | 15,990 / 15,330 / 14,280 / 15,740 / 15,660 | 3.0 / 4.0 / 4.5 / 6.0 / 8.0 | 14,410 lb (64.1 kN) |
+| X2 | 4 x 8 x 0.75 in | one edge of the 2.375 in nut, plate with its screw hole | 12,220 lb (54.4 kN) | 11,000 / 11,890 / 11,280 / 11,310 / 12,220 | 3.0 / 4.0 / 4.5 / 6.0 / 8.0 | 14,410 lb (64.1 kN) |
 | X2 | 4 x 8 x 0.75 in | rounded screw end, 0.5 in contact | 11,720 lb (52.1 kN) | 11,720 | 4.0 | 14,410 lb (64.1 kN) |
 | X2 | 4 x 8 x 0.75 in | screw end at root diameter | 15,080 lb (67.1 kN) | 13,490 / 13,510 / 12,960 / 15,080 | 3.0 / 4.5 / 5.0 / 6.0 | 14,410 lb (64.1 kN) |
 | X2 | 4 x 8 x 0.75 in | top of the 2.375 in nut | 25,300 lb (112.5 kN) | 24,180 / 25,710 / 25,440 / 25,300 | 3.0 / 4.0 / 4.5 / 6.0 | 14,410 lb (64.1 kN) |
-| X2 | 4 x 8 x 0.75 in | top of the 2.375 in nut, plate with its screw hole | 23,230 lb (103.3 kN) | 23,230 | 4.0 | 14,410 lb (64.1 kN) |
+| X2 | 4 x 8 x 0.75 in | top of the 2.375 in nut, plate with its screw hole | 20,590 lb (91.6 kN) | 22,510 / 23,230 / 23,690 / 20,590 | 3.0 / 4.0 / 4.5 / 6.0 | 14,410 lb (64.1 kN) |
+| X2 | 4 x 8 x 0.875 in (not the design) | one edge of the 2.375 in nut, plate with its screw hole | 16,070 lb (71.5 kN) | 14,210 / 15,350 / 16,070 | 3.0 / 4.5 / 6.0 | 14,410 lb (64.1 kN) |
+| X2 | 4 x 8 x 1 in (not the design) | one edge of the 2.375 in nut, plate with its screw hole | 19,240 lb (85.6 kN) | 19,020 / 18,020 / 19,240 | 3.0 / 4.5 / 6.0 | 14,410 lb (64.1 kN) |
 
 Welded heads sit on the screw end; the loose heads of X1 and X2 sit on their wrench nut, and the row that sets their check is "one edge of the nut" (a beam out of square). Rows marked "screw end at root diameter" for X1 and X2, and rows marked "not the design", are kept for comparison only.
 
@@ -71,23 +76,9 @@ Elastic buckling of a bonded model is an upper bound; the ratings use the column
 
 | design | load | wood | run | tips at, solid model | tips at, formula | reached without tipping |
 |---|---|---|---|---|---|---|
-| C1 | 6,000 lb (26.7 kN) | columns | steel yields | 1.50 in (38 mm), 4.5 deg | 1.11 in (28 mm), 3.4 deg |  |
-| C1 | 6,000 lb (26.7 kN) | linear | steel yields | 1.48 in (38 mm), 4.5 deg | 1.11 in (28 mm), 3.4 deg |  |
-| C1 | 9,000 lb (40.0 kN) | columns | steel yields | 1.15 in (29 mm), 3.5 deg | 0.65 in (16 mm), 2.0 deg |  |
-| C1 | 9,000 lb (40.0 kN) | linear | steel yields | 1.14 in (29 mm), 3.5 deg | 0.65 in (16 mm), 2.0 deg |  |
-| C1 | 10,000 lb (44.5 kN) | columns | steel yields | 1.07 in (27 mm), 3.2 deg | 0.55 in (14 mm), 1.7 deg |  |
-| C1 | 11,000 lb (48.9 kN) | columns | steel yields | not reached | 0.47 in (12 mm), 1.4 deg | no sideways step converged |
-| C1 | 12,000 lb (53.4 kN) | columns | steel yields | not reached | 0.39 in (10 mm), 1.2 deg | no sideways step converged |
-| C1 | 12,000 lb (53.4 kN) | columns | steel kept elastic | not reached | 0.39 in (10 mm), 1.2 deg | 1.04 in |
-| C1 | 12,000 lb (53.4 kN) | linear | steel yields | not reached | 0.39 in (10 mm), 1.2 deg | no sideways step converged |
-| C1A | 9,000 lb (40.0 kN) | columns | steel yields | not reached | 1.19 in (30 mm), 3.7 deg | 0.37 in |
-| C1A | 9,000 lb (40.0 kN) | columns | steel kept elastic | not reached | 1.19 in (30 mm), 3.7 deg | 0.43 in |
-| C1A | 9,000 lb (40.0 kN) | columns | steel yields, steps a quarter the size | not reached | 1.19 in (30 mm), 3.7 deg | 0.50 in |
-| C1A | 9,000 lb (40.0 kN) | linear | steel yields | 2.05 in (52 mm), 6.3 deg | 1.19 in (30 mm), 3.7 deg |  |
-| S1 | 9,000 lb (40.0 kN) | columns | steel yields | not reached | 2.17 in (55 mm), 6.3 deg | 0.48 in |
-| S1 | 9,000 lb (40.0 kN) | columns | steel kept elastic | not reached | 2.17 in (55 mm), 6.3 deg | 0.28 in |
-| S1 | 9,000 lb (40.0 kN) | columns | steel yields, steps a quarter the size | not reached | 2.17 in (55 mm), 6.3 deg | 0.47 in |
-| S1 | 9,000 lb (40.0 kN) | linear | steel yields | not reached | 2.17 in (55 mm), 6.3 deg | 0.19 in |
+| C1 | 6,000 lb (26.7 kN) | columns | steel yields | 1.49 in (38 mm), 4.5 deg | 1.11 in (28 mm), 3.4 deg |  |
+| C1 | 9,000 lb (40.0 kN) | columns | steel yields | 1.14 in (29 mm), 3.5 deg | 0.65 in (16 mm), 2.0 deg |  |
+| C1 | 10,000 lb (44.5 kN) | columns | steel yields | 1.06 in (27 mm), 3.2 deg | 0.55 in (14 mm), 1.7 deg |  |
 
 Where the solid model tips, it tips later than the formula. The free-standing ratings use the formula.
 
