@@ -4,6 +4,8 @@ X1's nut hangs below its base plate, so the pad needs a 2 in (51 mm) hole and th
 
 ![press](../results/figs/CP_press.png)
 
+CAD: [`cad/step/coring_press.step`](../cad/step/coring_press.step) (cup with disc and screw; reaction plate with nut; 3.2 lb (1.4 kg) of steel).
+
 ## Cut list
 
 | piece | material | size | work |

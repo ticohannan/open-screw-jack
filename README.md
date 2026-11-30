@@ -10,16 +10,16 @@ beside every jack, and crib or block the load at once after raising it (OSHA 192
 
 Four things are covered:
 
-- **Short crawl-space jacks** (under about 4 ft): the table below, [`docs/findings.md`](docs/findings.md) and one
+- **Short crawl-space jacks** (under about 4 ft (1.22 m)): the table below, [`docs/findings.md`](docs/findings.md) and one
   page per design in [`docs/portfolio/`](docs/portfolio/README.md) with drawings, cut list, weld schedule, build steps,
   every analysis result with a chart and a reading, and cost.
 - **Tall extensions** (a screw jack on a pipe or timber post, for lifting a wall plate, roof framing or an upper beam):
-  [`docs/tall_lifts.md`](docs/tall_lifts.md), and for 7 to 9 ft [`docs/mcilhenny.md`](docs/mcilhenny.md). Buckling and
+  [`docs/tall_lifts.md`](docs/tall_lifts.md), and for 7 to 9 ft (2.74 m) [`docs/mcilhenny.md`](docs/mcilhenny.md). Buckling and
   sideways bow govern, and a tall jack must be held at both ends.
-- **Low gaps and joists** ([`docs/low_clearance.md`](docs/low_clearance.md)): two jacks that start a lift from a 5 in gap
+- **Low gaps and joists** ([`docs/low_clearance.md`](docs/low_clearance.md)): two jacks that start a lift from a 5 in (127 mm) gap
   under a beam (X1, X2), and a joist jack with a channel head for one 2x (J1, J1-C).
-- **A worked house** ([`docs/mcilhenny.md`](docs/mcilhenny.md)): 24 ft wide, 1920, 4x6 perimeter beams, 6x6 spine,
-  cinderblock piers at 6 or 8 ft. Loads per pier, bearing against 2x and 4x lumber, spreader boards, ground pads,
+- **A worked house** ([`docs/mcilhenny.md`](docs/mcilhenny.md)): 24 ft (7.32 m) wide, 1920, 4x6 perimeter beams, 6x6 spine,
+  cinderblock piers at 6 or 8 ft (2.44 m). Loads per pier, bearing against 2x and 4x lumber, spreader boards, ground pads,
   and lag screws through the plate holes as minimal bracing.
 
 Start here:
@@ -31,7 +31,7 @@ Start here:
 | what to buy and where, which wrench, which grease | [`docs/supplies.md`](docs/supplies.md): sellers and item numbers for each build; plain-finish rod and nuts for anything welded |
 | what it costs for 4, 10 or 16 | [`docs/cost.md`](docs/cost.md), prices read 2026-11-24 and 2026-11-25 |
 | why those two | [`docs/optimization.md`](docs/optimization.md) |
-| to start from a 5 in gap, or lift a joist | [`docs/low_clearance.md`](docs/low_clearance.md) |
+| to start from a 5 in (127 mm) gap, or lift a joist | [`docs/low_clearance.md`](docs/low_clearance.md) |
 | what the solid models say, case by case | [`docs/solid_cases.md`](docs/solid_cases.md) |
 | pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
 | to make the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
@@ -45,33 +45,33 @@ the beam from moving sideways, at the stated lean. "Turn under load" is the load
 in a steel nut should not be turned (lift with a bottle jack and run the nut up instead).
 
 <!-- DECISION_TABLE_START -->
-| variant | height, in | plumb and braced, lb | governed by | free-standing 1 deg, lb | 2 deg, lb | 3 deg, lb | 5 deg, lb | turn under load, lb |
+| variant | height, in (mm) | plumb and braced, lb (kN) | governed by | free-standing 1 deg, lb (kN) | 2 deg, lb (kN) | 3 deg, lb (kN) | 5 deg, lb (kN) | turn under load, lb (kN) |
 |---|---|---|---|---|---|---|---|---|
-| [D1-A](docs/design_sheets/D1-A.md) | 17.6 | 5,110 | head plate: first yield in bending | 3,020 | 2,680 | 2,330 | 1,580 | 1,980 |
-| [D1-B](docs/design_sheets/D1-B.md) | 18.4 | 8,650 | top: bearing on wood (side grain) | 4,920 | 3,670 | 2,700 | 1,630 | 1,980 |
-| [D1-C](docs/design_sheets/D1-C.md) | 18.8 | 1,380 | top: bearing on wood (side grain) | 1,380 | 1,380 | 550 | 0 | 1,980 |
-| [D1-D](docs/design_sheets/D1-D.md) | 42.4 | 8,650 | top: bearing on wood (side grain) | 3,310 | 1,830 | 820 | 0 | 1,980 |
-| [D2-A](docs/design_sheets/D2-A.md) | 42.4 | 5,300 | telescope: pin double shear | 2,920 | 1,620 | 440 | 0 | 1,980 |
-| [D2-B](docs/design_sheets/D2-B.md) | 42.4 | 5,300 | telescope: pin double shear | 2,620 | 1,450 | 0 | 0 | 1,980 |
-| [D3-A](docs/design_sheets/D3-A.md) | 23 | 2,320 | top: bearing on wood (side grain) | 2,320 | 2,320 | 1,120 | 0 | 3,570 |
-| [D3-B](docs/design_sheets/D3-B.md) | 22.4 | 8,650 | top: bearing on wood (side grain) | 6,000 | 4,630 | 3,880 | 2,390 | 3,570 |
-| [D3-M](docs/design_sheets/D3-M.md) | 13.8 | 830 | top: bearing on wood (side grain) | 830 | 830 | 320 | 0 | 1,110 |
-| [D4](docs/design_sheets/D4.md) | 5.9 | 720 | top: bearing on wood (side grain) | - | - | - | - | 270 |
-| [D5](docs/design_sheets/D5.md) | 71.8 | 6,400 | base: bearing on wood block (side grain) | 2,450 | 1,020 | 0 | 0 | 3,270 |
-| [M1](docs/design_sheets/M1.md) | 19.8 | 10,230 | head plate: first yield in bending | 4,920 | 3,060 | 2,170 | 1,360 | 3,270 |
-| [M1-F](docs/design_sheets/M1-F.md) | 19.8 | 10,630 | top: bearing on wood (side grain) | 6,440 | 5,090 | 3,930 | 2,580 | 3,270 |
-| [M1-H](docs/design_sheets/M1-H.md) | 20 | 14,810 | screw: yield/buckling (K=2.0) | 7,340 | 5,190 | 3,900 | 2,550 | 3,270 |
-| [M2](docs/design_sheets/M2.md) | 17.4 | 8,650 | top: bearing on wood (side grain) | 5,060 | 3,800 | 2,820 | 1,760 | 1,980 |
-| [C1](docs/design_sheets/C1.md) | 18.9 | 8,800 | top: bearing on wood (side grain) | 4,970 | 3,600 | 2,650 | 1,490 | 6,230 |
-| [C1A](docs/design_sheets/C1A.md) | 18.6 | 9,200 | top: bearing on wood (side grain) | 5,420 | 4,830 | 4,130 | 2,770 | 6,550 |
-| [S1](docs/design_sheets/S1.md) | 19.5 | 15,330 | top: bearing on wood (side grain) | 9,220 | 8,250 | 6,770 | 4,480 | 9,400 |
-| [X1](docs/design_sheets/X1.md) | 5.5 | 7,110 | base plate: first yield round the nut (uniform pad pressure) | 5,460 | 4,830 | 3,910 | 2,700 | 6,230 |
-| [X2](docs/design_sheets/X2.md) | 6.5 | 14,410 | base plate: first yield round the nut (uniform pad pressure) | 9,870 | 9,090 | 8,320 | 6,210 | 9,400 |
-| [J1](docs/design_sheets/J1.md) | 18 | 5,080 | top: bearing on wood (side grain) | 2,550 | 1,640 | 1,130 | 0 | 3,800 |
-| [J1-C](docs/design_sheets/J1-C.md) | 18.9 | 5,080 | top: bearing on wood (side grain) | 3,720 | 2,650 | 2,010 | 0 | 6,230 |
+| [D1-A](docs/design_sheets/D1-A.md) | 17.6 (447) | 5,110 (22.7) | head plate: first yield in bending | 3,020 (13.4) | 2,680 (11.9) | 2,330 (10.4) | 1,580 (7.03) | 1,980 (8.81) |
+| [D1-B](docs/design_sheets/D1-B.md) | 18.4 (467) | 8,650 (38.5) | top: bearing on wood (side grain) | 4,920 (21.9) | 3,670 (16.3) | 2,700 (12.0) | 1,630 (7.25) | 1,980 (8.81) |
+| [D1-C](docs/design_sheets/D1-C.md) | 18.8 (478) | 1,380 (6.14) | top: bearing on wood (side grain) | 1,380 (6.14) | 1,380 (6.14) | 550 (2.45) | 0 (0) | 1,980 (8.81) |
+| [D1-D](docs/design_sheets/D1-D.md) | 42.4 (1,077) | 8,650 (38.5) | top: bearing on wood (side grain) | 3,310 (14.7) | 1,830 (8.14) | 820 (3.65) | 0 (0) | 1,980 (8.81) |
+| [D2-A](docs/design_sheets/D2-A.md) | 42.4 (1,077) | 5,300 (23.6) | telescope: pin double shear | 2,920 (13.0) | 1,620 (7.21) | 440 (1.96) | 0 (0) | 1,980 (8.81) |
+| [D2-B](docs/design_sheets/D2-B.md) | 42.4 (1,077) | 5,300 (23.6) | telescope: pin double shear | 2,620 (11.7) | 1,450 (6.45) | 0 (0) | 0 (0) | 1,980 (8.81) |
+| [D3-A](docs/design_sheets/D3-A.md) | 23 (584) | 2,320 (10.3) | top: bearing on wood (side grain) | 2,320 (10.3) | 2,320 (10.3) | 1,120 (4.98) | 0 (0) | 3,570 (15.9) |
+| [D3-B](docs/design_sheets/D3-B.md) | 22.4 (569) | 8,650 (38.5) | top: bearing on wood (side grain) | 6,000 (26.7) | 4,630 (20.6) | 3,880 (17.3) | 2,390 (10.6) | 3,570 (15.9) |
+| [D3-M](docs/design_sheets/D3-M.md) | 13.8 (351) | 830 (3.69) | top: bearing on wood (side grain) | 830 (3.69) | 830 (3.69) | 320 (1.42) | 0 (0) | 1,110 (4.94) |
+| [D4](docs/design_sheets/D4.md) | 5.9 (150) | 720 (3.20) | top: bearing on wood (side grain) | - | - | - | - | 270 (1.20) |
+| [D5](docs/design_sheets/D5.md) | 71.8 (1,824) | 6,400 (28.5) | base: bearing on wood block (side grain) | 2,450 (10.9) | 1,020 (4.54) | 0 (0) | 0 (0) | 3,270 (14.5) |
+| [M1](docs/design_sheets/M1.md) | 19.8 (503) | 10,230 (45.5) | head plate: first yield in bending | 4,920 (21.9) | 3,060 (13.6) | 2,170 (9.65) | 1,360 (6.05) | 3,270 (14.5) |
+| [M1-F](docs/design_sheets/M1-F.md) | 19.8 (503) | 10,630 (47.3) | top: bearing on wood (side grain) | 6,440 (28.6) | 5,090 (22.6) | 3,930 (17.5) | 2,580 (11.5) | 3,270 (14.5) |
+| [M1-H](docs/design_sheets/M1-H.md) | 20 (508) | 14,810 (65.9) | screw: yield/buckling (K=2.0) | 7,340 (32.6) | 5,190 (23.1) | 3,900 (17.3) | 2,550 (11.3) | 3,270 (14.5) |
+| [M2](docs/design_sheets/M2.md) | 17.4 (442) | 8,650 (38.5) | top: bearing on wood (side grain) | 5,060 (22.5) | 3,800 (16.9) | 2,820 (12.5) | 1,760 (7.83) | 1,980 (8.81) |
+| [C1](docs/design_sheets/C1.md) | 18.9 (480) | 8,800 (39.1) | top: bearing on wood (side grain) | 4,970 (22.1) | 3,600 (16.0) | 2,650 (11.8) | 1,490 (6.63) | 6,230 (27.7) |
+| [C1A](docs/design_sheets/C1A.md) | 18.6 (472) | 9,200 (40.9) | top: bearing on wood (side grain) | 5,420 (24.1) | 4,830 (21.5) | 4,130 (18.4) | 2,770 (12.3) | 6,550 (29.1) |
+| [S1](docs/design_sheets/S1.md) | 19.5 (495) | 15,330 (68.2) | top: bearing on wood (side grain) | 9,220 (41.0) | 8,250 (36.7) | 6,770 (30.1) | 4,480 (19.9) | 9,400 (41.8) |
+| [X1](docs/design_sheets/X1.md) | 5.5 (140) | 7,110 (31.6) | base plate: first yield round the nut (uniform pad pressure) | 5,460 (24.3) | 4,830 (21.5) | 3,910 (17.4) | 2,700 (12.0) | 6,230 (27.7) |
+| [X2](docs/design_sheets/X2.md) | 6.5 (165) | 14,410 (64.1) | base plate: first yield round the nut (uniform pad pressure) | 9,870 (43.9) | 9,090 (40.4) | 8,320 (37.0) | 6,210 (27.6) | 9,400 (41.8) |
+| [J1](docs/design_sheets/J1.md) | 18 (457) | 5,080 (22.6) | top: bearing on wood (side grain) | 2,550 (11.3) | 1,640 (7.30) | 1,130 (5.03) | 0 (0) | 3,800 (16.9) |
+| [J1-C](docs/design_sheets/J1-C.md) | 18.9 (480) | 5,080 (22.6) | top: bearing on wood (side grain) | 3,720 (16.5) | 2,650 (11.8) | 2,010 (8.94) | 0 (0) | 6,230 (27.7) |
 <!-- DECISION_TABLE_END -->
 
-Demand in the worked house: about 3.0 kip on a pier while lifting, 4.6 kip on the jack leading the lift, and 6.1 kip
+Demand in the worked house: about 3.0 kip (13.3 kN) on a pier while lifting, 4.6 kip (20.5 kN) on the jack leading the lift, and 6.1 kip (27.1 kN)
 as the bound when both neighbours unload (`docs/mcilhenny.md`). C1A, C1, S1, X1 and X2 are the only designs whose screws may be
 turned under a leading pier; the others hold, and are raised with a bottle jack. J1 and J1-C are rated under one 2x joist on edge, not a beam.
 
@@ -85,39 +85,39 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 1. **Wood governs, not steel.** For every source design that has a real head plate, the pine beam crushes
    before any steel part reaches its allowable. A bare nut used as the head is unusable against wood.
 2. **Plate thickness matters more than plate size.** A plate only spreads load about 4.4 times its thickness
-   past the pipe or screw. A 1/4 in head plate on a 1 in screw is worth about 3 in square however big it is cut.
-3. **Lean is the real hazard.** A short jack on a 4 in base loses about half its free-standing capacity by
-   3 degrees; a 42 in jack or a 6 ft post on the same base has nothing left by 3 to 4 degrees.
+   past the pipe or screw. A 1/4 in (6.3 mm) head plate on a 1 in (25.4 mm) screw is worth about 3 in (76.2 mm) square however big it is cut.
+3. **Lean is the real hazard.** A short jack on a 4 in (102 mm) base loses about half its free-standing capacity by
+   3 degrees; a 42 in (1,067 mm) jack or a 6 ft (1.83 m) post on the same base has nothing left by 3 to 4 degrees.
 4. **A head plate welded to the screw bends the screw** at well under 1 degree of racking. A swivel head
    avoids that but gives up sideways resistance. Both are quantified.
 5. **Hold with the screw, lift with something else.** Thread flank pressure limits turning under load to about
-   2 kip for a 1 in bolt and about 3.3 kip for 1-1/4 in rod, far below what the same screw can hold.
+   2 kip (8.90 kN) for a 1 in (25.4 mm) bolt and about 3.3 kip (14.7 kN) for 1-1/4 in (31.8 mm) rod, far below what the same screw can hold.
 6. **The solid FE layer corrected a hand formula.** A thin-plate bending formula under-rated the cap plate by
    about 40 %. Under the nut the plate works as a short, deep ring and finally fails in punching shear.
    The hand check was replaced with one that stays on the safe side of the FE result.
 7. **The screw diameter is what buys stability.** A design search over about 13,000 combinations of stock sizes
    (`docs/optimization.md`) shows tipping is governed by the screw bending at both ends of its exposed length.
    A wider base, a heavier pipe or a guide sleeve changes little; a guide's clearance even costs some lean.
-8. **Two builds come out of the search.** C1 (2 in pipe, 1 in-8 all-thread, coupling nut, 3/8 in plates): 8.8 kip
-   braced, 3.6 kip free-standing at 2 degrees, about $58 each in a batch of 10. S1 (2 in pipe, 1-1/2 in-4 Acme,
-   two nuts, 4 x 8 x 3/4 head): 15.3 kip braced, 8.2 kip free-standing at 2 degrees, about $114 each.
-   C1A is C1 with a 1-1/4 in-5 Acme screw in two heavy hex nuts: 4.8 kip free-standing at 2 degrees, about $56 each,
+8. **Two builds come out of the search.** C1 (2 in (50.8 mm) pipe, 1 in-8 all-thread, coupling nut, 3/8 in (9.5 mm) plates): 8.8 kip (39.1 kN)
+   braced, 3.6 kip (16.0 kN) free-standing at 2 degrees, about $58 each in a batch of 10. S1 (2 in (50.8 mm) pipe, 1-1/2 in-4 Acme,
+   two nuts, 4 x 8 x 3/4 head): 15.3 kip (68.1 kN) braced, 8.2 kip (36.5 kN) free-standing at 2 degrees, about $114 each.
+   C1A is C1 with a 1-1/4 in-5 Acme screw in two heavy hex nuts: 4.8 kip (21.4 kN) free-standing at 2 degrees, about $56 each,
    on a 12-pack of nuts at $3.19 each; it is now the first cost build.
-   The earlier M1 proposals (3 in pipe, guided 1-1/4 in Acme) cost more and carry less sideways.
+   The earlier M1 proposals (3 in (76.2 mm) pipe, guided 1-1/4 in (31.8 mm) Acme) cost more and carry less sideways.
 9. **A long nut is what lets a screw lift.** A coupling nut or two nuts run together raises the turning limit from
-   2 to 3 kip to 6 to 9 kip for a few dollars.
-10. **Against a 2x on edge a flat head carries less than half.** An 8 in saddle with side lugs brings a single joist
-    to 6.8 kip; a 4x6 on edge is the spreader for two or three joists; a 2x laid flat is not a spreader.
-11. **Lag screws through the plate holes stop kick-out; they do not brace the house.** Two 3/8 in lags hold about
-    380 lb sideways. They add little tipping resistance to a short jack and a useful amount to a tall post.
-12. **Tall builds for 7 to 9 ft:** a treated 4x4 on a screw foot (TC) is allowed 3.2 kip at 7 ft and 2.4 kip at 9 ft;
-    2 in pipe telescoping in 2-1/2 in (TS) is allowed 8.3 kip and 5.9 kip. Both held at both ends.
+   2 to 3 kip (13.3 kN) to 6 to 9 kip (40.0 kN) for a few dollars.
+10. **Against a 2x on edge a flat head carries less than half.** An 8 in (203 mm) saddle with side lugs brings a single joist
+    to 6.8 kip (30.2 kN); a 4x6 on edge is the spreader for two or three joists; a 2x laid flat is not a spreader.
+11. **Lag screws through the plate holes stop kick-out; they do not brace the house.** Two 3/8 in (9.5 mm) lags hold about
+    380 lb (1.69 kN) sideways. They add little tipping resistance to a short jack and a useful amount to a tall post.
+12. **Tall builds for 7 to 9 ft (2.74 m):** a treated 4x4 on a screw foot (TC) is allowed 3.2 kip (14.2 kN) at 7 ft (2.13 m) and 2.4 kip (10.7 kN) at 9 ft (2.74 m);
+    2 in (50.8 mm) pipe telescoping in 2-1/2 in (63.5 mm) (TS) is allowed 8.3 kip (36.9 kN) and 5.9 kip (26.2 kN). Both held at both ends.
 
-13. **A 5 in gap needs the nut below the plate.** A screw standing above its nut gets about 1-3/4 in of lift from a 4-3/8 in jack.
-    X1 welds a coupling nut through the base plate so it hangs in a hole through the pad: 2 in above the pad, 3-1/2 in of lift,
-    7.1 kip braced, about $35 each at ten. X2 is the same with the 1-1/2 in Acme screw. Both need a hole in the ground; a coring press turned down against the beam makes X1's (`docs/coring_press.md`).
-14. **A joist jack can be light.** Six inches of a 2x edge takes 5.1 kip, and a 12 ft joist reaches its own bending limit before the jack
-    sees about 1.3 kip. J1 (1-1/4 in pipe, 3/4 in-10 rod, channel head) is sized to that, about $38 each at ten.
+13. **A 5 in (127 mm) gap needs the nut below the plate.** A screw standing above its nut gets about 1-3/4 in (44.4 mm) of lift from a 4-3/8 in (111 mm) jack.
+    X1 welds a coupling nut through the base plate so it hangs in a hole through the pad: 2 in (50.8 mm) above the pad, 3-1/2 in (88.9 mm) of lift,
+    7.1 kip (31.6 kN) braced, about $35 each at ten. X2 is the same with the 1-1/2 in (38.1 mm) Acme screw. Both need a hole in the ground; a coring press turned down against the beam makes X1's (`docs/coring_press.md`).
+14. **A joist jack can be light.** Six inches of a 2x edge takes 5.1 kip (22.7 kN), and a 12 ft (3.66 m) joist reaches its own bending limit before the jack
+    sees about 1.3 kip (5.78 kN). J1 (1-1/4 in (31.8 mm) pipe, 3/4 in-10 rod, channel head) is sized to that, about $38 each at ten.
     A sag that has set cannot be jacked out; the sister is fitted to the joist.
 15. **Weld plain steel only.** The rod first priced was zinc-plated. Plain-finish rod and nuts are specified for every welded part,
     with sellers and item numbers in `docs/supplies.md`. A moly EP grease is the thread lubricant; SAE 30 oil works with more effort.

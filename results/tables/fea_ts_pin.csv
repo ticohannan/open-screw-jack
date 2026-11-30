@@ -1,0 +1,2 @@
+variant,mesh_h_in,nodes,contact_faces,finished,drop_per_kip_in,collapse_lb,max_load_run_lb,pin_shear_allow_lb,pin_shear_nominal_lb,bearing_inner_allow_lb
+TS,0.1,36093,106,False,0.0005677865000000001,10730,15600,8283,16567,12890

@@ -799,6 +799,58 @@ if want("f10"):
 
 
 # %% [markdown]
+# ## f13 - the pin joint of the telescoping jack (TS)
+# The inner pipe hangs its load on a 5/8 in pin through both pipes. Model: a quarter (two symmetry planes through the
+# pin's axis and the pipes' axis) of a 4.5 in stub of each pipe and the pin, all elastic-plastic (36 ksi; the pin is
+# A307, which has no specified yield, so this is on the low side for it). The pin fits its holes with no clearance and
+# is in contact with them (friction 0.2); the pipes do not touch each other (their 0.047 in annular gap is modelled).
+# Outer stub fixed below, load on top of the inner stub, raised to 24,000 lb in steps of 1,200 lb. Read: the elastic stiffness, and the
+# load where the inner pipe's drop reaches 3 times the elastic line (margin only). The closed-form checks (pin double
+# shear, bearing in the holes) stay the rating. Mesh from OSJ_F13_H. Writes results/tables/fea_ts_pin.csv.
+
+# %%
+if want("f13"):
+    import gmsh
+    j = dz.BY_KEY["TS"]; po, pi_ = j.body, j.tele["inner"]; rp = j.tele["pin_d"] / 2
+    Pmax = 24e3; rows = []
+    chk = {r["mode"]: r for r in dz.evaluate(j, dz.design_site(j))}
+    for h in [float(x) for x in os.environ.get("OSJ_F13_H", "0.08").split(",")]:
+        tag = f"f13_ts_pin_{int(round(h * 1000))}"
+        s = fea.Solid(tag, FEA / tag); occ = s.occ
+        def quarter(v):
+            return occ.intersect([(3, v)], [(3, occ.addBox(0, 0, -10, 10, 10, 20))])[0][0][1]
+        def tube(z0, L, p):
+            return occ.cut([(3, occ.addCylinder(0, 0, z0, 0, 0, L, p.OD / 2))], [(3, occ.addCylinder(0, 0, z0, 0, 0, L, p.ID / 2))])[0][0][1]
+        pin = quarter(occ.addCylinder(0, 0, 0, po.OD / 2 + 0.375, 0, 0, rp))
+        outer = occ.cut([(3, quarter(tube(-3.0, 4.5, po)))], [(3, pin)], removeTool=False)[0][0][1]
+        inner = occ.cut([(3, quarter(tube(-1.5, 4.5, pi_)))], [(3, pin)], removeTool=False)[0][0][1]
+        s.vols += [(outer, "STEEL", h), (inner, "STEEL", h), (pin, "PIN", h)]
+        nn, ne = s.mesh(hmax=3 * h)
+        lat = [tg for d, tg in gmsh.model.getEntities(2)
+               if (lambda b: b[4] < rp + 1e-4 and b[5] < rp + 1e-4 and b[2] > -rp - 1e-4 and b[4] > 0.5 * rp)(gmsh.model.getBoundingBox(2, tg))]
+        master, slave = s.split(lat, {"PIN"})
+        top = lambda x, y, z: abs(z - 3.0) < 1e-6
+        ax, _ = s.traction(top, (0, 0, -Pmax / 4))
+        sym = "*BOUNDARY\n" + "\n".join([f"{int(n)}, 1, 1" for n, c in zip(s.nid, s.xyz) if abs(c[0]) < 1e-6] +
+                                          [f"{int(n)}, 2, 2" for n, c in zip(s.nid, s.xyz) if abs(c[1]) < 1e-6])
+        mon = s.nearest((pi_.OD + pi_.ID) / 4, 0.0, 3.0)
+        job = s.write([fea.STEEL_PL, fea.STEEL_PL.replace("NAME=STEEL", "NAME=PIN")], lambda x, y, z: abs(z + 3.0) < 1e-6,
+                      [dict(kind="plastic", loads=ax)], monitor=mon, extra=s.contact_cards(master, slave, k=1.0e8, mu=0.2) + "\n" + sym)
+        rc = s.run(job, timeout=3000)
+        cur = s.monitor_curve(job)
+        row = dict(variant="TS", mesh_h_in=h, nodes=nn, contact_faces=len(master), finished=rc == 0)
+        if len(cur) > 1:
+            ff, u = np.array(cur).T; lim = limit3(ff, u)
+            row.update(drop_per_kip_in=float(u[0] / (ff[0] * Pmax) * 1000), collapse_lb=None if lim is None else int(round(lim * Pmax, -1)),
+                       max_load_run_lb=int(round(ff[-1] * Pmax, -1)),
+                       pin_shear_allow_lb=round(chk["telescope: pin double shear"]["allowable"]), pin_shear_nominal_lb=round(chk["telescope: pin double shear"]["nominal"]),
+                       bearing_inner_allow_lb=round(chk["telescope: pin bearing in inner pipe holes"]["allowable"]))
+            pd.DataFrame(dict(load_lb=ff * Pmax, drop_in=u)).to_csv(TAB / f"ts_pin_curve_{int(round(h * 1000))}.csv", index=False)
+        rows.append(row); print(row, flush=True)
+    print(merge_rows("fea_ts_pin.csv", pd.DataFrame(rows), ["variant", "mesh_h_in"]).to_string(index=False))
+
+
+# %% [markdown]
 # ## f11 - rocking of the screw between the nut seat and the beam (free-standing check)
 # The closed-form free-standing rating (`designs.sway_tip_angle`) says the stack tips by the screw rocking on two
 # no-tension seats: the nut on the cap plate and the head plate under the beam. Here that link is modelled: pipe stub

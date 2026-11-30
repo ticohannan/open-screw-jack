@@ -330,3 +330,25 @@ A("- Initial bow (length/500 and length/240) and end eccentricity (depth/6) are 
   "- Knots, splits and grade below No.2 are not covered. Spliced posts are not covered.\n"
   "- CAD for three representative assemblies is in `cad/step/T-*.step`.\n")
 (DOC / "tall_lifts.md").write_text(dual("\n".join(S))); print("wrote docs/tall_lifts.md")
+
+# %% [markdown]
+# ## Design sheets for the two tall builds
+# The same check table as the other designs' sheets, at the 8 ft (2.44 m) height of `designs.TALL_VARIANTS`.
+
+# %%
+for j in dz.TALL_VARIANTS:
+    rows = dz.evaluate(j, dz.design_site(j)); g = dz.governing(rows)
+    T = [f"# {j.key}: {j.title}", "",
+         f"Tall build at {j.height:.0f} in ({j.height / 12:.1f} ft) under the beam. The whole study of tall lifts, with other heights, bracing and "
+         f"what limits each build, is in [`docs/tall_lifts.md`](../tall_lifts.md); how to build this one is in [`docs/portfolio/{j.key}.md`](../portfolio/{j.key}.md). "
+         "Pads, packers and cribs: [`docs/site_kit.md`](../site_kit.md).", "",
+         "## Allowable load", "",
+         f"**{g['allowable']:,.0f} lb**, set by: {g['mode']}. "
+         "A tall jack is never used free-standing: the tall-lifts page gives the bracing each one needs.", "",
+         "## Checks", "", "| limit state | nominal, lb | safety factor | allowable, lb | note |", "|---|---|---|---|---|"]
+    for r in sorted(rows, key=lambda r: r["allowable"]):
+        T.append(f"| {r['mode']} | {r['nominal']:,.0f} | {'in the wood value' if r['omega'] is None else format(r['omega'], 'g')} | {r['allowable']:,.0f} | {r.get('note', '')} |")
+    T += ["", "Ratings are first yield or the code's allowable; none is a collapse load. Solid-model results for this build (whole-jack buckling"
+          + (", the pin joint" if j.tele else "") + ") are in [`docs/solid_cases.md`](../solid_cases.md).", ""]
+    (DOC / "design_sheets" / f"{j.key}.md").write_text(dual("\n".join(T))); print(f"wrote docs/design_sheets/{j.key}.md")
+

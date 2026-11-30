@@ -73,6 +73,16 @@ for _, r in ts.iterrows():
     L.append(f"| {r.variant} | {r.height_in:g} in ({r.height_in * MM:.0f} mm) | {lb(r.solid_fe_pcr_lb)} | {lb(r.beam_fe_pcr_lb)} | {r.solid_fe_pcr_lb / r.beam_fe_pcr_lb:.2f} |")
 L += ["", "Elastic buckling of a bonded model is an upper bound; the ratings use the column formulas of Layer 1.", ""]
 
+# ---- TS pin joint
+tp = rd("fea_ts_pin.csv")
+if len(tp):
+    tp = tp.sort_values("mesh_h_in", ascending=False); r = tp.iloc[-1]
+    L += ["## Pin joint of the telescoping jack TS (case f13)", "",
+          "| pin double shear, allowable (the check) | pin double shear, nominal | load where the joint's drop is 3 times the elastic line (margin only) | over the meshes, lb | elastic drop |", "|---|---|---|---|---|",
+          f"| {lb(r.pin_shear_allow_lb)} | {lb(r.pin_shear_nominal_lb)} | {lb(r.collapse_lb)} | {series(tp.collapse_lb)} at mesh {series(tp.mesh_h_in, str)} in | "
+          f"{r.drop_per_kip_in * 1000:.2f} thousandths of an inch per kip ({r.drop_per_kip_in * MM * 1000:.0f} micrometres) |", "",
+          f"TS is rated by its inner pipe as a column ({lb(dz.governing(dz.evaluate(dz.BY_KEY['TS'], dz.design_site(dz.BY_KEY['TS'])))['allowable'])}), far below the pin joint. The joint softens by local yielding at the holes and bending of the pin before the pin shears.", ""]
+
 # ---- rocking
 rk = pd.concat([rd("fea_rocking.csv"), rd("fea_rocking_elastic.csv"), rd("fea_rocking_small.csv")], ignore_index=True)
 if len(rk):

@@ -74,6 +74,14 @@ The rating of each X jack is the design check's first yield (`docs/low_clearance
 
 Elastic buckling of a bonded model is an upper bound; the ratings use the column formulas of Layer 1.
 
+## Pin joint of the telescoping jack TS (case f13)
+
+| pin double shear, allowable (the check) | pin double shear, nominal | load where the joint's drop is 3 times the elastic line (margin only) | over the meshes, lb | elastic drop |
+|---|---|---|---|---|
+| 8,283 lb (36.8 kN) | 16,567 lb (73.7 kN) | 10,730 lb (47.7 kN) | 10,730 at mesh 0.1 in | 0.57 thousandths of an inch per kip (14 micrometres) |
+
+TS is rated by its inner pipe as a column (2,322 lb (10.3 kN)), far below the pin joint. The joint softens by local yielding at the holes and bending of the pin before the pin shears.
+
 ## Rocking under a sideways push (case f11)
 
 | design | load | wood | run | tips at, solid model | tips at, formula | reached without tipping |

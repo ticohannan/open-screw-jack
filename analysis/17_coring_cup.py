@@ -125,6 +125,33 @@ ax.plot([-6, 6], [0, 0], "k", lw=1); ax.set_xlim(-6, 6.5); ax.set_ylim(-5.5, GAP
 ax.set_ylabel("in above the ground"); ax.set_xlabel("in"); ax.set_title(f"Coring press under a {GAP:g} in gap, stage 1", fontsize=9)
 fig.tight_layout(); fig.savefig(FIG / "CP_press.png", dpi=130); plt.close(fig)
 
+# %% [markdown]
+# ## CAD: the two weldments as STEP
+# `cad/step/coring_press.step`: the cup with its disc and screw, and the reaction plate with its nut, placed as at the
+# start of stage 1. Plain cylinders for the threads; the bevel on the cup is modelled.
+
+# %%
+import cadquery as cq
+from osj import cad as ocad
+bev = 0.5 * (CUP_OD - CUP_ID) - 0.02
+cup = ocad.tube(CUP_OD, CUP_ID, CUP_L).cut(
+    cq.Workplane("XZ").polyline([(CUP_OD / 2, 0), (CUP_OD / 2, bev / math.tan(math.radians(30))), (CUP_OD / 2 - bev, 0)]).close().revolve(360, (0, 0, 0), (0, 1, 0)).val())
+bar = cq.Workplane("YZ").circle(0.375 / 2).extrude(CUP_OD + 1, both=True).translate((0, 0, CUP_L - 0.5)).val()
+cup = cup.cut(bar)
+disc = cq.Workplane("XY").rect(2, 2).extrude(DISC_T).edges("|Z").chamfer(0.25).val().translate((0, 0, CUP_L))
+screw = ocad.rod(1.0, SCREW_L).translate((0, 0, CUP_L + DISC_T))
+zp = GAP - P0 - PLATE_T
+rplate = ocad.plate(4, PLATE_T, hole=1.125).translate((0, 0, zp))
+rnut = ocad.hexnut(1.0, 1.5, NUT_H).translate((0, 0, zp - NUT_H))
+asm = cq.Assembly(name="coring_press")
+for nm, sh, col in (("cup", cup, (0.6, 0.64, 0.68)), ("disc", disc, (0.43, 0.48, 0.52)), ("screw", screw, (0.72, 0.75, 0.78)),
+                    ("reaction_plate", rplate, (0.43, 0.48, 0.52)), ("nut", rnut, (0.33, 0.33, 0.33))):
+    asm.add(sh, name=nm, color=cq.Color(*col, 1.0))
+(ROOT / "cad/step").mkdir(parents=True, exist_ok=True)
+asm.save(str(ROOT / "cad/step/coring_press.step"))
+steel_lb = sum(x.Volume() for x in (cup, disc, screw, rplate, rnut)) * 0.2836
+print(f"wrote cad/step/coring_press.step; steel {steel_lb:.1f} lb")
+
 # %%
 HG = dz.ground_hole_d(X1); HP = dz.pad_hole_d(X1)
 A, B = kit.PAD_A, kit.PAD_B
@@ -135,6 +162,7 @@ L = ["# Coring press for the X1 hole", "",
      "a cup on a short screw is turned down into the clay, then backed out with the core in it. "
      "Pads, packers and cribs named here are defined in [`docs/site_kit.md`](site_kit.md); the jack is in [`docs/low_clearance.md`](low_clearance.md).", "",
      "![press](../results/figs/CP_press.png)", "",
+     f"CAD: [`cad/step/coring_press.step`](../cad/step/coring_press.step) (cup with disc and screw; reaction plate with nut; {steel_lb:.1f} lb ({steel_lb * 0.4536:.1f} kg) of steel).", "",
      "## Cut list", "",
      "| piece | material | size | work |", "|---|---|---|---|",
      f"| cup | 1-1/2 in Sch 40 black pipe ({CUP_OD:.3f} in OD, {CUP_ID:.3f} in ID; {mm(CUP_OD)} / {mm(CUP_ID)}) | {inch(CUP_L)} long, ends square | grind the outside of one end to a sharp edge, about 30 degrees, leaving the bore untouched; "
