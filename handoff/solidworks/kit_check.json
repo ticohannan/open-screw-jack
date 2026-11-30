@@ -318,6 +318,26 @@
    },
    "notes": []
   },
+  "osj_j1_head_stub": {
+   "ok": true,
+   "volume_mm3": 207411.8495,
+   "bbox_mm": [
+    -50.8,
+    -76.2,
+    0.0,
+    50.8,
+    76.2,
+    95.25
+   ],
+   "steps": {
+    "stub": 7597.3911,
+    "weld": 7883.2163,
+    "head": 106205.6003,
+    "pad": 109089.4655,
+    "lugs": 207411.8495
+   },
+   "notes": []
+  },
   "osj_j1_nut": {
    "ok": true,
    "volume_mm3": 15298.2459,
@@ -1957,6 +1977,12 @@
    "ok": true,
    "studies": [
     "{'id': 'buck', 'type': 'buckling', 'load_case': 'axial', 'modes': 2}"
+   ]
+  },
+  "osj_j1_head_plate": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'bearing'}"
    ]
   },
   "osj_m1f_fused_buckling": {

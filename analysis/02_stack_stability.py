@@ -259,10 +259,16 @@ for H_in in (24, 36, 48, 60, 72, 96):
             L[i:i + 1] = [half, dict(half, kink=math.radians(kink_deg))]
         sub = []
         for P in LOADS:
-            o, s_ = run(j, site0, P, items=L, stopped_is_tip=True)
-            sub.append(dict(P_lb=P, tip_deg=s_["tip_deg"]))
-        sub = pd.DataFrame(sub); sub["tip_deg"] = envelope(sub.tip_deg.values)
-        ext.append(dict(height_in=H_in, joint=lab, tip_load_at_1deg_lb=int(round(p_at_lean(sub, 1.0), -1)),
+            o, s_ = run(j, site0, P, items=L)
+            hand = max(dz.sway_tip_angle(j, site0, P)[0] - kink_deg, 0.0)      # closed form, the kink counted as lean
+            # the model's answer; where the solver stops, the closed form (a stop used to count as tipping, and where
+            # it stops differs between machines). OSJ_TALL_LOWER=1 takes the lower of the two at every load, as the
+            # short-jack sweeps do.
+            lower = os.environ.get("OSJ_TALL_LOWER") == "1"
+            sub.append(dict(P_lb=P, model=s_["tip_deg"], tip_deg=float(np.fmin(s_["tip_deg"], hand)) if lower or np.isnan(s_["tip_deg"]) else s_["tip_deg"]))
+        sub = pd.DataFrame(sub); nstop = int(sub.model.isna().sum())
+        sub["tip_deg"] = envelope(sub.tip_deg.values)
+        ext.append(dict(height_in=H_in, joint=lab, loads_without_answer=nstop, tip_load_at_1deg_lb=int(round(p_at_lean(sub, 1.0), -1)),
                         allow_at_1deg_lb=int(round(min(p_at_lean(sub, 1.0) / SF_STAB, l1.loc["M1-F", "allow_lb"]), -1)),
                         allow_at_3deg_lb=int(round(min(p_at_lean(sub, 3.0) / SF_STAB, l1.loc["M1-F", "allow_lb"]), -1))))
 ext = pd.DataFrame(ext); ext.to_csv(TAB / "tall_pipe_extension.csv", index=False); print(ext.to_string(index=False))

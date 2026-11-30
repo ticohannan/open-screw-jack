@@ -22,7 +22,7 @@ None: this is a reproduction, not a design check. Compare with:
 
 | Study | Quantity | Expected | Tolerance | Where the number comes from |
 |---|---|---|---|---|
-| buck | blf mode 1 | 12.04 | 10 % | CalculiX C3D10 solid model 12,037 lbf (results/tables/fea_ts_buckling.csv, case f5t); stepped-beam eigenvalue of the same bonded sections: 12,024 lbf. The design check itself (inner pipe column, K = 2.1, with safety factor) allows 2,322 lbf at this extension |
+| buck | blf mode 1 | 12.04 | 10 % | CalculiX C3D10 solid model 12,035 lbf (results/tables/fea_ts_buckling.csv, case f5t); stepped-beam eigenvalue of the same bonded sections: 12,024 lbf. The design check itself (inner pipe column, K = 2.1, with safety factor) allows 2,322 lbf at this extension |
 
 ## Report
 Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.

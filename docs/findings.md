@@ -302,32 +302,32 @@ The solid model confirms the bending stress the hand formula predicts when the l
 
 3 in Schedule 40 body with the M1-F head and base, free-standing. A kink is the angular misfit at a mid-height joint.
 
-| height_in | joint | tip_load_at_1deg_lb | allow_at_1deg_lb | allow_at_3deg_lb |
-|---|---|---|---|---|
-| 24 | one-piece or flanged pipe | 18,860 | 7,540 | 5,960 |
-| 24 | threaded coupling, 0.5 deg kink | 16,200 | 6,480 | 5,510 |
-| 24 | threaded coupling, 1 deg kink | 15,370 | 6,150 | 5,440 |
-| 24 | sloppy sleeve, 2 deg kink | 14,830 | 5,930 | 5,300 |
-| 36 | one-piece or flanged pipe | 18,720 | 7,490 | 5,960 |
-| 36 | threaded coupling, 0.5 deg kink | 18,420 | 7,370 | 5,560 |
-| 36 | threaded coupling, 1 deg kink | 17,890 | 7,160 | 5,160 |
-| 36 | sloppy sleeve, 2 deg kink | 14,470 | 5,790 | 4,270 |
-| 48 | one-piece or flanged pipe | 18,160 | 7,260 | 4,470 |
-| 48 | threaded coupling, 0.5 deg kink | 17,400 | 6,960 | 3,860 |
-| 48 | threaded coupling, 1 deg kink | 16,940 | 6,770 | 3,310 |
-| 48 | sloppy sleeve, 2 deg kink | 15,190 | 6,080 | 2,440 |
-| 60 | one-piece or flanged pipe | 17,690 | 7,070 | 2,930 |
-| 60 | threaded coupling, 0.5 deg kink | 16,620 | 6,650 | 2,430 |
-| 60 | threaded coupling, 1 deg kink | 15,800 | 6,320 | 2,020 |
-| 60 | sloppy sleeve, 2 deg kink | 12,310 | 4,920 | 850 |
-| 72 | one-piece or flanged pipe | 17,190 | 6,880 | 1,890 |
-| 72 | threaded coupling, 0.5 deg kink | 15,760 | 6,300 | 1,260 |
-| 72 | threaded coupling, 1 deg kink | 14,150 | 5,660 | 510 |
-| 72 | sloppy sleeve, 2 deg kink | 9,600 | 3,840 | 0 |
-| 96 | one-piece or flanged pipe | 15,370 | 6,150 | 0 |
-| 96 | threaded coupling, 0.5 deg kink | 12,240 | 4,900 | 0 |
-| 96 | threaded coupling, 1 deg kink | 9,660 | 3,870 | 0 |
-| 96 | sloppy sleeve, 2 deg kink | 4,430 | 1,770 | 0 |
+| height_in | joint | loads_without_answer | tip_load_at_1deg_lb | allow_at_1deg_lb | allow_at_3deg_lb |
+|---|---|---|---|---|---|
+| 24 | one-piece or flanged pipe | 1 | 14,980 | 5,990 | 5,500 |
+| 24 | threaded coupling, 0.5 deg kink | 0 | 16,200 | 6,480 | 5,510 |
+| 24 | threaded coupling, 1 deg kink | 0 | 15,370 | 6,150 | 5,440 |
+| 24 | sloppy sleeve, 2 deg kink | 0 | 14,830 | 5,930 | 5,300 |
+| 36 | one-piece or flanged pipe | 0 | 18,720 | 7,490 | 5,960 |
+| 36 | threaded coupling, 0.5 deg kink | 0 | 18,420 | 7,370 | 5,560 |
+| 36 | threaded coupling, 1 deg kink | 0 | 17,890 | 7,160 | 5,160 |
+| 36 | sloppy sleeve, 2 deg kink | 0 | 14,470 | 5,790 | 4,270 |
+| 48 | one-piece or flanged pipe | 1 | 18,160 | 7,260 | 4,470 |
+| 48 | threaded coupling, 0.5 deg kink | 0 | 17,400 | 6,960 | 3,860 |
+| 48 | threaded coupling, 1 deg kink | 0 | 16,940 | 6,770 | 3,310 |
+| 48 | sloppy sleeve, 2 deg kink | 0 | 15,190 | 6,080 | 2,440 |
+| 60 | one-piece or flanged pipe | 1 | 17,300 | 6,920 | 2,930 |
+| 60 | threaded coupling, 0.5 deg kink | 0 | 16,620 | 6,650 | 2,430 |
+| 60 | threaded coupling, 1 deg kink | 0 | 15,800 | 6,320 | 2,020 |
+| 60 | sloppy sleeve, 2 deg kink | 0 | 12,310 | 4,920 | 850 |
+| 72 | one-piece or flanged pipe | 0 | 17,190 | 6,880 | 1,890 |
+| 72 | threaded coupling, 0.5 deg kink | 0 | 15,760 | 6,300 | 1,260 |
+| 72 | threaded coupling, 1 deg kink | 0 | 14,150 | 5,660 | 510 |
+| 72 | sloppy sleeve, 2 deg kink | 0 | 9,600 | 3,840 | 0 |
+| 96 | one-piece or flanged pipe | 0 | 15,370 | 6,150 | 0 |
+| 96 | threaded coupling, 0.5 deg kink | 0 | 12,240 | 4,900 | 0 |
+| 96 | threaded coupling, 1 deg kink | 0 | 9,660 | 3,870 | 0 |
+| 96 | sloppy sleeve, 2 deg kink | 0 | 4,430 | 1,770 | 0 |
 
 ![tall extension](../results/figs/L2_tall_extension.png)
 

@@ -8,7 +8,7 @@ Written by `analysis/20_solid_cases.py` from the tables in `results/tables/`. Ea
 |---|---|---|---|---|---|---|
 | C1 | 4 x 6 x 0.375 in | screw end, welded | 9,680 lb (43.1 kN) | 9,760 / 9,660 / 9,700 / 9,680 | 2.5 / 3.0 / 4.5 / 6.0 | 8,800 lb (39.1 kN) |
 | C1A | 4 x 6 x 0.375 in | screw end, welded | 10,240 lb (45.5 kN) | 10,330 / 10,300 / 10,230 / 10,240 | 2.5 / 3.0 / 4.5 / 6.0 | 9,200 lb (40.9 kN) |
-| J1 | 4 x 6 x 0.25 in | screw end, welded, lugs on the plate | 5,960 lb (26.5 kN) | 6,080 / 6,000 / 5,970 / 5,960 | 1.7 / 2.0 / 3.0 / 4.0 | 5,080 lb (22.6 kN) |
+| J1 | 4 x 6 x 0.25 in | screw end, welded, lugs on the plate | 5,950 lb (26.5 kN) | 6,080 / 6,000 / 5,970 / 5,960 / 5,950 | 1.7 / 2.0 / 3.0 / 4.0 / 5.0 | 5,080 lb (22.6 kN) |
 | S1 | 4 x 8 x 0.75 in | screw end, welded | 17,430 lb (77.5 kN) | 16,690 / 17,210 / 16,180 / 17,460 / 17,070 / 17,430 | 3.0 / 4.5 / 5.0 / 6.0 / 8.0 / 10.0 | 15,330 lb (68.2 kN) |
 | TS | 4 x 8 x 0.5 in | screw end, welded | 12,760 lb (56.8 kN) | 12,660 / 12,250 / 13,150 / 12,760 | 3.0 / 3.3 / 4.5 / 6.0 |  |
 | X1 | 4 x 6 x 0.375 in (not the design) | one edge of the 1.5 in nut | 5,660 lb (25.2 kN) | 5,660 | 4.0 | 7,110 lb (31.6 kN) |
@@ -78,7 +78,7 @@ Elastic buckling of a bonded model is an upper bound; the ratings use the column
 
 | pin double shear, allowable (the check) | pin double shear, nominal | load where the joint's drop is 3 times the elastic line (margin only) | over the meshes, lb | elastic drop |
 |---|---|---|---|---|
-| 8,283 lb (36.8 kN) | 16,567 lb (73.7 kN) | 10,730 lb (47.7 kN) | 10,730 at mesh 0.1 in | 0.57 thousandths of an inch per kip (14 micrometres) |
+| 8,283 lb (36.8 kN) | 16,567 lb (73.7 kN) | 10,580 lb (47.1 kN) | 10,730 / 10,640 / 10,600 / 10,580 at mesh 0.1 / 0.08 / 0.06 / 0.045 in | 0.57 thousandths of an inch per kip (14 micrometres) |
 
 TS is rated by its inner pipe as a column (2,322 lb (10.3 kN)), far below the pin joint. The joint softens by local yielding at the holes and bending of the pin before the pin shears.
 

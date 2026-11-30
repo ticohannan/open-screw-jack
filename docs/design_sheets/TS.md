@@ -4,7 +4,7 @@ Tall build at 96 in (2,438 mm) (8.0 ft (2.44 m)) under the beam. The whole study
 
 ## Allowable load
 
-**2,322 lb (10.3 kN)**, plumb and held sideways at the top, set by: telescope: inner pipe column (K=2.1 on full height). A tall jack is never used free-standing: the tall-lifts page gives the bracing each one needs.
+**2,322 lb (10.3 kN)**, set by: telescope: inner pipe column (K=2.1 on full height). A tall jack is never used free-standing: the tall-lifts page gives the bracing each one needs.
 
 ## Checks
 

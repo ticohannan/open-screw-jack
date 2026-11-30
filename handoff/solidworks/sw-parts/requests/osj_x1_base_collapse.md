@@ -22,7 +22,7 @@ None: this is a reproduction, not a design check. Compare with:
 
 | Study | Quantity | Expected | Tolerance | Where the number comes from |
 |---|---|---|---|---|
-| collapse | limit_load_n at corner | 84739.0 | 10 % | CalculiX C3D10, plate and nut elastic-plastic A36 (one body), a top corner's deflection 3 times the elastic line: 19,050 lbf at mesh factor 2 (results/tables/fea_recess_base_collapse.csv, case f6e; all meshes: [20070, 19360, 19050] lbf). First local yield by the elastic run: 36 ksi over the keep-out stress, about 9,960 lbf |
+| collapse | limit_load_n at corner | 84294.0 | 10 % | CalculiX C3D10, plate and nut elastic-plastic A36 (one body), a top corner's deflection 3 times the elastic line: 18,950 lbf at mesh factor 2.5 (results/tables/fea_recess_base_collapse.csv, case f6e; all meshes: [20070, 19360, 19050, 18950] lbf). First local yield by the elastic run: 36 ksi over the keep-out stress, about 9,960 lbf |
 
 ## Report
 Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.

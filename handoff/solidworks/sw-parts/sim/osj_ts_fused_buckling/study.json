@@ -85,7 +85,7 @@
     "mode": 1,
     "value": 12.04,
     "tol_pct": 10,
-    "closed_form": "CalculiX C3D10 solid model 12,037 lbf (results/tables/fea_ts_buckling.csv, case f5t); stepped-beam eigenvalue of the same bonded sections: 12,024 lbf. The design check itself (inner pipe column, K = 2.1, with safety factor) allows 2,322 lbf at this extension"
+    "closed_form": "CalculiX C3D10 solid model 12,035 lbf (results/tables/fea_ts_buckling.csv, case f5t); stepped-beam eigenvalue of the same bonded sections: 12,024 lbf. The design check itself (inner pipe column, K = 2.1, with safety factor) allows 2,322 lbf at this extension"
    }
   ]
  }

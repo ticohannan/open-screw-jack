@@ -4,7 +4,7 @@ Tall build at 96 in (2,438 mm) (8.0 ft (2.44 m)) under the beam. The whole study
 
 ## Allowable load
 
-**6,254 lb (27.8 kN)**, plumb and held sideways at the top, set by: timber post: NDS column (Ke=1.0, CD=1.0). A tall jack is never used free-standing: the tall-lifts page gives the bracing each one needs.
+**6,254 lb (27.8 kN)**, set by: timber post: NDS column (Ke=1.0, CD=1.0). A tall jack is never used free-standing: the tall-lifts page gives the bracing each one needs.
 
 ## Checks
 

@@ -471,7 +471,7 @@ for k in [x for x in ("C1", "C1A", "S1") if x in col.index]:
 # F12: head plate on the end of the screw
 hp = pd.read_csv(TAB / "fea_head_plate.csv") if (TAB / "fea_head_plate.csv").exists() else pd.DataFrame()
 if len(hp):     # the design's own support and thickness, finest mesh
-    own = [(dz.BY_KEY[v].top[0] == "plate" and sp == "screw end, welded" or dz.BY_KEY[v].top[0] == "swivel" and sp.startswith("top of the") and "screw hole" not in sp)
+    own = [(dz.BY_KEY[v].top[0] == "plate" and sp in ("screw end, welded", "screw end, welded, lugs on the plate") or dz.BY_KEY[v].top[0] == "swivel" and sp.startswith("top of the") and "screw hole" not in sp)
            and hd.endswith(f" x {dz.BY_KEY[v].top[2]:g}") for v, sp, hd in zip(hp.variant, hp.support, hp["head"])]
     hp = hp[own].sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")
 site_ = dz.Site()
@@ -492,15 +492,21 @@ for k in hp.index:
             {"z": "stub_len - weld_leg", "d": 0}, {"z": "stub_len - weld_leg", "d": "rod_d"},
             {"z": "stub_len", "d": "rod_d + 2*weld_leg"}, {"z": "stub_len", "d": 0}]}})
     hole = []                                        # loose heads are solid (centred by a collar, not modelled here)
+    if j.lugs:                                       # channel head: two lugs on edge along the plate, the 2x bears between them
+        lh, lt, gap = j.lugs
+        prm.update({"lug_h": mm(lh), "lug_t": mm(lt), "lug_gap": mm(gap), "pad_w": mm(1.5)})
     feats += [{"id": "head", "op": "extrude", "plane": {"z": "stub_len"}, "profile": [{"rect": {"w": "head_w", "h": "head_l"}}] + hole, "depth": "head_t"},
               {"id": "pad", "op": "extrude", "plane": {"z": "stub_len + head_t"}, "profile": [{"rect": {"w": "pad_w", "h": "pad_l"}}] + hole, "depth": "pad_h"}]
+    if j.lugs:
+        feats.append({"id": "lugs", "op": "extrude", "plane": {"z": "stub_len + head_t"}, "depth": "lug_h",
+                      "profile": [{"rect": {"w": "lug_t", "h": "head_l", "cx": f"{sg}(lug_gap/2 + lug_t/2)", "cy": 0}} for sg in ("", "-")]})
     dump(WS / "specs" / f"{n}_head_stub.json", spec(f"{n}_head_stub", prm, feats, "ASTM A36 Steel"))
     st = study(f"{n}_head_plate", f"{n}_head_stub",
                f"Reproduction of open-screw-jack case F12 for design {k}: bending stress in the head plate where it sits on " + ("the end of the screw." if kind == "plate" else "the top of its wrench nut."),
                {"bearing": {"fixtures": [{"type": "fixed", "on": "bottom", "note": "lower end of the stub (screw, or the nut for a loose head) fixed"}],
                             "loads": [{"type": "force", "on": "pad_top", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf spread over the 0.5 mm bearing pad"}]}},
                [{"id": "static", "type": "static", "load_case": "bearing"}],
-               {"bottom": {"normal": "-z", "at": "zmin"}, "pad_top": {"feature": "pad", "normal": "+z", "at": "zmax"}, "head_under": {"feature": "head", "normal": "-z"}},
+               {"bottom": {"normal": "-z", "at": "zmin"}, "pad_top": {"feature": "pad", "normal": "+z"} if j.lugs else {"feature": "pad", "normal": "+z", "at": "zmax"}, "head_under": {"feature": "head", "normal": "-z"}},
                {"under": {"region": "head_under", "stat": "max", "keep_out_mm": 3}, "top": {"region": "pad_top", "stat": "max", "keep_out_mm": 3}},
                [{"study": "static", "quantity": "von_mises_mpa", "at": w, "value": round(float(hp.loc[k, c]) * PSI, 2), "tol_pct": 15,
                  "closed_form": f"CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the {d}, nodes within 3 mm of the face's edges left out "
