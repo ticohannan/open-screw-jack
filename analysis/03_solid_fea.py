@@ -520,7 +520,7 @@ if want("f12"):
             su, st_ = float(np.nanmax(vm[under])), float(np.nanmax(vm[top])); sm = max(su, st_)
             arm = pd_ / 2 - r_sup + ecc                                  # strip: pressure beyond the support's edge on the full width
             strip = 6 * (1000.0 / (pw * pd_)) * pw * arm**2 / 2 / (hw * ht**2)
-            if j.lugs: label += ", lugs on the plate"
+            if j.lugs and "lugs" not in label: label += ", lugs on the plate"
             rows.append(dict(variant=key, head=f"{hw:g} x {hl:g} x {ht:g}", support=label, patch_in=f"{pw:.2f} x {pd_:.2f}", plate_h_in=h, nodes=nn,
                              under_keepout_psi_per_kip=round(su), top_keepout_psi_per_kip=round(st_), max_mpa_per_kip=round(sm * 0.00689476, 2),
                              p995_all_psi_per_kip=round(float(np.nanpercentile(vm[(z >= -1e-6)], 99.5))),

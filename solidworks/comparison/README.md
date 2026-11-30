@@ -26,9 +26,9 @@ Each row is one result for one design, from the open tools in this repo and from
 | V2 | [osj_v2_clamped_plate](../studies/osj_v2_clamped_plate/README.md) | plastic limit load (deflection 3 times the elastic line) | N | 231948.0 | CalculiX | 240137.1 |
 | X1 | [osj_x1_base_collapse](../studies/osj_x1_base_collapse/README.md) | plastic limit load (deflection 3 times the elastic line) | N | 89276.0 | CalculiX | 89019.6 |
 | X1 | [osj_x1_base_plate](../studies/osj_x1_base_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 24.92 | CalculiX | 24.07 |
-| X1 | [osj_x1_head_plate](../studies/osj_x1_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 18.02 | CalculiX | 15.61 |
-| X1 | [osj_x1_head_plate](../studies/osj_x1_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 19.83 | CalculiX | 19.67 |
+| X1 | [osj_x1_head_plate](../studies/osj_x1_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 15.33 | CalculiX | 15.78 |
+| X1 | [osj_x1_head_plate](../studies/osj_x1_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 16.84 | CalculiX | 16.83 |
 | X2 | [osj_x2_base_collapse](../studies/osj_x2_base_collapse/README.md) | plastic limit load (deflection 3 times the elastic line) | N | 171701.0 | CalculiX | 178836.4 |
 | X2 | [osj_x2_base_plate](../studies/osj_x2_base_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 14.38 | CalculiX | 13.72 |
-| X2 | [osj_x2_head_plate](../studies/osj_x2_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 10.69 | CalculiX | 10.34 |
-| X2 | [osj_x2_head_plate](../studies/osj_x2_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 9.98 | CalculiX | 10.02 |
+| X2 | [osj_x2_head_plate](../studies/osj_x2_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 9.81 | CalculiX | 10.02 |
+| X2 | [osj_x2_head_plate](../studies/osj_x2_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 8.85 | CalculiX | 8.84 |
