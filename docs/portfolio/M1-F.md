@@ -41,16 +41,16 @@ CAD: [`M1-F.step`](../../cad/step/M1-F.step) with pad and beam, [`M1-F_jack_only
 
 ### Cut list
 
-| part | qty | stock | length, in (mm) | holes | description | weight, lb (kN) |
+| part | qty | stock | length, in (mm) | holes | description | weight, lb (kg) |
 |---|---|---|---|---|---|---|
-| base plate | 1 | flat bar 1/2 x 6 | 6 (152) |  | 6 x 6 x 0.5 plate | 5.1 (0.0227) |
-| body pipe | 1 | 3" Sch 40 pipe | 12 (305) |  | 3" Sch 40 pipe, square ends | 7.58 (0.0337) |
-| cap plate | 1 | flat bar 1/2 x 4.5 | 4.5 (114) | 1 x 1.312 hole, centred | 4.5 x 4.5 x 0.5 plate | 2.87 (0.0128) |
-| guide sleeve | 1 | 1-1/4" Sch 80 pipe | 5 (127) |  | 1-1/4" Sch 80 pipe (ID 1.278) | 1.25 (0.00556) |
-| jacking nut | 1 | heavy hex nut 1-1/4"-5 Acme | 0 (0) |  | 1-1/4"-5 Acme heavy hex nut | 0.76 (0.00338) |
-| jack screw | 1 | 1-1/4"-5 Acme rod | 12.8 (325) |  | 1-1/4"-5 Acme rod | 3.92 (0.0174) |
-| stop nut | 1 | stop collar | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.000890) |
-| head plate | 1 | flat bar 1/2 x 5 | 5 (127) |  | 5 x 5 x 0.5 head plate | 3.55 (0.0158) |
+| base plate | 1 | flat bar 1/2 x 6 | 6 (152) |  | 6 x 6 x 0.5 plate | 5.1 (2.31) |
+| body pipe | 1 | 3" Sch 40 pipe | 12 (305) |  | 3" Sch 40 pipe, square ends | 7.58 (3.44) |
+| cap plate | 1 | flat bar 1/2 x 4.5 | 4.5 (114) | 1 x 1.312 hole, centred | 4.5 x 4.5 x 0.5 plate | 2.87 (1.30) |
+| guide sleeve | 1 | 1-1/4" Sch 80 pipe | 5 (127) |  | 1-1/4" Sch 80 pipe (ID 1.278) | 1.25 (0.567) |
+| jacking nut | 1 | heavy hex nut 1-1/4"-5 Acme | 0 (0) |  | 1-1/4"-5 Acme heavy hex nut | 0.76 (0.345) |
+| jack screw | 1 | 1-1/4"-5 Acme rod | 12.8 (325) |  | 1-1/4"-5 Acme rod | 3.92 (1.78) |
+| stop nut | 1 | stop collar | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.0907) |
+| head plate | 1 | flat bar 1/2 x 5 | 5 (127) |  | 5 x 5 x 0.5 head plate | 3.55 (1.61) |
 
 ### Weld schedule
 
@@ -166,7 +166,7 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 | 0.3 | 3,000 (13.3) | 116 (157) | 77 (0.343) | yes |
 | 0.3 | 6,000 (26.7) | 231 (313) | 154 (0.685) | yes |
 
-**Reading.** Thread wear, not strength, limits turning under load to 3,274 lb (14.6 kN). That is below the 4,560 lb (20.3 kN) of a leading pier: raise the load with a bottle jack and run the nut up behind it. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.
+**Reading.** Thread wear, not strength, limits turning under load to 3,274 lb (14.6 kN). That is below the 4,560 lb (2,070 kg) of a leading pier: raise the load with a bottle jack and run the nut up behind it. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.
 
 ### 6. Whole-jack elastic buckling (CalculiX solid model against a beam model)
 
@@ -178,9 +178,9 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ## Against the McIlhenny house demands
 
-- Braced allowable 10,629 lb (47.3 kN) against 6,080 lb (27.0 kN) (a pier with both neighbours unloaded): meets it.
-- Free-standing allowable at 2 degrees 5,090 lb (22.6 kN) against 3,040 lb (13.5 kN) (one pier while lifting): meets it.
-- Turning limit 3,274 lb (14.6 kN) against 4,560 lb (20.3 kN) (leading the lift): short of it; lift with a bottle jack and use this jack to hold.
+- Braced allowable 10,629 lb (47.3 kN) against 6,080 lb (a pier with both neighbours unloaded): meets it.
+- Free-standing allowable at 2 degrees 5,090 lb (22.6 kN) against 3,040 lb (one pier while lifting): meets it.
+- Turning limit 3,274 lb (14.6 kN) against 4,560 lb (leading the lift): short of it; lift with a bottle jack and use this jack to hold.
 
 ## Changes that address the weak points
 

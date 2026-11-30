@@ -42,32 +42,33 @@ Values in mm; the inch value is in each table. Build each spec as written; volum
 ### B. `osj_x1_screw`
 2. Screw with what is welded to it: stop collar at the bottom, head plate on top.
 
-   Expected volume **111,597.144 mm³** (steps: rod 94,918.978, wrench_nut 111,597.144, thr 111,597.144).
+   Expected volume **108,379.552 mm³** (steps: rod 91,701.386, wrench_nut 108,379.552, thr 108,379.552).
 
 | Param | mm | in |
 |---|---|---|
 | `rod_d` | 25.4 | 1 |
-| `rod_len` | 187.325 | 7.375 |
+| `rod_len` | 180.975 | 7.125 |
 | `wr_af` | 38.1 | 1.5 |
 | `wr_h` | 22.225 | 0.875 |
-| `spigot` | 6.35 | 0.25 |
 
 ### C. `osj_x1_head`
 3. Loose head plate with a centre hole for the screw end; it is not welded to anything.
 
-   Expected volume **189,380.317 mm³** (steps: head 189,380.317).
+   Expected volume **201,046.767 mm³** (steps: head 196,644.768, collar 201,046.767).
 
 | Param | mm | in |
 |---|---|---|
 | `head_w` | 101.6 | 4 |
 | `head_l` | 152.4 | 6 |
 | `head_t` | 12.7 | 0.5 |
-| `hole_d` | 26.987 | 1.062 |
+| `col_od` | 60.325 | 2.375 |
+| `col_id` | 52.502 | 2.067 |
+| `col_h` | 6.35 | 0.25 |
 
 ### Assembly `osj_x1_asm`
 4. 3 components placed on the common axis, each offset measured from the origin of the component it refers to, by the expressions in `specs/osj_x1_asm.asm.json`; 2 configurations: `Raised`, `Collapsed`.
 5. No interference in any configuration (kit offline check passed on 2026-11-25).
-6. Assembly mass within 1 % of **3.358 kg** (7.40 lb): the modelled volumes times the SolidWorks library densities, osj_x1_base 0.990 kg (ASTM A36 Steel, 7850 kg/m³); osj_x1_screw 0.882 kg (AISI 1020, 7900 kg/m³); osj_x1_head 1.487 kg (ASTM A36 Steel, 7850 kg/m³). The open-screw-jack cut-list weight (7.8 lb) is higher and is not the target: it adds hardware that is not modelled (lag screws) and uses catalog nut weights. Weld metal is not modelled either; the built jack is about 1-2 % heavier than the model.
+6. Assembly mass within 1 % of **3.424 kg** (7.55 lb): the modelled volumes times the SolidWorks library densities, osj_x1_base 0.990 kg (ASTM A36 Steel, 7850 kg/m³); osj_x1_screw 0.856 kg (AISI 1020, 7900 kg/m³); osj_x1_head 1.578 kg (ASTM A36 Steel, 7850 kg/m³). The open-screw-jack cut-list weight (7.8 lb) is higher and is not the target: it adds hardware that is not modelled (lag screws) and uses catalog nut weights. Weld metal is not modelled either; the built jack is about 1-2 % heavier than the model.
 
 ## Nice-to-have
 - An exploded view per the `explode` block.

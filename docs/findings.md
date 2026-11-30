@@ -127,7 +127,7 @@ Result: with the corrected check no source design is limited by its cap plate wh
 
 ![torque](../results/figs/L1_torque.png)
 
-Greased, every thread here needs about 12 to 24 ft-lb (32.5 N-m) per kip. All are self-locking. A V-thread costs no more torque than Acme at these lead angles; the case for Acme is wear and galling, not effort. The torque model gives 436 in-lb (49.3 N-m) per ton for a 2 in (50.8 mm) screw (2 threads per inch assumed, thread friction only), which is 15 lb (67 N) on a 29 in (737 mm) bar; Simplex publishes 15 lb (67 N) of handle effort per ton for its 2 in (50.8 mm) house jack.
+Greased, every thread here needs about 12 to 24 ft-lb (32.5 N-m) per kip. All are self-locking. A V-thread costs no more torque than Acme at these lead angles; the case for Acme is wear and galling, not effort. The torque model gives 436 in-lb (49.3 N-m) per ton for a 2 in (50.8 mm) screw (2 threads per inch assumed, thread friction only), which is 15 lb (67 N) on a 29 in (737 mm) bar; Simplex publishes 15 lb (6.80 kg) of handle effort per ton for its 2 in (50.8 mm) house jack.
 
 ## 5. Lean and racking
 

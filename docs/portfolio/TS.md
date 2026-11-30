@@ -42,19 +42,19 @@ CAD: [`TS.step`](../../cad/step/TS.step) with pad and beam, [`TS_jack_only.step`
 
 ### Cut list
 
-| part | qty | stock | length, in (mm) | holes | description | weight, lb (kN) |
+| part | qty | stock | length, in (mm) | holes | description | weight, lb (kg) |
 |---|---|---|---|---|---|---|
-| base plate | 1 | flat bar 1/2 x 8 | 8 (203) | 4 x 7/16 holes, 0.75 in (19 mm) from each edge | 8 x 8 x 0.5 plate | 9.08 (0.0404) |
-| body pipe | 1 | 2-1/2" Sch 40 pipe | 60 (1,524) |  | 2-1/2" Sch 40 pipe, square ends | 29 (0.129) |
-| inner pipe | 1 | 2" Sch 40 pipe | 58 (1,473) | 19 x 0.688 cross holes at 3 in (76.2 mm) | 2" Sch 40 pipe, 0.688 cross holes at 3 in (76.2 mm) | 17.7 (0.0787) |
-| pin | 1 | bolt 5/8 x 5 Gr 5 | 6 (152) |  | 0.625 in (15.9 mm) bolt used as the pin | 0.4 (0.00178) |
-| cap plate | 1 | flat bar 1/2 x 4 | 4 (102) | 1 x 1.312 hole, centred | 4 x 4 x 0.5 plate | 2.27 (0.0101) |
-| guide sleeve | 1 | 1-1/4" Sch 80 pipe | 5 (127) |  | 1-1/4" Sch 80 pipe (ID 1.278) | 1.25 (0.00556) |
-| jacking nut | 2 | heavy hex nut 1-1/4"-5 Acme | 0 (0) |  | two 1-1/4"-5 Acme heavy hex nuts, tack-welded together on the screw | 1.52 (0.00676) |
-| jack screw | 1 | 1-1/4"-5 Acme rod | 13 (330) |  | 1-1/4"-5 Acme rod | 4 (0.0178) |
-| stop nut | 1 | stop collar | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.000890) |
-| head plate | 1 | flat bar 1/2 x 4 | 8 (203) | 2 x 7/16 holes on the long centre line, 3/4 in (19 mm) from each end | 4 x 8 x 0.5 head plate | 4.54 (0.0202) |
-| lag screws | 6 | lag 3/8 x 4 | 0 (0) |  | 3/8 x 4 hex lag screws with washers (used when the jack is fastened down) | 0.72 (0.00320) |
+| base plate | 1 | flat bar 1/2 x 8 | 8 (203) | 4 x 7/16 holes, 0.75 in (19 mm) from each edge | 8 x 8 x 0.5 plate | 9.08 (4.12) |
+| body pipe | 1 | 2-1/2" Sch 40 pipe | 60 (1,524) |  | 2-1/2" Sch 40 pipe, square ends | 29 (13.2) |
+| inner pipe | 1 | 2" Sch 40 pipe | 58 (1,473) | 19 x 0.688 cross holes at 3 in (76.2 mm) | 2" Sch 40 pipe, 0.688 cross holes at 3 in (76.2 mm) | 17.7 (8.03) |
+| pin | 1 | bolt 5/8 x 5 Gr 5 | 6 (152) |  | 0.625 in (15.9 mm) bolt used as the pin | 0.4 (0.181) |
+| cap plate | 1 | flat bar 1/2 x 4 | 4 (102) | 1 x 1.312 hole, centred | 4 x 4 x 0.5 plate | 2.27 (1.03) |
+| guide sleeve | 1 | 1-1/4" Sch 80 pipe | 5 (127) |  | 1-1/4" Sch 80 pipe (ID 1.278) | 1.25 (0.567) |
+| jacking nut | 2 | heavy hex nut 1-1/4"-5 Acme | 0 (0) |  | two 1-1/4"-5 Acme heavy hex nuts, tack-welded together on the screw | 1.52 (0.689) |
+| jack screw | 1 | 1-1/4"-5 Acme rod | 13 (330) |  | 1-1/4"-5 Acme rod | 4 (1.81) |
+| stop nut | 1 | stop collar | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.0907) |
+| head plate | 1 | flat bar 1/2 x 4 | 8 (203) | 2 x 7/16 holes on the long centre line, 3/4 in (19 mm) from each end | 4 x 8 x 0.5 head plate | 4.54 (2.06) |
+| lag screws | 6 | lag 3/8 x 4 | 0 (0) |  | 3/8 x 4 hex lag screws with washers (used when the jack is fastened down) | 0.72 (0.327) |
 
 ### Weld schedule
 

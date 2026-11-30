@@ -10,7 +10,7 @@ labour and tools are not counted.
 - **Batch size matters because steel is sold in sticks.** At 4 jacks most of what you pay for is left over. At 10 to 16 the cost per jack settles.
 - **Surplus (less-than-prime) steel roughly halves the steel cost.** Texas Iron & Metal listed plate at $59.50 to $73.50 per 100 lb (445 N) in its July 2026 specials; $0.75 per lb is used here to allow for small pieces. Retail cut lengths at Steel Supply L.P. work out near $1.47 per lb for flat bar and $2.05 per lb for pipe.
 - **Rod and nuts cost more than first priced.** The 1 in (25.4 mm) rod is now the plain-finish one ($37.91, or $89.13 for three) because it is welded; the first table used a zinc-plated rod at $18.94. The 1-1/2 in (38.1 mm) Acme rod ($22.31 per ft) and nut ($21.86) are now the maker's listed prices. C1 rose about $10 a jack at ten and S1 about $24.
-- **Low-clearance and joist jacks:** X1 about $41 and X2 about $116 each at ten; J1 about $38 and J1-C about $61 (`low_clearance.md`).
+- **Low-clearance and joist jacks:** X1 about $43 and X2 about $118 each at ten; J1 about $38 and J1-C about $61 (`low_clearance.md`).
 - **For a tall 4x4 post, buying the screw hardware is cheaper than building it.** Import 4x4 shore jacks were listed near $39 and the Akron near $94, against $96 per TC including its post, lagged base and cap. Seller ratings were not verified.
 
 ## Cost per jack
@@ -19,30 +19,30 @@ labour and tools are not counted.
 
 | design | 4 jacks: each, $ | 4: surplus steel, each, $ | 10 jacks: each, $ | 10: surplus steel, each, $ | share of the 10-jack cost that is estimated | 16 jacks: each, $ | 16: surplus steel, each, $ | one jack, stock used only, $ | weight, lb |
 |---|---|---|---|---|---|---|---|---|---|
-| D1-A | 44.2 | 23.3 | 25.8 | 18.1 | 0.48 | 26.8 | 16.8 | 22.1 | 7.3 |
-| D1-B | 63.3 | 27.2 | 41 | 21.9 | 0.3 | 34.6 | 20.6 | 28.5 | 12.2 |
-| D1-C | 64.3 | 26.4 | 32.4 | 21.1 | 0.37 | 35.5 | 19.8 | 26.6 | 10.2 |
-| D1-D | 83.8 | 32.9 | 65.6 | 27.7 | 0.19 | 55 | 26.4 | 44.1 | 19.5 |
-| D2-A | 96.7 | 42.4 | 76.5 | 37.1 | 0.2 | 78.2 | 35.8 | 62.9 | 28.2 |
-| D2-B | 115.28 | 48.8 | 91.4 | 43.6 | 0.17 | 96.8 | 42.2 | 77.5 | 36.2 |
-| D3-A | 90.5 | 54.6 | 60.7 | 49.4 | 0.16 | 63.3 | 48.1 | 51.2 | 15.7 |
-| D3-B | 119.97 | 54.5 | 71.9 | 49.2 | 0.14 | 70.5 | 47.9 | 54.7 | 20 |
+| D1-A | 44.2 | 23.3 | 25.8 | 18.1 | 0.48 | 26.8 | 16.8 | 27.1 | 7.3 |
+| D1-B | 63.3 | 27.2 | 41 | 21.9 | 0.3 | 34.6 | 20.6 | 33.5 | 12.2 |
+| D1-C | 64.3 | 26.4 | 32.4 | 21.1 | 0.37 | 35.5 | 19.8 | 31.6 | 10.2 |
+| D1-D | 83.8 | 32.9 | 65.6 | 27.7 | 0.19 | 55 | 26.4 | 59 | 19.5 |
+| D2-A | 96.7 | 42.4 | 76.5 | 37.1 | 0.2 | 78.2 | 35.8 | 73.2 | 28.2 |
+| D2-B | 115.28 | 48.8 | 91.4 | 43.6 | 0.17 | 96.8 | 42.2 | 134.87 | 36.2 |
+| D3-A | 90.5 | 54.6 | 60.7 | 49.4 | 0.16 | 63.3 | 48.1 | 80.1 | 15.7 |
+| D3-B | 119.97 | 54.5 | 71.9 | 49.2 | 0.14 | 70.5 | 47.9 | 83.6 | 20 |
 | D3-M | 37.2 | 24.7 | 21.7 | 17.4 | 0.44 | 20.2 | 15.6 | 13.4 | 3.1 |
 | D4 | 17 | 17 | 11.3 | 11.3 | 0.58 | 9.78 | 9.78 | 8.76 | 7 |
 | D5 | 79.1 | 62.2 | 60.9 | 51.2 | 0.13 | 58.8 | 50.8 | 45.6 | 30.9 |
-| M1 | 212.63 | 59.3 | 99.9 | 48.3 | 0.19 | 87.1 | 47.9 | 58 | 25.5 |
-| M1-F | 197.67 | 58.8 | 93.7 | 47.8 | 0.14 | 83.1 | 47.4 | 57.5 | 25.2 |
-| M1-H | 183.42 | 61.3 | 94.9 | 50.3 | 0.28 | 92.5 | 50 | 62.3 | 28.5 |
-| M2 | 100.80 | 29.4 | 46.4 | 24.1 | 0.26 | 43.9 | 22.8 | 32.9 | 15 |
-| C1 | 85.3 | 53.4 | 57.7 | 41.9 | 0.11 | 51.2 | 39 | 46.1 | 12.9 |
-| C1A | 79.2 | 47.2 | 55.9 | 40.1 | 0.13 | 50.5 | 38.3 | 41.1 | 14.6 |
-| S1 | 158.00 | 94.6 | 114.07 | 89.4 | 0.18 | 114.67 | 88.1 | 100.09 | 24.1 |
-| X1 | 67.8 | 37.4 | 41.4 | 31.6 | 0.14 | 36.1 | 29.3 | 31.6 | 7.8 |
-| X2 | 147.50 | 102.16 | 116.32 | 96.9 | 0.18 | 112.84 | 95.6 | 103.02 | 19.4 |
+| M1 | 212.63 | 59.3 | 99.9 | 48.3 | 0.19 | 87.1 | 47.9 | 86.9 | 25.5 |
+| M1-F | 197.67 | 58.8 | 93.7 | 47.8 | 0.14 | 83.1 | 47.4 | 86.4 | 25.2 |
+| M1-H | 183.42 | 61.3 | 94.9 | 50.3 | 0.28 | 92.5 | 50 | 91.2 | 28.5 |
+| M2 | 100.80 | 29.4 | 46.4 | 24.1 | 0.26 | 43.9 | 22.8 | 37.9 | 15 |
+| C1 | 85.3 | 53.4 | 57.7 | 41.9 | 0.11 | 51.2 | 39 | 51.1 | 12.9 |
+| C1A | 79.2 | 47.2 | 55.9 | 40.1 | 0.13 | 50.5 | 38.3 | 46.1 | 14.6 |
+| S1 | 158.00 | 94.6 | 114.07 | 89.4 | 0.18 | 114.67 | 88.1 | 105.09 | 24.1 |
+| X1 | 70.8 | 37.9 | 42.8 | 32 | 0.15 | 37.1 | 29.8 | 31.7 | 7.8 |
+| X2 | 149.77 | 102.18 | 118.12 | 96.9 | 0.18 | 114.52 | 95.6 | 103.93 | 19.5 |
 | J1 | 56.5 | 34.8 | 37.7 | 27.5 | 0.44 | 35.6 | 25.7 | 27.4 | 9.8 |
-| J1-C | 90.8 | 54.5 | 60.9 | 42.9 | 0.19 | 54 | 40.1 | 47.7 | 14.6 |
+| J1-C | 90.8 | 54.5 | 60.9 | 42.9 | 0.19 | 54 | 40.1 | 52.7 | 14.6 |
 | TC | 127.77 | 79.5 | 96.4 | 71.8 | 0.11 | 87.8 | 69.8 | 77.4 | 46.9 |
-| TS | 262.78 | 103.60 | 200.64 | 96.4 | 0.06 | 191.50 | 94.6 | 157.63 | 70.7 |
+| TS | 262.78 | 103.60 | 200.64 | 96.4 | 0.06 | 191.50 | 94.6 | 181.58 | 70.7 |
 
 "Each" buys whole sticks at the listed cut lengths and divides by the batch. "Surplus steel" prices plate and pipe by weight at $0.75 per lb and everything else as listed.
 "Stock used only" charges just the inches used, which a large batch approaches. Each batch also carries $35 for one large drill bit or cutter, plus electrodes, cut-off wheels and paint.
@@ -125,8 +125,10 @@ Source tags are in `docs/bibliography.md`, sections 7 and 9.
 | flat bar 1/2 x 6 | 10 ft | 149.84 | 15 | listed | SSLP |
 | flat bar 1/2 x 8 | 10 ft | 198.10 | 19.8 | listed | SSLP |
 | 2" Sch 40 black pipe, plain end | 10.5 ft | 81.9 | 7.8 | listed | SSLP |
+| 2" Sch 40 black pipe, plain end | 0.833333 ft | 10.6 | 12.7 | excerpt | HD-NIP |
 | 2-1/2" Sch 40 black pipe, plain end | 10.5 ft | 121.78 | 11.6 | listed | SSLP |
 | 3" Sch 40 black pipe, plain end | 10.5 ft | 155.59 | 14.8 | listed | SSLP |
+| 3" Sch 40 black pipe, plain end | 0.21875 ft | 9.49 | 43.4 | excerpt | ZORO-NIP |
 | 1-1/4" Sch 80 black pipe, plain end | 21 ft | 136.50 | 6.5 | listed | SSLP |
 | 1"-8 UNC rod | 3 ft | 37.9 | 12.6 | excerpt | BOLTDEPOT |
 | 1-1/4"-7 UNC rod | 3 ft | 46.4 | 15.5 | excerpt | ZORO |

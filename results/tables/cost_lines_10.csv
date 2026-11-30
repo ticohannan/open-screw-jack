@@ -122,16 +122,18 @@ stop collar,0.0,10 each,5.0,5.0,0.0,estimate,a cut ring of scrap pipe or a flat 
 lag 3/8 x 4,0.0,60 each,65.4,65.4,0.0,excerpt,HILLMAN,S1
 "electrodes, cut-off wheels, paint, one large drill bit",0.0,,67.26,67.26,0.0,estimate,see osj/cost.py,S1
 flat bar 3/8 x 4,40.0,1 x 4 ft,41.75,13.4,8.0,listed,SSLP,X1
-"1""-8 UNC rod",73.8,3 x 3 ft,89.13,89.13,34.2,excerpt,BOLTDEPOT,X1
+"1""-8 UNC rod",71.2,3 x 3 ft,89.13,89.13,36.8,excerpt,BOLTDEPOT,X1
 flat bar 1/2 x 4,60.0,1 x 10 ft,95.77,26.8,60.0,listed,SSLP,X1
+"2"" Sch 40 pipe",2.5,1 x 0.833333 ft,10.62,0.6,7.5,excerpt,HD-NIP,X1
 "coupling nut 1""-8 UNC",0.0,10 each,113.9,113.9,0.0,excerpt,ZORO-CN,X1
 "hex nut 1""-8 UNC",0.0,10 each,13.9,13.9,0.0,excerpt,USCC,X1
-"electrodes, cut-off wheels, paint, one large drill bit",0.0,,59.15,59.15,0.0,estimate,see osj/cost.py,X1
+"electrodes, cut-off wheels, paint, one large drill bit",0.0,,62.8,62.8,0.0,estimate,see osj/cost.py,X1
 flat bar 1/2 x 6,60.0,1 x 10 ft,149.84,40.2,60.0,listed,SSLP,X2
-"1-1/2""-4 Acme rod",82.5,6.9 ft cut to length,153.38,153.38,0.0,listed,ROTON,X2
+"1-1/2""-4 Acme rod",80.0,6.7 ft cut to length,148.73,148.73,0.0,listed,ROTON,X2
 flat bar 3/4 x 4,80.0,2 x 4 ft,138.08,53.6,16.0,estimate,"by weight at the 1/2 x 6 flat price, +15 % for a 4 ft cut",X2
+"3"" Sch 40 pipe",2.5,2 x 0.21875 ft,18.98,1.24,2.8,excerpt,ZORO-NIP,X2
 "heavy hex nut 1-1/2""-4 Acme",0.0,30 each,655.8,655.8,0.0,listed,ROTON,X2
-"electrodes, cut-off wheels, paint, one large drill bit",0.0,,66.12,66.12,0.0,estimate,see osj/cost.py,X2
+"electrodes, cut-off wheels, paint, one large drill bit",0.0,,69.77,69.77,0.0,estimate,see osj/cost.py,X2
 flat bar 1/4 x 4,100.0,3 x 4 ft,57.0,22.33,44.0,listed,SSLP,J1
 "1-1/4"" Sch 40 pipe",120.0,1 x 10.5 ft,48.97,17.92,6.0,estimate,by weight at the 2 to 3 in pipe price,J1
 flat bar 1/4 x 3,30.0,1 x 4 ft,19.42,5.03,18.0,listed,SSLP,J1

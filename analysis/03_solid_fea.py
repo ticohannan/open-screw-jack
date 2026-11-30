@@ -129,7 +129,7 @@ if want("f2"):
             soft = np.where(u > 3.0 * k0 * f)[0]          # load where deflection is 3x the elastic line
             row["fe_collapse_lb"] = int(round(f[soft[0]] * Papp, -1)) if len(soft) else np.nan
             row["fe_max_load_run_lb"] = int(round(f[-1] * Papp, -1))
-            row["fe_defl_ratio_at_max"] = round(float(u[-1] / (k0 * f[-1])), 2)
+            row["fe_defl_ratio_at_max"] = round(float(u[-1] / (k0 * f[-1])), 2) if not len(soft) else np.nan    # past collapse it means nothing
             pd.DataFrame(dict(load_lb=f * Papp, defl_in=u)).to_csv(TAB / f"cap_plastic_curve_{key}.csv", index=False)
         rows.append(row); print(row)
     f2 = pd.DataFrame(rows)
@@ -441,7 +441,8 @@ if want("f6c"):
 # loose heads of the recess builds sit on the top of the wrench nut. "root" = bare screw end; "nut" = top of the nut;
 # "edge" = a 1/4 in strip at one flat of the nut, with the beam's pressure rising linearly so that its resultant is
 # over the strip (a beam out of square); "point" = a 0.5 in contact (rounded screw end). OSJ_F12_T tries another
-# plate thickness. The supports are bonded to the plate.
+# plate thickness. OSJ_F12_HOLE=1 drills a screw hole through a loose plate (the X heads before 2026-11-29; they are
+# solid now, centred by a pipe-slice collar that is not modelled). The supports are bonded to the plate.
 # Designs from OSJ_F12_KEYS; plate mesh sizes from OSJ_F12_H (in) or OSJ_F12_DIV (elements through the thickness). Writes results/tables/fea_head_plate.csv.
 # Meshes above OSJ_ITER_NODES nodes (default 150000, sized for 8 GB of memory) use CalculiX's iterative solver, which
 # runs on one thread; on a machine with more memory raise it so the direct solver (multithreaded) is used.
@@ -464,16 +465,16 @@ if want("f12"):
             label, r_sup = ("screw end, welded" if leg else "screw end at root diameter"), rs      # strip overhang from the root radius
         elif sup == "nut":
             label, r_sup, leg = f"top of the {haf:g} in nut", haf / 2, 0.0
-            if os.environ.get("OSJ_F12_HOLE", "1") == "1": label += ", plate with its screw hole"
+            if os.environ.get("OSJ_F12_HOLE", "0") == "1": label += ", plate with its screw hole"
         elif sup == "edge":                                              # beam out of square: the plate bears on one edge of the nut
             label, r_sup, leg, ecc = f"one edge of the {haf:g} in nut", haf / 2, 0.0, haf / 2 - 0.125
-            if os.environ.get("OSJ_F12_HOLE", "1") == "1": label += ", plate with its screw hole"
+            if os.environ.get("OSJ_F12_HOLE", "0") == "1": label += ", plate with its screw hole"
         else:
             label, r_sup, leg = "rounded screw end, 0.5 in contact", 0.25, 0.0
         hs = ([round(ht / float(x), 4) for x in os.environ["OSJ_F12_DIV"].split(",")] if os.environ.get("OSJ_F12_DIV")
               else [float(x) for x in os.environ.get("OSJ_F12_H", "0.15").split(",")])
         for h in hs:
-            tag = f"f12_head_{key}_{int(round(h * 1000))}" + ("" if SUP == "design" and kind == "plate" and ht == j.top[2] else f"_{sup}_{int(round(ht * 1000))}" + ("h" if kind == "swivel" and sup in ("nut", "edge") and os.environ.get("OSJ_F12_HOLE", "1") == "1" else ""))
+            tag = f"f12_head_{key}_{int(round(h * 1000))}" + ("" if SUP == "design" and kind == "plate" and ht == j.top[2] else f"_{sup}_{int(round(ht * 1000))}" + ("h" if kind == "swivel" and sup in ("nut", "edge") and os.environ.get("OSJ_F12_HOLE", "0") == "1" else ""))
             s = fea.Solid(tag, FEA / tag)
             if sup == "root":
                 s.cyl(-Ls, Ls, rs, "STEEL", h)
@@ -487,7 +488,7 @@ if want("f12"):
                 s.cyl(-Ls, Ls, 0.25, "STEEL", h)
             pl = s.occ.addBox(-hw / 2, -hl / 2, 0, hw, hl, ht); pa = s.occ.addBox(-pw / 2, -pd_ / 2, ht, pw, pd_, PAD)
             rh = 0.0
-            if kind == "swivel" and os.environ.get("OSJ_F12_HOLE", "1") == "1":      # a loose head has a hole for the screw's end
+            if kind == "swivel" and os.environ.get("OSJ_F12_HOLE", "0") == "1":      # a loose head has a hole for the screw's end
                 rh = (j.screw.D + j.hole_clear) / 2
                 cut = s.occ.addCylinder(0, 0, -1, 0, 0, ht + PAD + 2, rh)
                 (pl, pa) = [t[1] for t in s.occ.cut([(3, pl), (3, pa)], [(3, cut)])[0]]
@@ -557,7 +558,7 @@ if want("f2e"):
             lim = limit3(f, u); k0 = u[0] / f[0]
             rows.append(dict(variant=key, load="seat, nut loose" + (", seat yields" if SEAT_PL else ""), plate_h_in=h, nodes=nn, finished=rc == 0,
                              fe_collapse_lb=None if lim is None else int(round(lim * Papp, -1)),
-                             fe_max_load_run_lb=int(round(f[-1] * Papp, -1)), fe_defl_ratio_at_max=round(float(u[-1] / (k0 * f[-1])), 2),
+                             fe_max_load_run_lb=int(round(f[-1] * Papp, -1)), fe_defl_ratio_at_max=round(float(u[-1] / (k0 * f[-1])), 2) if lim is None else None,
                              first_yield_lb=None))
             curves.append(pd.DataFrame(dict(plate_h_in=h, seat="plastic" if SEAT_PL else "elastic", load_lb=f * Papp, defl_in=u)))
             print(rows[-1], flush=True)

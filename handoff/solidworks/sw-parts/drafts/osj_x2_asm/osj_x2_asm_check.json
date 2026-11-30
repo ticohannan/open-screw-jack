@@ -33,8 +33,8 @@
    "axis": "z",
    "aligned": true,
    "type": "distance",
-   "distance_mm": -0.0,
-   "expr": "NUT_H - ROD + SPIGOT + WR_H + LIFT"
+   "distance_mm": 0.0,
+   "expr": "NUT_H - ROD + WR_H + LIFT"
   },
   {
    "component": "head",
@@ -70,8 +70,7 @@
   "Raised": {
    "params": {
     "NUT_H": 76.2,
-    "ROD": 209.55,
-    "SPIGOT": 6.35,
+    "ROD": 203.2,
     "WR_H": 38.1,
     "LIFT": 88.9
    },
@@ -84,7 +83,7 @@
     "screw": [
      0.0,
      0.0,
-     -0.0
+     0.0
     ],
     "head": [
      0.0,
@@ -94,8 +93,8 @@
    },
    "volumes": {
     "base": 407301.615,
-    "screw": 315543.101,
-    "head": 369722.591
+    "screw": 308303.517,
+    "head": 402419.211
    },
    "interference": {
     "ok": true,
@@ -107,8 +106,7 @@
   "Collapsed": {
    "params": {
     "NUT_H": 76.2,
-    "ROD": 209.55,
-    "SPIGOT": 6.35,
+    "ROD": 203.2,
     "WR_H": 38.1,
     "LIFT": 0.0
    },
@@ -131,8 +129,8 @@
    },
    "volumes": {
     "base": 407301.615,
-    "screw": 315543.101,
-    "head": 369722.591
+    "screw": 308303.517,
+    "head": 402419.211
    },
    "interference": {
     "ok": true,

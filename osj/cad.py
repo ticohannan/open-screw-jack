@@ -99,7 +99,7 @@ def parts(j: Jack, site: Site = None, context=True):
         Lr = rod_length(j)
         zs0 = ztop_nut - j.nut_h                      # drawn at full travel: screw tail flush with the bottom of the nut
         add("jack_screw", rod(D, Lr), "screw", j.screw_mat, f"{th.label} rod x {Lr:.2f} long", zloc=zs0)
-        zw = zs0 + Lr - 0.25 - j.wrench_h
+        zw = zs0 + Lr - j.wrench_h                    # screw end flush with the top of the wrench nut
         add("wrench_nut", hexnut(D, j.head_af or j.af, j.wrench_h), "nut", "steel", f"{th.label} hex nut welded on the screw (wrench {j.head_af or j.af:g} in)", zloc=zw)
         z = zw + j.wrench_h
     else:
@@ -195,9 +195,11 @@ def parts(j: Jack, site: Site = None, context=True):
             if lag.get("head_n") and j.head_len:
                 hp = drilled(hp, [(0, j.head_len / 2 - 0.75), (0, -(j.head_len / 2 - 0.75))], 0.4375)
             if j.recess:
-                hp = drilled(hp, [(0, 0)], D + j.hole_clear)
+                from .designs import head_collar, COLLAR_H
+                cp = head_collar(j)
+                add("head_collar", tube(cp.OD, cp.ID, COLLAR_H), "pipe", "A53-B", f"{cp.label} x {COLLAR_H:g} slice, tack-welded under the head plate round the wrench nut", zloc=z - COLLAR_H)
             add("head_plate", hp, "plate", "A36", f"{tb:g} x {(b2 or tb):g} x {tt:g} head plate" +
-                (" (loose: sits on the wrench nut, screw end in its hole)" if j.recess else
+                (" (loose and solid: sits on the wrench nut, centred by its collar)" if j.recess else
                  (" (loose on the screw, held by the cup)" if kind == "swivel" else " welded to the screw")))
             z += tt
             if j.lugs:

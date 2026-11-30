@@ -10,7 +10,7 @@ Portfolio pages with drawings, cut lists and build steps: [X1](portfolio/X1.md),
 - **From a 5 in (127 mm) gap, one stroke of X1 reaches 8.50 in (216 mm)** (pad, jack, a 1-1/2 in (38.1 mm) packer, full travel). A short bottle jack on a pad needs 7.5 to 9.0 in (229 mm), so it fits next; a C1 with its shortest pipe needs 10.4 in (264 mm).
 - **X1 meets all three McIlhenny pier demands:** 7,109 lb (31.6 kN) braced, 4,830 lb (21.5 kN) free-standing at 2 degrees, screw turned under 6,230 lb (27.7 kN). X2: 14,415 / 9,090 / 9,395 lb (64.1 / 40.4 / 41.8 kN).
 - **The welds round the recessed nut carry the whole load.** One fillet is counted (13,260 lb (59.0 kN) allowable on X1); a second is made on the other face.
-- **Cost each in a batch of 4 / 10 / 16:** X1 $68 / $41 / $36; X2 $148 / $116 / $113.
+- **Cost each in a batch of 4 / 10 / 16:** X1 $71 / $43 / $37; X2 $150 / $118 / $115.
 - **J1 is sized to the joist.** Six inches of a 2x edge takes 5,085 lb (22.6 kN); J1's weakest steel part is at 5,262 lb (23.4 kN) and its screw may be turned under 3,800 lb (16.9 kN). J1-C is the same head on C1 stock.
 - **A joist needs far less than a pier:** 200 to 750 lb (3.34 kN) to hold it level, and no more than about 1,297 lb (5.77 kN) before the joist itself reaches its allowable bending stress.
 - **A set sag cannot be jacked out.** Pushing a 12 ft (3.66 m) 2x10 only 0.25 in (6.3 mm) past level puts it at its allowable bending stress. Hold the joist where it is sound and fit the sister to it.
@@ -80,6 +80,7 @@ Demands: 6,080 lb (27.0 kN) braced, 3,040 lb (13.5 kN) free-standing at 2 degree
 | top: bearing on wood (side grain) | 11,752 | effective footprint 3.50 x 5.57 in (88.9 x 141 mm) (swivel 4 x 0.5) |
 | weld: jacking nut to base plate (one fillet all round counted; a second is made on the other face) | 13,260 | 0.188 in (4.8 mm) leg, 4.8 in (122 mm) round the hex, E7018; this weld carries the whole load |
 | base plate: shear around the nut | 23,326 | t = 0.375 in (9.5 mm) |
+| head collar: tack welds | 26,573 | 3 tacks 0.125 in (3.2 mm) x 0.5 in, E70, two carrying; side push P tan 2 deg; collar sliced from 2" Sch 40 pipe |
 | wrench nut: bearing on the loose head plate | 34,404 | ring area 1.06 in (26.9 mm)^2 |
 | threads: stripping | 97,488 | engaged length 2.75 in (69.8 mm), nut Fu 60 ksi (414 MPa) assumed |
 
@@ -93,6 +94,7 @@ Demands: 6,080 lb (27.0 kN) braced, 3,040 lb (13.5 kN) free-standing at 2 degree
 | top: bearing on wood (side grain) | 15,820 | effective footprint 3.50 x 8.00 in (88.9 x 203 mm) (swivel 4 x 0.75) |
 | base: bearing on wood block (side grain) | 16,346 | effective footprint 6.00 x 6.00 in (152 x 152 mm) (plate 6 x 0.5), less the 3 in (76.2 mm) pad hole |
 | screw: yield/buckling (K=2.0) | 22,833 | root dia 1.196 in (30.4 mm), free length 5.00 in (127 mm) |
+| head collar: tack welds | 26,573 | 3 tacks 0.125 in (3.2 mm) x 0.5 in, E70, two carrying; side push P tan 2 deg; collar sliced from 3" Sch 40 pipe |
 | weld: jacking nut to base plate (one fillet all round counted; a second is made on the other face) | 30,537 | 0.250 in (6.3 mm) leg, 8.2 in (208 mm) round the hex, E7018; this weld carries the whole load |
 | base plate: shear around the nut | 53,721 | t = 0.5 in (12.7 mm) |
 | wrench nut: bearing on the loose head plate | 96,141 | ring area 2.97 in (75.4 mm)^2 |

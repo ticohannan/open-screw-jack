@@ -24,8 +24,8 @@ Tall designs (TC, TS) are listed at 8 ft and held at both ends.
 | [C1](C1.md) | Cost build: 2" pipe, 1"-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head | 8,800 | 3,600 | 6,230 | 13 | 57.7 |
 | [C1A](C1A.md) | Cost build, Acme: as C1 with a 1-1/4"-5 Acme screw in two heavy hex nuts | 9,200 | 4,830 | 6,550 | 15 | 55.9 |
 | [S1](S1.md) | Strength build: 2" pipe, 1-1/2"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head | 15,330 | 8,250 | 9,400 | 24 | 114 |
-| [X1](X1.md) | Low-clearance cost build: 1"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head | 7,110 | 4,830 | 6,230 | 8 | 41.4 |
-| [X2](X2.md) | Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head | 14,410 | 9,090 | 9,400 | 19 | 116 |
+| [X1](X1.md) | Low-clearance cost build: 1"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head | 7,110 | 4,830 | 6,230 | 8 | 42.8 |
+| [X2](X2.md) | Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head | 14,410 | 9,090 | 9,400 | 19 | 118 |
 | [J1](J1.md) | Joist jack, sized to the joist: 1-1/4" pipe, 3/4"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side | 5,080 | 1,640 | 3,800 | 10 | 37.7 |
 | [J1-C](J1-C.md) | Joist jack from C1 stock: 2" pipe, 1"-8 all-thread, coupling nut, channel head for one 2x, lag hole each side | 5,080 | 2,650 | 6,230 | 15 | 60.9 |
 | [TC](TC.md) | Tall cost build: 4x4 treated post on a 1"-8 screw foot, 6 x 3/8 base, lagged cap | 2,750 | - | 6,230 | 47 | 96.4 |

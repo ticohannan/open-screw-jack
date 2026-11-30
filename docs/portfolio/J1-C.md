@@ -41,18 +41,18 @@ CAD: [`J1-C.step`](../../cad/step/J1-C.step) with pad and beam, [`J1-C_jack_only
 
 ### Cut list
 
-| part | qty | stock | length, in (mm) | holes | description | weight, lb (kN) |
+| part | qty | stock | length, in (mm) | holes | description | weight, lb (kg) |
 |---|---|---|---|---|---|---|
-| base plate | 1 | flat bar 3/8 x 4 | 4 (102) |  | 4 x 4 x 0.375 plate | 1.7 (0.00756) |
-| body pipe | 1 | 2" Sch 40 pipe | 12 (305) |  | 2" Sch 40 pipe, square ends | 3.66 (0.0163) |
-| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.062 hole, centred | 4 x 4 x 0.375 plate | 1.7 (0.00756) |
-| jacking nut | 1 | coupling nut 1"-8 UNC | 0 (0) |  | 1"-8 UNC coupling nut, 2.75 long | 0.9 (0.00400) |
-| jack screw | 1 | 1"-8 UNC rod | 10.1 (257) |  | 1"-8 UNC rod | 1.99 (0.00885) |
-| stop nut | 1 | hex nut 1"-8 UNC | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.000890) |
-| head plate | 1 | flat bar 3/8 x 4 | 6 (152) |  | 4 x 6 x 0.375 head plate | 2.55 (0.0113) |
-| saddle lug | 2 | flat bar 1/4 x 2 | 6 (152) | 1 x 5/16 hole each, centred | 0.25 x 2 flat on edge, 2.125 in (54 mm) clear between the pair | 1.7 (0.00756) |
-| joist lags | 2 | lag 1/4 x 1-1/2 | 0 (0) |  | 1/4 x 1-1/2 hex lag screws, one through each lug into the joist | 0.04 (0.000178) |
-| side shims | 1 | shim set | 0 (0) |  | strips 2 x 6: two each of 1/16, 1/8 and 1/4 (sheet metal, hardboard, plywood) | 0.2 (0.000890) |
+| base plate | 1 | flat bar 3/8 x 4 | 4 (102) |  | 4 x 4 x 0.375 plate | 1.7 (0.771) |
+| body pipe | 1 | 2" Sch 40 pipe | 12 (305) |  | 2" Sch 40 pipe, square ends | 3.66 (1.66) |
+| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.062 hole, centred | 4 x 4 x 0.375 plate | 1.7 (0.771) |
+| jacking nut | 1 | coupling nut 1"-8 UNC | 0 (0) |  | 1"-8 UNC coupling nut, 2.75 long | 0.9 (0.408) |
+| jack screw | 1 | 1"-8 UNC rod | 10.1 (257) |  | 1"-8 UNC rod | 1.99 (0.903) |
+| stop nut | 1 | hex nut 1"-8 UNC | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.0907) |
+| head plate | 1 | flat bar 3/8 x 4 | 6 (152) |  | 4 x 6 x 0.375 head plate | 2.55 (1.16) |
+| saddle lug | 2 | flat bar 1/4 x 2 | 6 (152) | 1 x 5/16 hole each, centred | 0.25 x 2 flat on edge, 2.125 in (54 mm) clear between the pair | 1.7 (0.771) |
+| joist lags | 2 | lag 1/4 x 1-1/2 | 0 (0) |  | 1/4 x 1-1/2 hex lag screws, one through each lug into the joist | 0.04 (0.0181) |
+| side shims | 1 | shim set | 0 (0) |  | strips 2 x 6: two each of 1/16, 1/8 and 1/4 (sheet metal, hardboard, plywood) | 0.2 (0.0907) |
 
 ### Weld schedule
 

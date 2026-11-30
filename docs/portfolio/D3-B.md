@@ -42,15 +42,15 @@ CAD: [`D3-B.step`](../../cad/step/D3-B.step) with pad and beam, [`D3-B_jack_only
 
 ### Cut list
 
-| part | qty | stock | length, in (mm) | holes | description | weight, lb (kN) |
+| part | qty | stock | length, in (mm) | holes | description | weight, lb (kg) |
 |---|---|---|---|---|---|---|
-| base plate | 1 | flat bar 3/8 x 6 | 6 (152) |  | 6 x 6 x 0.375 plate | 3.83 (0.0170) |
-| body pipe | 1 | 3" Sch 40 pipe | 12 (305) |  | 3" Sch 40 pipe, square ends | 7.58 (0.0337) |
-| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.312 hole, centred | 4 x 4 x 0.375 plate | 1.7 (0.00756) |
-| jacking nut | 1 | heavy hex nut 1-1/4"-7 UNC | 0 (0) |  | 1-1/4"-7 UNC heavy hex nut | 0.76 (0.00338) |
-| jack screw | 1 | 1-1/4"-7 UNC rod | 13.6 (345) |  | 1-1/4"-7 UNC rod | 4.19 (0.0186) |
-| stop nut | 1 | hex nut 1-1/4"-7 UNC | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.000890) |
-| head plate | 1 | flat bar 3/8 x 4 | 4 (102) |  | 4 x 4 x 0.375 head plate | 1.7 (0.00756) |
+| base plate | 1 | flat bar 3/8 x 6 | 6 (152) |  | 6 x 6 x 0.375 plate | 3.83 (1.74) |
+| body pipe | 1 | 3" Sch 40 pipe | 12 (305) |  | 3" Sch 40 pipe, square ends | 7.58 (3.44) |
+| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.312 hole, centred | 4 x 4 x 0.375 plate | 1.7 (0.771) |
+| jacking nut | 1 | heavy hex nut 1-1/4"-7 UNC | 0 (0) |  | 1-1/4"-7 UNC heavy hex nut | 0.76 (0.345) |
+| jack screw | 1 | 1-1/4"-7 UNC rod | 13.6 (345) |  | 1-1/4"-7 UNC rod | 4.19 (1.90) |
+| stop nut | 1 | hex nut 1-1/4"-7 UNC | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.0907) |
+| head plate | 1 | flat bar 3/8 x 4 | 4 (102) |  | 4 x 4 x 0.375 head plate | 1.7 (0.771) |
 
 ### Weld schedule
 
@@ -162,12 +162,12 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 | 0.3 | 3,000 (13.3) | 119 (161) | 79.1 (0.352) | yes |
 | 0.3 | 6,000 (26.7) | 237 (321) | 158 (0.703) | yes |
 
-**Reading.** Thread wear, not strength, limits turning under load to 3,567 lb (15.9 kN). That is below the 4,560 lb (20.3 kN) of a leading pier: raise the load with a bottle jack and run the nut up behind it. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.
+**Reading.** Thread wear, not strength, limits turning under load to 3,567 lb (15.9 kN). That is below the 4,560 lb (2,070 kg) of a leading pier: raise the load with a bottle jack and run the nut up behind it. Friction 0.15 is a greased thread; 0.30 is dry or rusty and doubles the effort.
 
 ### 5. Cap plate under the nut (CalculiX solid model, 10-node tetrahedra)
 
 - von Mises stress in the plate: 2,069 psi (14.3 MPa) per kip; first yield at 17,400 lb (77.4 kN). This model fuses the nut to the plate.
-- Hand yield-line value 20,340 lb (90.5 kN) (simply supported) to 40,680 lb (181 kN) (clamped); punching shear 50,890 lb (226 kN).
+- Hand yield-line value 20,340 lb (simply supported) to 40,680 lb (clamped); punching shear 50,890 lb (226 kN).
 
 ![cap plate](../../results/figs/L3_cap_D3-B.png)
 
@@ -183,9 +183,9 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ## Against the McIlhenny house demands
 
-- Braced allowable 8,652 lb (38.5 kN) against 6,080 lb (27.0 kN) (a pier with both neighbours unloaded): meets it.
-- Free-standing allowable at 2 degrees 4,630 lb (20.6 kN) against 3,040 lb (13.5 kN) (one pier while lifting): meets it.
-- Turning limit 3,567 lb (15.9 kN) against 4,560 lb (20.3 kN) (leading the lift): short of it; lift with a bottle jack and use this jack to hold.
+- Braced allowable 8,652 lb (38.5 kN) against 6,080 lb (a pier with both neighbours unloaded): meets it.
+- Free-standing allowable at 2 degrees 4,630 lb (20.6 kN) against 3,040 lb (one pier while lifting): meets it.
+- Turning limit 3,567 lb (15.9 kN) against 4,560 lb (leading the lift): short of it; lift with a bottle jack and use this jack to hold.
 
 ## Assumed
 

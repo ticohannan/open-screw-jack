@@ -81,9 +81,9 @@ x1o = float(tq[(tq.design == "X1") & (tq.lubricant == "SAE 30 engine oil")]["tor
 x1g = float(tq[(tq.design == "X1") & (tq.lubricant == "moly EP grease or anti-seize")]["torque, ft-lb"].iloc[0])
 x1d = float(tq[(tq.design == "X1") & (tq.lubricant == "dry, clean")]["torque, ft-lb"].iloc[0])
 holes = pd.DataFrame([
-    {"hole": "1-1/16 in", "where": "C1 and J1-C cap plates; X1 head plate", "tool": "1-1/16 twist drill or annular cutter"},
+    {"hole": "1-1/16 in", "where": "C1 and J1-C cap plates", "tool": "1-1/16 twist drill or annular cutter"},
     {"hole": "13/16 in", "where": "J1 cap plate", "tool": "13/16 twist drill"},
-    {"hole": "1-9/16 in", "where": "S1 cap plate; X2 head plate", "tool": "annular cutter or hole saw"},
+    {"hole": "1-9/16 in", "where": "S1 cap plate", "tool": "annular cutter or hole saw"},
     {"hole": f"{frac(dz.plate_hole_d(dz.BY_KEY['X1']))} in", "where": "X1 base plate (the coupling nut passes through)", "tool": "bi-metal hole saw or annular cutter; or torch and grind"},
     {"hole": f"{frac(dz.plate_hole_d(dz.BY_KEY['X2']))} in", "where": "X2 base plate", "tool": "hole saw or annular cutter; or torch and grind"},
     {"hole": "7/16 in", "where": "plates drilled for 3/8 lags", "tool": "twist drill"},
@@ -91,10 +91,12 @@ holes = pd.DataFrame([
     {"hole": f"{frac(dz.pad_hole_d(dz.BY_KEY['X1']))} and {frac(dz.pad_hole_d(dz.BY_KEY['X2']))} in", "where": "2x12 pads under X1 and X2", "tool": "wood hole saw or spade bit"},
 ])
 
+p1, p2 = dz.head_collar(dz.BY_KEY["X1"]), dz.head_collar(dz.BY_KEY["X2"])
+xc1, xc2 = (dz.BY_KEY[k].head_af / 0.8660254 for k in ("X1", "X2"))
 doc = f"""# Supplies: where to buy, wrenches, lubricant
 
 Made by `analysis/16_supplies.py` from the cut lists, `osj/cost.py` and `osj/supplies.py`. Listings were read on 2026-11-24 and 2026-11-25.
-Sellers are proposals from what was found online; a Houston fastener counter may stock the same parts. Tags are in `docs/bibliography.md`, sections 7 and 9.
+Sellers are proposals from what was found online; a Houston fastener counter may stock the same parts. Tags are in `docs/bibliography.md`, sections 7, 9 and 10.
 
 ## Summary
 
@@ -127,6 +129,17 @@ Quantities buy whole sticks; leftovers are in `docs/cost.md`. "excerpt" prices c
 
 """ + "\n".join(sections) + f"""
 Lists for other quantities: `python -c "from osj import designs as dz, cost; print(cost.batch_cost(dz.BY_KEY['C1'], 4))"`.
+
+## Centring collars for the X head plates
+
+The loose head plate of X1 and X2 is solid; a 1/4 in slice of pipe tack-welded under it, round the wrench nut, keeps it centred (`docs/portfolio/X1.md`, step "Collar").
+
+| jack | wrench nut across corners | pipe | bore | where to get it | cost per collar |
+|---|---|---|---|---|---|
+| X1 | {xc1:.2f} in | {p1.label} black | {p1.ID:.3f} in | an offcut of the 2 in pipe bought for C1, C1A or S1; or a 2 x 10 in black steel nipple, Home Depot 202337722, $10.62, which gives about 25 slices [HD-NIP] | about $0.45 from the nipple; nothing from an offcut |
+| X2 | {xc2:.2f} in | {p2.label} black | {p2.ID:.3f} in | a 3 in x close black nipple, Legend Valve 355-200E, $9.49 at Zoro [ZORO-NIP], about 8 slices; or an offcut at Steel Supply, L.P. [SSLP] | about $1.20 |
+
+Cut with a cut-off wheel, hacksaw or band saw; a pipe cutter leaves a rolled burr inside, which must be filed off so the nut turns freely. Black pipe only: a galvanized nipple must not be welded.
 
 ## Wrenches
 

@@ -164,6 +164,7 @@ def section(j, path, title=None):
             spots = []
         if j.recess and zh is not None:
             spots.append(("wrench nut to the screw", j.screw.D / 2, zh - j.wrench_h))
+            spots.append(("head collar", (j.head_af or j.af) / 1.6, zh))
         elif not j.post and j.top[0] != "nut" and zh is not None:
             spots.append(("head plate to the screw" if j.top[0] != "swivel" else "cup", j.screw.D / 2 if j.top[0] != "swivel" else 0.95, zh))
         wl = welds(j)
@@ -220,9 +221,9 @@ def plate_specs(j):
         w, L = (4.0, tb) if j.key == "M1-H" else (tb, j.head_len or tb)
         holes = [(0, L / 2 - 0.75, 0.4375), (0, -(L / 2 - 0.75), 0.4375)] if (lag.get("head_n") and j.head_len) else []
         if j.recess:
-            holes = [(0, 0, hole)]
+            holes = []
         out.append(dict(name="head plate", w=w, l=L, t=tt, holes=holes,
-                        note="loose: not welded. It sits on the wrench nut" if j.recess else
+                        note="loose and solid: it sits on the wrench nut;\na pipe-slice collar tacked under it keeps it centred" if j.recess else
                         ("screw end welded on the centre" if kind != "swivel" else "cup welded on the centre of the underside")))
         if j.lugs:
             lh, lt, gap = j.lugs

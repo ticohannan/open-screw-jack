@@ -7,26 +7,43 @@
   "head_w": 101.6,
   "head_l": 203.2,
   "head_t": 19.05,
-  "hole_d": 39.688
+  "col_od": 88.9,
+  "col_id": 77.927,
+  "col_h": 6.35
  },
  "features": [
   {
    "id": "head",
    "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "head_w",
+     "h": "head_l"
+    }
+   },
+   "depth": "head_t"
+  },
+  {
+   "id": "collar",
+   "op": "extrude",
+   "plane": {
+    "z": 0
+   },
+   "dir": "-z",
+   "extent": "blind",
+   "depth": "col_h",
    "profile": [
     {
-     "rect": {
-      "w": "head_w",
-      "h": "head_l"
+     "circle": {
+      "d": "col_od"
      }
     },
     {
      "circle": {
-      "d": "hole_d"
+      "d": "col_id"
      }
     }
-   ],
-   "depth": "head_t"
+   ]
   }
  ],
  "release": {

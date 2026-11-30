@@ -31,10 +31,10 @@ FLAT = {
     (0.5, 6.0): [(120, 149.84, "listed", "SSLP")],
     (0.5, 8.0): [(120, 198.10, "listed", "SSLP")],
 }
-PIPE_STICK = {
-    ("2", 40): [(126, 81.89, "listed", "SSLP")],
+PIPE_STICK = {   # a nipple's length is its plain middle plus the threads; a collar slice can come from either
+    ("2", 40): [(126, 81.89, "listed", "SSLP"), (10, 10.62, "excerpt", "HD-NIP")],      # 2 x 10 in black nipple, Home Depot 202337722
     ("2-1/2", 40): [(126, 121.78, "listed", "SSLP")],
-    ("3", 40): [(126, 155.59, "listed", "SSLP")],
+    ("3", 40): [(126, 155.59, "listed", "SSLP"), (2.625, 9.49, "excerpt", "ZORO-NIP")],  # 3 in x close black nipple, Zoro G1797689
     ("1-1/4", 80): [(252, 136.50, "listed", "SSLP")],
 }
 ROD = {   # (label, material) -> (stick in, price, status, tag)

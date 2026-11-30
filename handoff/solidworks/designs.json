@@ -4894,12 +4894,12 @@
      "1 in-8 plain-finish coupling nut 2-3/4 long, 1-3/8 across flats",
      "low-carbon plain all-thread at 36 ksi yield",
      "a 2 in hole about 5 in deep can be made in the ground under the pad",
-     "the loose head plate is 1/2 in thick so that it stays below yield when a beam out of square puts it on one edge of the wrench nut; a 1/4 in slice of 2 in pipe welded under it, round the nut, keeps it centred"
+     "the loose head plate is solid (no hole for the screw end) and 1/2 in thick, so that it stays below yield when a beam out of square puts it on one edge of the wrench nut; a 1/4 in slice of 2 in Sch 40 pipe tack-welded under it, round the wrench nut, keeps it centred"
     ],
     "notes": "the nut hangs below the base plate, so only the base plate, the wrench nut and the head plate stand above the pad"
    },
    "height_in": 5.5,
-   "weight_lb": 7.75,
+   "weight_lb": 7.78,
    "cut_list": [
     {
      "part": "base plate",
@@ -4933,10 +4933,10 @@
       "1\"-8 UNC",
       "LCROD"
      ],
-     "length": 7.375,
+     "length": 7.125,
      "qty": 1,
      "holes": "",
-     "weight_lb": 1.45,
+     "weight_lb": 1.4,
      "desc": "1\"-8 UNC rod, plain finish"
     },
     {
@@ -4960,9 +4960,22 @@
      ],
      "length": 6.0,
      "qty": 1,
-     "holes": "1 x 1.062 hole, centred (the screw end sits in it)",
+     "holes": "none (solid plate)",
      "weight_lb": 3.4,
      "desc": "4 x 6 x 0.5 head plate"
+    },
+    {
+     "part": "head collar",
+     "stock": [
+      "pipe",
+      "2",
+      40
+     ],
+     "length": 0.25,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.08,
+     "desc": "2\" Sch 40 pipe, 0.25 in slice, tack-welded centred under the head plate"
     }
    ],
    "welds": [
@@ -4985,6 +4998,11 @@
      "joint": "stop: a weld bead across the bottom end of the screw, after assembly",
      "fillet_leg_in": 0.125,
      "length_in": 1.0
+    },
+    {
+     "joint": "head collar to the underside of the head plate, 3 tacks equally spaced",
+     "fillet_leg_in": 0.125,
+     "length_in": 1.5
     }
    ],
    "limit_states": [
@@ -5057,6 +5075,13 @@
      "safety_factor": 1.0,
      "allowable_lb": 7878,
      "kind": "strength"
+    },
+    {
+     "mode": "head collar: tack welds",
+     "expected_onset_lb": 26573,
+     "safety_factor": 1.0,
+     "allowable_lb": 26573,
+     "kind": "strength"
     }
    ],
    "free_standing_allowable_lb": {
@@ -5123,12 +5148,13 @@
     "assumed": [
      "Acme hex nuts 2-3/8 across flats and 1-1/2 long, as the maker lists them",
      "mild-steel screw strength (36 ksi)",
-     "a 3 in hole about 5 in deep can be made in the ground under the pad"
+     "a 2-7/8 in hole about 5 in deep can be made in the ground under the pad",
+     "the loose head plate is solid and 3/4 in thick; a 1/4 in slice of 3 in Sch 40 pipe tack-welded under it, round the wrench nut, keeps it centred"
     ],
     "notes": "same layout as X1 with the S1 screw: twice the lift per turn and half as much again turning capacity"
    },
    "height_in": 6.5,
-   "weight_lb": 19.43,
+   "weight_lb": 19.48,
    "cut_list": [
     {
      "part": "base plate",
@@ -5162,10 +5188,10 @@
       "1-1/2\"-4 Acme",
       "ACME-LC"
      ],
-     "length": 8.25,
+     "length": 8.0,
      "qty": 1,
      "holes": "",
-     "weight_lb": 3.65,
+     "weight_lb": 3.54,
      "desc": "1-1/2\"-4 Acme rod, plain finish"
     },
     {
@@ -5189,9 +5215,22 @@
      ],
      "length": 8.0,
      "qty": 1,
-     "holes": "1 x 1.562 hole, centred (the screw end sits in it)",
+     "holes": "none (solid plate)",
      "weight_lb": 6.81,
      "desc": "4 x 8 x 0.75 head plate"
+    },
+    {
+     "part": "head collar",
+     "stock": [
+      "pipe",
+      "3",
+      40
+     ],
+     "length": 0.25,
+     "qty": 1,
+     "holes": "",
+     "weight_lb": 0.16,
+     "desc": "3\" Sch 40 pipe, 0.25 in slice, tack-welded centred under the head plate"
     }
    ],
    "welds": [
@@ -5219,6 +5258,11 @@
      "joint": "stop: a weld bead across the bottom end of the screw, after assembly",
      "fillet_leg_in": 0.125,
      "length_in": 1.0
+    },
+    {
+     "joint": "head collar to the underside of the head plate, 3 tacks equally spaced",
+     "fillet_leg_in": 0.125,
+     "length_in": 1.5
     }
    ],
    "limit_states": [
@@ -5290,6 +5334,13 @@
      "expected_onset_lb": 15142,
      "safety_factor": 1.0,
      "allowable_lb": 15142,
+     "kind": "strength"
+    },
+    {
+     "mode": "head collar: tack welds",
+     "expected_onset_lb": 26573,
+     "safety_factor": 1.0,
+     "allowable_lb": 26573,
      "kind": "strength"
     }
    ],

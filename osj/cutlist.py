@@ -36,8 +36,8 @@ def nut_kind(j: Jack):
 
 
 def rod_length(j: Jack):
-    if j.recess:                       # nut + exposed screw + 1/4 in spigot into the head plate hole
-        return j.nut_h + j.ext + 0.25
+    if j.recess:                       # nut + exposed screw; the screw end is ground flush with the wrench nut
+        return j.nut_h + j.ext
     if j.body:
         inside = max(j.guide_len + 1.0, 4.0)
         return j.ext + j.nut_h + j.cap[1] + inside
@@ -146,8 +146,12 @@ def cutlist(j: Jack):
             w, L = (4.0, tb) if j.key == "M1-H" else (tb, j.head_len or tb)
             hh = f'{lag["head_n"]} x 7/16 holes on the long centre line, 3/4 in from each end' if lag.get("head_n") else ""
             if j.recess:
-                hh = f"1 x {D + j.hole_clear:.3f} hole, centred (the screw end sits in it)"
+                hh = "none (solid plate)"
             add("head plate", _flat(tt, w), L, f"{w:g} x {L:g} x {tt:g} head plate", holes=hh, weight=_wt_flat(tt, w, L))
+            if j.recess:
+                from .designs import head_collar, COLLAR_H
+                cp = head_collar(j)
+                add("head collar", _pipe(cp), COLLAR_H, f'{cp.label} pipe, {COLLAR_H:g} in slice, tack-welded centred under the head plate', weight=_wt_pipe(cp, COLLAR_H))
             if j.lugs:
                 lh, lt, gap = j.lugs
                 add("saddle lug", _flat(lt, lh), L, f"{lt:g} x {lh:g} flat on edge, {gap:g} in clear between the pair", qty=2,
@@ -196,7 +200,9 @@ def welds(j: Jack):
         if kind == "nut":
             W.append(("head nut to the screw end, all round", 0.1875, math.pi * j.screw.D))
         elif j.recess:
-            pass
+            from .designs import COLLAR_TACK
+            leg, Lt, n = COLLAR_TACK
+            W.append((f"head collar to the underside of the head plate, {n} tacks equally spaced", leg, n * Lt))
         elif kind == "swivel":
             W.append(("cup to the underside of the head plate, all round", 0.1875, math.pi * 1.9))
         else:

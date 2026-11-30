@@ -74,7 +74,7 @@ Sideways force the jack returns to the house (positive) or needs from it (negati
 ## Cap plate check by solid FEA
 
 - von Mises in the plate: 3,257 psi (22.5 MPa) per kip; first yield at 11,050 lb (49.2 kN).
-- Hand formulas: yield line 9,040 lb (40.2 kN) (simply supported) to 18,080 lb (80.4 kN) (clamped); punching shear 33,930 lb (151 kN).
+- Hand formulas: yield line 9,040 lb (simply supported) to 18,080 lb (clamped); punching shear 33,930 lb (151 kN).
 - Elastic-plastic CalculiX run: deflection reaches three times the elastic line at 27,140 lb (121 kN).
 
 ![cap plate stress](../../results/figs/L3_cap_D3-A.png)

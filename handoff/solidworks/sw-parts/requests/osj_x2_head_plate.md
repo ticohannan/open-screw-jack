@@ -22,8 +22,8 @@ None: this is a reproduction, not a design check. Compare with:
 
 | Study | Quantity | Expected | Tolerance | Where the number comes from |
 |---|---|---|---|---|
-| static | von_mises_mpa at under | 10.69 | 15 % | CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the plate's underside, nodes within 3 mm of the face's edges left out (results/tables/fea_head_plate.csv, case f12, plate mesh 0.1875 in). Hand strip value for scale: 9.0 MPa (an average across the plate's width) |
-| static | von_mises_mpa at top | 9.98 | 15 % | CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the pad's top, nodes within 3 mm of the face's edges left out (results/tables/fea_head_plate.csv, case f12, plate mesh 0.1875 in). Hand strip value for scale: 9.0 MPa (an average across the plate's width) |
+| static | von_mises_mpa at under | 9.81 | 15 % | CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the plate's underside, nodes within 3 mm of the face's edges left out (results/tables/fea_head_plate.csv, case f12, plate mesh 0.125 in). Hand strip value for scale: 9.0 MPa (an average across the plate's width) |
+| static | von_mises_mpa at top | 8.85 | 15 % | CalculiX C3D10, elastic, 1,000 lbf: largest von Mises on the pad's top, nodes within 3 mm of the face's edges left out (results/tables/fea_head_plate.csv, case f12, plate mesh 0.125 in). Hand strip value for scale: 9.0 MPa (an average across the plate's width) |
 
 ## Report
 Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.

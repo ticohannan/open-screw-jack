@@ -423,16 +423,16 @@
   "height": 5.5,
   "cost": {
    "4": {
-    "each": 67.8,
-    "surplus": 37.44
+    "each": 70.82,
+    "surplus": 37.87
    },
    "10": {
-    "each": 41.36,
-    "surplus": 31.63
+    "each": 42.79,
+    "surplus": 32.05
    },
    "16": {
-    "each": 36.07,
-    "surplus": 29.34
+    "each": 37.1,
+    "surplus": 29.77
    }
   }
  },
@@ -442,20 +442,20 @@
   "braced": 14415,
   "free2": 9090,
   "turn": 9395,
-  "weight": 19.4,
+  "weight": 19.5,
   "height": 6.5,
   "cost": {
    "4": {
-    "each": 147.5,
-    "surplus": 102.16
+    "each": 149.77,
+    "surplus": 102.18
    },
    "10": {
-    "each": 116.32,
-    "surplus": 96.91
+    "each": 118.12,
+    "surplus": 96.93
    },
    "16": {
-    "each": 112.84,
-    "surplus": 95.6
+    "each": 114.52,
+    "surplus": 95.62
    }
   }
  },

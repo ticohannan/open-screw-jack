@@ -1,37 +1,37 @@
 {
- "volume_mm3": 111597.1443,
- "area_mm2": 18621.9627,
+ "volume_mm3": 108379.5518,
+ "area_mm2": 18115.2552,
  "bbox_mm": [
   -21.997,
   -19.05,
   0.0,
   21.997,
   19.05,
-  187.325
+  180.975
  ],
  "size_mm": [
   43.9941,
   38.1,
-  187.325
+  180.975
  ],
- "faces": 12,
- "edges": 24,
+ "faces": 10,
+ "edges": 21,
  "valid": true,
  "steps": [
   {
    "id": "rod",
    "op": "extrude",
-   "volume_mm3": 94918.9785
+   "volume_mm3": 91701.386
   },
   {
    "id": "wrench_nut",
    "op": "extrude",
-   "volume_mm3": 111597.1443
+   "volume_mm3": 108379.5518
   },
   {
    "id": "thr",
    "op": "thread",
-   "volume_mm3": 111597.1443
+   "volume_mm3": 108379.5518
   }
  ]
 }

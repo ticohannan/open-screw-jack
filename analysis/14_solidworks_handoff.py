@@ -153,21 +153,24 @@ def recess_base_spec(j, name):
 
 
 def recess_screw_spec(j, name, rod_len):
-    """Screw with the wrench nut welded on, 1/4 in below its top end."""
+    """Screw with the wrench nut welded on, flush with its top end."""
     th = j.screw
-    p = {"rod_d": mm(th.D), "rod_len": mm(rod_len), "wr_af": mm(j.head_af or j.af), "wr_h": mm(j.wrench_h), "spigot": mm(0.25)}
+    p = {"rod_d": mm(th.D), "rod_len": mm(rod_len), "wr_af": mm(j.head_af or j.af), "wr_h": mm(j.wrench_h)}
     f = [{"id": "rod", "op": "extrude", "profile": {"circle": {"d": "rod_d"}}, "depth": "rod_len"},
-         {"id": "wrench_nut", "op": "extrude", "plane": {"z": "rod_len - spigot - wr_h"}, "profile": {"hex": {"af": "wr_af"}}, "depth": "wr_h"}]
+         {"id": "wrench_nut", "op": "extrude", "plane": {"z": "rod_len - wr_h"}, "profile": {"hex": {"af": "wr_af"}}, "depth": "wr_h"}]
     if callout(th):     # thread from the bottom end up to the wrench nut
         f.append({"id": "thr", "op": "thread", "thread": callout(th), "external": True,
-                  "edge": {"type": "circle", "z": 0, "near": ["rod_d / 2", 0, 0]}, "length": "rod_len - spigot - wr_h"})
+                  "edge": {"type": "circle", "z": 0, "near": ["rod_d / 2", 0, 0]}, "length": "rod_len - wr_h"})
     return spec(name, p, f, "AISI 1020")
 
 
 def loose_head_spec(j, name):
     kind, tb, tt = j.top
-    p = {"head_w": mm(tb), "head_l": mm(j.head_len or tb), "head_t": mm(tt), "hole_d": mm(j.screw.D + j.hole_clear)}
-    return spec(name, p, [{"id": "head", "op": "extrude", "profile": [{"rect": {"w": "head_w", "h": "head_l"}}, {"circle": {"d": "hole_d"}}], "depth": "head_t"}], "ASTM A36 Steel")
+    cp = dz.head_collar(j)          # solid plate; the collar's tacks make it one part with the plate
+    p = {"head_w": mm(tb), "head_l": mm(j.head_len or tb), "head_t": mm(tt), "col_od": mm(cp.OD), "col_id": mm(cp.ID), "col_h": mm(dz.COLLAR_H)}
+    return spec(name, p, [{"id": "head", "op": "extrude", "profile": {"rect": {"w": "head_w", "h": "head_l"}}, "depth": "head_t"},
+                          {"id": "collar", "op": "extrude", "plane": {"z": 0}, "dir": "-z", "extent": "blind", "depth": "col_h",
+                           "profile": [{"circle": {"d": "col_od"}}, {"circle": {"d": "col_id"}}]}], "ASTM A36 Steel")
 
 
 def box_spec(name, inner_b, inner_d, wall, height, plate=None, plate_first=True, hole=None, lag=None):
@@ -243,9 +246,9 @@ for k in KEYS:
         parts[f"{n}_base"] = recess_base_spec(j, f"{n}_base")
         parts[f"{n}_screw"] = recess_screw_spec(j, f"{n}_screw", Lr)
         parts[f"{n}_head"] = loose_head_spec(j, f"{n}_head")
-        params = {"NUT_H": mm(j.nut_h), "ROD": mm(Lr), "SPIGOT": mm(0.25), "WR_H": mm(j.wrench_h), "LIFT": mm(j.travel)}
+        params = {"NUT_H": mm(j.nut_h), "ROD": mm(Lr), "WR_H": mm(j.wrench_h), "LIFT": mm(j.travel)}
         comps = [{"id": "base", "part": f"{n}_base", "fixed": True, "color": "#8A8F96"},
-                 {"id": "screw", "part": f"{n}_screw", "ref": "base", "at": [0, 0, "NUT_H - ROD + SPIGOT + WR_H + LIFT"], "color": "#2A78D6"},
+                 {"id": "screw", "part": f"{n}_screw", "ref": "base", "at": [0, 0, "NUT_H - ROD + WR_H + LIFT"], "color": "#2A78D6"},
                  {"id": "head", "part": f"{n}_head", "ref": "base", "at": [0, 0, "NUT_H + WR_H + LIFT"], "color": "#8A8F96"}]
         configs = {"Raised": {"LIFT": mm(j.travel)}, "Collapsed": {"LIFT": 0}}
         explode = [{"components": ["head"], "move": [0, 0, 80]}, {"components": ["screw"], "move": [0, 0, 40]}]
@@ -468,7 +471,7 @@ for k in [x for x in ("C1", "C1A", "S1") if x in col.index]:
 # F12: head plate on the end of the screw
 hp = pd.read_csv(TAB / "fea_head_plate.csv") if (TAB / "fea_head_plate.csv").exists() else pd.DataFrame()
 if len(hp):     # the design's own support and thickness, finest mesh
-    own = [(dz.BY_KEY[v].top[0] == "plate" and sp == "screw end, welded" or dz.BY_KEY[v].top[0] == "swivel" and sp.startswith("top of the") and "screw hole" in sp)
+    own = [(dz.BY_KEY[v].top[0] == "plate" and sp == "screw end, welded" or dz.BY_KEY[v].top[0] == "swivel" and sp.startswith("top of the") and "screw hole" not in sp)
            and hd.endswith(f" x {dz.BY_KEY[v].top[2]:g}") for v, sp, hd in zip(hp.variant, hp.support, hp["head"])]
     hp = hp[own].sort_values("plate_h_in").groupby("variant").head(1).set_index("variant")
 site_ = dz.Site()
@@ -488,9 +491,7 @@ for k in hp.index:
         feats.append({"id": "weld", "op": "revolve", "axis": "z", "profile": {"turned": [
             {"z": "stub_len - weld_leg", "d": 0}, {"z": "stub_len - weld_leg", "d": "rod_d"},
             {"z": "stub_len", "d": "rod_d + 2*weld_leg"}, {"z": "stub_len", "d": 0}]}})
-    hole = [{"circle": {"d": "hole_d"}}] if kind == "swivel" else []          # a loose head has a hole for the screw's end
-    if hole:
-        prm["hole_d"] = mm(j.screw.D + j.hole_clear)
+    hole = []                                        # loose heads are solid (centred by a collar, not modelled here)
     feats += [{"id": "head", "op": "extrude", "plane": {"z": "stub_len"}, "profile": [{"rect": {"w": "head_w", "h": "head_l"}}] + hole, "depth": "head_t"},
               {"id": "pad", "op": "extrude", "plane": {"z": "stub_len + head_t"}, "profile": [{"rect": {"w": "pad_w", "h": "pad_l"}}] + hole, "depth": "pad_h"}]
     dump(WS / "specs" / f"{n}_head_stub.json", spec(f"{n}_head_stub", prm, feats, "ASTM A36 Steel"))

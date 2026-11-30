@@ -12,8 +12,7 @@
   "pad_l": 202.184,
   "pad_h": 0.5,
   "nut_af": 60.325,
-  "bore_d": 38.1,
-  "hole_d": 39.688
+  "bore_d": 38.1
  },
  "features": [
   {
@@ -45,11 +44,6 @@
       "w": "head_w",
       "h": "head_l"
      }
-    },
-    {
-     "circle": {
-      "d": "hole_d"
-     }
     }
    ],
    "depth": "head_t"
@@ -65,11 +59,6 @@
      "rect": {
       "w": "pad_w",
       "h": "pad_l"
-     }
-    },
-    {
-     "circle": {
-      "d": "hole_d"
      }
     }
    ],

@@ -43,16 +43,16 @@ CAD: [`C1A.step`](../../cad/step/C1A.step) with pad and beam, [`C1A_jack_only.st
 
 ### Cut list
 
-| part | qty | stock | length, in (mm) | holes | description | weight, lb (kN) |
+| part | qty | stock | length, in (mm) | holes | description | weight, lb (kg) |
 |---|---|---|---|---|---|---|
-| base plate | 1 | flat bar 3/8 x 4 | 4 (102) |  | 4 x 4 x 0.375 plate | 1.7 (0.00756) |
-| body pipe | 1 | 2" Sch 40 pipe | 12 (305) |  | 2" Sch 40 pipe, square ends | 3.66 (0.0163) |
-| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.312 hole, centred | 4 x 4 x 0.375 plate | 1.7 (0.00756) |
-| jacking nut | 2 | heavy hex nut 1-1/4"-5 Acme | 0 (0) |  | two 1-1/4"-5 Acme heavy hex nuts, tack-welded together on the screw | 1.52 (0.00676) |
-| jack screw | 1 | 1-1/4"-5 Acme rod | 9.88 (251) |  | 1-1/4"-5 Acme rod | 3.04 (0.0135) |
-| stop nut | 1 | stop collar | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.000890) |
-| head plate | 1 | flat bar 3/8 x 4 | 6 (152) | 2 x 7/16 holes on the long centre line, 3/4 in (19 mm) from each end | 4 x 6 x 0.375 head plate | 2.55 (0.0113) |
-| lag screws | 2 | lag 3/8 x 4 | 0 (0) |  | 3/8 x 4 hex lag screws with washers (used when the jack is fastened down) | 0.24 (0.00107) |
+| base plate | 1 | flat bar 3/8 x 4 | 4 (102) |  | 4 x 4 x 0.375 plate | 1.7 (0.771) |
+| body pipe | 1 | 2" Sch 40 pipe | 12 (305) |  | 2" Sch 40 pipe, square ends | 3.66 (1.66) |
+| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.312 hole, centred | 4 x 4 x 0.375 plate | 1.7 (0.771) |
+| jacking nut | 2 | heavy hex nut 1-1/4"-5 Acme | 0 (0) |  | two 1-1/4"-5 Acme heavy hex nuts, tack-welded together on the screw | 1.52 (0.689) |
+| jack screw | 1 | 1-1/4"-5 Acme rod | 9.88 (251) |  | 1-1/4"-5 Acme rod | 3.04 (1.38) |
+| stop nut | 1 | stop collar | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.0907) |
+| head plate | 1 | flat bar 3/8 x 4 | 6 (152) | 2 x 7/16 holes on the long centre line, 3/4 in (19 mm) from each end | 4 x 6 x 0.375 head plate | 2.55 (1.16) |
+| lag screws | 2 | lag 3/8 x 4 | 0 (0) |  | 3/8 x 4 hex lag screws with washers (used when the jack is fastened down) | 0.24 (0.109) |
 
 ### Weld schedule
 
@@ -182,9 +182,9 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ## Against the McIlhenny house demands
 
-- Braced allowable 9,197 lb (40.9 kN) against 6,080 lb (27.0 kN) (a pier with both neighbours unloaded): meets it.
-- Free-standing allowable at 2 degrees 4,830 lb (21.5 kN) against 3,040 lb (13.5 kN) (one pier while lifting): meets it.
-- Turning limit 6,548 lb (29.1 kN) against 4,560 lb (20.3 kN) (leading the lift): meets it.
+- Braced allowable 9,197 lb (40.9 kN) against 6,080 lb (a pier with both neighbours unloaded): meets it.
+- Free-standing allowable at 2 degrees 4,830 lb (21.5 kN) against 3,040 lb (one pier while lifting): meets it.
+- Turning limit 6,548 lb (29.1 kN) against 4,560 lb (leading the lift): meets it.
 
 ## Assumed
 

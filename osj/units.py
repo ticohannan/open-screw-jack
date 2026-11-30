@@ -55,7 +55,8 @@ def _inline(line):
              (rf"(?<![\w.$/x-])({_NUM}) in-lb\b{_TAIL}", lambda v: f"{_sig(v * 0.1129848)} N-m"),
              (rf"(?<![\w.$/-])(?<!x )({_NUM}) in\b{_TAIL}(?!\.\w){_SKIPNEXT}", lambda v: f"{_mm(v)} mm"),
              (rf"(?<![\w.$/-])({_NUM}) ft\b{_TAIL}", lambda v: f"{_sig(v * 0.3048)} m"),
-             (rf"(?<![\w.$/-])(?<!/ )({_NUM}) lb\b{_TAIL}", _kn),
+             (rf"(?<![\w.$/-])(?<!/ )({_NUM}) lb\b{_TAIL}(?= (?:of|steel|each\b))", lambda v: f"{_sig(v * 0.45359237)} kg"),
+             (rf"(?<![\w.$/-])(?<!/ )({_NUM}) lb\b{_TAIL}(?! \()", _kn),
              (rf"(?<![\w.$/-])({_NUM}) kip\b{_TAIL}", lambda v: f"{_sig(v * 4.448222)} kN"),
              (rf"(?<![\w.$/-])({_NUM}) psf\b{_TAIL}", lambda v: f"{_sig(v * 0.04788026)} kPa"),
              (rf"(?<![\w.$/-])({_NUM}) psi\b{_TAIL}", lambda v: f"{_sig(v * 6.894757e-3)} MPa"),
@@ -78,6 +79,8 @@ def _table(rows):
         if not m or "(" in h[m.start():] and ")" not in h[m.start():]:
             continue
         unit = m.group(1); metric, f = _COL[unit]
+        if unit == "lb" and re.search(r"weight|mass|steel, lb|lb of", h, flags=re.I):       # a weight, not a force
+            metric, f = "kg", (lambda v: _sig(v * 0.45359237))
         if h.endswith(")"):
             continue
         head[j] = f"{h} ({metric})"

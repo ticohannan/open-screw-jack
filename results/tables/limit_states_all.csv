@@ -213,6 +213,7 @@ X1,base plate: first yield round the nut (uniform pad pressure),7109.43996603756
 X1,base: bearing on wood block (side grain),12132.55025170535,,7946.093914851933,"effective footprint 4.00 x 4.00 in (plate 4 x 0.375), less the 2 in pad hole",wood
 X1,top: bearing on wood (side grain),18386.944629742124,,11751.708984875524,effective footprint 3.50 x 5.57 in (swivel 4 x 0.5),wood
 X1,head plate: first yield in bending,7878.125017177128,1.0,7878.125017177128,"loose plate bearing on one edge of its nut, strip formula x 1.20, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in, overhang 2.66 in",strength
+X1,head collar: tack welds,26572.653280715498,1.0,26572.653280715498,"3 tacks 0.125 in x 0.5 in, E70, two carrying; side push P tan 2 deg; collar sliced from 2"" Sch 40 pipe",strength
 X2,screw: yield/buckling (K=2.0),38131.24561497554,1.67,22833.08120657218,"root dia 1.196 in, free length 5.00 in",strength
 X2,threads: stripping,257876.06217359137,2.0,128938.03108679569,"engaged length 3.00 in, nut Fu 60 ksi assumed",strength
 X2,threads: turning under load (wear/galling),9395.325529641974,1.0,9395.325529641974,flank pressure limit 1450 psi; holding a static load is not limited by this,operation
@@ -223,6 +224,7 @@ X2,base plate: first yield round the nut (uniform pad pressure),14414.7771439728
 X2,base: bearing on wood block (side grain),27298.23806633704,,16346.250339123975,"effective footprint 6.00 x 6.00 in (plate 6 x 0.5), less the 3 in pad hole",wood
 X2,top: bearing on wood (side grain),26419.399999999998,,15820.0,effective footprint 3.50 x 8.00 in (swivel 4 x 0.75),wood
 X2,head plate: first yield in bending,15142.121693411471,1.0,15142.121693411471,"loose plate bearing on one edge of its nut, strip formula x 0.95, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.75 in, overhang 3.88 in",strength
+X2,head collar: tack welds,26572.653280715498,1.0,26572.653280715498,"3 tacks 0.125 in x 0.5 in, E70, two carrying; side push P tan 2 deg; collar sliced from 3"" Sch 40 pipe",strength
 J1,screw: yield/buckling (K=2.0),8787.68741626512,1.67,5262.088273212647,"root dia 0.627 in, free length 5.25 in",strength
 J1,threads: stripping,118395.88547444594,2.0,59197.94273722297,"engaged length 2.25 in, nut Fu 60 ksi assumed",strength
 J1,threads: turning under load (wear/galling),3800.425352702208,1.0,3800.425352702208,flank pressure limit 1450 psi; holding a static load is not limited by this,operation

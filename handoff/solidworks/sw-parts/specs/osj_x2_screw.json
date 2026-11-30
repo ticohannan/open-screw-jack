@@ -5,10 +5,9 @@
  "base_plane": "top",
  "params": {
   "rod_d": 38.1,
-  "rod_len": 209.55,
+  "rod_len": 203.2,
   "wr_af": 60.325,
-  "wr_h": 38.1,
-  "spigot": 6.35
+  "wr_h": 38.1
  },
  "features": [
   {
@@ -25,7 +24,7 @@
    "id": "wrench_nut",
    "op": "extrude",
    "plane": {
-    "z": "rod_len - spigot - wr_h"
+    "z": "rod_len - wr_h"
    },
    "profile": {
     "hex": {
@@ -48,7 +47,7 @@
      0
     ]
    },
-   "length": "rod_len - spigot - wr_h"
+   "length": "rod_len - wr_h"
   }
  ],
  "release": {

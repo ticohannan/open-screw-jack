@@ -42,17 +42,17 @@ CAD: [`TC.step`](../../cad/step/TC.step) with pad and beam, [`TC_jack_only.step`
 
 ### Cut list
 
-| part | qty | stock | length, in (mm) | holes | description | weight, lb (kN) |
+| part | qty | stock | length, in (mm) | holes | description | weight, lb (kg) |
 |---|---|---|---|---|---|---|
-| base plate | 1 | flat bar 3/8 x 6 | 6 (152) | 4 x 7/16 holes, 0.75 in (19 mm) from each edge | 6 x 6 x 0.375 plate | 3.83 (0.0170) |
-| jack screw | 1 | 1"-8 UNC rod | 12 (305) |  | 1"-8 UNC rod, welded to the base plate | 2.36 (0.0105) |
-| jacking nut | 1 | coupling nut 1"-8 UNC | 0 (0) |  | 1"-8 UNC coupling nut, 2.75 long, carries the socket | 0.9 (0.00400) |
-| socket plate | 1 | flat bar 3/8 x 4 | 4.5 (114) | 1 x 1.125 hole | 3/8 plate under the socket, clearance hole | 2.15 (0.00956) |
-| post socket | 4 | flat bar 1/4 x 4 | 6 (152) |  | socket box: four 1/4 x 4 flats, 6 long, welded square around the post | 6.81 (0.0303) |
-| top cap plate | 1 | flat bar 3/8 x 4 | 8 (203) | 2 x 7/16 holes on the long centre line, 3/4 in (19 mm) from each end | 4 x 8 x 3/8 plate on top of the post, long side along the beam | 3.4 (0.0151) |
-| top cap straps | 4 | flat bar 1/4 x 4 | 4 (102) | 1 x 5/16 hole each (screw into the post) | four 1/4 x 4 flats, 4 long, welded square under the cap plate around the post | 4.54 (0.0202) |
-| post | 1 | 4x4 treated Southern Pine | 89.2 (2,266) |  | 3.5 x 3.5 post, 1.125 hole 9 deep in the lower end | 22.2 (0.0988) |
-| lag screws | 6 | lag 3/8 x 4 | 0 (0) |  | 3/8 x 4 hex lag screws with washers (used when the jack is fastened down) | 0.72 (0.00320) |
+| base plate | 1 | flat bar 3/8 x 6 | 6 (152) | 4 x 7/16 holes, 0.75 in (19 mm) from each edge | 6 x 6 x 0.375 plate | 3.83 (1.74) |
+| jack screw | 1 | 1"-8 UNC rod | 12 (305) |  | 1"-8 UNC rod, welded to the base plate | 2.36 (1.07) |
+| jacking nut | 1 | coupling nut 1"-8 UNC | 0 (0) |  | 1"-8 UNC coupling nut, 2.75 long, carries the socket | 0.9 (0.408) |
+| socket plate | 1 | flat bar 3/8 x 4 | 4.5 (114) | 1 x 1.125 hole | 3/8 plate under the socket, clearance hole | 2.15 (0.975) |
+| post socket | 4 | flat bar 1/4 x 4 | 6 (152) |  | socket box: four 1/4 x 4 flats, 6 long, welded square around the post | 6.81 (3.09) |
+| top cap plate | 1 | flat bar 3/8 x 4 | 8 (203) | 2 x 7/16 holes on the long centre line, 3/4 in (19 mm) from each end | 4 x 8 x 3/8 plate on top of the post, long side along the beam | 3.4 (1.54) |
+| top cap straps | 4 | flat bar 1/4 x 4 | 4 (102) | 1 x 5/16 hole each (screw into the post) | four 1/4 x 4 flats, 4 long, welded square under the cap plate around the post | 4.54 (2.06) |
+| post | 1 | 4x4 treated Southern Pine | 89.2 (2,266) |  | 3.5 x 3.5 post, 1.125 hole 9 deep in the lower end | 22.2 (10.1) |
+| lag screws | 6 | lag 3/8 x 4 | 0 (0) |  | 3/8 x 4 hex lag screws with washers (used when the jack is fastened down) | 0.72 (0.327) |
 
 ### Weld schedule
 

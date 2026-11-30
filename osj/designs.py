@@ -174,6 +174,21 @@ def pad_hole_d(j: Jack):
     return math.ceil((j.af / math.cos(math.radians(30)) + 0.25) * 4) / 4
 
 
+COLLAR_H = 0.25          # in, slice of pipe under a loose head plate
+COLLAR_TACK = (0.125, 0.5, 3)   # leg, length (in), number: tack welds holding the collar to the plate
+
+
+def head_collar(j: Jack):
+    """Pipe a loose head plate's centring collar is sliced from: the smallest Sch 40 whose bore clears the wrench
+    nut's corners by 1/16 in on the diameter. X1 (1-1/2 in nut): 2 in; X2 (2-3/8 in nut): 3 in."""
+    need = (j.head_af or j.af) / math.cos(math.radians(30)) + 0.0625
+    for nps in ("1-1/2", "2", "2-1/2", "3", "3-1/2", "4"):
+        p = Pipe(nps)
+        if p.ID >= need:
+            return p
+    raise ValueError("no pipe clears the wrench nut")
+
+
 def ground_hole_d(j: Jack):
     """Hole in the ground under the pad of a recess build: the outside diameter of the Sch 40 pipe its coring cup is
     cut from (docs/coring_press.md): the smallest that clears the nut's corners by 1/8 in."""
@@ -300,6 +315,11 @@ def evaluate(j: Jack, site: Site = None):
             sig1 = 3 * arm**2 / (d_ * hw_ * ht_**2)  # psi per lb
             add("head plate: first yield in bending", 36e3 / (scf * sig1), 1.00,
                 f"{how}, the factor the solid models show (results/tables/fea_head_plate.csv); t = {ht_:g} in, overhang {arm:.2f} in")
+        if j.recess:                                 # the collar's tacks hold the plate centred against a side push of P tan 2 deg
+            leg, Lt, n = COLLAR_TACK
+            cap = 0.3 * 70e3 * 0.707 * leg * Lt * (n - 1) / 2.0          # E70 fillet, ASD 0.3 Fexx; one tack of three taken as lost
+            add("head collar: tack welds", cap / math.tan(math.radians(2.0)), 1.00,
+                f"{n} tacks {leg:g} in x {Lt:g} in, E70, two carrying; side push P tan 2 deg; collar sliced from {head_collar(j).label} pipe")
     return rows
 
 
@@ -537,14 +557,15 @@ VARIANTS += [
          ext=0.875 + 3.5, base=(4, .375), top=("swivel", 4, .5), head_len=6.0, weld=(0.1875, "E7018"),
          assumed=["1 in-8 plain-finish coupling nut 2-3/4 long, 1-3/8 across flats", "low-carbon plain all-thread at 36 ksi yield",
                   "a 2 in hole about 5 in deep can be made in the ground under the pad",
-                  "the loose head plate is 1/2 in thick so that it stays below yield when a beam out of square puts it on one edge of the wrench nut; "
-                  "a 1/4 in slice of 2 in pipe welded under it, round the nut, keeps it centred"],
+                  "the loose head plate is solid (no hole for the screw end) and 1/2 in thick, so that it stays below yield when a beam out of square puts it on one edge of the wrench nut; "
+                  "a 1/4 in slice of 2 in Sch 40 pipe tack-welded under it, round the wrench nut, keeps it centred"],
          notes="the nut hangs below the base plate, so only the base plate, the wrench nut and the head plate stand above the pad"),
     Jack("X2", 'Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head',
          "this study", screw=ACME_1_1_2, screw_mat="ACME-LC", recess=True, role="low", nut_heavy=True, nut_len=3.0, wrench_h=1.5, head_af=2.375,
          ext=1.5 + 3.5, base=(6, .5), top=("swivel", 4, .75), head_len=8.0, weld=(0.25, "E7018"),
          assumed=["Acme hex nuts 2-3/8 across flats and 1-1/2 long, as the maker lists them", "mild-steel screw strength (36 ksi)",
-                  "a 3 in hole about 5 in deep can be made in the ground under the pad"],
+                  "a 2-7/8 in hole about 5 in deep can be made in the ground under the pad",
+                  "the loose head plate is solid and 3/4 in thick; a 1/4 in slice of 3 in Sch 40 pipe tack-welded under it, round the wrench nut, keeps it centred"],
          notes="same layout as X1 with the S1 screw: twice the lift per turn and half as much again turning capacity"),
     Jack("J1", 'Joist jack, sized to the joist: 1-1/4" pipe, 3/4"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side',
          "this study", body=Pipe("1-1/4"), body_len=12, base=(4, .25), cap=(3, .25), screw=UNC_3_4, screw_mat="LCROD",
