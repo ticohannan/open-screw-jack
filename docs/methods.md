@@ -242,14 +242,16 @@ the published tables are made on Linux with 2.21) and compared table by table wi
   meshes this moves a stress read next to a corner by up to 3 % (`fea_recess_base_keepout.csv`, `fea_cap_plate.csv`)
   and a plastic curve by about 2 %. The finer rows agree. Expect the same when you rerun: compare with the spread
   over meshes shown in `docs/solid_cases.md`, not with the last digit.
-- One of the 24 rows of `tall_pipe_extension.csv` (24 in (610 mm), one-piece pipe) differs by 10 %. That sweep counts an
-  OpenSees step that fails to converge as tipping, and the step at which that happens is not the same on both
-  machines. The Linux value is the published one; it is the one consistent with the 36 in (914 mm) row.
+- One of the 24 rows of `tall_pipe_extension.csv` (24 in (610 mm), one-piece pipe) differed by 10 %: that sweep
+  counted an OpenSees step that fails to converge as tipping, and the step at which that happens is not the same on
+  both machines. Since 2026-11-30 a load where the solver stops takes the closed-form estimate instead, and the table
+  has a column counting such loads (three rows have one).
 - The rocking curves (`rocking_curve_*`) differ after the tipping point, where the side force is near zero and the
   runs stop at different increments. The tip offsets agree.
 
 ## Changelog
 
+- 2026-11-30: tall-pipe sweep no longer counts a solver stop as tipping (three rows changed, the largest from 18,860 to 14,980 lb (66.6 kN) tip load at 24 in (610 mm)); case f13 (TS pin joint).
 - 2026-11-30: X1 and X2 head plates made solid, centred by a tack-welded pipe-slice collar, screw end flush with the wrench nut; channel head of J1 added to case f12; section 7 added.
 - 2026-11-29: head-plate bending check added to the design checks; X1's loose head plate changed from 3/8 to 1/2 in (12.7 mm) with a centring collar; pads, packers and cribs defined in `osj/kit.py`; pad hole and ground hole sizes unified; this page reorganised (results moved to `docs/solid_cases.md`).
 - 2026-11-29: cases f12 (head plates) and the f11 yield map; f11 wood columns scaled for their gaps (earlier runs had them about 15 % weak).
