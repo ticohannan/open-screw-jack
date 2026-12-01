@@ -14,7 +14,7 @@ Warnings:
 """
 import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DOCS = sorted((ROOT / "docs").glob("*.md")) + sorted((ROOT / "docs/portfolio").glob("*.md")) + [ROOT / "README.md"]
+DOCS = sorted((ROOT / "docs").glob("*.md")) + sorted((ROOT / "docs/portfolio").glob("*.md")) + sorted((ROOT / "docs/tools").glob("*.md")) + [ROOT / "README.md"]
 DUAL = {"docs/site_kit.md", "docs/coring_press.md"}                 # pages already converted; add a page here when it is done
 DEFINED = {"docs/site_kit.md": r"\b(pad A|pad B|packer|crib)\b", "docs/coring_press.md": r"\bcoring (press|cup)\b"}
 IMP = re.compile(r"\d\s?(in|ft|lb|psf|psi|kip|ft-lb|in-lb)\b(?!-)")
@@ -50,6 +50,11 @@ for s in sorted((ROOT / "analysis").glob("[0-9][0-9]_*.py")):
         errors.append(f"E3 README.md: analysis/{s.name} is not in the Reproduce list")
     if not (ROOT / "notebooks" / (s.stem + ".ipynb")).exists():
         warns.append(f"W1 notebooks/{s.stem}.ipynb is missing")
+for s in sorted((ROOT / "analysis/tools").glob("T[0-9][0-9]_*.py")):
+    if f"analysis/tools/{s.name}" not in readme:
+        errors.append(f"E3 README.md: analysis/tools/{s.name} is not in the Reproduce list")
+    if not (ROOT / "notebooks/tools" / (s.stem + ".ipynb")).exists():
+        warns.append(f"W1 notebooks/tools/{s.stem}.ipynb is missing")
 n_add = len(re.findall(r"^## Addendum", (ROOT / "docs/methods.md").read_text(), flags=re.M))
 if n_add:
     warns.append(f"W2 docs/methods.md: {n_add} dated addenda")

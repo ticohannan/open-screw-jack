@@ -1,0 +1,4 @@
+offset_in,brace_tension_lb,worst_lag_lb,Z_along_grain_lb,Z_across_grain_lb,ok_along,ok_across,group_along_lb
+0.0,1464.0,244,288,192,True,False,1730
+0.5,1464.0,264,288,192,True,False,1599
+1.0,1464.0,294,288,192,False,False,1436

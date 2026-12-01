@@ -148,3 +148,16 @@ Used by `osj/kit.py`, `docs/site_kit.md` and `docs/coring_press.md`. "excerpt" =
 | ZORO-NIP | Zoro, Legend Valve 3 in x close black nipple, Schedule 40, mfr 355-200E, Zoro G1797689. https://zoro.com/legend-valve-3-x-close-black-nipple-355-200e/i/G1797689 ; a 3 in x 6 in Sch 40 black nipple is $20.59 (Zoro G2606371). | $9.49 each; free shipping on orders over $50. Cut into 1/4 in slices for the X2 head-plate collar. | excerpt |
 
 The crib rules (capacity per crossing, 4 in overhang, height no more than three times the width) are [CRIB] in section 3. The end-bearing factor 9 and adhesion factor 0.5 used for the coring press push are textbook pile factors for clay, recalled and not re-read.
+
+## 11. Added for the shoring and repair tools (read 2026-12-01)
+
+| Tag | Source | What was taken | Status |
+|---|---|---|---|
+| NDS-12 | AWC National Design Specification 2018, chapter 12, dowel-type fasteners. https://awc.org/wp-content/uploads/2021/10/AWC_NDS2018-withCommentary_20210928_AWCWebsite_Chapter12.pdf | Yield-limit equations (modes Im, Is, II, IIIm, IIIs, IV), reduction term 2.2 for dowels up to 0.17 in, dowel bearing strength 16,600 G^1.84 psi under 1/4 in, nail bending yield 100 / 90 / 80 ksi by diameter. Used in `osj/tools/fasteners.py`. | recalled; the chapter's table of contents was read, the equations were not. The function reproduces the four published values of AWC-DA2 within 1 % |
+| NDS-L4 | NDS Appendix L, Table L4, common wire nails: 8d 0.131 x 2-1/2 in, 10d 0.148 x 3 in, 16d 0.162 x 3-1/2 in. Same sizes in USDA Wood Handbook chapter 8, Table 8-2 (https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_08_fpl_gtr282.pdf). | Nail sizes in `osj/tools/fasteners.py`. | excerpt (Wood Handbook table) |
+| AWC-DA2 | American Wood Council, Design Aid 2, toe-nail connections. https://awc.org/publications/da-2-toenail-connections | Toe-nail factor 0.83 on Z; tabulated toe-nailed Z for specific gravity 0.55: 128, 107, 88 and 65 lb for 0.162 x 5, 0.148 x 3, 0.131 x 2-1/2 and 0.113 x 2 in nails. Used as the check of `fasteners.dowel_Z` on `docs/tools/fasteners.md`. | excerpt |
+| NDS-SLIP | NDS 11.3.6, load/slip modulus of a dowel-type fastener: 180,000 D^1.5 lb/in wood to wood, 270,000 D^1.5 lb/in with a steel side plate. | Slip of a nail at its lateral value; spring of a stud's nails in the ledger model. | recalled |
+| DHS-BIPS08 | U.S. Department of Homeland Security, Field Guide for Building Stabilization and Shoring Techniques (BIPS 08). https://www.wbdg.org/FFC/DHS/bips_08.pdf | Raker top cleat 30 in with 20 16d nails at 60 degrees (14 at 45 degrees); 16d nail working value 225 lb including a 60 % emergency increase. | excerpt |
+| WH-FRIC | USDA Wood Handbook, chapter 3, friction of wood on wood: about 0.3 to 0.5 dry and smooth, higher at intermediate moisture, lower when wet and planed. | The range 0.2 to 0.5 on the wedge table of `docs/tools/sliding.md`. | recalled |
+| FRIC-SOIL | Friction of a timber sole on soil or on a wood pad, 0.3 to 0.6. | The range on the post-foot table of `docs/tools/sliding.md`. | assumed; no source read |
+| FRIC-MAS | Friction of wood on brick or concrete masonry, 0.4 to 0.6. | The range on the beam-on-pier table of `docs/tools/sliding.md`. | assumed; no source read |

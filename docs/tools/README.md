@@ -1,0 +1,8 @@
+# Shoring and repair tools
+
+Checks for the tools that go with the jacks when a pier-and-beam house is repaired: cribs, timber shores, rakers, ledgers, wedges and their fasteners. Calculated, not tested. Code in `osj/tools/`, scripts in `analysis/tools/`, tables in `results/tools/`. Solid-model cases for these tools (rocker head, toe plate, wood crushing) are on [`docs/solid_cases.md`](../solid_cases.md).
+
+| page | what it covers |
+|---|---|
+| [`fasteners.md`](fasteners.md) | Nails and lags of the shoring tools |
+| [`sliding.md`](sliding.md) | What holds by friction: wedges, post feet, a beam on its pier |

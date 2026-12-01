@@ -1,0 +1,7 @@
+case,on_pier_lb,friction,force_to_slide_lb
+full load on the pier,3040,0.4,1216
+full load on the pier,3040,0.5,1520
+full load on the pier,3040,0.6,1824
+20 % of the load left on the pier,608,0.4,243
+20 % of the load left on the pier,608,0.5,304
+20 % of the load left on the pier,608,0.6,365

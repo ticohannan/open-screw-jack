@@ -1,0 +1,9 @@
+wedge,friction,needed,needed_with_side_load,margin,margin_with_side_load,margin_vibration,holds,holds_vibration
+1:6,0.2,0.167,0.187,1.2,1.07,0.53,True,False
+1:6,0.3,0.167,0.187,1.8,1.6,0.8,True,False
+1:6,0.4,0.167,0.187,2.4,2.14,1.07,True,True
+1:6,0.5,0.167,0.187,3.0,2.67,1.33,True,True
+1:8,0.2,0.125,0.145,1.6,1.38,0.69,True,False
+1:8,0.3,0.125,0.145,2.4,2.06,1.03,True,True
+1:8,0.4,0.125,0.145,3.2,2.75,1.38,True,True
+1:8,0.5,0.125,0.145,4.0,3.44,1.72,True,True

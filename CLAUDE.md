@@ -4,6 +4,7 @@
 - Run: the numbered scripts in `analysis/` in the order listed under "Reproduce" in `README.md` (later ones read earlier results). One solid FEA case: `python analysis/03_solid_fea.py f6`.
 - Checks: `analysis/01_hand_checks.py` and `analysis/04_cross_checks.py`; rerun them after changing `osj/`. Pages: `python tools/doc_check.py --strict`.
 - Layout: `osj/` package, `analysis/` scripts, `results/` outputs, `docs/` write-ups, `handoff/solidworks/` specs for the SolidWorks kit, `cad/`.
+- Shoring and repair tools (cribs, shores, rakers, ledgers, wedges, their fasteners) live in `osj/tools/`, `analysis/tools/` (scripts `T01`...), `docs/tools/`, `results/tools/`, `notebooks/tools/`. They import `osj`; nothing in `osj` imports them. Shared pieces stay in `osj/kit.py`. Solid cases for them are cases of `analysis/03_solid_fea.py`. The documentation rules below apply to them unchanged.
 - Licenses (`LICENSING.md`): everything is BSD-3-Clause except `solidworks/` (CC BY-NC 4.0). Files SolidWorks saved, exported, rendered or computed, and tables holding its numbers, go only under `solidworks/`; never copy them into `cad/`, `results/` or `docs/`. Comparisons with SolidWorks are worded as results for the jack (`solidworks/README.md`); no run times, program rankings or tolerance tables grading SolidWorks. Run `python tools/origin_check.py --strict` before committing.
 - `handoff/solidworks/` and the SolidWorks + Claude kit wording are allowed here by `repo-policy/policy.yml`.
 

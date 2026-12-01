@@ -1,0 +1,4 @@
+nail,D_in,L_in,side_in,Z_lb,mode,Z_wet_lb,Z_toenail_lb,slip_modulus_lb_in
+16d common,0.162,3.5,1.5,153.6,IV,107.5,127.5,11737
+10d common,0.148,3.0,1.5,128.2,IV,89.7,106.4,10249
+8d common,0.131,2.5,1.5,105.9,IV,74.1,87.9,8535

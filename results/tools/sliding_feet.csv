@@ -1,0 +1,5 @@
+angle_deg,lift_lb,along_post_lb,push_lb,friction_needed,holds_at_0.3,holds_at_0.4,holds_at_0.5,holds_at_0.6
+60,1040.0,1201,600,0.58,False,False,False,True
+70,1040.0,1107,379,0.36,False,True,True,True
+75,1040.0,1077,279,0.27,True,True,True,True
+80,1040.0,1056,183,0.18,True,True,True,True
