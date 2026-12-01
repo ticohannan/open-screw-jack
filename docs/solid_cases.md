@@ -92,6 +92,31 @@ TS is rated by its inner pipe as a column (2,322 lb (10.3 kN)), far below the pi
 
 Where the solid model tips, it tips later than the formula. The free-standing ratings use the formula.
 
+## Loose plates of the shoring tools (case f14)
+
+| plate | first yield, finest mesh | over the meshes run, lb | plate elements through the thickness | strip formula |
+|---|---|---|---|---|
+| rocker top plate on a 1 in (25.4 mm) bar, 4 x 6 x 1/2 in | 12,490 lb (55.6 kN) | 12,490 | 3.0 | 10,020 lb (44.6 kN) |
+| rocker top plate on a 1 in (25.4 mm) bar, 4 x 6 x 5/8 in | 19,400 lb (86.3 kN) | 19,400 | 3.0 | 15,650 lb (69.6 kN) |
+| rocker top plate on a 1 in (25.4 mm) bar, 4 x 8 x 3/4 in | 16,170 lb (71.9 kN) | 16,170 | 3.0 | 15,330 lb (68.2 kN) |
+| toe plate, load 1-1/2 in (38 mm) from the heel, 1 x 3 in | 10,300 lb (45.8 kN) | 10,010 / 10,300 | 3.0 / 5.0 | 12,000 lb (53.4 kN) |
+| toe plate, load 1-1/2 in (38 mm) from the heel, 3/4 x 4 in | 7,860 lb (35.0 kN) | 9,690 / 7,860 | 3.0 / 5.0 | 9,000 lb (40.0 kN) |
+
+These plates are not part of a jack; they are checked ahead of the shoring tools they belong to. The toe plate's largest stress is at the edge of the heel and still moves with the mesh.
+
+## Wood crushing across the grain (case f15)
+
+| case | lumber | hand allowable (area x Fc_perp) | load where the squeeze curve bends | bend / hand allowable | 3-times load (margin only) | steel plate first yields | largest load run | mesh |
+|---|---|---|---|---|---|---|---|---|
+| two 4x4s crossed | dry | 6,921 lb (30.8 kN) | 12,140 lb (54.0 kN) | 1.75 | 12,470 lb (55.5 kN) |  | 13,840 lb (61.6 kN) | 0.5 in (12.7 mm) |
+| two 4x4s crossed | wet | 4,637 lb (20.6 kN) | 8,130 lb (36.2 kN) | 1.75 | 8,300 lb (36.9 kN) |  | 9,270 lb (41.2 kN) | 0.5 in (12.7 mm) |
+| 4x4 post on a 4x6 header | wet | 5,134 lb (22.8 kN) | 10,520 lb (46.8 kN) | 2.05 | not reached |  | 12,840 lb (57.1 kN) | 0.5 in (12.7 mm) |
+| 4x4 post on a 4x6 header, 3-1/2 x 7-1/2 x 3/8 in (89 x 191 x 9.5 mm) plate | wet | 9,937 lb (44.2 kN) | 18,630 lb (82.9 kN) | 1.88 | 20,340 lb (90.5 kN) | 18,320 lb (81.5 kN) | 24,840 lb (110.5 kN) | 0.5 in (12.7 mm) |
+| C1 base on a layer of 4x4s | wet | 6,057 lb (26.9 kN) | not reached |  | not reached |  | 15,140 lb (67.3 kN) | 0.5 in (12.7 mm) |
+| C1 base on a layer of 4x4s, 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate | wet | 13,628 lb (60.6 kN) | not reached |  | not reached | not reached | 34,070 lb (151.6 kN) | 0.5 in (12.7 mm) |
+
+The hand allowable is the design value; the wood's mean crushing stress is 1.67 times it, so a bend near that multiple is what the hand check expects. The wood is taken isotropic at its across-grain values and the layer under the jack is one slab (`docs/methods.md`, section 5), so the jack-on-a-crib rows are on the high side (cribs: [`docs/site_kit.md`](site_kit.md)). These are first runs at a coarse mesh.
+
 ## Benchmarks for the plastic set-up (cases f8, f9)
 
 - Plastic hinge of the 36 in pipe: 3,629.7 N in the solid model against 3,628.8 N from beam theory.

@@ -6,7 +6,9 @@
 
 For every CSV in results/tables/ of both trees, rows are matched on the text columns and on the columns that name a
 mesh, a load or a height; every other numeric column is compared. A row of the published table with no partner in the
-fresh run (a finer mesh that the default run does not make) is counted, not compared."""
+fresh run (a finer mesh that the default run does not make) is counted, not compared; a table in which no row finds
+its partner is reported as "no rows matched" and counted with the differing ones. Columns that describe the run and
+not the result (SKIP: node counts, counts of loads the solver did not finish) are not compared."""
 import sys, re, pathlib
 import pandas as pd
 import numpy as np
@@ -15,6 +17,7 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 ref, new = (pathlib.Path(a) / "results" / "tables" for a in args[:2])
 tol = float(sys.argv[sys.argv.index("--tol") + 1]) if "--tol" in sys.argv else 0.02
 out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else None
+SKIP = re.compile(r"(^nodes$|^elements$|^loads_without_answer$|^contact_faces$|^finished$|seconds|_s$)")
 KEY = re.compile(r"(mesh|_h_in$|factor|^load_lb$|height|^plate_h|^variant$|^design$|^case$|^key$)")
 L = ["# Fresh run against the published tables", "", f"Tolerance {tol:.0%} on each compared number.", "",
      "| table | rows published | rows fresh | rows matched | numbers off | worst column | worst difference |", "|---|---|---|---|---|---|---|"]
@@ -30,7 +33,7 @@ for f in sorted(ref.glob("*.csv")):
     if list(a.columns) != list(b.columns):
         L.append(f"| {f.name} | {len(a)} | {len(b)} | columns differ | | | |"); bad += 1; continue
     keys = [c for c in a.columns if a[c].dtype == object or KEY.search(c)]
-    vals = [c for c in a.columns if c not in keys and pd.api.types.is_numeric_dtype(a[c])]
+    vals = [c for c in a.columns if c not in keys and pd.api.types.is_numeric_dtype(a[c]) and not SKIP.search(c)]
     if keys:
         a2, b2 = a.drop_duplicates(keys), b.drop_duplicates(keys)
         for c in keys:
@@ -47,9 +50,11 @@ for f in sorted(ref.glob("*.csv")):
         off += int((d > tol).sum())
         if len(d) and d.max() > worst:
             worst, wc = float(d.max()), c
+    if keys and len(a) and len(b) and not len(m):
+        L.append(f"| {f.name} | {len(a)} | {len(b)} | 0 | no rows matched | | |"); bad += 1; continue
     bad += off > 0
     L.append(f"| {f.name} | {len(a)} | {len(b)} | {len(m)} | {off} | {wc if off else ''} | {'' if not off else ('new or missing value' if np.isinf(worst) else f'{worst:.1%}')} |")
-L += ["", f"{bad} tables with differences beyond the tolerance, missing, or with different columns.", ""]
+L += ["", f"{bad} tables with differences beyond the tolerance, missing, with different columns, or with no rows matched.", ""]
 text = "\n".join(L)
 print(text)
 if out:

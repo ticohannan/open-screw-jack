@@ -69,7 +69,7 @@ wb, ts = rd("fea_whole_jack_buckling.csv"), rd("fea_ts_buckling.csv")
 L += ["## Whole-jack elastic buckling, every joint bonded (cases f5, f5t)", "", "| design | height | solid model | stepped beam | ratio |", "|---|---|---|---|---|"]
 for _, r in wb.iterrows():
     L.append(f"| {r.variant} | {r.height_in:g} in ({r.height_in * MM:.0f} mm) | {lb(r.solid_fe_pcr_kip * 1000)} | {lb(r.beam_fe_pcr_kip * 1000)} | {r.ratio:.2f} |")
-for _, r in ts.iterrows():
+for _, r in (ts.sort_values("mesh_h_in").drop_duplicates(["variant", "height_in"]) if len(ts) else ts).iterrows():
     L.append(f"| {r.variant} | {r.height_in:g} in ({r.height_in * MM:.0f} mm) | {lb(r.solid_fe_pcr_lb)} | {lb(r.beam_fe_pcr_lb)} | {r.solid_fe_pcr_lb / r.beam_fe_pcr_lb:.2f} |")
 L += ["", "Elastic buckling of a bonded model is an upper bound; the ratings use the column formulas of Layer 1.", ""]
 
@@ -94,6 +94,30 @@ if len(rk):
         L.append(f"| {r.variant} | {lb(r.load_lb)} | {r.wood} | {names.get(r.run, r.run)} | {tip} | {r.formula_tip_offset_in:.2f} in ({r.formula_tip_offset_in * MM:.0f} mm), {r.formula_tip_lean_deg:.1f} deg | "
                  f"{'' if pd.notna(r.fe_tip_offset_in) else (f'{r.fe_last_offset_in:.2f} in' if r.steps_read else 'no sideways step converged')} |")
     L += ["", "Where the solid model tips, it tips later than the formula. The free-standing ratings use the formula.", ""]
+
+# ---- shoring-tool plates (f14)
+tpl = rd("fea_tool_plates.csv")
+if len(tpl):
+    L += ["## Loose plates of the shoring tools (case f14)", "",
+          "| plate | first yield, finest mesh | over the meshes run, lb | plate elements through the thickness | strip formula |", "|---|---|---|---|---|"]
+    nm = {"rocker": "rocker top plate on a 1 in (25.4 mm) bar", "toe": "toe plate, load 1-1/2 in (38 mm) from the heel"}
+    for (c, pl_), g in tpl.groupby(["case", "plate"], sort=False):
+        g = g.sort_values("plate_h_in", ascending=False); tt = eval(pl_.split("x")[-1 if c == "rocker" else 0])
+        L.append(f"| {nm[c]}, {pl_.replace('x', ' x ')} in | {lb(g.first_yield_lb.iloc[-1])} | {series(g.first_yield_lb)} | {series(tt / g.plate_h_in, lambda x: f'{x:.1f}')} | {lb(g.strip_first_yield_lb.iloc[-1])} |")
+    L += ["", "These plates are not part of a jack; they are checked ahead of the shoring tools they belong to. The toe plate's largest stress is at the edge of the heel and still moves with the mesh.", ""]
+
+# ---- wood crushing (f15)
+wb_ = rd("fea_wood_bearing.csv")
+if len(wb_):
+    L += ["## Wood crushing across the grain (case f15)", "",
+          "| case | lumber | hand allowable (area x Fc_perp) | load where the squeeze curve bends | bend / hand allowable | 3-times load (margin only) | steel plate first yields | largest load run | mesh |", "|---|---|---|---|---|---|---|---|---|"]
+    opt = lambda v: lb(v) if pd.notna(v) else "not reached"
+    for k, g in wb_.groupby("key", sort=False):
+        r = g.sort_values("mesh_h_in").iloc[0]
+        L.append(f"| {r.case.replace('3-1/2 x 7-1/2 x 3/8 plate', '3-1/2 x 7-1/2 x 3/8 in (89 x 191 x 9.5 mm) plate').replace('6 x 6 x 3/8 plate', '6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate')} | {r.lumber} | {lb(r.hand_allow_lb)} | {opt(r.get('bend_lb'))} | {r.bend_over_hand if pd.notna(r.get('bend_over_hand')) else ''} | {opt(r.get('limit3_lb'))} | "
+                 f"{(opt(r.get('plate_first_yield_lb')) if 'plate' in k else '')} | {lb(r.max_load_run_lb)} | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) |")
+    L += ["", f"The hand allowable is the design value; the wood's mean crushing stress is {__import__('osj.data', fromlist=['x']).FC_PERP_MEAN_FACTOR:g} times it, so a bend near that multiple is what the hand check expects. "
+          "The wood is taken isotropic at its across-grain values and the layer under the jack is one slab (`docs/methods.md`, section 5), so the jack-on-a-crib rows are on the high side (cribs: [`docs/site_kit.md`](site_kit.md)). These are first runs at a coarse mesh.", ""]
 
 # ---- benchmarks
 ph, pb = rd("fea_pipe_hinge.csv"), rd("fea_plate_benchmark.csv")
