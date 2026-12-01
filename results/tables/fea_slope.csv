@@ -1,4 +1,6 @@
 variant,load_lb,mesh_h_in,wood,nodes,finished,slope_run_deg,screw_psi_level,screw_psi_0p25deg,screw_psi_0p5deg,screw_psi_1deg,slope_at_36ksi_deg,moment_at_36ksi_inlb
+C1,3040.0,0.15,columns,84188,True,1.0,10441,32925,52619.0,82080.0,0.286,2163
 C1,3040.0,0.2,columns,57578,True,1.0,10781,31761,51475.0,80712.0,0.3,2268
 C1,3040.0,0.5,columns,46243,True,0.4,12407,33361,,,0.282,2157
+C1,6080.0,0.15,columns,84188,True,1.0,20861,43090,65763.0,104929.0,0.173,1350
 C1,6080.0,0.2,columns,57578,True,1.0,21534,40676,63467.0,102714.0,0.2,1559
