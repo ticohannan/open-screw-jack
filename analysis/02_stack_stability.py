@@ -261,11 +261,11 @@ for H_in in (24, 36, 48, 60, 72, 96):
         for P in LOADS:
             o, s_ = run(j, site0, P, items=L)
             hand = max(dz.sway_tip_angle(j, site0, P)[0] - kink_deg, 0.0)      # closed form, the kink counted as lean
-            # the model's answer; where the solver stops, the closed form (a stop used to count as tipping, and where
-            # it stops differs between machines). OSJ_TALL_LOWER=1 takes the lower of the two at every load, as the
-            # short-jack sweeps do.
-            lower = os.environ.get("OSJ_TALL_LOWER") == "1"
-            sub.append(dict(P_lb=P, model=s_["tip_deg"], tip_deg=float(np.fmin(s_["tip_deg"], hand)) if lower or np.isnan(s_["tip_deg"]) else s_["tip_deg"]))
+            # the lower of model and closed form, as in the short-jack sweeps; the closed form alone where the solver
+            # stops (a stop used to count as tipping, and where it stops differs between machines).
+            # OSJ_TALL_MODEL_ONLY=1 gives the model's answer alone, as published before 2026-11-30.
+            only = os.environ.get("OSJ_TALL_MODEL_ONLY") == "1" and not np.isnan(s_["tip_deg"])
+            sub.append(dict(P_lb=P, model=s_["tip_deg"], tip_deg=s_["tip_deg"] if only else float(np.fmin(s_["tip_deg"], hand))))
         sub = pd.DataFrame(sub); nstop = int(sub.model.isna().sum())
         sub["tip_deg"] = envelope(sub.tip_deg.values)
         ext.append(dict(height_in=H_in, joint=lab, loads_without_answer=nstop, tip_load_at_1deg_lb=int(round(p_at_lean(sub, 1.0), -1)),
