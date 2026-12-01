@@ -1,7 +1,9 @@
 key,case,lumber,mesh_h_in,nodes,finished,fc_perp_psi,hand_allow_lb,squeeze_per_kip_in,bend_lb,bend_over_hand,limit3_lb,max_load_run_lb,plate_first_yield_lb,plate_psi_at_hand_allow
 cross_dry,two 4x4s crossed,dry,0.5,4858,False,565,6921,0.0034399693696947,12140.0,1.75,12470.0,13840,,
+cross_wet,two 4x4s crossed,wet,0.175,65869,False,379,4637,0.003835342916984519,8120.0,1.75,8270.0,9270,,
+cross_wet,two 4x4s crossed,wet,0.25,23687,False,379,4637,0.0038318882739993,8120.0,1.75,8280.0,9270,,
 cross_wet,two 4x4s crossed,wet,0.5,4858,False,379,4637,0.0038221885335827,8130.0,1.75,8300.0,9270,,
 post_bare,4x4 post on a 4x6 header,wet,0.5,6141,True,379,5134,0.0022696237827217,10520.0,2.05,,12840,,
 post_plate,"4x4 post on a 4x6 header, 3-1/2 x 7-1/2 x 3/8 plate",wet,0.5,17664,True,379,9937,0.0018277051657012,18630.0,1.88,20340.0,24840,18320.0,14985.0
 seat_bare,C1 base on a layer of 4x4s,wet,0.5,18417,True,379,6057,0.0010480861180821,,,,15140,,
-seat_plate,"C1 base on a layer of 4x4s, 6 x 6 x 3/8 plate",wet,0.5,25764,True,379,13628,0.0006227244309426319,,,,34070,,8285.0
+seat_plate,"C1 base on a layer of 4x4s, 6 x 6 x 3/8 plate",wet,0.5,25764,True,379,13628,0.0006227244309426,,,,34070,,8285.0
