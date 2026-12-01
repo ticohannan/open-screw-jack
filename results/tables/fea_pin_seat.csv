@@ -1,0 +1,5 @@
+pipe_id_in,mesh_h_in,nodes,finished,relative_radius_in,first_yield_lb,contact_psi_at_first_yield,hertz_first_yield_lb,hertz_contact_psi,max_load_run_lb
+1.049,0.02,28845,True,10.7,24460,49200,26700,60100,40050
+1.049,0.03,13503,True,10.7,24890,49600,26700,60100,40050
+1.082,0.02,28662,True,6.6,19430,53200,16460,60100,24680
+1.082,0.03,13418,True,6.6,18950,51900,16460,60100,24680

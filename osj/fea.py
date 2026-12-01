@@ -174,6 +174,22 @@ class Solid:
         self.dup = dup
         return master, slave
 
+    def faces(self, surf_tags):
+        """(element id, ccx face number) of the element faces lying on the given surfaces: a contact surface on
+        a body that is not bonded to its partner (no split needed)."""
+        FACES = ((0, 1, 2), (0, 3, 1), (1, 3, 2), (2, 3, 0))
+        tris = set()
+        for t in surf_tags:
+            et, _, en = gmsh.model.mesh.getElements(2, t)
+            for ty, n in zip(et, en):
+                if ty == 9:
+                    tris.update(frozenset(int(v) for v in row[:3]) for row in np.asarray(n, dtype=np.int64).reshape(-1, 6))
+        out = []
+        for mat, (ids, conn) in self.elems.items():
+            for f, loc in enumerate(FACES):
+                out += [(int(e), f + 1) for e, row in zip(ids, conn[:, loc]) if frozenset(int(v) for v in row) in tris]
+        return out
+
     @staticmethod
     def contact_cards(master, slave, k=1.0e8, mu=0.0, name="C1", stick=None):
         """Deck text for a surface-to-surface contact pair with linear pressure-overclosure (k in psi per in)."""
@@ -263,11 +279,14 @@ class Solid:
 
     # ---- results ----
     def read_frd(self, job):
-        """Return list of result blocks: dict(name, step, data{node: values})."""
-        blocks, cur = [], None
+        """Return list of result blocks: dict(name, time, data{node: values}); time is the step time of the block."""
+        blocks, cur, tm = [], None, None
         for line in open(self.dir / f"{job}.frd", errors="ignore"):
-            if line.startswith(" -4"):
-                cur = dict(name=line.split()[1], data={}); blocks.append(cur)
+            if line.startswith("  100CL"):
+                try: tm = float(line[12:24])
+                except ValueError: tm = None
+            elif line.startswith(" -4"):
+                cur = dict(name=line.split()[1], data={}, time=tm); blocks.append(cur)
             elif line.startswith(" -1") and cur is not None:
                 n = int(line[3:13]); vals = [float(line[13 + 12 * k:25 + 12 * k]) for k in range((len(line.rstrip()) - 13) // 12)]
                 cur["data"][n] = vals

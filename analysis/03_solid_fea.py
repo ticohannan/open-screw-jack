@@ -861,6 +861,10 @@ if want("f13"):
 # tips later than the formula. Step 1 puts the load on
 # the platen; step 2 moves the platen sideways. The sideways force needed falls to zero where the stack tips. Large
 # displacements on. Designs from OSJ_F11_KEYS, loads from OSJ_F11_LB, mesh from OSJ_F11_H.
+# With OSJ_F11_SLOPE (degrees) step 2 instead tilts the beam along its length to that slope with the stack held
+# upright and the steel elastic, and the largest von Mises stress in the screw between the nut and the head (3 mm
+# clear of both) is read against the slope: the slope a welded head can follow before the screw first yields.
+# Writes results/tables/fea_slope.csv.
 # Writes results/tables/fea_rocking.csv.
 
 # %%
@@ -882,7 +886,8 @@ if want("f11"):
             run = os.environ.get("OSJ_F11_RUN", "")                   # label for a variant run (own folder, curve and table row)
             mu = float(os.environ.get("OSJ_F11_MU", "0.3")); inc = float(os.environ.get("OSJ_F11_INC", "0.015"))
             elastic = os.environ.get("OSJ_F11_MAT", "plastic") == "elastic"      # steel kept elastic: separates yielding from contact trouble
-            sfx = ("_col" if hc else "") + (f"_{run}" if run else "")
+            slope = float(os.environ.get("OSJ_F11_SLOPE", "0"))       # deg: step 2 tilts the beam along its length instead of pushing it sideways
+            sfx = ("_col" if hc else "") + (f"_{run}" if run else "") + ("_slope" if slope else "")
             tag = f"f11_rock_{key}_{int(P)}_{int(round(h * 1000))}" + sfx
             s = fea.Solid(tag, FEA / tag)
             z0 = 2.0; t = j.cap[1]; zc = z0 + t; zh = zc + j.h_screw; ht = j.top[2]; hl = j.head_len; hw = j.top[1]; bw = site.beam["w"]
@@ -917,14 +922,19 @@ if want("f11"):
                 s.contact_cards(m1, s1, k=1.0e7, mu=mu, name="C1", stick=2.0e5),
                 s.contact_cards(s2, m2, k=1.0e6 if hc else hb["ks"], mu=mu, name="C2", stick=1.0e5 if hc else hb["ks"]),      # slave: head top; master: platen
                 "*NSET, NSET=PLAT"] + [", ".join(str(v) for v in plat[i:i + 12]) for i in range(0, len(plat), 12)] + [
-                f"*NSET, NSET=NREF\n{R}", f"*RIGID BODY, NSET=PLAT, REF NODE={R}, ROT NODE={Q}",
+                f"*NSET, NSET=NREF\n{R}", f"*NSET, NSET=NROT\n{Q}", f"*RIGID BODY, NSET=PLAT, REF NODE={R}, ROT NODE={Q}",
                 f"*BOUNDARY\n{Q}, 1, 3\n{R}, 1, 2",
                 f"*ELEMENT, TYPE=SPRING1, ELSET=WKX\n{e0}, {wk[0]}\n{e0 + 1}, {wk[1]}", "*SPRING, ELSET=WKX\n1\n20.",
                 f"*ELEMENT, TYPE=SPRING1, ELSET=WKY\n{e0 + 2}, {wk[0]}\n{e0 + 3}, {wk[1]}", "*SPRING, ELSET=WKY\n2\n20."])
             dmax = max(3.0 * d_cf, 0.4)
             st1 = f"*STEP, NLGEOM, INC=100\n*STATIC\n0.25, 1., 1e-6, 0.5\n*CLOAD\n{R}, 3, {-P:.6g}\n*NODE PRINT, NSET=NREF\nU, RF\n*END STEP"
             st2 = f"*STEP, NLGEOM, INC=400\n*STATIC\n{min(0.005, inc):g}, 1., 1e-7, {inc:g}\n*BOUNDARY\n{R}, 1, 1, {dmax:.6g}\n*NODE PRINT, NSET=NREF\nU, RF\n*NODE FILE\nU\n*END STEP"
-            st_ = fea.STEEL_EL if elastic else fea.STEEL_PL
+            if slope:
+                sinc = os.environ.get("OSJ_F11_SLOPE_INC", "0.05")
+                st1 = st1.replace("*END STEP", "*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
+                st2 = (f"*STEP, NLGEOM, INC=400\n*STATIC\n{sinc}, 1., 1e-6, {sinc}\n*BOUNDARY\n{Q}, 1, 1, {math.radians(slope):.8g}\n"
+                       "*NODE PRINT, NSET=NROT\nRF\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
+            st_ = fea.STEEL_EL if (elastic or slope) else fea.STEEL_PL
             mats = [st_, st_.replace("NAME=STEEL", "NAME=NUT"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=PLAT")]
             if hc:      # stiffness ks over the layer's height and crushing pressure fu, both per unit of plan area (gaps counted)
                 mats.append(f"*MATERIAL, NAME=WOOD\n*ELASTIC\n{hb['ks'] * hc / fill:.6g}, 0.\n*PLASTIC\n{hb['fu'] / fill:.6g}, 0.\n{1.1 * hb['fu'] / fill:.6g}, 1.\n")
@@ -947,6 +957,28 @@ if want("f11"):
                                       **{f"{k} max plastic strain": round(float(np.nanmax(e[m])), 5) for k, m in reg.items()},
                                       **{f"{k} share of nodes yielded": round(float(np.nanmean(e[m] > 1e-5)), 3) for k, m in reg.items()}))
                 print(merge_rows("fea_rocking_yield_map.csv", pd.DataFrame(mrows), ["variant", "mesh_h_in", "load_lb"]).to_string(index=False))
+                continue
+            if slope:                                                 # screw between the nut and the head: stress against the beam's slope
+                KO = 3.0 / 25.4
+                x_, y_, z_ = s.xyz[:len(s.nid)].T
+                scr = (np.hypot(x_, y_) <= j.screw.d_minor / 2 + 1e-6) & (z_ > zc + j.nut_h + KO) & (z_ < zh - KO)
+                bl = [b for b in s.read_frd(job) if b["name"] == "STRESS"]
+                smax = lambda b: float(np.nanmax(s.mises(s.field(b, 6))[scr]))
+                b1 = [b for b in bl if b["time"] <= 1 + 1e-9]; b2 = [b for b in bl if b["time"] > 1 + 1e-9]      # frd times run on from step 1
+                v1 = smax(b1[-1]) if b1 else float("nan")
+                th_ = ([0.0] if b1 else []) + [(b["time"] - 1.0) * slope for b in b2]; vm = ([v1] if b1 else []) + [smax(b) for b in b2]
+                txt = (FEA / tag / f"{job}.dat").read_text(); num = r"([-0-9.E+]+)"
+                M = [abs(float(m.group(2))) for m in re.finditer(rf"forces.*?NROT.*?time\s+{num}\s*\n\s*\n\s*\d+\s+{num}", txt)]
+                at = lambda d: round(float(np.interp(d, th_, vm))) if th_ and th_[-1] >= d - 1e-9 else None
+                k = next((i for i, v in enumerate(vm) if v >= 36e3), None)
+                fy = None if k is None else (th_[0] if k == 0 else float(th_[k - 1] + (th_[k] - th_[k - 1]) * (36e3 - vm[k - 1]) / (vm[k] - vm[k - 1])))
+                Mth = [(b["time"] - 1.0) * slope for b in b2]
+                srow = dict(variant=key, load_lb=P, mesh_h_in=h, wood=wood, nodes=nn, finished=rc == 0, slope_run_deg=round(th_[-1], 3) if th_ else 0.0,
+                            screw_psi_level=None if not b1 else round(v1), screw_psi_0p25deg=at(0.25), screw_psi_0p5deg=at(0.5), screw_psi_1deg=at(1.0),
+                            slope_at_36ksi_deg=None if fy is None else round(fy, 3),
+                            moment_at_36ksi_inlb=None if (fy is None or len(M) != len(Mth)) else round(float(np.interp(fy, [0.0] + Mth, [0.0] + M))))
+                print(srow, flush=True)
+                merge_rows("fea_slope.csv", pd.DataFrame([srow]), ["variant", "load_lb", "mesh_h_in", "wood"])
                 continue
             txt = (FEA / tag / f"{job}.dat").read_text()
             num = r"([-0-9.E+]+)"
@@ -1039,9 +1071,12 @@ if want("f14"):
 # - `cross_dry`, `cross_wet`: two 4x4s crossed, loaded over the crossing's footprint on top of the upper one.
 # - `post_bare`, `post_plate`: a 4x4 post end on the 3-1/2 in edge of a 4x6 header, wet; with a 3-1/2 x 7-1/2 x 3/8 plate between.
 # - `seat_bare`, `seat_plate`: C1's 4 x 4 base on a solid layer of wet 4x4s; with a 6 x 6 x 3/8 plate between.
-#   The load is on the pipe's footprint. The layer is one slab: its pieces hold each other sideways more than loose
-#   pieces would, so this case is on the high side.
-# The load rises to 2.5 times the allowable of the hand check (bearing area x Fc_perp). Read: the squeeze under the
+#   The load is on the pipe's footprint, over a joint of the layer; the pieces are 0.01 in apart and do not hold each
+#   other sideways.
+# The load rises to 2.5 times the allowable of the hand check (bearing area x Fc_perp), 4 times for the jack on a
+# crib: there the load is on part of the wood's face, and an isotropic plastic material holds up such a punch with
+# about three times its crushing stress, which wood across the grain is not known to do. Those rows show the model's
+# behaviour, not a capacity. Read: the squeeze under the
 # load per 1,000 lb, the load where the squeeze is 1.25 times the elastic line (the bend of the curve) and 3 times it
 # (margin only), and the load where the steel plate first reaches 36 ksi 3 mm clear of the edge of what stands on it.
 # Keys from OSJ_F15_KEYS, wood mesh sizes from OSJ_F15_H. Writes results/tables/fea_wood_bearing.csv and
@@ -1082,14 +1117,15 @@ if want("f15"):
                 area, label, foot = W4 * (7.5 if plate else W4 + 0.375), "4x4 post on a 4x6 header" + (", 3-1/2 x 7-1/2 x 3/8 plate" if plate else ""), (W4 / 2, W4 / 2)
             else:
                 b, tb = c1.base; ro, ri = c1.body.OD / 2, c1.body.ID / 2
-                s.box(0, 0, -W4, 6.0, 6.0, W4, "WOODX", h)                                  # a solid layer of 4x4s
+                s.box(0.005, 0, -W4, W4 - 0.01, 6.0, W4, "WOODX", h)                        # a closed layer of 4x4s, a joint under the centre,
+                s.box(W4 + 0.005, 0, -W4, 6.0 - W4 - 0.005, 6.0, W4, "WOODX", h)            # the pieces 0.01 in apart so they do not hold each other
                 if plate: s.box(0, 0, 0, 3.0, 3.0, TP, "STEEL", hs)
                 s.box(0, 0, zt, b / 2, b / 2, tb, "STEEL", min(h, tb / 2))
                 ring = occ.cut([(3, occ.addCylinder(0, 0, zt + tb, 0, 0, 0.25, ro))], [(3, occ.addCylinder(0, 0, zt + tb - 1, 0, 0, 2, ri))])[0][0][1]
                 ring = occ.intersect([(3, ring)], [(3, occ.addBox(0, 0, -10, 10, 10, 20))])[0][0][1]
                 s.vols.append((ring, "STEEL", min(h, tb / 2))); ztop = zt + tb + 0.25
                 area, label, foot = (36.0 if plate else b * b), "C1 base on a layer of 4x4s" + (", 6 x 6 x 3/8 plate" if plate else ""), (b / 2, b / 2)
-            allow = area * fcp; Pmax = 2.5 * allow
+            allow = area * fcp; Pmax = (4.0 if key.startswith("seat") else 2.5) * allow
             nn, ne = s.mesh(hmax=2.5 * h)
             ax, _ = s.traction(lambda x, y, z: abs(z - ztop) < 1e-6, (0, 0, -Pmax / 4))
             sym = "*BOUNDARY\n" + "\n".join([f"{int(n)}, 1, 1" for n, c in zip(s.nid, s.xyz) if abs(c[0]) < 1e-6] +
@@ -1118,12 +1154,77 @@ if want("f15"):
                     x, y, z = s.xyz.T
                     face = ((np.abs(z) < 1e-6) | (np.abs(z - TP) < 1e-6)) & ((x > foot[0] + KO) | (y > foot[1] + KO) | (np.abs(z) < 1e-6))
                     sm = [float(np.nanmax(s.mises(s.field(b, 6))[face])) for b in blocks]
-                    pl = [0.1 * (k + 1) * Pmax for k in range(len(sm))]
-                    fy = next((p for p, v in zip(pl, sm) if v >= 0.995 * 36e3), None)
-                    if fy is not None:
-                        k = pl.index(fy); p0, v0 = (pl[k - 1], sm[k - 1]) if k else (0.0, 0.0)
-                        fy = p0 + (fy - p0) * (36e3 - v0) / max(sm[k] - v0, 1.0) if sm[k] > v0 else fy
-                    row.update(plate_first_yield_lb=None if fy is None else int(round(min(fy, pl[k]), -1)), plate_psi_at_hand_allow=round(float(np.interp(allow, [0] + pl, [0] + sm))))
+                    pl = [b["time"] * Pmax for b in blocks]
+                    k = next((i for i, v in enumerate(sm) if v >= 0.995 * 36e3), None)
+                    fy = None if k is None else float(np.interp(0.995 * 36e3, [0.0] + sm[:k + 1], [0.0] + pl[:k + 1]))
+                    row.update(plate_first_yield_lb=None if fy is None else int(round(fy, -1)), plate_psi_at_hand_allow=round(float(np.interp(allow, [0] + pl, [0] + sm))))
             print(row, flush=True)
             merge_rows("fea_wood_bearing.csv", pd.DataFrame([row]), ["key", "mesh_h_in"])
     print(pd.read_csv(TAB / "fea_wood_bearing.csv").to_string(index=False))
+
+
+# %% [markdown]
+# ## f16 - a round bar in a lengthwise half of pipe (the rocker's pin and seat)
+# A slice across the pin, one half (symmetry), held in plane strain: 1 in bar in a half of 1 in Sch 40 pipe (inside
+# diameter from `OSJ_F16_ID`, default 1.049 and 1.082 in for a wall 12.5 % thin), the pipe on a 3/8 in plate fixed
+# below and bonded to it along a strip 0.23 in wide (the pipe is set 0.01 in into the plate). Steel elastic,
+# frictionless contact; the load is on a flat at the top of the bar and rises to 1.5 times the comparison load.
+# Read: the load on a 3-1/2 in pin at which the largest von Mises stress within 0.2 in of the contact reaches 36 ksi,
+# and the contact pressure there. Comparison: Hertz line contact of a cylinder in a cylindrical seat with yield taken
+# where the peak pressure is 1.67 Fy. Mesh sizes from OSJ_F16_H. Writes results/tables/fea_pin_seat.csv.
+
+# %%
+if want("f16"):
+    import gmsh
+    RP, RO, LPIN, EST = 0.5, 1.315 / 2, 3.5, 29.0e6 / (1 - 0.3**2)
+    for idp in [float(x) for x in os.environ.get("OSJ_F16_ID", "1.049,1.082").split(",")]:
+        RI = idp / 2; Rrel = RP * RI / (RI - RP)
+        q_y = 2 * np.pi * Rrel * (1.67 * 36e3)**2 / EST            # Hertz: p0^2 = q E* / (pi R), E* = E / (2 (1 - nu^2))
+        hertz = q_y * LPIN
+        for h in [float(x) for x in os.environ.get("OSJ_F16_H", "0.03").split(",")]:
+            tag = f"f16_pin_{int(round(idp * 1000))}_{int(round(h * 10000))}"
+            s = fea.Solid(tag, FEA / tag); occ = s.occ; th = 2 * h; zc = -(RI - RP) + 5e-5      # bar centre; 0.00005 in clear at the start, inside the contact law's reach
+            half = lambda v: occ.intersect([(3, v)], [(3, occ.addBox(0, -1, -5, 5, 2 + th, 10))])[0][0][1]
+            pin = occ.intersect([(3, half(occ.addCylinder(0, 0, zc, 0, th, 0, RP)))], [(3, occ.addBox(-1, -1, -5, 5, 2 + th, 5 + zc + 0.45))])[0][0][1]
+            pipe = occ.cut([(3, occ.addCylinder(0, 0, 0, 0, th, 0, RO))], [(3, occ.addCylinder(0, -1, 0, 0, 2 + th, 0, RI))])[0][0][1]
+            pipe = occ.intersect([(3, half(pipe))], [(3, occ.addBox(-1, -1, -5, 5, 2 + th, 5))])[0][0][1]
+            zp = -RO + 0.01
+            plate = occ.cut([(3, occ.addBox(0, 0, zp - 0.375, 1.0, th, 0.375))], [(3, pipe)], removeTool=False)[0][0][1]
+            s.vols += [(pin, "PIN", h), (pipe, "STEEL", h), (plate, "STEEL", 2 * h)]
+            nn, ne = s.mesh(hmax=3 * h)
+            def lateral(r, c):
+                out = []
+                for d, tg in gmsh.model.getEntities(2):
+                    try:
+                        if gmsh.model.getType(2, tg) != "Cylinder": continue
+                    except Exception: continue
+                    b = gmsh.model.getBoundingBox(2, tg)
+                    if abs(b[3] - r) < 2e-3 and abs(b[2] - (c - r)) < 2e-3: out.append(tg)
+                return out
+            master, slave = s.faces(lateral(RI, 0.0)), s.faces(lateral(RP, zc))
+            assert master and slave, (len(master), len(slave))
+            Pmax = 1.5 * hertz; ztop = zc + 0.45
+            ax, _ = s.traction(lambda x, y, z: abs(z - ztop) < 1e-6, (0, 0, -Pmax / LPIN * th / 2))
+            bc = "*BOUNDARY\nNALL, 2, 2\n" + "\n".join(f"{int(n)}, 1, 1" for n, c in zip(s.nid, s.xyz) if abs(c[0]) < 1e-6)
+            tp_ = "*TIME POINTS, NAME=TP\n" + ", ".join(f"{0.05 * k:.2f}" for k in range(1, 11)) + "\n" + ", ".join(f"{0.05 * k:.2f}" for k in range(11, 21))
+            wk = f"*ELEMENT, TYPE=SPRING1, ELSET=WK\n{ne + 1}, {s.nearest(0.0, th / 2, ztop)}\n*SPRING, ELSET=WK\n3\n20."      # holds the bar until the contact closes
+            step = ("*STEP, INC=200\n*STATIC\n0.01, 1.0, 1e-5, 0.05\n*CLOAD\n" + "\n".join(f"{n}, 3, {v[2]:.8g}" for n, v in ax.items()) +
+                    "\n*NODE FILE, TIME POINTS=TP\nU\n*EL FILE, TIME POINTS=TP\nS\n*END STEP")
+            el = fea.STEEL_EL
+            job = s.write([el, el.replace("NAME=STEEL", "NAME=PIN")], lambda x, y, z: abs(z - (zp - 0.375)) < 1e-6, [dict(kind="raw", text=step)],
+                          extra=tp_ + "\n" + bc + "\n" + wk + "\n" + s.contact_cards(master, slave, k=2.0e9, mu=0.0))
+            rc = s.run(job, timeout=3000)
+            blocks = [b for b in s.read_frd(job) if b["name"] == "STRESS"]
+            x, y, z = s.xyz.T; near = np.hypot(x, z + RI) < 0.2
+            cn = s.idx[s.nearest(0.0, th / 2, zc - RP)]
+            vm = [float(np.nanmax(s.mises(s.field(b, 6))[near])) for b in blocks]; p0 = [float(-s.field(b, 6)[cn, 2]) for b in blocks]
+            pl = [b["time"] * Pmax for b in blocks]
+            if len(vm) > 1 and vm[0] > vm[1]:                                   # the increment in which the contact first closes is not a settled state
+                vm, p0, pl = vm[1:], p0[1:], pl[1:]
+            fy = float(np.interp(36e3, vm, pl)) if vm and vm[-1] >= 36e3 else None
+            row = dict(pipe_id_in=idp, mesh_h_in=h, nodes=nn, finished=rc == 0, relative_radius_in=round(Rrel, 2),
+                       first_yield_lb=None if fy is None else int(round(fy, -1)), contact_psi_at_first_yield=None if fy is None else int(round(np.interp(fy, pl, p0), -2)),
+                       hertz_first_yield_lb=int(round(hertz, -1)), hertz_contact_psi=int(round(1.67 * 36e3, -2)), max_load_run_lb=int(round(pl[-1], -1)) if pl else 0)
+            print(row, flush=True)
+            merge_rows("fea_pin_seat.csv", pd.DataFrame([row]), ["pipe_id_in", "mesh_h_in"])
+    print(pd.read_csv(TAB / "fea_pin_seat.csv").to_string(index=False))

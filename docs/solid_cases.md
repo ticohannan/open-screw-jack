@@ -96,26 +96,43 @@ Where the solid model tips, it tips later than the formula. The free-standing ra
 
 | plate | first yield, finest mesh | over the meshes run, lb | plate elements through the thickness | strip formula |
 |---|---|---|---|---|
-| rocker top plate on a 1 in (25.4 mm) bar, 4 x 6 x 1/2 in | 12,490 lb (55.6 kN) | 12,490 | 3.0 | 10,020 lb (44.6 kN) |
-| rocker top plate on a 1 in (25.4 mm) bar, 4 x 6 x 5/8 in | 19,400 lb (86.3 kN) | 19,400 | 3.0 | 15,650 lb (69.6 kN) |
-| rocker top plate on a 1 in (25.4 mm) bar, 4 x 8 x 3/4 in | 16,170 lb (71.9 kN) | 16,170 | 3.0 | 15,330 lb (68.2 kN) |
-| toe plate, load 1-1/2 in (38 mm) from the heel, 1 x 3 in | 10,300 lb (45.8 kN) | 10,010 / 10,300 | 3.0 / 5.0 | 12,000 lb (53.4 kN) |
-| toe plate, load 1-1/2 in (38 mm) from the heel, 3/4 x 4 in | 7,860 lb (35.0 kN) | 9,690 / 7,860 | 3.0 / 5.0 | 9,000 lb (40.0 kN) |
+| rocker top plate on a 1 in (25.4 mm) bar, 4 x 6 x 1/2 in | 14,050 lb (62.5 kN) | 12,490 / 12,100 / 13,280 / 14,050 | 3.0 / 4.0 / 6.0 / 8.0 | 10,020 lb (44.6 kN) |
+| rocker top plate on a 1 in (25.4 mm) bar, 4 x 6 x 5/8 in | 19,880 lb (88.4 kN) | 19,400 / 18,220 / 19,030 / 19,880 | 3.0 / 4.0 / 6.0 / 8.0 | 15,650 lb (69.6 kN) |
+| rocker top plate on a 1 in (25.4 mm) bar, 4 x 8 x 3/4 in | 18,040 lb (80.2 kN) | 16,170 / 17,550 / 16,720 / 18,040 | 3.0 / 4.0 / 6.0 / 8.0 | 15,330 lb (68.2 kN) |
+| toe plate, load 1-1/2 in (38 mm) from the heel, 1 x 3 in | 9,590 lb (42.7 kN) | 10,010 / 11,750 / 10,300 / 9,750 / 9,590 | 3.0 / 4.0 / 5.0 / 6.0 / 8.0 | 12,000 lb (53.4 kN) |
+| toe plate, load 1-1/2 in (38 mm) from the heel, 3/4 x 4 in | 8,340 lb (37.1 kN) | 9,690 / 8,090 / 7,860 / 7,980 / 8,340 | 3.0 / 4.0 / 5.0 / 6.0 / 8.0 | 9,000 lb (40.0 kN) |
 
 These plates are not part of a jack; they are checked ahead of the shoring tools they belong to. The toe plate's largest stress is at the edge of the heel and still moves with the mesh.
+
+## The rocker's pin in a half pipe (case f16)
+
+| seat | first yield, finest mesh | over the meshes run, lb | contact pressure there | Hertz first yield |
+|---|---|---|---|---|
+| 1 in (25.4 mm) bar in a half pipe of 1.049 in (26.6 mm) inside diameter | 24,460 lb (108.8 kN) | 24,890 / 24,460 | 49.2 ksi (339 MPa) | 26,700 lb (118.8 kN) |
+| 1 in (25.4 mm) bar in a half pipe of 1.082 in (27.5 mm) inside diameter | 19,430 lb (86.4 kN) | 18,950 / 19,430 | 53.2 ksi (367 MPa) | 16,460 lb (73.2 kN) |
+
+Loads are for a pin 3-1/2 in (89 mm) long. First yield is under the surface, in the pipe wall.
+
+## A welded head under a beam sloped along its length (case f11 with a slope)
+
+| jack | load | screw stress with the beam level | at 0.25 deg | at 0.5 deg | at 1 deg | slope where the screw first yields | mesh |
+|---|---|---|---|---|---|---|---|
+| C1 | 3,040 lb (13.5 kN) | 12.4 ksi (86 MPa) | 33.4 ksi (230 MPa) | not run | not run | 0.28 deg | 0.5 in (12.7 mm) |
+
+A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel is kept elastic, so stresses over 36 ksi (248 MPa) only show how fast the stress climbs.
 
 ## Wood crushing across the grain (case f15)
 
 | case | lumber | hand allowable (area x Fc_perp) | load where the squeeze curve bends | bend / hand allowable | 3-times load (margin only) | steel plate first yields | largest load run | mesh |
 |---|---|---|---|---|---|---|---|---|
-| two 4x4s crossed | dry | 6,921 lb (30.8 kN) | 12,140 lb (54.0 kN) | 1.75 | 12,470 lb (55.5 kN) |  | 13,840 lb (61.6 kN) | 0.5 in (12.7 mm) |
-| two 4x4s crossed | wet | 4,637 lb (20.6 kN) | 8,130 lb (36.2 kN) | 1.75 | 8,300 lb (36.9 kN) |  | 9,270 lb (41.2 kN) | 0.5 in (12.7 mm) |
-| 4x4 post on a 4x6 header | wet | 5,134 lb (22.8 kN) | 10,520 lb (46.8 kN) | 2.05 | not reached |  | 12,840 lb (57.1 kN) | 0.5 in (12.7 mm) |
-| 4x4 post on a 4x6 header, 3-1/2 x 7-1/2 x 3/8 in (89 x 191 x 9.5 mm) plate | wet | 9,937 lb (44.2 kN) | 18,630 lb (82.9 kN) | 1.88 | 20,340 lb (90.5 kN) | 18,320 lb (81.5 kN) | 24,840 lb (110.5 kN) | 0.5 in (12.7 mm) |
-| C1 base on a layer of 4x4s | wet | 6,057 lb (26.9 kN) | not reached |  | not reached |  | 15,140 lb (67.3 kN) | 0.5 in (12.7 mm) |
-| C1 base on a layer of 4x4s, 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate | wet | 13,628 lb (60.6 kN) | not reached |  | not reached | not reached | 34,070 lb (151.6 kN) | 0.5 in (12.7 mm) |
+| two 4x4s crossed | dry | 6,921 lb (30.8 kN) | 12,130 lb (54.0 kN) | 1.75 | 12,410 lb (55.2 kN) |  | 13,840 lb (61.6 kN) | 0.125 in (3.2 mm) |
+| two 4x4s crossed | wet | 4,637 lb (20.6 kN) | 8,120 lb (36.1 kN) | 1.75 | 8,260 lb (36.7 kN) |  | 9,270 lb (41.2 kN) | 0.125 in (3.2 mm) |
+| 4x4 post on a 4x6 header | wet | 5,134 lb (22.8 kN) | 10,370 lb (46.1 kN) | 2.02 | 11,560 lb (51.4 kN) |  | 12,840 lb (57.1 kN) | 0.125 in (3.2 mm) |
+| 4x4 post on a 4x6 header, 3-1/2 x 7-1/2 x 3/8 in (89 x 191 x 9.5 mm) plate | wet | 9,937 lb (44.2 kN) | 18,490 lb (82.2 kN) | 1.86 | 20,240 lb (90.0 kN) | not reached | 24,840 lb (110.5 kN) | 0.125 in (3.2 mm) |
+| C1 base on a layer of 4x4s | wet | 6,057 lb (26.9 kN) | 15,420 lb (68.6 kN) | 2.55 | 18,780 lb (83.5 kN) |  | 24,230 lb (107.8 kN) | 0.5 in (12.7 mm) |
+| C1 base on a layer of 4x4s, 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate | wet | 13,628 lb (60.6 kN) | 30,250 lb (134.6 kN) | 2.22 | 34,030 lb (151.4 kN) | 35,890 lb (159.6 kN) | 43,610 lb (194.0 kN) | 0.5 in (12.7 mm) |
 
-The hand allowable is the design value; the wood's mean crushing stress is 1.67 times it, so a bend near that multiple is what the hand check expects. The wood is taken isotropic at its across-grain values and the layer under the jack is one slab (`docs/methods.md`, section 5), so the jack-on-a-crib rows are on the high side (cribs: [`docs/site_kit.md`](site_kit.md)). These are first runs at a coarse mesh.
+The hand allowable is the design value; the wood's mean crushing stress is 1.67 times it, so a bend near that multiple is what the hand check expects. The wood is taken isotropic at its across-grain values (`docs/methods.md`, section 5); the layer under the jack is a closed layer of loose pieces with a joint under the jack's centre (cribs: [`docs/site_kit.md`](site_kit.md)). In the jack-on-a-crib rows the load is on part of the wood's face; an isotropic plastic material carries such a load at about three times its crushing stress, which wood across the grain is not known to do, so those rows do not raise the hand allowable.
 
 ## Benchmarks for the plastic set-up (cases f8, f9)
 

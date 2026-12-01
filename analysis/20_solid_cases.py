@@ -106,6 +106,27 @@ if len(tpl):
         L.append(f"| {nm[c]}, {pl_.replace('x', ' x ')} in | {lb(g.first_yield_lb.iloc[-1])} | {series(g.first_yield_lb)} | {series(tt / g.plate_h_in, lambda x: f'{x:.1f}')} | {lb(g.strip_first_yield_lb.iloc[-1])} |")
     L += ["", "These plates are not part of a jack; they are checked ahead of the shoring tools they belong to. The toe plate's largest stress is at the edge of the heel and still moves with the mesh.", ""]
 
+# ---- rocker pin in its seat (f16) and a welded head under a sloped beam (f11 slope)
+ps = rd("fea_pin_seat.csv")
+if len(ps):
+    L += ["## The rocker's pin in a half pipe (case f16)", "",
+          "| seat | first yield, finest mesh | over the meshes run, lb | contact pressure there | Hertz first yield |", "|---|---|---|---|---|"]
+    for idp, g in ps.groupby("pipe_id_in", sort=False):
+        g = g.sort_values("mesh_h_in", ascending=False); r = g.iloc[-1]
+        L.append(f"| 1 in (25.4 mm) bar in a half pipe of {idp:g} in ({idp * MM:.1f} mm) inside diameter | {lb(r.first_yield_lb)} | {series(g.first_yield_lb)} | "
+                 f"{r.contact_psi_at_first_yield / 1000:.1f} ksi ({r.contact_psi_at_first_yield * 0.00689476:.0f} MPa) | {lb(r.hertz_first_yield_lb)} |")
+    L += ["", "Loads are for a pin 3-1/2 in (89 mm) long. First yield is under the surface, in the pipe wall.", ""]
+sl = rd("fea_slope.csv")
+if len(sl):
+    L += ["## A welded head under a beam sloped along its length (case f11 with a slope)", "",
+          "| jack | load | screw stress with the beam level | at 0.25 deg | at 0.5 deg | at 1 deg | slope where the screw first yields | mesh |", "|---|---|---|---|---|---|---|---|"]
+    ks = lambda v: f"{v / 1000:.1f} ksi ({v * 0.00689476:.0f} MPa)" if pd.notna(v) else "not run"
+    for (v, P), g in sl.groupby(["variant", "load_lb"], sort=False):
+        r = g.sort_values("mesh_h_in").iloc[0]
+        L.append(f"| {v} | {lb(P)} | {ks(r.screw_psi_level)} | {ks(r.screw_psi_0p25deg)} | {ks(r.screw_psi_0p5deg)} | {ks(r.screw_psi_1deg)} | "
+                 f"{(f'{r.slope_at_36ksi_deg:.2f} deg' if pd.notna(r.slope_at_36ksi_deg) else 'not reached')} | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) |")
+    L += ["", "A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel is kept elastic, so stresses over 36 ksi (248 MPa) only show how fast the stress climbs.", ""]
+
 # ---- wood crushing (f15)
 wb_ = rd("fea_wood_bearing.csv")
 if len(wb_):
@@ -117,7 +138,7 @@ if len(wb_):
         L.append(f"| {r.case.replace('3-1/2 x 7-1/2 x 3/8 plate', '3-1/2 x 7-1/2 x 3/8 in (89 x 191 x 9.5 mm) plate').replace('6 x 6 x 3/8 plate', '6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate')} | {r.lumber} | {lb(r.hand_allow_lb)} | {opt(r.get('bend_lb'))} | {r.bend_over_hand if pd.notna(r.get('bend_over_hand')) else ''} | {opt(r.get('limit3_lb'))} | "
                  f"{(opt(r.get('plate_first_yield_lb')) if 'plate' in k else '')} | {lb(r.max_load_run_lb)} | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) |")
     L += ["", f"The hand allowable is the design value; the wood's mean crushing stress is {__import__('osj.data', fromlist=['x']).FC_PERP_MEAN_FACTOR:g} times it, so a bend near that multiple is what the hand check expects. "
-          "The wood is taken isotropic at its across-grain values and the layer under the jack is one slab (`docs/methods.md`, section 5), so the jack-on-a-crib rows are on the high side (cribs: [`docs/site_kit.md`](site_kit.md)). These are first runs at a coarse mesh.", ""]
+          "The wood is taken isotropic at its across-grain values (`docs/methods.md`, section 5); the layer under the jack is a closed layer of loose pieces with a joint under the jack's centre (cribs: [`docs/site_kit.md`](site_kit.md)). In the jack-on-a-crib rows the load is on part of the wood's face; an isotropic plastic material carries such a load at about three times its crushing stress, which wood across the grain is not known to do, so those rows do not raise the hand allowable.", ""]
 
 # ---- benchmarks
 ph, pb = rd("fea_pipe_hinge.csv"), rd("fea_plate_benchmark.csv")
