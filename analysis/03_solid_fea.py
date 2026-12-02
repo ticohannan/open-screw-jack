@@ -1013,13 +1013,13 @@ if want("f11"):
 #   1.15 used for welded heads (`designs.HEAD_SCF_WELDED`).
 # - `toe`: a flat bar standing 3 in out of a heel that holds 1-1/2 in of it on both faces, with the load
 #   on a 1 in long patch centred 1-1/2 in from the heel. Strip: 6 P a / (w t^2).
-# Plates from OSJ_F14_KEYS (default all five); elements through the plate from OSJ_F14_DIV (default 3).
+# Plates from OSJ_F14_KEYS (default all six); elements through the plate from OSJ_F14_DIV (default 3).
 # Writes results/tables/fea_tool_plates.csv.
 
 # %%
 F14 = {  # key: (kind, width in, length in (rocker: along the beam; toe: out of the heel), thickness in)
     "rocker_4x6x1/2": ("rocker", 4.0, 6.0, 0.5), "rocker_4x6x5/8": ("rocker", 4.0, 6.0, 0.625), "rocker_4x8x3/4": ("rocker", 4.0, 8.0, 0.75),
-    "toe_3/4x4": ("toe", 4.0, 3.0, 0.75), "toe_1x3": ("toe", 3.0, 3.0, 1.0),
+    "toe_3/4x4": ("toe", 4.0, 3.0, 0.75), "toe_1x3": ("toe", 3.0, 3.0, 1.0), "toe_1x4": ("toe", 4.0, 3.0, 1.0),
 }
 if want("f14"):
     KO = 3.0 / 25.4; PAD = 0.5 / 25.4; BEAM = 3.5; PIN = 1.0; ARM = 1.5
@@ -1074,7 +1074,7 @@ if want("f14"):
 #   The load is on the pipe's footprint, over a joint of the layer; the pieces are 0.01 in apart and do not hold each
 #   other sideways.
 # The load rises to 2.5 times the allowable of the hand check (bearing area x Fc_perp), 4 times for the jack on a
-# crib: there the load is on part of the wood's face, and an isotropic plastic material holds up such a punch with
+# crib (3 times with the plate, which stops converging soon after the plate yields): there the load is on part of the wood's face, and an isotropic plastic material holds up such a punch with
 # about three times its crushing stress, which wood across the grain is not known to do. Those rows show the model's
 # behaviour, not a capacity. Read: the squeeze under the
 # load per 1,000 lb, the load where the squeeze is 1.25 times the elastic line (the bend of the curve) and 3 times it
@@ -1125,7 +1125,7 @@ if want("f15"):
                 ring = occ.intersect([(3, ring)], [(3, occ.addBox(0, 0, -10, 10, 10, 20))])[0][0][1]
                 s.vols.append((ring, "STEEL", min(h, tb / 2))); ztop = zt + tb + 0.25
                 area, label, foot = (36.0 if plate else b * b), "C1 base on a layer of 4x4s" + (", 6 x 6 x 3/8 plate" if plate else ""), (b / 2, b / 2)
-            allow = area * fcp; Pmax = (4.0 if key.startswith("seat") else 2.5) * allow
+            allow = area * fcp; Pmax = (3.0 if key == "seat_plate" else 4.0 if key.startswith("seat") else 2.5) * allow
             nn, ne = s.mesh(hmax=2.5 * h)
             ax, _ = s.traction(lambda x, y, z: abs(z - ztop) < 1e-6, (0, 0, -Pmax / 4))
             sym = "*BOUNDARY\n" + "\n".join([f"{int(n)}, 1, 1" for n, c in zip(s.nid, s.xyz) if abs(c[0]) < 1e-6] +
@@ -1170,7 +1170,9 @@ if want("f15"):
 # below and bonded to it along a strip 0.23 in wide (the pipe is set 0.01 in into the plate). Steel elastic,
 # frictionless contact; the load is on a flat at the top of the bar and rises to 1.5 times the comparison load.
 # Read: the load on a 3-1/2 in pin at which the largest von Mises stress within 0.2 in of the contact reaches 36 ksi,
-# and the contact pressure there. Comparison: Hertz line contact of a cylinder in a cylindrical seat with yield taken
+# the contact pressure there and the depth of that stress below the pipe's inside surface. The edge of the bonded strip
+# is a sharp notch whose stress grows without end as the mesh is refined; in the jack that notch is filled by the
+# flare-bevel welds, which are checked by hand. It is left out of the reading (3 mm round it) and reported beside it. Comparison: Hertz line contact of a cylinder in a cylindrical seat with yield taken
 # where the peak pressure is 1.67 Fy. Mesh sizes from OSJ_F16_H. Writes results/tables/fea_pin_seat.csv.
 
 # %%
@@ -1215,15 +1217,24 @@ if want("f16"):
                           extra=tp_ + "\n" + bc + "\n" + wk + "\n" + s.contact_cards(master, slave, k=2.0e9, mu=0.0))
             rc = s.run(job, timeout=3000)
             blocks = [b for b in s.read_frd(job) if b["name"] == "STRESS"]
-            x, y, z = s.xyz.T; near = np.hypot(x, z + RI) < 0.2
+            x, y, z = s.xyz.T
+            KO = 3.0 / 25.4; xj = math.sqrt(RO**2 - (RO - 0.01)**2)                 # edge of the pipe-to-plate joint: a notch where the welds go
+            joint = np.hypot(np.abs(x) - xj, z - zp) <= KO
+            near = (np.hypot(x, z + RI) < 0.2) & ~joint
             cn = s.idx[s.nearest(0.0, th / 2, zc - RP)]
-            vm = [float(np.nanmax(s.mises(s.field(b, 6))[near])) for b in blocks]; p0 = [float(-s.field(b, 6)[cn, 2]) for b in blocks]
+            fields = [s.mises(s.field(b, 6)) for b in blocks]
+            vm = [float(np.nanmax(f[near])) for f in fields]; vj = [float(np.nanmax(f[joint])) for f in fields]
+            at = [int(np.nanargmax(np.where(near, f, -1.0))) for f in fields]
+            p0 = [float(-s.field(b, 6)[cn, 2]) for b in blocks]
             pl = [b["time"] * Pmax for b in blocks]
             if len(vm) > 1 and vm[0] > vm[1]:                                   # the increment in which the contact first closes is not a settled state
-                vm, p0, pl = vm[1:], p0[1:], pl[1:]
+                vm, vj, at, p0, pl = vm[1:], vj[1:], at[1:], p0[1:], pl[1:]
             fy = float(np.interp(36e3, vm, pl)) if vm and vm[-1] >= 36e3 else None
+            k = None if fy is None else int(np.searchsorted(pl, fy))
             row = dict(pipe_id_in=idp, mesh_h_in=h, nodes=nn, finished=rc == 0, relative_radius_in=round(Rrel, 2),
                        first_yield_lb=None if fy is None else int(round(fy, -1)), contact_psi_at_first_yield=None if fy is None else int(round(np.interp(fy, pl, p0), -2)),
+                       depth_of_max_in=None if k is None else round(float(-RI - z[at[min(k, len(at) - 1)]]), 3),
+                       joint_psi_at_first_yield=None if fy is None else int(round(np.interp(fy, pl, vj), -2)),
                        hertz_first_yield_lb=int(round(hertz, -1)), hertz_contact_psi=int(round(1.67 * 36e3, -2)), max_load_run_lb=int(round(pl[-1], -1)) if pl else 0)
             print(row, flush=True)
             merge_rows("fea_pin_seat.csv", pd.DataFrame([row]), ["pipe_id_in", "mesh_h_in"])

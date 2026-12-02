@@ -108,14 +108,16 @@ if len(tpl):
 
 # ---- rocker pin in its seat (f16) and a welded head under a sloped beam (f11 slope)
 ps = rd("fea_pin_seat.csv")
+ps = ps[ps.joint_psi_at_first_yield.notna()] if "joint_psi_at_first_yield" in ps else ps.iloc[0:0]      # rows read with the joint left out
 if len(ps):
     L += ["## The rocker's pin in a half pipe (case f16)", "",
-          "| seat | first yield, finest mesh | over the meshes run, lb | contact pressure there | Hertz first yield |", "|---|---|---|---|---|"]
+          "| seat | first yield, finest mesh | over the meshes run, lb | contact pressure there | depth of the largest stress | stress at the edge of the joint then | Hertz first yield |", "|---|---|---|---|---|---|---|"]
     for idp, g in ps.groupby("pipe_id_in", sort=False):
         g = g.sort_values("mesh_h_in", ascending=False); r = g.iloc[-1]
         L.append(f"| 1 in (25.4 mm) bar in a half pipe of {idp:g} in ({idp * MM:.1f} mm) inside diameter | {lb(r.first_yield_lb)} | {series(g.first_yield_lb)} | "
-                 f"{r.contact_psi_at_first_yield / 1000:.1f} ksi ({r.contact_psi_at_first_yield * 0.00689476:.0f} MPa) | {lb(r.hertz_first_yield_lb)} |")
-    L += ["", "Loads are for a pin 3-1/2 in (89 mm) long. First yield is under the surface, in the pipe wall.", ""]
+                 f"{r.contact_psi_at_first_yield / 1000:.1f} ksi ({r.contact_psi_at_first_yield * 0.00689476:.0f} MPa) | {r.depth_of_max_in:.3f} in ({r.depth_of_max_in * MM:.2f} mm) | "
+                 f"{r.joint_psi_at_first_yield / 1000:.1f} ksi ({r.joint_psi_at_first_yield * 0.00689476:.0f} MPa) | {lb(r.hertz_first_yield_lb)} |")
+    L += ["", "Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface of the pipe. The edge of the joint between the half pipe and its plate is a sharp notch in the model; in the jack the flare-bevel welds fill it, so it is left out of the first-yield reading and its stress is listed beside it.", ""]
 sl = rd("fea_slope.csv")
 if len(sl):
     L += ["## A welded head under a beam sloped along its length (case f11 with a slope)", "",
