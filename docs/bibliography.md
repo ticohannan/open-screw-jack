@@ -161,3 +161,12 @@ The crib rules (capacity per crossing, 4 in overhang, height no more than three 
 | WH-FRIC | USDA Wood Handbook, chapter 3, friction of wood on wood: about 0.3 to 0.5 dry and smooth, higher at intermediate moisture, lower when wet and planed. | The range 0.2 to 0.5 on the wedge table of `docs/tools/sliding.md`. | recalled |
 | FRIC-SOIL | Friction of a timber sole on soil or on a wood pad, 0.3 to 0.6. | The range on the post-foot table of `docs/tools/sliding.md`. | assumed; no source read |
 | FRIC-MAS | Friction of wood on brick or concrete masonry, 0.4 to 0.6. | The range on the beam-on-pier table of `docs/tools/sliding.md`. | assumed; no source read |
+
+## 12. Added for the rocker head (read 2026-12-02)
+
+| Tag | Source | What was taken | Status |
+|---|---|---|---|
+| SSLP-RND | Steel Supply, L.P., Houston, hot-rolled round bar. https://www.steelsupplylp.com/structural-steel/steel-supply-store/steel-round-bar/hot-rolled | Sells hot-rolled rounds in A36, 1018 and 4140HT, 20 and 24 ft and shorter lengths. Source of the rocker's 1 in bar. | excerpt; the 1 in listing and its price were not read |
+| HD-NIP1 | The Home Depot, STZ 1 in x 6 in black steel nipple, model PDB N1X6, internet 316939817. https://homedepot.com/p/STZ-1-in-x-6-in-Black-Steel-Nipple-PDB-N1X6/316939817 | $3.99; Schedule 40 black steel. Cut and split for the rocker's half pipe. | excerpt |
+| FRIC-STEEL | Static friction of mild steel on mild steel: 0.74 dry (TeachEngineering friction table, https://www.teachengineering.org/content/nyu_/activities/nyu_heavy/nyu_heavy_activity1_coftable.pdf); steel on steel greased 0.16 (MISUMI table, https://us.misumi-ec.com/blog/coefficient-of-friction/). | `designs.ROCKER_MU`. | excerpt |
+| AISC-FLARE | AISC 360 Table J2.2, effective throat of flare-bevel groove welds: 5/16 of the radius for flux-cored and shielded metal arc welding. | `designs.ROCKER_FLARE`. | recalled |

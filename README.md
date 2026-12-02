@@ -34,6 +34,7 @@ Start here:
 | to start from a 5 in (127 mm) gap, or lift a joist | [`docs/low_clearance.md`](docs/low_clearance.md) |
 | what the solid models say, case by case | [`docs/solid_cases.md`](docs/solid_cases.md) |
 | pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
+| welded head or rocker head for C1, C1A and S1: slope limits, pieces, build and use steps | [`docs/head_options.md`](docs/head_options.md) |
 | shoring and repair tools that go with the jacks (nails, lags, ledgers, wedges, sliding) | [`docs/tools/README.md`](docs/tools/README.md) |
 | to make the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
 | to repeat it in SolidWorks | [`handoff/solidworks/HANDOVER.md`](handoff/solidworks/HANDOVER.md), the step-by-step runbook; overview in [`handoff/solidworks/`](handoff/solidworks/README.md) |
@@ -128,7 +129,7 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 | Path | Content |
 |---|---|
 | `osj/` | Python package: `data.py` (materials, pipe, threads, lumber), `designs.py` (the variants and Layer 1 evaluation), `checks.py` (closed-form formulas, lag screws), `stack.py` (OpenSeesPy stack model), `fea.py` (Gmsh + CalculiX), `cad.py` (CadQuery), `tall.py` (tall columns), `house.py` (load take-down, pads, spreaders, joist props), `supplies.py` (sellers and item numbers), `cutlist.py`, `cost.py`, `drawings.py` |
-| `analysis/` | Numbered scripts `00` to `20`, one per step, Jupytext percent format |
+| `analysis/` | Numbered scripts `00` to `21`, one per step, Jupytext percent format |
 | `osj/tools/`, `analysis/tools/`, `docs/tools/`, `results/tools/` | Checks for the shoring and repair tools; they use `osj` and nothing in `osj` uses them |
 | `notebooks/` | Every script as a notebook (`tools/make_notebooks.py`); the laptop-size solid run is described in `notebooks/README.md` |
 | `cad/step/` | STEP assemblies, with and without the pad and beam shown for context |
@@ -166,6 +167,7 @@ python analysis/17_coring_cup.py
 python analysis/18_cad_crosscheck.py
 python analysis/19_site_kit.py
 python analysis/20_solid_cases.py
+python analysis/21_head_options.py
 python analysis/tools/T01_fasteners.py
 python analysis/tools/T02_sliding.py
 python analysis/tools/T99_index.py

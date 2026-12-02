@@ -1,0 +1,106 @@
+# Two heads for C1, C1A and S1: welded and rocker
+
+Each of the three pier builds can be made with either head. The **welded head** is the head plate welded on the screw end, as the build is drawn ([`docs/design_sheets/`](design_sheets/C1.md)). The **rocker head** keeps that plate and adds, on top of it, a lengthwise half of 1 in Sch 40 pipe and a loose top plate with a 1 in round bar welded under it. The bar lies in the half pipe across the beam, so the top plate follows a beam that slopes along its length and the screw is not bent to follow it. Written by `analysis/21_head_options.py`; the rocker builds are `osj/designs.py` `ROCKER_VARIANTS` (C1R, C1AR, S1R). Calculated, not tested.
+
+## Which head
+
+| jack | head | height at full extension | rating (lowest check) | set by | free-standing at 2 deg, sway along the beam | sway across the beam |
+|---|---|---|---|---|---|---|
+| C1 | welded | 18.88 in (479.4 mm) | 6,230 lb (27.7 kN) | threads: turning under load (wear/galling) | 3,565 lb (15.9 kN) | 3,565 lb (15.9 kN) |
+| C1 | rocker | 20.51 in (520.9 mm) | 6,230 lb (27.7 kN) | threads: turning under load (wear/galling) | 0 lb (0.0 kN) | 4,541 lb (20.2 kN) |
+| C1A | welded | 18.62 in (473.1 mm) | 6,548 lb (29.1 kN) | threads: turning under load (wear/galling) | 4,835 lb (21.5 kN) | 4,835 lb (21.5 kN) |
+| C1A | rocker | 20.26 in (514.6 mm) | 6,548 lb (29.1 kN) | threads: turning under load (wear/galling) | 3,123 lb (13.9 kN) | 5,048 lb (22.5 kN) |
+| S1 | welded | 19.50 in (495.3 mm) | 9,395 lb (41.8 kN) | threads: turning under load (wear/galling) | 8,361 lb (37.2 kN) | 8,361 lb (37.2 kN) |
+| S1 | rocker | 21.38 in (543.1 mm) | 9,395 lb (41.8 kN) | threads: turning under load (wear/galling) | 4,978 lb (22.1 kN) | 7,807 lb (34.7 kN) |
+
+The free-standing figures are for a jack standing alone, leaning 2 degrees, with no bracing (`designs.freestanding_allowable`); the free-standing demand is 3,040 lb (13.5 kN). With a rocker the head cannot hold the jack upright along the beam, so a rocker jack that stands free needs a brace along the beam, or a build that passes that column. Across the beam the rocker does not turn and both heads give the same figure.
+
+Use the welded head where the beam is level along its length within the limit below, or where the jack is braced. Use the rocker head where the beam slopes more than that, or where it will be lifted unevenly from one end. The low-clearance builds X1 and X2 already have loose heads ([`docs/low_clearance.md`](low_clearance.md)).
+
+## Welded head: how much slope it can follow
+
+Measure the slope of the beam's underside along its length over 2 ft (610 mm) with a digital level before setting a welded-head jack. The screw first yields when the beam slopes by:
+
+| jack | load | slope at first yield of the screw | mesh of the solid model |
+|---|---|---|---|
+| C1 | 3,040 lb (13.5 kN) | 0.29 deg (0.060 in per ft, 5.0 mm per m) | 0.15 in (3.8 mm) |
+| C1 | 6,080 lb (27.0 kN) | 0.17 deg (0.036 in per ft, 3.0 mm per m) | 0.15 in (3.8 mm) |
+| C1A | 3,040 lb (13.5 kN) | 0.37 deg (0.077 in per ft, 6.4 mm per m) | 0.20 in (5.1 mm) |
+| C1A | 6,080 lb (27.0 kN) | 0.24 deg (0.051 in per ft, 4.2 mm per m) | 0.20 in (5.1 mm) |
+| S1 | 3,040 lb (13.5 kN) | 0.34 deg (0.072 in per ft, 6.0 mm per m) | 0.20 in (5.1 mm) |
+| S1 | 6,080 lb (27.0 kN) | 0.24 deg (0.050 in per ft, 4.2 mm per m) | 0.20 in (5.1 mm) |
+
+From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
+
+## Rocker head: what the friction of the bar puts into the screw
+
+Until the top plate turns on the bar, the bar's friction passes a moment of friction x load x bar radius into the screw. The screw first yields at:
+
+| jack | bar | friction* | screw first yield | rating of the rocker build |
+|---|---|---|---|---|
+| C1 | greased | 0.16 | 8,320 lb (37.0 kN) | 6,230 lb (27.7 kN) |
+| C1 | dry | 0.74 | 4,750 lb (21.1 kN) | 6,230 lb (27.7 kN) |
+| C1A | greased | 0.16 | 7,910 lb (35.2 kN) | 6,548 lb (29.1 kN) |
+| C1A | dry | 0.74 | 6,490 lb (28.9 kN) | 6,548 lb (29.1 kN) |
+| S1 | greased | 0.16 | 13,950 lb (62.1 kN) | 9,395 lb (41.8 kN) |
+| S1 | dry | 0.74 | 10,030 lb (44.6 kN) | 9,395 lb (41.8 kN) |
+
+Below the build's rating greased: none; dry: C1, C1A. So the bar is greased. Stress per pound and per inch-pound from the solid model at the higher load (`results/tables/fea_slope.csv`). Friction values [FRIC-STEEL]: mild steel on mild steel, static.
+
+## Rocker head: pieces
+
+![rocker head](../results/figs/ROCKER_head.png)
+
+| piece | C1 and C1A | S1 | stock | where to buy |
+|---|---|---|---|---|
+| loose top plate, 2 lag holes 7/16 in (11 mm) on the long centre line 3/4 in (19 mm) from each end | 4 x 6 x 1/2 in | 4 x 8 x 3/4 in | A36 flat bar | Steel Supply L.P., Houston [SSLP]; the 4 x 6 x 1/2 blank is the same piece as the X1 head plate; 3/4 x 4 is not among the listed flat sizes (cut from 3/4 in plate, as for the S1 head) |
+| bar | 1 in (25 mm) round x 3 in (76 mm) | same | A36 hot-rolled round | Steel Supply L.P., Houston [SSLP-RND] |
+| half pipe | 1 in Sch 40, 3 in (76 mm) long, split lengthwise | same | 1 in x 6 in black steel nipple: one makes two halves | The Home Depot [HD-NIP1] |
+| end stops, 2 | 3/8 x 1-1/4 x 7/8 in | same | offcut of the 3/8 x 4 flat bar the jack's plates come from | Steel Supply L.P. [SSLP] |
+| welds | flare-bevel, both sides, bar to top plate and half pipe to head plate, 3 in (76 mm) each; end stops: 1/8 in (3 mm) fillet each side | same | E7018 | as the jack |
+
+| jack | added height | added weight | material, each* |
+|---|---|---|---|
+| C1 | 1.63 in (41.5 mm) | 4.5 lb (2.0 kg) | $8.35 |
+| C1A | 1.63 in (41.5 mm) | 4.5 lb (2.0 kg) | $8.35 |
+| S1 | 1.88 in (47.8 mm) | 7.9 lb (3.6 kg) | $13.63 |
+
+Material: plate at the cheapest listed stick per inch [SSLP], bar by weight at the flat-bar price per pound plus 15 % (price of the round not read), half a nipple at $3.99 [HD-NIP1]. Welding not counted.
+
+## Rocker head: build steps
+
+1. Build the jack with its welded head as drawn.
+2. Cut the middle 3 in (76 mm) of a 1 in x 6 in black nipple (clear of the threads) and split it lengthwise through its axis with a cut-off wheel or band saw. Grind the cut edges flat and break the inside corners; each half is one seat.
+3. Mark the centre line of the welded head plate across the beam (the plate's short way). Lay a half pipe on it, open side up, centred on the screw, and weld it with a flare-bevel weld along both sides.
+4. Cut the bar 3 in (76 mm) long and grind the ends square. Mark the top plate's centre line across its short way, lay the bar on it centred, and weld it with a flare-bevel weld along both sides. Drill the two lag holes.
+5. Set the bar in the half pipe and weld the two end stops under the top plate, one at each end of the bar, each 1/16 in (2 mm) clear of the half pipe's end, so the top plate cannot slide off across the beam.
+6. Grease the bar and the inside of the half pipe (any wheel-bearing or general-purpose grease).
+
+## Rocker head: use steps
+
+1. Lag the top plate to the underside of the beam, long side along the beam, centred where the jack will stand.
+2. Set the jack under it on its pad ([`docs/site_kit.md`](site_kit.md)) and run the screw up until the bar seats in the half pipe; check that the end stops straddle the half pipe.
+3. Lift. If the jack stands free, brace it along the beam unless its free-standing figure above passes 3,040 lb (13.5 kN).
+4. Re-grease the bar each time the head comes apart; a dry bar puts several times the moment into the screw (table above).
+
+## Rocker head: checks
+
+| jack | check | first yield | how |
+|---|---|---|---|
+| C1 | top plate first yield in bending | 12,418 lb (55.2 kN) | each half a cantilever from the bar's edge, strip formula x 1.15; the solid model (results/tables/fea_tool_plates.csv) is higher; t = 0.5 in |
+| C1 | bar in its half pipe, first yield under the contact | 14,065 lb (62.6 kN) | Hertz line contact, 1 in bar in 1" Sch 40 with the wall 12.5 % thin (ID 1.082 in), 3 in long; yield where the peak pressure reaches 1.67 Fy (results/tables/fea_pin_seat.csv) |
+| C1A | top plate first yield in bending | 12,418 lb (55.2 kN) | each half a cantilever from the bar's edge, strip formula x 1.15; the solid model (results/tables/fea_tool_plates.csv) is higher; t = 0.5 in |
+| C1A | bar in its half pipe, first yield under the contact | 14,065 lb (62.6 kN) | Hertz line contact, 1 in bar in 1" Sch 40 with the wall 12.5 % thin (ID 1.082 in), 3 in long; yield where the peak pressure reaches 1.67 Fy (results/tables/fea_pin_seat.csv) |
+| S1 | top plate first yield in bending | 17,114 lb (76.1 kN) | each half a cantilever from the bar's edge, strip formula x 1.15; the solid model (results/tables/fea_tool_plates.csv) is higher; t = 0.75 in |
+| S1 | bar in its half pipe, first yield under the contact | 14,065 lb (62.6 kN) | Hertz line contact, 1 in bar in 1" Sch 40 with the wall 12.5 % thin (ID 1.082 in), 3 in long; yield where the peak pressure reaches 1.67 Fy (results/tables/fea_pin_seat.csv) |
+| all | flare-bevel welds in shear | 16,758 lb (74.5 kN) | effective throat 0.133 in (3.38 mm) (5/16 of the radius [AISC-FLARE]*, not more than the pipe wall), 0.3 FEXX; the load itself passes by bearing, the welds only hold the pieces in place |
+
+Solid models beside the strip and Hertz checks ([`docs/solid_cases.md`](solid_cases.md)):
+
+| piece | solid model, first yield | mesh |
+|---|---|---|
+| top plate 4 x 6 x 1/2 in on a 1 in bar | 13,770 lb (61.3 kN) | 0.05 in through the plate |
+| top plate 4 x 6 x 5/8 in on a 1 in bar | 20,950 lb (93.2 kN) | 0.0625 in through the plate |
+| top plate 4 x 8 x 3/4 in on a 1 in bar | 17,410 lb (77.4 kN) | 0.075 in through the plate |
+| bar in a half pipe of 1.049 in inside diameter, scaled to 3 in | 20,760 lb (92.3 kN) | 0.015 in (0.38 mm) |
+

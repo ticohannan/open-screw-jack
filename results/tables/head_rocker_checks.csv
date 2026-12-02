@@ -1,0 +1,7 @@
+jack,mode,allowable_lb,note
+C1,rocker: top plate first yield in bending,12418,"each half a cantilever from the bar's edge, strip formula x 1.15; the solid model (results/tables/fea_tool_plates.csv) is higher; t = 0.5 in"
+C1,"rocker: bar in its half pipe, first yield under the contact",14065,"Hertz line contact, 1 in bar in 1"" Sch 40 with the wall 12.5 % thin (ID 1.082 in), 3 in long; yield where the peak pressure reaches 1.67 Fy (results/tables/fea_pin_seat.csv)"
+C1A,rocker: top plate first yield in bending,12418,"each half a cantilever from the bar's edge, strip formula x 1.15; the solid model (results/tables/fea_tool_plates.csv) is higher; t = 0.5 in"
+C1A,"rocker: bar in its half pipe, first yield under the contact",14065,"Hertz line contact, 1 in bar in 1"" Sch 40 with the wall 12.5 % thin (ID 1.082 in), 3 in long; yield where the peak pressure reaches 1.67 Fy (results/tables/fea_pin_seat.csv)"
+S1,rocker: top plate first yield in bending,17114,"each half a cantilever from the bar's edge, strip formula x 1.15; the solid model (results/tables/fea_tool_plates.csv) is higher; t = 0.75 in"
+S1,"rocker: bar in its half pipe, first yield under the contact",14065,"Hertz line contact, 1 in bar in 1"" Sch 40 with the wall 12.5 % thin (ID 1.082 in), 3 in long; yield where the peak pressure reaches 1.67 Fy (results/tables/fea_pin_seat.csv)"

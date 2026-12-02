@@ -1,0 +1,7 @@
+jack,head,key,height_in,rating_lb,rating_by,strength_lb,strength_by,free_along_1deg_lb,free_across_1deg_lb,free_along_2deg_lb,free_across_2deg_lb,free_along_3deg_lb,free_across_3deg_lb
+C1,welded,C1,18.875,6230,threads: turning under load (wear/galling),8801,top: bearing on wood (side grain),4941,4941,3565,3565,2634,2634
+C1,rocker,C1R,20.508,6230,threads: turning under load (wear/galling),9888,base: bearing on wood block (side grain),3367,5409,0,4541,0,3725
+C1A,welded,C1A,18.625,6548,threads: turning under load (wear/galling),9197,top: bearing on wood (side grain),5343,5343,4835,4835,4122,4122
+C1A,rocker,C1AR,20.258,6548,threads: turning under load (wear/galling),9888,base: bearing on wood block (side grain),4971,5781,3123,5048,0,4279
+S1,welded,S1,19.5,9395,threads: turning under load (wear/galling),15329,top: bearing on wood (side grain),9365,9365,8361,8361,6670,6670
+S1,rocker,S1R,21.383,9395,threads: turning under load (wear/galling),14065,"rocker: bar in its half pipe, first yield under the contact",7640,9090,4978,7807,3493,6458

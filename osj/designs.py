@@ -55,6 +55,7 @@ class Jack:
     role: str = "pier"                    # "pier", "low" (low-clearance pier jack) or "joist"
     tele: dict = None                     # telescoping body
     post: dict = None                     # timber post column
+    rocker: dict = None                   # rocker head on top of the welded head plate (ROCKER, `rocker_jack`)
     assumed: list = field(default_factory=list)
     notes: str = ""
 
@@ -86,6 +87,7 @@ class Jack:
     def height(self):
         h = self.base[1] + (self.body_total + self.cap[1] if self.body else 0) + self.h_screw + (RECESS_PROUD if self.recess else 0.0)
         h += self.top[2] if self.top[0] != "nut" else self.nut_h
+        if self.rocker: h += self.rocker["seat_t"] + self.rocker["pipe"].t_nom + self.rocker["bar_d"]
         if self.post: h += self.post["length"]
         return h
 
@@ -124,7 +126,7 @@ def top_footprint(j: Jack, fp):
     kind, b, t = j.top
     if kind == "nut":
         return j.af, 0.866 * j.af**2 / j.af      # width, equivalent depth (hex area / width)
-    attach = (j.head_af or j.af) if kind == "swivel" else j.screw.D
+    attach = j.rocker["bar_d"] if j.rocker else (j.head_af or j.af) if kind == "swivel" else j.screw.D
     if j.post:                                   # post end bears directly
         bb, dd = j.post["b"], j.post["d"]
         return bb, dd
@@ -302,7 +304,16 @@ def evaluate(j: Jack, site: Site = None):
         allowable=fpt * ck.bearing_area_factor(max(w_, d_)) * w_ * d_, kind="wood")
     # head plate bending: the beam's pressure on the bearing patch bends the plate over its support as a strip
     kind_, hw_, ht_ = j.top
-    if kind_ in ("plate", "swivel") and not j.head_stiff and not j.post:
+    if j.rocker:
+        r_ = j.rocker; pipe = r_["pipe"]
+        arm = d_ / 2 - r_["bar_d"] / 2
+        sig1 = 3 * arm**2 / (d_ * hw_ * ht_**2)
+        add("rocker: top plate first yield in bending", 36e3 / (HEAD_SCF_WELDED * sig1), 1.00,
+            f"each half a cantilever from the bar's edge, strip formula x {HEAD_SCF_WELDED:g}; the solid model (results/tables/fea_tool_plates.csv) is higher; t = {ht_:g} in")
+        add("rocker: bar in its half pipe, first yield under the contact", rocker_contact_yield(j), 1.00,
+            f"Hertz line contact, {r_['bar_d']:g} in bar in {pipe.label} with the wall {100 * (1 - ROCKER_WALL):.1f} % thin (ID {pipe.OD - 2 * ROCKER_WALL * pipe.t_nom:.3f} in), "
+            f"{r_['len']:g} in long; yield where the peak pressure reaches 1.67 Fy (results/tables/fea_pin_seat.csv)")
+    elif kind_ in ("plate", "swivel") and not j.head_stiff and not j.post:
         if kind_ == "plate":                         # welded on the screw end: overhang from the screw's root radius
             arm = d_ / 2 - th.d_minor / 2; scf = HEAD_SCF_WELDED
             how = f"welded on the screw end, strip formula x {scf:g}"
@@ -390,10 +401,15 @@ def layout(j: Jack, site: Site = None, crush="mean"):
     head = site.header or site.beam
     fpt = site.fc_perp(head["grade"])
     tw, td = top_footprint(j, fpt)
+    if j.rocker:                                 # welded head plate, half pipe and lower half of the bar, then the rocking line
+        r_ = j.rocker
+        L.append(dict(type="rigid", name="rocker seat", L=r_["seat_t"] + r_["pipe"].t_nom + r_["bar_d"] / 2))
     if j.top[0] == "swivel":
-        L.append(dict(type="hinge", name="swivel"))
+        L.append(dict(type="hinge", name="swivel" if not j.rocker else "rocker"))
+    elif j.rocker:                               # sway across the beam: the bar bears along its length in the half pipe
+        L.append(dict(type="iface", name="bar/half pipe", w=j.rocker["len"], d=j.rocker["bar_d"], ks=E_STEEL / 1.0, fu=None))
     if not j.post:
-        L.append(dict(type="rigid", name="top plate", L=(j.top[2] if j.top[0] != "nut" else 0.01)))
+        L.append(dict(type="rigid", name="top plate", L=(j.top[2] if j.top[0] != "nut" else 0.01) + (j.rocker["bar_d"] / 2 if j.rocker else 0.0)))
     wood_iface("head/" + ("header" if site.header else "beam"), min(tw, head["w"]), min(td, head["d"]), [head])
     if site.header:
         L.append(dict(type="rigid", name="header", L=site.header["t"]))
@@ -616,6 +632,48 @@ def tall_jack(key, H_ft=8.0):
 TALL_KEYS = ("TC", "TS")
 TALL_VARIANTS = [tall_jack(k, 8.0) for k in TALL_KEYS]
 BY_KEY.update({v.key: v for v in TALL_VARIANTS})
+
+# ---- rocker head (docs/head_options.md) ----
+ROCKER_KEYS = ("C1", "C1A", "S1")
+ROCKER_WALL = 0.875       # Sch 40 pipe wall may be 12.5 % under nominal (ASTM A53); the contact check takes the thin wall
+ROCKER_FLARE = 5.0 / 16   # flare-bevel weld effective throat / radius of the round (AISC 360 Table J2.2) [AISC-FLARE]*
+ROCKER_MU = dict(greased=0.16, dry=0.74)   # static friction, mild steel on mild steel [FRIC-STEEL]
+ROCKER_TOP = {"C1": (4.0, 6.0, 0.5), "C1A": (4.0, 6.0, 0.5), "S1": (4.0, 8.0, 0.75)}   # loose top plate: across, along the beam, thickness
+
+
+def rocker_jack(key):
+    """The welded-head build `key` with a rocker head added on its head plate: a lengthwise half of 1 in Sch 40 pipe
+    welded across the head plate, a 1 in round bar welded under a loose top plate, the bar lying in the half pipe
+    (the rocking line runs across the beam, so the top plate follows a slope along the beam)."""
+    import dataclasses
+    j = BY_KEY[key]
+    w, L_, t_ = ROCKER_TOP[key]
+    return dataclasses.replace(j, key=key + "R", title=j.title + ", with a rocker head",
+                               top=("swivel", w, t_), head_len=L_,
+                               rocker=dict(seat_t=j.top[2], seat_len=j.head_len, bar_d=1.0, len=3.0, pipe=Pipe("1"), end_stop=(0.375, 1.25, 0.875)),
+                               assumed=list(j.assumed) + ["pin greased: dry steel on steel puts up to 4.6 times the moment into the screw"])
+
+
+def rocker_weld_capacity(j: Jack):
+    """Shear capacity (lb, ASD 0.3 FEXX on the throat) of the weaker pair of flare-bevel welds, bar to top plate or
+    half pipe to head plate, both sides, and the effective throat used (in)."""
+    r_ = j.rocker; pipe = r_["pipe"]
+    thr = min(ROCKER_FLARE * r_["bar_d"] / 2, ROCKER_FLARE * pipe.OD / 2, pipe.t_nom)
+    return 0.3 * ELECTRODE[j.weld[1]]["FEXX"] * thr * r_["len"] * 2, thr
+
+
+def rocker_contact_yield(j: Jack):
+    """First-yield load of the bar in its half pipe: Hertz line contact of a cylinder in a cylindrical seat,
+    yield where the peak pressure reaches 1.67 Fy. The pipe wall is taken at ROCKER_WALL of nominal."""
+    r_ = j.rocker; pipe = r_["pipe"]
+    Rp, Ri = r_["bar_d"] / 2, pipe.OD / 2 - ROCKER_WALL * pipe.t_nom
+    Rrel = Rp * Ri / (Ri - Rp)
+    Est = E_STEEL / (2 * (1 - 0.3**2))
+    return 2 * math.pi * Rrel * (1.67 * 36e3)**2 / (2 * Est) * r_["len"]
+
+
+ROCKER_VARIANTS = [rocker_jack(k) for k in ROCKER_KEYS]
+BY_KEY.update({v.key: v for v in ROCKER_VARIANTS})
 
 SITES = {
     "4x beam":            Site(name="4x beam (3.5 in wide)"),

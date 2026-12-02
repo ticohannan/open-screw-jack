@@ -1,0 +1,4 @@
+jack,top_plate,plate_stock_status,plate_stock_tag,added_height_in,added_weight_lb,material_usd
+C1,4 x 6 x 1/2,listed,SSLP,1.633,4.51,8.35
+C1A,4 x 6 x 1/2,listed,SSLP,1.633,4.51,8.35
+S1,4 x 8 x 3/4,estimate,by weight at the 1/2 x 6 flat price,1.883,7.92,13.63
