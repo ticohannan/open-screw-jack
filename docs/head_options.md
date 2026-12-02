@@ -30,7 +30,7 @@ Measure the slope of the beam's underside along its length over 2 ft (610 mm) wi
 | S1 | 3,040 lb (13.5 kN) | 0.33 deg (0.070 in per ft, 5.8 mm per m) | 0.15 in (3.8 mm) |
 | S1 | 6,080 lb (27.0 kN) | 0.23 deg (0.049 in per ft, 4.1 mm per m) | 0.15 in (3.8 mm) |
 
-From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
+Largest stress in the screw, 3 mm clear of the nut and the head. From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
 
 ## Rocker head: what the friction of the bar puts into the screw
 
@@ -45,7 +45,7 @@ Until the top plate turns on the bar, the bar's friction passes a moment of fric
 | S1 | greased | 0.16 | 17,140 lb (76.2 kN) | 9,395 lb (41.8 kN) |
 | S1 | dry | 0.74 | 10,970 lb (48.8 kN) | 9,395 lb (41.8 kN) |
 
-Below the build's rating greased: none; dry: C1, C1A. So the bar is greased. Stress per pound and per inch-pound from the solid model at the higher load (`results/tables/fea_slope.csv`). Friction values [FRIC-STEEL]: mild steel on mild steel, static.
+Estimate from the welded-head model, below the build's rating greased: none; dry: C1, C1A. So the bar is greased. Stress per pound and per inch-pound from the solid model at the higher load (`results/tables/fea_slope.csv`). Friction values [FRIC-STEEL]: mild steel on mild steel, static.
 
 ## Rocker head: pieces
 

@@ -100,6 +100,7 @@ Where the solid model tips, it tips later than the formula. The free-standing ra
 | rocker top plate on a 1 in (25.4 mm) bar, 4 x 6 x 5/8 in | 20,950 lb (93.2 kN) | 19,400 / 18,220 / 19,030 / 19,880 / 20,950 | 3.0 / 4.0 / 6.0 / 8.0 / 10.0 | 15,650 lb (69.6 kN) |
 | rocker top plate on a 1 in (25.4 mm) bar, 4 x 8 x 3/4 in | 17,410 lb (77.4 kN) | 16,170 / 17,550 / 16,720 / 18,040 / 17,410 | 3.0 / 4.0 / 6.0 / 8.0 / 10.0 | 15,330 lb (68.2 kN) |
 | toe plate, load 1-1/2 in (38 mm) from the heel, 1 x 3 in | 9,590 lb (42.7 kN) | 10,010 / 11,750 / 10,300 / 9,750 / 9,590 | 3.0 / 4.0 / 5.0 / 6.0 / 8.0 | 12,000 lb (53.4 kN) |
+| toe plate, load 1-1/2 in (38 mm) from the heel, 1 x 4 in | 12,540 lb (55.8 kN) | 15,720 / 13,200 / 12,540 | 4.0 / 6.0 / 8.0 | 16,000 lb (71.2 kN) |
 | toe plate, load 1-1/2 in (38 mm) from the heel, 3/4 x 4 in | 8,340 lb (37.1 kN) | 9,690 / 8,090 / 7,860 / 7,980 / 8,340 | 3.0 / 4.0 / 5.0 / 6.0 / 8.0 | 9,000 lb (40.0 kN) |
 
 These plates are not part of a jack; they are checked ahead of the shoring tools they belong to. The toe plate's largest stress is at the edge of the heel and still moves with the mesh.
@@ -108,7 +109,8 @@ These plates are not part of a jack; they are checked ahead of the shoring tools
 
 | seat | first yield, finest mesh | over the meshes run, lb | contact pressure there | depth of the largest stress | stress at the edge of the joint then | Hertz first yield |
 |---|---|---|---|---|---|---|
-| 1 in (25.4 mm) bar in a half pipe of 1.049 in (26.6 mm) inside diameter | 24,220 lb (107.7 kN) | 24,890 / 24,220 | 48.9 ksi (337 MPa) | 0.035 in (0.89 mm) | 41.9 ksi (289 MPa) | 26,700 lb (118.8 kN) |
+| 1 in (25.4 mm) bar in a half pipe of 1.049 in (26.6 mm) inside diameter | 24,310 lb (108.1 kN) | 24,890 / 24,450 / 24,210 / 24,400 / 24,310 | 49.1 ksi (339 MPa) | 0.036 in (0.91 mm) | 58.4 ksi (403 MPa) | 26,700 lb (118.8 kN) |
+| 1 in (25.4 mm) bar in a half pipe of 1.082 in (27.5 mm) inside diameter | 19,530 lb (86.9 kN) | 19,420 / 19,200 / 19,500 / 19,530 | 53.6 ksi (370 MPa) | 0.033 in (0.84 mm) | 40.2 ksi (277 MPa) | 16,460 lb (73.2 kN) |
 
 Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface of the pipe. The edge of the joint between the half pipe and its plate is a sharp notch in the model; in the jack the flare-bevel welds fill it, so it is left out of the first-yield reading and its stress is listed beside it.
 
@@ -116,12 +118,12 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 
 | jack | load | screw stress with the beam level | at 0.25 deg | at 0.5 deg | at 1 deg | slope where the screw first yields | mesh |
 |---|---|---|---|---|---|---|---|
-| C1 | 3,040 lb (13.5 kN) | 10.4 ksi (72 MPa) | 32.9 ksi (227 MPa) | 52.6 ksi (363 MPa) | 82.1 ksi (566 MPa) | 0.29 deg | 0.15 in (3.8 mm) |
-| C1 | 6,080 lb (27.0 kN) | 20.9 ksi (144 MPa) | 43.1 ksi (297 MPa) | 65.8 ksi (453 MPa) | 104.9 ksi (723 MPa) | 0.17 deg | 0.15 in (3.8 mm) |
-| C1A | 3,040 lb (13.5 kN) | 13.0 ksi (90 MPa) | 28.0 ksi (193 MPa) | 43.6 ksi (301 MPa) | 63.9 ksi (440 MPa) | 0.37 deg | 0.2 in (5.1 mm) |
-| C1A | 6,080 lb (27.0 kN) | 26.0 ksi (179 MPa) | 36.7 ksi (253 MPa) | 56.0 ksi (386 MPa) | 86.6 ksi (597 MPa) | 0.24 deg | 0.2 in (5.1 mm) |
-| S1 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 29.6 ksi (204 MPa) | 44.4 ksi (306 MPa) | 59.1 ksi (408 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
-| S1 | 6,080 lb (27.0 kN) | 14.0 ksi (97 MPa) | 37.0 ksi (255 MPa) | 59.0 ksi (407 MPa) | 87.7 ksi (604 MPa) | 0.24 deg | 0.2 in (5.1 mm) |
+| C1 | 3,040 lb (13.5 kN) | 14.0 ksi (96 MPa) | 36.7 ksi (253 MPa) | 57.7 ksi (398 MPa) | 89.6 ksi (618 MPa) | 0.24 deg | 0.1 in (2.5 mm) |
+| C1 | 6,080 lb (27.0 kN) | 27.9 ksi (192 MPa) | 49.4 ksi (341 MPa) | 73.2 ksi (505 MPa) | 115.1 ksi (793 MPa) | 0.11 deg | 0.1 in (2.5 mm) |
+| C1A | 3,040 lb (13.5 kN) | 9.3 ksi (64 MPa) | 29.3 ksi (202 MPa) | 45.2 ksi (312 MPa) | 66.1 ksi (456 MPa) | 0.35 deg | 0.15 in (3.8 mm) |
+| C1A | 6,080 lb (27.0 kN) | 18.6 ksi (129 MPa) | 38.9 ksi (268 MPa) | 58.6 ksi (404 MPa) | 89.8 ksi (619 MPa) | 0.21 deg | 0.15 in (3.8 mm) |
+| S1 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 30.1 ksi (207 MPa) | 45.4 ksi (313 MPa) | 60.5 ksi (417 MPa) | 0.33 deg | 0.15 in (3.8 mm) |
+| S1 | 6,080 lb (27.0 kN) | 10.8 ksi (74 MPa) | 37.5 ksi (259 MPa) | 60.1 ksi (414 MPa) | 89.4 ksi (617 MPa) | 0.23 deg | 0.15 in (3.8 mm) |
 
 A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel is kept elastic, so stresses over 36 ksi (248 MPa) only show how fast the stress climbs.
 
@@ -134,7 +136,7 @@ A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel i
 | 4x4 post on a 4x6 header | wet | 5,134 lb (22.8 kN) | 10,370 lb (46.1 kN) | 2.02 | 11,560 lb (51.4 kN) |  | 12,840 lb (57.1 kN) | 0.125 in (3.2 mm) |
 | 4x4 post on a 4x6 header, 3-1/2 x 7-1/2 x 3/8 in (89 x 191 x 9.5 mm) plate | wet | 9,937 lb (44.2 kN) | 18,490 lb (82.2 kN) | 1.86 | 20,240 lb (90.0 kN) | 18,460 lb (82.1 kN) | 24,840 lb (110.5 kN) | 0.125 in (3.2 mm) |
 | C1 base on a layer of 4x4s | wet | 6,057 lb (26.9 kN) | 15,180 lb (67.5 kN) | 2.51 | 17,990 lb (80.0 kN) |  | 24,230 lb (107.8 kN) | 0.15 in (3.8 mm) |
-| C1 base on a layer of 4x4s, 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate | wet | 13,628 lb (60.6 kN) | 29,750 lb (132.3 kN) | 2.18 | 33,560 lb (149.3 kN) | 35,610 lb (158.4 kN) | 43,610 lb (194.0 kN) | 0.15 in (3.8 mm) |
+| C1 base on a layer of 4x4s, 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate | wet | 13,628 lb (60.6 kN) | 30,340 lb (135.0 kN) | 2.23 | 33,170 lb (147.5 kN) | 36,260 lb (161.3 kN) | 40,880 lb (181.8 kN) | 0.15 in (3.8 mm) |
 
 The hand allowable is the design value; the wood's mean crushing stress is 1.67 times it, so a bend near that multiple is what the hand check expects. The wood is taken isotropic at its across-grain values (`docs/methods.md`, section 5); the layer under the jack is a closed layer of loose pieces with a joint under the jack's centre (cribs: [`docs/site_kit.md`](site_kit.md)). In the jack-on-a-crib rows the load is on part of the wood's face; an isotropic plastic material carries such a load at about three times its crushing stress, which wood across the grain is not known to do, so those rows do not raise the hand allowable.
 

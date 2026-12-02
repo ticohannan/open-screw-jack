@@ -67,9 +67,18 @@ print(cmp_.drop(columns=["rating_by", "strength_by"]).to_string(index=False))
 
 # %%
 sl = rd("fea_slope.csv")
-srows, frows = [], []
+srows, frows, rrows = [], [], []
+NOM = "slope_at_36ksi_nominal_deg" in sl and sl.slope_at_36ksi_nominal_deg.notna().any()
+if NOM:                                                             # the nominal reading (beam theory across the screw); see 03_solid_fea.py f11
+    sl = sl[sl.slope_at_36ksi_nominal_deg.notna() | sl.screw_nominal_psi_level.notna()].copy()
+    sl["slope_at_36ksi_deg"], sl["moment_at_36ksi_inlb"], sl["screw_psi_level"] = sl.slope_at_36ksi_nominal_deg, sl.moment_at_36ksi_nominal_inlb, sl.screw_nominal_psi_level
 if len(sl):
-    sl = finest(sl, ["variant", "load_lb"])
+    rk_rows = sl[sl.variant.str.contains(" pin ")]
+    for r in finest(rk_rows, ["variant", "load_lb"]).itertuples() if len(rk_rows) else []:
+        rrows.append(dict(jack=r.variant.split()[0][:-1], friction=float(r.variant.split()[-1]), load_lb=r.load_lb, mesh_h_in=r.mesh_h_in,
+                          screw_psi_level=r.screw_psi_level, screw_psi_1deg=getattr(r, "screw_nominal_psi_1deg", None),
+                          slope_at_first_yield_deg=r.slope_at_36ksi_deg))
+    sl = finest(sl[~sl.variant.str.contains(" pin ")], ["variant", "load_lb"])
     for k in KEYS:
         g = sl[sl.variant == k].sort_values("load_lb")
         if not len(g):
@@ -85,8 +94,10 @@ if len(sl):
             P_fy = 36e3 / (a_lb + a_M * mu * rr)
             frows.append(dict(jack=k, pin=cond, friction=mu, moment_per_lb_in=round(mu * rr, 3), screw_first_yield_lb=round(P_fy, -1),
                               rating_lb=int(cmp_[(cmp_.jack == k) & (cmp_["head"] == "rocker")].rating_lb.iloc[0]), from_mesh_in=hi.mesh_h_in))
-slope = pd.DataFrame(srows); fric = pd.DataFrame(frows)
+slope = pd.DataFrame(srows); fric = pd.DataFrame(frows); rock = pd.DataFrame(rrows)
 slope.to_csv(TAB / "head_slope_limits.csv", index=False); fric.to_csv(TAB / "head_rocker_friction.csv", index=False)
+if len(rock):
+    rock.to_csv(TAB / "head_rocker_slope.csv", index=False); print(rock.to_string(index=False))
 print(slope.to_string(index=False)); print(fric.to_string(index=False))
 
 # %% [markdown]
@@ -186,7 +197,9 @@ L += ["", f"The free-standing figures are for a jack standing alone, leaning 2 d
       "| jack | load | slope at first yield of the screw | mesh of the solid model |", "|---|---|---|---|"]
 for r in slope.itertuples():
     L.append(f"| {r.jack} | {lbf(r.load_lb)} | {pc(r.slope_at_first_yield_deg)} | {dec(r.mesh_h_in)} |")
-L += ["", "From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, "
+L += ["", ("Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head "
+            "(the largest stress at the screw's bonded corners grows with the mesh and is not used). " if NOM else "Largest stress in the screw, 3 mm clear of the nut and the head. ") +
+      "From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, "
       "[`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.", "",
       "## Rocker head: what the friction of the bar puts into the screw", "",
       "Until the top plate turns on the bar, the bar's friction passes a moment of friction x load x bar radius into the screw. The screw first yields at:", "",
@@ -194,7 +207,14 @@ L += ["", "From the solid model of the jack between its base and a beam tilted a
 for r in fric.itertuples():
     L.append(f"| {r.jack} | {r.pin} | {r.friction:g} | {lbf(r.screw_first_yield_lb)} | {lbf(r.rating_lb)} |")
 low = lambda c: ", ".join(fric[(fric.pin == c) & (fric.screw_first_yield_lb < fric.rating_lb)].jack) or "none"
-L += ["", f"Below the build's rating greased: {low('greased')}; dry: {low('dry')}. So the bar is greased. "
+if len(rock):
+    L += ["", "The same jack with the rocker head in the solid model, the bar in its half pipe with contact and friction, the beam tilted 1 deg:", "",
+          "| jack | friction | load | screw stress, beam level | at 1 deg | slope at first yield | mesh |", "|---|---|---|---|---|---|---|"]
+    ks = lambda v: f"{v / 1000:.1f} ksi ({v * 0.00689476:.0f} MPa)" if pd.notna(v) else "not run"
+    for r in rock.itertuples():
+        L.append(f"| {r.jack} | {r.friction:g} | {lbf(r.load_lb)} | {ks(r.screw_psi_level)} | {ks(r.screw_psi_1deg)} | "
+                 f"{(pc(r.slope_at_first_yield_deg) if pd.notna(r.slope_at_first_yield_deg) else 'not reached by 1 deg')} | {dec(r.mesh_h_in)} |")
+L += ["", f"Estimate from the welded-head model, below the build's rating greased: {low('greased')}; dry: {low('dry')}. So the bar is greased. "
       "Stress per pound and per inch-pound from the solid model at the higher load (`results/tables/fea_slope.csv`). Friction values [FRIC-STEEL]: mild steel on mild steel, static.", "",
       "## Rocker head: pieces", "",
       "![rocker head](../results/figs/ROCKER_head.png)", "",
