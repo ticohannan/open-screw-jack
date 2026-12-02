@@ -23,12 +23,12 @@ Measure the slope of the beam's underside along its length over 2 ft (610 mm) wi
 
 | jack | load | slope at first yield of the screw | mesh of the solid model |
 |---|---|---|---|
-| C1 | 3,040 lb (13.5 kN) | 0.29 deg (0.060 in per ft, 5.0 mm per m) | 0.15 in (3.8 mm) |
-| C1 | 6,080 lb (27.0 kN) | 0.17 deg (0.036 in per ft, 3.0 mm per m) | 0.15 in (3.8 mm) |
-| C1A | 3,040 lb (13.5 kN) | 0.37 deg (0.077 in per ft, 6.4 mm per m) | 0.20 in (5.1 mm) |
-| C1A | 6,080 lb (27.0 kN) | 0.24 deg (0.051 in per ft, 4.2 mm per m) | 0.20 in (5.1 mm) |
-| S1 | 3,040 lb (13.5 kN) | 0.34 deg (0.072 in per ft, 6.0 mm per m) | 0.20 in (5.1 mm) |
-| S1 | 6,080 lb (27.0 kN) | 0.24 deg (0.050 in per ft, 4.2 mm per m) | 0.20 in (5.1 mm) |
+| C1 | 3,040 lb (13.5 kN) | 0.24 deg (0.051 in per ft, 4.2 mm per m) | 0.10 in (2.5 mm) |
+| C1 | 6,080 lb (27.0 kN) | 0.11 deg (0.023 in per ft, 1.9 mm per m) | 0.10 in (2.5 mm) |
+| C1A | 3,040 lb (13.5 kN) | 0.35 deg (0.072 in per ft, 6.0 mm per m) | 0.15 in (3.8 mm) |
+| C1A | 6,080 lb (27.0 kN) | 0.21 deg (0.045 in per ft, 3.8 mm per m) | 0.15 in (3.8 mm) |
+| S1 | 3,040 lb (13.5 kN) | 0.33 deg (0.070 in per ft, 5.8 mm per m) | 0.15 in (3.8 mm) |
+| S1 | 6,080 lb (27.0 kN) | 0.23 deg (0.049 in per ft, 4.1 mm per m) | 0.15 in (3.8 mm) |
 
 From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
 
@@ -38,12 +38,12 @@ Until the top plate turns on the bar, the bar's friction passes a moment of fric
 
 | jack | bar | friction* | screw first yield | rating of the rocker build |
 |---|---|---|---|---|
-| C1 | greased | 0.16 | 8,320 lb (37.0 kN) | 6,230 lb (27.7 kN) |
-| C1 | dry | 0.74 | 4,750 lb (21.1 kN) | 6,230 lb (27.7 kN) |
-| C1A | greased | 0.16 | 7,910 lb (35.2 kN) | 6,548 lb (29.1 kN) |
-| C1A | dry | 0.74 | 6,490 lb (28.9 kN) | 6,548 lb (29.1 kN) |
-| S1 | greased | 0.16 | 13,950 lb (62.1 kN) | 9,395 lb (41.8 kN) |
-| S1 | dry | 0.74 | 10,030 lb (44.6 kN) | 9,395 lb (41.8 kN) |
+| C1 | greased | 0.16 | 6,720 lb (29.9 kN) | 6,230 lb (27.7 kN) |
+| C1 | dry | 0.74 | 4,410 lb (19.6 kN) | 6,230 lb (27.7 kN) |
+| C1A | greased | 0.16 | 9,990 lb (44.4 kN) | 6,548 lb (29.1 kN) |
+| C1A | dry | 0.74 | 6,480 lb (28.8 kN) | 6,548 lb (29.1 kN) |
+| S1 | greased | 0.16 | 17,140 lb (76.2 kN) | 9,395 lb (41.8 kN) |
+| S1 | dry | 0.74 | 10,970 lb (48.8 kN) | 9,395 lb (41.8 kN) |
 
 Below the build's rating greased: none; dry: C1, C1A. So the bar is greased. Stress per pound and per inch-pound from the solid model at the higher load (`results/tables/fea_slope.csv`). Friction values [FRIC-STEEL]: mild steel on mild steel, static.
 
@@ -102,5 +102,6 @@ Solid models beside the strip and Hertz checks ([`docs/solid_cases.md`](solid_ca
 | top plate 4 x 6 x 1/2 in on a 1 in bar | 13,770 lb (61.3 kN) | 0.05 in through the plate |
 | top plate 4 x 6 x 5/8 in on a 1 in bar | 20,950 lb (93.2 kN) | 0.0625 in through the plate |
 | top plate 4 x 8 x 3/4 in on a 1 in bar | 17,410 lb (77.4 kN) | 0.075 in through the plate |
-| bar in a half pipe of 1.049 in inside diameter, scaled to 3 in | 20,760 lb (92.3 kN) | 0.015 in (0.38 mm) |
+| bar in a half pipe of 1.049 in inside diameter, scaled to 3 in | 20,837 lb (92.7 kN) | 0.007 in (0.19 mm) |
+| bar in a half pipe of 1.082 in inside diameter, scaled to 3 in | 16,740 lb (74.5 kN) | 0.007 in (0.19 mm) |
 
