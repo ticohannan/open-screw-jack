@@ -5,10 +5,37 @@ this module writes the input deck, runs the solver and reads results back.
 
 Parts that touch are meshed as one conforming body (bonded).  Units: in, lbf, psi.
 """
-import math, os, re, subprocess, pathlib
+import math, os, re, subprocess, pathlib, time, json, functools
 import numpy as np
 import gmsh
 from .data import E_STEEL, NU_STEEL, WOOD_ORTHO
+
+
+def _timed(kind):
+    """Time a Solid method and, when the environment variable OSJ_TIMING names a file, append one JSON line to it
+    (kind, case tag, seconds, threads, nodes, the label in OSJ_HOST, and for a solve: return code, solver,
+    increments)."""
+    def deco(f):
+        @functools.wraps(f)
+        def g(self, *a, **k):
+            t0 = time.perf_counter(); out = f(self, *a, **k); dt = time.perf_counter() - t0
+            path = os.environ.get("OSJ_TIMING")
+            if path:
+                rec = dict(kind=kind, tag=self.dir.name, s=round(dt, 2), threads=os.environ.get("OSJ_THREADS", "2"),
+                           nodes=int(len(getattr(self, "nid", ()))), host=os.environ.get("OSJ_HOST", ""), at=time.strftime("%Y-%m-%dT%H:%M:%S"))
+                if kind == "solve":
+                    job = a[0] if a else k.get("job")
+                    inp = (self.dir / f"{job}.inp"); sta = (self.dir / f"{job}.sta")
+                    rec.update(rc=out, solver="iterative" if inp.exists() and "SOLVER=ITERATIVE" in inp.read_text(errors="ignore") else "direct",
+                               increments=sum(1 for ln in sta.read_text(errors="ignore").splitlines()[2:] if ln.strip()[:1].isdigit()) if sta.exists() else None,
+                               reused=bool(os.environ.get("OSJ_REUSE")))
+                if kind == "read":
+                    rec.update(mb=round((self.dir / f"{a[0]}.frd").stat().st_size / 1e6, 1))
+                with open(path, "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(rec) + "\n")
+            return out
+        return g
+    return deco
 
 CCX = os.environ.get("CCX", "ccx")
 STEEL_EL = f"*MATERIAL, NAME=STEEL\n*ELASTIC\n{E_STEEL:.6g}, {NU_STEEL}\n"
@@ -67,6 +94,7 @@ class Solid:
         self.vols.append((t, mat, h)); return t
 
     # ---- mesh ----
+    @_timed("mesh")
     def mesh(self, hmax=0.4, order=2):
         ents = [(3, v[0]) for v in self.vols]
         out, omap = self.occ.fragment(ents, []) if len(ents) > 1 else (ents, [[e] for e in ents])
@@ -217,6 +245,7 @@ class Solid:
     def nearest(self, x, y, z):
         return int(self.nid[np.argmin(((self.xyz - np.array([x, y, z]))**2).sum(1))])
 
+    @_timed("write")
     def write(self, materials, fix_pred, steps, orient=None, job=None, monitor=None, extra=""):
         """steps: list of dict(kind='static'|'buckle'|'plastic', loads={node: fvec}, nmodes=3)."""
         job = job or self.name
@@ -263,6 +292,7 @@ class Solid:
         (self.dir / f"{job}.inp").write_text("\n".join(L) + "\n")
         return job
 
+    @_timed("solve")
     def run(self, job, timeout=1500):
         """Run ccx. With the environment variable OSJ_REUSE=1 an existing result is kept and only re-read
         (Gmsh meshes the same geometry identically, so node numbers match)."""
@@ -278,6 +308,7 @@ class Solid:
         return r.returncode
 
     # ---- results ----
+    @_timed("read")
     def read_frd(self, job):
         """Return list of result blocks: dict(name, time, data{node: values}); time is the step time of the block."""
         blocks, cur, tm = [], None, None
