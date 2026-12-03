@@ -1,0 +1,83 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.2500000E+00
+
+     92225  0.000000E+00  0.000000E+00 -1.932262E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.2500000E+00
+
+     92225  1.461236E-02 -2.539034E-02 -1.520000E+03
+
+                                INCREMENT     2
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.5000000E+00
+
+     92225  0.000000E+00  0.000000E+00 -3.942819E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.5000000E+00
+
+     92225  2.782055E-02 -5.024487E-02 -3.040000E+03
+
+                                INCREMENT     3
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.8750000E+00
+
+     92225  0.000000E+00  0.000000E+00 -6.832281E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.8750000E+00
+
+     92225  5.043481E-02 -8.855534E-02 -5.320000E+03
+
+                                INCREMENT     4
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1000000E+01
+
+     92225  0.000000E+00  0.000000E+00 -7.713516E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1000000E+01
+
+     92225  5.954036E-02 -1.020987E-01 -6.080000E+03
+
+                        S T E P       2
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1005000E+01
+
+     92225  3.782785E-02  0.000000E+00 -6.751488E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1005000E+01
+
+     92225  1.196203E+03  4.928857E-03 -6.080000E+03
+
+                                INCREMENT     2
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1010000E+01
+
+     92225  7.565570E-02  0.000000E+00 -4.236684E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1010000E+01
+
+     92225  1.506209E+03 -1.533495E-01 -6.080000E+03
+
+                                INCREMENT     3
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1017500E+01
+
+     92225  1.323975E-01  0.000000E+00 -7.705798E-04
+
+ forces (fx,fy,fz) for set NREF and time  0.1017500E+01
+
+     92225  1.654336E+03 -1.273816E-01 -6.080000E+03
