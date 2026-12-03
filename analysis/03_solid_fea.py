@@ -877,6 +877,9 @@ if want("f13"):
 # largest pressure (nodal stress, so it overshoots near the head's edge) against its crushing value, and the slope at
 # which it reaches it. Without OSJ_F11_SLOPE, a rocker build is pushed sideways across the beam, where the bar
 # bears along its 3 in length and the rocker does not turn (the formula column uses that direction too).
+# Each slope run also gives the largest screw reading over the run and how far it falls after it (a dry bar may
+# stick, then slip), and writes its per-increment curve to results/fea/<case>/slope_curve.csv. OSJ_F11_RUN=<label>
+# gives a check run (finer increments, say) its own folder and its own table row.
 # Writes results/tables/fea_slope.csv.
 # Writes results/tables/fea_rocking.csv.
 
@@ -1065,7 +1068,7 @@ if want("f11"):
                     if ud:
                         U = s.field(ud[-1], 3); ib, ip = s.idx[s.nearest(-Lr / 2, 0.0, zb_)], s.idx[s.nearest(0.0, 0.0, zh + st_t)]     # bar end centre; head plate top
                         shift = (round(float(U[ib, 1] - U[ip, 1]), 4), round(float(U[ib, 2] - U[ip, 2]), 4))
-                wd = {}
+                wd = {}; wv = []
                 if hc and "WOOD" in s.elems:                              # wood just above the head: peak pressure against its crushing value
                     wn = np.unique(s.elems["WOOD"][1].ravel()); wi = np.array([s.idx[int(n_)] for n_ in wn if int(n_) in s.idx])
                     wi = wi[np.abs(s.xyz[wi, 2] - zt_) < 0.05]
@@ -1090,7 +1093,19 @@ if want("f11"):
                             screw_nominal_psi_1deg=round(float(np.interp(1.0, th_, vn))) if th_ and th_[-1] >= 1.0 - 1e-9 else None,
                             slope_at_36ksi_nominal_deg=None if fyn is None else round(fyn, 3),
                             moment_at_36ksi_nominal_inlb=None if (fyn is None or len(M) != len(Mth)) else round(float(np.interp(fyn, [0.0] + Mth, [0.0] + M))))
-                tagv = ("" if pivot == "beam" else f" pivot {pivot}") + ("" if "OSJ_F11_HEAD_MU" not in os.environ else f" head {srow_x['head_mu']:g}")
+                im = int(np.nanargmax(vn)) if vn else None             # largest reading over the run (a dry bar can stick, then slip)
+                srow_x.update(screw_psi_max=round(max(vm)) if vm else None, screw_nominal_psi_max=None if im is None else round(vn[im]),
+                              slope_at_nominal_max_deg=None if im is None else round(th_[im], 3),
+                              screw_nominal_drop_after_max_pct=None if im is None or vn[im] <= 0 else round(100 * (vn[im] - vn[-1]) / vn[im], 1))
+                cv = pd.DataFrame(dict(slope_deg=np.round(th_, 4), screw_peak_psi=np.round(vm), screw_nominal_psi=np.round(vn)))
+                if wd and len(wv) == len(th_):
+                    cv["wood_peak_psi"] = np.round(wv)
+                if len(M) == len(Mth) and b1:
+                    cv["moment_inlb"] = [0.0] + [round(m_) for m_ in M]
+                if len(side) == len(th_):
+                    cv["platen_side_force_lb"] = np.round(np.abs(side))
+                cv.to_csv(FEA / tag / "slope_curve.csv", index=False)  # per-increment curve beside the deck
+                tagv = ("" if pivot == "beam" else f" pivot {pivot}") + ("" if "OSJ_F11_HEAD_MU" not in os.environ else f" head {srow_x['head_mu']:g}") + (f" {run}" if run else "")
                 srow["variant"] += tagv; srow.update(srow_x)
                 print(srow, flush=True)
                 merge_rows("fea_slope.csv", pd.DataFrame([srow]), ["variant", "load_lb", "mesh_h_in", "wood"])
