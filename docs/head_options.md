@@ -32,33 +32,25 @@ Measure the slope of the beam's underside along its length over 2 ft (610 mm) wi
 
 Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
 
-## Rocker head: what the friction of the bar puts into the screw
+## Rocker head: what still reaches the screw
 
-Until the top plate turns on the bar, the bar's friction passes a moment of friction x load x bar radius into the screw. The screw first yields at:
+Solid model of the jack with the rocker head (case f11 with a slope), the bar in its half pipe with contact and friction, the beam tilted 1 deg along its length:
 
-| jack | bar | friction* | screw first yield | rating of the rocker build |
-|---|---|---|---|---|
-| C1 | greased | 0.16 | 13,210 lb (58.8 kN) | 6,230 lb (27.7 kN) |
-| C1 | dry | 0.74 | 5,880 lb (26.2 kN) | 6,230 lb (27.7 kN) |
-| C1A | greased | 0.16 | 19,600 lb (87.2 kN) | 6,548 lb (29.1 kN) |
-| C1A | dry | 0.74 | 9,380 lb (41.7 kN) | 6,548 lb (29.1 kN) |
-| S1 | greased | 0.16 | 29,470 lb (131.1 kN) | 9,395 lb (41.8 kN) |
-| S1 | dry | 0.74 | 14,960 lb (66.5 kN) | 9,395 lb (41.8 kN) |
+| jack | bar | friction* | load | screw stress, beam level | at 1 deg | slope at first yield | mesh |
+|---|---|---|---|---|---|---|---|
+| C1 | greased | 0.16 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 19.8 ksi (136 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
+| C1 | dry | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 16.0 ksi (111 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
+| C1 | greased | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.7 ksi (219 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
+| C1 | dry | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 26.7 ksi (184 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
+| C1A | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 19.4 ksi (134 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| C1A | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 34.4 ksi (237 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| S1 | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.5 ksi (93 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| S1 | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.9 ksi (172 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
 
-The same jack with the rocker head in the solid model, the bar in its half pipe with contact and friction, the beam tilted 1 deg:
+The welded head on the same jack first yields at C1 0.28 deg (0.059 in per ft, 4.9 mm per m), C1A 0.35 deg (0.074 in per ft, 6.2 mm per m), S1 0.29 deg (0.061 in per ft, 5.1 mm per m) (table above). With the rocker no run reached first yield by 1 deg.
+Greased and dry differ by at most 19 % at 1 deg, the dry bar lower: grease is not needed for strength. The moment that reaches the screw is larger than friction x load x bar radius, so it is not set by friction alone.
 
-| jack | friction | load | screw stress, beam level | at 1 deg | slope at first yield | mesh |
-|---|---|---|---|---|---|---|
-| C1 | 0.16 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 19.8 ksi (136 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
-| C1 | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.7 ksi (219 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
-| C1 | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 16.0 ksi (111 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
-| C1 | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 26.7 ksi (184 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
-| C1A | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 34.4 ksi (237 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| C1A | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 19.4 ksi (134 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| S1 | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.5 ksi (93 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| S1 | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.9 ksi (172 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-
-Estimate from the welded-head model, below the build's rating greased: none; dry: C1. So the bar is greased. Stress per pound and per inch-pound from the solid model at the higher load (`results/tables/fea_slope.csv`). Friction values [FRIC-STEEL]: mild steel on mild steel, static.
+Friction values [FRIC-STEEL]: mild steel on mild steel, static.
 
 ## Rocker head: pieces
 
@@ -87,14 +79,14 @@ Material: plate at the cheapest listed stick per inch [SSLP], bar by weight at t
 3. Mark the centre line of the welded head plate across the beam (the plate's short way). Lay a half pipe on it, open side up, centred on the screw, and weld it with a flare-bevel weld along both sides.
 4. Cut the bar 3 in (76 mm) long and grind the ends square. Mark the top plate's centre line across its short way, lay the bar on it centred, and weld it with a flare-bevel weld along both sides. Drill the two lag holes.
 5. Set the bar in the half pipe and weld the two end stops under the top plate, one at each end of the bar, each 1/16 in (2 mm) clear of the half pipe's end, so the top plate cannot slide off across the beam.
-6. Grease the bar and the inside of the half pipe (any wheel-bearing or general-purpose grease).
+6. Clean the bar and the inside of the half pipe of scale and spatter so the bar turns freely; grease is optional.
 
 ## Rocker head: use steps
 
 1. Lag the top plate to the underside of the beam, long side along the beam, centred where the jack will stand.
 2. Set the jack under it on its pad ([`docs/site_kit.md`](site_kit.md)) and run the screw up until the bar seats in the half pipe; check that the end stops straddle the half pipe.
 3. Lift. If the jack stands free, brace it along the beam unless its free-standing figure above passes 3,040 lb (13.5 kN).
-4. Re-grease the bar each time the head comes apart; a dry bar puts several times the moment into the screw (table above).
+4. Keep grit out of the half pipe; check that the top plate turns on the bar before each lift.
 
 ## Rocker head: checks
 
