@@ -66,3 +66,62 @@ def sources(item):
         if re.search(pat, item):
             return lst
     return []
+
+
+# Seller directory: every seller the pages name, plus Houston yards found as alternatives to price against.
+# reach: "Houston walk-in" (a counter or yard open to the public in the Houston area), "online", "mail order".
+# status: what was read. "listing" = a directory or store page shows it exists and what it sells; no price read.
+SELLERS = [  # name, reach, kind, where, sells (for these builds), url, tag, status
+    ("The Home Depot", "Houston walk-in", "home center", "many Houston stores",
+     "ground-contact treated Southern Pine 2x4 to 6x6, black pipe nipples and 4 ft pipe, lags", "https://www.homedepot.com", "HD, HD-PT, HD-PIPE, HD-NIP, HD-NIP1", "prices read"),
+    ("Lowe's", "Houston walk-in", "home center", "many Houston stores",
+     "treated lumber incl. 4x6, jack posts", "https://www.lowes.com", "LOWES, TIGER", "prices read"),
+    ("84 Lumber", "Houston walk-in", "lumber yard", "11203 Galveston Rd, Houston 77034",
+     "treated lumber and timbers; lengths over 16 ft", "https://www.84lumber.com", "HOU-YARDS", "listing"),
+    ("Stahlman Lumber Company", "Houston walk-in", "lumber yard", "13913 Greenland Dr, Stafford 77477",
+     "yellow pine, treated and dimensional lumber, hardware", "https://www.doitbest.com/stahlman-lumber-company/", "HOU-YARDS", "listing"),
+    ("Big Z Lumber Co.", "Houston walk-in", "lumber yard", "7225 Cullen Blvd, Houston 77021",
+     "lumber and hardware", "https://www.bbb.org/us/tx/houston/category/lumber-store", "HOU-YARDS", "listing"),
+    ("Decks & Docks Lumber (Houston)", "Houston walk-in", "lumber yard", "Houston yard (formerly Bayou City Lumber)",
+     "pressure-treated lumber and timbers, marine hardware", "https://www.decks-docks.com/locations/houston-tx", "HOU-YARDS", "listing"),
+    ("Steel Supply, L.P.", "Houston walk-in", "steel service center", "14130 West Rd and 10600 Telephone Rd, Houston",
+     "A36 flat bar, round bar, black Sch 40 and Sch 80 pipe, cut to length", "https://www.steelsupplylp.com", "SSLP, SSLP-RND", "prices read"),
+    ("Texas Iron & Metal", "Houston walk-in", "surplus steel yard", "865 Lockwood Dr, Houston",
+     "less-than-prime plate, bar and pipe by the pound", "https://www.texasironandmetal.com", "TIM", "prices read"),
+    ("Bayou City Bolt & Supply", "Houston walk-in", "fastener counter", "6331 Cullen Blvd, Houston 77021",
+     "bolts, nuts, threaded rod, anchors; small quantities", "https://bayoucitybolt.com", "HOU-YARDS", "listing"),
+    ("Coastal Fastener Co.", "Houston walk-in", "fastener counter", "2415 W 11th St, Houston 77008",
+     "bolts, nuts, washers; sells to walk-ins", "https://www.superpages.com/houston-tx/bpp/coastal-fastener-co-21837607", "HOU-YARDS", "listing"),
+    ("Fastenal", "Houston walk-in", "fastener counter", "3600 Harrisburg Blvd, Houston",
+     "Acme and UNC rod, nuts, bolts (call for stock)", "https://www.fastenal.com", "", "named; no price or stock read"),
+    ("Walmart", "Houston walk-in", "general store", "many Houston stores",
+     "lag screws, grease and oil, bottle jacks, jack posts", "https://www.walmart.com", "WALMART, HILLMAN, WM-LUBE, WM-BJ", "prices read"),
+    ("Zoro", "online", "industrial supply", "ships",
+     "coupling nuts, Acme nuts and rod, lags, electrodes, pipe nipples, bottle jacks", "https://www.zoro.com", "ZORO, ZORO-CN, ZORO-ROD, ZORO-NIP, ZORO-BJ", "prices read"),
+    ("Bolt Depot", "online", "fastener store", "ships", "plain-finish 1\"-8 threaded rod", "https://boltdepot.com", "BOLTDEPOT", "prices read"),
+    ("US Cargo Control", "online", "fastener store", "ships", "plain A563 coupling nuts, plain Grade 2 hex nuts, A307 rod", "https://www.uscargocontrol.com", "USCC", "prices read"),
+    ("Roton Products", "mail order", "lead screws", "ships", "Acme rod by the foot, Acme nuts", "https://www.roton.com", "ROTON, ROTON-150", "prices read"),
+    ("McMaster-Carr", "online", "industrial supply", "ships", "bell-base screw jacks (comparison)", "https://www.mcmaster.com", "MCM", "listing"),
+    ("L.N. Curtis", "online", "fire and rescue supply", "ships", "Ellis screw jacks (comparison)", "https://www.lncurtis.com", "LNCURTIS", "prices read"),
+    ("GoVets", "online", "industrial supply", "ships", "Grade 5 1-1/4-5 Acme heavy hex nuts", "https://govets.com", "ACME-NUT-ALT", "prices read"),
+]
+
+# Prices seen on store web pages, for a reader pricing a build elsewhere. These are observations with a date, not the
+# inputs of the cost pages (osj/cost.py keeps its own dated table).
+PRICE_CHECKS = [  # item, seller, price $, unit, date read, url, tag
+    ('4x4 x 8 ft #2 ground-contact treated SYP', "The Home Depot", 10.68, "each", "2026-12-03", "https://www.homedepot.com/p/205220341", "HD-PT2"),
+    ('6x6 x 8 ft #2 ground-contact treated SP', "The Home Depot", 29.18, "each", "2026-12-03", "https://www.homedepot.com/b/Lumber-Composites-Timber/N-5yc1vZ2fkp9hk", "HD-PT2"),
+    ('6x6 x 10 ft #2 ground-contact treated SP', "The Home Depot", 40.88, "each", "2026-12-03", "https://www.homedepot.com/b/Lumber-Composites-Timber/N-5yc1vZ2fkp9hk", "HD-PT2"),
+    ('2x4 x 8 ft #2 Prime ground-contact treated SYP (WeatherShield)', "The Home Depot", 5.58, "each", "2026-12-03", "https://www.homedepot.com/p/301836994", "HD-PT2"),
+    ('2x6 x 8 ft #2 Prime ground-contact treated SP (WeatherShield)', "The Home Depot", 7.28, "each", "2026-12-03", "https://homedepot.com/b/Lumber-Composites/Estate-Swing/RDI/WeatherShield/8-ft/N-5yc1vZbqpgZ4l6Z9xwZnzmZ1z1rkql", "HD-PT2"),
+    ("1-1/4 in x 48 in black steel pipe (1148PBL)", "The Home Depot", 30.10, "each", "2026-11-25", "https://www.homedepot.com/p/PLUMBFLEX-1-1-4-in-x-48-in-Black-Steel-Pipe-1148PBL/307789987", "HD-PIPE"),
+    ("1 in x 6 in black steel nipple (PDB N1X6)", "The Home Depot", 3.99, "each", "2026-12-02", "https://homedepot.com/p/STZ-1-in-x-6-in-Black-Steel-Nipple-PDB-N1X6/316939817", "HD-NIP1"),
+    ("1/2 x 6 A36 flat bar, 10 ft", "Steel Supply, L.P.", 149.84, "each", "2026-11-24", SSLP_FLAT, "SSLP"),
+    ('1"-8 x 3 ft threaded rod, plain', "Bolt Depot", 37.91, "each", "2026-11-25", "https://boltdepot.com/Product-Details?product=23615", "BOLTDEPOT"),
+    ('1"-8 coupling nut, Grade A plain', "Zoro", 11.39, "each", "2026-11-25", "https://www.zoro.com/i/G013330634/", "ZORO-CN"),
+    ('1"-8 A563 coupling nut, plain', "US Cargo Control", 9.49, "each", "2026-11-25", "https://www.uscargocontrol.com/products/1-x-2-3-4-conquest-a563-coupler-nut", "USCC"),
+    ("1-1/4-5 Acme heavy hex nut, plain", "Zoro", 3.19, "each (sold in 12s)", "2026-11-24", "https://www.zoro.com/i/G222604021/", "ZORO"),
+    ("1-1/4-5 Acme rod", "Roton Products", 18.83, "per foot", "2026-11-24", "https://roton.com/family/acme-right-screws-and-nuts-7059474", "ROTON"),
+    ("3/8 x 4 hex lag, zinc (Hillman)", "Walmart", 54.74, "50-pack", "2026-11-24", "https://www.walmart.com/ip/125350505", "HILLMAN"),
+    ("Moly-lithium EP grease, 14 oz", "Walmart", 5.32, "each", "2026-11-25", "https://www.walmart.com/ip/235342424", "WM-LUBE"),
+]

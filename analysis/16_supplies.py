@@ -3,7 +3,7 @@
 # %% [markdown]
 # # 16 - Supplies: where to buy each build, wrenches, lubricant
 # Run from the repo root:  `python analysis/16_supplies.py`   (after 15)
-# Writes `docs/supplies.md` and `results/tables/supplies_<key>.csv`.
+# Writes `docs/supplies.md`, `results/tables/supplies_<key>.csv`, `results/tables/sellers.csv` and `results/tables/price_checks.csv`.
 
 # %%
 import sys, pathlib, math
@@ -93,6 +93,11 @@ holes = pd.DataFrame([
 
 p1, p2 = dz.head_collar(dz.BY_KEY["X1"]), dz.head_collar(dz.BY_KEY["X2"])
 xc1, xc2 = (dz.BY_KEY[k].head_af / 0.8660254 for k in ("X1", "X2"))
+sellers = pd.DataFrame(sp.SELLERS, columns=["name", "reach", "kind", "where", "sells", "url", "tag", "status"])
+sellers.to_csv(TAB / "sellers.csv", index=False)
+checks = pd.DataFrame(sp.PRICE_CHECKS, columns=["item", "seller", "price", "unit", "date_read", "url", "tag"])
+checks.to_csv(TAB / "price_checks.csv", index=False)
+
 doc = f"""# Supplies: where to buy, wrenches, lubricant
 
 Made by `analysis/16_supplies.py` from the cut lists, `osj/cost.py` and `osj/supplies.py`. Listings were read on 2026-11-24 and 2026-11-25.
@@ -191,9 +196,21 @@ The 1-1/2 in Acme screws (S1, X2) have the least margin. They still hold, but us
 
 Heights are the sellers' figures. With a 1-1/2 in pad they need 7-1/2 to 9 in under the beam (`docs/low_clearance.md`).
 
+## Sellers to price against
+
+Every seller the pages name, and Houston yards and fastener counters found as alternatives. A status of "listing" means a store or directory page shows the seller and what it stocks; no price was read there. Table `results/tables/sellers.csv`; sources in [`bibliography.md`](bibliography.md) under each tag.
+
+{md(sellers[["name", "reach", "kind", "where", "sells", "tag", "status"]])}
+
+## Prices seen on store pages
+
+Dated web prices, for anyone pricing the same items elsewhere; a store's shelf price may differ. Table `results/tables/price_checks.csv`.
+
+{md(checks[["item", "seller", "price", "unit", "date_read", "tag"]])}
+
 ## Not looked up
 
-- Walk-in prices at Houston fastener suppliers.
+- Walk-in prices at Houston fastener suppliers, and prices at the lumber yards marked listing.
 - 1/4 x 2 and 3/4 x 4 flat bar, and 1-1/4 in Schedule 40 pipe, at Steel Supply: priced by weight.
 - The steel grade of Roton's Acme screws and nuts.
 """

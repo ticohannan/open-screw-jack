@@ -286,8 +286,56 @@ The 1-1/2 in (38.1 mm) Acme screws (S1, X2) have the least margin. They still ho
 
 Heights are the sellers' figures. With a 1-1/2 in (38.1 mm) pad they need 7-1/2 to 9 in (229 mm) under the beam (`docs/low_clearance.md`).
 
+## Sellers to price against
+
+Every seller the pages name, and Houston yards and fastener counters found as alternatives. A status of "listing" means a store or directory page shows the seller and what it stocks; no price was read there. Table `results/tables/sellers.csv`; sources in [`bibliography.md`](bibliography.md) under each tag.
+
+| name | reach | kind | where | sells | tag | status |
+|---|---|---|---|---|---|---|
+| The Home Depot | Houston walk-in | home center | many Houston stores | ground-contact treated Southern Pine 2x4 to 6x6, black pipe nipples and 4 ft (1.22 m) pipe, lags | HD, HD-PT, HD-PIPE, HD-NIP, HD-NIP1 | prices read |
+| Lowe's | Houston walk-in | home center | many Houston stores | treated lumber incl. 4x6, jack posts | LOWES, TIGER | prices read |
+| 84 Lumber | Houston walk-in | lumber yard | 11203 Galveston Rd, Houston 77034 | treated lumber and timbers; lengths over 16 ft (4.88 m) | HOU-YARDS | listing |
+| Stahlman Lumber Company | Houston walk-in | lumber yard | 13913 Greenland Dr, Stafford 77477 | yellow pine, treated and dimensional lumber, hardware | HOU-YARDS | listing |
+| Big Z Lumber Co. | Houston walk-in | lumber yard | 7225 Cullen Blvd, Houston 77021 | lumber and hardware | HOU-YARDS | listing |
+| Decks & Docks Lumber (Houston) | Houston walk-in | lumber yard | Houston yard (formerly Bayou City Lumber) | pressure-treated lumber and timbers, marine hardware | HOU-YARDS | listing |
+| Steel Supply, L.P. | Houston walk-in | steel service center | 14130 West Rd and 10600 Telephone Rd, Houston | A36 flat bar, round bar, black Sch 40 and Sch 80 pipe, cut to length | SSLP, SSLP-RND | prices read |
+| Texas Iron & Metal | Houston walk-in | surplus steel yard | 865 Lockwood Dr, Houston | less-than-prime plate, bar and pipe by the pound | TIM | prices read |
+| Bayou City Bolt & Supply | Houston walk-in | fastener counter | 6331 Cullen Blvd, Houston 77021 | bolts, nuts, threaded rod, anchors; small quantities | HOU-YARDS | listing |
+| Coastal Fastener Co. | Houston walk-in | fastener counter | 2415 W 11th St, Houston 77008 | bolts, nuts, washers; sells to walk-ins | HOU-YARDS | listing |
+| Fastenal | Houston walk-in | fastener counter | 3600 Harrisburg Blvd, Houston | Acme and UNC rod, nuts, bolts (call for stock) |  | named; no price or stock read |
+| Walmart | Houston walk-in | general store | many Houston stores | lag screws, grease and oil, bottle jacks, jack posts | WALMART, HILLMAN, WM-LUBE, WM-BJ | prices read |
+| Zoro | online | industrial supply | ships | coupling nuts, Acme nuts and rod, lags, electrodes, pipe nipples, bottle jacks | ZORO, ZORO-CN, ZORO-ROD, ZORO-NIP, ZORO-BJ | prices read |
+| Bolt Depot | online | fastener store | ships | plain-finish 1"-8 threaded rod | BOLTDEPOT | prices read |
+| US Cargo Control | online | fastener store | ships | plain A563 coupling nuts, plain Grade 2 hex nuts, A307 rod | USCC | prices read |
+| Roton Products | mail order | lead screws | ships | Acme rod by the foot, Acme nuts | ROTON, ROTON-150 | prices read |
+| McMaster-Carr | online | industrial supply | ships | bell-base screw jacks (comparison) | MCM | listing |
+| L.N. Curtis | online | fire and rescue supply | ships | Ellis screw jacks (comparison) | LNCURTIS | prices read |
+| GoVets | online | industrial supply | ships | Grade 5 1-1/4-5 Acme heavy hex nuts | ACME-NUT-ALT | prices read |
+
+## Prices seen on store pages
+
+Dated web prices, for anyone pricing the same items elsewhere; a store's shelf price may differ. Table `results/tables/price_checks.csv`.
+
+| item | seller | price | unit | date_read | tag |
+|---|---|---|---|---|---|
+| 4x4 x 8 ft #2 ground-contact treated SYP | The Home Depot | 10.68 | each | 2026-12-03 | HD-PT2 |
+| 6x6 x 8 ft #2 ground-contact treated SP | The Home Depot | 29.18 | each | 2026-12-03 | HD-PT2 |
+| 6x6 x 10 ft #2 ground-contact treated SP | The Home Depot | 40.88 | each | 2026-12-03 | HD-PT2 |
+| 2x4 x 8 ft #2 Prime ground-contact treated SYP (WeatherShield) | The Home Depot | 5.58 | each | 2026-12-03 | HD-PT2 |
+| 2x6 x 8 ft #2 Prime ground-contact treated SP (WeatherShield) | The Home Depot | 7.28 | each | 2026-12-03 | HD-PT2 |
+| 1-1/4 in x 48 in black steel pipe (1148PBL) | The Home Depot | 30.10 | each | 2026-11-25 | HD-PIPE |
+| 1 in x 6 in black steel nipple (PDB N1X6) | The Home Depot | 3.99 | each | 2026-12-02 | HD-NIP1 |
+| 1/2 x 6 A36 flat bar, 10 ft | Steel Supply, L.P. | 149.84 | each | 2026-11-24 | SSLP |
+| 1"-8 x 3 ft threaded rod, plain | Bolt Depot | 37.91 | each | 2026-11-25 | BOLTDEPOT |
+| 1"-8 coupling nut, Grade A plain | Zoro | 11.39 | each | 2026-11-25 | ZORO-CN |
+| 1"-8 A563 coupling nut, plain | US Cargo Control | 9.49 | each | 2026-11-25 | USCC |
+| 1-1/4-5 Acme heavy hex nut, plain | Zoro | 3.19 | each (sold in 12s) | 2026-11-24 | ZORO |
+| 1-1/4-5 Acme rod | Roton Products | 18.83 | per foot | 2026-11-24 | ROTON |
+| 3/8 x 4 hex lag, zinc (Hillman) | Walmart | 54.74 | 50-pack | 2026-11-24 | HILLMAN |
+| Moly-lithium EP grease, 14 oz | Walmart | 5.32 | each | 2026-11-25 | WM-LUBE |
+
 ## Not looked up
 
-- Walk-in prices at Houston fastener suppliers.
+- Walk-in prices at Houston fastener suppliers, and prices at the lumber yards marked listing.
 - 1/4 x 2 and 3/4 x 4 flat bar, and 1-1/4 in Schedule 40 pipe, at Steel Supply: priced by weight.
 - The steel grade of Roton's Acme screws and nuts.
