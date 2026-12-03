@@ -1,0 +1,160 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.2500000E+00
+
+    114408  0.000000E+00  0.000000E+00 -1.510816E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.2500000E+00
+
+    114408 -9.926353E-02  1.378469E-01 -7.600000E+02
+
+                                INCREMENT     2
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.5000000E+00
+
+    114408  0.000000E+00  0.000000E+00 -2.968805E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.5000000E+00
+
+    114408 -1.415875E-01  2.416603E-01 -1.520000E+03
+
+                                INCREMENT     3
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.7500000E+00
+
+    114408  0.000000E+00  0.000000E+00 -4.418354E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.7500000E+00
+
+    114408 -1.624095E-01  1.400030E-01 -2.280000E+03
+
+                                INCREMENT     4
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1000000E+01
+
+    114408  0.000000E+00  0.000000E+00 -5.666063E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1000000E+01
+
+    114408 -1.670076E-01  2.002842E-01 -3.040000E+03
+
+                        S T E P       2
+
+
+                                INCREMENT     1
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1100000E+01
+
+    114409  1.011858E+03 -4.405496E-01 -1.305949E+00
+
+ forces (fx,fy,fz) for set NREF and time  0.1100000E+01
+
+    114408  1.412987E-01  3.309588E+02 -3.040000E+03
+
+                                INCREMENT     2
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1200000E+01
+
+    114409  1.485674E+03  4.706014E+00  8.363574E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1200000E+01
+
+    114408 -6.312362E-01  4.552188E+02 -3.040000E+03
+
+                                INCREMENT     3
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1300000E+01
+
+    114409  1.666802E+03  2.586053E+00  4.030217E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1300000E+01
+
+    114408 -3.812284E-01  4.939587E+02 -3.040000E+03
+
+                                INCREMENT     4
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1400000E+01
+
+    114409  1.784143E+03 -6.033568E+00 -6.757607E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1400000E+01
+
+    114408  7.125700E-01  5.161541E+02 -3.040000E+03
+
+                                INCREMENT     5
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1500000E+01
+
+    114409  1.882732E+03 -1.634201E+01 -1.737174E+00
+
+ forces (fx,fy,fz) for set NREF and time  0.1500000E+01
+
+    114408  1.966152E+00  5.328104E+02 -3.040000E+03
+
+                                INCREMENT     6
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1600000E+01
+
+    114409  1.927755E+03 -8.201326E+00 -8.109692E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1600000E+01
+
+    114408  9.588012E-01  5.417126E+02 -3.040000E+03
+
+                                INCREMENT     7
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1700000E+01
+
+    114409  1.885499E+03 -4.855273E+00 -3.959468E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1700000E+01
+
+    114408  5.556183E-01  5.396873E+02 -3.040000E+03
+
+                                INCREMENT     8
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1800000E+01
+
+    114409  1.841552E+03 -3.608691E+00 -2.330318E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1800000E+01
+
+    114408  3.863406E-01  5.367608E+02 -3.040000E+03
+
+                                INCREMENT     9
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1900000E+01
+
+    114409  1.796994E+03 -1.687627E+00 -6.256596E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1900000E+01
+
+    114408  1.580511E-01  5.334518E+02 -3.040000E+03
+
+                                INCREMENT    10
+
+
+ forces (fx,fy,fz) for set NROT and time  0.2000000E+01
+
+    114409  1.751790E+03  5.012873E-01 -1.454309E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.2000000E+01
+
+    114408 -1.191426E-01  5.298101E+02 -3.040000E+03

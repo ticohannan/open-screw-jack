@@ -42,12 +42,16 @@ Solid model of the jack with the rocker head (case f11 with a slope), the bar in
 | C1 | dry | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 16.0 ksi (111 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
 | C1 | greased | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.7 ksi (219 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
 | C1 | dry | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 26.7 ksi (184 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
-| C1A | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 19.4 ksi (134 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| C1A | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 34.4 ksi (237 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| S1 | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.5 ksi (93 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| S1 | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.9 ksi (172 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| C1A | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 19.4 ksi (133 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| C1A | dry | 0.74 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 17.8 ksi (123 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| C1A | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 34.2 ksi (236 MPa) | 1.19 deg (0.249 in per ft, 20.8 mm per m) | 0.20 in (5.1 mm) |
+| C1A | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 32.6 ksi (225 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| S1 | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.4 ksi (93 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| S1 | dry | 0.74 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 12.4 ksi (85 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| S1 | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.8 ksi (171 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| S1 | dry | 0.74 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 23.4 ksi (161 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
 
-The welded head on the same jack first yields at C1 0.28 deg (0.059 in per ft, 4.9 mm per m), C1A 0.35 deg (0.074 in per ft, 6.2 mm per m), S1 0.29 deg (0.061 in per ft, 5.1 mm per m) (table above). With the rocker no run reached first yield by 1 deg.
+The welded head on the same jack first yields at C1 0.28 deg (0.059 in per ft, 4.9 mm per m), C1A 0.35 deg (0.074 in per ft, 6.2 mm per m), S1 0.29 deg (0.061 in per ft, 5.1 mm per m) (table above). With the rocker the lowest slope at first yield is 1.19 deg (0.249 in per ft, 20.8 mm per m).
 Greased and dry differ by at most 19 % at 1 deg, the dry bar lower: grease is not needed for strength. The moment that reaches the screw is larger than friction x load x bar radius, so it is not set by friction alone.
 
 Friction values [FRIC-STEEL]: mild steel on mild steel, static.
