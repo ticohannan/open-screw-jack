@@ -255,6 +255,7 @@ the published tables are made on Linux with 2.21) and compared table by table wi
 
 ## Changelog
 
+- 2026-12-03: f11 slope can turn the beam about any height above its underside (`OSJ_F11_PIVOT=<in>`), to bracket how far the underside slides over the head; the side push it causes sets most of the moment in a rocker build's screw.
 - 2026-12-03: f11 rocker diagnostics (`OSJ_F11_PIVOT=bar`, `OSJ_F11_HEAD_MU`) and their readings (side force on the beam, the bar's shift in its pipe). The head options page takes the rocker's screw stress from the solid model in place of the friction estimate.
 - 2026-12-02: f11 slope reads the screw's nominal stress (beam theory across the free screw) beside the peak stress, which sat on the screw's bonded corners and did not converge; `OSJ_F11_REREAD` reads results on disk again; rocker builds can be run in f11 with the bar in frictional contact with its half pipe.
 - 2026-12-02: rocker-head builds C1R, C1AR and S1R (`designs.ROCKER_VARIANTS`, `docs/head_options.md`): the welded build with a half pipe on its head plate and a loose top plate on a 1 in bar. Checks: top plate strip, bar-in-pipe Hertz contact with the thin wall, friction moment into the screw from the solid model, free-standing with the rocking line as a hinge along the beam and as a 3 in steel bearing across it.

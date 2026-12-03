@@ -869,7 +869,9 @@ if want("f13"):
 # gradient over seven thin slices of the free screw, at least a radius from either corner, and carries the
 # extreme-fibre stress along the screw (linear, as the moment is) to the nut's top face and to the head; this is the
 # stress of beam theory, the one the hand checks use. OSJ_F11_REREAD=1 reads results already on disk again.
-# Rocker diagnostics: OSJ_F11_PIVOT=bar turns the beam about the bar's axis (no side push on the head),
+# Where the beam turns sets how far its underside slides over the head, and so the side push: OSJ_F11_PIVOT=<height>
+# turns it about a line that height (in) above its underside (0: the underside, no slide; 2.75: a 4x6's axis); the
+# default is 0.3 in above the 1 in wood layer. Rocker diagnostics: OSJ_F11_PIVOT=bar turns the beam about the bar's axis (no side push on the head),
 # OSJ_F11_HEAD_MU sets the friction between the head and the wood alone; the table gains the platen's side force and
 # the bar's shift against the pipe at the end of the tilt.
 # Writes results/tables/fea_slope.csv.
@@ -901,7 +903,7 @@ if want("f11"):
             elastic = os.environ.get("OSJ_F11_MAT", "plastic") == "elastic"      # steel kept elastic: separates yielding from contact trouble
             slope = float(os.environ.get("OSJ_F11_SLOPE", "0"))       # deg: step 2 tilts the beam along its length instead of pushing it sideways
             sfx = ("_col" if hc else "") + (f"_{run}" if run else "") + ("_slope" if slope else "") + \
-                  ("_pvbar" if os.environ.get("OSJ_F11_PIVOT") == "bar" else "") + \
+                  ("" if os.environ.get("OSJ_F11_PIVOT", "beam") == "beam" else "_pv" + os.environ["OSJ_F11_PIVOT"].replace(".", "p")) + \
                   (f"_hm{int(round(100 * float(os.environ['OSJ_F11_HEAD_MU'])))}" if "OSJ_F11_HEAD_MU" in os.environ else "") + \
                   (f"_mu{int(round(100 * float(os.environ.get('OSJ_F11_PIN_MU', dz.ROCKER_MU['greased']))))}" if j.rocker else "")
             tag = f"f11_rock_{key}_{int(P)}_{int(round(h * 1000))}" + sfx
@@ -947,8 +949,13 @@ if want("f11"):
             m2, s2 = s.split(i2, {"PLAT", "WOOD"} & set(s.elems))         # m2: head top faces, s2: platen or wood faces
             plat = sorted({int(v) for v in s.elems["PLAT"][1].ravel()})
             R, Q = int(s.nid.max()) + 1, int(s.nid.max()) + 2
-            pivot = os.environ.get("OSJ_F11_PIVOT", "beam")          # rocker diagnostic: "bar" turns the beam about the bar's axis (no side push)
-            zR = zb_ if (rk and pivot == "bar") else zt_ + hc + 0.3
+            pivot = os.environ.get("OSJ_F11_PIVOT", "beam")          # where the beam turns: "beam" (default, 0.3 in above the wood layer),
+            if rk and pivot == "bar":                                 # "bar" (the rocker's bar: no side push), or a height in inches
+                zR = zb_                                              # above the beam's underside (0: the underside; 2.75: a 4x6's axis)
+            elif pivot not in ("beam", "bar"):
+                zR = zt_ + float(pivot)
+            else:
+                zR = zt_ + hc + 0.3
             s.xyz = np.vstack([s.xyz, [[0, 0, zR], [0, 0, zR]]]); s.nid = np.concatenate([s.nid, [R, Q]])
             s.idx = {int(tg): i for i, tg in enumerate(s.nid)}
             wk = [s.nearest(j.af / 2, 0, zc + j.nut_h / 2), s.nearest(-j.af / 2, 0, zc + j.nut_h / 2)]
@@ -1054,7 +1061,7 @@ if want("f11"):
                     if ud:
                         U = s.field(ud[-1], 3); ib, ip = s.idx[s.nearest(-Lr / 2, 0.0, zb_)], s.idx[s.nearest(0.0, 0.0, zh + st_t)]     # bar end centre; head plate top
                         shift = (round(float(U[ib, 1] - U[ip, 1]), 4), round(float(U[ib, 2] - U[ip, 2]), 4))
-                srow_x = dict(pivot=pivot if rk else None, head_mu=float(os.environ.get("OSJ_F11_HEAD_MU", mu)),
+                srow_x = dict(pivot=pivot, head_mu=float(os.environ.get("OSJ_F11_HEAD_MU", mu)),
                               platen_side_force_end_lb=round(abs(side[-1])) if side else None,
                               bar_shift_end_y_in=None if shift is None else shift[0], bar_shift_end_z_in=None if shift is None else shift[1])
                 srow = dict(variant=key + (f" pin {float(os.environ.get('OSJ_F11_PIN_MU', dz.ROCKER_MU['greased'])):g}" if rk else ""), load_lb=P, mesh_h_in=h, wood=wood, nodes=nn, finished=rc == 0, slope_run_deg=round(th_[-1], 3) if th_ else 0.0,
@@ -1068,7 +1075,7 @@ if want("f11"):
                             slope_at_36ksi_nominal_deg=None if fyn is None else round(fyn, 3),
                             moment_at_36ksi_nominal_inlb=None if (fyn is None or len(M) != len(Mth)) else round(float(np.interp(fyn, [0.0] + Mth, [0.0] + M))))
                 tagv = ("" if pivot == "beam" else f" pivot {pivot}") + ("" if "OSJ_F11_HEAD_MU" not in os.environ else f" head {srow_x['head_mu']:g}")
-                srow["variant"] += tagv if rk else ""; srow.update(srow_x)
+                srow["variant"] += tagv; srow.update(srow_x)
                 print(srow, flush=True)
                 merge_rows("fea_slope.csv", pd.DataFrame([srow]), ["variant", "load_lb", "mesh_h_in", "wood"])
                 continue
