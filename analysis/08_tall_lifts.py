@@ -326,7 +326,7 @@ if fe:
     A(f"Solid model (CalculiX, {fe['nodes']:,} nodes): {fe['case']} {fe['solid_fe']:,} against {fe['beam_solver']:,} from the beam eigen-solver (ratio {fe['ratio']}).\n")
 A("## 6. What is assumed or not done\n")
 A("- Initial bow (length/500 and length/240) and end eccentricity (depth/6) are assumptions, not measurements. Sight down the actual post.\n"
-  "- NDS 15.4 interaction, the 2 % brace rule, the creep factor of 1.5 and the bending values for 4x6 (1,000 psi) and 6x6 (850 psi) are recalled, not re-read this session.\n"
+  "- NDS 15.4 interaction, the 2 % brace rule, the creep factor of 1.5 and the bending values for 4x6 (1,000 psi) and 6x6 (850 psi) are recalled (`*`) and not yet confirmed against the sources.\n"
   "- Knots, splits and grade below No.2 are not covered. Spliced posts are not covered.\n"
   "- CAD for three representative assemblies is in `cad/step/T-*.step`.\n")
 (DOC / "tall_lifts.md").write_text(dual("\n".join(S))); print("wrote docs/tall_lifts.md")

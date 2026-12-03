@@ -133,7 +133,7 @@ def nut_height(D, heavy=False):
 
 # --- Southern Pine reference design values, psi ------------------------------
 # Source: SPIB/SFPA Southern Pine reference design values effective 2013-06-01
-# (confirmed this session from southernpine.com Table 1) [SP-DV].
+# (confirmed from southernpine.com Table 1) [SP-DV].
 # 6x6 (timbers 5x5 and larger) from the same publication, Table 3, valid dry or wet [SP-DV].
 WOOD = {
     "SP No.2 2x4/4x4": dict(Fc_perp=565., Fc=1450., E=1.4e6, Emin=510e3, src="SP-DV"),
@@ -148,7 +148,7 @@ CM_WET = dict(Fc_perp=0.67, Fc=0.80, E=0.90)   # NDS wet-service factors (MC > 1
 FC_PERP_MEAN_FACTOR = 1.67
 FC_PERP_COV = 0.28   # Wood Handbook Table 5-6 coefficient of variation* [WH]
 # Elastic ratios for loblolly pine at ~12 % MC, Wood Handbook Table 5-1 [WH]
-# (ET/EL, ER/EL, GLR/EL, GLT/EL, GRT/EL confirmed this session; Poisson ratios recalled*).
+# (ET/EL, ER/EL, GLR/EL, GLT/EL, GRT/EL confirmed; Poisson ratios recalled*).
 WOOD_ORTHO = dict(ET_EL=0.078, ER_EL=0.113, GLR_EL=0.082, GLT_EL=0.081, GRT_EL=0.013,
                   nuLR=0.328, nuLT=0.292, nuRT=0.382)
 LUMBER = {  # nominal: dressed (b, d) in inches

@@ -175,6 +175,6 @@ Solid model (CalculiX, 69,365 nodes): 3 in (76.2 mm) pipe jack, 6 ft (1.83 m), f
 ## 6. What is assumed or not done
 
 - Initial bow (length/500 and length/240) and end eccentricity (depth/6) are assumptions, not measurements. Sight down the actual post.
-- NDS 15.4 interaction, the 2 % brace rule, the creep factor of 1.5 and the bending values for 4x6 (1,000 psi (6.89 MPa)) and 6x6 (850 psi (5.86 MPa)) are recalled, not re-read this session.
+- NDS 15.4 interaction, the 2 % brace rule, the creep factor of 1.5 and the bending values for 4x6 (1,000 psi (6.89 MPa)) and 6x6 (850 psi (5.86 MPa)) are recalled (`*`) and not yet confirmed against the sources.
 - Knots, splits and grade below No.2 are not covered. Spliced posts are not covered.
 - CAD for three representative assemblies is in `cad/step/T-*.step`.
