@@ -1,0 +1,13 @@
+height_ft,build,lap_in,allowable_lb,nds_formula_lb,share_of_single,clamp_side_force_lb,slip_in
+4,single post,0,11948,11948,1.0,0,0.0
+4,lapped 24 in,24,5433,11948,0.45,198,0.079
+4,lapped 36 in,36,7323,11948,0.61,1026,0.162
+6,single post,0,8446,8446,1.0,0,0.0
+6,lapped 24 in,24,4058,8446,0.48,118,0.036
+6,lapped 36 in,36,4832,8446,0.57,117,0.057
+8,single post,0,5462,5462,1.0,0,0.0
+8,lapped 24 in,24,3236,5462,0.59,583,0.016
+8,lapped 36 in,36,3459,5462,0.63,60,0.023
+10,single post,0,3675,3675,1.0,0,0.0
+10,lapped 24 in,24,2542,3675,0.69,37,0.01
+10,lapped 36 in,36,2612,3675,0.71,38,0.011
