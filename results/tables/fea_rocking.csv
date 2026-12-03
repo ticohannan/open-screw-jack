@@ -20,3 +20,5 @@ C1R,3040.0,0.2,columns,base,105342,False,0,,,,,2.1258,5.92,nut/cap plate + head/
 C1R,6080.0,0.2,columns,base,105342,False,0,,,,,1.6715,4.66,nut/cap plate + head/beam
 S1,9000.0,0.2,columns,base,87560,False,7,,,2079.5,0.4797,2.1681,6.34,nut/cap plate + head/beam
 S1,9000.0,0.2,linear,base,48456,False,4,,,2674.4,0.187,2.1681,6.34,nut/cap plate + head/beam
+S1R,3040.0,0.2,columns,base,140401,False,0,,,,,2.6875,7.16,nut/cap plate + bar/half pipe
+S1R,6080.0,0.2,columns,base,140401,False,0,,,,,2.4992,6.67,nut/cap plate + head/beam
