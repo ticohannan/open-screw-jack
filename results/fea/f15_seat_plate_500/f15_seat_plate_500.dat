@@ -7,53 +7,60 @@
 
  displacements (vx,vy,vz) for set MON and time  0.1000000E+00
 
-       265 -1.008260E-04  0.000000E+00 -3.783140E-03
+       265 -7.561991E-05  0.000000E+00 -2.837354E-03
 
                                 INCREMENT     4
 
 
  displacements (vx,vy,vz) for set MON and time  0.2000000E+00
 
-       265 -2.018610E-04  0.000000E+00 -7.567290E-03
+       265 -1.512398E-04  0.000000E+00 -5.674708E-03
 
                                 INCREMENT     6
 
 
  displacements (vx,vy,vz) for set MON and time  0.3000000E+00
 
-       265 -3.042946E-04  0.000000E+00 -1.135967E-02
+       265 -2.273299E-04  0.000000E+00 -8.514407E-03
 
                                 INCREMENT     8
 
 
  displacements (vx,vy,vz) for set MON and time  0.4000000E+00
 
-       265 -4.090113E-04  0.000000E+00 -1.517617E-02
+       265 -3.042952E-04  0.000000E+00 -1.135966E-02
 
                                 INCREMENT    10
 
 
  displacements (vx,vy,vz) for set MON and time  0.5000000E+00
 
-       265 -5.443112E-04  0.000000E+00 -1.964793E-02
+       265 -3.824406E-04  0.000000E+00 -1.421805E-02
 
                                 INCREMENT    12
 
 
  displacements (vx,vy,vz) for set MON and time  0.6000000E+00
 
-       265 -6.959838E-04  0.000000E+00 -3.165580E-02
+       265 -4.659938E-04  0.000000E+00 -1.713578E-02
 
                                 INCREMENT    14
 
 
  displacements (vx,vy,vz) for set MON and time  0.7000000E+00
 
-       265 -6.559568E-04  0.000000E+00 -1.927018E-01
+       265 -5.889040E-04  0.000000E+00 -2.139425E-02
 
-                                INCREMENT    18
+                                INCREMENT    16
 
 
  displacements (vx,vy,vz) for set MON and time  0.8000000E+00
 
-       265 -2.909347E-04  0.000000E+00 -1.125835E+00
+       265 -6.955815E-04  0.000000E+00 -3.156551E-02
+
+                                INCREMENT    21
+
+
+ displacements (vx,vy,vz) for set MON and time  0.1000000E+01
+
+       265 -5.457326E-04  0.000000E+00 -5.116608E-01

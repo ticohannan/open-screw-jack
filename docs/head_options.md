@@ -23,14 +23,14 @@ Measure the slope of the beam's underside along its length over 2 ft (610 mm) wi
 
 | jack | load | slope at first yield of the screw | mesh of the solid model |
 |---|---|---|---|
-| C1 | 3,040 lb (13.5 kN) | 0.24 deg (0.051 in per ft, 4.2 mm per m) | 0.10 in (2.5 mm) |
-| C1 | 6,080 lb (27.0 kN) | 0.11 deg (0.023 in per ft, 1.9 mm per m) | 0.10 in (2.5 mm) |
-| C1A | 3,040 lb (13.5 kN) | 0.35 deg (0.072 in per ft, 6.0 mm per m) | 0.15 in (3.8 mm) |
-| C1A | 6,080 lb (27.0 kN) | 0.21 deg (0.045 in per ft, 3.8 mm per m) | 0.15 in (3.8 mm) |
-| S1 | 3,040 lb (13.5 kN) | 0.33 deg (0.070 in per ft, 5.8 mm per m) | 0.15 in (3.8 mm) |
-| S1 | 6,080 lb (27.0 kN) | 0.23 deg (0.049 in per ft, 4.1 mm per m) | 0.15 in (3.8 mm) |
+| C1 | 3,040 lb (13.5 kN) | 0.35 deg (0.074 in per ft, 6.2 mm per m) | 0.10 in (2.5 mm) |
+| C1 | 6,080 lb (27.0 kN) | 0.28 deg (0.059 in per ft, 4.9 mm per m) | 0.10 in (2.5 mm) |
+| C1A | 3,040 lb (13.5 kN) | 0.47 deg (0.099 in per ft, 8.2 mm per m) | 0.10 in (2.5 mm) |
+| C1A | 6,080 lb (27.0 kN) | 0.35 deg (0.074 in per ft, 6.2 mm per m) | 0.10 in (2.5 mm) |
+| S1 | 3,040 lb (13.5 kN) | 0.41 deg (0.086 in per ft, 7.1 mm per m) | 0.10 in (2.5 mm) |
+| S1 | 6,080 lb (27.0 kN) | 0.29 deg (0.061 in per ft, 5.1 mm per m) | 0.10 in (2.5 mm) |
 
-Largest stress in the screw, 3 mm clear of the nut and the head. From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
+Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
 
 ## Rocker head: what the friction of the bar puts into the screw
 
@@ -38,14 +38,27 @@ Until the top plate turns on the bar, the bar's friction passes a moment of fric
 
 | jack | bar | friction* | screw first yield | rating of the rocker build |
 |---|---|---|---|---|
-| C1 | greased | 0.16 | 6,720 lb (29.9 kN) | 6,230 lb (27.7 kN) |
-| C1 | dry | 0.74 | 4,410 lb (19.6 kN) | 6,230 lb (27.7 kN) |
-| C1A | greased | 0.16 | 9,990 lb (44.4 kN) | 6,548 lb (29.1 kN) |
-| C1A | dry | 0.74 | 6,480 lb (28.8 kN) | 6,548 lb (29.1 kN) |
-| S1 | greased | 0.16 | 17,140 lb (76.2 kN) | 9,395 lb (41.8 kN) |
-| S1 | dry | 0.74 | 10,970 lb (48.8 kN) | 9,395 lb (41.8 kN) |
+| C1 | greased | 0.16 | 13,210 lb (58.8 kN) | 6,230 lb (27.7 kN) |
+| C1 | dry | 0.74 | 5,880 lb (26.2 kN) | 6,230 lb (27.7 kN) |
+| C1A | greased | 0.16 | 19,600 lb (87.2 kN) | 6,548 lb (29.1 kN) |
+| C1A | dry | 0.74 | 9,380 lb (41.7 kN) | 6,548 lb (29.1 kN) |
+| S1 | greased | 0.16 | 29,470 lb (131.1 kN) | 9,395 lb (41.8 kN) |
+| S1 | dry | 0.74 | 14,960 lb (66.5 kN) | 9,395 lb (41.8 kN) |
 
-Estimate from the welded-head model, below the build's rating greased: none; dry: C1, C1A. So the bar is greased. Stress per pound and per inch-pound from the solid model at the higher load (`results/tables/fea_slope.csv`). Friction values [FRIC-STEEL]: mild steel on mild steel, static.
+The same jack with the rocker head in the solid model, the bar in its half pipe with contact and friction, the beam tilted 1 deg:
+
+| jack | friction | load | screw stress, beam level | at 1 deg | slope at first yield | mesh |
+|---|---|---|---|---|---|---|
+| C1 | 0.16 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 19.8 ksi (136 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
+| C1 | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.7 ksi (219 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
+| C1 | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 16.0 ksi (111 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
+| C1 | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 26.7 ksi (184 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
+| C1A | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 34.4 ksi (237 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| C1A | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 19.4 ksi (134 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| S1 | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.5 ksi (93 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| S1 | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.9 ksi (172 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+
+Estimate from the welded-head model, below the build's rating greased: none; dry: C1. So the bar is greased. Stress per pound and per inch-pound from the solid model at the higher load (`results/tables/fea_slope.csv`). Friction values [FRIC-STEEL]: mild steel on mild steel, static.
 
 ## Rocker head: pieces
 

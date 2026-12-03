@@ -120,10 +120,18 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 |---|---|---|---|---|---|---|---|
 | C1 | 3,040 lb (13.5 kN) | 14.0 ksi (96 MPa) | 36.7 ksi (253 MPa) | 57.7 ksi (398 MPa) | 89.6 ksi (618 MPa) | 0.24 deg | 0.1 in (2.5 mm) |
 | C1 | 6,080 lb (27.0 kN) | 27.9 ksi (192 MPa) | 49.4 ksi (341 MPa) | 73.2 ksi (505 MPa) | 115.1 ksi (793 MPa) | 0.11 deg | 0.1 in (2.5 mm) |
-| C1A | 3,040 lb (13.5 kN) | 9.3 ksi (64 MPa) | 29.3 ksi (202 MPa) | 45.2 ksi (312 MPa) | 66.1 ksi (456 MPa) | 0.35 deg | 0.15 in (3.8 mm) |
-| C1A | 6,080 lb (27.0 kN) | 18.6 ksi (129 MPa) | 38.9 ksi (268 MPa) | 58.6 ksi (404 MPa) | 89.8 ksi (619 MPa) | 0.21 deg | 0.15 in (3.8 mm) |
-| S1 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 30.1 ksi (207 MPa) | 45.4 ksi (313 MPa) | 60.5 ksi (417 MPa) | 0.33 deg | 0.15 in (3.8 mm) |
-| S1 | 6,080 lb (27.0 kN) | 10.8 ksi (74 MPa) | 37.5 ksi (259 MPa) | 60.1 ksi (414 MPa) | 89.4 ksi (617 MPa) | 0.23 deg | 0.15 in (3.8 mm) |
+| C1A | 3,040 lb (13.5 kN) | 13.4 ksi (92 MPa) | 38.2 ksi (264 MPa) | 57.7 ksi (398 MPa) | 83.8 ksi (578 MPa) | 0.23 deg | 0.1 in (2.5 mm) |
+| C1A | 6,080 lb (27.0 kN) | 26.8 ksi (184 MPa) | 52.6 ksi (362 MPa) | 76.3 ksi (526 MPa) | 114.5 ksi (789 MPa) | 0.09 deg | 0.1 in (2.5 mm) |
+| C1AR pin 0.16 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 14.3 ksi (98 MPa) | 18.9 ksi (130 MPa) | 21.2 ksi (146 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1AR pin 0.16 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 19.4 ksi (134 MPa) | 28.2 ksi (194 MPa) | 37.7 ksi (260 MPa) | 0.87 deg | 0.2 in (5.1 mm) |
+| C1R pin 0.16 | 3,040 lb (13.5 kN) | 7.9 ksi (54 MPa) | 12.0 ksi (83 MPa) | 16.6 ksi (114 MPa) | 20.4 ksi (141 MPa) | not reached | 0.15 in (3.8 mm) |
+| C1R pin 0.16 | 6,080 lb (27.0 kN) | 15.7 ksi (108 MPa) | 17.5 ksi (121 MPa) | 23.2 ksi (160 MPa) | 32.8 ksi (226 MPa) | not reached | 0.15 in (3.8 mm) |
+| C1R pin 0.74 | 3,040 lb (13.5 kN) | 7.9 ksi (54 MPa) | 12.1 ksi (83 MPa) | 16.4 ksi (113 MPa) | 18.1 ksi (125 MPa) | not reached | 0.15 in (3.8 mm) |
+| C1R pin 0.74 | 6,080 lb (27.0 kN) | 15.7 ksi (108 MPa) | 17.5 ksi (121 MPa) | 23.1 ksi (160 MPa) | 30.7 ksi (212 MPa) | not reached | 0.15 in (3.8 mm) |
+| S1 | 3,040 lb (13.5 kN) | 6.2 ksi (43 MPa) | 33.2 ksi (229 MPa) | 49.6 ksi (342 MPa) | 65.9 ksi (455 MPa) | 0.28 deg | 0.1 in (2.5 mm) |
+| S1 | 6,080 lb (27.0 kN) | 12.4 ksi (85 MPa) | 42.2 ksi (291 MPa) | 66.3 ksi (457 MPa) | 97.6 ksi (673 MPa) | 0.20 deg | 0.1 in (2.5 mm) |
+| S1R pin 0.16 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 11.2 ksi (77 MPa) | 13.6 ksi (94 MPa) | 14.7 ksi (101 MPa) | not reached | 0.2 in (5.1 mm) |
+| S1R pin 0.16 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 16.0 ksi (110 MPa) | 22.4 ksi (155 MPa) | 27.2 ksi (188 MPa) | not reached | 0.2 in (5.1 mm) |
 
 A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel is kept elastic, so stresses over 36 ksi (248 MPa) only show how fast the stress climbs.
 
