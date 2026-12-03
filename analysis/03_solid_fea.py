@@ -873,7 +873,10 @@ if want("f13"):
 # turns it about a line that height (in) above its underside (0: the underside, no slide; 2.75: a 4x6's axis); the
 # default is 0.3 in above the 1 in wood layer. Rocker diagnostics: OSJ_F11_PIVOT=bar turns the beam about the bar's axis (no side push on the head),
 # OSJ_F11_HEAD_MU sets the friction between the head and the wood alone; the table gains the platen's side force and
-# the bar's shift against the pipe at the end of the tilt.
+# the bar's shift against the pipe at the end of the tilt. Slope runs also read the wood just above the head: its
+# largest pressure (nodal stress, so it overshoots near the head's edge) against its crushing value, and the slope at
+# which it reaches it. Without OSJ_F11_SLOPE, a rocker build is pushed sideways across the beam, where the bar
+# bears along its 3 in length and the rocker does not turn (the formula column uses that direction too).
 # Writes results/tables/fea_slope.csv.
 # Writes results/tables/fea_rocking.csv.
 
@@ -884,7 +887,7 @@ def BY_KEY_SEAT_W(j):
 
 
 if want("f11"):
-    import gmsh, re
+    import gmsh, re, dataclasses
     site = dz.Site()
     rows = []
     for key in os.environ.get("OSJ_F11_KEYS", "C1").split(","):
@@ -894,7 +897,8 @@ if want("f11"):
         hb = [it for it in lay if it["name"] == "head/beam"][0]
         for P in [float(x) for x in os.environ.get("OSJ_F11_LB", "9000").split(",")]:
             h = float(os.environ.get("OSJ_F11_H", "0.2"))
-            ang, pair = dz.sway_tip_angle(j, site, P)
+            jt = dataclasses.replace(j, top=("plate",) + j.top[1:]) if j.rocker else j     # rocking here is across the beam, where the rocker does not turn
+            ang, pair = dz.sway_tip_angle(jt, site, P)
             d_cf = math.tan(math.radians(ang)) * Htot
             wood = os.environ.get("OSJ_F11_WOOD", "columns")          # columns: the wood can crush; linear: it cannot
             hc = 1.0 if wood == "columns" else 0.0                    # height of the crushable wood layer
@@ -1061,7 +1065,19 @@ if want("f11"):
                     if ud:
                         U = s.field(ud[-1], 3); ib, ip = s.idx[s.nearest(-Lr / 2, 0.0, zb_)], s.idx[s.nearest(0.0, 0.0, zh + st_t)]     # bar end centre; head plate top
                         shift = (round(float(U[ib, 1] - U[ip, 1]), 4), round(float(U[ib, 2] - U[ip, 2]), 4))
-                srow_x = dict(pivot=pivot, head_mu=float(os.environ.get("OSJ_F11_HEAD_MU", mu)),
+                wd = {}
+                if hc and "WOOD" in s.elems:                              # wood just above the head: peak pressure against its crushing value
+                    wn = np.unique(s.elems["WOOD"][1].ravel()); wi = np.array([s.idx[int(n_)] for n_ in wn if int(n_) in s.idx])
+                    wi = wi[np.abs(s.xyz[wi, 2] - zt_) < 0.05]
+                    crush = hb["fu"] / fill
+                    wp = lambda b: float(-np.nanmin(s.field(b, 6)[wi, 2])) if len(wi) else float("nan")
+                    wv = ([wp(b1[-1])] if b1 else []) + [wp(b) for b in b2]
+                    wd = dict(wood_crush_psi=round(crush), wood_peak_level_psi=round(wv[0]) if wv else None,
+                              **{f"wood_peak_{lab}deg_psi": (round(float(np.interp(dg, th_, wv))) if th_ and th_[-1] >= dg - 1e-9 else None)
+                                 for lab, dg in (("0p25", 0.25), ("0p5", 0.5), ("1", 1.0))},
+                              wood_crush_slope_deg=next((round(float(np.interp(crush, wv[k_ - 1:k_ + 1], th_[k_ - 1:k_ + 1])), 3) if k_ else 0.0
+                                                         for k_, v_ in enumerate(wv) if v_ >= crush), None))
+                srow_x = dict(pivot=pivot, **wd, head_mu=float(os.environ.get("OSJ_F11_HEAD_MU", mu)),
                               platen_side_force_end_lb=round(abs(side[-1])) if side else None,
                               bar_shift_end_y_in=None if shift is None else shift[0], bar_shift_end_z_in=None if shift is None else shift[1])
                 srow = dict(variant=key + (f" pin {float(os.environ.get('OSJ_F11_PIN_MU', dz.ROCKER_MU['greased'])):g}" if rk else ""), load_lb=P, mesh_h_in=h, wood=wood, nodes=nn, finished=rc == 0, slope_run_deg=round(th_[-1], 3) if th_ else 0.0,
