@@ -120,26 +120,52 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 |---|---|---|---|---|---|---|---|
 | C1 | 3,040 lb (13.5 kN) | 14.0 ksi (96 MPa) | 36.7 ksi (253 MPa) | 57.7 ksi (398 MPa) | 89.6 ksi (618 MPa) | 0.24 deg | 0.1 in (2.5 mm) |
 | C1 | 6,080 lb (27.0 kN) | 27.9 ksi (192 MPa) | 49.4 ksi (341 MPa) | 73.2 ksi (505 MPa) | 115.1 ksi (793 MPa) | 0.11 deg | 0.1 in (2.5 mm) |
+| C1 pivot 0 | 3,040 lb (13.5 kN) | 10.8 ksi (74 MPa) | 27.7 ksi (191 MPa) | 45.9 ksi (317 MPa) | 76.0 ksi (524 MPa) | 0.36 deg | 0.2 in (5.1 mm) |
+| C1 pivot 0 | 6,080 lb (27.0 kN) | 21.5 ksi (148 MPa) | 36.5 ksi (251 MPa) | 55.4 ksi (382 MPa) | 91.8 ksi (633 MPa) | 0.24 deg | 0.2 in (5.1 mm) |
+| C1 pivot 2.75 | 3,040 lb (13.5 kN) | 10.8 ksi (74 MPa) | 35.3 ksi (243 MPa) | 56.4 ksi (389 MPa) | 81.2 ksi (560 MPa) | 0.26 deg | 0.2 in (5.1 mm) |
+| C1 pivot 2.75 | 6,080 lb (27.0 kN) | 21.5 ksi (148 MPa) | 45.3 ksi (313 MPa) | 70.5 ksi (486 MPa) | 112.4 ksi (775 MPa) | 0.17 deg | 0.2 in (5.1 mm) |
+| C1 pivot 5.5 | 3,040 lb (13.5 kN) | 10.8 ksi (74 MPa) | 41.2 ksi (284 MPa) | 64.5 ksi (445 MPa) | 82.2 ksi (567 MPa) | 0.20 deg | 0.2 in (5.1 mm) |
+| C1 pivot 5.5 | 6,080 lb (27.0 kN) | 21.5 ksi (148 MPa) | 53.0 ksi (365 MPa) | 82.3 ksi (568 MPa) | 128.1 ksi (883 MPa) | 0.13 deg | 0.2 in (5.1 mm) |
 | C1A | 3,040 lb (13.5 kN) | 13.4 ksi (92 MPa) | 38.2 ksi (264 MPa) | 57.7 ksi (398 MPa) | 83.8 ksi (578 MPa) | 0.23 deg | 0.1 in (2.5 mm) |
 | C1A | 6,080 lb (27.0 kN) | 26.8 ksi (184 MPa) | 52.6 ksi (362 MPa) | 76.3 ksi (526 MPa) | 114.5 ksi (789 MPa) | 0.09 deg | 0.1 in (2.5 mm) |
 | C1AR pin 0.16 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 14.4 ksi (99 MPa) | 18.4 ksi (127 MPa) | 21.2 ksi (146 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1AR pin 0.16 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 20.3 ksi (140 MPa) | 27.6 ksi (191 MPa) | 37.5 ksi (258 MPa) | 0.88 deg | 0.2 in (5.1 mm) |
+| C1AR pin 0.16 pivot 2.75 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 17.7 ksi (122 MPa) | 20.8 ksi (143 MPa) | 22.0 ksi (152 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1AR pin 0.16 pivot 2.75 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 25.1 ksi (173 MPa) | 35.2 ksi (243 MPa) | 41.6 ksi (287 MPa) | 0.53 deg | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 14.6 ksi (101 MPa) | 18.0 ksi (124 MPa) | 19.4 ksi (134 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 20.4 ksi (141 MPa) | 27.8 ksi (191 MPa) | 35.6 ksi (246 MPa) | 1.07 deg | 0.2 in (5.1 mm) |
+| C1AR pin 0.74 pivot 2.75 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 17.8 ksi (123 MPa) | 19.8 ksi (137 MPa) | 20.1 ksi (138 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1AR pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 25.3 ksi (174 MPa) | 34.7 ksi (239 MPa) | 38.5 ksi (266 MPa) | 0.57 deg | 0.2 in (5.1 mm) |
 | C1R pin 0.16 | 3,040 lb (13.5 kN) | 7.9 ksi (54 MPa) | 12.0 ksi (83 MPa) | 16.6 ksi (114 MPa) | 20.4 ksi (141 MPa) | not reached | 0.15 in (3.8 mm) |
 | C1R pin 0.16 | 6,080 lb (27.0 kN) | 15.7 ksi (108 MPa) | 17.5 ksi (121 MPa) | 23.2 ksi (160 MPa) | 32.8 ksi (226 MPa) | not reached | 0.15 in (3.8 mm) |
 | C1R pin 0.16 head 0 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.5 ksi (120 MPa) | 18.2 ksi (125 MPa) | 18.9 ksi (130 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.16 pivot 0 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 8.8 ksi (61 MPa) | 11.2 ksi (77 MPa) | 15.3 ksi (105 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.16 pivot 0 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.4 ksi (120 MPa) | 18.1 ksi (125 MPa) | 21.0 ksi (145 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.16 pivot 2.75 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 15.0 ksi (104 MPa) | 19.0 ksi (131 MPa) | 21.3 ksi (147 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.16 pivot 2.75 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 20.6 ksi (142 MPa) | 29.2 ksi (201 MPa) | 37.9 ksi (262 MPa) | 0.84 deg | 0.2 in (5.1 mm) |
+| C1R pin 0.16 pivot 5.5 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 18.3 ksi (126 MPa) | 21.0 ksi (145 MPa) | 22.1 ksi (153 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.16 pivot 5.5 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 27.2 ksi (188 MPa) | 36.4 ksi (251 MPa) | 42.1 ksi (290 MPa) | 0.48 deg | 0.2 in (5.1 mm) |
 | C1R pin 0.16 pivot bar | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.5 ksi (120 MPa) | 18.1 ksi (125 MPa) | 18.6 ksi (129 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 | 3,040 lb (13.5 kN) | 7.9 ksi (54 MPa) | 12.1 ksi (83 MPa) | 16.4 ksi (113 MPa) | 18.1 ksi (125 MPa) | not reached | 0.15 in (3.8 mm) |
 | C1R pin 0.74 | 6,080 lb (27.0 kN) | 15.7 ksi (108 MPa) | 17.5 ksi (121 MPa) | 23.1 ksi (160 MPa) | 30.7 ksi (212 MPa) | not reached | 0.15 in (3.8 mm) |
 | C1R pin 0.74 head 0 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.5 ksi (120 MPa) | 18.3 ksi (126 MPa) | 19.7 ksi (136 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.74 pivot 0 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 8.8 ksi (61 MPa) | 11.4 ksi (78 MPa) | 14.8 ksi (102 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.74 pivot 0 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.5 ksi (121 MPa) | 18.3 ksi (126 MPa) | 20.9 ksi (144 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.74 pivot 2.75 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 15.0 ksi (104 MPa) | 18.0 ksi (124 MPa) | 18.5 ksi (127 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 20.6 ksi (142 MPa) | 28.6 ksi (197 MPa) | 34.1 ksi (235 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.74 pivot 5.5 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 18.0 ksi (124 MPa) | 19.1 ksi (132 MPa) | 18.6 ksi (128 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.74 pivot 5.5 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 27.1 ksi (187 MPa) | 34.2 ksi (236 MPa) | 36.2 ksi (250 MPa) | 0.73 deg | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot bar | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.5 ksi (121 MPa) | 18.3 ksi (126 MPa) | 19.7 ksi (136 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1 | 3,040 lb (13.5 kN) | 6.2 ksi (43 MPa) | 33.2 ksi (229 MPa) | 49.6 ksi (342 MPa) | 65.9 ksi (455 MPa) | 0.28 deg | 0.1 in (2.5 mm) |
 | S1 | 6,080 lb (27.0 kN) | 12.4 ksi (85 MPa) | 42.2 ksi (291 MPa) | 66.3 ksi (457 MPa) | 97.6 ksi (673 MPa) | 0.20 deg | 0.1 in (2.5 mm) |
 | S1R pin 0.16 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 10.8 ksi (74 MPa) | 13.3 ksi (92 MPa) | 14.7 ksi (101 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.16 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 16.3 ksi (112 MPa) | 21.9 ksi (151 MPa) | 27.1 ksi (187 MPa) | not reached | 0.2 in (5.1 mm) |
+| S1R pin 0.16 pivot 2.75 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.0 ksi (90 MPa) | 14.4 ksi (99 MPa) | 15.1 ksi (104 MPa) | not reached | 0.2 in (5.1 mm) |
+| S1R pin 0.16 pivot 2.75 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 20.2 ksi (140 MPa) | 26.0 ksi (179 MPa) | 28.8 ksi (199 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 10.9 ksi (75 MPa) | 13.0 ksi (90 MPa) | 13.5 ksi (93 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 16.4 ksi (113 MPa) | 21.8 ksi (150 MPa) | 25.6 ksi (176 MPa) | not reached | 0.2 in (5.1 mm) |
+| S1R pin 0.74 pivot 2.75 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.0 ksi (90 MPa) | 13.8 ksi (95 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
+| S1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 20.3 ksi (140 MPa) | 25.4 ksi (175 MPa) | 26.9 ksi (185 MPa) | not reached | 0.2 in (5.1 mm) |
 
 A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel is kept elastic, so stresses over 36 ksi (248 MPa) only show how fast the stress climbs.
 
