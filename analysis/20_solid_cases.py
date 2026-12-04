@@ -149,6 +149,9 @@ if len(ct) and "fe_hardest_share" in ct:
           "| crib | height | hardest crossing, share of the load: solid model | hand check | crossings that lift | allowable by the wet bearing of the hardest crossing: solid / hand | mesh |", "|---|---|---|---|---|---|---|"]
     for (c, n), g in ct.groupby(["crib", "layers"], sort=False):
         r = g.sort_values("mesh_h_in").iloc[0]
+        if pd.isna(r.fe_hardest_share):                                     # the run did not finish: say so, no figures
+            L.append(f"| {c}, {n} layers | {r.height_in:g} in ({r.height_in * MM:.0f} mm) | not finished | {r.hand_hardest_share:.3f} | - | - / {lb(r.hand_allowable_lb)} | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) |")
+            continue
         L.append(f"| {c}, {n} layers | {r.height_in:g} in ({r.height_in * MM:.0f} mm) | {r.fe_hardest_share:.3f} | {r.hand_hardest_share:.3f} | {int(r.fe_crossings_lifted)} of {int(r.fe_crossings)} | "
                  f"{lb(r.fe_allowable_lb)} / {lb(r.hand_allowable_lb)} | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) |")
     L += ["", "The crib stands 2 deg out of level with a side load of 2 % of the load, on a 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) seat; the layers rest on each other through contact at the crossings and can lift. "
@@ -158,6 +161,8 @@ if len(ls_) and "solid_ratio" in ls_:
           "| shore | load (frame model's allowable) | largest combined ratio in a post: solid model | frame model | where | at the clamps (local) | mesh |", "|---|---|---|---|---|---|---|"]
     for (H_, lp), g in ls_.groupby(["height_in", "lap_in"], sort=False):
         r = g.sort_values("mesh_h_in").iloc[0]
+        if pd.isna(r.solid_ratio):
+            continue
         L.append(f"| {H_ / 12:g} ft ({H_ * 0.0254:.2f} m), lap {lp:g} in ({lp * MM:.0f} mm) | {lb(r.load_lb)} | {r.solid_ratio:.3f} | 1.000 | {r.at_post} post, {r.at_z_in:g} in ({r.at_z_in * MM:.0f} mm) up | {r.clamp_zone_peak_ratio:.2f} | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) |")
     L += ["", "Combined ratio (fc/Fc*)^2 + fb/Fb, axial stress and bending fitted across each post every 2 in (51 mm); the frame model is `osj/tools/shores.py` ([`docs/tools/shores.md`](tools/shores.md)). "
           "Within half a post's depth of a clamp the clamp passes the load between the posts and the slices are not beam-like; that local peak is listed apart.", ""]
