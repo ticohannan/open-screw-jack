@@ -19,42 +19,52 @@ Use the welded head where the beam is level along its length within the limit be
 
 ## Welded head: how much slope it can follow
 
-Measure the slope of the beam's underside along its length over 2 ft (610 mm) with a digital level before setting a welded-head jack. The screw first yields when the beam slopes by:
+Measure the slope of the beam's underside along its length over 2 ft (610 mm) with a digital level before setting a welded-head jack. The screw first yields when the beam slopes by the figures below. They are rated with the beam turning about its mid-depth, 2.75 in (69.8 mm) above its underside (a beam that bends turns about its middle, so its underside slides over the head by the slope times half its depth); the bracket gives the same with the beam turning about its underside and about its top (5.50 in (139.7 mm) up).
 
-| jack | load | slope at first yield of the screw | mesh of the solid model |
-|---|---|---|---|
-| C1 | 3,040 lb (13.5 kN) | 0.35 deg (0.074 in per ft, 6.2 mm per m) | 0.10 in (2.5 mm) |
-| C1 | 6,080 lb (27.0 kN) | 0.28 deg (0.059 in per ft, 4.9 mm per m) | 0.10 in (2.5 mm) |
-| C1A | 3,040 lb (13.5 kN) | 0.47 deg (0.099 in per ft, 8.2 mm per m) | 0.10 in (2.5 mm) |
-| C1A | 6,080 lb (27.0 kN) | 0.35 deg (0.074 in per ft, 6.2 mm per m) | 0.10 in (2.5 mm) |
-| S1 | 3,040 lb (13.5 kN) | 0.41 deg (0.086 in per ft, 7.1 mm per m) | 0.10 in (2.5 mm) |
-| S1 | 6,080 lb (27.0 kN) | 0.29 deg (0.061 in per ft, 5.1 mm per m) | 0.10 in (2.5 mm) |
+| jack | load | slope at first yield of the screw | bracket: underside / top | beam edge crushes at | mesh |
+|---|---|---|---|---|---|
+| C1 | 3,040 lb (13.5 kN) | 0.30 deg (0.063 in per ft, 5.2 mm per m) | 0.42 deg / 0.24 deg | 0.95 deg | 0.20 in (5.1 mm) |
+| C1 | 6,080 lb (27.0 kN) | 0.23 deg (0.048 in per ft, 4.0 mm per m) | 0.34 deg / 0.17 deg | 0.50 deg | 0.20 in (5.1 mm) |
+| C1A | 3,040 lb (13.5 kN) | 0.43 deg (0.091 in per ft, 7.6 mm per m) | 0.53 deg / 0.42 deg | 0.50 deg | 0.20 in (5.1 mm) |
+| C1A | 6,080 lb (27.0 kN) | 0.30 deg (0.063 in per ft, 5.3 mm per m) | 0.42 deg / 0.24 deg | 0.30 deg | 0.20 in (5.1 mm) |
+| S1 | 3,040 lb (13.5 kN) | 0.41 deg (0.085 in per ft, 7.1 mm per m) | 0.43 deg / 0.41 deg | 0.63 deg | 0.20 in (5.1 mm) |
+| S1 | 6,080 lb (27.0 kN) | 0.26 deg (0.055 in per ft, 4.6 mm per m) | 0.33 deg / 0.22 deg | 0.37 deg | 0.20 in (5.1 mm) |
 
-Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
+Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The beam's edge over the head reaches the wood's crushing pressure (column 5) at 1.0 to 3.2 times the slope at which the screw yields, so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
 
 ## Rocker head: what still reaches the screw
 
-Solid model of the jack with the rocker head (case f11 with a slope), the bar in its half pipe with contact and friction, the beam tilted 1 deg along its length:
+Solid model of the jack with the rocker head (case f11 with a slope), the bar in its half pipe with contact and friction, the beam turning about its mid-depth as above:
 
-| jack | bar | friction* | load | screw stress, beam level | at 1 deg | slope at first yield | mesh |
-|---|---|---|---|---|---|---|---|
-| C1 | greased | 0.16 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 19.8 ksi (136 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
-| C1 | dry | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 16.0 ksi (111 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
-| C1 | greased | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.7 ksi (219 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
-| C1 | dry | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 26.7 ksi (184 MPa) | not reached by 1 deg | 0.15 in (3.8 mm) |
-| C1A | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 19.4 ksi (133 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| C1A | dry | 0.74 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 17.8 ksi (123 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| C1A | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 34.2 ksi (236 MPa) | 1.19 deg (0.249 in per ft, 20.8 mm per m) | 0.20 in (5.1 mm) |
-| C1A | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 32.6 ksi (225 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| S1 | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.4 ksi (93 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| S1 | dry | 0.74 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 12.4 ksi (85 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| S1 | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.8 ksi (171 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
-| S1 | dry | 0.74 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 23.4 ksi (161 MPa) | not reached by 1 deg | 0.20 in (5.1 mm) |
+| jack | bar | friction* | load | screw stress, beam level | at 1 deg | largest to the end of the run | slope at first yield | bracket: underside / top | mesh |
+|---|---|---|---|---|---|---|---|---|---|
+| C1R | greased | 0.16 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 21.3 ksi (147 MPa) | 22.0 ksi (151 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
+| C1R | dry | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 17.2 ksi (118 MPa) | 17.8 ksi (123 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
+| C1R | greased | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 37.9 ksi (261 MPa) | 41.3 ksi (285 MPa) | 0.85 deg (0.177 in per ft, 14.8 mm per m) | not by 1.5 deg / 0.49 deg | 0.20 in (5.1 mm) |
+| C1R | dry | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.8 ksi (220 MPa) | 31.9 ksi (220 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
+| C1AR | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 20.1 ksi (139 MPa) | 20.5 ksi (141 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
+| C1AR | dry | 0.74 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 18.4 ksi (127 MPa) | 18.4 ksi (127 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
+| C1AR | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 38.0 ksi (262 MPa) | 39.5 ksi (273 MPa) | 0.73 deg (0.153 in per ft, 12.7 mm per m) | not by 1.5 deg / 0.42 deg | 0.20 in (5.1 mm) |
+| C1AR | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 35.3 ksi (243 MPa) | 35.6 ksi (246 MPa) | not reached by 1.5 deg | not by 1.5 deg / 0.61 deg | 0.20 in (5.1 mm) |
+| S1R | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.8 ksi (95 MPa) | 14.0 ksi (97 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
+| S1R | dry | 0.74 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 12.7 ksi (88 MPa) | 12.8 ksi (88 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
+| S1R | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 26.4 ksi (182 MPa) | 27.2 ksi (188 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
+| S1R | dry | 0.74 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.6 ksi (170 MPa) | 24.8 ksi (171 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
 
-The welded head on the same jack first yields at C1 0.28 deg (0.059 in per ft, 4.9 mm per m), C1A 0.35 deg (0.074 in per ft, 6.2 mm per m), S1 0.29 deg (0.061 in per ft, 5.1 mm per m) (table above). With the rocker the lowest slope at first yield is 1.19 deg (0.249 in per ft, 20.8 mm per m).
-Greased and dry differ by at most 19 % at 1 deg, the dry bar lower: grease is not needed for strength. The moment that reaches the screw is larger than friction x load x bar radius, so it is not set by friction alone.
+The welded head on the same jack first yields at C1 0.23 deg (0.048 in per ft, 4.0 mm per m), C1A 0.30 deg (0.063 in per ft, 5.3 mm per m), S1 0.26 deg (0.055 in per ft, 4.6 mm per m). With the rocker and the bar dry, no run reaches first yield.
+Under the rocker the beam's edge never reaches the wood's crushing pressure; the highest reading at 1 deg is 824 psi (5.68 MPa).
+
+**The bar is left dry.** Dry, the screw stress is the same as greased where the beam turns about its underside and lower where it turns higher up: the dry bar holds, then slips, and the stress falls back (checked at half the step size). Grease would only gather grit.
 
 Friction values [FRIC-STEEL]: mild steel on mild steel, static.
+
+Standing free, pushed sideways across the beam (where the rocker does not turn), the solid model with the steel and the wood kept elastic gives the lean at which the jack tips over, against the formula used in the table at the top:
+
+| build | load | tip lean, solid model | tip lean, formula |
+|---|---|---|---|
+| C1R | 3,040 lb (13.5 kN) | 7.4 deg (2.66 in (67.6 mm) at the head) | 5.9 deg (2.13 in (54.0 mm)) |
+
+This says when the jack tips over, not when its steel yields; the formula stays the rating.
 
 ## Rocker head: pieces
 
@@ -83,7 +93,7 @@ Material: plate at the cheapest listed stick per inch [SSLP], bar by weight at t
 3. Mark the centre line of the welded head plate across the beam (the plate's short way). Lay a half pipe on it, open side up, centred on the screw, and weld it with a flare-bevel weld along both sides.
 4. Cut the bar 3 in (76 mm) long and grind the ends square. Mark the top plate's centre line across its short way, lay the bar on it centred, and weld it with a flare-bevel weld along both sides. Drill the two lag holes.
 5. Set the bar in the half pipe and weld the two end stops under the top plate, one at each end of the bar, each 1/16 in (2 mm) clear of the half pipe's end, so the top plate cannot slide off across the beam.
-6. Clean the bar and the inside of the half pipe of scale and spatter so the bar turns freely; grease is optional.
+6. Clean the bar and the inside of the half pipe of scale and spatter so the bar turns freely. Leave them dry.
 
 ## Rocker head: use steps
 

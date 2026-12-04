@@ -638,6 +638,9 @@ ROCKER_KEYS = ("C1", "C1A", "S1")
 ROCKER_WALL = 0.875       # Sch 40 pipe wall may be 12.5 % under nominal (ASTM A53); the contact check takes the thin wall
 ROCKER_FLARE = 5.0 / 16   # flare-bevel weld effective throat / radius of the round (AISC 360 Table J2.2) [AISC-FLARE]*
 ROCKER_MU = dict(greased=0.16, dry=0.74)   # static friction, mild steel on mild steel [FRIC-STEEL]
+ROCKER_BAR = "dry"                          # the bar is left dry: the solid model (case f11) gives it no more screw stress than greased
+SLOPE_PIVOT_IN = 2.75                       # in above the beam's underside: a 5.5 in deep beam that bends turns about its mid-depth;
+SLOPE_PIVOT_BRACKET = (0.0, 5.5)            # slope limits are rated there, with the underside and the top shown beside
 ROCKER_TOP = {"C1": (4.0, 6.0, 0.5), "C1A": (4.0, 6.0, 0.5), "S1": (4.0, 8.0, 0.75)}   # loose top plate: across, along the beam, thickness
 
 
