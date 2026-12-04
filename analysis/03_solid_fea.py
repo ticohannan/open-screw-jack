@@ -877,6 +877,9 @@ if want("f13"):
 # largest pressure (nodal stress, so it overshoots near the head's edge) against its crushing value, and the slope at
 # which it reaches it. Without OSJ_F11_SLOPE, a rocker build is pushed sideways across the beam, where the bar
 # bears along its 3 in length and the rocker does not turn (the formula column uses that direction too).
+# OSJ_F11_WOOD sets the wood under the beam: columns (default; 1 in of separate square columns that crush at the
+# wood's bearing strength), columns_elastic (the same columns kept elastic, so a push shears them without crushing)
+# or linear (no columns: the head bears on the platen with the wood's linear bearing stiffness).
 # Each slope run also gives the largest screw reading over the run and how far it falls after it (a dry bar may
 # stick, then slip), and writes its per-increment curve to results/fea/<case>/slope_curve.csv. OSJ_F11_RUN=<label>
 # gives a check run (finer increments, say) its own folder and its own table row.
@@ -903,13 +906,14 @@ if want("f11"):
             jt = dataclasses.replace(j, top=("plate",) + j.top[1:]) if j.rocker else j     # rocking here is across the beam, where the rocker does not turn
             ang, pair = dz.sway_tip_angle(jt, site, P)
             d_cf = math.tan(math.radians(ang)) * Htot
-            wood = os.environ.get("OSJ_F11_WOOD", "columns")          # columns: the wood can crush; linear: it cannot
-            hc = 1.0 if wood == "columns" else 0.0                    # height of the crushable wood layer
+            wood = os.environ.get("OSJ_F11_WOOD", "columns")          # columns: the wood can crush; columns_elastic: same columns, no crushing; linear: no columns
+            assert wood in ("columns", "columns_elastic", "linear"), wood
+            hc = 1.0 if wood in ("columns", "columns_elastic") else 0.0   # height of the wood column layer
             run = os.environ.get("OSJ_F11_RUN", "")                   # label for a variant run (own folder, curve and table row)
             mu = float(os.environ.get("OSJ_F11_MU", "0.3")); inc = float(os.environ.get("OSJ_F11_INC", "0.015"))
             elastic = os.environ.get("OSJ_F11_MAT", "plastic") == "elastic"      # steel kept elastic: separates yielding from contact trouble
             slope = float(os.environ.get("OSJ_F11_SLOPE", "0"))       # deg: step 2 tilts the beam along its length instead of pushing it sideways
-            sfx = ("_col" if hc else "") + (f"_{run}" if run else "") + ("_slope" if slope else "") + \
+            sfx = ("_col" if hc else "") + ("el" if wood == "columns_elastic" else "") + (f"_{run}" if run else "") + ("_slope" if slope else "") + \
                   ("" if os.environ.get("OSJ_F11_PIVOT", "beam") == "beam" else "_pv" + os.environ["OSJ_F11_PIVOT"].replace(".", "p")) + \
                   (f"_hm{int(round(100 * float(os.environ['OSJ_F11_HEAD_MU'])))}" if "OSJ_F11_HEAD_MU" in os.environ else "") + \
                   (f"_mu{int(round(100 * float(os.environ.get('OSJ_F11_PIN_MU', dz.ROCKER_MU['greased']))))}" if j.rocker else "")
@@ -1005,7 +1009,8 @@ if want("f11"):
             st_ = fea.STEEL_EL if (elastic or slope) else fea.STEEL_PL
             mats = [st_, st_.replace("NAME=STEEL", "NAME=NUT"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=PLAT")] + ([st_.replace("NAME=STEEL", "NAME=PIN")] if rk else [])
             if hc:      # stiffness ks over the layer's height and crushing pressure fu, both per unit of plan area (gaps counted)
-                mats.append(f"*MATERIAL, NAME=WOOD\n*ELASTIC\n{hb['ks'] * hc / fill:.6g}, 0.\n*PLASTIC\n{hb['fu'] / fill:.6g}, 0.\n{1.1 * hb['fu'] / fill:.6g}, 1.\n")
+                mats.append(f"*MATERIAL, NAME=WOOD\n*ELASTIC\n{hb['ks'] * hc / fill:.6g}, 0.\n" +
+                            ("" if wood == "columns_elastic" else f"*PLASTIC\n{hb['fu'] / fill:.6g}, 0.\n{1.1 * hb['fu'] / fill:.6g}, 1.\n"))
             ymap = os.environ.get("OSJ_F11_MAP", "") == "1"           # vertical load only: where and when the steel yields
             if ymap:
                 st1 = st1.replace("0.25, 1., 1e-6, 0.5", "0.1, 1., 1e-6, 0.1").replace("*END STEP", "*EL FILE\nS, PEEQ\n*END STEP")
