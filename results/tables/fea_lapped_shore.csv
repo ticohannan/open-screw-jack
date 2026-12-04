@@ -1,0 +1,4 @@
+case,height_in,lap_in,mesh_h_in,nodes,finished,load_lb,frame_ratio,solid_ratio,at_post,at_z_in,solid_over_frame,clamp_zone_peak_ratio
+"8 ft, lap 36 in",96.0,36.0,0.75,56588,True,3459,1.0,0.95,upper,66.0,0.95,4.007
+"10 ft, lap 24 in",120.0,24.0,0.75,57631,True,2542,1.0,1.002,upper,72.0,1.002,4.88
+"10 ft, lap 36 in",120.0,36.0,0.75,64312,True,2612,1.0,0.981,upper,78.0,0.981,5.406
