@@ -1374,3 +1374,187 @@ if want("f16"):
             print(row, flush=True)
             merge_rows("fea_pin_seat.csv", pd.DataFrame([row]), ["pipe_id_in", "mesh_h_in"])
     print(pd.read_csv(TAB / "fea_pin_seat.csv").to_string(index=False))
+
+
+# %% [markdown]
+# ## f18 - two 4x4 posts lapped and clamped (timber shore), against the frame model of `osj/tools/shores.py`
+# Two wet SP No.2 4x4s side by side, the lower one from the floor to (H + lap)/2, the upper one from (H - lap)/2 to H,
+# 0.02 in apart. Each clamp is a block filling that gap over 3 in (76 mm) of height, 3 in from an end of the lap,
+# bonded to both posts: the clamp holds without slip (the frame model's slip is small at these loads). Elsewhere along
+# the lap the posts meet through a contact pair with friction 0.4* if they close. The ends sit on 1/4 in wide steel
+# strips (a hinge), the lower strip fixed, the upper one held sideways and loaded. Wood isotropic at E_min wet (the
+# frame model's stiffness), Poisson 0.3; steel elastic. Geometric nonlinearity on, so the P-delta moments are the
+# model's own. The load is the frame model's allowable without slip, so at a perfect match the largest combined
+# ratio (fc/Fc*)^2 + fb/Fb in a post is 1.0. Axial stress and bending are fitted across slices of each post every 2 in;
+# slices within half a post's depth of a clamp carry the clamp's local shear transfer and are reported apart
+# (`clamp_zone_peak_ratio`), as the notch readings of the other cases are.
+# Cases from OSJ_F18_CASES as height_in x lap_in (default 120x36,120x24,96x36), mesh from OSJ_F18_H.
+# Writes results/tables/fea_lapped_shore.csv and lapped_shore_sections_<case>_<mesh>.csv.
+
+# %%
+if want("f18"):
+    import gmsh
+    from osj.tools import shores as shr
+    from osj.data import WOOD as WD_, CM_WET as CMW_
+    for cs in os.environ.get("OSJ_F18_CASES", "120x36,120x24,96x36").split(","):
+        H, lap = (float(v) for v in cs.lower().split("x"))
+        Fc_, Fb_, E_ = shr._post_limits(H)
+        P = shr.shore(H, lap, with_slip=False)["allowable"]
+        d = shr.POST["d"]; b = shr.POST["b"]; g = 0.02; ck_h = 3.0
+        y0, y1 = -b / 2, b / 2
+        lo_top, up_bot = (H + lap) / 2, (H - lap) / 2
+        xs2 = d / 2 + g + d / 2                                                      # upper post's axis
+        for h in [float(x) for x in os.environ.get("OSJ_F18_H", "0.75").split(",")]:
+            tag = f"f18_lap_{int(H)}_{int(lap)}_{int(round(h * 1000))}"
+            s = fea.Solid(tag, FEA / tag)
+            s.box(-d / 2, y0, 0.0, d, b, lo_top, "WOOD", h)
+            s.box(d / 2 + g, y0, up_bot, d, b, H - up_bot, "WOOD2", h)
+            for zc in (up_bot + 3.0, lo_top - 3.0 - ck_h):                         # clamps: 3 in from the ends of the lap
+                s.box(d / 2, y0, zc, g, b, ck_h, "KEY", min(h, 0.5))
+            s.box(-0.125, y0, -0.25, 0.25, b, 0.25, "STEEL", min(h, 0.25))           # hinge strips
+            s.box(xs2 - 0.125, y0, H, 0.25, b, 0.25, "STEEL", min(h, 0.25))
+            nn, ne = s.mesh(hmax=2 * h)
+            extra = ""
+            if os.environ.get("OSJ_F18_CONTACT", "1") == "1":
+                keys_z = [(zc, zc + ck_h) for zc in (up_bot + 3.0, lo_top - 3.0 - ck_h)]
+                inlap = lambda z: up_bot < z < lo_top and not any(a - 1e-6 <= z <= b_ + 1e-6 for a, b_ in keys_z)
+                m_ = s.faces(s.surfaces(lambda x, y, z: abs(x - d / 2) < 1e-6 and inlap(z)))
+                sl_ = s.faces(s.surfaces(lambda x, y, z: abs(x - d / 2 - g) < 1e-6 and inlap(z)))
+                m_ = [f for f in m_ if f[0] in set(s.elems["WOOD"][0])]; sl_ = [f for f in sl_ if f[0] in set(s.elems["WOOD2"][0])]
+                if m_ and sl_:
+                    extra = s.contact_cards(m_, sl_, k=1.0e6, mu=0.4, name="C1")
+            top = [int(n) for n, c in zip(s.nid, s.xyz) if abs(c[2] - H - 0.25) < 1e-6]
+            ax, _ = s.traction(lambda x, y, z: abs(z - H - 0.25) < 1e-6, (0, 0, -P))
+            extra += "\n*NSET, NSET=TOPN\n" + "\n".join(str(n) for n in top) + "\n*BOUNDARY\nTOPN, 1, 2"
+            mats = [f"*MATERIAL, NAME=WOOD\n*ELASTIC\n{E_:.6g}, 0.3\n", f"*MATERIAL, NAME=WOOD2\n*ELASTIC\n{E_:.6g}, 0.3\n",
+                    "*MATERIAL, NAME=KEY\n*ELASTIC\n29.0e6, 0.3\n", fea.STEEL_EL]
+            step = ("*STEP, NLGEOM, INC=100\n*STATIC\n0.1, 1.0, 1e-4, 0.1\n*CLOAD\n" + "\n".join(f"{n}, 3, {v[2]:.8g}" for n, v in ax.items()) +
+                    "\n*NODE PRINT, NSET=TOPN\nU\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
+            job = s.write(mats, lambda x, y, z: abs(z + 0.25) < 1e-6, [dict(kind="raw", text=step)], extra=extra)
+            rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
+            row = dict(case=f"{H / 12:g} ft, lap {lap:g} in", height_in=H, lap_in=lap, mesh_h_in=h, nodes=nn, finished=rc == 0,
+                       load_lb=round(P), frame_ratio=1.0)
+            bl = [bk for bk in s.read_frd(job) if bk["name"] == "STRESS"] if rc == 0 or (FEA / tag / f"{job}.frd").exists() else []
+            if bl:
+                szz = s.field(bl[-1], 6)[:, 2]; x_, y_, z_ = s.xyz[:len(s.nid)].T if len(s.xyz) == len(s.nid) else s.xyz.T
+                srows = []
+                for post, xc, za, zb in (("lower", 0.0, 0.0, lo_top), ("upper", xs2, up_bot, H)):
+                    on = (np.abs(x_ - xc) <= d / 2 + 1e-6)
+                    for zi in np.arange(za + 2.0, zb - 1.0, 2.0):
+                        m = on & (np.abs(z_ - zi) < max(0.3 * h, 0.1)) & np.isfinite(szz)
+                        if m.sum() < 6:
+                            continue
+                        A_ = np.column_stack([np.ones(m.sum()), x_[m] - xc, y_[m]])
+                        c_ = np.linalg.lstsq(A_, szz[m], rcond=None)[0]
+                        fc, fb = abs(c_[0]), abs(c_[1]) * d / 2
+                        srows.append(dict(post=post, z_in=round(float(zi), 2), fc_psi=round(fc, 1), fb_psi=round(fb, 1),
+                                          ratio=round((fc / Fc_)**2 + fb / Fb_, 3)))
+                sec = pd.DataFrame(srows)
+                zones = [(zc - d / 2, zc + ck_h + d / 2) for zc in (up_bot + 3.0, lo_top - 3.0 - ck_h)]   # a clamp and half a post's depth each side
+                sec["in_clamp_zone"] = [any(a <= z <= b_ for a, b_ in zones) for z in sec.z_in]
+                sec.to_csv(TAB / f"lapped_shore_sections_{int(H)}_{int(lap)}_{int(round(h * 1000))}.csv", index=False)
+                out = sec[~sec.in_clamp_zone]; w = out.loc[out.ratio.idxmax()]
+                row.update(solid_ratio=float(w.ratio), at_post=w.post, at_z_in=float(w.z_in), solid_over_frame=round(float(w.ratio), 3),
+                           clamp_zone_peak_ratio=float(sec[sec.in_clamp_zone].ratio.max()))
+            print(row, flush=True)
+            merge_rows("fea_lapped_shore.csv", pd.DataFrame([row]), ["height_in", "lap_in", "mesh_h_in"])
+    print(pd.read_csv(TAB / "fea_lapped_shore.csv").to_string(index=False))
+
+
+# %% [markdown]
+# ## f17 - a crib of 4x4s, two to a layer, standing out of level with a side load (`osj/kit.py` cribs)
+# Each piece is its own body; the layers rest on each other through contact pairs at the crossings (no tension,
+# friction 0.4*), so a crossing can lift. Weak springs hold each piece until its contacts close. The bottom layer is
+# fixed to the floor. A 6 x 6 x 3/8 steel seat (`kit` crib seat) is bonded on top, centred, and carries the load P with a
+# side load of (tan 2 deg + 0.02) P along the top pieces: the crib 2 deg out of level with a 2 % side load, as in the
+# hand check (hardest crossing P/4 x (1 + offset / half the crossing spacing)). Wood isotropic at its across-grain
+# modulus, wet, elastic (the crossings' share of load, not their crushing); geometric nonlinearity on. Read: the force
+# on each crossing (mean pressure over its 3-1/2 x 3-1/2 in footprint x the footprint), the hardest one as a share
+# of the force through its interface (the sum, which should be P, is reported as a check of the reading) against the hand check, how many crossings lift, and the load at which the hardest reaches the wet bearing
+# allowable (Fc_perp x the footprint). Cases from OSJ_F17_CASES as <crib>x<layers> (default short x 4, 8, 12 and
+# long x 12), mesh from OSJ_F17_H. Writes results/tables/fea_crib_tower.csv and crib_crossings_<case>_<mesh>.csv.
+
+# %%
+if want("f17"):
+    import gmsh
+    from osj import data as od, kit
+    W4 = 3.5; wd = od.WOOD[kit.GRADE]; MU_W = 0.4
+    fcp = wd["Fc_perp"] * od.CM_WET["Fc_perp"]; Ex = od.E_perp(wd["E"] * od.CM_WET["E"])
+    tilt = math.tan(math.radians(2.0)) + 0.02
+    for cs in os.environ.get("OSJ_F17_CASES", "shortx4,shortx8,shortx12,longx12").split(","):
+        cname, nl = cs.split("x"); nl = int(nl); cr = kit.CRIBS[cname]
+        Lp = cr.length; cc = (cr.usable_width - W4) / 2                              # crossing centres at +/- cc
+        Hc = nl * W4; allow_x = fcp * W4 * W4
+        hand = 0.25 * (1 + tilt * Hc / cc)                                          # hardest crossing, share of P, at the base
+        for h in [float(x) for x in os.environ.get("OSJ_F17_H", "1.0").split(",")]:
+            tag = f"f17_crib_{cname}_{nl}_{int(round(h * 1000))}"
+            s = fea.Solid(tag, FEA / tag)
+            pieces = []
+            for k in range(nl):
+                z0 = k * W4
+                for sg in (-1, 1):
+                    if k % 2 == 0:   # along x
+                        s.box(-Lp / 2, sg * cc - W4 / 2, z0, Lp, W4, W4, f"L{k}", h)
+                    else:            # along y
+                        s.box(sg * cc - W4 / 2, -Lp / 2, z0, W4, Lp, W4, f"L{k}", h)
+                    pieces.append((k, sg))
+            s.box(-3.0, -3.0, Hc, 6.0, 6.0, 0.375, "STEEL", min(h, 0.1875))
+            nn, ne = s.mesh(hmax=2 * h)
+            extra = []
+            for k in range(nl - 1):                                                  # unbond each layer from the next
+                zi = (k + 1) * W4
+                surf = s.surfaces(lambda x, y, z, zi=zi: abs(z - zi) < 1e-6)
+                m_, sl_ = s.split(surf, {f"L{k + 1}"})
+                extra.append(s.contact_cards(m_, sl_, k=2.0e5, mu=MU_W, stick=2.0e4, name=f"C{k + 1}"))
+            e0 = max(int(ids.max()) for ids, _ in s.elems.values())
+            sp = []
+            for i, (k, sg) in enumerate(pieces):
+                if k == 0:
+                    continue
+                cx, cy = (0.0, sg * cc) if k % 2 == 0 else (sg * cc, 0.0)
+                n_ = s.nearest(cx, cy, k * W4 + W4 / 2)
+                for dof in (1, 2, 3):
+                    e0 += 1; sp.append(f"*ELEMENT, TYPE=SPRING1, ELSET=WS{e0}\n{e0}, {n_}\n*SPRING, ELSET=WS{e0}\n{dof}\n5.")
+            top = lambda x, y, z: abs(z - Hc - 0.375) < 1e-6
+            av, _ = s.traction(top, (0, 0, -1.0)); hv, _ = s.traction(top, (1.0, 0, 0))
+            P = float(os.environ.get("OSJ_F17_LB", "6080"))
+            mats = [f"*MATERIAL, NAME=L{k}\n*ELASTIC\n{Ex:.6g}, 0.3\n" for k in range(nl)] + [fea.STEEL_EL]
+            st1 = ("*STEP, NLGEOM, INC=100\n*STATIC\n0.1, 1.0, 1e-5, 0.25\n*CLOAD\n" +
+                   "\n".join(f"{n}, 3, {P * v[2]:.8g}" for n, v in av.items()) + "\n" +
+                   "\n".join(f"{n}, 1, {tilt * P * v[0]:.8g}" for n, v in hv.items()) +
+                   "\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
+            job = s.write(mats, lambda x, y, z: abs(z) < 1e-6, [dict(kind="raw", text=st1)], extra="\n".join(extra + sp))
+            rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
+            row = dict(crib=cr.name, layers=nl, height_in=Hc, mesh_h_in=h, nodes=nn, finished=rc == 0, load_lb=P,
+                       side_share=round(tilt, 4), hand_hardest_share=round(hand, 3), hand_allowable_lb=round(allow_x / hand))
+            frd = FEA / tag / f"{job}.frd"
+            bl = [bk for bk in s.read_frd(job) if bk["name"] == "STRESS"] if frd.exists() else []
+            if bl:
+                szz = s.field(bl[-1], 6)[:, 2]; x_, y_, z_ = s.xyz.T
+                lvl_of = {}
+                for mat, (ids, conn) in s.elems.items():
+                    if mat.startswith("L"):
+                        for nd in np.unique(conn):
+                            lvl_of[int(nd)] = int(mat[1:])
+                lvl = np.array([lvl_of.get(int(n_), -1) for n_ in s.nid])
+                xr = []
+                for k in range(nl - 1):                                              # crossing between layer k (below) and k+1
+                    zi = (k + 1) * W4
+                    for sx in (-1, 1):
+                        for sy in (-1, 1):
+                            m = (lvl == k) & (np.abs(z_ - zi) < 1e-6) & (np.abs(x_ - sx * cc) <= W4 / 2 + 1e-6) & (np.abs(y_ - sy * cc) <= W4 / 2 + 1e-6) & np.isfinite(szz)
+                            F = float(-np.nanmean(szz[m]) * W4 * W4) if m.any() else float("nan")
+                            xr.append(dict(interface=k + 1, height_in=zi, x=sx * cc, y=sy * cc, force_lb=round(F, 1), share=round(F / P, 4)))
+                xt = pd.DataFrame(xr)
+                tot = xt.groupby("interface").force_lb.transform("sum")                  # the mean nodal pressure reads a few % low:
+                xt["share"] = (xt.force_lb / tot).round(4)                               # share of the load through that interface
+                row.update(fe_interface_sum_min=round(float(xt.groupby("interface").force_lb.sum().min() / P), 3))
+                xt.to_csv(TAB / f"crib_crossings_{cname}_{nl}_{int(round(h * 1000))}.csv", index=False)
+                w = xt.loc[xt.share.idxmax()]
+                row.update(fe_hardest_share=float(w.share), fe_hardest_at_in=float(w.height_in),
+                           fe_crossings_lifted=int((xt.force_lb < 0.01 * P / 4).sum()), fe_crossings=len(xt),
+                           fe_allowable_lb=round(allow_x / float(w.share)) if w.share > 0 else None,
+                           fe_over_hand=round(float(w.share) / hand, 3))
+            print(row, flush=True)
+            merge_rows("fea_crib_tower.csv", pd.DataFrame([row]), ["crib", "layers", "mesh_h_in"])
+    print(pd.read_csv(TAB / "fea_crib_tower.csv").to_string(index=False))

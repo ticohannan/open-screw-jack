@@ -142,6 +142,26 @@ if len(wb_):
     L += ["", f"The hand allowable is the design value; the wood's mean crushing stress is {__import__('osj.data', fromlist=['x']).FC_PERP_MEAN_FACTOR:g} times it, so a bend near that multiple is what the hand check expects. "
           "The wood is taken isotropic at its across-grain values (`docs/methods.md`, section 5); the layer under the jack is a closed layer of loose pieces with a joint under the jack's centre (cribs: [`docs/site_kit.md`](site_kit.md)). In the jack-on-a-crib rows the load is on part of the wood's face; an isotropic plastic material carries such a load at about three times its crushing stress, which wood across the grain is not known to do, so those rows do not raise the hand allowable.", ""]
 
+# ---- crib tower (f17) and lapped clamp shore (f18): solid checks of the shoring tools' hand and frame models
+ct, ls_ = rd("fea_crib_tower.csv"), rd("fea_lapped_shore.csv")
+if len(ct) and "fe_hardest_share" in ct:
+    L += ["## A crib of 4x4s out of level with a side load (case f17)", "",
+          "| crib | height | hardest crossing, share of the load: solid model | hand check | crossings that lift | allowable by the wet bearing of the hardest crossing: solid / hand | mesh |", "|---|---|---|---|---|---|---|"]
+    for (c, n), g in ct.groupby(["crib", "layers"], sort=False):
+        r = g.sort_values("mesh_h_in").iloc[0]
+        L.append(f"| {c}, {n} layers | {r.height_in:g} in ({r.height_in * MM:.0f} mm) | {r.fe_hardest_share:.3f} | {r.hand_hardest_share:.3f} | {int(r.fe_crossings_lifted)} of {int(r.fe_crossings)} | "
+                 f"{lb(r.fe_allowable_lb)} / {lb(r.hand_allowable_lb)} | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) |")
+    L += ["", "The crib stands 2 deg out of level with a side load of 2 % of the load, on a 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) seat; the layers rest on each other through contact at the crossings and can lift. "
+          "The hand check (cribs: [`docs/site_kit.md`](site_kit.md)) gives the hardest crossing P/4 x (1 + offset / half the crossing spacing).", ""]
+if len(ls_) and "solid_ratio" in ls_:
+    L += ["## Two 4x4s lapped and clamped (case f18)", "",
+          "| shore | load (frame model's allowable) | largest combined ratio in a post: solid model | frame model | where | at the clamps (local) | mesh |", "|---|---|---|---|---|---|---|"]
+    for (H_, lp), g in ls_.groupby(["height_in", "lap_in"], sort=False):
+        r = g.sort_values("mesh_h_in").iloc[0]
+        L.append(f"| {H_ / 12:g} ft ({H_ * 0.0254:.2f} m), lap {lp:g} in ({lp * MM:.0f} mm) | {lb(r.load_lb)} | {r.solid_ratio:.3f} | 1.000 | {r.at_post} post, {r.at_z_in:g} in ({r.at_z_in * MM:.0f} mm) up | {r.clamp_zone_peak_ratio:.2f} | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) |")
+    L += ["", "Combined ratio (fc/Fc*)^2 + fb/Fb, axial stress and bending fitted across each post every 2 in (51 mm); the frame model is `osj/tools/shores.py` ([`docs/tools/shores.md`](tools/shores.md)). "
+          "Within half a post's depth of a clamp the clamp passes the load between the posts and the slices are not beam-like; that local peak is listed apart.", ""]
+
 # ---- benchmarks
 ph, pb = rd("fea_pipe_hinge.csv"), rd("fea_plate_benchmark.csv")
 L += ["## Benchmarks for the plastic set-up (cases f8, f9)", ""]
