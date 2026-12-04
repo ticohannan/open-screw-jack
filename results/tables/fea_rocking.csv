@@ -27,4 +27,5 @@ S1,6080.0,0.2,columns,base,87560,False,3,,,1654.3,0.1324,2.5219,7.37,nut/cap pla
 S1,9000.0,0.2,columns,base,87560,False,7,,,2079.5,0.4797,2.1681,6.34,nut/cap plate + head/beam
 S1,9000.0,0.2,linear,base,48456,False,4,,,2674.4,0.187,2.1681,6.34,nut/cap plate + head/beam
 S1R,3040.0,0.2,columns,base,140401,False,0,,,,,2.6875,7.16,nut/cap plate + bar/half pipe
+S1R,3040.0,0.2,columns_elastic,el,140401,False,42,3.3051,8.79,522.0,3.8675,2.6875,7.16,nut/cap plate + bar/half pipe
 S1R,6080.0,0.2,columns,base,140401,False,0,,,,,2.4992,6.67,nut/cap plate + head/beam
