@@ -1,0 +1,589 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.2500000E+00
+
+    108665  0.000000E+00  0.000000E+00 -3.368258E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.2500000E+00
+
+    108665 -9.285526E-02  5.988843E-01 -1.520000E+03
+
+                                INCREMENT     2
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.5000000E+00
+
+    108665  0.000000E+00  0.000000E+00 -6.831834E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.5000000E+00
+
+    108665 -1.069759E-01 -3.449287E-01 -3.040000E+03
+
+                                INCREMENT     3
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.8750000E+00
+
+    108665  0.000000E+00  0.000000E+00 -1.169949E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.8750000E+00
+
+    108665 -1.141386E-01 -1.284495E+00 -5.320000E+03
+
+                                INCREMENT     4
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1000000E+01
+
+    108665  0.000000E+00  0.000000E+00 -1.311082E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1000000E+01
+
+    108665 -9.608463E-02 -1.380858E+00 -6.080000E+03
+
+                        S T E P       2
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1005000E+01
+
+    108665  2.507290E-02  0.000000E+00 -1.314253E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1005000E+01
+
+    108665  3.813623E+02 -1.408898E+00 -6.080000E+03
+
+                                INCREMENT     2
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1010000E+01
+
+    108665  5.014580E-02  0.000000E+00 -1.295012E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1010000E+01
+
+    108665  6.545330E+02 -1.332041E+00 -6.080000E+03
+
+                                INCREMENT     3
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1017500E+01
+
+    108665  8.775515E-02  0.000000E+00 -1.153360E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1017500E+01
+
+    108665  8.626725E+02 -1.247033E+00 -6.080000E+03
+
+                                INCREMENT     4
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1028750E+01
+
+    108665  1.441692E-01  0.000000E+00 -1.045164E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1028750E+01
+
+    108665  9.493355E+02  1.818362E-01 -6.080000E+03
+
+                                INCREMENT     5
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1043750E+01
+
+    108665  2.193879E-01  0.000000E+00 -1.082137E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1043750E+01
+
+    108665  9.444988E+02  4.229034E-01 -6.080000E+03
+
+                                INCREMENT     6
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1058750E+01
+
+    108665  2.946066E-01  0.000000E+00 -1.058229E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1058750E+01
+
+    108665  9.453965E+02  4.155843E-01 -6.080000E+03
+
+                                INCREMENT     7
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1073750E+01
+
+    108665  3.698253E-01  0.000000E+00 -1.041007E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1073750E+01
+
+    108665  9.412359E+02  3.933933E-01 -6.080000E+03
+
+                                INCREMENT     8
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1088750E+01
+
+    108665  4.450440E-01  0.000000E+00 -1.011524E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1088750E+01
+
+    108665  9.366976E+02  3.911050E-01 -6.080000E+03
+
+                                INCREMENT     9
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1103750E+01
+
+    108665  5.202627E-01  0.000000E+00 -9.454305E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1103750E+01
+
+    108665  9.305605E+02  3.858931E-01 -6.080000E+03
+
+                                INCREMENT    10
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1118750E+01
+
+    108665  5.954814E-01  0.000000E+00 -4.235810E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1118750E+01
+
+    108665  1.022164E+03 -2.551788E-01 -6.080000E+03
+
+                                INCREMENT    11
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1133750E+01
+
+    108665  6.707001E-01  0.000000E+00 -1.328529E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1133750E+01
+
+    108665  8.807023E+02  3.577274E-01 -6.080000E+03
+
+                                INCREMENT    12
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1148750E+01
+
+    108665  7.459188E-01  0.000000E+00 -6.023580E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1148750E+01
+
+    108665  8.659198E+02  2.320727E-01 -6.080000E+03
+
+                                INCREMENT    13
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1163750E+01
+
+    108665  8.211375E-01  0.000000E+00 -5.721788E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1163750E+01
+
+    108665  8.755666E+02  3.491487E-01 -6.080000E+03
+
+                                INCREMENT    14
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1178750E+01
+
+    108665  8.963562E-01  0.000000E+00 -6.564985E-05
+
+ forces (fx,fy,fz) for set NREF and time  0.1178750E+01
+
+    108665  8.729236E+02  8.357460E-02 -6.080000E+03
+
+                                INCREMENT    15
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1193750E+01
+
+    108665  9.715749E-01  0.000000E+00  5.111529E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1193750E+01
+
+    108665  9.092777E+02 -8.043351E-01 -6.080000E+03
+
+                                INCREMENT    16
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1208750E+01
+
+    108665  1.046794E+00  0.000000E+00  9.661171E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1208750E+01
+
+    108665  9.452857E+02 -1.892120E+00 -6.080000E+03
+
+                                INCREMENT    17
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1223750E+01
+
+    108665  1.122012E+00  0.000000E+00 -3.458870E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1223750E+01
+
+    108665  7.259964E+02  5.579533E-01 -6.080000E+03
+
+                                INCREMENT    18
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1238750E+01
+
+    108665  1.197231E+00  0.000000E+00 -1.818194E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1238750E+01
+
+    108665  5.469732E+02  2.890441E-01 -6.080000E+03
+
+                                INCREMENT    19
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1253750E+01
+
+    108665  1.272450E+00  0.000000E+00 -1.458924E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1253750E+01
+
+    108665  5.736738E+02  2.212715E-01 -6.080000E+03
+
+                                INCREMENT    20
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1268750E+01
+
+    108665  1.347668E+00  0.000000E+00 -1.044774E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1268750E+01
+
+    108665  5.643899E+02  1.530202E-01 -6.080000E+03
+
+                                INCREMENT    21
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1283750E+01
+
+    108665  1.422887E+00  0.000000E+00 -6.365616E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1283750E+01
+
+    108665  5.452800E+02  1.407984E-01 -6.080000E+03
+
+                                INCREMENT    22
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1298750E+01
+
+    108665  1.498106E+00  0.000000E+00 -2.941203E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1298750E+01
+
+    108665  5.228575E+02  1.423796E-01 -6.080000E+03
+
+                                INCREMENT    23
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1313750E+01
+
+    108665  1.573324E+00  0.000000E+00 -3.399609E-04
+
+ forces (fx,fy,fz) for set NREF and time  0.1313750E+01
+
+    108665  4.962456E+02  1.548110E-01 -6.080000E+03
+
+                                INCREMENT    24
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1328750E+01
+
+    108665  1.648543E+00  0.000000E+00  1.909049E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1328750E+01
+
+    108665  4.656235E+02  1.704324E-01 -6.080000E+03
+
+                                INCREMENT    25
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1343750E+01
+
+    108665  1.723762E+00  0.000000E+00  4.218528E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1343750E+01
+
+    108665  4.288821E+02  1.612023E-01 -6.080000E+03
+
+                                INCREMENT    26
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1358750E+01
+
+    108665  1.798981E+00  0.000000E+00  6.839046E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1358750E+01
+
+    108665  3.855644E+02  1.709739E-01 -6.080000E+03
+
+                                INCREMENT    27
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1373750E+01
+
+    108665  1.874199E+00  0.000000E+00  9.245752E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1373750E+01
+
+    108665  3.408214E+02  1.792072E-01 -6.080000E+03
+
+                                INCREMENT    28
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1388750E+01
+
+    108665  1.949418E+00  0.000000E+00  1.118722E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1388750E+01
+
+    108665  2.951558E+02  1.809822E-01 -6.080000E+03
+
+                                INCREMENT    29
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1403750E+01
+
+    108665  2.024637E+00  0.000000E+00  1.259572E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1403750E+01
+
+    108665  2.490701E+02  1.844275E-01 -6.080000E+03
+
+                                INCREMENT    30
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1418750E+01
+
+    108665  2.099855E+00  0.000000E+00  1.346173E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1418750E+01
+
+    108665  2.026326E+02  1.885832E-01 -6.080000E+03
+
+                                INCREMENT    31
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1433750E+01
+
+    108665  2.175074E+00  0.000000E+00  1.384340E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1433750E+01
+
+    108665  1.555919E+02  1.944289E-01 -6.080000E+03
+
+                                INCREMENT    32
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1448750E+01
+
+    108665  2.250293E+00  0.000000E+00  1.378348E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1448750E+01
+
+    108665  1.080486E+02  2.024558E-01 -6.080000E+03
+
+                                INCREMENT    33
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1463750E+01
+
+    108665  2.325511E+00  0.000000E+00  1.335099E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1463750E+01
+
+    108665  5.939475E+01  3.090470E-02 -6.080000E+03
+
+                                INCREMENT    34
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1478750E+01
+
+    108665  2.400730E+00  0.000000E+00  1.218578E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1478750E+01
+
+    108665  9.453864E+00  1.582447E-01 -6.080000E+03
+
+                                INCREMENT    35
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1493750E+01
+
+    108665  2.475949E+00  0.000000E+00  9.901927E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1493750E+01
+
+    108665 -4.307358E+01  1.616352E-01 -6.080000E+03
+
+                                INCREMENT    36
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1508750E+01
+
+    108665  2.551168E+00  0.000000E+00  6.770685E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1508750E+01
+
+    108665 -9.612286E+01  2.053518E-01 -6.080000E+03
+
+                                INCREMENT    37
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1523750E+01
+
+    108665  2.626386E+00  0.000000E+00  2.824005E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1523750E+01
+
+    108665 -1.496727E+02  2.139406E-01 -6.080000E+03
+
+                                INCREMENT    38
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1538750E+01
+
+    108665  2.701605E+00  0.000000E+00 -1.983833E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1538750E+01
+
+    108665 -2.038646E+02  2.167454E-01 -6.080000E+03
+
+                                INCREMENT    39
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1553750E+01
+
+    108665  2.776824E+00  0.000000E+00 -7.671028E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1553750E+01
+
+    108665 -2.586741E+02  2.191085E-01 -6.080000E+03
+
+                                INCREMENT    40
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1568750E+01
+
+    108665  2.852042E+00  0.000000E+00 -1.429608E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1568750E+01
+
+    108665 -3.142627E+02  2.279027E-01 -6.080000E+03
+
+                                INCREMENT    41
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1583750E+01
+
+    108665  2.927261E+00  0.000000E+00 -2.190861E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1583750E+01
+
+    108665 -3.707816E+02  2.459049E-01 -6.080000E+03
+
+                                INCREMENT    42
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1598750E+01
+
+    108665  3.002480E+00  0.000000E+00 -3.044806E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1598750E+01
+
+    108665 -4.278772E+02  2.638129E-01 -6.080000E+03
+
+                                INCREMENT    43
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1613750E+01
+
+    108665  3.077698E+00  0.000000E+00 -4.000663E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1613750E+01
+
+    108665 -4.857694E+02  2.867800E-01 -6.080000E+03
+
+                                INCREMENT    44
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1628750E+01
+
+    108665  3.152917E+00  0.000000E+00 -5.070478E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1628750E+01
+
+    108665 -5.447684E+02  3.058397E-01 -6.080000E+03
+
+                                INCREMENT    45
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1643750E+01
+
+    108665  3.228136E+00  0.000000E+00 -6.277999E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1643750E+01
+
+    108665 -6.056945E+02  3.430219E-01 -6.080000E+03
+
+                                INCREMENT    46
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1658750E+01
+
+    108665  3.303355E+00  0.000000E+00 -7.580069E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1658750E+01
+
+    108665 -6.671395E+02  3.250906E-01 -6.080000E+03
+
+                                INCREMENT    47
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1673750E+01
+
+    108665  3.378573E+00  0.000000E+00 -9.042345E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1673750E+01
+
+    108665 -7.309994E+02  3.506242E-01 -6.080000E+03
+
+                                INCREMENT    48
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1688750E+01
+
+    108665  3.453792E+00  0.000000E+00 -1.077942E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1688750E+01
+
+    108665 -8.000109E+02  3.807360E-01 -6.080000E+03
+
+                                INCREMENT    49
+
+
+ displacements (vx,vy,vz) for set NREF and time  0.1703750E+01
+
+    108665  3.529011E+00  0.000000E+00 -1.402400E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1703750E+01
+
+    108665 -9.074222E+02  5.339606E-01 -6.080000E+03

@@ -62,7 +62,14 @@ Standing free, pushed sideways across the beam (where the rocker does not turn),
 
 | build | load | tip lean, solid model | tip lean, formula |
 |---|---|---|---|
+| C1A | 3,040 lb (13.5 kN) | 8.8 deg (2.88 in (73.0 mm) at the head) | 7.3 deg (2.37 in (60.3 mm)) |
+| C1A | 6,080 lb (27.0 kN) | 8.4 deg (2.75 in (69.9 mm) at the head) | 5.8 deg (1.88 in (47.7 mm)) |
 | C1R | 3,040 lb (13.5 kN) | 7.4 deg (2.66 in (67.6 mm) at the head) | 5.9 deg (2.13 in (54.0 mm)) |
+| C1R | 6,080 lb (27.0 kN) | 6.7 deg (2.41 in (61.3 mm) at the head) | 4.7 deg (1.67 in (42.5 mm)) |
+| S1 | 3,040 lb (13.5 kN) | 9.0 deg (3.10 in (78.8 mm) at the head) | 8.0 deg (2.73 in (69.3 mm)) |
+| S1 | 6,080 lb (27.0 kN) | 8.8 deg (3.00 in (76.2 mm) at the head) | 7.4 deg (2.52 in (64.1 mm)) |
+| S1R | 3,040 lb (13.5 kN) | 8.8 deg (3.31 in (83.9 mm) at the head) | 7.2 deg (2.69 in (68.3 mm)) |
+| S1R | 6,080 lb (27.0 kN) | 8.2 deg (3.07 in (78.0 mm) at the head) | 6.7 deg (2.50 in (63.5 mm)) |
 
 This says when the jack tips over, not when its steel yields; the formula stays the rating.
 
