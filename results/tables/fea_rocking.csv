@@ -15,6 +15,7 @@ C1,12000.0,0.2,linear,base,30180,False,0,,,,,0.3869,1.17,nut/cap plate + head/be
 C1A,3040.0,0.2,columns,base,63107,False,3,,,886.4,0.1246,2.3732,7.26,nut/cap plate + head/beam
 C1A,3040.0,0.2,columns_elastic,el,63107,False,40,2.8755,8.78,1486.8,3.9692,2.3732,7.26,nut/cap plate + head/beam
 C1A,6080.0,0.2,columns,base,63107,False,5,,,1564.8,0.2463,1.8764,5.75,nut/cap plate + head/beam
+C1A,6080.0,0.2,columns_elastic,el,63107,False,49,2.7534,8.41,1878.0,3.9616,1.8764,5.75,nut/cap plate + head/beam
 C1A,9000.0,0.2,columns,base,63107,False,9,,,1764.6,0.3717,1.1941,3.67,nut/cap plate + head/beam
 C1A,9000.0,0.2,linear,base,35621,False,62,2.0534,6.29,2402.4,3.2196,1.1941,3.67,nut/cap plate + head/beam
 C1AR,3040.0,0.2,columns,base,110885,False,0,,,,,2.4383,6.86,nut/cap plate + head/beam
