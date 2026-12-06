@@ -156,6 +156,15 @@ if len(ct) and "fe_hardest_share" in ct:
                  f"{lb(r.fe_allowable_lb)} / {lb(r.hand_allowable_lb)} | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) |")
     L += ["", "The crib stands 2 deg out of level with a side load of 2 % of the load, on a 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) seat; the layers rest on each other through contact at the crossings and can lift. "
           "The hand check (cribs: [`docs/site_kit.md`](site_kit.md)) gives the hardest crossing P/4 x (1 + offset / half the crossing spacing).", ""]
+cp_ = rd("fea_crib_push.csv")
+if len(cp_) and "peak_side_share" in cp_:
+    L += ["Pushed sideways at the seat with the load held (case f17, push mode), the side force as a share of the load:", "",
+          "| crib | load | peak side force / load: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | seat travel at the peak | run |", "|---|---|---|---|---|---|---|"]
+    for r in cp_.sort_values(["crib", "layers", "mesh_h_in"]).drop_duplicates(["crib", "layers"]).itertuples():
+        pk = "not finished" if pd.isna(r.peak_side_share) else f"{r.peak_side_share:.3f}"
+        tv = "-" if pd.isna(r.peak_side_share) else f"{r.travel_at_peak_in:.2f} in ({r.travel_at_peak_in * MM:.1f} mm)" + (" (still rising at the end)" if r.travel_at_peak_in >= r.travel_end_in else "")
+        L.append(f"| {r.crib}, {r.layers} layers | {lb(r.load_lb)} | {pk} | {r.hand_slide_share:.2f} | {r.hand_tip_share:.3f} | {tv} | {r.solver_rung} |")
+    L += ["", "The smaller of the two hand figures is what a crib should take sideways before it moves; friction 0.4* is an assumed value for wood on wood.", ""]
 if len(ls_) and "solid_ratio" in ls_:
     L += ["## Two 4x4s lapped and clamped (case f18)", "",
           "| shore | load (frame model's allowable) | largest combined ratio in a post: solid model | frame model | where | at the clamps (local) | mesh |", "|---|---|---|---|---|---|---|"]

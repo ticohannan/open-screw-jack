@@ -1088,7 +1088,7 @@ if want("f11"):
                 srow_x = dict(pivot=pivot, **wd, head_mu=float(os.environ.get("OSJ_F11_HEAD_MU", mu)),
                               platen_side_force_end_lb=round(abs(side[-1])) if side else None,
                               bar_shift_end_y_in=None if shift is None else shift[0], bar_shift_end_z_in=None if shift is None else shift[1])
-                srow = dict(variant=key + (f" pin {float(os.environ.get('OSJ_F11_PIN_MU', dz.ROCKER_MU['greased'])):g}" if rk else ""), load_lb=P, mesh_h_in=h, wood=wood, nodes=nn, finished=rc == 0, slope_run_deg=round(th_[-1], 3) if th_ else 0.0,
+                srow = dict(variant=key + (f" pin {float(os.environ.get('OSJ_F11_PIN_MU', dz.ROCKER_MU['greased'])):g}" if rk else ""), load_lb=P, mesh_h_in=h, wood=wood, solver_rung=s.ladder["used"], nodes=nn, finished=rc == 0, slope_run_deg=round(th_[-1], 3) if th_ else 0.0,
                             screw_psi_level=None if not b1 else round(v1), screw_psi_0p25deg=at(0.25), screw_psi_0p5deg=at(0.5), screw_psi_1deg=at(1.0),
                             slope_at_36ksi_deg=None if fy is None else round(fy, 3),
                             moment_at_36ksi_inlb=None if (fy is None or len(M) != len(Mth)) else round(float(np.interp(fy, [0.0] + Mth, [0.0] + M))),
@@ -1127,7 +1127,7 @@ if want("f11"):
                 sg = np.where((H[:-1] > 0) & (H[1:] <= 0))[0]
                 if len(sg):
                     i = sg[0]; tip = float(d[i] + (d[i + 1] - d[i]) * H[i] / (H[i] - H[i + 1]))
-            rows.append(dict(variant=key, load_lb=P, mesh_h_in=h, wood=wood, run=run or "base", nodes=nn, finished=rc == 0, steps_read=int(n),
+            rows.append(dict(variant=key, load_lb=P, mesh_h_in=h, wood=wood, run=run or "base", nodes=nn, finished=rc == 0, steps_read=int(n), solver_rung=s.ladder["used"],
                              fe_tip_offset_in=None if tip is None else round(tip, 4), fe_tip_lean_deg=None if tip is None else round(math.degrees(math.atan(tip / Htot)), 2),
                              fe_peak_side_force_lb=round(float(H.max()), 1) if n else None, fe_last_offset_in=round(float(d[-1]), 4) if n else None,
                              formula_tip_offset_in=round(d_cf, 4), formula_tip_lean_deg=round(ang, 2), formula_pair=pair))
@@ -1471,7 +1471,11 @@ if want("f18"):
 # modulus, wet, elastic (the crossings' share of load, not their crushing); geometric nonlinearity on. Read: the force
 # on each crossing (mean pressure over its 3-1/2 x 3-1/2 in footprint x the footprint), the hardest one as a share
 # of the force through its interface (the sum, which should be P, is reported as a check of the reading) against the hand check, how many crossings lift, and the load at which the hardest reaches the wet bearing
-# allowable (Fc_perp x the footprint). Cases from OSJ_F17_CASES as <crib>x<layers> (default short x 4, 8, 12 and
+# allowable (Fc_perp x the footprint). Where the 6 x 6 seat would not reach the two top pieces (the long crib), a solid
+# top layer of three 4x4s carries it, as the site kit asks under a jack. With OSJ_F17_PUSH=<in> the side load is left out
+# and a second step moves the seat sideways by that much with the load held: the side force against travel, its peak
+# as a share of the load against sliding (friction 0.4*) and tipping about the base's edge (results/tables/
+# fea_crib_push.csv, crib_push_curve_<case>_<mesh>.csv). Cases from OSJ_F17_CASES as <crib>x<layers> (default short x 4, 8, 12 and
 # long x 12), mesh from OSJ_F17_H. Writes results/tables/fea_crib_tower.csv and crib_crossings_<case>_<mesh>.csv.
 
 # %%
@@ -1484,10 +1488,13 @@ if want("f17"):
     for cs in os.environ.get("OSJ_F17_CASES", "shortx4,shortx8,shortx12,longx12").split(","):
         cname, nl = cs.split("x"); nl = int(nl); cr = kit.CRIBS[cname]
         Lp = cr.length; cc = (cr.usable_width - W4) / 2                              # crossing centres at +/- cc
-        Hc = nl * W4; allow_x = fcp * W4 * W4
-        hand = 0.25 * (1 + tilt * Hc / cc)                                          # hardest crossing, share of P, at the base
+        cap = cc - W4 / 2 > 3.0 - 0.5                                                # the 6 x 6 seat would not reach the top pieces:
+        nlay = nl + (1 if cap else 0); Hc = nl * W4; Htop = nlay * W4                # a solid top layer of three 4x4s carries it
+        allow_x = fcp * W4 * W4; PUSH = float(os.environ.get("OSJ_F17_PUSH", "0"))   # in, sideways travel of the seat (push mode)
+        hand = 0.25 * (1 + tilt * Htop / cc)                                        # hardest crossing, share of P, at the base
+        hand_slide, hand_tip = MU_W, (cc + W4 / 2) / Htop                            # side force / P to slide a layer, to tip about the base's edge
         for h in [float(x) for x in os.environ.get("OSJ_F17_H", "1.0").split(",")]:
-            tag = f"f17_crib_{cname}_{nl}_{int(round(h * 1000))}"
+            tag = f"f17_crib_{cname}_{nl}_{int(round(h * 1000))}" + ("_push" if PUSH else "")
             s = fea.Solid(tag, FEA / tag)
             pieces = []
             for k in range(nl):
@@ -1498,10 +1505,17 @@ if want("f17"):
                     else:            # along y
                         s.box(sg * cc - W4 / 2, -Lp / 2, z0, W4, Lp, W4, f"L{k}", h)
                     pieces.append((k, sg))
-            s.box(-3.0, -3.0, Hc, 6.0, 6.0, 0.375, "STEEL", min(h, 0.1875))
+            if cap:
+                for off in (-W4, 0.0, W4):
+                    if nl % 2 == 0:
+                        s.box(-Lp / 2, off - W4 / 2, Hc, Lp, W4, W4, f"L{nl}", h)
+                    else:
+                        s.box(off - W4 / 2, -Lp / 2, Hc, W4, Lp, W4, f"L{nl}", h)
+                pieces.append((nl, 0))
+            s.box(-3.0, -3.0, Htop, 6.0, 6.0, 0.375, "STEEL", min(h, 0.1875))
             nn, ne = s.mesh(hmax=2 * h)
             extra = []
-            for k in range(nl - 1):                                                  # unbond each layer from the next
+            for k in range(nlay - 1):                                                # unbond each layer from the next
                 zi = (k + 1) * W4
                 surf = s.surfaces(lambda x, y, z, zi=zi: abs(z - zi) < 1e-6)
                 m_, sl_ = s.split(surf, {f"L{k + 1}"})
@@ -1511,22 +1525,44 @@ if want("f17"):
             for i, (k, sg) in enumerate(pieces):
                 if k == 0:
                     continue
-                cx, cy = (0.0, sg * cc) if k % 2 == 0 else (sg * cc, 0.0)
+                cx, cy = (0.0, sg * cc) if k % 2 == 0 else (sg * cc, 0.0)                # (the cap layer: one body, at its centre)
                 n_ = s.nearest(cx, cy, k * W4 + W4 / 2)
                 for dof in (1, 2, 3):
                     e0 += 1; sp.append(f"*ELEMENT, TYPE=SPRING1, ELSET=WS{e0}\n{e0}, {n_}\n*SPRING, ELSET=WS{e0}\n{dof}\n5.")
-            top = lambda x, y, z: abs(z - Hc - 0.375) < 1e-6
+            top = lambda x, y, z: abs(z - Htop - 0.375) < 1e-6
             av, _ = s.traction(top, (0, 0, -1.0)); hv, _ = s.traction(top, (1.0, 0, 0))
             P = float(os.environ.get("OSJ_F17_LB", "6080"))
-            mats = [f"*MATERIAL, NAME=L{k}\n*ELASTIC\n{Ex:.6g}, 0.3\n" for k in range(nl)] + [fea.STEEL_EL]
+            mats = [f"*MATERIAL, NAME=L{k}\n*ELASTIC\n{Ex:.6g}, 0.3\n" for k in range(nlay)] + [fea.STEEL_EL]
             st1 = ("*STEP, NLGEOM, INC=100\n*STATIC\n0.1, 1.0, 1e-5, 0.25\n*CLOAD\n" +
                    "\n".join(f"{n}, 3, {P * v[2]:.8g}" for n, v in av.items()) + "\n" +
-                   "\n".join(f"{n}, 1, {tilt * P * v[0]:.8g}" for n, v in hv.items()) +
+                   ("" if PUSH else "\n".join(f"{n}, 1, {tilt * P * v[0]:.8g}" for n, v in hv.items())) +
                    "\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
-            job = s.write(mats, lambda x, y, z: abs(z) < 1e-6, [dict(kind="raw", text=st1)], extra="\n".join(extra + sp))
+            steps_ = [dict(kind="raw", text=st1)]
+            if PUSH:                                                                 # step 2: the seat's top moved sideways, load held
+                topn = [int(n) for n, c in zip(s.nid, s.xyz) if top(*c)]
+                sp.append("*NSET, NSET=TOPN\n" + "\n".join(str(n) for n in topn))
+                steps_.append(dict(kind="raw", text="*STEP, NLGEOM, INC=1000\n*STATIC\n0.004, 1.0, 1e-7, 0.04\n*BOUNDARY\n" + f"TOPN, 1, 1, {PUSH:.6g}" +
+                                   "\n*NODE PRINT, NSET=TOPN, TOTALS=ONLY\nRF\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP"))
+            job = s.write(mats, lambda x, y, z: abs(z) < 1e-6, steps_, extra="\n".join(extra + sp))
             rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
             row = dict(crib=cr.name, layers=nl, height_in=Hc, mesh_h_in=h, nodes=nn, finished=rc == 0, load_lb=P,
-                       side_share=round(tilt, 4), hand_hardest_share=round(hand, 3), hand_allowable_lb=round(allow_x / hand))
+                       side_share=round(tilt, 4), hand_hardest_share=round(hand, 3), hand_allowable_lb=round(allow_x / hand),
+                       solid_top_layer=cap, solver_rung=s.ladder["used"])
+            if PUSH:                                                                 # side force on the seat against its travel
+                txt = (FEA / tag / f"{job}.dat").read_text(errors="ignore") if (FEA / tag / f"{job}.dat").exists() else ""
+                import re
+                pr = re.findall(r"total force \(fx,fy,fz\) for set TOPN and time\s+([0-9.Ee+-]+)\s+([0-9.Ee+-]+)", txt)
+                cur = pd.DataFrame([dict(travel_in=round(PUSH * (float(t_) - 1.0), 4), side_force_lb=round(abs(float(fx)), 1)) for t_, fx in pr])  # step 2 runs from total time 1
+                prow = dict(crib=cr.name, layers=nl, height_to_load_in=Htop, mesh_h_in=h, nodes=nn, load_lb=P, push_in=PUSH, solver_rung=s.ladder["used"],
+                            hand_slide_share=hand_slide, hand_tip_share=round(hand_tip, 3), increments=len(cur))
+                if len(cur):
+                    cur.to_csv(TAB / f"crib_push_curve_{cname}_{nl}_{int(round(h * 1000))}.csv", index=False)
+                    ip = int(cur.side_force_lb.idxmax())
+                    prow.update(peak_side_share=round(float(cur.side_force_lb[ip]) / P, 3), travel_at_peak_in=float(cur.travel_in[ip]),
+                                travel_end_in=float(cur.travel_in.iloc[-1]), side_share_end=round(float(cur.side_force_lb.iloc[-1]) / P, 3))
+                print(prow, flush=True)
+                merge_rows("fea_crib_push.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in"])
+                continue
             frd = FEA / tag / f"{job}.frd"
             bl = [bk for bk in s.read_frd(job) if bk["name"] == "STRESS"] if frd.exists() else []
             if bl:

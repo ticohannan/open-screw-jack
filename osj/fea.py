@@ -5,7 +5,7 @@ this module writes the input deck, runs the solver and reads results back.
 
 Parts that touch are meshed as one conforming body (bonded).  Units: in, lbf, psi.
 """
-import math, os, re, subprocess, pathlib, time, json, functools
+import math, os, re, shutil, subprocess, pathlib, time, json, functools
 import numpy as np
 import gmsh
 from .data import E_STEEL, NU_STEEL, WOOD_ORTHO
@@ -55,6 +55,7 @@ class Solid:
     def __init__(self, name, workdir):
         self.name, self.dir = name, pathlib.Path(workdir)
         self.dir.mkdir(parents=True, exist_ok=True)
+        self.ladder = dict(used="base", attempts=[])                                         # set by run()
         if gmsh.isInitialized():
             gmsh.finalize()
         gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); gmsh.model.add(name)
@@ -295,17 +296,71 @@ class Solid:
     @_timed("solve")
     def run(self, job, timeout=1500):
         """Run ccx. With the environment variable OSJ_REUSE=1 an existing result is kept and only re-read
-        (Gmsh meshes the same geometry identically, so node numbers match)."""
+        (Gmsh meshes the same geometry identically, so node numbers match).
+
+        If the run ends without converging (a non-zero exit that is not the time limit), it is tried again down a
+        ladder of changed decks when OSJ_LADDER names one (e.g. "small_step,soft_contact"; unset: no retry, since
+        collapse and tip runs end without converging by design), each rung keeping the changes of the one before
+        ("elastic" changes the physics):
+          small_step    first increment x 0.1, smallest increment x 0.01, ten times the increments allowed
+          soft_contact  linear contact stiffness and the friction stick slope x 0.2
+          elastic       *PLASTIC blocks removed
+        The first rung that converges replaces the job's result files; if none does, the attempt that got furthest
+        is kept. `self.ladder` and, for a run that did not converge at first, <job>_ladder.json record every attempt (exit code, last step, increment and step
+        time from the .sta file, minutes, the solver's error lines) and the rung used ("base" if none was needed)."""
         if os.environ.get("OSJ_REUSE") and (self.dir / f"{job}.dat").exists() and (self.dir / f"{job}.frd").exists():
+            lj = self.dir / f"{job}_ladder.json"
+            self.ladder = json.loads(lj.read_text()) if lj.exists() else dict(used="base", attempts=[])
             return 0
-        env = dict(os.environ, OMP_NUM_THREADS=os.environ.get("OSJ_THREADS", "2"))          # OSJ_THREADS=8 on a bigger machine
+        timeout = int(os.environ.get("OSJ_CCX_TIMEOUT", timeout))                               # seconds; long plastic runs
+        t_end = time.time() + timeout
+        rc, att = self._ccx(job, timeout)
+        attempts = [dict(att, rung="base")]
+        used = "base" if rc == 0 else None
+        rungs = [r for r in os.environ.get("OSJ_LADDER", "").split(",") if r]
+        if rc not in (0, -9) and rungs:
+            deck = (self.dir / f"{job}.inp").read_text()
+            best = (attempts[0]["progress"], job)
+            for i, rung in enumerate(rungs, 1):
+                left = t_end - time.time()
+                if left < 120:
+                    break
+                deck = ladder_deck(deck, rung)
+                jr = f"{job}_r{i}"
+                (self.dir / f"{jr}.inp").write_text(deck)
+                rc_r, att = self._ccx(jr, int(left))
+                attempts.append(dict(att, rung=rung))
+                if att["progress"] > best[0]:
+                    best = (att["progress"], jr)
+                if rc_r == 0:
+                    used, rc, best = rung, 0, (att["progress"], jr)
+                    break
+            if best[1] != job:                                                                # the result the case reads
+                for ext in (".frd", ".dat", ".sta", ".cvg", ".log"):
+                    src = self.dir / f"{best[1]}{ext}"
+                    if src.exists():
+                        shutil.copyfile(src, self.dir / f"{job}{ext}")
+            for i in range(1, len(attempts)):                                                 # keep the rung decks, drop their bulk
+                for ext in (".frd", ".12d", ".rout", ".eig"):
+                    (self.dir / f"{job}_r{i}{ext}").unlink(missing_ok=True)
+        self.ladder = dict(used=used or ("none" if rc != -9 else "time limit"), attempts=attempts)
+        if rc != 0 or len(attempts) > 1:                                                      # where it ended, for the next person
+            (self.dir / f"{job}_ladder.json").write_text(json.dumps(self.ladder, indent=1))
+        return rc
+
+    def _ccx(self, job, timeout):
+        """One ccx run; returns (exit code, what the .sta file and the solver's output say about where it ended)."""
+        env = dict(os.environ, OMP_NUM_THREADS=os.environ.get("OSJ_THREADS", "2"))            # OSJ_THREADS=8 on a bigger machine
+        t0 = time.time(); out = ""
         try:
-            timeout = int(os.environ.get("OSJ_CCX_TIMEOUT", timeout))                           # seconds; long plastic runs
             r = subprocess.run([CCX, "-i", job], cwd=self.dir, env=env, capture_output=True, text=True, timeout=timeout)
-        except subprocess.TimeoutExpired:      # a collapse run that keeps cutting its increment back: keep what converged
-            return -9
-        (self.dir / f"{job}.log").write_text(r.stdout[-20000:])
-        return r.returncode
+            rc, out = r.returncode, r.stdout
+            (self.dir / f"{job}.log").write_text(out[-20000:])
+        except subprocess.TimeoutExpired as e:  # a collapse run that keeps cutting its increment back: keep what converged
+            rc = -9; out = e.stdout.decode(errors="ignore") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        st = sta_last(self.dir / f"{job}.sta")
+        errs = [l.strip() for l in out.splitlines() if "*ERROR" in l or "too many cutbacks" in l or "best solution" in l][-4:]
+        return rc, dict(exit=rc, minutes=round((time.time() - t0) / 60, 1), errors=errs, **st)
 
     # ---- results ----
     @_timed("read")
@@ -390,3 +445,50 @@ class Solid:
         pl.set_background("#fcfcfb"); pl.enable_parallel_projection(); pl.view_vector((1.0, -1.7, 0.6), viewup=(0, 0, 1))
         pl.camera.zoom(1.2)
         pl.screenshot(str(path)); pl.close()
+
+
+def sta_last(path):
+    """Last converged increment in a ccx .sta file: step, increment, total time; progress = step - 1 + step time
+    (a number that grows as a run gets further)."""
+    out = dict(last_step=0, last_inc=0, last_step_time=0.0, progress=0.0)
+    try:
+        for line in open(path, errors="ignore"):
+            f = line.split()
+            if len(f) >= 7 and f[0].isdigit() and f[1].isdigit() and not f[2].endswith("U"):
+                st, inc, tt = int(f[0]), int(f[1]), float(f[5])
+                out = dict(last_step=st, last_inc=inc, last_step_time=round(tt, 5), progress=round(st - 1 + min(tt, 1.0), 5))
+    except OSError:
+        pass
+    return out
+
+
+def ladder_deck(deck, rung):
+    """A solver deck changed for one rung of the retry ladder (see Solid.run)."""
+    L = deck.splitlines(); out = []; i = 0
+    while i < len(L):
+        l = L[i]; u = l.upper().replace(" ", "")
+        if rung == "small_step" and u.startswith("*STEP"):
+            m = re.search(r"INC\s*=\s*(\d+)", l, re.I)
+            l = re.sub(r"INC\s*=\s*\d+", f"INC={10 * int(m.group(1))}", l, flags=re.I) if m else l + ", INC=1000"
+            out.append(l)
+        elif rung == "small_step" and u.startswith("*STATIC") and i + 1 < len(L) and not L[i + 1].startswith("*"):
+            f = [x.strip() for x in L[i + 1].split(",")]
+            ini = float(f[0]); per = float(f[1]) if len(f) > 1 and f[1] else 1.0
+            mn = float(f[2]) if len(f) > 2 and f[2] else 1e-5 * per
+            rest = f[3:] if len(f) > 3 else []
+            out += [l, ", ".join([f"{0.1 * ini:.6g}", f"{per:.6g}", f"{0.01 * mn:.6g}"] + rest)]; i += 1
+        elif rung == "soft_contact" and u.startswith("*SURFACEBEHAVIOR") and "LINEAR" in u and i + 1 < len(L):
+            f = [x.strip() for x in L[i + 1].split(",")]
+            out += [l, ", ".join([f"{0.2 * float(f[0]):.6g}"] + f[1:])]; i += 1
+        elif rung == "soft_contact" and u.startswith("*FRICTION") and i + 1 < len(L):
+            f = [x.strip() for x in L[i + 1].split(",")]
+            out += [l, ", ".join([f[0]] + ([f"{0.2 * float(f[1]):.6g}"] if len(f) > 1 else []))]; i += 1
+        elif rung == "elastic" and u.startswith("*PLASTIC"):
+            i += 1
+            while i < len(L) and not L[i].startswith("*"):
+                i += 1
+            continue
+        else:
+            out.append(l)
+        i += 1
+    return "\n".join(out) + "\n"
