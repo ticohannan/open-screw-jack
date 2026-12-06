@@ -1,3 +1,4 @@
 crib,layers,height_to_load_in,mesh_h_in,nodes,load_lb,push_in,solver_rung,hand_slide_share,hand_tip_share,increments,peak_side_share,travel_at_peak_in,travel_end_in,side_share_end
 short crib,4,14.0,1.0,54416,6080.0,1.0,base,0.4,0.357,44,0.389,0.1645,1.0,0.366
 short crib,8,28.0,1.0,77631,6080.0,1.0,small_step,0.4,0.179,45,0.185,1.0,1.0,0.185
+short crib,12,42.0,1.0,100162,6080.0,1.0,base,0.4,0.119,30,0.105,1.0,1.0,0.105
