@@ -214,6 +214,27 @@ A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel i
 
 The hand allowable is the design value; the wood's mean crushing stress is 1.67 times it, so a bend near that multiple is what the hand check expects. The wood is taken isotropic at its across-grain values (`docs/methods.md`, section 5); the layer under the jack is a closed layer of loose pieces with a joint under the jack's centre (cribs: [`docs/site_kit.md`](site_kit.md)). In the jack-on-a-crib rows the load is on part of the wood's face; an isotropic plastic material carries such a load at about three times its crushing stress, which wood across the grain is not known to do, so those rows do not raise the hand allowable.
 
+## A crib of 4x4s out of level with a side load (case f17)
+
+| crib | height | hardest crossing, share of the load: solid model | hand check | crossings that lift | allowable by the wet bearing of the hardest crossing: solid / hand | mesh |
+|---|---|---|---|---|---|---|
+| long crib, 12 layers | 42 in (1067 mm) | not finished | 0.342 | - | - / 13,549 lb (60.3 kN) | 1 in (25.4 mm) |
+| short crib, 4 layers | 14 in (356 mm) | 0.285 | 0.309 | 0 of 12 | 16,294 lb (72.5 kN) / 15,000 lb (66.7 kN) | 0.75 in (19.0 mm) |
+| short crib, 8 layers | 28 in (711 mm) | 0.340 | 0.368 | 0 of 28 | 13,655 lb (60.7 kN) / 12,591 lb (56.0 kN) | 1 in (25.4 mm) |
+| short crib, 12 layers | 42 in (1067 mm) | 0.399 | 0.427 | 0 of 44 | 11,613 lb (51.7 kN) / 10,849 lb (48.3 kN) | 1 in (25.4 mm) |
+
+The crib stands 2 deg out of level with a side load of 2 % of the load, on a 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) seat; the layers rest on each other through contact at the crossings and can lift. The hand check (cribs: [`docs/site_kit.md`](site_kit.md)) gives the hardest crossing P/4 x (1 + offset / half the crossing spacing).
+
+## Two 4x4s lapped and clamped (case f18)
+
+| shore | load (frame model's allowable) | largest combined ratio in a post: solid model | frame model | where | at the clamps (local) | mesh |
+|---|---|---|---|---|---|---|
+| 8 ft (2.44 m), lap 36 in (914 mm) | 3,459 lb (15.4 kN) | 0.950 | 1.000 | upper post, 66 in (1676 mm) up | 4.01 | 0.75 in (19.0 mm) |
+| 10 ft (3.05 m), lap 24 in (610 mm) | 2,542 lb (11.3 kN) | 1.002 | 1.000 | upper post, 72 in (1829 mm) up | 4.88 | 0.75 in (19.0 mm) |
+| 10 ft (3.05 m), lap 36 in (914 mm) | 2,612 lb (11.6 kN) | 0.983 | 1.000 | upper post, 78 in (1981 mm) up | 4.86 | 0.5 in (12.7 mm) |
+
+Combined ratio (fc/Fc*)^2 + fb/Fb, axial stress and bending fitted across each post every 2 in (51 mm); the frame model is `osj/tools/shores.py` ([`docs/tools/shores.md`](tools/shores.md)). Within half a post's depth of a clamp the clamp passes the load between the posts and the slices are not beam-like; that local peak is listed apart.
+
 ## Benchmarks for the plastic set-up (cases f8, f9)
 
 - Plastic hinge of the 36 in pipe: 3,629.7 N in the solid model against 3,628.8 N from beam theory.
