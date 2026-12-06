@@ -1,6 +1,6 @@
-crib,layers,height_in,mesh_h_in,nodes,finished,load_lb,side_share,hand_hardest_share,hand_allowable_lb,fe_interface_sum_min,fe_hardest_share,fe_hardest_at_in,fe_crossings_lifted,fe_crossings,fe_allowable_lb,fe_over_hand
-long crib,12,42.0,1.0,105149,False,6080.0,0.0549,0.342,13549,,,,,,,
-short crib,4,14.0,0.75,80926,True,6080.0,0.0549,0.309,15000,0.956,0.2846,7.0,0.0,12.0,16294.0,0.921
-short crib,4,14.0,1.0,54416,True,6080.0,0.0549,0.309,15000,0.943,0.2849,7.0,0.0,12.0,16277.0,0.922
-short crib,8,28.0,1.0,77631,True,6080.0,0.0549,0.368,12591,0.94,0.3396,7.0,0.0,28.0,13655.0,0.922
-short crib,12,42.0,1.0,100162,True,6080.0,0.0549,0.427,10849,0.936,0.3993,7.0,0.0,44.0,11613.0,0.934
+crib,layers,height_in,mesh_h_in,nodes,finished,load_lb,side_share,hand_hardest_share,hand_allowable_lb,fe_interface_sum_min,fe_hardest_share,fe_hardest_at_in,fe_crossings_lifted,fe_crossings,fe_allowable_lb,fe_over_hand,solid_top_layer,solver_rung
+long crib,12,42.0,1.0,138464,True,6080.0,0.0549,0.35,13251,0.934,0.3381,3.5,0.0,44.0,13716.0,0.966,True,base
+short crib,4,14.0,0.75,80926,True,6080.0,0.0549,0.309,15000,0.956,0.2846,7.0,0.0,12.0,16294.0,0.921,,
+short crib,4,14.0,1.0,54416,True,6080.0,0.0549,0.309,15000,0.943,0.2849,7.0,0.0,12.0,16277.0,0.922,,
+short crib,8,28.0,1.0,77631,True,6080.0,0.0549,0.368,12591,0.94,0.3396,7.0,0.0,28.0,13655.0,0.922,,
+short crib,12,42.0,1.0,100162,True,6080.0,0.0549,0.427,10849,0.936,0.3993,7.0,0.0,44.0,11613.0,0.934,,
