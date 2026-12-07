@@ -45,7 +45,8 @@ for k, cr in kit.CRIBS.items():
                          tip_share=round(cb.side_share_to_tip(cr, n, top), 3)))
 builds = pd.DataFrame(brow)
 _cp = pd.read_csv(ROOT / "results/tables/fea_crib_push.csv") if (ROOT / "results/tables/fea_crib_push.csv").exists() else pd.DataFrame()
-_pr = cb.push_readings(ROOT / "results/tables", _cp)
+_ck = pd.read_csv(ROOT / "results/tables/fea_crib_push_checks.csv") if (ROOT / "results/tables/fea_crib_push_checks.csv").exists() else None
+_pr = cb.push_readings(ROOT / "results/tables", _cp, _ck)
 _sr = [cb.side_ratio(_pr, r.crib, r.layers) for r in builds.itertuples()]
 builds["side_hand_share"] = [round(min(r.tip_share, cb.MU_WOOD), 3) for r in builds.itertuples()]      # hand: tips or slides, whichever is less
 builds["side_ratio"] = [round(a, 3) for a, _ in _sr]; builds["side_ratio_from"] = [b for _, b in _sr]
@@ -65,15 +66,15 @@ if len(ct):
         if pd.notna(r.get("fe_hardest_share")):
             crow.append(dict(check="hardest crossing, share of the load", case=f"{c}, {n} layers", hand=r.hand_hardest_share, solid=r.fe_hardest_share,
                              solid_over_hand=round(r.fe_hardest_share / r.hand_hardest_share, 3), note=f"mesh {r.mesh_h_in:g} in"))
-pr = cb.push_readings(ROOT / "results/tables", cp)
+pr = cb.push_readings(ROOT / "results/tables", cp, _ck)
 pr.to_csv(TAB / "crib_push_readings.csv", index=False)
 for r in pr.itertuples():
     hand = min(r.hand_tip_share, r.hand_slide_share); what = "tips" if r.hand_tip_share < r.hand_slide_share else "slides"
     if pd.isna(r.knee_share):
-        crow.append(dict(check="side force at which the crib starts to move, share of the load", case=f"{r.crib}, {r.layers} layers", hand=hand, solid=float("nan"), solid_over_hand=float("nan"),
+        crow.append(dict(check="side force at which the crib starts to move, share of the load", case=f"{r.crib}, {r.layers} layers, pushed {r.run}", hand=hand, solid=float("nan"), solid_over_hand=float("nan"),
                          note=f"hand: {what}. The push stopped at {r.travel_end_in:.2f} in of {r.push_in:g} in, still stiff (side share {r.end_share:.3f}): no reading"))
     else:
-        crow.append(dict(check="side force at which the crib starts to move, share of the load", case=f"{r.crib}, {r.layers} layers", hand=hand, solid=r.knee_share,
+        crow.append(dict(check="side force at which the crib starts to move, share of the load", case=f"{r.crib}, {r.layers} layers, pushed {r.run}", hand=hand, solid=r.knee_share,
                          solid_over_hand=round(r.knee_share / hand, 3),
                          note=f"hand: {what}. Knee of the push curve at {r.knee_travel_in:.2f} in of travel; pushed {r.travel_end_in:g} in, side share {r.end_share:.3f} at the end"))
 checks = pd.DataFrame(crow); checks.to_csv(TAB / "crib_checks.csv", index=False)

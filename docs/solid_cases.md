@@ -242,13 +242,18 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 
 | crib | load | side force / load at the knee: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | the same with the knee's travel taken off | seat travel at the knee | pushed to | side force / load at the end | run |
 |---|---|---|---|---|---|---|---|---|---|
-| long crib, 8 layers | 6,080 lb (27.0 kN) | 0.249 | 0.40 | 0.254 | 0.244 | 0.31 in (7.9 mm) | 1.00 of 1 in (25 mm) | 0.255 | base |
-| long crib, 12 layers | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.34 of 1 in (9 mm) | 0.128 | none |
-| short crib, 4 layers | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.345 | 0.17 in (4.2 mm) | 1.00 of 1 in (25 mm) | 0.366 | base |
-| short crib, 8 layers | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 3.00 of 3 in (76 mm) | 0.283 | base |
-| short crib, 12 layers | 6,080 lb (27.0 kN) | 0.091 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 3.00 of 3 in (76 mm) | 0.163 | base |
+| long crib, 8 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.249 | 0.40 | 0.254 | 0.244 | 0.31 in (7.9 mm) | 1.00 of 1 in (25 mm) | 0.255 | base |
+| long crib, 12 layers, along the base pieces | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.34 of 1 in (9 mm) | 0.128 | none |
+| short crib, 4 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.345 | 0.17 in (4.2 mm) | 1.00 of 1 in (25 mm) | 0.366 | base |
+| short crib, 8 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 3.00 of 3 in (76 mm) | 0.283 | base |
+| short crib, 12 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.091 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 3.00 of 3 in (76 mm) | 0.163 | base |
+| long crib, 12 layers, across the base pieces | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.28 of 1 in (7 mm) | 0.152 | none |
+| short crib, 8 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.172 | 0.18 in (4.7 mm) | 0.24 of 1 in (6 mm) | 0.155 | none |
+| short crib, 8 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.137 | 0.40 | 0.179 | 0.173 | 0.16 in (4.1 mm) | 1.00 of 1 in (25 mm) | 0.180 | base |
+| short crib, 12 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.090 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 1.00 of 1 in (25 mm) | 0.100 | base |
+| short crib, 12 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.093 | 0.40 | 0.119 | 0.108 | 0.48 in (12.1 mm) | 1.00 of 1 in (25 mm) | 0.102 | small_step |
 
-The knee is the first point of the push curve whose slope is under 10% of its starting slope: the crib has started to rock or slide. The low crib holds past its hand tipping figure and gives way near the friction value. The taller cribs rock below the hand tipping figure: the far crossings unload one by one before the crib tips as a block, and by the knee the load has moved sideways with the seat. Past the knee the force in the model creeps up as the push goes on; that is not counted as resistance (elastic wood, so piece edges cannot crush; a 5 lb/in spring holds each loose piece). Friction 0.4* is an assumed value for wood on wood.
+The knee is the first point of the push curve whose slope is under 10% of its starting slope: the crib has started to rock or slide. The low crib holds past its hand tipping figure and gives way near the friction value. The taller cribs rock below the hand tipping figure: the far crossings unload one by one before the crib tips as a block, and by the knee the load has moved sideways with the seat. Past the knee the force in the model creeps up as the push goes on; that is not counted as resistance (elastic wood, so piece edges cannot crush; a 5 lb/in spring holds each loose piece). Rows with softer springs or pushed the other way check that the knee belongs to the crib and not to those helpers; the build table takes the lowest. Friction 0.4* is an assumed value for wood on wood.
 
 ## Two 4x4s lapped and clamped (case f18)
 

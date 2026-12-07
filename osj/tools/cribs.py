@@ -90,22 +90,28 @@ def push_knee(travel, force):
     return None
 
 
-def push_readings(tables_dir, push_table):
-    """One row per pushed crib from results/tables: the longest push at the finest mesh, its knee and its end."""
+def push_readings(tables_dir, push_table, checks_table=None):
+    """One row per push from results/tables: for each crib the longest push at the finest mesh, then every check run
+    (softer holding springs, pushed across the base layer's pieces), each with its knee and its end."""
     import pandas as pd, pathlib
     rows = []
     if not len(push_table):
         return pd.DataFrame(rows)
-    for (c, n), g in push_table.groupby(["crib", "layers"], sort=False):
-        r = g.sort_values(["push_in", "mesh_h_in"], ascending=[False, True]).iloc[0]
+    main = [g.sort_values(["push_in", "mesh_h_in"], ascending=[False, True]).iloc[0] for _, g in push_table.groupby(["crib", "layers"], sort=False)]
+    chk = [r for _, r in checks_table.iterrows()] if checks_table is not None and len(checks_table) else []
+    for r in main + chk:
+        c, n = r.crib, int(r.layers)
+        spr, dof = float(r.get("spring_lb_in", 5.0)), int(r.get("push_dof", 1))
+        var = "" if "spring_lb_in" not in r.index else f"_k{spr:g}_d{dof}".replace(".", "p")
         nm = f"crib_push_curve_{c.split()[0]}_{n}_{int(round(r.mesh_h_in * 1000))}"
-        cand = [pathlib.Path(tables_dir) / f"{nm}_{r.push_in:g}.csv".replace("_0.", "_0p"), pathlib.Path(tables_dir) / f"{nm}.csv"]
+        cand = ([pathlib.Path(tables_dir) / (f"{nm}_{r.push_in:g}".replace("_0.", "_0p") + var + ".csv")] if var else
+                [pathlib.Path(tables_dir) / f"{nm}_{r.push_in:g}.csv".replace("_0.", "_0p"), pathlib.Path(tables_dir) / f"{nm}.csv"])
         f = next((p for p in cand if p.exists()), None)
         kn = None
         if f is not None:
             d = pd.read_csv(f); kn = push_knee(d.travel_in, d.side_force_lb)
         tip_h = r.hand_tip_share * r.height_to_load_in                 # half-width the hand check tips about, in
-        rows.append(dict(crib=c, layers=int(n), mesh_h_in=r.mesh_h_in, load_lb=r.load_lb, push_in=r.push_in, travel_end_in=r.travel_end_in, solver_rung=r.solver_rung,
+        rows.append(dict(crib=c, layers=int(n), run=("along the base pieces" if dof == 1 else "across the base pieces") + ("" if spr == 5.0 else f", springs {spr:g} lb/in"), mesh_h_in=r.mesh_h_in, load_lb=r.load_lb, push_in=r.push_in, travel_end_in=r.travel_end_in, solver_rung=r.solver_rung,
                          hand_slide_share=r.hand_slide_share, hand_tip_share=r.hand_tip_share,
                          knee_travel_in=None if kn is None else round(kn[0], 3), knee_share=None if kn is None else round(kn[1] / r.load_lb, 3),
                          hand_tip_at_knee_travel=None if kn is None else round((tip_h - kn[0]) / r.height_to_load_in, 3),
@@ -126,7 +132,7 @@ def side_ratio(readings, crib, layers):
     r["ratio"] = (r.knee_share / r[["hand_tip_share", "hand_slide_share"]].min(axis=1)).clip(upper=1.0)
     own = r[(r.crib == crib) & (r.layers == layers)]
     if len(own):
-        return float(own.ratio.iloc[0]), "solid model of this crib"
+        return float(own.ratio.min()), "solid model of this crib" + (f", lowest of {len(own)} pushes" if len(own) > 1 else "")
     same = r[r.layers == layers]
     if len(same):
         return float(same.ratio.min()), f"solid model of the {same.sort_values('ratio').crib.iloc[0]} with the same layers"
