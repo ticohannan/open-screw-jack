@@ -174,6 +174,12 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1R pin 0.74 pivot 5.5 fine | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 18.0 ksi (124 MPa) | 19.2 ksi (132 MPa) | 18.8 ksi (129 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 5.5 fine | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 27.1 ksi (187 MPa) | 34.3 ksi (237 MPa) | 36.5 ksi (251 MPa) | 0.69 deg | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot bar | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.5 ksi (121 MPa) | 18.3 ksi (126 MPa) | 19.7 ksi (136 MPa) | not reached | 0.2 in (5.1 mm) |
+| J1 pivot 0 | 1,300 lb (5.8 kN) | 7.3 ksi (50 MPa) | 20.5 ksi (141 MPa) | 35.8 ksi (247 MPa) | 63.1 ksi (435 MPa) | 0.50 deg | 0.2 in (5.1 mm) |
+| J1 pivot 3.625 | 1,300 lb (5.8 kN) | 7.3 ksi (50 MPa) | 29.9 ksi (206 MPa) | 50.0 ksi (344 MPa) | 72.9 ksi (503 MPa) | 0.32 deg | 0.2 in (5.1 mm) |
+| J1 pivot 3.625 | 5,080 lb (22.6 kN) | 28.5 ksi (196 MPa) | 46.5 ksi (321 MPa) | 72.4 ksi (499 MPa) | 117.4 ksi (809 MPa) | 0.15 deg | 0.2 in (5.1 mm) |
+| J1 pivot 7.25 | 1,300 lb (5.8 kN) | 7.3 ksi (50 MPa) | 37.4 ksi (258 MPa) | 61.8 ksi (426 MPa) | 77.3 ksi (533 MPa) | 0.24 deg | 0.2 in (5.1 mm) |
+| J1-C pivot 3.625 | 1,300 lb (5.8 kN) | 4.0 ksi (27 MPa) | 23.5 ksi (162 MPa) | 35.2 ksi (242 MPa) | 47.3 ksi (326 MPa) | 0.53 deg | 0.2 in (5.1 mm) |
+| J1-C pivot 3.625 | 5,080 lb (22.6 kN) | 15.6 ksi (107 MPa) | 34.6 ksi (238 MPa) | 55.0 ksi (379 MPa) | 75.1 ksi (518 MPa) | 0.27 deg | 0.2 in (5.1 mm) |
 | S1 | 3,040 lb (13.5 kN) | 6.2 ksi (43 MPa) | 33.2 ksi (229 MPa) | 49.6 ksi (342 MPa) | 65.9 ksi (455 MPa) | 0.28 deg | 0.1 in (2.5 mm) |
 | S1 | 6,080 lb (27.0 kN) | 12.4 ksi (85 MPa) | 42.2 ksi (291 MPa) | 66.3 ksi (457 MPa) | 97.6 ksi (673 MPa) | 0.20 deg | 0.1 in (2.5 mm) |
 | S1 pivot 0 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 27.7 ksi (191 MPa) | 43.7 ksi (302 MPa) | 58.7 ksi (405 MPa) | 0.37 deg | 0.2 in (5.1 mm) |
@@ -198,6 +204,12 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | S1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 20.3 ksi (140 MPa) | 25.4 ksi (175 MPa) | 26.9 ksi (185 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 5.5 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.9 ksi (96 MPa) | 14.1 ksi (97 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 5.5 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 24.7 ksi (170 MPa) | 27.1 ksi (187 MPa) | 27.4 ksi (189 MPa) | not reached | 0.2 in (5.1 mm) |
+| X1 pivot 0 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 24.7 ksi (170 MPa) | 30.1 ksi (207 MPa) | 32.4 ksi (223 MPa) | not reached | 0.2 in (5.1 mm) |
+| X1 pivot 2.75 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 25.3 ksi (174 MPa) | 26.5 ksi (183 MPa) | 36.9 ksi (254 MPa) | 0.95 deg | 0.2 in (5.1 mm) |
+| X1 pivot 2.75 | 6,080 lb (27.0 kN) | 12.8 ksi (88 MPa) | 40.7 ksi (281 MPa) | 50.3 ksi (346 MPa) | 54.0 ksi (372 MPa) | 0.20 deg | 0.2 in (5.1 mm) |
+| X1 pivot 5.5 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 28.5 ksi (196 MPa) | 38.6 ksi (266 MPa) | 42.4 ksi (292 MPa) | 0.42 deg | 0.2 in (5.1 mm) |
+| X2 pivot 2.75 | 3,040 lb (13.5 kN) | 3.3 ksi (23 MPa) | 15.7 ksi (108 MPa) | 15.3 ksi (105 MPa) | 14.9 ksi (103 MPa) | not reached | 0.2 in (5.1 mm) |
+| X2 pivot 2.75 | 6,080 lb (27.0 kN) | 6.6 ksi (46 MPa) | 28.7 ksi (198 MPa) | 31.0 ksi (214 MPa) | 29.6 ksi (204 MPa) | not reached | 0.2 in (5.1 mm) |
 
 A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel is kept elastic, so stresses over 36 ksi (248 MPa) only show how fast the stress climbs.
 
