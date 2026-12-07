@@ -1534,7 +1534,7 @@ if want("f17"):
                 cx, cy = (0.0, sg * cc) if k % 2 == 0 else (sg * cc, 0.0)                # (the cap layer: one body, at its centre)
                 n_ = s.nearest(cx, cy, k * W4 + W4 / 2)
                 for dof in (1, 2, 3):
-                    e0 += 1; sp.append(f"*ELEMENT, TYPE=SPRING1, ELSET=WS{e0}\n{e0}, {n_}\n*SPRING, ELSET=WS{e0}\n{dof}\n{SPR if PUSH else 5.0:g}")
+                    e0 += 1; sp.append(f"*ELEMENT, TYPE=SPRING1, ELSET=WS{e0}\n{e0}, {n_}\n*SPRING, ELSET=WS{e0}\n{dof}\n{float(SPR if PUSH else 5.0)!r}")   # repr keeps the decimal point: CalculiX reads a bare "5" here as no stiffness
             top = lambda x, y, z: abs(z - Htop - 0.375) < 1e-6
             av, _ = s.traction(top, (0, 0, -1.0)); hv, _ = s.traction(top, (1.0, 0, 0))
             P = float(os.environ.get("OSJ_F17_LB", "6080"))
