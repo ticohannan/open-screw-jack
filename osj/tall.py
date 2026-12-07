@@ -167,3 +167,68 @@ def braced(j, site=None, wet=False):
 def sideways_of(j, P, creep=1.0):
     col, scr = column_of(j)
     return sideways(col, j.height, P, ecc=props(col)[2] / 6, creep=creep, screw=scr)
+
+
+# ---- a tall jack's head under a beam whose underside slopes (docs/tall_lifts.md, section on slope)
+BEAM_DEPTH = 5.5        # in, the 4x6 or 6x6 beam the head bears on
+SLOPES_DEG = (0.25, 0.5, 1.0, 2.0)
+
+
+def head_ecc(col, L, P, slope_deg, face, beam_grade="SP No.2 2x6/4x6", wet=True, screw=None):
+    """Eccentricity (in) of the load at the head of a column held sideways at both ends, under a beam whose underside
+    slopes by `slope_deg` across a square bearing face of side `face`.
+    The beam is a bed of springs under the face (across-grain modulus over the beam depth, no tension, no crushing cap,
+    so the moment is not understated); the column, pinned at its foot, turns its head by M L / (3 EI) x 1 / (1 - P / Pe)
+    toward the slope. The moment is where the two agree. It cannot pass P x face / 2 (load on the edge)."""
+    from .data import E_perp
+    th = math.radians(slope_deg)
+    if th <= 0 or P <= 0:
+        return 0.0
+    g = WOOD[beam_grade]
+    k = E_perp(g["E"]) * (CM_WET["E"] if wet else 1.0) / BEAM_DEPTH          # psi per in
+    _, I, _, E = props(col)
+    Le = eff_length(col, L, True, screw)
+    Pe = math.pi**2 * E * I / Le**2
+    if P >= Pe:
+        return face / 2
+    flex = L / (3 * E * I) / (1 - P / Pe)                                    # rad per in-lb at the head
+
+    def bed_moment(phi):
+        if phi <= 0:
+            return 0.0
+        if phi <= 2 * P / (k * face**3):                                     # whole face in contact
+            return k * face**4 / 12 * phi
+        c = math.sqrt(2 * P / (k * phi * face))                              # contact length, triangular pressure
+        return P * (face / 2 - c / 3)
+
+    lo, hi = 0.0, P * face / 2
+    for _ in range(60):
+        M = 0.5 * (lo + hi)
+        lo, hi = (M, hi) if bed_moment(th - M * flex) > M else (lo, M)
+    return lo / P
+
+
+def allowable_on_slope(j, slope_deg, wet=True):
+    """Beam-column allowable (lb) of a tall build held at both ends under a sloped beam: the largest load that passes
+    with the head eccentricity that load and slope give, plus the bow; and that eccentricity (in)."""
+    col, scr = column_of(j)
+    L = j.height; face = j.top[1]
+    best = (0.0, 0.0)
+    for i in range(1, 401):
+        P = 50.0 * i
+        e = head_ecc(col, L, P, slope_deg, face, wet=wet, screw=scr)
+        if allowable(col, L, ecc=e, wet=wet, screw=scr) >= P:
+            best = (P, e)
+    return best
+
+
+def slope_at_ecc(j, P, ecc, wet=True):
+    """Slope (deg) at which the head eccentricity reaches `ecc` under load P (bisection to 5 deg)."""
+    col, scr = column_of(j)
+    lo, hi = 0.0, 5.0
+    if head_ecc(col, j.height, P, hi, j.top[1], wet=wet, screw=scr) < ecc:
+        return None
+    for _ in range(40):
+        m = 0.5 * (lo + hi)
+        lo, hi = (m, hi) if head_ecc(col, j.height, P, m, j.top[1], wet=wet, screw=scr) < ecc else (lo, m)
+    return hi

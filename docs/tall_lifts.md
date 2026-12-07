@@ -149,6 +149,19 @@ Stack model and closed-form rocking estimate as in `methods.md`, 6 x 6 x 1/2 bas
 
 Half a degree is 1 in (25.4 mm) of lean in 10 ft (3.05 m), which is about what a careful set-up with a level achieves. At 2 degrees nothing 10 ft (3.05 m) or taller keeps more than about 1 kip (4.45 kN).
 
+## 3a. Under a beam whose underside slopes
+
+The head of a tall build is square to its post, so under a sloping beam the load moves toward the high edge of the head. Beam-column allowable with both ends held, wet lumber, the beam taken as a bed of springs under the head (across-grain modulus over a 5.5 in (140 mm) beam, no tension) and the post or pipe free to turn its head toward the slope as it bends (`tall.head_ecc`):
+
+| build | height, ft (m) | head face, in (mm) | allowable on this page (eccentricity depth/6), lb (kN) | level beam, lb (kN) | 0.25 deg, lb (kN) | 0.5 deg, lb (kN) | 1 deg, lb (kN) | 2 deg, lb (kN) | slope the page's allowable covers, deg |
+|---|---|---|---|---|---|---|---|---|---|
+| TC | 8 (2.44) | 3.5 (88.9) | 2,750 (12.2) | 3,550 (15.8) | 3,150 (14.0) | 2,800 (12.5) | 2,350 (10.5) | 2,200 (9.79) | 0.5 |
+| TS | 8 (2.44) | 4 (102) | 7,100 (31.6) | 9,200 (40.9) | 8,400 (37.4) | 7,700 (34.3) | 6,300 (28.0) | 5,000 (22.2) | 0.7 |
+
+- The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about 0.5 deg (0.10 in (2.5 mm) per ft); measure the beam's underside with a digital level over 2 ft (0.610 m) before setting a tall build.
+- Steeper than that, use the table's figure, or cut a wedge-shaped packer (hardwood or treated pine, grain along the beam) so the head sits flat.
+- Other limits (the screw, the base, bearing) cap these figures as they do in section 1. Calculated with a beam model; no solid model of a tall build under a slope has been run.
+
 ## 4. Bracing and set-up
 
 - **Brace force.** A brace that holds a leaning column plumb must resist the load times the tangent of the lean, plus a stability allowance. With 1 degree of lean and the customary 2 % allowance (a long-standing rule of thumb that covers the brace's strength, not its stiffness [BRACE-2PCT]), design each brace and its fasteners for about 4 % of the load: 160 lb (712 N) for a 4 kip (17.8 kN) lift. Braces go in two directions at the top, or the top is fastened to framing that cannot move.

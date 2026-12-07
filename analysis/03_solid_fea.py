@@ -1388,6 +1388,8 @@ if want("f16"):
 # ratio (fc/Fc*)^2 + fb/Fb in a post is 1.0. Axial stress and bending are fitted across slices of each post every 2 in;
 # slices within half a post's depth of a clamp carry the clamp's local shear transfer and are reported apart
 # (`clamp_zone_peak_ratio`), as the notch readings of the other cases are.
+# The clamp blocks are centred 4.5 in from the ends of the lap unless OSJ_F18_CLAMP_C says otherwise (3.0 is where the
+# frame model has them: a lap of 18 in then gives the maker's 12 in between clamps).
 # Cases from OSJ_F18_CASES as height_in x lap_in (default 120x36,120x24,96x36), mesh from OSJ_F18_H.
 # Writes results/tables/fea_lapped_shore.csv and lapped_shore_sections_<case>_<mesh>.csv.
 
@@ -1401,22 +1403,24 @@ if want("f18"):
         Fc_, Fb_, E_ = shr._post_limits(H)
         P = shr.shore(H, lap, with_slip=False)["allowable"]
         d = shr.POST["d"]; b = shr.POST["b"]; g = 0.02; ck_h = 3.0
+        cc_ = float(os.environ.get("OSJ_F18_CLAMP_C", "4.5"))                        # in from an end of the lap to a clamp's centre; 3.0 puts them where the frame model has them
+        kz = (up_bot_ := (H - lap) / 2) + cc_ - ck_h / 2, (H + lap) / 2 - cc_ - ck_h / 2   # bottoms of the two clamp blocks
         y0, y1 = -b / 2, b / 2
         lo_top, up_bot = (H + lap) / 2, (H - lap) / 2
         xs2 = d / 2 + g + d / 2                                                      # upper post's axis
         for h in [float(x) for x in os.environ.get("OSJ_F18_H", "0.75").split(",")]:
-            tag = f"f18_lap_{int(H)}_{int(lap)}_{int(round(h * 1000))}"
+            tag = f"f18_lap_{int(H)}_{int(lap)}_{int(round(h * 1000))}" + ("" if cc_ == 4.5 else f"_c{cc_:g}".replace(".", "p"))
             s = fea.Solid(tag, FEA / tag)
             s.box(-d / 2, y0, 0.0, d, b, lo_top, "WOOD", h)
             s.box(d / 2 + g, y0, up_bot, d, b, H - up_bot, "WOOD2", h)
-            for zc in (up_bot + 3.0, lo_top - 3.0 - ck_h):                         # clamps: 3 in from the ends of the lap
+            for zc in kz:                                                          # the two clamps
                 s.box(d / 2, y0, zc, g, b, ck_h, "KEY", min(h, 0.5))
             s.box(-0.125, y0, -0.25, 0.25, b, 0.25, "STEEL", min(h, 0.25))           # hinge strips
             s.box(xs2 - 0.125, y0, H, 0.25, b, 0.25, "STEEL", min(h, 0.25))
             nn, ne = s.mesh(hmax=2 * h)
             extra = ""
             if os.environ.get("OSJ_F18_CONTACT", "1") == "1":
-                keys_z = [(zc, zc + ck_h) for zc in (up_bot + 3.0, lo_top - 3.0 - ck_h)]
+                keys_z = [(zc, zc + ck_h) for zc in kz]
                 inlap = lambda z: up_bot < z < lo_top and not any(a - 1e-6 <= z <= b_ + 1e-6 for a, b_ in keys_z)
                 m_ = s.faces(s.surfaces(lambda x, y, z: abs(x - d / 2) < 1e-6 and inlap(z)))
                 sl_ = s.faces(s.surfaces(lambda x, y, z: abs(x - d / 2 - g) < 1e-6 and inlap(z)))
@@ -1432,7 +1436,7 @@ if want("f18"):
                     "\n*NODE PRINT, NSET=TOPN\nU\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
             job = s.write(mats, lambda x, y, z: abs(z + 0.25) < 1e-6, [dict(kind="raw", text=step)], extra=extra)
             rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
-            row = dict(case=f"{H / 12:g} ft, lap {lap:g} in", height_in=H, lap_in=lap, mesh_h_in=h, nodes=nn, finished=rc == 0,
+            row = dict(case=f"{H / 12:g} ft, lap {lap:g} in", height_in=H, lap_in=lap, clamp_spacing_in=lap - 2 * cc_, mesh_h_in=h, nodes=nn, finished=rc == 0,
                        load_lb=round(P), frame_ratio=1.0)
             bl = [bk for bk in s.read_frd(job) if bk["name"] == "STRESS"] if rc == 0 or (FEA / tag / f"{job}.frd").exists() else []
             if bl:
@@ -1450,9 +1454,9 @@ if want("f18"):
                         srows.append(dict(post=post, z_in=round(float(zi), 2), fc_psi=round(fc, 1), fb_psi=round(fb, 1),
                                           ratio=round((fc / Fc_)**2 + fb / Fb_, 3)))
                 sec = pd.DataFrame(srows)
-                zones = [(zc - d / 2, zc + ck_h + d / 2) for zc in (up_bot + 3.0, lo_top - 3.0 - ck_h)]   # a clamp and half a post's depth each side
+                zones = [(zc - d / 2, zc + ck_h + d / 2) for zc in kz]   # a clamp and half a post's depth each side
                 sec["in_clamp_zone"] = [any(a <= z <= b_ for a, b_ in zones) for z in sec.z_in]
-                sec.to_csv(TAB / f"lapped_shore_sections_{int(H)}_{int(lap)}_{int(round(h * 1000))}.csv", index=False)
+                sec.to_csv(TAB / (tag.replace("f18_lap_", "lapped_shore_sections_") + ".csv"), index=False)
                 out = sec[~sec.in_clamp_zone]; w = out.loc[out.ratio.idxmax()]
                 row.update(solid_ratio=float(w.ratio), at_post=w.post, at_z_in=float(w.z_in), solid_over_frame=round(float(w.ratio), 3),
                            clamp_zone_peak_ratio=float(sec[sec.in_clamp_zone].ratio.max()))

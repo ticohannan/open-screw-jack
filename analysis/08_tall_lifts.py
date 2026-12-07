@@ -307,6 +307,32 @@ A(md(t) + "\n")
 A("![free-standing](../results/figs/T_freestanding_tip.png)\n")
 A("Half a degree is 1 in of lean in 10 ft, which is about what a careful set-up with a level achieves. At 2 degrees nothing 10 ft or taller keeps more than about 1 kip.\n")
 
+# ---- the tall builds under a beam whose underside slopes
+from osj import designs as dz_
+srows = []
+for key in ("TC", "TS"):
+    j = dz_.BY_KEY[key]; col_, scr_ = tall.column_of(j); dep_ = tall.props(col_)[2]
+    base = tall.allowable(col_, j.height, ecc=dep_ / 6, wet=True, screw=scr_)
+    row = {"build": key, "height, ft": j.height / 12, "head face, in": j.top[1], "allowable on this page (eccentricity depth/6), lb": int(round(base, -1)),
+           "level beam, lb": int(tall.allowable_on_slope(j, 0.0)[0])}
+    for sdeg in tall.SLOPES_DEG:
+        row[f"{sdeg:g} deg, lb"] = int(tall.allowable_on_slope(j, sdeg)[0])
+    lo_, hi_ = 0.0, 5.0                                                   # slope at which the sloped-beam allowable falls to the page's
+    for _ in range(30):
+        m_ = 0.5 * (lo_ + hi_)
+        lo_, hi_ = (m_, hi_) if tall.allowable_on_slope(j, m_)[0] > base else (lo_, m_)
+    row["slope the page's allowable covers, deg"] = round(lo_, 2)
+    srows.append(row)
+ts = pd.DataFrame(srows); ts.to_csv(TAB / "tall_slope.csv", index=False); print(ts.to_string(index=False))
+A("## 3a. Under a beam whose underside slopes\n")
+A("The head of a tall build is square to its post, so under a sloping beam the load moves toward the high edge of the head. "
+  "Beam-column allowable with both ends held, wet lumber, the beam taken as a bed of springs under the head (across-grain modulus over a 5.5 in beam, no tension) "
+  "and the post or pipe free to turn its head toward the slope as it bends (`tall.head_ecc`):\n\n" + md(ts) + "\n")
+A(f"- The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about {ts.iloc[:, -1].min():.1f} deg "
+  f"({12 * math.tan(math.radians(ts.iloc[:, -1].min())):.2f} in per ft); measure the beam's underside with a digital level over 2 ft before setting a tall build.\n"
+  "- Steeper than that, use the table's figure for the slope measured.\n"
+  "- Other limits (the screw, the base, bearing) cap these figures as they do in section 1. Calculated with a beam model; no solid model of a tall build under a slope has been run.\n")
+
 A("## 4. Bracing and set-up\n")
 A("- **Brace force.** A brace that holds a leaning column plumb must resist the load times the tangent of the lean, plus a stability allowance. "
   "With 1 degree of lean and the customary 2 % allowance (a long-standing rule of thumb that covers the brace's strength, not its stiffness [BRACE-2PCT]), design each brace and its fasteners for about 4 % of the load: "
