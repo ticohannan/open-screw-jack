@@ -1,4 +1,5 @@
 case,height_in,lap_in,mesh_h_in,nodes,finished,load_lb,frame_ratio,solid_ratio,at_post,at_z_in,solid_over_frame,clamp_zone_peak_ratio,clamp_spacing_in
+"4 ft, lap 18 in",48.0,18.0,0.5,53681,True,4860,1.0,0.804,lower,14.0,0.804,3.836,12.0
 "4 ft, lap 18 in",48.0,18.0,0.75,30703,True,4860,1.0,0.803,lower,14.0,0.803,3.348,12.0
 "4 ft, lap 24 in",48.0,24.0,0.5,58215,True,5433,1.0,0.858,upper,36.0,0.858,3.988,15.0
 "4 ft, lap 24 in",48.0,24.0,0.75,33540,True,5433,1.0,0.855,upper,36.0,0.855,3.743,
