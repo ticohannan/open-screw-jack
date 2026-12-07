@@ -1548,7 +1548,8 @@ if want("f17"):
         hand_slide, hand_tip = MU_W, (cc + W4 / 2) / Htop                            # side force / P to slide a layer, to tip about the base's edge
         for h in [float(x) for x in os.environ.get("OSJ_F17_H", "1.0").split(",")]:
             SPR, PDOF = float(os.environ.get("OSJ_F17_SPRING", "5")), int(os.environ.get("OSJ_F17_PUSH_DOF", "1"))   # lb/in holding each loose piece; 1 pushes along the base layer's pieces, 2 across them
-            var = "" if (SPR == 5.0 and PDOF == 1) else f"_k{SPR:g}_d{PDOF}".replace(".", "p")                 # a check run: its own folder, curve file and table
+            P0_ = float(os.environ.get("OSJ_F17_LB", "6080"))
+            var = "" if (SPR == 5.0 and PDOF == 1 and P0_ == 6080.0) else f"_k{SPR:g}_d{PDOF}".replace(".", "p") + ("" if P0_ == 6080.0 else f"_lb{int(P0_)}")   # a check run: its own folder, curve file and table
             tag = f"f17_crib_{cname}_{nl}_{int(round(h * 1000))}" + (f"_push{PUSH:g}".replace(".", "p") + var if PUSH else "")
             s = fea.Solid(tag, FEA / tag)
             pieces = []
@@ -1645,7 +1646,7 @@ if want("f17"):
                         print(ml.to_string(index=False), flush=True)
                 if var:
                     prow.update(spring_lb_in=SPR, push_dof=PDOF)
-                    merge_rows("fea_crib_push_checks.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in", "spring_lb_in", "push_dof"])
+                    merge_rows("fea_crib_push_checks.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in", "spring_lb_in", "push_dof", "load_lb"])
                 else:
                     merge_rows("fea_crib_push.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in"])
                 continue
