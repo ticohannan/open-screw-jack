@@ -231,9 +231,9 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | crib | load | peak side force / load: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | seat travel at the peak | run |
 |---|---|---|---|---|---|---|
 | long crib, 12 layers | 6,080 lb (27.0 kN) | at least 0.128 | 0.40 | 0.176 | 0.34 in (8.7 mm) (still rising at the end) | none |
-| short crib, 4 layers | 6,080 lb (27.0 kN) | at least 0.389 | 0.40 | 0.357 | 0.16 in (4.2 mm) (still rising at the end) | base |
+| short crib, 4 layers | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.21 in (5.3 mm) | base |
 | short crib, 8 layers | 6,080 lb (27.0 kN) | at least 0.286 | 0.40 | 0.179 | 2.74 in (69.5 mm) (still rising at the end) | base |
-| short crib, 12 layers | 6,080 lb (27.0 kN) | at least 0.105 | 0.40 | 0.119 | 1.00 in (25.4 mm) (still rising at the end) | base |
+| short crib, 12 layers | 6,080 lb (27.0 kN) | at least 0.163 | 0.40 | 0.119 | 3.00 in (76.2 mm) (still rising at the end) | base |
 
 The smaller of the two hand figures is what a crib should take sideways before it moves; friction 0.4* is an assumed value for wood on wood.
 
