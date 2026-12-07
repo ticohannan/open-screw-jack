@@ -1,0 +1,78 @@
+# Cribs, the seat under a jack on a crib, and the bearing plate under a post
+
+Calculated, not tested. Written by `analysis/tools/T04_cribs.py`; hand checks in `osj/tools/cribs.py`; tables `results/tools/crib_builds.csv` and `crib_checks.csv`. The crib pieces and their layout are defined in [`docs/site_kit.md`](../site_kit.md); sources in [`docs/bibliography.md`](../bibliography.md).
+
+![crib](../../results/figs/T04_crib.png)
+
+## Cut list and cost
+
+| crib | 4x4 layers | height with the base | pieces to cut | to buy | lumber priced | load allowed, 2 deg out of level | side force that tips it |
+|---|---|---|---|---|---|---|---|
+| short crib | 4 | 15.5 in (394 mm) | 2 x 2x12 at 18 in; 8 x 4x4 at 18 in | 2x12: not priced; 2 x 4x4 8 ft at $10.78 [HD] | $21.56 | 15,000 lb (66.7 kN) | 0.36 of the load |
+| short crib | 8 | 29.5 in (749 mm) | 2 x 2x12 at 18 in; 16 x 4x4 at 18 in | 2x12: not priced; 4 x 4x4 8 ft at $10.78 [HD] | $43.12 | 12,591 lb (56.0 kN) | 0.18 of the load |
+| long crib | 8 and a solid top layer | 33 in (838 mm) | 2 x 2x12 at 24 in; 16 x 4x4 at 24 in; 3 x 4x4 at 24 in | 2x12: not priced; 7 x 4x4 8 ft at $10.78 [HD] | $75.46 | 14,528 lb (64.6 kN) | 0.25 of the load |
+| long crib | 12 and a solid top layer | 47 in (1194 mm) | 2 x 2x12 at 24 in; 24 x 4x4 at 24 in; 3 x 4x4 at 24 in | 2x12: not priced; 9 x 4x4 8 ft at $10.78 [HD] | $97.02 | 13,251 lb (58.9 kN) | 0.18 of the load |
+
+- Lumber: pressure-treated Southern Pine No.2, ground contact, from The Home Depot (Houston stores) [HD] or a lumber yard in [`docs/supplies.md`](../supplies.md). The 2x12 base boards are not priced: no listing price was read for them.
+- Lengths in the cut column are in inches: 18 in (457 mm) for the short crib, 24 in (610 mm) for the long one.
+- **Load allowed** is the load at which the hardest of the four base crossings reaches the wet bearing value across the grain, with the crib 2 deg out of level and a side load of 2 % of the load. Level and with no side load it is the capacity in the site kit.
+- **Side force that tips it** is taken about the edge of the base crossings; a layer slides at 0.4* of the load (assumed friction, wood on wood), so every crib taller than about 4 layers tips before it slides.
+
+## The two plates
+
+| plate | size | cut from | weight | steel at the yard's rate | where it goes |
+|---|---|---|---|---|---|
+| crib seat | 6 x 6 x 0.375 in (152 x 152 x 9.5 mm) | 0.375 x 6 in A36 flat bar, 6 in (152 mm) long | 3.8 lb (1.7 kg) | $5.63 | under any jack that stands on a crib, on a solid top layer of 4x4s |
+| post bearing plate | 3.5 x 7.5 x 0.375 in (89 x 190 x 9.5 mm) | 0.375 x 4 in A36 flat bar, 7.5 in (190 mm) long | 2.8 lb (1.3 kg) | $4.10 | between the end of a 4x4 post and the side grain of a header or sole; long way along the header |
+
+Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced by weight at $1.47/lb [SSLP]. Knock the sharp corners off with a grinder; no holes, no welding.
+
+## Build
+
+1. Cut the pieces square to the lengths in the table. Mark each crib piece 4 in (102 mm) from both ends.
+2. Level the ground and lay the two base boards side by side.
+3. First layer: two pieces across the base boards' grain, their outer faces on the 4 in marks of the layer to come.
+4. Every layer above at right angles to the one below, each piece on the marks, so every piece runs 4 in (102 mm) past the pieces it crosses [CRIB].
+5. Sight down each corner as it goes up: the four stacks of crossings must stand plumb, one directly over the other.
+6. Under a jack: finish with a solid layer (pieces side by side) wherever the two top pieces are more than 5 in (127 mm) apart, which is always the case on the long crib, and put the seat plate on it, centred. On the short crib the seat spans the two top pieces and bears 1-1/2 in (38 mm) on each.
+
+## Use
+
+1. A crib stands beside the jack and follows the beam up, so the beam can be let down onto it at any time. Add a layer for every 3-1/2 in (89 mm) of lift.
+2. Height: no more than 3 times the usable width (the site kit's table). Check it with a level; rebuild a crib that is more than 2 deg out (about 3/8 in in 12 in, 10 mm in 305 mm).
+3. Load it through wood or the seat plate on the crossings, never between them.
+4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is what it takes to tip one.
+5. Pre-load a new crib (let the beam down on it and lift off again) before trusting its height: gaps between rough pieces close.
+6. A 4x4 post that stands on, or under, the side grain of a header or sole gets a post bearing plate at that end when it carries more than the bare-post figure below.
+
+## Checks behind it
+
+| check | case | hand | solid model | solid / hand | note |
+|---|---|---|---|---|---|
+| hardest crossing, share of the load | long crib, 12 layers | 0.350 | 0.338 | 0.97 | mesh 1 in |
+| hardest crossing, share of the load | short crib, 4 layers | 0.309 | 0.285 | 0.92 | mesh 0.5 in |
+| hardest crossing, share of the load | short crib, 8 layers | 0.368 | 0.340 | 0.92 | mesh 1 in |
+| hardest crossing, share of the load | short crib, 12 layers | 0.427 | 0.398 | 0.93 | mesh 0.7 in |
+| side force to tip, share of the load | long crib, 12 layers | 0.176 | 0.128 | 0.73 | still rising when the push ended: a lower bound |
+| side force to tip, share of the load | short crib, 4 layers | 0.357 | 0.389 | 1.09 | peak reached |
+| side force to tip, share of the load | short crib, 8 layers | 0.179 | 0.185 | 1.03 | still rising when the push ended: a lower bound |
+| side force to tip, share of the load | short crib, 12 layers | 0.119 | 0.105 | 0.88 | still rising when the push ended: a lower bound |
+
+Solid model: every piece its own body resting on the next through contact, so a crossing can lift (case f17, [`docs/solid_cases.md`](../solid_cases.md)). On the crossing loads the hand check is on the safe side. A row marked as a lower bound did not reach its peak and neither confirms nor contradicts the hand figure.
+
+Bearing across the grain, from the solid model with the wood crushing (case f15):
+
+| bearing | allowable by hand | load at which the load-squeeze curve bends | ratio | plate first yields at |
+|---|---|---|---|---|
+| one crossing of two 4x4s, wet | 4,637 lb (20.6 kN) | 8,120 lb (36.1 kN) | 1.75 | - |
+| 4x4 post on the side grain of a 4x6, wet | 5,134 lb (22.8 kN) | 10,370 lb (46.1 kN) | 2.02 | - |
+| the same with the post bearing plate | 9,937 lb (44.2 kN) | 18,490 lb (82.2 kN) | 1.86 | 18,460 lb (82.1 kN) |
+| jack base (4 x 4 in) on a solid layer of 4x4s, wet | 6,057 lb (26.9 kN) | 15,180 lb (67.5 kN) | 2.51 | - |
+| the same on the crib seat | 13,628 lb (60.6 kN) | 30,340 lb (135.0 kN) | 2.23 | 36,260 lb (161.3 kN) |
+
+The allowable is the wet design value across the grain times the bearing area; the wood starts to crush at about twice that. The plates raise the allowable by spreading the load over more wood, and stay below first yield well past it.
+
+## Sources
+
+[CRIB] crib layout and height rule; [HD] lumber prices; [SSLP] flat bar price; friction of wood on wood 0.4* is assumed. All in [`docs/bibliography.md`](../bibliography.md).
+

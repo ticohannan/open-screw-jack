@@ -1,0 +1,163 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Tico Hannan
+# %% [markdown]
+# # T04 - Cribs as built, the seat under a jack on a crib, and the bearing plate under a timber post
+# Run from the repo root:  `python analysis/tools/T04_cribs.py`   (after 03, 19 and 20 for the solid-model tables)
+# Writes `docs/tools/cribs.md`, `results/tools/crib_builds.csv`, `results/tools/crib_checks.csv`, `results/figs/T04_crib.png`.
+#
+# Calculated, not tested. The crib pieces and layout are defined in `osj/kit.py` (`docs/site_kit.md`); the plates and the
+# hand checks in `osj/tools/cribs.py`; the solid-model results are those of cases f15 and f17 (`docs/solid_cases.md`).
+
+# %%
+import sys, pathlib, math
+ROOT = pathlib.Path(__file__).resolve().parents[2] if "__file__" in globals() else pathlib.Path.cwd()
+sys.path.insert(0, str(ROOT))
+import pandas as pd
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from osj import kit, cost
+from osj.tools.fmt import lb as lbf, din
+from osj.tools import cribs as cb
+TAB, DOC, FIG, RT = ROOT / "results/tools", ROOT / "docs/tools", ROOT / "results/figs", ROOT / "results/tables"
+TAB.mkdir(parents=True, exist_ok=True); DOC.mkdir(parents=True, exist_ok=True)
+MM = 25.4
+usd = lambda v: f"${v:,.2f}"
+inmm = lambda x: f"{x:g} in ({x * MM:.0f} mm)"
+rd = lambda n: pd.read_csv(RT / n) if (RT / n).exists() else pd.DataFrame()
+LAYERS = {"short": (4, 8), "long": (8, 12)}            # builds listed: 4x4 layers above the base boards
+
+# %% [markdown]
+# ## Builds: pieces, sticks to buy, cost
+
+# %%
+brow = []
+for k, cr in kit.CRIBS.items():
+    top = cb.needs_top_layer(cr)
+    for n in LAYERS[k]:
+        cut = cb.pieces(cr, n, top)
+        buy, total = cb.lumber_cost(cut)
+        h = cr.height(n + (1 if top else 0))
+        brow.append(dict(crib=cr.name, layers=n, solid_top_layer=top, height_in=h,
+                         cut="; ".join(f"{c} x {nom} at {L:g} in" for c, nom, L, _ in cut),
+                         buy="; ".join(f"{b[1]} x {b[0]} {b[2] / 12:g} ft at {usd(b[3])} [{b[4]}]" if b[1] else f"{b[0]}: not priced" for b in buy),
+                         priced_usd=round(total, 2), hardest_share=round(cb.hardest_crossing_share(cr, n, top), 3),
+                         allowable_lb=round(cr.capacity / 4 / cb.hardest_crossing_share(cr, n, top)),
+                         tip_share=round(cb.side_share_to_tip(cr, n, top), 3)))
+builds = pd.DataFrame(brow); builds.to_csv(TAB / "crib_builds.csv", index=False)
+print(builds.to_string(index=False))
+
+# %% [markdown]
+# ## Checks against the solid models
+
+# %%
+ct, cp, wb = rd("fea_crib_tower.csv"), rd("fea_crib_push.csv"), rd("fea_wood_bearing.csv")
+crow = []
+if len(ct):
+    for (c, n), g in ct.groupby(["crib", "layers"], sort=False):
+        r = g.sort_values("mesh_h_in").iloc[0]
+        if pd.notna(r.get("fe_hardest_share")):
+            crow.append(dict(check="hardest crossing, share of the load", case=f"{c}, {n} layers", hand=r.hand_hardest_share, solid=r.fe_hardest_share,
+                             solid_over_hand=round(r.fe_hardest_share / r.hand_hardest_share, 3), note=f"mesh {r.mesh_h_in:g} in"))
+if len(cp) and "peak_side_share" in cp:
+    pk = cp.get("peaked", cp.travel_at_peak_in < cp.travel_end_in).fillna(False).astype(bool)
+    for r in cp.assign(pk=pk).sort_values(["crib", "layers", "pk", "push_in"], ascending=[True, True, False, False]).drop_duplicates(["crib", "layers"]).itertuples():
+        crow.append(dict(check="side force to tip, share of the load", case=f"{r.crib}, {r.layers} layers", hand=r.hand_tip_share, solid=r.peak_side_share,
+                         solid_over_hand=round(r.peak_side_share / r.hand_tip_share, 3), note="peak reached" if r.pk else "still rising when the push ended: a lower bound"))
+checks = pd.DataFrame(crow); checks.to_csv(TAB / "crib_checks.csv", index=False)
+fine = lambda key: wb[wb.key == key].sort_values("mesh_h_in").iloc[0] if len(wb) and (wb.key == key).any() else None
+print(checks.to_string(index=False))
+
+# %% [markdown]
+# ## Drawing
+
+# %%
+cr = kit.CRIB_SHORT; W4 = cr.layer_t; Lp = cr.length; cc = (cr.usable_width - W4) / 2; n = 4
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.5, 4.6))
+for sg in (-1, 1):                                                       # plan: top layer along x, the one below along y
+    a1.add_patch(plt.Rectangle((sg * cc - W4 / 2, -Lp / 2), W4, Lp, fc="#f1e6cf", ec="k"))
+for sg in (-1, 1):
+    a1.add_patch(plt.Rectangle((-Lp / 2, sg * cc - W4 / 2), Lp, W4, fc="#e6cfa0", ec="k"))
+a1.add_patch(plt.Rectangle((-3, -3), 6, 6, fc="#c9ccd1", ec="k", alpha=0.9)); a1.text(0, 0, "seat\n6 x 6 x 3/8", ha="center", va="center", fontsize=8)
+a1.annotate("", (-Lp / 2, -Lp / 2 - 1.5), (Lp / 2, -Lp / 2 - 1.5), arrowprops=dict(arrowstyle="<->")); a1.text(0, -Lp / 2 - 3.2, inmm(Lp), ha="center", fontsize=8)
+a1.annotate("", (Lp / 2 + 1.5, cc + W4 / 2), (Lp / 2 + 1.5, Lp / 2), arrowprops=dict(arrowstyle="<->")); a1.text(Lp / 2 + 2.2, (cc + W4 / 2 + Lp / 2) / 2, "4 in\n(102 mm)", va="center", fontsize=8)
+a1.set_title("plan: short crib, top layer and the one below", fontsize=9)
+a1.set_xlim(-Lp / 2 - 4, Lp / 2 + 9); a1.set_ylim(-Lp / 2 - 5, Lp / 2 + 3); a1.set_aspect("equal"); a1.axis("off")
+bw = cr.base.width
+a2.add_patch(plt.Rectangle((-bw / 2, -cr.base.t), bw, cr.base.t, fc="#e6cfa0", ec="k"))
+for k_ in range(n):
+    z = k_ * W4
+    if k_ % 2 == 0:
+        a2.add_patch(plt.Rectangle((-Lp / 2, z), Lp, W4, fc="#e6cfa0", ec="k"))
+    else:
+        for sg in (-1, 1):
+            a2.add_patch(plt.Rectangle((sg * cc - W4 / 2, z), W4, W4, fc="#f1e6cf", ec="k"))
+a2.add_patch(plt.Rectangle((-3, n * W4), 6, 0.375, fc="#c9ccd1", ec="k"))
+a2.annotate("", (-bw / 2 - 1.5, -cr.base.t), (-bw / 2 - 1.5, n * W4), arrowprops=dict(arrowstyle="<->"))
+a2.text(-bw / 2 - 2.2, n * W4 / 2, inmm(cr.height(n)), rotation=90, va="center", ha="right", fontsize=8)
+a2.text(0, -cr.base.t - 2.2, f"base: two 2x12, {inmm(bw)} wide", ha="center", fontsize=8)
+a2.text(0, n * W4 + 1.3, "jack stands on the seat", ha="center", fontsize=8)
+a2.set_title(f"elevation: {n} layers", fontsize=9)
+a2.set_xlim(-bw / 2 - 6, bw / 2 + 3); a2.set_ylim(-cr.base.t - 4, n * W4 + 4); a2.set_aspect("equal"); a2.axis("off")
+fig.tight_layout(); fig.savefig(FIG / "T04_crib.png", dpi=130); plt.close(fig)
+
+# %% [markdown]
+# ## Page
+
+# %%
+pl = lambda p: f"{p['size'][0]:g} x {p['size'][1]:g} x {p['size'][2]:g} in ({p['size'][0] * MM:.0f} x {p['size'][1] * MM:.0f} x {p['size'][2] * MM:.1f} mm)"
+pcost = lambda p: cb.plate_weight(p) * cost.RETAIL_LB
+L = ["# Cribs, the seat under a jack on a crib, and the bearing plate under a post", "",
+     "Calculated, not tested. Written by `analysis/tools/T04_cribs.py`; hand checks in `osj/tools/cribs.py`; tables `results/tools/crib_builds.csv` and `crib_checks.csv`. "
+     "The crib pieces and their layout are defined in [`docs/site_kit.md`](../site_kit.md); sources in [`docs/bibliography.md`](../bibliography.md).", "",
+     "![crib](../../results/figs/T04_crib.png)", "",
+     "## Cut list and cost", "",
+     "| crib | 4x4 layers | height with the base | pieces to cut | to buy | lumber priced | load allowed, 2 deg out of level | side force that tips it |", "|---|---|---|---|---|---|---|---|"]
+for r in builds.itertuples():
+    L.append(f"| {r.crib} | {r.layers}{' and a solid top layer' if r.solid_top_layer else ''} | {inmm(r.height_in)} | {r.cut.replace(' in', ' in')} | {r.buy} | {usd(r.priced_usd)} | "
+             f"{lbf(r.allowable_lb)} | {r.tip_share:.2f} of the load |")
+L += ["",
+      "- Lumber: pressure-treated Southern Pine No.2, ground contact, from The Home Depot (Houston stores) [HD] or a lumber yard in [`docs/supplies.md`](../supplies.md). "
+      "The 2x12 base boards are not priced: no listing price was read for them.",
+      f"- Lengths in the cut column are in inches: {inmm(kit.CRIB_SHORT.length)} for the short crib, {inmm(kit.CRIB_LONG.length)} for the long one.",
+      f"- **Load allowed** is the load at which the hardest of the four base crossings reaches the wet bearing value across the grain, with the crib {cb.TILT_DEG:g} deg out of level "
+      f"and a side load of {100 * cb.SIDE_SHARE:g} % of the load. Level and with no side load it is the capacity in the site kit.",
+      f"- **Side force that tips it** is taken about the edge of the base crossings; a layer slides at {cb.MU_WOOD:g}* of the load (assumed friction, wood on wood), so every crib taller than about 4 layers tips before it slides.",
+      "", "## The two plates", "",
+      "| plate | size | cut from | weight | steel at the yard's rate | where it goes |", "|---|---|---|---|---|---|"]
+for p in (cb.SEAT, cb.POST_PLATE):
+    L.append(f"| {p['name']} | {pl(p)} | {p['stock'][1]:g} x {p['stock'][2]:g} in A36 flat bar, {inmm(p['cut'])} long | {cb.plate_weight(p):.1f} lb ({cb.plate_weight(p) * 0.4536:.1f} kg) | "
+             f"{usd(pcost(p))} | {p['use']} |")
+L += ["", f"Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced by weight at {usd(cost.RETAIL_LB)}/lb [SSLP]. Knock the sharp corners off with a grinder; no holes, no welding.", "",
+      "## Build", "",
+      "1. Cut the pieces square to the lengths in the table. Mark each crib piece 4 in (102 mm) from both ends.",
+      "2. Level the ground and lay the two base boards side by side.",
+      "3. First layer: two pieces across the base boards' grain, their outer faces on the 4 in marks of the layer to come.",
+      "4. Every layer above at right angles to the one below, each piece on the marks, so every piece runs 4 in (102 mm) past the pieces it crosses [CRIB].",
+      "5. Sight down each corner as it goes up: the four stacks of crossings must stand plumb, one directly over the other.",
+      f"6. Under a jack: finish with a solid layer (pieces side by side) wherever the two top pieces are more than {inmm(cb.SEAT['size'][0] - 1.0)} apart, which is always the case on the long crib, and put the seat plate on it, centred. "
+      "On the short crib the seat spans the two top pieces and bears 1-1/2 in (38 mm) on each.", "",
+      "## Use", "",
+      "1. A crib stands beside the jack and follows the beam up, so the beam can be let down onto it at any time. Add a layer for every 3-1/2 in (89 mm) of lift.",
+      f"2. Height: no more than 3 times the usable width (the site kit's table). Check it with a level; rebuild a crib that is more than {cb.TILT_DEG:g} deg out (about 3/8 in in 12 in, 10 mm in 305 mm).",
+      "3. Load it through wood or the seat plate on the crossings, never between them.",
+      "4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is what it takes to tip one.",
+      "5. Pre-load a new crib (let the beam down on it and lift off again) before trusting its height: gaps between rough pieces close.",
+      "6. A 4x4 post that stands on, or under, the side grain of a header or sole gets a post bearing plate at that end when it carries more than the bare-post figure below.", "",
+      "## Checks behind it", ""]
+if len(checks):
+    L += ["| check | case | hand | solid model | solid / hand | note |", "|---|---|---|---|---|---|"]
+    L += [f"| {r.check} | {r.case} | {r.hand:.3f} | {r.solid:.3f} | {r.solid_over_hand:.2f} | {r.note} |" for r in checks.itertuples()]
+    L += ["", "Solid model: every piece its own body resting on the next through contact, so a crossing can lift (case f17, [`docs/solid_cases.md`](../solid_cases.md)). "
+          "On the crossing loads the hand check is on the safe side. A row marked as a lower bound did not reach its peak and neither confirms nor contradicts the hand figure.", ""]
+rows = [("one crossing of two 4x4s, wet", fine("cross_wet")), ("4x4 post on the side grain of a 4x6, wet", fine("post_bare")), ("the same with the post bearing plate", fine("post_plate")),
+        ("jack base (4 x 4 in) on a solid layer of 4x4s, wet", fine("seat_bare")), ("the same on the crib seat", fine("seat_plate"))]
+if any(r is not None for _, r in rows):
+    L += ["Bearing across the grain, from the solid model with the wood crushing (case f15):", "",
+          "| bearing | allowable by hand | load at which the load-squeeze curve bends | ratio | plate first yields at |", "|---|---|---|---|---|"]
+    for name, r in rows:
+        if r is not None:
+            L.append(f"| {name} | {lbf(r.hand_allow_lb)} | {lbf(r.bend_lb)} | {r.bend_over_hand:.2f} | {lbf(r.plate_first_yield_lb) if pd.notna(r.plate_first_yield_lb) else '-'} |")
+    L += ["", "The allowable is the wet design value across the grain times the bearing area; the wood starts to crush at about twice that. "
+          "The plates raise the allowable by spreading the load over more wood, and stay below first yield well past it.", ""]
+L += ["## Sources", "", "[CRIB] crib layout and height rule; [HD] lumber prices; [SSLP] flat bar price; friction of wood on wood 0.4* is assumed. All in [`docs/bibliography.md`](../bibliography.md).", ""]
+(DOC / "cribs.md").write_text("\n".join(L) + "\n"); print("wrote docs/tools/cribs.md")

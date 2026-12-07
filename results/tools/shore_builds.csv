@@ -1,0 +1,4 @@
+shore_ft,lower_ft,upper_ft,reach_min_in,reach_max_in,lumber_bought_in,lumber_usd,lumber_tag,clamps_usd,total_usd,allowable_lb
+6,4,4,50.0,78.0,96,10.78,HD,28.64,39.42,4000
+8,6,4,74.0,102.0,120,16.78,HD,28.64,45.42,3169
+10,8,4,98.0,126.0,192,21.56,HD,28.64,50.2,2505

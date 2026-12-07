@@ -96,3 +96,12 @@ def shore(H, lap=None, with_slip=True, wet=True, nseg=24, bow_sign=1.0, bow=0.0)
     r = run(lo) or (float("nan"),) * 3
     return dict(allowable=lo, clamp_side_force=r[1], slip=r[2])
 
+
+# ---- the shore as built (docs/tools/shores.md): the maker's way of fixing the clamps [ELLIS-CAT]
+CLAMP_TOP_IN = 2.0          # top clamp below the top of the lower post
+CLAMP_SPACING_IN = 12.0     # second clamp below the first, centre to centre
+CLAMP_END_IN = 3.0          # the model's clamps sit this far from each end of the lap
+MAKER_LAP_IN = CLAMP_SPACING_IN + 2 * CLAMP_END_IN      # the lap that puts the model's clamps 12 in apart
+CLAMP_PRICE = (14.32, "OCM-CLAMP")                      # $ each, 4x4 shore clamp, online
+BUILDS = {  # shore height ft -> (lower post ft, upper post ft): the lower lengths of the maker's table, the upper to reach with 18 in of lap to spare
+    6: (4, 4), 8: (6, 4), 10: (8, 4)}

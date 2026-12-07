@@ -1,0 +1,9 @@
+check,case,hand,solid,solid_over_hand,note
+"hardest crossing, share of the load","long crib, 12 layers",0.35,0.3381,0.966,mesh 1 in
+"hardest crossing, share of the load","short crib, 4 layers",0.309,0.2846,0.921,mesh 0.5 in
+"hardest crossing, share of the load","short crib, 8 layers",0.368,0.3396,0.923,mesh 1 in
+"hardest crossing, share of the load","short crib, 12 layers",0.427,0.3979,0.932,mesh 0.7 in
+"side force to tip, share of the load","long crib, 12 layers",0.176,0.128,0.727,still rising when the push ended: a lower bound
+"side force to tip, share of the load","short crib, 4 layers",0.357,0.389,1.09,peak reached
+"side force to tip, share of the load","short crib, 8 layers",0.179,0.185,1.034,still rising when the push ended: a lower bound
+"side force to tip, share of the load","short crib, 12 layers",0.119,0.105,0.882,still rising when the push ended: a lower bound

@@ -35,7 +35,7 @@ Start here:
 | what the solid models say, case by case | [`docs/solid_cases.md`](docs/solid_cases.md) |
 | pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
 | welded head or rocker head for C1, C1A and S1: slope limits, pieces, build and use steps | [`docs/head_options.md`](docs/head_options.md) |
-| shoring and repair tools that go with the jacks (nails, lags, ledgers, wedges, sliding, timber shores) | [`docs/tools/README.md`](docs/tools/README.md) |
+| shoring and repair tools that go with the jacks (nails, lags, ledgers, wedges, sliding, timber shores, cribs and bearing plates) | [`docs/tools/README.md`](docs/tools/README.md) |
 | to make the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
 | to repeat it in SolidWorks | [`handoff/solidworks/HANDOVER.md`](handoff/solidworks/HANDOVER.md), the step-by-step runbook; overview in [`handoff/solidworks/`](handoff/solidworks/README.md) |
 
@@ -171,6 +171,7 @@ python analysis/21_head_options.py
 python analysis/tools/T01_fasteners.py
 python analysis/tools/T02_sliding.py
 python analysis/tools/T03_shores.py
+python analysis/tools/T04_cribs.py
 python analysis/tools/T99_index.py
 ```
 
