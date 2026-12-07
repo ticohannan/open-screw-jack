@@ -151,7 +151,7 @@ Half a degree is 1 in (25.4 mm) of lean in 10 ft (3.05 m), which is about what a
 
 ## 4. Bracing and set-up
 
-- **Brace force.** A brace that holds a leaning column plumb must resist the load times the tangent of the lean, plus a stability allowance. With 1 degree of lean and the customary 2 % allowance (recalled rule of thumb, not re-read), design each brace and its fasteners for about 4 % of the load: 160 lb (712 N) for a 4 kip (17.8 kN) lift. Braces go in two directions at the top, or the top is fastened to framing that cannot move.
+- **Brace force.** A brace that holds a leaning column plumb must resist the load times the tangent of the lean, plus a stability allowance. With 1 degree of lean and the customary 2 % allowance (a long-standing rule of thumb that covers the brace's strength, not its stiffness [BRACE-2PCT]), design each brace and its fasteners for about 4 % of the load: 160 lb (712 N) for a 4 kip (17.8 kN) lift. Braces go in two directions at the top, or the top is fastened to framing that cannot move.
 - **Mid-height brace.** Bracing a 4x4 or the weak direction of a 4x6 at mid-height halves the buckling length. A 12 ft (3.66 m) 4x6 braced at 6 ft (1.83 m) in its weak direction is then governed by the 6 ft (1.83 m) value (6,160 lb (27.4 kN)) or by its strong direction, whichever is less.
 - **Screw at the bottom, short.** Keep 5 in (127 mm) or less of screw exposed and put the jack where it can be reached and watched. The screw is the softest part of the column: on a 6 ft (1.83 m) 4 in (102 mm) pipe it lengthens the buckling length by 85%, on a 12 ft (3.66 m) one by 9%.
 - **Pipe joints.** One-piece pipe, or flanged joints with plates welded square. A threaded coupling adds a kink that acts as extra bow; the tables assume length/500, which is 0.24 in (6.1 mm) at 10 ft (3.05 m). Check a jointed pipe with a string line before loading it.
@@ -175,6 +175,6 @@ Solid model (CalculiX, 69,365 nodes): 3 in (76.2 mm) pipe jack, 6 ft (1.83 m), f
 ## 6. What is assumed or not done
 
 - Initial bow (length/500 and length/240) and end eccentricity (depth/6) are assumptions, not measurements. Sight down the actual post.
-- NDS 15.4 interaction, the 2 % brace rule, the creep factor of 1.5 and the bending values for 4x6 (1,000 psi (6.89 MPa)) and 6x6 (850 psi (5.86 MPa)) are recalled (`*`) and not yet confirmed against the sources.
+- The bending values for 4x6 (1,000 psi (6.89 MPa)) and 6x6 (850 psi (5.86 MPa)) are confirmed [SPIB-DV]. The creep factor is 2.0 for wet lumber and 1.5 for seasoned lumber [NDS-CREEP]; the plot uses 2.0. The 2 % brace allowance is a rule of thumb [BRACE-2PCT]. The eccentric-load interaction is that of NDS 15.4; the section is confirmed to exist, its equation was not re-read (`*`).
 - Knots, splits and grade below No.2 are not covered. Spliced posts are not covered.
 - CAD for three representative assemblies is in `cad/step/T-*.step`.

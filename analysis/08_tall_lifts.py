@@ -148,8 +148,9 @@ for ax, (name, L) in zip(axs, (("3 in Sch 40 pipe", 120.0), ("4x6 SP No.2 post",
     P = np.linspace(0, 0.9 * Pe, 80)
     ax.plot(P / 1000, [tall.sideways(col, L, p, ecc=dep / 6) for p in P], color=SERIES[0], label="short-term")
     if col["kind"] == "wood":
-        Pc = np.linspace(0, 0.9 * Pe / 1.5, 80)
-        ax.plot(Pc / 1000, [tall.sideways(col, L, p, ecc=dep / 6, creep=1.5) for p in Pc], color=SERIES[1], label="load left on (creep factor 1.5)")
+        KC = tall.CREEP["wet"]                              # treated posts are used wet
+        Pc = np.linspace(0, 0.9 * Pe / KC, 80)
+        ax.plot(Pc / 1000, [tall.sideways(col, L, p, ecc=dep / 6, creep=KC) for p in Pc], color=SERIES[1], label=f"load left on (creep factor {KC:g}, wet lumber)")
     a = min(tall.allowable(col, L, ecc=dep / 6), SCREW_ALLOW)
     ax.axvline(a / 1000, color=MUTED, lw=1, ls=":"); ax.text(a / 1000, ax.get_ylim()[1] * 0.92, " allowable", fontsize=8, color=MUTED)
     ax.axvline(Pe / 1000, color=SERIES[7], lw=1, ls="--"); ax.text(Pe / 1000, ax.get_ylim()[1] * 0.80, " elastic buckling", fontsize=8, color=SERIES[7], ha="right")
@@ -308,7 +309,7 @@ A("Half a degree is 1 in of lean in 10 ft, which is about what a careful set-up 
 
 A("## 4. Bracing and set-up\n")
 A("- **Brace force.** A brace that holds a leaning column plumb must resist the load times the tangent of the lean, plus a stability allowance. "
-  "With 1 degree of lean and the customary 2 % allowance (recalled rule of thumb, not re-read), design each brace and its fasteners for about 4 % of the load: "
+  "With 1 degree of lean and the customary 2 % allowance (a long-standing rule of thumb that covers the brace's strength, not its stiffness [BRACE-2PCT]), design each brace and its fasteners for about 4 % of the load: "
   "160 lb for a 4 kip lift. Braces go in two directions at the top, or the top is fastened to framing that cannot move.\n"
   "- **Mid-height brace.** Bracing a 4x4 or the weak direction of a 4x6 at mid-height halves the buckling length. "
   f"A 12 ft 4x6 braced at 6 ft in its weak direction is then governed by the 6 ft value ({g('4x6 SP No.2 post', 6, 'usable_lb'):,.0f} lb) or by its strong direction, whichever is less.\n"
@@ -326,7 +327,8 @@ if fe:
     A(f"Solid model (CalculiX, {fe['nodes']:,} nodes): {fe['case']} {fe['solid_fe']:,} against {fe['beam_solver']:,} from the beam eigen-solver (ratio {fe['ratio']}).\n")
 A("## 6. What is assumed or not done\n")
 A("- Initial bow (length/500 and length/240) and end eccentricity (depth/6) are assumptions, not measurements. Sight down the actual post.\n"
-  "- NDS 15.4 interaction, the 2 % brace rule, the creep factor of 1.5 and the bending values for 4x6 (1,000 psi) and 6x6 (850 psi) are recalled (`*`) and not yet confirmed against the sources.\n"
+  "- The bending values for 4x6 (1,000 psi) and 6x6 (850 psi) are confirmed [SPIB-DV]. The creep factor is 2.0 for wet lumber and 1.5 for seasoned lumber [NDS-CREEP]; the plot uses 2.0. The 2 % brace allowance is a rule of thumb [BRACE-2PCT]. "
+  "The eccentric-load interaction is that of NDS 15.4; the section is confirmed to exist, its equation was not re-read (`*`).\n"
   "- Knots, splits and grade below No.2 are not covered. Spliced posts are not covered.\n"
   "- CAD for three representative assemblies is in `cad/step/T-*.step`.\n")
 (DOC / "tall_lifts.md").write_text(dual("\n".join(S))); print("wrote docs/tall_lifts.md")

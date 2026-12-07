@@ -11,7 +11,8 @@ import math
 from .data import Pipe, WOOD, E_STEEL, CM_WET
 from . import checks as ck
 
-# bending design values Fb, psi: 4x4 confirmed [SP-DV]; 4x6 and 6x6 recalled*
+# bending design values Fb, psi: 4x4 [SP-DV]; 4x6 (1,000) and 6x6 timbers (850) confirmed against the grading bureau's tables [SPIB-DV]
+CREEP = dict(dry=1.5, wet=2.0)   # long-term deflection / initial deflection: seasoned lumber, unseasoned or wet lumber [NDS-CREEP]
 COLUMNS = {
     '2 in Sch 40 pipe':     dict(kind="pipe", pipe=Pipe("2")),
     '2-1/2 in Sch 40 pipe': dict(kind="pipe", pipe=Pipe("2-1/2")),
