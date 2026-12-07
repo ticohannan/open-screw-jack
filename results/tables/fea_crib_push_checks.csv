@@ -2,3 +2,4 @@ crib,layers,height_to_load_in,mesh_h_in,nodes,load_lb,push_in,solver_rung,hand_s
 long crib,12,45.5,1.0,138464,6080.0,1.0,none,0.4,0.176,0,5.0,2,,,,,
 short crib,8,28.0,1.0,77631,6080.0,1.0,none,0.4,0.179,29,0.5,1,False,0.155,0.2373,0.2373,0.155
 short crib,8,28.0,1.0,77631,6080.0,1.0,base,0.4,0.179,35,5.0,2,False,0.18,1.0,1.0,0.18
+short crib,12,42.0,1.0,100162,6080.0,1.0,base,0.4,0.119,32,0.5,1,False,0.1,1.0,1.0,0.1
