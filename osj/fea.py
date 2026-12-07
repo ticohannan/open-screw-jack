@@ -306,7 +306,7 @@ class Solid:
           soft_contact  linear contact stiffness and the friction stick slope x 0.2
           elastic       *PLASTIC blocks removed
         The first rung that converges replaces the job's result files; if none does, the attempt that got furthest
-        is kept. `self.ladder` and, for a run that did not converge at first, <job>_ladder.json record every attempt (exit code, last step, increment and step
+        is kept (the first attempt's .sta, .cvg and .log are then saved as <job>_r0.*). `self.ladder` and, for a run that did not converge at first, <job>_ladder.json record every attempt (exit code, last step, increment and step
         time from the .sta file, minutes, the solver's error lines) and the rung used ("base" if none was needed)."""
         if os.environ.get("OSJ_REUSE") and (self.dir / f"{job}.dat").exists() and (self.dir / f"{job}.frd").exists():
             lj = self.dir / f"{job}_ladder.json"
@@ -336,6 +336,10 @@ class Solid:
                     used, rc, best = rung, 0, (att["progress"], jr)
                     break
             if best[1] != job:                                                                # the result the case reads
+                for ext in (".sta", ".cvg", ".log"):                                          # keep the first attempt's history
+                    src = self.dir / f"{job}{ext}"
+                    if src.exists():
+                        shutil.copyfile(src, self.dir / f"{job}_r0{ext}")
                 for ext in (".frd", ".dat", ".sta", ".cvg", ".log"):
                     src = self.dir / f"{best[1]}{ext}"
                     if src.exists():

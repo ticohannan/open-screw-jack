@@ -160,9 +160,10 @@ cp_ = rd("fea_crib_push.csv")
 if len(cp_) and "peak_side_share" in cp_:
     L += ["Pushed sideways at the seat with the load held (case f17, push mode), the side force as a share of the load:", "",
           "| crib | load | peak side force / load: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | seat travel at the peak | run |", "|---|---|---|---|---|---|---|"]
-    for r in cp_.sort_values(["crib", "layers", "mesh_h_in"]).drop_duplicates(["crib", "layers"]).itertuples():
-        pk = "not finished" if pd.isna(r.peak_side_share) else f"{r.peak_side_share:.3f}"
-        tv = "-" if pd.isna(r.peak_side_share) else f"{r.travel_at_peak_in:.2f} in ({r.travel_at_peak_in * MM:.1f} mm)" + (" (still rising at the end)" if r.travel_at_peak_in >= r.travel_end_in else "")
+    cp_ = cp_.assign(pk_ok=cp_.get("peaked", pd.Series(False, index=cp_.index)).fillna(False).astype(bool)) if "peaked" in cp_ else cp_.assign(pk_ok=cp_.travel_at_peak_in < cp_.travel_end_in)
+    for r in cp_.sort_values(["crib", "layers", "pk_ok", "push_in", "mesh_h_in"], ascending=[True, True, False, False, True]).drop_duplicates(["crib", "layers"]).itertuples():   # a run that peaked first, else the longest push
+        pk = "not finished" if pd.isna(r.peak_side_share) else (f"{r.peak_side_share:.3f}" if r.pk_ok else f"at least {r.peak_side_share:.3f}")
+        tv = "-" if pd.isna(r.peak_side_share) else f"{r.travel_at_peak_in:.2f} in ({r.travel_at_peak_in * MM:.1f} mm)" + ("" if r.pk_ok else " (still rising at the end)")
         L.append(f"| {r.crib}, {r.layers} layers | {lb(r.load_lb)} | {pk} | {r.hand_slide_share:.2f} | {r.hand_tip_share:.3f} | {tv} | {r.solver_rung} |")
     L += ["", "The smaller of the two hand figures is what a crib should take sideways before it moves; friction 0.4* is an assumed value for wood on wood.", ""]
 if len(ls_) and "solid_ratio" in ls_:

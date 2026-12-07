@@ -1494,7 +1494,7 @@ if want("f17"):
         hand = 0.25 * (1 + tilt * Htop / cc)                                        # hardest crossing, share of P, at the base
         hand_slide, hand_tip = MU_W, (cc + W4 / 2) / Htop                            # side force / P to slide a layer, to tip about the base's edge
         for h in [float(x) for x in os.environ.get("OSJ_F17_H", "1.0").split(",")]:
-            tag = f"f17_crib_{cname}_{nl}_{int(round(h * 1000))}" + ("_push" if PUSH else "")
+            tag = f"f17_crib_{cname}_{nl}_{int(round(h * 1000))}" + (f"_push{PUSH:g}".replace(".", "p") if PUSH else "")
             s = fea.Solid(tag, FEA / tag)
             pieces = []
             for k in range(nl):
@@ -1541,7 +1541,8 @@ if want("f17"):
             if PUSH:                                                                 # step 2: the seat's top moved sideways, load held
                 topn = [int(n) for n, c in zip(s.nid, s.xyz) if top(*c)]
                 sp.append("*NSET, NSET=TOPN\n" + "\n".join(str(n) for n in topn))
-                steps_.append(dict(kind="raw", text="*STEP, NLGEOM, INC=1000\n*STATIC\n0.004, 1.0, 1e-7, 0.04\n*BOUNDARY\n" + f"TOPN, 1, 1, {PUSH:.6g}" +
+                steps_.append(dict(kind="raw", text="*STEP, NLGEOM, INC=2000\n*STATIC\n" + f"{min(0.004, 0.002 / PUSH):.6g}, 1.0, 1e-8, {min(0.04, 0.04 / PUSH):.6g}" +   # first 0.002 in, at most 0.04 in a step
+                                   "\n*BOUNDARY\n" + f"TOPN, 1, 1, {PUSH:.6g}" +
                                    "\n*NODE PRINT, NSET=TOPN, TOTALS=ONLY\nRF\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP"))
             job = s.write(mats, lambda x, y, z: abs(z) < 1e-6, steps_, extra="\n".join(extra + sp))
             rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
@@ -1556,12 +1557,13 @@ if want("f17"):
                 prow = dict(crib=cr.name, layers=nl, height_to_load_in=Htop, mesh_h_in=h, nodes=nn, load_lb=P, push_in=PUSH, solver_rung=s.ladder["used"],
                             hand_slide_share=hand_slide, hand_tip_share=round(hand_tip, 3), increments=len(cur))
                 if len(cur):
-                    cur.to_csv(TAB / f"crib_push_curve_{cname}_{nl}_{int(round(h * 1000))}.csv", index=False)
+                    cur.to_csv(TAB / f"crib_push_curve_{cname}_{nl}_{int(round(h * 1000))}_{PUSH:g}.csv".replace("_0.", "_0p"), index=False)
                     ip = int(cur.side_force_lb.idxmax())
-                    prow.update(peak_side_share=round(float(cur.side_force_lb[ip]) / P, 3), travel_at_peak_in=float(cur.travel_in[ip]),
+                    prow.update(peaked=bool(ip < len(cur) - 1 and cur.side_force_lb.iloc[-1] < 0.98 * cur.side_force_lb[ip]),   # False: still rising, a lower bound
+                                peak_side_share=round(float(cur.side_force_lb[ip]) / P, 3), travel_at_peak_in=float(cur.travel_in[ip]),
                                 travel_end_in=float(cur.travel_in.iloc[-1]), side_share_end=round(float(cur.side_force_lb.iloc[-1]) / P, 3))
                 print(prow, flush=True)
-                merge_rows("fea_crib_push.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in"])
+                merge_rows("fea_crib_push.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in"])
                 continue
             frd = FEA / tag / f"{job}.frd"
             bl = [bk for bk in s.read_frd(job) if bk["name"] == "STRESS"] if frd.exists() else []
