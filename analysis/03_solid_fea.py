@@ -1498,7 +1498,9 @@ if want("f17"):
         hand = 0.25 * (1 + tilt * Htop / cc)                                        # hardest crossing, share of P, at the base
         hand_slide, hand_tip = MU_W, (cc + W4 / 2) / Htop                            # side force / P to slide a layer, to tip about the base's edge
         for h in [float(x) for x in os.environ.get("OSJ_F17_H", "1.0").split(",")]:
-            tag = f"f17_crib_{cname}_{nl}_{int(round(h * 1000))}" + (f"_push{PUSH:g}".replace(".", "p") if PUSH else "")
+            SPR, PDOF = float(os.environ.get("OSJ_F17_SPRING", "5")), int(os.environ.get("OSJ_F17_PUSH_DOF", "1"))   # lb/in holding each loose piece; 1 pushes along the base layer's pieces, 2 across them
+            var = "" if (SPR == 5.0 and PDOF == 1) else f"_k{SPR:g}_d{PDOF}".replace(".", "p")                 # a check run: its own folder, curve file and table
+            tag = f"f17_crib_{cname}_{nl}_{int(round(h * 1000))}" + (f"_push{PUSH:g}".replace(".", "p") + var if PUSH else "")
             s = fea.Solid(tag, FEA / tag)
             pieces = []
             for k in range(nl):
@@ -1532,7 +1534,7 @@ if want("f17"):
                 cx, cy = (0.0, sg * cc) if k % 2 == 0 else (sg * cc, 0.0)                # (the cap layer: one body, at its centre)
                 n_ = s.nearest(cx, cy, k * W4 + W4 / 2)
                 for dof in (1, 2, 3):
-                    e0 += 1; sp.append(f"*ELEMENT, TYPE=SPRING1, ELSET=WS{e0}\n{e0}, {n_}\n*SPRING, ELSET=WS{e0}\n{dof}\n5.")
+                    e0 += 1; sp.append(f"*ELEMENT, TYPE=SPRING1, ELSET=WS{e0}\n{e0}, {n_}\n*SPRING, ELSET=WS{e0}\n{dof}\n{SPR if PUSH else 5.0:g}")
             top = lambda x, y, z: abs(z - Htop - 0.375) < 1e-6
             av, _ = s.traction(top, (0, 0, -1.0)); hv, _ = s.traction(top, (1.0, 0, 0))
             P = float(os.environ.get("OSJ_F17_LB", "6080"))
@@ -1546,7 +1548,7 @@ if want("f17"):
                 topn = [int(n) for n, c in zip(s.nid, s.xyz) if top(*c)]
                 sp.append("*NSET, NSET=TOPN\n" + "\n".join(str(n) for n in topn))
                 steps_.append(dict(kind="raw", text="*STEP, NLGEOM, INC=2000\n*STATIC\n" + f"{min(0.004, 0.002 / PUSH):.6g}, 1.0, 1e-8, {min(0.04, 0.04 / PUSH):.6g}" +   # first 0.002 in, at most 0.04 in a step
-                                   "\n*BOUNDARY\n" + f"TOPN, 1, 1, {PUSH:.6g}" +
+                                   "\n*BOUNDARY\n" + f"TOPN, {PDOF}, {PDOF}, {PUSH:.6g}" +
                                    "\n*NODE PRINT, NSET=TOPN, TOTALS=ONLY\nRF\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP"))
             job = s.write(mats, lambda x, y, z: abs(z) < 1e-6, steps_, extra="\n".join(extra + sp))
             rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
@@ -1556,18 +1558,22 @@ if want("f17"):
             if PUSH:                                                                 # side force on the seat against its travel
                 txt = (FEA / tag / f"{job}.dat").read_text(errors="ignore") if (FEA / tag / f"{job}.dat").exists() else ""
                 import re
-                pr = re.findall(r"total force \(fx,fy,fz\) for set TOPN and time\s+([0-9.Ee+-]+)\s+([0-9.Ee+-]+)", txt)
-                cur = pd.DataFrame([dict(travel_in=round(PUSH * (float(t_) - 1.0), 4), side_force_lb=round(abs(float(fx)), 1)) for t_, fx in pr])  # step 2 runs from total time 1
+                pr = re.findall(r"total force \(fx,fy,fz\) for set TOPN and time\s+([0-9.Ee+-]+)\s+([0-9.Ee+-]+)\s+([0-9.Ee+-]+)", txt)
+                cur = pd.DataFrame([dict(travel_in=round(PUSH * (float(t_) - 1.0), 4), side_force_lb=round(abs(float(fy if PDOF == 2 else fx)), 1)) for t_, fx, fy in pr])  # step 2 runs from total time 1
                 prow = dict(crib=cr.name, layers=nl, height_to_load_in=Htop, mesh_h_in=h, nodes=nn, load_lb=P, push_in=PUSH, solver_rung=s.ladder["used"],
                             hand_slide_share=hand_slide, hand_tip_share=round(hand_tip, 3), increments=len(cur))
                 if len(cur):
-                    cur.to_csv(TAB / f"crib_push_curve_{cname}_{nl}_{int(round(h * 1000))}_{PUSH:g}.csv".replace("_0.", "_0p"), index=False)
+                    cur.to_csv(TAB / (f"crib_push_curve_{cname}_{nl}_{int(round(h * 1000))}_{PUSH:g}".replace("_0.", "_0p") + var + ".csv"), index=False)
                     ip = int(cur.side_force_lb.idxmax())
                     prow.update(peaked=bool(ip < len(cur) - 1 and cur.side_force_lb.iloc[-1] < 0.98 * cur.side_force_lb[ip]),   # False: still rising, a lower bound
                                 peak_side_share=round(float(cur.side_force_lb[ip]) / P, 3), travel_at_peak_in=float(cur.travel_in[ip]),
                                 travel_end_in=float(cur.travel_in.iloc[-1]), side_share_end=round(float(cur.side_force_lb.iloc[-1]) / P, 3))
                 print(prow, flush=True)
-                merge_rows("fea_crib_push.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in"])
+                if var:
+                    prow.update(spring_lb_in=SPR, push_dof=PDOF)
+                    merge_rows("fea_crib_push_checks.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in", "spring_lb_in", "push_dof"])
+                else:
+                    merge_rows("fea_crib_push.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in"])
                 continue
             frd = FEA / tag / f"{job}.frd"
             bl = [bk for bk in s.read_frd(job) if bk["name"] == "STRESS"] if frd.exists() else []
