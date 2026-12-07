@@ -159,7 +159,7 @@ The head of a tall build is square to its post, so under a sloping beam the load
 | TS | 8 (2.44) | 4 (102) | 7,100 (31.6) | 9,200 (40.9) | 8,400 (37.4) | 7,700 (34.3) | 6,300 (28.0) | 5,000 (22.2) | 0.7 |
 
 - The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about 0.5 deg (0.10 in (2.5 mm) per ft); measure the beam's underside with a digital level over 2 ft (0.610 m) before setting a tall build.
-- Steeper than that, use the table's figure, or cut a wedge-shaped packer (hardwood or treated pine, grain along the beam) so the head sits flat.
+- Steeper than that, use the table's figure for the slope measured.
 - Other limits (the screw, the base, bearing) cap these figures as they do in section 1. Calculated with a beam model; no solid model of a tall build under a slope has been run.
 
 ## 4. Bracing and set-up
