@@ -4,8 +4,7 @@ Step by step, for someone who has not done it before. It moves one design from t
 (`ticohannan/open-screw-jack`) to the SolidWorks workstation, has it built there, and brings the result back.
 
 The copy, commit and check commands below were run on 2026-11-25 against a scratch clone of `sw-parts`
-with kit commit `bab722e`, in bash on Linux. They have not been run on the Windows workstation yet.
-The first time through, expect to correct a path.
+with kit commit `bab722e`, in bash on Linux. Parts and studies built this way since then are published under [`solidworks/`](../../solidworks/README.md).
 
 ## Summary
 

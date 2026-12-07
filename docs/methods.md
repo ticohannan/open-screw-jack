@@ -98,7 +98,7 @@ Second-order tetrahedra (C3D10), parts that touch are meshed as one conforming b
 - F4 steel base plate on an orthotropic Southern Pine block: bearing stress under 1/4 and 1/2 in (12.7 mm) plates.
 - F5 whole-jack elastic buckling against an independent beam eigen-solver.
 
-Known limits: bonded interfaces cannot lift off (so F4 slightly flatters thin plates at their edges); threads
+Known limits of these first cases: bonded interfaces cannot lift off (so F4 slightly flatters thin plates at their edges; the later cases in the table below have contact where it matters); threads
 are not modelled; welds are not modelled as separate bodies; CalculiX linear buckling is known to misbehave on
 some models [see bibliography, Software], so every buckling factor is paired with a beam-theory value.
 
@@ -255,6 +255,7 @@ the published tables are made on Linux with 2.21) and compared table by table wi
 
 ## Changelog
 
+- 2026-12-06: each portfolio page ends with what was checked for that build and what was not (`evidence.build_table`). Tall-lift tables carry metric values in every cell. `tools/build_site.py` builds the web site from the Markdown pages (`.github/workflows/pages.yml` publishes it); `CONTRIBUTING.md` added. Pages corrected where later work had overtaken them: findings sections 9 to 11, the first solid cases' known limits, the README's findings 4 and 13.
 - 2026-12-06: `docs/evidence.md` (`analysis/23_evidence.py`, `osj/evidence.py`): each consideration with its method, assumptions and gaps; a build-by-consideration coverage table read from the result tables; how the designs changed and why; what was not done. `tools/doc_check.py` gains E5.
 - 2026-12-06: `docs/guide.md` (`analysis/22_guide.py`): one lift at one pier, the builds, the tools beside them and the pages behind each figure; it reads existing tables and adds no analysis. The notice at the top of the guide and the README is `notes.DISCLAIMER`.
 - 2026-12-03: f11 slope can turn the beam about any height above its underside (`OSJ_F11_PIVOT=<in>`), to bracket how far the underside slides over the head; the side push it causes sets most of the moment in a rocker build's screw.

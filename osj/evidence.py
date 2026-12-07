@@ -154,7 +154,12 @@ NOT_DONE = [
 ]
 
 # Considerations that do not apply to a build (shown as n/a, not as a gap).
-NOT_APPLICABLE = {"recess": lambda b: b not in ("X1", "X2"), "pin": lambda b: b != "TS", "cap": lambda b: b in ("X1", "X2", "TC", "TS")}
+def _d(b):
+    from osj import designs
+    return designs.BY_KEY[b]
+
+
+NOT_APPLICABLE = {"recess": lambda b: not _d(b).recess, "pin": lambda b: not _d(b).tele, "cap": lambda b: bool(_d(b).recess) or b in ("TC", "TS")}
 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
@@ -192,3 +197,90 @@ HISTORY = [
          now="Columns scaled for the gaps between them.",
          why="The crushing area was not corrected for the gaps.", page="solid_cases.md"),
 ]
+
+
+# ---- reading the result tables ------------------------------------------------------------------------------------
+import pathlib as _pl
+ROCKER = {"C1": "C1R", "C1A": "C1AR", "S1": "S1R"}
+_ROOT = _pl.Path(__file__).resolve().parents[1]
+_cache = {}
+
+
+def _tab(name):
+    import pandas as pd
+    if name not in _cache:
+        p = _ROOT / "results/tables" / f"{name}.csv"
+        _cache[name] = pd.read_csv(p) if p.exists() else pd.DataFrame()
+    return _cache[name]
+
+
+def rows_for(name, col, build):
+    """Rows of a table that belong to a build. A generic table (col None) belongs to every build."""
+    d = _tab(name)
+    if d.empty or col is None:
+        return d
+    first = d[col].astype(str).str.split().str[0]                       # 'C1A pivot 2.75' -> 'C1A'
+    return d[first.isin([build, ROCKER.get(build, "~")])]
+
+
+def describe(name, d):
+    """One line on what a table holds for a build: runs, finest mesh, largest model, how many reached the end."""
+    bits = [f"{len(d)} row{'s' if len(d) != 1 else ''}"]
+    for c in ("mesh_h_in", "plate_h_in"):
+        if c in d and d[c].notna().any():
+            bits.append(f"finest mesh {d[c].min():g} in"); break
+    if "nodes" in d and d.nodes.notna().any():
+        bits.append(f"up to {int(d.nodes.max()):,} nodes")
+    if "finished" in d:
+        f = d.finished.astype(str).str.lower().isin(["true", "1", "1.0"])
+        bits.append("all ran to the end" if f.all() else f"{int(f.sum())} of {len(d)} ran to the end of the load step")
+    return f"`results/tables/{name}.csv`: " + ", ".join(bits)
+
+
+def not_applicable(cid, build):
+    return NOT_APPLICABLE.get(cid, lambda _: False)(build)
+
+
+def coverage(build):
+    """For one build: {consideration id: (levels found, cell text for the matrix, detail lines)}."""
+    out = {}
+    for c in C:
+        lv, lines, own = [], [], set()
+        for level in LEVELS:
+            for name, col in c["tables"].get(level, []):
+                d = rows_for(name, col, build)
+                if len(d):
+                    if level not in lv: lv.append(level)
+                    if col is not None: own.add(level)
+                    lines.append(f"{LEVEL_WORD[level]}{' (generic case, not this build)' if col is None else ''}: {describe(name, d)}")
+        word = " + ".join(LEVEL_WORD[l] + ("" if l in own else " (generic case)") for l in lv)
+        out[c["id"]] = (lv, "n/a" if not_applicable(c["id"], build) else (word or "**none**"), lines)
+    return out
+
+
+def solidworks_studies(build):
+    """Names of the SolidWorks Simulation studies published for a build (folders under solidworks/studies)."""
+    d = _ROOT / "solidworks/studies"; k = build.lower().replace("-", "")
+    return sorted(p.name for p in d.glob(f"osj_{k}_*")) if d.exists() else []
+
+
+def build_table(build, up=""):
+    """Markdown lines: what exists for one build, consideration by consideration, and what does not. `up` is the path
+    from the page that prints it to docs/ (for links)."""
+    cov = coverage(build); L = ["| consideration | what exists |", "|---|---|"]; gaps = []
+    for c in C:
+        lv, word, lines = cov[c["id"]]
+        if word == "n/a":
+            L.append(f"| {c['title']} | does not apply to this build |"); continue
+        L.append(f"| [{c['title']}]({up}evidence.md#{c['id']}) | " + ("<br>".join(lines) if lines else "**not analysed**") + " |")
+        if not any(x.startswith("solid") and "generic" not in x for x in lines) and c["id"] not in ("threads", "welds", "geometry", "plumb"):
+            gaps.append(c["title"].split(":")[0].lower())
+    k = build.replace("-", "")
+    if (_ROOT / "solidworks/parts" / k).exists():
+        L.append(f"| Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/{k}/`]({up}../solidworks/parts/{k}/) |")
+    st = solidworks_studies(build)
+    L.append(f"| Second analysis in SolidWorks Simulation | " + (f"{len(st)} studies ({', '.join('`' + s + '`' for s in st)}); results in [`solidworks/comparison/`]({up}../solidworks/comparison/README.md)" if st else "**none**") + " |")
+    L.append("| Load test | **none** |")
+    L += ["", ("No solid model of this build itself for: " + "; ".join(gaps) + "." if gaps else "Every consideration that has a solid case was run for this build.")
+          + " Threads and welds are hand checks only, for every build."]
+    return L

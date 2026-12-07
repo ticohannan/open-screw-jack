@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 from osj.units import dual          # metric values in brackets after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, cost, cutlist as cl, drawings as dr, tall, checks as ck, house as hs
+from osj import evidence as evd
 from osj.notes import NOTES
 from osj.plotstyle import use, SERIES, MUTED, STATUS, INK2
 plt = use()
@@ -414,6 +415,9 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
         S += ["## Assumed", ""] + [f"- {a}" for a in j.assumed] + [""]
     if j.notes:
         S += ["## Notes", "", f"- {j.notes}", ""]
+    S += ["## What was checked for this build, and what was not", "",
+          "Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps "
+          "on [`evidence.md`](../evidence.md). Nothing was load-tested.", ""] + evd.build_table(k, up="../") + [""]
     S += ["## Changes that address the weak points", ""] + [f"- {f}" for f in n["fix"]] + [""]
     (OUT / f"{k}.md").write_text(dual("\n".join(S)))
     index.append(dict(design=f"[{k}]({k}.md)", what=j.title, allowable=round(braced, -1), free2=free2 if not is_tall else np.nan, turn=round(turn, -1),

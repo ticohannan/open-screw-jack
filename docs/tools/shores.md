@@ -47,7 +47,7 @@ Two 4x4s side by side and two shore clamps, fixed the maker's way [ELLIS-CAT]: b
 
 ### Cut list and cost
 
-| shore | lower post | upper post | reach | 4x4 to buy | two clamps | total | allowable (table above, clamps 12 in apart) |
+| shore | lower post | upper post | reach | 4x4 to buy | two clamps | total | allowable (table above, clamps 12 in (305 mm) apart) |
 |---|---|---|---|---|---|---|---|
 | 6 ft (1.83 m) | 4 ft (1.22 m) | 4 ft (1.22 m) | 4.2 to 6.5 ft (1.27 to 1.98 m) | 8 ft, $10.78 [HD] | $28.64 [OCM-CLAMP] | $39.42 | 4,000 lb (17.8 kN) |
 | 8 ft (2.44 m) | 6 ft (1.83 m) | 4 ft (1.22 m) | 6.2 to 8.5 ft (1.88 to 2.59 m) | 10 ft, $16.78 [HD] | $28.64 [OCM-CLAMP] | $45.42 | 3,169 lb (14.1 kN) |
@@ -77,5 +77,5 @@ Two 4x4s side by side and two shore clamps, fixed the maker's way [ELLIS-CAT]: b
 
 ### Check behind it
 
-The allowable column is the frame model above at the maker's clamp spacing. A solid model of both posts with contact at the lap (case f18, [`docs/solid_cases.md`](../solid_cases.md)) was loaded to the frame model's allowable; its largest combined stress ratio in a post, away from the clamps, is 0.85 to 1.00 over 12 runs where the frame model has 1.00, and 0.91 to 0.99 for the 3 runs at the maker's spacing (6 ft, 8 ft, 10 ft). The frame model is on the safe side, or within 1 %, in every run; the shortest shores differ most. Nothing here has been load-tested; the maker's own ratings are for dry Douglas fir and are higher [ELLIS-CAT].
+The allowable column is the frame model above at the maker's clamp spacing. A solid model of both posts with contact at the lap (case f18, [`docs/solid_cases.md`](../solid_cases.md)) was loaded to the frame model's allowable; its largest combined stress ratio in a post, away from the clamps, is 0.85 to 1.00 over 12 runs where the frame model has 1.00, and 0.91 to 0.99 for the 3 runs at the maker's spacing (6 ft (1.83 m), 8 ft (2.44 m), 10 ft (3.05 m) tall). The frame model is on the safe side, or within 1 %, in every run; the shortest shores differ most. Nothing here has been load-tested; the maker's own ratings are for dry Douglas fir and are higher [ELLIS-CAT].
 

@@ -186,6 +186,29 @@ No solid model was run for this design. The cap-plate and whole-jack models were
 - 24 in (610 mm) outer, 25 in (635 mm) inner, extended 12 in (305 mm)
 - 1/2 in (12.7 mm) A307 bolt as pin
 
+## What was checked for this build, and what was not
+
+Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on [`evidence.md`](../evidence.md). Nothing was load-tested.
+
+| consideration | what exists |
+|---|---|
+| [Strength when plumb: every part in the load path](../evidence.md#plumb) | hand: `results/tables/limit_states_all.csv`: 17 rows |
+| [Head plate bending under the beam](../evidence.md#head) | hand: `results/tables/limit_states_all.csv`: 17 rows |
+| [Cap plate under the nut (pier jacks)](../evidence.md#cap) | hand: `results/tables/limit_states_all.csv`: 17 rows |
+| Recessed base plate (low-gap jacks X1 and X2) | does not apply to this build |
+| [Steel bearing on wood](../evidence.md#wood) | hand: `results/tables/limit_states_all.csv`: 17 rows<br>solid FE (generic case, not this build): `results/tables/fea_wood_bearing.csv`: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): `results/tables/fea_plate_on_pine.csv`: 4 rows, up to 63,604 nodes |
+| [Threads: holding, and turning under load](../evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 17 rows |
+| [Welds](../evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 17 rows |
+| [Lean, racking and tipping when the jack stands free](../evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
+| [A beam whose underside is not level](../evidence.md#slope) | **not analysed** |
+| [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 17 rows |
+| [Pin through telescoping pipes (TS)](../evidence.md#pin) | hand: `results/tables/limit_states_all.csv`: 17 rows |
+| [Geometry and mass](../evidence.md#geometry) | **not analysed** |
+| Second analysis in SolidWorks Simulation | **none** |
+| Load test | **none** |
+
+No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts; pin through telescoping pipes (ts). Threads and welds are hand checks only, for every build.
+
 ## Changes that address the weak points
 
 - Pin through both pipes (D2-B).

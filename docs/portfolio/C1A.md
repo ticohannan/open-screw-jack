@@ -195,6 +195,30 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 - same plates, pipe and head as C1; the 2 in (50.8 mm) nuts bear on the cap plate just inside the pipe wall
 
+## What was checked for this build, and what was not
+
+Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on [`evidence.md`](../evidence.md). Nothing was load-tested.
+
+| consideration | what exists |
+|---|---|
+| [Strength when plumb: every part in the load path](../evidence.md#plumb) | hand: `results/tables/limit_states_all.csv`: 10 rows |
+| [Head plate bending under the beam](../evidence.md#head) | hand: `results/tables/limit_states_all.csv`: 10 rows<br>solid FE: `results/tables/fea_head_plate.csv`: 4 rows, finest mesh 0.0625 in (1.6 mm), up to 461,220 nodes |
+| [Cap plate under the nut (pier jacks)](../evidence.md#cap) | hand: `results/tables/limit_states_all.csv`: 10 rows<br>solid FE: `results/tables/fea_cap_collapse_seat.csv`: 2 rows, finest mesh 0.085 in (2.2 mm), up to 123,225 nodes, all ran to the end |
+| Recessed base plate (low-gap jacks X1 and X2) | does not apply to this build |
+| [Steel bearing on wood](../evidence.md#wood) | hand: `results/tables/limit_states_all.csv`: 10 rows<br>solid FE (generic case, not this build): `results/tables/fea_wood_bearing.csv`: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): `results/tables/fea_plate_on_pine.csv`: 4 rows, up to 63,604 nodes |
+| [Threads: holding, and turning under load](../evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 10 rows |
+| [Welds](../evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 10 rows |
+| [Lean, racking and tipping when the jack stands free](../evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row<br>solid FE: `results/tables/fea_rocking.csv`: 12 rows, finest mesh 0.2 in (5.1 mm), up to 110,885 nodes, 0 of 12 ran to the end of the load step |
+| [A beam whose underside is not level](../evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 28 rows, finest mesh 0.1 in (2.5 mm), up to 186,776 nodes, all ran to the end |
+| [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 10 rows<br>solid FE: `results/tables/fea_whole_jack_buckling.csv`: 1 row, up to 36,385 nodes |
+| Pin through telescoping pipes (TS) | does not apply to this build |
+| [Geometry and mass](../evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
+| Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/C1A/`](../../solidworks/parts/C1A/) |
+| Second analysis in SolidWorks Simulation | 2 studies (`osj_c1a_fused_buckling`, `osj_c1a_head_plate`); results in [`solidworks/comparison/`](../../solidworks/comparison/README.md) |
+| Load test | **none** |
+
+No solid model of this build itself for: steel bearing on wood. Threads and welds are hand checks only, for every build.
+
 ## Changes that address the weak points
 
 - The strength build (S1) where a jack may have to stand alone under a heavy pier.

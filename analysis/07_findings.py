@@ -238,7 +238,7 @@ A("| Q5. Whole-assembly buckling | Sections 5 to 8. Rocking on the bearing surfa
 A("| Q6. Cap and top plate bending | Section 3 (cap) and F3 (head plate). |")
 A("| Q7. Weld sizing | A 3/16 in fillet all round the pipe carries more than the wood allows in every variant, with no credit for end bearing. Weld quality is the unknown, not weld size. |")
 A("| Q8. Out-of-plumb tolerance | The lean table in section 5 and each design sheet. |")
-A("| Q9. Base bearing | On pine the base plate is checked like the head. On concrete a 4 in plate at 5 kip is 310 psi, far below concrete bearing strength. Soil pads were not analysed. |")
+A("| Q9. Base bearing | On pine the base plate is checked like the head. On concrete a 4 in plate at 5 kip is 310 psi, far below concrete bearing strength. Pads on soil are sized in `site_kit.md` and section 5 of `mcilhenny.md` against a presumptive soil value. |")
 A("| Q10. Torque | Section 4. |")
 A("| Q11. Safety factor | AISC allowable factors for steel (1.67 and 2.00), NDS values for wood, 2.5 on the mean tip-over load for free-standing stability. A shop-built jack should also be proof-loaded. |")
 A("| Q12. Corrosion allowance | Not analysed. Paint or galvanize anything left under the house; a jack left in place should meet the IRC minimum of 3 in Schedule 40 pipe. |")
@@ -247,8 +247,9 @@ A("| Q13. Wood bearing values | Confirmed: 565 psi for Southern Pine No.2 dimens
 A("## 10. Proposed changes\n")
 A("All use material from a steel yard and a fastener house: A53-B Schedule 40 and 80 pipe, A36 plate, Acme or all-thread rod with matching steel nuts. "
   "Stick (E7018 or E6011) or self-shielded flux core (E71T-11, which is covered for plate up to 1/2 in) both suit.\n")
-A("**The design search in `optimization.md` now gives the recommended builds: C1 (cost) and S1 (strength).** "
-  "They meet every demand of the worked house in `mcilhenny.md`; build sheets are in `portfolio/C1.md` and `portfolio/S1.md`. "
+A("**The design search in `optimization.md` gives the recommended builds: C1A and C1 (cost) and S1 (strength).** "
+  "They meet every demand of the worked house in `mcilhenny.md`; build sheets are in `portfolio/C1A.md`, `portfolio/C1.md` and `portfolio/S1.md`. "
+  "Each can be built with a welded head or a rocker head that follows a sloping beam (`head_options.md`). "
   "The M1 designs below came first and are kept for comparison: S1 carries more sideways load than M1-H for less weight and cost, "
   "and the M1 screws may not be turned under a leading pier unless a second nut is added.\n")
 t = dec.loc[["D1-B", "M2", "M1", "M1-F", "M1-H", "C1", "S1"]].reset_index()[["variant", "braced_plumb", "free 1 deg", "free 2 deg", "free 3 deg", "free 5 deg", "turn under load"]]
@@ -279,10 +280,13 @@ A("**Details that apply to every build.**\n"
   "- Galvanized pipe gives off zinc fume when welded: grind the coating back and ventilate.\n")
 
 A("## 11. What has not been done\n")
+A("The full account, consideration by consideration and build by build, is [`evidence.md`](evidence.md). In short:\n")
 A("- No physical test. Weld quality, real material strength and thread fit are assumed.\n"
-  "- Contact with lift-off in the solid models (interfaces are bonded); friction limits at the bearing faces; creep of wood under long holds.\n"
+  "- The solid cases named in this page's sections 3 and 6 bond every joint. Later cases have contact with lift-off, friction, yielding steel and crushing wood "
+  "(cap plate under a loose nut, recessed bases, sloping beams, sideways pushes, cribs, lapped shores: `solid_cases.md`); welds and threads are in no solid model.\n"
+  "- Creep of wood under a long hold, outside the tall-post check.\n"
   "- Out-of-plane and torsional behaviour; the stack model is two-dimensional in the weak direction.\n"
-  "- Soil or pier capacity under the jack, and the beam's own bending and shear at the lift point.\n"
-  "- Repeat of selected cases in SolidWorks Simulation: the STEP assemblies in `cad/step/` are ready to import.\n")
+  "- Measured soil or pier capacity under the jack, and the beam's own bending and shear at the lift point.\n"
+  "- Selected cases were repeated in SolidWorks Simulation (`solidworks/comparison/`); racking, slope and contact cases were not.\n")
 (DOC / "findings.md").write_text(dual("\n".join(S)))
 print("wrote docs/findings.md", len("\n".join(S)), "chars")

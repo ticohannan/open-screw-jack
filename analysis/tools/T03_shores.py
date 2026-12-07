@@ -36,7 +36,7 @@ def _solid_note():
     s = (f"A solid model of both posts with contact at the lap (case f18, [`docs/solid_cases.md`](../solid_cases.md)) was loaded to the frame model's allowable; its largest "
          f"combined stress ratio in a post, away from the clamps, is {rng(d)} over {len(d)} runs where the frame model has 1.00")
     if len(mk):
-        s += f", and {rng(mk)} for the {len(mk)} runs at the maker's spacing ({', '.join(str(c).split(',')[0] for c in mk.case)})"
+        s += f", and {rng(mk)} for the {len(mk)} runs at the maker's spacing ({', '.join(f'{h / 12:g} ft ({h * 0.0254:.2f} m)' for h in mk.height_in)} tall)"
     return s + ". The frame model is on the safe side, or within 1 %, in every run; the shortest shores differ most. "
 
 
@@ -142,7 +142,7 @@ L += ["## The shore as built", "",
       "The upper post slides through both clamps and locks where it is left. Drawn for 8 ft (2.44 m):", "",
       "![shore](../../results/figs/T03_shore.png)", "",
       "### Cut list and cost", "",
-      "| shore | lower post | upper post | reach | 4x4 to buy | two clamps | total | allowable (table above, clamps 12 in apart) |", "|---|---|---|---|---|---|---|---|"]
+      "| shore | lower post | upper post | reach | 4x4 to buy | two clamps | total | allowable (table above, clamps 12 in (305 mm) apart) |", "|---|---|---|---|---|---|---|---|"]
 for r in bt.itertuples():
     L.append(f"| {r.shore_ft} ft ({r.shore_ft * 0.3048:.2f} m) | {r.lower_ft} ft ({r.lower_ft * 0.3048:.2f} m) | {r.upper_ft} ft ({r.upper_ft * 0.3048:.2f} m) | "
              f"{r.reach_min_in / 12:.1f} to {r.reach_max_in / 12:.1f} ft ({r.reach_min_in * 0.0254:.2f} to {r.reach_max_in * 0.0254:.2f} m) | "

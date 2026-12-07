@@ -31,7 +31,7 @@ Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced 
 
 1. Cut the pieces square to the lengths in the table. Mark each crib piece 4 in (102 mm) from both ends.
 2. Level the ground and lay the two base boards side by side.
-3. First layer: two pieces across the base boards' grain, their outer faces on the 4 in marks of the layer to come.
+3. First layer: two pieces across the base boards' grain, their outer faces on the 4 in (102 mm) marks of the layer to come.
 4. Every layer above at right angles to the one below, each piece on the marks, so every piece runs 4 in (102 mm) past the pieces it crosses [CRIB].
 5. Sight down each corner as it goes up: the four stacks of crossings must stand plumb, one directly over the other.
 6. Under a jack: finish with a solid layer (pieces side by side) wherever the two top pieces are more than 5 in (127 mm) apart, which is always the case on the long crib, and put the seat plate on it, centred. On the short crib the seat spans the two top pieces and bears 1-1/2 in (38 mm) on each.

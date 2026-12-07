@@ -61,6 +61,7 @@ def main(ws: Path):
     for d in sorted((ws / "results").glob("osj_*_asm")):
         key = d.name[4:-4].upper()
         out = HERE / "parts" / key
+        page = next((p_.stem for p_ in (REPO / "docs/portfolio").glob("*.md") if p_.stem.replace("-", "") == key), key)   # J1C -> J1-C
         out.mkdir(parents=True, exist_ok=True)
         files = sorted({f for g in PARTS_GLOB for f in d.glob(g)})
         for f in files:
@@ -71,7 +72,7 @@ def main(ws: Path):
             f"Built in SOLIDWORKS Student Edition 2025 from the specs in "
             f"[`handoff/solidworks/sw-parts/specs/`](../../../handoff/solidworks/sw-parts/specs/) "
             f"({', '.join(sorted({c['part'] for c in asm.get('components', [])})) or d.name}). "
-            f"The design and its analyses are in [`docs/portfolio/{key}.md`](../../../docs/portfolio/{key}.md); "
+            f"The design and its analyses are in [`docs/portfolio/{page}.md`](../../../docs/portfolio/{page}.md); "
             f"the open CAD to build from is in [`cad/`](../../../cad/).\n\n"
             "| File | What |\n|---|---|\n"
             + "".join(f"| `{f.name}` | {'assembly' if f.suffix == '.SLDASM' else 'part' if f.suffix == '.SLDPRT' else 'STEP exported by SOLIDWORKS' if f.suffix == '.step' else 'screenshot'} |\n" for f in files),

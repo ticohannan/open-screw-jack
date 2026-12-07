@@ -11,3 +11,4 @@ A beam whose underside is not level,**none**,**none**,solid FE,solid FE,solid FE
 Buckling of the whole jack and of tall posts,hand,hand,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand,hand + model,hand + model + solid FE,none
 Pin through telescoping pipes (TS),n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,solid FE,none
 Geometry and mass,CAD check,CAD check,CAD check,CAD check,CAD check,CAD check,**none**,**none**,**none**,none
+Second analysis in SolidWorks Simulation,3 studies,3 studies,2 studies,4 studies,2 studies,1 studies,**none**,**none**,2 studies,none

@@ -749,6 +749,79 @@ footer { color: var(--ink2); font-size: 13px; }
 <ul>
 <li>same plates, pipe and head as C1; the 2 in (50.8 mm) nuts bear on the cap plate just inside the pipe wall</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows<br>solid FE: <code>results/tables/fea_head_plate.csv</code>: 4 rows, finest mesh 0.0625 in (1.6 mm), up to 461,220 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows<br>solid FE: <code>results/tables/fea_cap_collapse_seat.csv</code>: 2 rows, finest mesh 0.085 in (2.2 mm), up to 123,225 nodes, all ran to the end</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row<br>solid FE: <code>results/tables/fea_rocking.csv</code>: 12 rows, finest mesh 0.2 in (5.1 mm), up to 110,885 nodes, 0 of 12 ran to the end of the load step</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td>solid FE: <code>results/tables/fea_slope.csv</code>: 28 rows, finest mesh 0.1 in (2.5 mm), up to 186,776 nodes, all ran to the end</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows<br>solid FE: <code>results/tables/fea_whole_jack_buckling.csv</code>: 1 row, up to 36,385 nodes</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td>CAD check: <code>results/tables/cad_crosscheck.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td>Rebuilt in SolidWorks</td>
+<td>native part from the same definition: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/parts/C1A"><code>solidworks/parts/C1A/</code></a></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td>2 studies (<code>osj_c1a_fused_buckling</code>, <code>osj_c1a_head_plate</code>); results in <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/comparison/README.md"><code>solidworks/comparison/</code></a></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: steel bearing on wood. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>The strength build (S1) where a jack may have to stand alone under a heavy pier.</li>
@@ -1328,6 +1401,79 @@ footer { color: var(--ink2); font-size: 13px; }
 <ul>
 <li>every plate comes off one 3/8 x 4 flat bar; the coupling nut is what lets the screw be turned under load</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE: <code>results/tables/fea_head_plate.csv</code>: 4 rows, finest mesh 0.0625 in (1.6 mm), up to 398,156 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE: <code>results/tables/fea_cap_plate.csv</code>: 1 row, up to 46,495 nodes<br>solid FE: <code>results/tables/fea_cap_plate_contact.csv</code>: 5 rows, finest mesh 0.05 in (1.3 mm), up to 488,073 nodes, all ran to the end<br>solid FE: <code>results/tables/fea_cap_collapse_seat.csv</code>: 3 rows, finest mesh 0.085 in (2.2 mm), up to 119,299 nodes, all ran to the end</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row<br>solid FE: <code>results/tables/fea_rocking.csv</code>: 17 rows, finest mesh 0.15 in (3.8 mm), up to 105,342 nodes, 5 of 17 ran to the end of the load step</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td>solid FE: <code>results/tables/fea_slope.csv</code>: 41 rows, finest mesh 0.1 in (2.5 mm), up to 158,203 nodes, all ran to the end</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE: <code>results/tables/fea_whole_jack_buckling.csv</code>: 1 row, up to 33,730 nodes</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td>CAD check: <code>results/tables/cad_crosscheck.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td>Rebuilt in SolidWorks</td>
+<td>native part from the same definition: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/parts/C1"><code>solidworks/parts/C1/</code></a></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td>4 studies (<code>osj_c1_cap_collapse</code>, <code>osj_c1_cap_plate</code>, <code>osj_c1_fused_buckling</code>, <code>osj_c1_head_plate</code>); results in <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/comparison/README.md"><code>solidworks/comparison/</code></a></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: steel bearing on wood. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>The strength build (S1) where a jack may have to stand alone under a heavy pier.</li>
@@ -1906,6 +2052,79 @@ footer { color: var(--ink2); font-size: 13px; }
 <ul>
 <li>the 2-3/8 in (60.3 mm) nut sits directly over the pipe wall, so the cap plate is not in bending; stop collar = a 1/4 in (6.3 mm) slice of 1-1/2 in (38.1 mm) pipe welded on the bottom of the screw</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows<br>solid FE: <code>results/tables/fea_head_plate.csv</code>: 6 rows, finest mesh 0.075 in (1.9 mm), up to 587,195 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows<br>solid FE: <code>results/tables/fea_cap_collapse_seat.csv</code>: 2 rows, finest mesh 0.085 in (2.2 mm), up to 124,850 nodes, all ran to the end</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row<br>solid FE: <code>results/tables/fea_rocking.csv</code>: 10 rows, finest mesh 0.2 in (5.1 mm), up to 140,401 nodes, 0 of 10 ran to the end of the load step</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td>solid FE: <code>results/tables/fea_slope.csv</code>: 28 rows, finest mesh 0.1 in (2.5 mm), up to 259,518 nodes, 27 of 28 ran to the end of the load step</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 10 rows<br>solid FE: <code>results/tables/fea_whole_jack_buckling.csv</code>: 1 row, up to 44,734 nodes</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td>CAD check: <code>results/tables/cad_crosscheck.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td>Rebuilt in SolidWorks</td>
+<td>native part from the same definition: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/parts/S1"><code>solidworks/parts/S1/</code></a></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td>2 studies (<code>osj_s1_fused_buckling</code>, <code>osj_s1_head_plate</code>); results in <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/comparison/README.md"><code>solidworks/comparison/</code></a></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: steel bearing on wood. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>Lag the base and head where the jack stays in place: it adds tipping resistance on this build.</li>
@@ -2456,6 +2675,79 @@ footer { color: var(--ink2); font-size: 13px; }
 <ul>
 <li>the nut hangs below the base plate, so only the base plate, the wrench nut and the head plate stand above the pad</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE: <code>results/tables/fea_head_plate.csv</code>: 36 rows, finest mesh 0.05 in (1.3 mm), up to 744,185 nodes</td>
+</tr>
+<tr>
+<td>Cap plate under the nut (pier jacks)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#recess">Recessed base plate (low-gap jacks X1 and X2)</a></td>
+<td>hand: <code>results/tables/low_clearance_capacity.csv</code>: 2 rows<br>solid FE: <code>results/tables/fea_recess_base.csv</code>: 1 row, up to 26,038 nodes<br>solid FE: <code>results/tables/fea_recess_base_collapse.csv</code>: 4 rows, finest mesh 0.056 in (1.4 mm), up to 330,667 nodes, 0 of 4 ran to the end of the load step</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td>CAD check: <code>results/tables/cad_crosscheck.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td>Rebuilt in SolidWorks</td>
+<td>native part from the same definition: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/parts/X1"><code>solidworks/parts/X1/</code></a></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td>3 studies (<code>osj_x1_base_collapse</code>, <code>osj_x1_base_plate</code>, <code>osj_x1_head_plate</code>); results in <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/comparison/README.md"><code>solidworks/comparison/</code></a></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>X2 for more turning capacity and twice the lift per turn.</li>
@@ -3004,6 +3296,79 @@ footer { color: var(--ink2); font-size: 13px; }
 <ul>
 <li>same layout as X1 with the S1 screw: twice the lift per turn and half as much again turning capacity</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE: <code>results/tables/fea_head_plate.csv</code>: 35 rows, finest mesh 0.075 in (1.9 mm), up to 461,270 nodes</td>
+</tr>
+<tr>
+<td>Cap plate under the nut (pier jacks)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#recess">Recessed base plate (low-gap jacks X1 and X2)</a></td>
+<td>hand: <code>results/tables/low_clearance_capacity.csv</code>: 2 rows<br>solid FE: <code>results/tables/fea_recess_base.csv</code>: 1 row, up to 73,329 nodes<br>solid FE: <code>results/tables/fea_recess_base_collapse.csv</code>: 3 rows, finest mesh 0.07 in (1.8 mm), up to 504,805 nodes, 0 of 3 ran to the end of the load step</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td>CAD check: <code>results/tables/cad_crosscheck.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td>Rebuilt in SolidWorks</td>
+<td>native part from the same definition: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/parts/X2"><code>solidworks/parts/X2/</code></a></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td>3 studies (<code>osj_x2_base_collapse</code>, <code>osj_x2_base_plate</code>, <code>osj_x2_head_plate</code>); results in <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/comparison/README.md"><code>solidworks/comparison/</code></a></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>None needed for the McIlhenny loads; X1 does the same job for a third of the money.</li>
@@ -3606,6 +3971,79 @@ footer { color: var(--ink2); font-size: 13px; }
 <ul>
 <li>every steel limit sits just above what 6 in (152 mm) of a 2x edge can take (about 5.1 kip (22.7 kN)), so nothing is carried that the joist cannot use</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE: <code>results/tables/fea_head_plate.csv</code>: 5 rows, finest mesh 0.05 in (1.3 mm), up to 810,145 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE: <code>results/tables/fea_whole_jack_buckling.csv</code>: 1 row, up to 24,501 nodes</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td>CAD check: <code>results/tables/cad_crosscheck.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td>Rebuilt in SolidWorks</td>
+<td>native part from the same definition: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/parts/J1"><code>solidworks/parts/J1/</code></a></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td>1 studies (<code>osj_j1_fused_buckling</code>); results in <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/comparison/README.md"><code>solidworks/comparison/</code></a></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>J1-C where C1 jacks are being built anyway: same stock, more margin.</li>
@@ -4195,6 +4633,79 @@ footer { color: var(--ink2); font-size: 13px; }
 <ul>
 <li>C1 with a channel head: same pipe, flat bar, rod and coupling nut, so one stock list builds both</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Rebuilt in SolidWorks</td>
+<td>native part from the same definition: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/parts/J1C"><code>solidworks/parts/J1C/</code></a></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>None needed.</li>
@@ -4666,6 +5177,79 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>No.2 Southern Pine 4x4, pressure treated (wet-service values used)</li>
 <li>1 in-8 coupling nut 2-3/4 in (69.8 mm) long</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/mcilhenny_tall.csv</code>: 3 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Cap plate under the nut (pier jacks)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/mcilhenny_tall.csv</code>: 3 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/mcilhenny_tall.csv</code>: 3 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/mcilhenny_tall.csv</code>: 3 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>hand: <code>results/tables/mcilhenny_tall.csv</code>: 3 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td>hand: <code>results/tables/tall_slope.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/cost_tall.csv</code>: 3 rows<br>model: <code>results/tables/cost_tall.csv</code>: 3 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Rebuilt in SolidWorks</td>
+<td>native part from the same definition: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/parts/TC"><code>solidworks/parts/TC/</code></a></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>A 4x6 braced at mid-height in its weak direction, or TS, for more load.</li>
@@ -5236,6 +5820,79 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>5/8 in (15.9 mm) A307 bolt as the pin</li>
 <li>inner pipe 58 in (1,473 mm) long, cross holes every 3 in (76.2 mm)</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/mcilhenny_tall.csv</code>: 3 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>solid FE: <code>results/tables/fea_head_plate.csv</code>: 4 rows, finest mesh 0.0833 in (2.1 mm), up to 303,540 nodes</td>
+</tr>
+<tr>
+<td>Cap plate under the nut (pier jacks)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/mcilhenny_tall.csv</code>: 3 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/mcilhenny_tall.csv</code>: 3 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/mcilhenny_tall.csv</code>: 3 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>hand: <code>results/tables/mcilhenny_tall.csv</code>: 3 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td>hand: <code>results/tables/tall_slope.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/cost_tall.csv</code>: 3 rows<br>model: <code>results/tables/cost_tall.csv</code>: 3 rows<br>solid FE: <code>results/tables/fea_ts_buckling.csv</code>: 2 rows, finest mesh 0.25 in (6.3 mm), up to 193,633 nodes, all ran to the end</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#pin">Pin through telescoping pipes (TS)</a></td>
+<td>solid FE: <code>results/tables/fea_ts_pin.csv</code>: 4 rows, finest mesh 0.045 in (1.1 mm), up to 292,000 nodes, 0 of 4 ran to the end of the load step</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Rebuilt in SolidWorks</td>
+<td>native part from the same definition: <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/parts/TS"><code>solidworks/parts/TS/</code></a></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td>2 studies (<code>osj_ts_fused_buckling</code>, <code>osj_ts_head_plate</code>); results in <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/comparison/README.md"><code>solidworks/comparison/</code></a></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>Tack or shim the joint once the height is set to take out the slop between the pipes.</li>
@@ -5768,6 +6425,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>12 in (305 mm) pipe</li>
 <li>3/16 fillet, E6011</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE: <code>results/tables/fea_cap_plate.csv</code>: 1 row, up to 33,963 nodes</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>4 x 4 x 1/2 cap and head plates (this is D1-B).</li>
@@ -6305,6 +7031,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>A307 hex bolt, threaded its full length (a tap bolt): a standard 6 in (152 mm) bolt has only about 2-1/4 in (57.1 mm) of thread</li>
 <li>12 in (305 mm) pipe</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE: <code>results/tables/fea_cap_plate.csv</code>: 1 row, up to 44,853 nodes</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE: <code>results/tables/fea_whole_jack_buckling.csv</code>: 1 row, up to 33,601 nodes</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>A stouter screw held in a guide (M1-F) is what raises sideways resistance: here the 1 in (25.4 mm) bolt hinging at the nut and at the head, not the base plate, is the limit above about 2 kip (8.90 kN).</li>
@@ -6823,6 +7618,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>1"-8 UNC</li>
 <li>A307 hex bolt</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>Weld on or insert a 4 x 4 x 1/2 head plate.</li>
@@ -7350,6 +8214,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>A307 hex bolt</li>
 <li>36 in (914 mm) pipe</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE: <code>results/tables/fea_whole_jack_buckling.csv</code>: 1 row, up to 66,681 nodes</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>Base plate at least 8 x 8 x 1/2 with gussets, or stand it inside a crib tower as the Everlast builder did.</li>
@@ -7938,6 +8871,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>24 in (610 mm) outer, 25 in (635 mm) inner, extended 12 in (305 mm)</li>
 <li>1/2 in (12.7 mm) A307 bolt as pin</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#pin">Pin through telescoping pipes (TS)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts; pin through telescoping pipes (ts). Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>Pin through both pipes (D2-B).</li>
@@ -8525,6 +9527,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>24 in (610 mm) outer, 25 in (635 mm) inner, extended 12 in (305 mm)</li>
 <li>1/2 in (12.7 mm) A307 bolt as pin</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#pin">Pin through telescoping pipes (TS)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 17 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts; pin through telescoping pipes (ts). Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>A 5/8 in (15.9 mm) or Grade 8 pin.</li>
@@ -9067,6 +10138,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>12 in (305 mm) pipe, 8 in (203 mm) rod exposed</li>
 <li>welded top nut is the head</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE: <code>results/tables/fea_cap_plate.csv</code>: 1 row, up to 56,835 nodes</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 11 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>A 3/8 to 1/2 in (12.7 mm) cap plate, a wider base and a head plate (D3-B).</li>
@@ -9627,6 +10767,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>plate sizes</li>
 <li>loose 4 x 3/8 plate on the welded top nut</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE: <code>results/tables/fea_cap_plate.csv</code>: 1 row, up to 53,835 nodes</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE: <code>results/tables/fea_whole_jack_buckling.csv</code>: 1 row, up to 47,703 nodes</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>A 1/2 in (12.7 mm) cap plate.</li>
@@ -10149,6 +11358,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>plate sizes</li>
 <li>8 in (203 mm) pipe, 4 in (102 mm) rod exposed</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 9 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 9 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 9 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 9 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 9 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 9 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 9 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>None worth making; build D3-B or M1 instead.</li>
@@ -10389,6 +11667,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>1-1/2 in (38.1 mm) fender washer, 0.075 in (1.9 mm) thick</li>
 <li>2 in (50.8 mm) of bolt exposed</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 5 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 5 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 5 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 5 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 5 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 5 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 5 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>A 3 x 3 x 1/4 steel plate in place of the fender washer raises the bearing limit; the 3/8 in (9.5 mm) rod then governs near 1.2 kip (5.34 kN).</li>
@@ -10869,6 +12216,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>mild-steel screw strength</li>
 <li>Southern Pine No.2 post instead of the maker's DF No.1</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 6 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 6 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 6 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 6 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 6 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 6 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 6 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>Nail or lag the plates to the pad and beam (commercial plates are drilled for this).</li>
@@ -11460,6 +12876,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <ul>
 <li>guide sleeve = 5 in (127 mm) of 1-1/4" Sch 80 pipe (ID 1.278) welded under the cap plate</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>Use the fixed head (M1-F or M1-H) where the jack must resist sway on its own.</li>
@@ -12034,6 +13519,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <li>Free-standing allowable at 2 degrees 5,090 lb (22.6 kN) against 3,040 lb (one pier while lifting): meets it.</li>
 <li>Turning limit 3,274 lb (14.6 kN) against 4,560 lb (leading the lift): short of it; lift with a bottle jack and use this jack to hold.</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE: <code>results/tables/fea_whole_jack_buckling.csv</code>: 1 row, up to 50,511 nodes</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>A 4 x 8 x 3/4 head plate along the beam (M1-H) raises the wood-bearing limit to about 15 kip (66.7 kN).</li>
@@ -12610,6 +14164,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <ul>
 <li>head plate 4 in (102 mm) across the beam, 8 in (203 mm) along it; the beam's 3.5 in (88.9 mm) width limits the bearing width</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>A second nut tack-welded to the first doubles the load the screw may be turned under.</li>
@@ -13139,6 +14762,75 @@ footer { color: var(--ink2); font-size: 13px; }
 <ul>
 <li>hold-only screw: lift with a bottle jack, then run the nut up; keep 3 in (76.2 mm) or less of screw exposed</li>
 </ul>
+<h2>What was checked for this build, and what was not</h2>
+<p>Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md"><code>evidence.md</code></a>. Nothing was load-tested.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>consideration</th>
+<th>what exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#plumb">Strength when plumb: every part in the load path</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#head">Head plate bending under the beam</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#cap">Cap plate under the nut (pier jacks)</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td>Recessed base plate (low-gap jacks X1 and X2)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#wood">Steel bearing on wood</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows<br>solid FE (generic case, not this build): <code>results/tables/fea_wood_bearing.csv</code>: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): <code>results/tables/fea_plate_on_pine.csv</code>: 4 rows, up to 63,604 nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#threads">Threads: holding, and turning under load</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#welds">Welds</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#lean">Lean, racking and tipping when the jack stands free</a></td>
+<td>model: <code>results/tables/allowable_vs_lean.csv</code>: 1 row<br>model: <code>results/tables/decision_table.csv</code>: 1 row</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#slope">A beam whose underside is not level</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#buckling">Buckling of the whole jack and of tall posts</a></td>
+<td>hand: <code>results/tables/limit_states_all.csv</code>: 12 rows</td>
+</tr>
+<tr>
+<td>Pin through telescoping pipes (TS)</td>
+<td>does not apply to this build</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/evidence.md#geometry">Geometry and mass</a></td>
+<td><strong>not analysed</strong></td>
+</tr>
+<tr>
+<td>Second analysis in SolidWorks Simulation</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>Load test</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.</p>
 <h2>Changes that address the weak points</h2>
 <ul>
 <li>None needed for hold-only duty.</li>
@@ -19085,9 +20777,333 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 </tbody>
 </table></div>
 <p>Heights are the sellers' figures. With a 1-1/2 in (38.1 mm) pad they need 7-1/2 to 9 in (229 mm) under the beam (<code>docs/low_clearance.md</code>).</p>
+<h2>Sellers to price against</h2>
+<p>Every seller the pages name, and Houston yards and fastener counters found as alternatives. A status of "listing" means a store or directory page shows the seller and what it stocks; no price was read there. Table <code>results/tables/sellers.csv</code>; sources in <a href="https://github.com/ticohannan/open-screw-jack/blob/main/docs/bibliography.md"><code>bibliography.md</code></a> under each tag.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>reach</th>
+<th>kind</th>
+<th>where</th>
+<th>sells</th>
+<th>tag</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Home Depot</td>
+<td>Houston walk-in</td>
+<td>home center</td>
+<td>many Houston stores</td>
+<td>ground-contact treated Southern Pine 2x4 to 6x6, black pipe nipples and 4 ft (1.22 m) pipe, lags</td>
+<td>HD, HD-PT, HD-PIPE, HD-NIP, HD-NIP1</td>
+<td>prices read</td>
+</tr>
+<tr>
+<td>Lowe's</td>
+<td>Houston walk-in</td>
+<td>home center</td>
+<td>many Houston stores</td>
+<td>treated lumber incl. 4x6, jack posts</td>
+<td>LOWES, TIGER</td>
+<td>prices read</td>
+</tr>
+<tr>
+<td>84 Lumber</td>
+<td>Houston walk-in</td>
+<td>lumber yard</td>
+<td>11203 Galveston Rd, Houston 77034</td>
+<td>treated lumber and timbers; lengths over 16 ft (4.88 m)</td>
+<td>HOU-YARDS</td>
+<td>listing</td>
+</tr>
+<tr>
+<td>Stahlman Lumber Company</td>
+<td>Houston walk-in</td>
+<td>lumber yard</td>
+<td>13913 Greenland Dr, Stafford 77477</td>
+<td>yellow pine, treated and dimensional lumber, hardware</td>
+<td>HOU-YARDS</td>
+<td>listing</td>
+</tr>
+<tr>
+<td>Big Z Lumber Co.</td>
+<td>Houston walk-in</td>
+<td>lumber yard</td>
+<td>7225 Cullen Blvd, Houston 77021</td>
+<td>lumber and hardware</td>
+<td>HOU-YARDS</td>
+<td>listing</td>
+</tr>
+<tr>
+<td>Decks &amp; Docks Lumber (Houston)</td>
+<td>Houston walk-in</td>
+<td>lumber yard</td>
+<td>Houston yard (formerly Bayou City Lumber)</td>
+<td>pressure-treated lumber and timbers, marine hardware</td>
+<td>HOU-YARDS</td>
+<td>listing</td>
+</tr>
+<tr>
+<td>Steel Supply, L.P.</td>
+<td>Houston walk-in</td>
+<td>steel service center</td>
+<td>14130 West Rd and 10600 Telephone Rd, Houston</td>
+<td>A36 flat bar, round bar, black Sch 40 and Sch 80 pipe, cut to length</td>
+<td>SSLP, SSLP-RND</td>
+<td>prices read</td>
+</tr>
+<tr>
+<td>Texas Iron &amp; Metal</td>
+<td>Houston walk-in</td>
+<td>surplus steel yard</td>
+<td>865 Lockwood Dr, Houston</td>
+<td>less-than-prime plate, bar and pipe by the pound</td>
+<td>TIM</td>
+<td>prices read</td>
+</tr>
+<tr>
+<td>Bayou City Bolt &amp; Supply</td>
+<td>Houston walk-in</td>
+<td>fastener counter</td>
+<td>6331 Cullen Blvd, Houston 77021</td>
+<td>bolts, nuts, threaded rod, anchors; small quantities</td>
+<td>HOU-YARDS</td>
+<td>listing</td>
+</tr>
+<tr>
+<td>Coastal Fastener Co.</td>
+<td>Houston walk-in</td>
+<td>fastener counter</td>
+<td>2415 W 11th St, Houston 77008</td>
+<td>bolts, nuts, washers; sells to walk-ins</td>
+<td>HOU-YARDS</td>
+<td>listing</td>
+</tr>
+<tr>
+<td>Fastenal</td>
+<td>Houston walk-in</td>
+<td>fastener counter</td>
+<td>3600 Harrisburg Blvd, Houston</td>
+<td>Acme and UNC rod, nuts, bolts (call for stock)</td>
+<td></td>
+<td>named; no price or stock read</td>
+</tr>
+<tr>
+<td>Walmart</td>
+<td>Houston walk-in</td>
+<td>general store</td>
+<td>many Houston stores</td>
+<td>lag screws, grease and oil, bottle jacks, jack posts</td>
+<td>WALMART, HILLMAN, WM-LUBE, WM-BJ</td>
+<td>prices read</td>
+</tr>
+<tr>
+<td>Zoro</td>
+<td>online</td>
+<td>industrial supply</td>
+<td>ships</td>
+<td>coupling nuts, Acme nuts and rod, lags, electrodes, pipe nipples, bottle jacks</td>
+<td>ZORO, ZORO-CN, ZORO-ROD, ZORO-NIP, ZORO-BJ</td>
+<td>prices read</td>
+</tr>
+<tr>
+<td>Bolt Depot</td>
+<td>online</td>
+<td>fastener store</td>
+<td>ships</td>
+<td>plain-finish 1"-8 threaded rod</td>
+<td>BOLTDEPOT</td>
+<td>prices read</td>
+</tr>
+<tr>
+<td>US Cargo Control</td>
+<td>online</td>
+<td>fastener store</td>
+<td>ships</td>
+<td>plain A563 coupling nuts, plain Grade 2 hex nuts, A307 rod</td>
+<td>USCC</td>
+<td>prices read</td>
+</tr>
+<tr>
+<td>Roton Products</td>
+<td>mail order</td>
+<td>lead screws</td>
+<td>ships</td>
+<td>Acme rod by the foot, Acme nuts</td>
+<td>ROTON, ROTON-150</td>
+<td>prices read</td>
+</tr>
+<tr>
+<td>McMaster-Carr</td>
+<td>online</td>
+<td>industrial supply</td>
+<td>ships</td>
+<td>bell-base screw jacks (comparison)</td>
+<td>MCM</td>
+<td>listing</td>
+</tr>
+<tr>
+<td>L.N. Curtis</td>
+<td>online</td>
+<td>fire and rescue supply</td>
+<td>ships</td>
+<td>Ellis screw jacks (comparison)</td>
+<td>LNCURTIS</td>
+<td>prices read</td>
+</tr>
+<tr>
+<td>GoVets</td>
+<td>online</td>
+<td>industrial supply</td>
+<td>ships</td>
+<td>Grade 5 1-1/4-5 Acme heavy hex nuts</td>
+<td>ACME-NUT-ALT</td>
+<td>prices read</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Prices seen on store pages</h2>
+<p>Dated web prices, for anyone pricing the same items elsewhere; a store's shelf price may differ. Table <code>results/tables/price_checks.csv</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>item</th>
+<th>seller</th>
+<th>price</th>
+<th>unit</th>
+<th>date_read</th>
+<th>tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4x4 x 8 ft #2 ground-contact treated SYP</td>
+<td>The Home Depot</td>
+<td>10.68</td>
+<td>each</td>
+<td>2026-12-03</td>
+<td>HD-PT2</td>
+</tr>
+<tr>
+<td>6x6 x 8 ft #2 ground-contact treated SP</td>
+<td>The Home Depot</td>
+<td>29.18</td>
+<td>each</td>
+<td>2026-12-03</td>
+<td>HD-PT2</td>
+</tr>
+<tr>
+<td>6x6 x 10 ft #2 ground-contact treated SP</td>
+<td>The Home Depot</td>
+<td>40.88</td>
+<td>each</td>
+<td>2026-12-03</td>
+<td>HD-PT2</td>
+</tr>
+<tr>
+<td>2x4 x 8 ft #2 Prime ground-contact treated SYP (WeatherShield)</td>
+<td>The Home Depot</td>
+<td>5.58</td>
+<td>each</td>
+<td>2026-12-03</td>
+<td>HD-PT2</td>
+</tr>
+<tr>
+<td>2x6 x 8 ft #2 Prime ground-contact treated SP (WeatherShield)</td>
+<td>The Home Depot</td>
+<td>7.28</td>
+<td>each</td>
+<td>2026-12-03</td>
+<td>HD-PT2</td>
+</tr>
+<tr>
+<td>1-1/4 in x 48 in black steel pipe (1148PBL)</td>
+<td>The Home Depot</td>
+<td>30.10</td>
+<td>each</td>
+<td>2026-11-25</td>
+<td>HD-PIPE</td>
+</tr>
+<tr>
+<td>1 in x 6 in black steel nipple (PDB N1X6)</td>
+<td>The Home Depot</td>
+<td>3.99</td>
+<td>each</td>
+<td>2026-12-02</td>
+<td>HD-NIP1</td>
+</tr>
+<tr>
+<td>1/2 x 6 A36 flat bar, 10 ft</td>
+<td>Steel Supply, L.P.</td>
+<td>149.84</td>
+<td>each</td>
+<td>2026-11-24</td>
+<td>SSLP</td>
+</tr>
+<tr>
+<td>1"-8 x 3 ft threaded rod, plain</td>
+<td>Bolt Depot</td>
+<td>37.91</td>
+<td>each</td>
+<td>2026-11-25</td>
+<td>BOLTDEPOT</td>
+</tr>
+<tr>
+<td>1"-8 coupling nut, Grade A plain</td>
+<td>Zoro</td>
+<td>11.39</td>
+<td>each</td>
+<td>2026-11-25</td>
+<td>ZORO-CN</td>
+</tr>
+<tr>
+<td>1"-8 A563 coupling nut, plain</td>
+<td>US Cargo Control</td>
+<td>9.49</td>
+<td>each</td>
+<td>2026-11-25</td>
+<td>USCC</td>
+</tr>
+<tr>
+<td>1-1/4-5 Acme heavy hex nut, plain</td>
+<td>Zoro</td>
+<td>3.19</td>
+<td>each (sold in 12s)</td>
+<td>2026-11-24</td>
+<td>ZORO</td>
+</tr>
+<tr>
+<td>1-1/4-5 Acme rod</td>
+<td>Roton Products</td>
+<td>18.83</td>
+<td>per foot</td>
+<td>2026-11-24</td>
+<td>ROTON</td>
+</tr>
+<tr>
+<td>3/8 x 4 hex lag, zinc (Hillman)</td>
+<td>Walmart</td>
+<td>54.74</td>
+<td>50-pack</td>
+<td>2026-11-24</td>
+<td>HILLMAN</td>
+</tr>
+<tr>
+<td>Moly-lithium EP grease, 14 oz</td>
+<td>Walmart</td>
+<td>5.32</td>
+<td>each</td>
+<td>2026-11-25</td>
+<td>WM-LUBE</td>
+</tr>
+</tbody>
+</table></div>
 <h2>Not looked up</h2>
 <ul>
-<li>Walk-in prices at Houston fastener suppliers.</li>
+<li>Walk-in prices at Houston fastener suppliers, and prices at the lumber yards marked listing.</li>
 <li>1/4 x 2 and 3/4 x 4 flat bar, and 1-1/4 in Schedule 40 pipe, at Steel Supply: priced by weight.</li>
 <li>The steel grade of Roton's Acme screws and nuts.</li>
 </ul></article></section></div>
@@ -19102,7 +21118,7 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 <li><strong>Watch the bow.</strong> At its allowable load a 10 ft (3.05 m) 4x6 already bows 0.77 in (19.6 mm) at mid-height and a 12 ft (3.66 m) one 0.93 in (23.6 mm); the bow grows without limit as the load approaches the elastic buckling load (12,980 lb (57.7 kN) at 12 ft (3.66 m), short-term). A bow that keeps growing as you lift is the warning: stop and add a brace or a second post.</li>
 <li><strong>Timber creeps.</strong> Left under load, a post's bow keeps growing; treat a tall timber shore as a short-term lift and replace it with framing or a steel column.</li>
 </ul>
-<h2>1. Both ends held sideways: allowable load, lb</h2>
+<h2>1. Both ends held sideways: allowable load, lb (kN)</h2>
 <p>Assumptions: pin ends; an initial bow of length/500 for pipe (allowing for one joint) and length/240 for lumber; the load one-sixth of the depth off centre at the ends (a head plate bearing on one edge); the soft screw at one end included in the buckling length; AISC 360 H1 for pipe (A53-B, 35 ksi (241 MPa)), NDS 15.4 for posts, normal load duration, dry. Capped at 14,809 lb (65.9 kN), the allowable of the 1-1/4 in (31.8 mm) screw itself.</p>
 <div class="scroll"><table>
 <thead>
@@ -19118,67 +21134,67 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 <tbody>
 <tr>
 <td>2 in Sch 40 pipe</td>
-<td>7,910</td>
-<td>5,850</td>
-<td>4,220</td>
-<td>3,140</td>
-<td>2,430</td>
+<td>7,910 lb (35.2 kN)</td>
+<td>5,850 lb (26 kN)</td>
+<td>4,220 lb (18.8 kN)</td>
+<td>3,140 lb (14 kN)</td>
+<td>2,430 lb (10.8 kN)</td>
 </tr>
 <tr>
 <td>2-1/2 in Sch 40 pipe</td>
-<td>13,960</td>
-<td>11,300</td>
-<td>8,770</td>
-<td>6,690</td>
-<td>5,230</td>
+<td>13,960 lb (62.1 kN)</td>
+<td>11,300 lb (50.3 kN)</td>
+<td>8,770 lb (39 kN)</td>
+<td>6,690 lb (29.8 kN)</td>
+<td>5,230 lb (23.3 kN)</td>
 </tr>
 <tr>
 <td>3 in Sch 40 pipe</td>
-<td>14,810</td>
-<td>14,810</td>
-<td>14,410</td>
-<td>11,780</td>
-<td>9,460</td>
+<td>14,810 lb (65.9 kN)</td>
+<td>14,810 lb (65.9 kN)</td>
+<td>14,410 lb (64.1 kN)</td>
+<td>11,780 lb (52.4 kN)</td>
+<td>9,460 lb (42.1 kN)</td>
 </tr>
 <tr>
 <td>3-1/2 in Sch 40 pipe</td>
-<td>14,810</td>
-<td>14,810</td>
-<td>14,810</td>
-<td>14,810</td>
-<td>13,840</td>
+<td>14,810 lb (65.9 kN)</td>
+<td>14,810 lb (65.9 kN)</td>
+<td>14,810 lb (65.9 kN)</td>
+<td>14,810 lb (65.9 kN)</td>
+<td>13,840 lb (61.6 kN)</td>
 </tr>
 <tr>
 <td>4 in Sch 40 pipe</td>
-<td>14,810</td>
-<td>14,810</td>
-<td>14,810</td>
-<td>14,810</td>
-<td>14,810</td>
+<td>14,810 lb (65.9 kN)</td>
+<td>14,810 lb (65.9 kN)</td>
+<td>14,810 lb (65.9 kN)</td>
+<td>14,810 lb (65.9 kN)</td>
+<td>14,810 lb (65.9 kN)</td>
 </tr>
 <tr>
 <td>4x4 SP No.2 post</td>
-<td>4,190</td>
-<td>3,010</td>
-<td>2,220</td>
-<td>1,700</td>
-<td>1,330</td>
+<td>4,190 lb (18.6 kN)</td>
+<td>3,010 lb (13.4 kN)</td>
+<td>2,220 lb (9.88 kN)</td>
+<td>1,700 lb (7.56 kN)</td>
+<td>1,330 lb (5.92 kN)</td>
 </tr>
 <tr>
 <td>4x6 SP No.2 post</td>
-<td>6,160</td>
-<td>4,510</td>
-<td>3,360</td>
-<td>2,580</td>
-<td>2,040</td>
+<td>6,160 lb (27.4 kN)</td>
+<td>4,510 lb (20.1 kN)</td>
+<td>3,360 lb (14.9 kN)</td>
+<td>2,580 lb (11.5 kN)</td>
+<td>2,040 lb (9.07 kN)</td>
 </tr>
 <tr>
 <td>6x6 SP No.2 post</td>
-<td>8,640</td>
-<td>7,950</td>
-<td>7,000</td>
-<td>5,990</td>
-<td>5,060</td>
+<td>8,640 lb (38.4 kN)</td>
+<td>7,950 lb (35.4 kN)</td>
+<td>7,000 lb (31.1 kN)</td>
+<td>5,990 lb (26.6 kN)</td>
+<td>5,060 lb (22.5 kN)</td>
 </tr>
 </tbody>
 </table></div>
@@ -19190,10 +21206,10 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 <th>column</th>
 <th>height, ft (m)</th>
 <th>slenderness KL/r</th>
-<th>elastic buckling</th>
-<th>straight and centred</th>
-<th>with bow</th>
-<th>with bow and eccentricity</th>
+<th>elastic buckling, lb (kN)</th>
+<th>straight and centred, lb (kN)</th>
+<th>with bow, lb (kN)</th>
+<th>with bow and eccentricity, lb (kN)</th>
 </tr>
 </thead>
 <tbody>
@@ -19201,145 +21217,145 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 <td>2 in Sch 40 pipe</td>
 <td>8 (2.44)</td>
 <td>123</td>
-<td>19,120</td>
-<td>9,900</td>
-<td>7,510</td>
-<td>5,850</td>
+<td>19,120 (85.1)</td>
+<td>9,900 (44.0)</td>
+<td>7,510 (33.4)</td>
+<td>5,850 (26.0)</td>
 </tr>
 <tr>
 <td>2 in Sch 40 pipe</td>
 <td>12 (3.66)</td>
 <td>183</td>
-<td>8,620</td>
-<td>4,550</td>
-<td>3,650</td>
-<td>3,140</td>
+<td>8,620 (38.3)</td>
+<td>4,550 (20.2)</td>
+<td>3,650 (16.2)</td>
+<td>3,140 (14.0)</td>
 </tr>
 <tr>
 <td>2-1/2 in Sch 40 pipe</td>
 <td>8 (2.44)</td>
 <td>104</td>
-<td>42,220</td>
-<td>19,840</td>
-<td>15,140</td>
-<td>11,300</td>
+<td>42,220 (188)</td>
+<td>19,840 (88.3)</td>
+<td>15,140 (67.3)</td>
+<td>11,300 (50.3)</td>
 </tr>
 <tr>
 <td>2-1/2 in Sch 40 pipe</td>
 <td>12 (3.66)</td>
 <td>152</td>
-<td>19,640</td>
-<td>10,470</td>
-<td>8,110</td>
-<td>6,690</td>
+<td>19,640 (87.4)</td>
+<td>10,470 (46.6)</td>
+<td>8,110 (36.1)</td>
+<td>6,690 (29.8)</td>
 </tr>
 <tr>
 <td>3 in Sch 40 pipe</td>
 <td>8 (2.44)</td>
 <td>90</td>
-<td>73,480</td>
-<td>30,890</td>
-<td>23,610</td>
-<td>17,060</td>
+<td>73,480 (327)</td>
+<td>30,890 (137)</td>
+<td>23,610 (105)</td>
+<td>17,060 (75.9)</td>
 </tr>
 <tr>
 <td>3 in Sch 40 pipe</td>
 <td>12 (3.66)</td>
 <td>125</td>
-<td>37,860</td>
-<td>20,060</td>
-<td>15,020</td>
-<td>11,780</td>
+<td>37,860 (168)</td>
+<td>20,060 (89.2)</td>
+<td>15,020 (66.8)</td>
+<td>11,780 (52.4)</td>
 </tr>
 <tr>
 <td>3-1/2 in Sch 40 pipe</td>
 <td>8 (2.44)</td>
 <td>88</td>
-<td>92,850</td>
-<td>40,360</td>
-<td>29,590</td>
-<td>21,160</td>
+<td>92,850 (413)</td>
+<td>40,360 (180)</td>
+<td>29,590 (132)</td>
+<td>21,160 (94.1)</td>
 </tr>
 <tr>
 <td>3-1/2 in Sch 40 pipe</td>
 <td>12 (3.66)</td>
 <td>111</td>
-<td>57,730</td>
-<td>29,090</td>
-<td>21,690</td>
-<td>16,490</td>
+<td>57,730 (257)</td>
+<td>29,090 (129)</td>
+<td>21,690 (96.5)</td>
+<td>16,490 (73.4)</td>
 </tr>
 <tr>
 <td>4 in Sch 40 pipe</td>
 <td>8 (2.44)</td>
 <td>91</td>
-<td>102,670</td>
-<td>50,570</td>
-<td>34,550</td>
-<td>24,620</td>
+<td>102,670 (457)</td>
+<td>50,570 (225)</td>
+<td>34,550 (154)</td>
+<td>24,620 (110)</td>
 </tr>
 <tr>
 <td>4 in Sch 40 pipe</td>
 <td>12 (3.66)</td>
 <td>103</td>
-<td>79,420</td>
-<td>39,110</td>
-<td>28,610</td>
-<td>21,320</td>
+<td>79,420 (353)</td>
+<td>39,110 (174)</td>
+<td>28,610 (127)</td>
+<td>21,320 (94.8)</td>
 </tr>
 <tr>
 <td>4x4 SP No.2 post</td>
 <td>8 (2.44)</td>
 <td>96</td>
-<td>18,400</td>
-<td>6,170</td>
-<td>3,980</td>
-<td>3,010</td>
+<td>18,400 (81.8)</td>
+<td>6,170 (27.4)</td>
+<td>3,980 (17.7)</td>
+<td>3,010 (13.4)</td>
 </tr>
 <tr>
 <td>4x4 SP No.2 post</td>
 <td>12 (3.66)</td>
 <td>143</td>
-<td>8,290</td>
-<td>2,920</td>
-<td>2,000</td>
-<td>1,700</td>
+<td>8,290 (36.9)</td>
+<td>2,920 (13.0)</td>
+<td>2,000 (8.90)</td>
+<td>1,700 (7.56)</td>
 </tr>
 <tr>
 <td>4x6 SP No.2 post</td>
 <td>8 (2.44)</td>
 <td>97</td>
-<td>28,490</td>
-<td>9,650</td>
-<td>6,040</td>
-<td>4,510</td>
+<td>28,490 (127)</td>
+<td>9,650 (42.9)</td>
+<td>6,040 (26.9)</td>
+<td>4,510 (20.1)</td>
 </tr>
 <tr>
 <td>4x6 SP No.2 post</td>
 <td>12 (3.66)</td>
 <td>143</td>
-<td>12,980</td>
-<td>4,580</td>
-<td>3,070</td>
-<td>2,580</td>
+<td>12,980 (57.7)</td>
+<td>4,580 (20.4)</td>
+<td>3,070 (13.7)</td>
+<td>2,580 (11.5)</td>
 </tr>
 <tr>
 <td>6x6 SP No.2 post</td>
 <td>8 (2.44)</td>
 <td>68</td>
-<td>78,500</td>
-<td>14,070</td>
-<td>11,040</td>
-<td>7,950</td>
+<td>78,500 (349)</td>
+<td>14,070 (62.6)</td>
+<td>11,040 (49.1)</td>
+<td>7,950 (35.4)</td>
 </tr>
 <tr>
 <td>6x6 SP No.2 post</td>
 <td>12 (3.66)</td>
 <td>93</td>
-<td>41,770</td>
-<td>11,000</td>
-<td>7,890</td>
-<td>5,990</td>
+<td>41,770 (186)</td>
+<td>11,000 (48.9)</td>
+<td>7,890 (35.1)</td>
+<td>5,990 (26.6)</td>
 </tr>
 </tbody>
 </table></div>
@@ -19358,32 +21374,32 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 <tbody>
 <tr>
 <td>4x4 SP No.2 post</td>
-<td>3,920</td>
-<td>2,810</td>
-<td>2,060</td>
-<td>1,570</td>
-<td>1,230</td>
+<td>3,920 lb (17.4 kN)</td>
+<td>2,810 lb (12.5 kN)</td>
+<td>2,060 lb (9.16 kN)</td>
+<td>1,570 lb (6.98 kN)</td>
+<td>1,230 lb (5.47 kN)</td>
 </tr>
 <tr>
 <td>4x6 SP No.2 post</td>
-<td>5,770</td>
-<td>4,210</td>
-<td>3,130</td>
-<td>2,390</td>
-<td>1,880</td>
+<td>5,770 lb (25.7 kN)</td>
+<td>4,210 lb (18.7 kN)</td>
+<td>3,130 lb (13.9 kN)</td>
+<td>2,390 lb (10.6 kN)</td>
+<td>1,880 lb (8.36 kN)</td>
 </tr>
 <tr>
 <td>6x6 SP No.2 post</td>
-<td>8,430</td>
-<td>7,710</td>
-<td>6,730</td>
-<td>5,700</td>
-<td>4,780</td>
+<td>8,430 lb (37.5 kN)</td>
+<td>7,710 lb (34.3 kN)</td>
+<td>6,730 lb (29.9 kN)</td>
+<td>5,700 lb (25.4 kN)</td>
+<td>4,780 lb (21.3 kN)</td>
 </tr>
 </tbody>
 </table></div>
 <p>The post or pipe is not the only limit. A post end bearing on a pine beam is limited by side-grain crushing to about 7.7 kip (34.3 kN) for a 4x4 and 11.6 kip (51.6 kN) for a 4x6 on a 3.5 in (88.9 mm) wide member; use a steel plate or a hardwood cap to spread it. NDS does not allow a column more slender than length/depth = 50, which is 14 ft (4.27 m) 7 in (178 mm) for a 3.5 in (88.9 mm) post.</p>
-<h2>2. Sideways bow at mid-height, in</h2>
+<h2>2. Sideways bow at mid-height, in (mm)</h2>
 <p>Offset of the middle of the column from a straight line between its ends, including the initial bow, with the load one-sixth of the depth off centre. Short-term stiffness.</p>
 <p>Under 2 kip (8.90 kN):</p>
 <div class="scroll"><table>
@@ -19400,67 +21416,67 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 <tbody>
 <tr>
 <td>2 in Sch 40 pipe</td>
-<td>0.18</td>
-<td>0.27</td>
-<td>0.38</td>
-<td>0.52</td>
-<td>0.72</td>
+<td>0.18 in (4.6 mm)</td>
+<td>0.27 in (6.9 mm)</td>
+<td>0.38 in (9.7 mm)</td>
+<td>0.52 in (13 mm)</td>
+<td>0.72 in (18 mm)</td>
 </tr>
 <tr>
 <td>2-1/2 in Sch 40 pipe</td>
-<td>0.17</td>
-<td>0.23</td>
-<td>0.3</td>
-<td>0.39</td>
-<td>0.48</td>
+<td>0.17 in (4.3 mm)</td>
+<td>0.23 in (5.8 mm)</td>
+<td>0.3 in (7.6 mm)</td>
+<td>0.39 in (9.9 mm)</td>
+<td>0.48 in (12 mm)</td>
 </tr>
 <tr>
 <td>3 in Sch 40 pipe</td>
-<td>0.16</td>
-<td>0.22</td>
-<td>0.28</td>
-<td>0.34</td>
-<td>0.42</td>
+<td>0.16 in (4.1 mm)</td>
+<td>0.22 in (5.6 mm)</td>
+<td>0.28 in (7.1 mm)</td>
+<td>0.34 in (8.6 mm)</td>
+<td>0.42 in (11 mm)</td>
 </tr>
 <tr>
 <td>3-1/2 in Sch 40 pipe</td>
-<td>0.16</td>
-<td>0.21</td>
-<td>0.27</td>
-<td>0.33</td>
-<td>0.39</td>
+<td>0.16 in (4.1 mm)</td>
+<td>0.21 in (5.3 mm)</td>
+<td>0.27 in (6.9 mm)</td>
+<td>0.33 in (8.4 mm)</td>
+<td>0.39 in (9.9 mm)</td>
 </tr>
 <tr>
 <td>4 in Sch 40 pipe</td>
-<td>0.16</td>
-<td>0.21</td>
-<td>0.27</td>
-<td>0.32</td>
-<td>0.38</td>
+<td>0.16 in (4.1 mm)</td>
+<td>0.21 in (5.3 mm)</td>
+<td>0.27 in (6.9 mm)</td>
+<td>0.32 in (8.1 mm)</td>
+<td>0.38 in (9.7 mm)</td>
 </tr>
 <tr>
 <td>4x4 SP No.2 post</td>
-<td>0.37</td>
-<td>0.54</td>
-<td>0.75</td>
-<td>1.02</td>
-<td>1.4</td>
+<td>0.37 in (9.4 mm)</td>
+<td>0.54 in (14 mm)</td>
+<td>0.75 in (19 mm)</td>
+<td>1.02 in (26 mm)</td>
+<td>1.4 in (36 mm)</td>
 </tr>
 <tr>
 <td>4x6 SP No.2 post</td>
-<td>0.34</td>
-<td>0.48</td>
-<td>0.65</td>
-<td>0.84</td>
-<td>1.08</td>
+<td>0.34 in (8.6 mm)</td>
+<td>0.48 in (12 mm)</td>
+<td>0.65 in (17 mm)</td>
+<td>0.84 in (21 mm)</td>
+<td>1.08 in (27 mm)</td>
 </tr>
 <tr>
 <td>6x6 SP No.2 post</td>
-<td>0.33</td>
-<td>0.44</td>
-<td>0.56</td>
-<td>0.69</td>
-<td>0.83</td>
+<td>0.33 in (8.4 mm)</td>
+<td>0.44 in (11 mm)</td>
+<td>0.56 in (14 mm)</td>
+<td>0.69 in (18 mm)</td>
+<td>0.83 in (21 mm)</td>
 </tr>
 </tbody>
 </table></div>
@@ -19479,67 +21495,67 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 <tbody>
 <tr>
 <td>2 in Sch 40 pipe</td>
-<td>0.23</td>
-<td>0.37</td>
-<td>0.59</td>
-<td>0.97</td>
-<td>1.76</td>
+<td>0.23 in (5.8 mm)</td>
+<td>0.37 in (9.4 mm)</td>
+<td>0.59 in (15 mm)</td>
+<td>0.97 in (25 mm)</td>
+<td>1.76 in (45 mm)</td>
 </tr>
 <tr>
 <td>2-1/2 in Sch 40 pipe</td>
-<td>0.19</td>
-<td>0.27</td>
-<td>0.38</td>
-<td>0.51</td>
-<td>0.69</td>
+<td>0.19 in (4.8 mm)</td>
+<td>0.27 in (6.9 mm)</td>
+<td>0.38 in (9.7 mm)</td>
+<td>0.51 in (13 mm)</td>
+<td>0.69 in (18 mm)</td>
 </tr>
 <tr>
 <td>3 in Sch 40 pipe</td>
-<td>0.18</td>
-<td>0.24</td>
-<td>0.32</td>
-<td>0.41</td>
-<td>0.51</td>
+<td>0.18 in (4.6 mm)</td>
+<td>0.24 in (6.1 mm)</td>
+<td>0.32 in (8.1 mm)</td>
+<td>0.41 in (10 mm)</td>
+<td>0.51 in (13 mm)</td>
 </tr>
 <tr>
 <td>3-1/2 in Sch 40 pipe</td>
-<td>0.18</td>
-<td>0.24</td>
-<td>0.3</td>
-<td>0.37</td>
-<td>0.45</td>
+<td>0.18 in (4.6 mm)</td>
+<td>0.24 in (6.1 mm)</td>
+<td>0.3 in (7.6 mm)</td>
+<td>0.37 in (9.4 mm)</td>
+<td>0.45 in (11 mm)</td>
 </tr>
 <tr>
 <td>4 in Sch 40 pipe</td>
-<td>0.18</td>
-<td>0.24</td>
-<td>0.29</td>
-<td>0.35</td>
-<td>0.42</td>
+<td>0.18 in (4.6 mm)</td>
+<td>0.24 in (6.1 mm)</td>
+<td>0.29 in (7.4 mm)</td>
+<td>0.35 in (8.9 mm)</td>
+<td>0.42 in (11 mm)</td>
 </tr>
 <tr>
 <td>4x4 SP No.2 post</td>
-<td>0.45</td>
-<td>0.71</td>
-<td>1.12</td>
-<td>1.84</td>
-<td>3.43</td>
+<td>0.45 in (11 mm)</td>
+<td>0.71 in (18 mm)</td>
+<td>1.12 in (28 mm)</td>
+<td>1.84 in (47 mm)</td>
+<td>3.43 in (87 mm)</td>
 </tr>
 <tr>
 <td>4x6 SP No.2 post</td>
-<td>0.39</td>
-<td>0.58</td>
-<td>0.84</td>
-<td>1.19</td>
-<td>1.73</td>
+<td>0.39 in (9.9 mm)</td>
+<td>0.58 in (15 mm)</td>
+<td>0.84 in (21 mm)</td>
+<td>1.19 in (30 mm)</td>
+<td>1.73 in (44 mm)</td>
 </tr>
 <tr>
 <td>6x6 SP No.2 post</td>
-<td>0.36</td>
-<td>0.48</td>
-<td>0.62</td>
-<td>0.78</td>
-<td>0.97</td>
+<td>0.36 in (9.1 mm)</td>
+<td>0.48 in (12 mm)</td>
+<td>0.62 in (16 mm)</td>
+<td>0.78 in (20 mm)</td>
+<td>0.97 in (25 mm)</td>
 </tr>
 </tbody>
 </table></div>
@@ -19558,72 +21574,72 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 <tbody>
 <tr>
 <td>2 in Sch 40 pipe</td>
-<td>0.35</td>
-<td>0.49</td>
-<td>0.62</td>
-<td>0.74</td>
-<td>0.85</td>
+<td>0.35 in (8.9 mm)</td>
+<td>0.49 in (12 mm)</td>
+<td>0.62 in (16 mm)</td>
+<td>0.74 in (19 mm)</td>
+<td>0.85 in (22 mm)</td>
 </tr>
 <tr>
 <td>2-1/2 in Sch 40 pipe</td>
-<td>0.34</td>
-<td>0.48</td>
-<td>0.62</td>
-<td>0.75</td>
-<td>0.86</td>
+<td>0.34 in (8.6 mm)</td>
+<td>0.48 in (12 mm)</td>
+<td>0.62 in (16 mm)</td>
+<td>0.75 in (19 mm)</td>
+<td>0.86 in (22 mm)</td>
 </tr>
 <tr>
 <td>3 in Sch 40 pipe</td>
-<td>0.31</td>
-<td>0.42</td>
-<td>0.6</td>
-<td>0.75</td>
-<td>0.87</td>
+<td>0.31 in (7.9 mm)</td>
+<td>0.42 in (11 mm)</td>
+<td>0.6 in (15 mm)</td>
+<td>0.75 in (19 mm)</td>
+<td>0.87 in (22 mm)</td>
 </tr>
 <tr>
 <td>3-1/2 in Sch 40 pipe</td>
-<td>0.3</td>
-<td>0.39</td>
-<td>0.5</td>
-<td>0.67</td>
-<td>0.87</td>
+<td>0.3 in (7.6 mm)</td>
+<td>0.39 in (9.9 mm)</td>
+<td>0.5 in (13 mm)</td>
+<td>0.67 in (17 mm)</td>
+<td>0.87 in (22 mm)</td>
 </tr>
 <tr>
 <td>4 in Sch 40 pipe</td>
-<td>0.31</td>
-<td>0.38</td>
-<td>0.46</td>
-<td>0.57</td>
-<td>0.72</td>
+<td>0.31 in (7.9 mm)</td>
+<td>0.38 in (9.7 mm)</td>
+<td>0.46 in (12 mm)</td>
+<td>0.57 in (14 mm)</td>
+<td>0.72 in (18 mm)</td>
 </tr>
 <tr>
 <td>4x4 SP No.2 post</td>
-<td>0.46</td>
-<td>0.62</td>
-<td>0.78</td>
-<td>0.94</td>
-<td>1.1</td>
+<td>0.46 in (12 mm)</td>
+<td>0.62 in (16 mm)</td>
+<td>0.78 in (20 mm)</td>
+<td>0.94 in (24 mm)</td>
+<td>1.1 in (28 mm)</td>
 </tr>
 <tr>
 <td>4x6 SP No.2 post</td>
-<td>0.45</td>
-<td>0.61</td>
-<td>0.77</td>
-<td>0.93</td>
-<td>1.09</td>
+<td>0.45 in (11 mm)</td>
+<td>0.61 in (15 mm)</td>
+<td>0.77 in (20 mm)</td>
+<td>0.93 in (24 mm)</td>
+<td>1.09 in (28 mm)</td>
 </tr>
 <tr>
 <td>6x6 SP No.2 post</td>
-<td>0.44</td>
-<td>0.57</td>
-<td>0.73</td>
-<td>0.89</td>
-<td>1.06</td>
+<td>0.44 in (11 mm)</td>
+<td>0.57 in (14 mm)</td>
+<td>0.73 in (19 mm)</td>
+<td>0.89 in (23 mm)</td>
+<td>1.06 in (27 mm)</td>
 </tr>
 </tbody>
 </table></div>
 <div class="scroll pan"><img alt="sideways deflection" src="img/f_T_sideways_deflection.png" width="1490" height="691" loading="lazy class="wide" /></div>
-<p>Axial shortening of the column and screw under 4 kip (17.8 kN) (the lift you lose to squeeze, not counting crushing at the wood faces), in:</p>
+<p>Axial shortening of the column and screw under 4 kip (17.8 kN) (the lift you lose to squeeze, not counting crushing at the wood faces), in (mm):</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -19638,67 +21654,67 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 <tbody>
 <tr>
 <td>2 in Sch 40 pipe</td>
-<td>0.01</td>
-<td>0.013</td>
-<td>0.017</td>
-<td>0.02</td>
-<td>0.023</td>
+<td>0.01 in (0.25 mm)</td>
+<td>0.013 in (0.33 mm)</td>
+<td>0.017 in (0.43 mm)</td>
+<td>0.02 in (0.51 mm)</td>
+<td>0.023 in (0.58 mm)</td>
 </tr>
 <tr>
 <td>2-1/2 in Sch 40 pipe</td>
-<td>0.007</td>
-<td>0.009</td>
-<td>0.011</td>
-<td>0.013</td>
-<td>0.015</td>
+<td>0.007 in (0.18 mm)</td>
+<td>0.009 in (0.23 mm)</td>
+<td>0.011 in (0.28 mm)</td>
+<td>0.013 in (0.33 mm)</td>
+<td>0.015 in (0.38 mm)</td>
 </tr>
 <tr>
 <td>3 in Sch 40 pipe</td>
-<td>0.005</td>
-<td>0.007</td>
-<td>0.009</td>
-<td>0.01</td>
-<td>0.012</td>
+<td>0.005 in (0.13 mm)</td>
+<td>0.007 in (0.18 mm)</td>
+<td>0.009 in (0.23 mm)</td>
+<td>0.01 in (0.25 mm)</td>
+<td>0.012 in (0.3 mm)</td>
 </tr>
 <tr>
 <td>3-1/2 in Sch 40 pipe</td>
-<td>0.005</td>
-<td>0.006</td>
-<td>0.007</td>
-<td>0.009</td>
-<td>0.01</td>
+<td>0.005 in (0.13 mm)</td>
+<td>0.006 in (0.15 mm)</td>
+<td>0.007 in (0.18 mm)</td>
+<td>0.009 in (0.23 mm)</td>
+<td>0.01 in (0.25 mm)</td>
 </tr>
 <tr>
 <td>4 in Sch 40 pipe</td>
-<td>0.004</td>
-<td>0.005</td>
-<td>0.006</td>
-<td>0.007</td>
-<td>0.009</td>
+<td>0.004 in (0.1 mm)</td>
+<td>0.005 in (0.13 mm)</td>
+<td>0.006 in (0.15 mm)</td>
+<td>0.007 in (0.18 mm)</td>
+<td>0.009 in (0.23 mm)</td>
 </tr>
 <tr>
 <td>4x4 SP No.2 post</td>
-<td>0.016</td>
-<td>0.022</td>
-<td>0.028</td>
-<td>0.033</td>
-<td>0.039</td>
+<td>0.016 in (0.41 mm)</td>
+<td>0.022 in (0.56 mm)</td>
+<td>0.028 in (0.71 mm)</td>
+<td>0.033 in (0.84 mm)</td>
+<td>0.039 in (0.99 mm)</td>
 </tr>
 <tr>
 <td>4x6 SP No.2 post</td>
-<td>0.011</td>
-<td>0.014</td>
-<td>0.018</td>
-<td>0.021</td>
-<td>0.025</td>
+<td>0.011 in (0.28 mm)</td>
+<td>0.014 in (0.36 mm)</td>
+<td>0.018 in (0.46 mm)</td>
+<td>0.021 in (0.53 mm)</td>
+<td>0.025 in (0.64 mm)</td>
 </tr>
 <tr>
 <td>6x6 SP No.2 post</td>
-<td>0.008</td>
-<td>0.011</td>
-<td>0.014</td>
-<td>0.016</td>
-<td>0.019</td>
+<td>0.008 in (0.2 mm)</td>
+<td>0.011 in (0.28 mm)</td>
+<td>0.014 in (0.36 mm)</td>
+<td>0.016 in (0.41 mm)</td>
+<td>0.019 in (0.48 mm)</td>
 </tr>
 </tbody>
 </table></div>
@@ -19901,9 +21917,58 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 </table></div>
 <div class="scroll pan"><img alt="free-standing" src="img/f_T_freestanding_tip.png" width="1080" height="700" loading="lazy class="wide" /></div>
 <p>Half a degree is 1 in (25.4 mm) of lean in 10 ft (3.05 m), which is about what a careful set-up with a level achieves. At 2 degrees nothing 10 ft (3.05 m) or taller keeps more than about 1 kip (4.45 kN).</p>
+<h2>3a. Under a beam whose underside slopes</h2>
+<p>The head of a tall build is square to its post, so under a sloping beam the load moves toward the high edge of the head. Beam-column allowable with both ends held, wet lumber, the beam taken as a bed of springs under the head (across-grain modulus over a 5.5 in (140 mm) beam, no tension) and the post or pipe free to turn its head toward the slope as it bends (<code>tall.head_ecc</code>):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>build</th>
+<th>height, ft (m)</th>
+<th>head face, in (mm)</th>
+<th>allowable on this page (eccentricity depth/6), lb (kN)</th>
+<th>level beam, lb (kN)</th>
+<th>0.25 deg, lb (kN)</th>
+<th>0.5 deg, lb (kN)</th>
+<th>1 deg, lb (kN)</th>
+<th>2 deg, lb (kN)</th>
+<th>slope the page's allowable covers, deg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC</td>
+<td>8 (2.44)</td>
+<td>3.5 (88.9)</td>
+<td>2,750 (12.2)</td>
+<td>3,550 (15.8)</td>
+<td>3,150 (14.0)</td>
+<td>2,800 (12.5)</td>
+<td>2,350 (10.5)</td>
+<td>2,200 (9.79)</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>TS</td>
+<td>8 (2.44)</td>
+<td>4 (102)</td>
+<td>7,100 (31.6)</td>
+<td>9,200 (40.9)</td>
+<td>8,400 (37.4)</td>
+<td>7,700 (34.3)</td>
+<td>6,300 (28.0)</td>
+<td>5,000 (22.2)</td>
+<td>0.7</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about 0.5 deg (0.10 in (2.5 mm) per ft); measure the beam's underside with a digital level over 2 ft (0.610 m) before setting a tall build.</li>
+<li>Steeper than that, use the table's figure for the slope measured.</li>
+<li>Other limits (the screw, the base, bearing) cap these figures as they do in section 1. Calculated with a beam model; no solid model of a tall build under a slope has been run.</li>
+</ul>
 <h2>4. Bracing and set-up</h2>
 <ul>
-<li><strong>Brace force.</strong> A brace that holds a leaning column plumb must resist the load times the tangent of the lean, plus a stability allowance. With 1 degree of lean and the customary 2 % allowance (recalled rule of thumb, not re-read), design each brace and its fasteners for about 4 % of the load: 160 lb (712 N) for a 4 kip (17.8 kN) lift. Braces go in two directions at the top, or the top is fastened to framing that cannot move.</li>
+<li><strong>Brace force.</strong> A brace that holds a leaning column plumb must resist the load times the tangent of the lean, plus a stability allowance. With 1 degree of lean and the customary 2 % allowance (a long-standing rule of thumb that covers the brace's strength, not its stiffness [BRACE-2PCT]), design each brace and its fasteners for about 4 % of the load: 160 lb (712 N) for a 4 kip (17.8 kN) lift. Braces go in two directions at the top, or the top is fastened to framing that cannot move.</li>
 <li><strong>Mid-height brace.</strong> Bracing a 4x4 or the weak direction of a 4x6 at mid-height halves the buckling length. A 12 ft (3.66 m) 4x6 braced at 6 ft (1.83 m) in its weak direction is then governed by the 6 ft (1.83 m) value (6,160 lb (27.4 kN)) or by its strong direction, whichever is less.</li>
 <li><strong>Screw at the bottom, short.</strong> Keep 5 in (127 mm) or less of screw exposed and put the jack where it can be reached and watched. The screw is the softest part of the column: on a 6 ft (1.83 m) 4 in (102 mm) pipe it lengthens the buckling length by 85%, on a 12 ft (3.66 m) one by 9%.</li>
 <li><strong>Pipe joints.</strong> One-piece pipe, or flanged joints with plates welded square. A threaded coupling adds a kink that acts as extra bow; the tables assume length/500, which is 0.24 in (6.1 mm) at 10 ft (3.05 m). Check a jointed pipe with a string line before loading it.</li>
@@ -19958,7 +22023,7 @@ Under a low beam an open-end wrench takes a sixth of a turn per bite. A 2-3/8 in
 <h2>6. What is assumed or not done</h2>
 <ul>
 <li>Initial bow (length/500 and length/240) and end eccentricity (depth/6) are assumptions, not measurements. Sight down the actual post.</li>
-<li>NDS 15.4 interaction, the 2 % brace rule, the creep factor of 1.5 and the bending values for 4x6 (1,000 psi (6.89 MPa)) and 6x6 (850 psi (5.86 MPa)) are recalled, not re-read this session.</li>
+<li>The bending values for 4x6 (1,000 psi (6.89 MPa)) and 6x6 (850 psi (5.86 MPa)) are confirmed [SPIB-DV]. The creep factor is 2.0 for wet lumber and 1.5 for seasoned lumber [NDS-CREEP]; the plot uses 2.0. The 2 % brace allowance is a rule of thumb [BRACE-2PCT]. The eccentric-load interaction is that of NDS 15.4; the section is confirmed to exist, its equation was not re-read (<code>*</code>).</li>
 <li>Knots, splits and grade below No.2 are not covered. Spliced posts are not covered.</li>
 <li>CAD for three representative assemblies is in <code>cad/step/T-*.step</code>.</li>
 </ul></article></section></div>
@@ -20159,8 +22224,7 @@ Steps 6 and 7 are what SolidWorks adds over the open-source tools here, which bo
 <p>Step by step, for someone who has not done it before. It moves one design from this repo
 (<code>ticohannan/open-screw-jack</code>) to the SolidWorks workstation, has it built there, and brings the result back.</p>
 <p>The copy, commit and check commands below were run on 2026-11-25 against a scratch clone of <code>sw-parts</code>
-with kit commit <code>bab722e</code>, in bash on Linux. They have not been run on the Windows workstation yet.
-The first time through, expect to correct a path.</p>
+with kit commit <code>bab722e</code>, in bash on Linux. Parts and studies built this way since then are published under <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/README.md"><code>solidworks/</code></a>.</p>
 <h2>Summary</h2>
 <ul>
 <li><strong>Three places do the work.</strong> This project designs and writes the specs. The workstation session builds them in SolidWorks. The SolidWorks project chat reviews results and plans kit changes.</li>
@@ -20611,6 +22675,7 @@ is the right idealisation for the stiffness and buckling checks. Weld stress is 
 <p>Reference numbers are in <code>results/tables/</code> of this repo. "Ready" means the spec exists in <code>sw-parts/</code> and passes the
 kit's offline checks; it still waits for the kit feature named. The last column stays empty in this repo: results of the SolidWorks studies are published under
 <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/README.md"><code>solidworks/</code></a> (<code>studies/</code>, <code>comparison/</code>), stated for each jack; see <a href="https://github.com/ticohannan/open-screw-jack/blob/main/LICENSING.md"><code>LICENSING.md</code></a>.</p>
+<p>This table is the plan as first written. The studies run since are listed with their results in <a href="https://github.com/ticohannan/open-screw-jack/blob/main/solidworks/comparison/README.md"><code>solidworks/comparison/README.md</code></a>; a row whose spec says "to write" and has no study there has not been run.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -20769,7 +22834,7 @@ kit's offline checks; it still waits for the kit feature named. The last column 
 </table></div>
 <h2>What only SolidWorks can add</h2>
 <ul>
-<li>Contact at the nut seat and at both wood faces, so the plate edges can lift. The open-source solid models bond every joint; the stack model has contact but only in 2D.</li>
+<li>A second solver on the contact cases. The open-source solid models now have contact at the nut seat, the wood faces, cribs and lapped shores (<code>docs/solid_cases.md</code>); none of those has been repeated in SolidWorks.</li>
 <li>A second opinion on the cap-plate collapse load with a different solver and mesher.</li>
 <li>Drawings with weld symbols and a bill of materials tied to the native parts.</li>
 </ul></article></section>

@@ -256,6 +256,20 @@ def piv(colname, kind=None):
     p.columns = ["column"] + [f"{h} ft" for h in HFT]
     return p
 
+
+def pivm(colname, unit, kind=None):
+    """The same table with the metric value in brackets in every cell: lb (kN) or in (mm)."""
+    p = piv(colname, kind)
+    def cell(v):
+        if not isinstance(v, (int, float, np.integer, np.floating)) or np.isnan(v):
+            return "-" if not isinstance(v, str) else v
+        if np.isinf(v):
+            return "no limit"
+        return f"{v:,.0f} lb ({v * 4.448222e-3:.3g} kN)" if unit == "lb" else f"{v:.3g} in ({v * 25.4:.2g} mm)"
+    for c in p.columns[1:]:
+        p[c] = [cell(v) for v in p[c]]
+    return p
+
 g = lambda n, h, c: float(br[(br.column == n) & (br.height_ft == h)][c].iloc[0])
 f = lambda n, h, c: float(fr[(fr.column == n) & (fr.height_ft == h)][c].iloc[0])
 S = []; A = S.append
@@ -277,28 +291,28 @@ A(f"- **A tall jack must be held sideways at the top and the bottom.** Standing 
   f"({g('4x6 SP No.2 post', 12, 'euler_lb'):,.0f} lb at 12 ft, short-term). A bow that keeps growing as you lift is the warning: stop and add a brace or a second post.\n"
   "- **Timber creeps.** Left under load, a post's bow keeps growing; treat a tall timber shore as a short-term lift and replace it with framing or a steel column.\n")
 
-A("## 1. Both ends held sideways: allowable load, lb\n")
+A("## 1. Both ends held sideways: allowable load, lb (kN)\n")
 A("Assumptions: pin ends; an initial bow of length/500 for pipe (allowing for one joint) and length/240 for lumber; the load one-sixth of the depth off centre at the ends "
   "(a head plate bearing on one edge); the soft screw at one end included in the buckling length; AISC 360 H1 for pipe (A53-B, 35 ksi), "
   f"NDS 15.4 for posts, normal load duration, dry. Capped at {SCREW_ALLOW:,.0f} lb, the allowable of the 1-1/4 in screw itself.\n")
-A(md(piv("usable_lb")) + "\n")
+A(md(pivm("usable_lb", "lb")) + "\n")
 A("![allowable vs height](../results/figs/T_allowable_vs_height.png)\n")
 A("How much the imperfections cost (lb): a perfectly straight, centred column, then with the bow, then with bow and eccentricity.\n")
 t = br[br.height_ft.isin([8, 12])][["column", "height_ft", "slenderness", "euler_lb", "ideal_lb", "with_bow_lb", "with_bow_and_ecc_lb"]]
-t.columns = ["column", "height, ft", "slenderness KL/r", "elastic buckling", "straight and centred", "with bow", "with bow and eccentricity"]
+t.columns = ["column", "height, ft", "slenderness KL/r", "elastic buckling, lb", "straight and centred, lb", "with bow, lb", "with bow and eccentricity, lb"]
 A(md(t) + "\n")
 A("Wet lumber (above 19 % moisture, which includes most freshly bought treated posts), lb:\n")
-A(md(piv("wet_lb", "wood")) + "\n")
+A(md(pivm("wet_lb", "lb", "wood")) + "\n")
 A("The post or pipe is not the only limit. A post end bearing on a pine beam is limited by side-grain crushing to about 7.7 kip for a 4x4 and 11.6 kip for a 4x6 on a 3.5 in wide member; "
   "use a steel plate or a hardwood cap to spread it. NDS does not allow a column more slender than length/depth = 50, which is 14 ft 7 in for a 3.5 in post.\n")
 
-A("## 2. Sideways bow at mid-height, in\n")
+A("## 2. Sideways bow at mid-height, in (mm)\n")
 A("Offset of the middle of the column from a straight line between its ends, including the initial bow, with the load one-sixth of the depth off centre. Short-term stiffness.\n")
-A("Under 2 kip:\n\n" + md(piv("offset_at_2kip_in")) + "\n")
-A("Under 4 kip (`no limit` means the load is at or above the elastic buckling load):\n\n" + md(piv("offset_at_4kip_in")) + "\n")
-A("At the allowable load:\n\n" + md(piv("offset_at_usable_in")) + "\n")
+A("Under 2 kip:\n\n" + md(pivm("offset_at_2kip_in", "in")) + "\n")
+A("Under 4 kip (`no limit` means the load is at or above the elastic buckling load):\n\n" + md(pivm("offset_at_4kip_in", "in")) + "\n")
+A("At the allowable load:\n\n" + md(pivm("offset_at_usable_in", "in")) + "\n")
 A("![sideways deflection](../results/figs/T_sideways_deflection.png)\n")
-A("Axial shortening of the column and screw under 4 kip (the lift you lose to squeeze, not counting crushing at the wood faces), in:\n\n" + md(piv("shortening_at_4kip_in")) + "\n")
+A("Axial shortening of the column and screw under 4 kip (the lift you lose to squeeze, not counting crushing at the wood faces), in (mm):\n\n" + md(pivm("shortening_at_4kip_in", "in")) + "\n")
 
 A("## 3. Standing on its own: do not\n")
 A("Stack model and closed-form rocking estimate as in `methods.md`, 6 x 6 x 1/2 base plate, head against a 4x beam. Allowable = tip-over load / 2.5, capped by the braced value.\n")

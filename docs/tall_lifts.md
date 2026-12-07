@@ -12,55 +12,55 @@ Scope: a 1-1/4 in-5 Acme screw jack (the M1 head, 5 in (127 mm) of screw exposed
 - **Watch the bow.** At its allowable load a 10 ft (3.05 m) 4x6 already bows 0.77 in (19.6 mm) at mid-height and a 12 ft (3.66 m) one 0.93 in (23.6 mm); the bow grows without limit as the load approaches the elastic buckling load (12,980 lb (57.7 kN) at 12 ft (3.66 m), short-term). A bow that keeps growing as you lift is the warning: stop and add a brace or a second post.
 - **Timber creeps.** Left under load, a post's bow keeps growing; treat a tall timber shore as a short-term lift and replace it with framing or a steel column.
 
-## 1. Both ends held sideways: allowable load, lb
+## 1. Both ends held sideways: allowable load, lb (kN)
 
 Assumptions: pin ends; an initial bow of length/500 for pipe (allowing for one joint) and length/240 for lumber; the load one-sixth of the depth off centre at the ends (a head plate bearing on one edge); the soft screw at one end included in the buckling length; AISC 360 H1 for pipe (A53-B, 35 ksi (241 MPa)), NDS 15.4 for posts, normal load duration, dry. Capped at 14,809 lb (65.9 kN), the allowable of the 1-1/4 in (31.8 mm) screw itself.
 
 | column | 6 ft (1.83 m) | 8 ft (2.44 m) | 10 ft (3.05 m) | 12 ft (3.66 m) | 14 ft (4.27 m) |
 |---|---|---|---|---|---|
-| 2 in Sch 40 pipe | 7,910 | 5,850 | 4,220 | 3,140 | 2,430 |
-| 2-1/2 in Sch 40 pipe | 13,960 | 11,300 | 8,770 | 6,690 | 5,230 |
-| 3 in Sch 40 pipe | 14,810 | 14,810 | 14,410 | 11,780 | 9,460 |
-| 3-1/2 in Sch 40 pipe | 14,810 | 14,810 | 14,810 | 14,810 | 13,840 |
-| 4 in Sch 40 pipe | 14,810 | 14,810 | 14,810 | 14,810 | 14,810 |
-| 4x4 SP No.2 post | 4,190 | 3,010 | 2,220 | 1,700 | 1,330 |
-| 4x6 SP No.2 post | 6,160 | 4,510 | 3,360 | 2,580 | 2,040 |
-| 6x6 SP No.2 post | 8,640 | 7,950 | 7,000 | 5,990 | 5,060 |
+| 2 in Sch 40 pipe | 7,910 lb (35.2 kN) | 5,850 lb (26 kN) | 4,220 lb (18.8 kN) | 3,140 lb (14 kN) | 2,430 lb (10.8 kN) |
+| 2-1/2 in Sch 40 pipe | 13,960 lb (62.1 kN) | 11,300 lb (50.3 kN) | 8,770 lb (39 kN) | 6,690 lb (29.8 kN) | 5,230 lb (23.3 kN) |
+| 3 in Sch 40 pipe | 14,810 lb (65.9 kN) | 14,810 lb (65.9 kN) | 14,410 lb (64.1 kN) | 11,780 lb (52.4 kN) | 9,460 lb (42.1 kN) |
+| 3-1/2 in Sch 40 pipe | 14,810 lb (65.9 kN) | 14,810 lb (65.9 kN) | 14,810 lb (65.9 kN) | 14,810 lb (65.9 kN) | 13,840 lb (61.6 kN) |
+| 4 in Sch 40 pipe | 14,810 lb (65.9 kN) | 14,810 lb (65.9 kN) | 14,810 lb (65.9 kN) | 14,810 lb (65.9 kN) | 14,810 lb (65.9 kN) |
+| 4x4 SP No.2 post | 4,190 lb (18.6 kN) | 3,010 lb (13.4 kN) | 2,220 lb (9.88 kN) | 1,700 lb (7.56 kN) | 1,330 lb (5.92 kN) |
+| 4x6 SP No.2 post | 6,160 lb (27.4 kN) | 4,510 lb (20.1 kN) | 3,360 lb (14.9 kN) | 2,580 lb (11.5 kN) | 2,040 lb (9.07 kN) |
+| 6x6 SP No.2 post | 8,640 lb (38.4 kN) | 7,950 lb (35.4 kN) | 7,000 lb (31.1 kN) | 5,990 lb (26.6 kN) | 5,060 lb (22.5 kN) |
 
 ![allowable vs height](../results/figs/T_allowable_vs_height.png)
 
 How much the imperfections cost (lb): a perfectly straight, centred column, then with the bow, then with bow and eccentricity.
 
-| column | height, ft (m) | slenderness KL/r | elastic buckling | straight and centred | with bow | with bow and eccentricity |
+| column | height, ft (m) | slenderness KL/r | elastic buckling, lb (kN) | straight and centred, lb (kN) | with bow, lb (kN) | with bow and eccentricity, lb (kN) |
 |---|---|---|---|---|---|---|
-| 2 in Sch 40 pipe | 8 (2.44) | 123 | 19,120 | 9,900 | 7,510 | 5,850 |
-| 2 in Sch 40 pipe | 12 (3.66) | 183 | 8,620 | 4,550 | 3,650 | 3,140 |
-| 2-1/2 in Sch 40 pipe | 8 (2.44) | 104 | 42,220 | 19,840 | 15,140 | 11,300 |
-| 2-1/2 in Sch 40 pipe | 12 (3.66) | 152 | 19,640 | 10,470 | 8,110 | 6,690 |
-| 3 in Sch 40 pipe | 8 (2.44) | 90 | 73,480 | 30,890 | 23,610 | 17,060 |
-| 3 in Sch 40 pipe | 12 (3.66) | 125 | 37,860 | 20,060 | 15,020 | 11,780 |
-| 3-1/2 in Sch 40 pipe | 8 (2.44) | 88 | 92,850 | 40,360 | 29,590 | 21,160 |
-| 3-1/2 in Sch 40 pipe | 12 (3.66) | 111 | 57,730 | 29,090 | 21,690 | 16,490 |
-| 4 in Sch 40 pipe | 8 (2.44) | 91 | 102,670 | 50,570 | 34,550 | 24,620 |
-| 4 in Sch 40 pipe | 12 (3.66) | 103 | 79,420 | 39,110 | 28,610 | 21,320 |
-| 4x4 SP No.2 post | 8 (2.44) | 96 | 18,400 | 6,170 | 3,980 | 3,010 |
-| 4x4 SP No.2 post | 12 (3.66) | 143 | 8,290 | 2,920 | 2,000 | 1,700 |
-| 4x6 SP No.2 post | 8 (2.44) | 97 | 28,490 | 9,650 | 6,040 | 4,510 |
-| 4x6 SP No.2 post | 12 (3.66) | 143 | 12,980 | 4,580 | 3,070 | 2,580 |
-| 6x6 SP No.2 post | 8 (2.44) | 68 | 78,500 | 14,070 | 11,040 | 7,950 |
-| 6x6 SP No.2 post | 12 (3.66) | 93 | 41,770 | 11,000 | 7,890 | 5,990 |
+| 2 in Sch 40 pipe | 8 (2.44) | 123 | 19,120 (85.1) | 9,900 (44.0) | 7,510 (33.4) | 5,850 (26.0) |
+| 2 in Sch 40 pipe | 12 (3.66) | 183 | 8,620 (38.3) | 4,550 (20.2) | 3,650 (16.2) | 3,140 (14.0) |
+| 2-1/2 in Sch 40 pipe | 8 (2.44) | 104 | 42,220 (188) | 19,840 (88.3) | 15,140 (67.3) | 11,300 (50.3) |
+| 2-1/2 in Sch 40 pipe | 12 (3.66) | 152 | 19,640 (87.4) | 10,470 (46.6) | 8,110 (36.1) | 6,690 (29.8) |
+| 3 in Sch 40 pipe | 8 (2.44) | 90 | 73,480 (327) | 30,890 (137) | 23,610 (105) | 17,060 (75.9) |
+| 3 in Sch 40 pipe | 12 (3.66) | 125 | 37,860 (168) | 20,060 (89.2) | 15,020 (66.8) | 11,780 (52.4) |
+| 3-1/2 in Sch 40 pipe | 8 (2.44) | 88 | 92,850 (413) | 40,360 (180) | 29,590 (132) | 21,160 (94.1) |
+| 3-1/2 in Sch 40 pipe | 12 (3.66) | 111 | 57,730 (257) | 29,090 (129) | 21,690 (96.5) | 16,490 (73.4) |
+| 4 in Sch 40 pipe | 8 (2.44) | 91 | 102,670 (457) | 50,570 (225) | 34,550 (154) | 24,620 (110) |
+| 4 in Sch 40 pipe | 12 (3.66) | 103 | 79,420 (353) | 39,110 (174) | 28,610 (127) | 21,320 (94.8) |
+| 4x4 SP No.2 post | 8 (2.44) | 96 | 18,400 (81.8) | 6,170 (27.4) | 3,980 (17.7) | 3,010 (13.4) |
+| 4x4 SP No.2 post | 12 (3.66) | 143 | 8,290 (36.9) | 2,920 (13.0) | 2,000 (8.90) | 1,700 (7.56) |
+| 4x6 SP No.2 post | 8 (2.44) | 97 | 28,490 (127) | 9,650 (42.9) | 6,040 (26.9) | 4,510 (20.1) |
+| 4x6 SP No.2 post | 12 (3.66) | 143 | 12,980 (57.7) | 4,580 (20.4) | 3,070 (13.7) | 2,580 (11.5) |
+| 6x6 SP No.2 post | 8 (2.44) | 68 | 78,500 (349) | 14,070 (62.6) | 11,040 (49.1) | 7,950 (35.4) |
+| 6x6 SP No.2 post | 12 (3.66) | 93 | 41,770 (186) | 11,000 (48.9) | 7,890 (35.1) | 5,990 (26.6) |
 
 Wet lumber (above 19 % moisture, which includes most freshly bought treated posts), lb:
 
 | column | 6 ft (1.83 m) | 8 ft (2.44 m) | 10 ft (3.05 m) | 12 ft (3.66 m) | 14 ft (4.27 m) |
 |---|---|---|---|---|---|
-| 4x4 SP No.2 post | 3,920 | 2,810 | 2,060 | 1,570 | 1,230 |
-| 4x6 SP No.2 post | 5,770 | 4,210 | 3,130 | 2,390 | 1,880 |
-| 6x6 SP No.2 post | 8,430 | 7,710 | 6,730 | 5,700 | 4,780 |
+| 4x4 SP No.2 post | 3,920 lb (17.4 kN) | 2,810 lb (12.5 kN) | 2,060 lb (9.16 kN) | 1,570 lb (6.98 kN) | 1,230 lb (5.47 kN) |
+| 4x6 SP No.2 post | 5,770 lb (25.7 kN) | 4,210 lb (18.7 kN) | 3,130 lb (13.9 kN) | 2,390 lb (10.6 kN) | 1,880 lb (8.36 kN) |
+| 6x6 SP No.2 post | 8,430 lb (37.5 kN) | 7,710 lb (34.3 kN) | 6,730 lb (29.9 kN) | 5,700 lb (25.4 kN) | 4,780 lb (21.3 kN) |
 
 The post or pipe is not the only limit. A post end bearing on a pine beam is limited by side-grain crushing to about 7.7 kip (34.3 kN) for a 4x4 and 11.6 kip (51.6 kN) for a 4x6 on a 3.5 in (88.9 mm) wide member; use a steel plate or a hardwood cap to spread it. NDS does not allow a column more slender than length/depth = 50, which is 14 ft (4.27 m) 7 in (178 mm) for a 3.5 in (88.9 mm) post.
 
-## 2. Sideways bow at mid-height, in
+## 2. Sideways bow at mid-height, in (mm)
 
 Offset of the middle of the column from a straight line between its ends, including the initial bow, with the load one-sixth of the depth off centre. Short-term stiffness.
 
@@ -68,55 +68,55 @@ Under 2 kip (8.90 kN):
 
 | column | 6 ft (1.83 m) | 8 ft (2.44 m) | 10 ft (3.05 m) | 12 ft (3.66 m) | 14 ft (4.27 m) |
 |---|---|---|---|---|---|
-| 2 in Sch 40 pipe | 0.18 | 0.27 | 0.38 | 0.52 | 0.72 |
-| 2-1/2 in Sch 40 pipe | 0.17 | 0.23 | 0.3 | 0.39 | 0.48 |
-| 3 in Sch 40 pipe | 0.16 | 0.22 | 0.28 | 0.34 | 0.42 |
-| 3-1/2 in Sch 40 pipe | 0.16 | 0.21 | 0.27 | 0.33 | 0.39 |
-| 4 in Sch 40 pipe | 0.16 | 0.21 | 0.27 | 0.32 | 0.38 |
-| 4x4 SP No.2 post | 0.37 | 0.54 | 0.75 | 1.02 | 1.4 |
-| 4x6 SP No.2 post | 0.34 | 0.48 | 0.65 | 0.84 | 1.08 |
-| 6x6 SP No.2 post | 0.33 | 0.44 | 0.56 | 0.69 | 0.83 |
+| 2 in Sch 40 pipe | 0.18 in (4.6 mm) | 0.27 in (6.9 mm) | 0.38 in (9.7 mm) | 0.52 in (13 mm) | 0.72 in (18 mm) |
+| 2-1/2 in Sch 40 pipe | 0.17 in (4.3 mm) | 0.23 in (5.8 mm) | 0.3 in (7.6 mm) | 0.39 in (9.9 mm) | 0.48 in (12 mm) |
+| 3 in Sch 40 pipe | 0.16 in (4.1 mm) | 0.22 in (5.6 mm) | 0.28 in (7.1 mm) | 0.34 in (8.6 mm) | 0.42 in (11 mm) |
+| 3-1/2 in Sch 40 pipe | 0.16 in (4.1 mm) | 0.21 in (5.3 mm) | 0.27 in (6.9 mm) | 0.33 in (8.4 mm) | 0.39 in (9.9 mm) |
+| 4 in Sch 40 pipe | 0.16 in (4.1 mm) | 0.21 in (5.3 mm) | 0.27 in (6.9 mm) | 0.32 in (8.1 mm) | 0.38 in (9.7 mm) |
+| 4x4 SP No.2 post | 0.37 in (9.4 mm) | 0.54 in (14 mm) | 0.75 in (19 mm) | 1.02 in (26 mm) | 1.4 in (36 mm) |
+| 4x6 SP No.2 post | 0.34 in (8.6 mm) | 0.48 in (12 mm) | 0.65 in (17 mm) | 0.84 in (21 mm) | 1.08 in (27 mm) |
+| 6x6 SP No.2 post | 0.33 in (8.4 mm) | 0.44 in (11 mm) | 0.56 in (14 mm) | 0.69 in (18 mm) | 0.83 in (21 mm) |
 
 Under 4 kip (17.8 kN) (`no limit` means the load is at or above the elastic buckling load):
 
 | column | 6 ft (1.83 m) | 8 ft (2.44 m) | 10 ft (3.05 m) | 12 ft (3.66 m) | 14 ft (4.27 m) |
 |---|---|---|---|---|---|
-| 2 in Sch 40 pipe | 0.23 | 0.37 | 0.59 | 0.97 | 1.76 |
-| 2-1/2 in Sch 40 pipe | 0.19 | 0.27 | 0.38 | 0.51 | 0.69 |
-| 3 in Sch 40 pipe | 0.18 | 0.24 | 0.32 | 0.41 | 0.51 |
-| 3-1/2 in Sch 40 pipe | 0.18 | 0.24 | 0.3 | 0.37 | 0.45 |
-| 4 in Sch 40 pipe | 0.18 | 0.24 | 0.29 | 0.35 | 0.42 |
-| 4x4 SP No.2 post | 0.45 | 0.71 | 1.12 | 1.84 | 3.43 |
-| 4x6 SP No.2 post | 0.39 | 0.58 | 0.84 | 1.19 | 1.73 |
-| 6x6 SP No.2 post | 0.36 | 0.48 | 0.62 | 0.78 | 0.97 |
+| 2 in Sch 40 pipe | 0.23 in (5.8 mm) | 0.37 in (9.4 mm) | 0.59 in (15 mm) | 0.97 in (25 mm) | 1.76 in (45 mm) |
+| 2-1/2 in Sch 40 pipe | 0.19 in (4.8 mm) | 0.27 in (6.9 mm) | 0.38 in (9.7 mm) | 0.51 in (13 mm) | 0.69 in (18 mm) |
+| 3 in Sch 40 pipe | 0.18 in (4.6 mm) | 0.24 in (6.1 mm) | 0.32 in (8.1 mm) | 0.41 in (10 mm) | 0.51 in (13 mm) |
+| 3-1/2 in Sch 40 pipe | 0.18 in (4.6 mm) | 0.24 in (6.1 mm) | 0.3 in (7.6 mm) | 0.37 in (9.4 mm) | 0.45 in (11 mm) |
+| 4 in Sch 40 pipe | 0.18 in (4.6 mm) | 0.24 in (6.1 mm) | 0.29 in (7.4 mm) | 0.35 in (8.9 mm) | 0.42 in (11 mm) |
+| 4x4 SP No.2 post | 0.45 in (11 mm) | 0.71 in (18 mm) | 1.12 in (28 mm) | 1.84 in (47 mm) | 3.43 in (87 mm) |
+| 4x6 SP No.2 post | 0.39 in (9.9 mm) | 0.58 in (15 mm) | 0.84 in (21 mm) | 1.19 in (30 mm) | 1.73 in (44 mm) |
+| 6x6 SP No.2 post | 0.36 in (9.1 mm) | 0.48 in (12 mm) | 0.62 in (16 mm) | 0.78 in (20 mm) | 0.97 in (25 mm) |
 
 At the allowable load:
 
 | column | 6 ft (1.83 m) | 8 ft (2.44 m) | 10 ft (3.05 m) | 12 ft (3.66 m) | 14 ft (4.27 m) |
 |---|---|---|---|---|---|
-| 2 in Sch 40 pipe | 0.35 | 0.49 | 0.62 | 0.74 | 0.85 |
-| 2-1/2 in Sch 40 pipe | 0.34 | 0.48 | 0.62 | 0.75 | 0.86 |
-| 3 in Sch 40 pipe | 0.31 | 0.42 | 0.6 | 0.75 | 0.87 |
-| 3-1/2 in Sch 40 pipe | 0.3 | 0.39 | 0.5 | 0.67 | 0.87 |
-| 4 in Sch 40 pipe | 0.31 | 0.38 | 0.46 | 0.57 | 0.72 |
-| 4x4 SP No.2 post | 0.46 | 0.62 | 0.78 | 0.94 | 1.1 |
-| 4x6 SP No.2 post | 0.45 | 0.61 | 0.77 | 0.93 | 1.09 |
-| 6x6 SP No.2 post | 0.44 | 0.57 | 0.73 | 0.89 | 1.06 |
+| 2 in Sch 40 pipe | 0.35 in (8.9 mm) | 0.49 in (12 mm) | 0.62 in (16 mm) | 0.74 in (19 mm) | 0.85 in (22 mm) |
+| 2-1/2 in Sch 40 pipe | 0.34 in (8.6 mm) | 0.48 in (12 mm) | 0.62 in (16 mm) | 0.75 in (19 mm) | 0.86 in (22 mm) |
+| 3 in Sch 40 pipe | 0.31 in (7.9 mm) | 0.42 in (11 mm) | 0.6 in (15 mm) | 0.75 in (19 mm) | 0.87 in (22 mm) |
+| 3-1/2 in Sch 40 pipe | 0.3 in (7.6 mm) | 0.39 in (9.9 mm) | 0.5 in (13 mm) | 0.67 in (17 mm) | 0.87 in (22 mm) |
+| 4 in Sch 40 pipe | 0.31 in (7.9 mm) | 0.38 in (9.7 mm) | 0.46 in (12 mm) | 0.57 in (14 mm) | 0.72 in (18 mm) |
+| 4x4 SP No.2 post | 0.46 in (12 mm) | 0.62 in (16 mm) | 0.78 in (20 mm) | 0.94 in (24 mm) | 1.1 in (28 mm) |
+| 4x6 SP No.2 post | 0.45 in (11 mm) | 0.61 in (15 mm) | 0.77 in (20 mm) | 0.93 in (24 mm) | 1.09 in (28 mm) |
+| 6x6 SP No.2 post | 0.44 in (11 mm) | 0.57 in (14 mm) | 0.73 in (19 mm) | 0.89 in (23 mm) | 1.06 in (27 mm) |
 
 ![sideways deflection](../results/figs/T_sideways_deflection.png)
 
-Axial shortening of the column and screw under 4 kip (17.8 kN) (the lift you lose to squeeze, not counting crushing at the wood faces), in:
+Axial shortening of the column and screw under 4 kip (17.8 kN) (the lift you lose to squeeze, not counting crushing at the wood faces), in (mm):
 
 | column | 6 ft (1.83 m) | 8 ft (2.44 m) | 10 ft (3.05 m) | 12 ft (3.66 m) | 14 ft (4.27 m) |
 |---|---|---|---|---|---|
-| 2 in Sch 40 pipe | 0.01 | 0.013 | 0.017 | 0.02 | 0.023 |
-| 2-1/2 in Sch 40 pipe | 0.007 | 0.009 | 0.011 | 0.013 | 0.015 |
-| 3 in Sch 40 pipe | 0.005 | 0.007 | 0.009 | 0.01 | 0.012 |
-| 3-1/2 in Sch 40 pipe | 0.005 | 0.006 | 0.007 | 0.009 | 0.01 |
-| 4 in Sch 40 pipe | 0.004 | 0.005 | 0.006 | 0.007 | 0.009 |
-| 4x4 SP No.2 post | 0.016 | 0.022 | 0.028 | 0.033 | 0.039 |
-| 4x6 SP No.2 post | 0.011 | 0.014 | 0.018 | 0.021 | 0.025 |
-| 6x6 SP No.2 post | 0.008 | 0.011 | 0.014 | 0.016 | 0.019 |
+| 2 in Sch 40 pipe | 0.01 in (0.25 mm) | 0.013 in (0.33 mm) | 0.017 in (0.43 mm) | 0.02 in (0.51 mm) | 0.023 in (0.58 mm) |
+| 2-1/2 in Sch 40 pipe | 0.007 in (0.18 mm) | 0.009 in (0.23 mm) | 0.011 in (0.28 mm) | 0.013 in (0.33 mm) | 0.015 in (0.38 mm) |
+| 3 in Sch 40 pipe | 0.005 in (0.13 mm) | 0.007 in (0.18 mm) | 0.009 in (0.23 mm) | 0.01 in (0.25 mm) | 0.012 in (0.3 mm) |
+| 3-1/2 in Sch 40 pipe | 0.005 in (0.13 mm) | 0.006 in (0.15 mm) | 0.007 in (0.18 mm) | 0.009 in (0.23 mm) | 0.01 in (0.25 mm) |
+| 4 in Sch 40 pipe | 0.004 in (0.1 mm) | 0.005 in (0.13 mm) | 0.006 in (0.15 mm) | 0.007 in (0.18 mm) | 0.009 in (0.23 mm) |
+| 4x4 SP No.2 post | 0.016 in (0.41 mm) | 0.022 in (0.56 mm) | 0.028 in (0.71 mm) | 0.033 in (0.84 mm) | 0.039 in (0.99 mm) |
+| 4x6 SP No.2 post | 0.011 in (0.28 mm) | 0.014 in (0.36 mm) | 0.018 in (0.46 mm) | 0.021 in (0.53 mm) | 0.025 in (0.64 mm) |
+| 6x6 SP No.2 post | 0.008 in (0.2 mm) | 0.011 in (0.28 mm) | 0.014 in (0.36 mm) | 0.016 in (0.41 mm) | 0.019 in (0.48 mm) |
 
 ## 3. Standing on its own: do not
 

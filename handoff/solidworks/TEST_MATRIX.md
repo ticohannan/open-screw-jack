@@ -4,6 +4,8 @@ Reference numbers are in `results/tables/` of this repo. "Ready" means the spec 
 kit's offline checks; it still waits for the kit feature named. The last column stays empty in this repo: results of the SolidWorks studies are published under
 [`solidworks/`](../../solidworks/README.md) (`studies/`, `comparison/`), stated for each jack; see [`LICENSING.md`](../../LICENSING.md).
 
+This table is the plan as first written. The studies run since are listed with their results in [`solidworks/comparison/README.md`](../../solidworks/comparison/README.md); a row whose spec says "to write" and has no study there has not been run.
+
 | Case here | What it shows | SolidWorks study | Spec | Waits for | Compare with | Tolerance | SolidWorks result |
 |---|---|---|---|---|---|---|---|
 | V1 | solver check: pipe cantilever | static + buckling | `sim/osj_v1_pipe_cantilever` | G1, G2 | tip 0.0806 in; buckling 36.76 kip (closed form), CalculiX within 0.5 % | 3 % | |
@@ -23,6 +25,6 @@ kit's offline checks; it still waits for the kit feature named. The last column 
 
 ## What only SolidWorks can add
 
-- Contact at the nut seat and at both wood faces, so the plate edges can lift. The open-source solid models bond every joint; the stack model has contact but only in 2D.
+- A second solver on the contact cases. The open-source solid models now have contact at the nut seat, the wood faces, cribs and lapped shores (`docs/solid_cases.md`); none of those has been repeated in SolidWorks.
 - A second opinion on the cap-plate collapse load with a different solver and mesher.
 - Drawings with weld symbols and a bill of materials tied to the native parts.

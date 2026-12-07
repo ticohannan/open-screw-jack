@@ -364,7 +364,7 @@ Timber post on a 1-1/4 in (31.8 mm) Acme post jack, Southern Pine No.2 4x4:
 | Q6. Cap and top plate bending | Section 3 (cap) and F3 (head plate). |
 | Q7. Weld sizing | A 3/16 in (4.8 mm) fillet all round the pipe carries more than the wood allows in every variant, with no credit for end bearing. Weld quality is the unknown, not weld size. |
 | Q8. Out-of-plumb tolerance | The lean table in section 5 and each design sheet. |
-| Q9. Base bearing | On pine the base plate is checked like the head. On concrete a 4 in (102 mm) plate at 5 kip (22.2 kN) is 310 psi (2.14 MPa), far below concrete bearing strength. Soil pads were not analysed. |
+| Q9. Base bearing | On pine the base plate is checked like the head. On concrete a 4 in (102 mm) plate at 5 kip (22.2 kN) is 310 psi (2.14 MPa), far below concrete bearing strength. Pads on soil are sized in `site_kit.md` and section 5 of `mcilhenny.md` against a presumptive soil value. |
 | Q10. Torque | Section 4. |
 | Q11. Safety factor | AISC allowable factors for steel (1.67 and 2.00), NDS values for wood, 2.5 on the mean tip-over load for free-standing stability. A shop-built jack should also be proof-loaded. |
 | Q12. Corrosion allowance | Not analysed. Paint or galvanize anything left under the house; a jack left in place should meet the IRC minimum of 3 in Schedule 40 pipe. |
@@ -374,7 +374,7 @@ Timber post on a 1-1/4 in (31.8 mm) Acme post jack, Southern Pine No.2 4x4:
 
 All use material from a steel yard and a fastener house: A53-B Schedule 40 and 80 pipe, A36 plate, Acme or all-thread rod with matching steel nuts. Stick (E7018 or E6011) or self-shielded flux core (E71T-11, which is covered for plate up to 1/2 in (12.7 mm)) both suit.
 
-**The design search in `optimization.md` now gives the recommended builds: C1 (cost) and S1 (strength).** They meet every demand of the worked house in `mcilhenny.md`; build sheets are in `portfolio/C1.md` and `portfolio/S1.md`. The M1 designs below came first and are kept for comparison: S1 carries more sideways load than M1-H for less weight and cost, and the M1 screws may not be turned under a leading pier unless a second nut is added.
+**The design search in `optimization.md` gives the recommended builds: C1A and C1 (cost) and S1 (strength).** They meet every demand of the worked house in `mcilhenny.md`; build sheets are in `portfolio/C1A.md`, `portfolio/C1.md` and `portfolio/S1.md`. Each can be built with a welded head or a rocker head that follows a sloping beam (`head_options.md`). The M1 designs below came first and are kept for comparison: S1 carries more sideways load than M1-H for less weight and cost, and the M1 screws may not be turned under a leading pier unless a second nut is added.
 
 | variant | plumb and braced, lb (kN) | free-standing 1° | 2° | 3° | 5° | turn under load, lb (kN) |
 |---|---|---|---|---|---|---|
@@ -414,8 +414,11 @@ All use material from a steel yard and a fastener house: A53-B Schedule 40 and 8
 
 ## 11. What has not been done
 
+The full account, consideration by consideration and build by build, is [`evidence.md`](evidence.md). In short:
+
 - No physical test. Weld quality, real material strength and thread fit are assumed.
-- Contact with lift-off in the solid models (interfaces are bonded); friction limits at the bearing faces; creep of wood under long holds.
+- The solid cases named in this page's sections 3 and 6 bond every joint. Later cases have contact with lift-off, friction, yielding steel and crushing wood (cap plate under a loose nut, recessed bases, sloping beams, sideways pushes, cribs, lapped shores: `solid_cases.md`); welds and threads are in no solid model.
+- Creep of wood under a long hold, outside the tall-post check.
 - Out-of-plane and torsional behaviour; the stack model is two-dimensional in the weak direction.
-- Soil or pier capacity under the jack, and the beam's own bending and shear at the lift point.
-- Repeat of selected cases in SolidWorks Simulation: the STEP assemblies in `cad/step/` are ready to import.
+- Measured soil or pier capacity under the jack, and the beam's own bending and shear at the lift point.
+- Selected cases were repeated in SolidWorks Simulation (`solidworks/comparison/`); racking, slope and contact cases were not.

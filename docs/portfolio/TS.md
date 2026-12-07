@@ -173,6 +173,30 @@ Total $2,006 for 10, or $201 each; 6 % of that is estimated prices. Sources: [`d
 - 5/8 in (15.9 mm) A307 bolt as the pin
 - inner pipe 58 in (1,473 mm) long, cross holes every 3 in (76.2 mm)
 
+## What was checked for this build, and what was not
+
+Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on [`evidence.md`](../evidence.md). Nothing was load-tested.
+
+| consideration | what exists |
+|---|---|
+| [Strength when plumb: every part in the load path](../evidence.md#plumb) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
+| [Head plate bending under the beam](../evidence.md#head) | solid FE: `results/tables/fea_head_plate.csv`: 4 rows, finest mesh 0.0833 in (2.1 mm), up to 303,540 nodes |
+| Cap plate under the nut (pier jacks) | does not apply to this build |
+| Recessed base plate (low-gap jacks X1 and X2) | does not apply to this build |
+| [Steel bearing on wood](../evidence.md#wood) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows<br>solid FE (generic case, not this build): `results/tables/fea_wood_bearing.csv`: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): `results/tables/fea_plate_on_pine.csv`: 4 rows, up to 63,604 nodes |
+| [Threads: holding, and turning under load](../evidence.md#threads) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
+| [Welds](../evidence.md#welds) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
+| [Lean, racking and tipping when the jack stands free](../evidence.md#lean) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
+| [A beam whose underside is not level](../evidence.md#slope) | hand: `results/tables/tall_slope.csv`: 1 row |
+| [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/cost_tall.csv`: 3 rows<br>model: `results/tables/cost_tall.csv`: 3 rows<br>solid FE: `results/tables/fea_ts_buckling.csv`: 2 rows, finest mesh 0.25 in (6.3 mm), up to 193,633 nodes, all ran to the end |
+| [Pin through telescoping pipes (TS)](../evidence.md#pin) | solid FE: `results/tables/fea_ts_pin.csv`: 4 rows, finest mesh 0.045 in (1.1 mm), up to 292,000 nodes, 0 of 4 ran to the end of the load step |
+| [Geometry and mass](../evidence.md#geometry) | **not analysed** |
+| Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/TS/`](../../solidworks/parts/TS/) |
+| Second analysis in SolidWorks Simulation | 2 studies (`osj_ts_fused_buckling`, `osj_ts_head_plate`); results in [`solidworks/comparison/`](../../solidworks/comparison/README.md) |
+| Load test | **none** |
+
+No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level. Threads and welds are hand checks only, for every build.
+
 ## Changes that address the weak points
 
 - Tack or shim the joint once the height is set to take out the slop between the pipes.

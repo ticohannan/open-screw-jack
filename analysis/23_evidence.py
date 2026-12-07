@@ -14,62 +14,18 @@ from osj.units import dual
 from osj import designs as dz, evidence as ev, notes
 TAB, TOOLS, DOC = ROOT / "results/tables", ROOT / "results/tools", ROOT / "docs"
 BUILDS = ["X1", "X2", "C1A", "C1", "S1", "J1", "J1-C", "TC", "TS"]
-ROCKER = {"C1": "C1R", "C1A": "C1AR", "S1": "S1R"}
-_cache = {}
-
-
-def tab(name):
-    if name not in _cache:
-        p = TAB / f"{name}.csv"
-        _cache[name] = pd.read_csv(p) if p.exists() else pd.DataFrame()
-    return _cache[name]
-
-
-def rows_for(name, col, build):
-    """Rows of a table that belong to a build. A generic table (col None) belongs to every build."""
-    d = tab(name)
-    if d.empty:
-        return d
-    if col is None:
-        return d
-    first = d[col].astype(str).str.split().str[0]                       # 'C1A pivot 2.75' -> 'C1A'
-    return d[first.isin([build, ROCKER.get(build, "~")])]
-
-
-def describe(name, d):
-    """One line on what a table holds for a build: runs, finest mesh, largest model, how many finished."""
-    bits = [f"{len(d)} row{'s' if len(d) != 1 else ''}"]
-    for c in ("mesh_h_in", "plate_h_in"):
-        if c in d and d[c].notna().any():
-            bits.append(f"finest mesh {d[c].min():g} in"); break
-    if "nodes" in d and d.nodes.notna().any():
-        bits.append(f"up to {int(d.nodes.max()):,} nodes")
-    if "finished" in d:
-        f = d.finished.astype(str).str.lower().isin(["true", "1", "1.0"])
-        bits.append("all ran to the end" if f.all() else f"{int(f.sum())} of {len(d)} ran to the end of the load step")
-    return f"`results/tables/{name}.csv`: " + ", ".join(bits)
 
 
 # %% [markdown]
 # ## Coverage matrix: build by consideration
 
 # %%
-cover, detail, word = {}, {}, {}
-for c in ev.C:
-    for b in BUILDS:
-        lv, lines, own_lv = [], [], set()
-        for level in ev.LEVELS:
-            for name, col in c["tables"].get(level, []):
-                d = rows_for(name, col, b)
-                if len(d):
-                    if level not in lv: lv.append(level)
-                    if col is not None: own_lv.add(level)
-                    lines.append(f"{ev.LEVEL_WORD[level]}{' (generic case, not this build)' if col is None else ''}: {describe(name, d)}")
-        word[(c["id"], b)] = " + ".join(ev.LEVEL_WORD[l] + ("" if l in own_lv else " (generic case)") for l in lv); cover[(c["id"], b)] = lv; detail[(c["id"], b)] = lines
-na = lambda c, b: ev.NOT_APPLICABLE.get(c["id"], lambda _: False)(b)
-M = pd.DataFrame([["n/a" if na(c, b) else (word[(c["id"], b)] or "**none**") for b in BUILDS] for c in ev.C], columns=BUILDS, index=[c["title"] for c in ev.C])
+cov = {b: ev.coverage(b) for b in BUILDS}
+M = pd.DataFrame([[cov[b][c["id"]][1] for b in BUILDS] for c in ev.C], columns=BUILDS, index=[c["title"] for c in ev.C])
+M.loc["Second analysis in SolidWorks Simulation"] = [f"{len(ev.solidworks_studies(b))} studies" if ev.solidworks_studies(b) else "**none**" for b in BUILDS]
 M["load test"] = "none"
 M.to_csv(TAB / "evidence_matrix.csv"); print(M.to_string())
+tab = ev._tab
 
 # %% [markdown]
 # ## The page
@@ -91,13 +47,14 @@ L = ["# What was checked, how, and what is missing", "", f"> {notes.DISCLAIMER}"
      "", "## Coverage at a glance", "",
      "**none** means the consideration applies to the build and was not analysed. n/a means the build has no such part.", "",
      "| consideration | " + " | ".join(P(b) for b in BUILDS) + " | load test |", "|---|" + "---|" * (len(BUILDS) + 1)]
-for c, (_, r) in zip(ev.C, M.iterrows()):
-    L.append(f"| [{c['title']}](#{c['id']}) | " + " | ".join(r[b] for b in BUILDS) + " | none |")
+for c in ev.C:
+    L.append(f"| [{c['title']}](#{c['id']}) | " + " | ".join(M.loc[c["title"], b] for b in BUILDS) + " | none |")
+L.append("| [Second analysis in SolidWorks Simulation](../solidworks/comparison/README.md) | " + " | ".join(M.loc["Second analysis in SolidWorks Simulation", b] for b in BUILDS) + " | none |")
 
 L += ["", "## Each consideration", ""]
 for c in ev.C:
-    have = [b for b in BUILDS if cover[(c["id"], b)]]
-    solid = [b for b in BUILDS if "solid" in cover[(c["id"], b)] and any("generic" not in x for x in detail[(c["id"], b)] if x.startswith("solid"))]
+    have = [b for b in BUILDS if cov[b][c["id"]][0] and cov[b][c["id"]][1] != "n/a"]
+    solid = [b for b in BUILDS if any(x.startswith("solid") and "generic" not in x for x in cov[b][c["id"]][2])]
     L += [f'<a id="{c["id"]}"></a>', f"### {c['title']}", "",
           f"**Question.** {c['question']}", "", f"**How it was checked.** {c['how']}", "", f"**Assumes.** {c['assumes']}", "",
           f"**Not covered.** {c['missing']}", "",
@@ -111,26 +68,12 @@ for b in BUILDS:
     g = ls[(ls.variant == b) & ~ls["mode"].str.contains("turning") & (ls.kind.fillna("") != "info")].dropna(subset=["allowable"]).sort_values("allowable")
     if len(g):
         gov, nxt = g.iloc[0], g.iloc[1]
-        L += [f"Hand checks: {len(g)} strength limit states plus the turning limit. Lowest allowable {gov.allowable:,.0f} lb ({gov['mode']}); next {nxt.allowable:,.0f} lb ({nxt['mode']}). "
+        L += [f"Hand checks: {len(g)} strength limit states plus the turning limit. Lowest allowable {gov.allowable:,.0f} lb ({gov.allowable * 4.448222e-3:.3g} kN), {gov['mode']}; next {nxt.allowable:,.0f} lb ({nxt.allowable * 4.448222e-3:.3g} kN), {nxt['mode']}. "
               f"Full list on its [portfolio page](portfolio/{b}.md) and [design sheet](design_sheets/{b}.md).", ""]
-    L += ["| consideration | what exists | ", "|---|---|"]
-    gaps = []
-    for c in ev.C:
-        lines = detail[(c["id"], b)]
-        own = [x for x in lines if "generic" not in x]
-        if na(c, b):
-            L.append(f"| {c['title']} | does not apply to this build |"); continue
-        L.append(f"| {c['title']} | " + ("<br>".join(lines) if lines else "**not analysed**") + " |")
-        if not any(x.startswith("solid") and "generic" not in x for x in lines) and c["id"] not in ("threads", "welds", "geometry", "plumb"):
-            gaps.append(c["title"].split(":")[0].lower())
-    sw = ROOT / "solidworks/parts" / b.replace("-", "")
-    if sw.exists():
-        L.append(f"| Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/{sw.name}/`](../solidworks/parts/{sw.name}/) |")
-    L += ["", ("No solid model of this build for: " + "; ".join(gaps) + "." if gaps else "Every consideration that has a solid case was run for this build."),
-          "Hand only, for every build: threads and welds. No load test.", ""]
+    L += ev.build_table(b) + [""]
 
 sh = pd.read_csv(TAB / "fea_lapped_shore.csv"); cp = pd.read_csv(TOOLS / "crib_checks.csv")
-L += ["## The tools that go with the jacks", "", "| tool | what was done | what is missing | page |", "|---|---|---|---|"]
+L += ["## The tools that go with the jacks", "", "Pads, packers and cribs are defined on [`site_kit.md`](site_kit.md); the tools below have a page each.", "", "| tool | what was done | what is missing | page |", "|---|---|---|---|"]
 for t in ev.TOOLS:
     L.append(f"| {t['title']} | {t['done']} | {t['missing']} | [`{t['page']}`]({t['page']}) |")
 fin = sh[sh.finished.astype(str).str.lower().isin(["true", "1", "1.0"])] if "finished" in sh else sh

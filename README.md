@@ -12,7 +12,7 @@ and reproducible on Linux or Windows.
 code-minimum material and sound welds, not a rating. Proof-load a jack before trusting it, keep cribbing
 beside every jack, and crib or block the load at once after raising it (OSHA 1926.305).
 
-Four things are covered:
+Five things are covered:
 
 - **Short crawl-space jacks** (under about 4 ft (1.22 m)): the table below, [`docs/findings.md`](docs/findings.md) and one
   page per design in [`docs/portfolio/`](docs/portfolio/README.md) with drawings, cut list, weld schedule, build steps,
@@ -22,6 +22,8 @@ Four things are covered:
   sideways bow govern, and a tall jack must be held at both ends.
 - **Low gaps and joists** ([`docs/low_clearance.md`](docs/low_clearance.md)): two jacks that start a lift from a 5 in (127 mm) gap
   under a beam (X1, X2), and a joist jack with a channel head for one 2x (J1, J1-C).
+- **Shoring tools that go with the jacks** ([`docs/tools/`](docs/tools/README.md)): cribs and the steel seat under a jack on a crib,
+  timber shores (one post, and two lapped and clamped), nails and lags, and what holds by friction.
 - **A worked house** ([`docs/mcilhenny.md`](docs/mcilhenny.md)): 24 ft (7.32 m) wide, 1920, 4x6 perimeter beams, 6x6 spine,
   cinderblock piers at 6 or 8 ft (2.44 m). Loads per pier, bearing against 2x and 4x lumber, spreader boards, ground pads,
   and lag screws through the plate holes as minimal bracing.
@@ -32,6 +34,7 @@ Start here:
 |---|---|
 | the whole picture first: one lift at one pier, every piece, the figure that limits it | [`docs/guide.md`](docs/guide.md) |
 | what was checked for each build, by which method, and what was not | [`docs/evidence.md`](docs/evidence.md) |
+| to add a jack or a tool, or send a correction | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | which jack to build | [`docs/ranking.md`](docs/ranking.md): C1A and C1 (cost builds) and S1 (strength build) are the three pier jacks that meet every demand of the worked house |
 | how to build it | [`docs/portfolio/C1A.md`](docs/portfolio/C1A.md), [`docs/portfolio/C1.md`](docs/portfolio/C1.md), [`docs/portfolio/S1.md`](docs/portfolio/S1.md); low gaps: [`X1`](docs/portfolio/X1.md), [`X2`](docs/portfolio/X2.md), [coring press](docs/coring_press.md) for X1's hole; joists: [`J1`](docs/portfolio/J1.md), [`J1-C`](docs/portfolio/J1-C.md); tall: [`TC`](docs/portfolio/TC.md), [`TS`](docs/portfolio/TS.md) |
 | what to buy and where, which wrench, which grease | [`docs/supplies.md`](docs/supplies.md): sellers and item numbers for each build; plain-finish rod and nuts for anything welded |
@@ -96,8 +99,9 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
    past the pipe or screw. A 1/4 in (6.3 mm) head plate on a 1 in (25.4 mm) screw is worth about 3 in (76.2 mm) square however big it is cut.
 3. **Lean is the real hazard.** A short jack on a 4 in (102 mm) base loses about half its free-standing capacity by
    3 degrees; a 42 in (1,067 mm) jack or a 6 ft (1.83 m) post on the same base has nothing left by 3 to 4 degrees.
-4. **A head plate welded to the screw bends the screw** at well under 1 degree of racking. A swivel head
-   avoids that but gives up sideways resistance. Both are quantified.
+4. **A head plate welded to the screw bends the screw** at well under 1 degree of racking, and at a quarter to a third of a degree
+   of beam slope under a pier load. A rocker head (a top plate on a 1 in (25.4 mm) bar) follows the slope with no yield to 1.5 degrees
+   (`docs/head_options.md`). A swivel head avoids the bending but gives up sideways resistance.
 5. **Hold with the screw, lift with something else.** Thread flank pressure limits turning under load to about
    2 kip (8.90 kN) for a 1 in (25.4 mm) bolt and about 3.3 kip (14.7 kN) for 1-1/4 in (31.8 mm) rod, far below what the same screw can hold.
 6. **The solid FE layer corrected a hand formula.** A thin-plate bending formula under-rated the cap plate by
@@ -123,7 +127,7 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 
 13. **A 5 in (127 mm) gap needs the nut below the plate.** A screw standing above its nut gets about 1-3/4 in (44.4 mm) of lift from a 4-3/8 in (111 mm) jack.
     X1 welds a coupling nut through the base plate so it hangs in a hole through the pad: 2 in (50.8 mm) above the pad, 3-1/2 in (88.9 mm) of lift,
-    7.1 kip (31.6 kN) braced, about $35 each at ten. X2 is the same with the 1-1/2 in (38.1 mm) Acme screw. Both need a hole in the ground; a coring press turned down against the beam makes X1's (`docs/coring_press.md`).
+    7.1 kip (31.6 kN) braced, about $43 each at ten. X2 is the same with the 1-1/2 in (38.1 mm) Acme screw. Both need a hole in the ground; a coring press turned down against the beam makes X1's (`docs/coring_press.md`).
 14. **A joist jack can be light.** Six inches of a 2x edge takes 5.1 kip (22.7 kN), and a 12 ft (3.66 m) joist reaches its own bending limit before the jack
     sees about 1.3 kip (5.78 kN). J1 (1-1/4 in (31.8 mm) pipe, 3/4 in-10 rod, channel head) is sized to that, about $38 each at ten.
     A sag that has set cannot be jacked out; the sister is fitted to the joist.
@@ -145,6 +149,8 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 | `results/fea/` | CalculiX input decks (`.inp`), `.dat` and `.sta` output for each solid case |
 | `docs/` | `mcilhenny.md`, `low_clearance.md`, `supplies.md`, `ranking.md`, `cost.md`, `optimization.md`, `tall_lifts.md`, `findings.md`, `methods.md`, `bibliography.md`, `portfolio/`, `design_sheets/`, `decision_table.md` |
 | `docs/explorer/` | `index.html`: one browsable page with the selector, every portfolio page, the house loads, cost and ranking, low gaps and joists, tall lifts, supplies and the SolidWorks hand-off. Open it locally in any browser. |
+| `tools/` | `doc_check.py` and `origin_check.py` (run before every commit), `make_notebooks.py`, and `build_site.py`, which turns the Markdown pages into the web site (`python tools/build_site.py`, output in `_site/`, not committed) |
+| `osj/evidence.py`, `docs/evidence.md` | The engineering record: each consideration, its method and gaps, coverage per build, how the designs changed |
 | `handoff/solidworks/` | `HANDOVER.md` (the runbook), part, assembly and study specs for the SolidWorks + Claude kit, checked with that kit's offline tools; a copy script; the kit tools still to build; a test matrix |
 
 ## Reproduce

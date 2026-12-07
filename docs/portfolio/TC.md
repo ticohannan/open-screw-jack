@@ -156,6 +156,30 @@ Total $964 for 10, or $96 each; 11 % of that is estimated prices. Sources: [`doc
 - No.2 Southern Pine 4x4, pressure treated (wet-service values used)
 - 1 in-8 coupling nut 2-3/4 in (69.8 mm) long
 
+## What was checked for this build, and what was not
+
+Method levels: hand (closed-form), model (beam, frame or stack model), solid FE (CalculiX). Each consideration links to its method, assumptions and gaps on [`evidence.md`](../evidence.md). Nothing was load-tested.
+
+| consideration | what exists |
+|---|---|
+| [Strength when plumb: every part in the load path](../evidence.md#plumb) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
+| [Head plate bending under the beam](../evidence.md#head) | **not analysed** |
+| Cap plate under the nut (pier jacks) | does not apply to this build |
+| Recessed base plate (low-gap jacks X1 and X2) | does not apply to this build |
+| [Steel bearing on wood](../evidence.md#wood) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows<br>solid FE (generic case, not this build): `results/tables/fea_wood_bearing.csv`: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): `results/tables/fea_plate_on_pine.csv`: 4 rows, up to 63,604 nodes |
+| [Threads: holding, and turning under load](../evidence.md#threads) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
+| [Welds](../evidence.md#welds) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
+| [Lean, racking and tipping when the jack stands free](../evidence.md#lean) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
+| [A beam whose underside is not level](../evidence.md#slope) | hand: `results/tables/tall_slope.csv`: 1 row |
+| [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/cost_tall.csv`: 3 rows<br>model: `results/tables/cost_tall.csv`: 3 rows |
+| Pin through telescoping pipes (TS) | does not apply to this build |
+| [Geometry and mass](../evidence.md#geometry) | **not analysed** |
+| Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/TC/`](../../solidworks/parts/TC/) |
+| Second analysis in SolidWorks Simulation | **none** |
+| Load test | **none** |
+
+No solid model of this build itself for: head plate bending under the beam; steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
+
 ## Changes that address the weak points
 
 - A 4x6 braced at mid-height in its weak direction, or TS, for more load.

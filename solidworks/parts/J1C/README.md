@@ -1,6 +1,6 @@
 # J1C: SOLIDWORKS parts and assembly
 
-Built in SOLIDWORKS Student Edition 2025 from the specs in [`handoff/solidworks/sw-parts/specs/`](../../../handoff/solidworks/sw-parts/specs/) (osj_j1c_body, osj_j1c_nut, osj_j1c_screw). The design and its analyses are in [`docs/portfolio/J1C.md`](../../../docs/portfolio/J1C.md); the open CAD to build from is in [`cad/`](../../../cad/).
+Built in SOLIDWORKS Student Edition 2025 from the specs in [`handoff/solidworks/sw-parts/specs/`](../../../handoff/solidworks/sw-parts/specs/) (osj_j1c_body, osj_j1c_nut, osj_j1c_screw). The design and its analyses are in [`docs/portfolio/J1-C.md`](../../../docs/portfolio/J1-C.md); the open CAD to build from is in [`cad/`](../../../cad/).
 
 | File | What |
 |---|---|
