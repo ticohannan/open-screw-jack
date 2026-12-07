@@ -1,4 +1,5 @@
 crib,layers,height_in,mesh_h_in,nodes,finished,load_lb,side_share,hand_hardest_share,hand_allowable_lb,fe_interface_sum_min,fe_hardest_share,fe_hardest_at_in,fe_crossings_lifted,fe_crossings,fe_allowable_lb,fe_over_hand,solid_top_layer,solver_rung
+long crib,8,28.0,1.0,110124,True,6080.0,0.0549,0.319,14528,0.935,0.3081,3.5,0.0,28.0,15051.0,0.965,True,base
 long crib,12,42.0,1.0,138464,True,6080.0,0.0549,0.35,13251,0.934,0.3381,3.5,0.0,44.0,13716.0,0.966,True,base
 short crib,4,14.0,0.5,149237,True,6080.0,0.0549,0.309,15000,0.971,0.2846,7.0,0.0,12.0,16294.0,0.921,False,base
 short crib,4,14.0,0.75,80926,True,6080.0,0.0549,0.309,15000,0.956,0.2846,7.0,0.0,12.0,16294.0,0.921,,
