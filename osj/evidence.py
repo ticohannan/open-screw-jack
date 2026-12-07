@@ -97,7 +97,9 @@ C = [
              "first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. For the tall builds the slope is "
              "turned into an end eccentricity through the stiffness of the wood under the head and put through the column check.",
          assumes="Beam depth 5-1/2 in; one slope direction (along the head's short side); rocker bar left dry.",
-         missing="X1, X2 and the joist jacks have no slope run. S1 at the higher load was run to 0.5 deg only.",
+         missing="X1, X2 and the joist jacks have their own models in the slope case (the nut through a held base plate, a loose head plate on a wrench nut; "
+                 "the channel head with its lugs under one 2x on edge) but no rows in the table yet. The low-gap base is held, not on its pad. "
+                 "S1 at the higher load was run to 0.5 deg only.",
          tables=dict(solid=[("fea_slope", "variant")], hand=[("tall_slope", "build")])),
     dict(id="buckling", title="Buckling of the whole jack and of tall posts",
          page="tall_lifts.md",
@@ -131,7 +133,7 @@ TOOLS = [
               "crossing is below the hand share in every case, on up to three meshes. Sideways pushes of the short cribs through several inches of seat travel, "
               "read at the knee of the push curve: the taller cribs start to rock below the hand tipping figure.",
          missing="The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The long crib's push "
-                 "stops early and gives no reading. The side force in the build table is still the hand figure. Pushes in one direction only. Rough-sawn or mixed lumber. No test."),
+                 "stops early and gives no reading, so the long cribs are rated with the short crib's ratio. Pushes in one direction only. Rough-sawn or mixed lumber. No test."),
     dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh).",
@@ -166,9 +168,9 @@ NOT_APPLICABLE = {"recess": lambda b: not _d(b).recess, "pin": lambda b: not _d(
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
-    dict(date="2026-12-07", item="cribs, 8 and 12 layers", kind="result corrected",
+    dict(date="2026-12-07", item="cribs, 8 and 12 layers", kind="rating",
          was="Sideways pushes reported the largest side force reached and called it a lower bound on the tipping force; the pushes had not peaked.",
-         now="Pushes are read at the knee of the curve, where the crib stops being stiff. The taller cribs start to rock below the hand tipping figure; the ratio is in the check table.",
+         now="Pushes are read at the knee of the curve, where the crib stops being stiff. The taller cribs start to rock below the hand tipping figure; the build table's side force is now the hand figure times that ratio.",
          why="Longer pushes showed the force still creeping up after several inches of travel, which a tipping crib cannot do: it comes from elastic wood and the springs that hold loose "
              "pieces in the model. The knee is close to block tipping once the seat's travel is taken off, and still below it.", page="tools/cribs.md"),
     dict(date="2026-12-07", item="lapped shore", kind="result confirmed",
