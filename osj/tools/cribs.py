@@ -111,3 +111,23 @@ def push_readings(tables_dir, push_table):
                          hand_tip_at_knee_travel=None if kn is None else round((tip_h - kn[0]) / r.height_to_load_in, 3),
                          end_share=r.side_share_end, ran_to_end=bool(abs(r.travel_end_in - r.push_in) < 1e-6)))
     return pd.DataFrame(rows)
+
+
+def side_ratio(readings, crib, layers):
+    """Solid knee / hand figure to rate a crib's side force with, capped at 1, and where it came from.
+    A crib with its own push reading uses it. One without (the push did not reach a knee, or was not run) takes the
+    reading of another crib with the same number of layers if there is one, else the lowest ratio read: the ratio
+    falls as a crib gets more slender, and the short crib is the most slender for its layers."""
+    if readings is None or not len(readings) or "knee_share" not in readings:
+        return 1.0, "no solid reading"
+    r = readings.dropna(subset=["knee_share"]).copy()
+    if not len(r):
+        return 1.0, "no solid reading"
+    r["ratio"] = (r.knee_share / r[["hand_tip_share", "hand_slide_share"]].min(axis=1)).clip(upper=1.0)
+    own = r[(r.crib == crib) & (r.layers == layers)]
+    if len(own):
+        return float(own.ratio.iloc[0]), "solid model of this crib"
+    same = r[r.layers == layers]
+    if len(same):
+        return float(same.ratio.min()), f"solid model of the {same.sort_values('ratio').crib.iloc[0]} with the same layers"
+    return float(r.ratio.min()), "lowest ratio of the cribs pushed"

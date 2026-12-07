@@ -1,5 +1,5 @@
-crib,layers,solid_top_layer,height_in,cut,buy,priced_usd,hardest_share,allowable_lb,tip_share
-short crib,4,False,15.5,2 x 2x12 at 18 in; 8 x 4x4 at 18 in,2x12: not priced; 2 x 4x4 8 ft at $10.78 [HD],21.56,0.309,15000,0.357
-short crib,8,False,29.5,2 x 2x12 at 18 in; 16 x 4x4 at 18 in,2x12: not priced; 4 x 4x4 8 ft at $10.78 [HD],43.12,0.368,12591,0.179
-long crib,8,True,33.0,2 x 2x12 at 24 in; 16 x 4x4 at 24 in; 3 x 4x4 at 24 in,2x12: not priced; 7 x 4x4 8 ft at $10.78 [HD],75.46,0.319,14528,0.254
-long crib,12,True,47.0,2 x 2x12 at 24 in; 24 x 4x4 at 24 in; 3 x 4x4 at 24 in,2x12: not priced; 9 x 4x4 8 ft at $10.78 [HD],97.02,0.35,13251,0.176
+crib,layers,solid_top_layer,height_in,cut,buy,priced_usd,hardest_share,allowable_lb,tip_share,side_hand_share,side_ratio,side_ratio_from,side_share
+short crib,4,False,15.5,2 x 2x12 at 18 in; 8 x 4x4 at 18 in,2x12: not priced; 2 x 4x4 8 ft at $10.78 [HD],21.56,0.309,15000,0.357,0.357,1.0,solid model of this crib,0.357
+short crib,8,False,29.5,2 x 2x12 at 18 in; 16 x 4x4 at 18 in,2x12: not priced; 4 x 4x4 8 ft at $10.78 [HD],43.12,0.368,12591,0.179,0.179,0.844,solid model of this crib,0.151
+long crib,8,True,33.0,2 x 2x12 at 24 in; 16 x 4x4 at 24 in; 3 x 4x4 at 24 in,2x12: not priced; 7 x 4x4 8 ft at $10.78 [HD],75.46,0.319,14528,0.254,0.254,0.844,solid model of the short crib with the same layers,0.214
+long crib,12,True,47.0,2 x 2x12 at 24 in; 24 x 4x4 at 24 in; 3 x 4x4 at 24 in,2x12: not priced; 9 x 4x4 8 ft at $10.78 [HD],97.02,0.35,13251,0.176,0.176,0.765,solid model of the short crib with the same layers,0.135

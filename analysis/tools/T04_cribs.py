@@ -43,7 +43,14 @@ for k, cr in kit.CRIBS.items():
                          priced_usd=round(total, 2), hardest_share=round(cb.hardest_crossing_share(cr, n, top), 3),
                          allowable_lb=round(cr.capacity / 4 / cb.hardest_crossing_share(cr, n, top)),
                          tip_share=round(cb.side_share_to_tip(cr, n, top), 3)))
-builds = pd.DataFrame(brow); builds.to_csv(TAB / "crib_builds.csv", index=False)
+builds = pd.DataFrame(brow)
+_cp = pd.read_csv(ROOT / "results/tables/fea_crib_push.csv") if (ROOT / "results/tables/fea_crib_push.csv").exists() else pd.DataFrame()
+_pr = cb.push_readings(ROOT / "results/tables", _cp)
+_sr = [cb.side_ratio(_pr, r.crib, r.layers) for r in builds.itertuples()]
+builds["side_hand_share"] = [round(min(r.tip_share, cb.MU_WOOD), 3) for r in builds.itertuples()]      # hand: tips or slides, whichever is less
+builds["side_ratio"] = [round(a, 3) for a, _ in _sr]; builds["side_ratio_from"] = [b for _, b in _sr]
+builds["side_share"] = (builds.side_hand_share * builds.side_ratio).round(3)                            # the rated side force / load
+builds.to_csv(TAB / "crib_builds.csv", index=False)
 print(builds.to_string(index=False))
 
 # %% [markdown]
@@ -117,10 +124,10 @@ L = ["# Cribs, the seat under a jack on a crib, and the bearing plate under a po
      "The crib pieces and their layout are defined in [`docs/site_kit.md`](../site_kit.md); sources in [`docs/bibliography.md`](../bibliography.md).", "",
      "![crib](../../results/figs/T04_crib.png)", "",
      "## Cut list and cost", "",
-     "| crib | 4x4 layers | height with the base | pieces to cut | to buy | lumber priced | load allowed, 2 deg out of level | side force that tips it |", "|---|---|---|---|---|---|---|---|"]
+     "| crib | 4x4 layers | height with the base | pieces to cut | to buy | lumber priced | load allowed, 2 deg out of level | side force that starts to move it | hand figure and solid ratio |", "|---|---|---|---|---|---|---|---|---|"]
 for r in builds.itertuples():
     L.append(f"| {r.crib} | {r.layers}{' and a solid top layer' if r.solid_top_layer else ''} | {inmm(r.height_in)} | {r.cut.replace(' in', ' in')} | {r.buy} | {usd(r.priced_usd)} | "
-             f"{lbf(r.allowable_lb)} | {r.tip_share:.2f} of the load |")
+             f"{lbf(r.allowable_lb)} | {r.side_share:.2f} of the load | {r.side_hand_share:.3f} x {r.side_ratio:.2f} ({r.side_ratio_from}) |")
 L += ["",
       "- Lumber: pressure-treated Southern Pine No.2, ground contact, from The Home Depot (Houston stores) [HD] or a lumber yard in [`docs/supplies.md`](../supplies.md). "
       "The 2x12 base boards are not priced: no listing price was read for them.",
@@ -146,7 +153,7 @@ L += ["", f"Flat bar from Steel Supply, L.P., Houston, cut to length at the coun
       "1. A crib stands beside the jack and follows the beam up, so the beam can be let down onto it at any time. Add a layer for every 3-1/2 in (89 mm) of lift.",
       f"2. Height: no more than 3 times the usable width (the site kit's table). Check it with a level; rebuild a crib that is more than {cb.TILT_DEG:g} deg out (about 3/8 in in 12 in, 10 mm in 305 mm).",
       "3. Load it through wood or the seat plate on the crossings, never between them.",
-      "4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is the hand figure for tipping; the solid model starts to rock below it (checks below).",
+      "4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is where a crib under load starts to rock or slide: the hand figure times the solid model's ratio (checks below).",
       "5. Pre-load a new crib (let the beam down on it and lift off again) before trusting its height: gaps between rough pieces close.",
       "6. A 4x4 post that stands on, or under, the side grain of a header or sole gets a post bearing plate at that end when it carries more than the bare-post figure below.", "",
       "## Checks behind it", ""]
@@ -156,7 +163,7 @@ if len(checks):
     L += ["", "Solid model: every piece its own body resting on the next through contact, so a crossing can lift (case f17, [`docs/solid_cases.md`](../solid_cases.md)). "
           "On the crossing loads the hand check is on the safe side. On the side force it is not, for the taller cribs: pushed sideways at the seat, the solid crib stops being stiff "
           f"(the knee: slope under {cb.KNEE_STIFFNESS:.0%} of the starting slope) below the hand figure, because the crossings on the far side unload one after another before the whole crib tips, "
-          "and because the load has moved sideways with the seat by then. The side force in the build table is the hand figure; multiply it by the ratio here. "
+          "and because the load has moved sideways with the seat by then. The side force in the build table is the hand figure (tipping about the crossings' outer edge, or sliding at friction 0.4*, whichever is less) times the ratio here, capped at 1; a crib with no reading of its own takes the ratio of the short crib with the same layers, which is the more slender. "
           "After the knee the model's force creeps up again as the push goes on. That is not counted: the wood in the push model is elastic, so piece edges never crush, "
           "and each loose piece is held by a soft spring (5 lb/in) so the solver can start.", ""]
 rows = [("one crossing of two 4x4s, wet", fine("cross_wet")), ("4x4 post on the side grain of a 4x6, wet", fine("post_bare")), ("the same with the post bearing plate", fine("post_plate")),

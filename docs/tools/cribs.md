@@ -6,12 +6,12 @@ Calculated, not tested. Written by `analysis/tools/T04_cribs.py`; hand checks in
 
 ## Cut list and cost
 
-| crib | 4x4 layers | height with the base | pieces to cut | to buy | lumber priced | load allowed, 2 deg out of level | side force that tips it |
-|---|---|---|---|---|---|---|---|
-| short crib | 4 | 15.5 in (394 mm) | 2 x 2x12 at 18 in; 8 x 4x4 at 18 in | 2x12: not priced; 2 x 4x4 8 ft at $10.78 [HD] | $21.56 | 15,000 lb (66.7 kN) | 0.36 of the load |
-| short crib | 8 | 29.5 in (749 mm) | 2 x 2x12 at 18 in; 16 x 4x4 at 18 in | 2x12: not priced; 4 x 4x4 8 ft at $10.78 [HD] | $43.12 | 12,591 lb (56.0 kN) | 0.18 of the load |
-| long crib | 8 and a solid top layer | 33 in (838 mm) | 2 x 2x12 at 24 in; 16 x 4x4 at 24 in; 3 x 4x4 at 24 in | 2x12: not priced; 7 x 4x4 8 ft at $10.78 [HD] | $75.46 | 14,528 lb (64.6 kN) | 0.25 of the load |
-| long crib | 12 and a solid top layer | 47 in (1194 mm) | 2 x 2x12 at 24 in; 24 x 4x4 at 24 in; 3 x 4x4 at 24 in | 2x12: not priced; 9 x 4x4 8 ft at $10.78 [HD] | $97.02 | 13,251 lb (58.9 kN) | 0.18 of the load |
+| crib | 4x4 layers | height with the base | pieces to cut | to buy | lumber priced | load allowed, 2 deg out of level | side force that starts to move it | hand figure and solid ratio |
+|---|---|---|---|---|---|---|---|---|
+| short crib | 4 | 15.5 in (394 mm) | 2 x 2x12 at 18 in; 8 x 4x4 at 18 in | 2x12: not priced; 2 x 4x4 8 ft at $10.78 [HD] | $21.56 | 15,000 lb (66.7 kN) | 0.36 of the load | 0.357 x 1.00 (solid model of this crib) |
+| short crib | 8 | 29.5 in (749 mm) | 2 x 2x12 at 18 in; 16 x 4x4 at 18 in | 2x12: not priced; 4 x 4x4 8 ft at $10.78 [HD] | $43.12 | 12,591 lb (56.0 kN) | 0.15 of the load | 0.179 x 0.84 (solid model of this crib) |
+| long crib | 8 and a solid top layer | 33 in (838 mm) | 2 x 2x12 at 24 in; 16 x 4x4 at 24 in; 3 x 4x4 at 24 in | 2x12: not priced; 7 x 4x4 8 ft at $10.78 [HD] | $75.46 | 14,528 lb (64.6 kN) | 0.21 of the load | 0.254 x 0.84 (solid model of the short crib with the same layers) |
+| long crib | 12 and a solid top layer | 47 in (1194 mm) | 2 x 2x12 at 24 in; 24 x 4x4 at 24 in; 3 x 4x4 at 24 in | 2x12: not priced; 9 x 4x4 8 ft at $10.78 [HD] | $97.02 | 13,251 lb (58.9 kN) | 0.14 of the load | 0.176 x 0.77 (solid model of the short crib with the same layers) |
 
 - Lumber: pressure-treated Southern Pine No.2, ground contact, from The Home Depot (Houston stores) [HD] or a lumber yard in [`docs/supplies.md`](../supplies.md). The 2x12 base boards are not priced: no listing price was read for them.
 - Lengths in the cut column are in inches: 18 in (457 mm) for the short crib, 24 in (610 mm) for the long one.
@@ -41,7 +41,7 @@ Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced 
 1. A crib stands beside the jack and follows the beam up, so the beam can be let down onto it at any time. Add a layer for every 3-1/2 in (89 mm) of lift.
 2. Height: no more than 3 times the usable width (the site kit's table). Check it with a level; rebuild a crib that is more than 2 deg out (about 3/8 in in 12 in, 10 mm in 305 mm).
 3. Load it through wood or the seat plate on the crossings, never between them.
-4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is the hand figure for tipping; the solid model starts to rock below it (checks below).
+4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is where a crib under load starts to rock or slide: the hand figure times the solid model's ratio (checks below).
 5. Pre-load a new crib (let the beam down on it and lift off again) before trusting its height: gaps between rough pieces close.
 6. A 4x4 post that stands on, or under, the side grain of a header or sole gets a post bearing plate at that end when it carries more than the bare-post figure below.
 
@@ -59,7 +59,7 @@ Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced 
 | side force at which the crib starts to move, share of the load | short crib, 8 layers | 0.179 | 0.151 | 0.84 | hand: tips. Knee of the push curve at 0.18 in of travel; pushed 3 in, side share 0.283 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 12 layers | 0.119 | 0.091 | 0.77 | hand: tips. Knee of the push curve at 0.34 in of travel; pushed 3 in, side share 0.163 at the end |
 
-Solid model: every piece its own body resting on the next through contact, so a crossing can lift (case f17, [`docs/solid_cases.md`](../solid_cases.md)). On the crossing loads the hand check is on the safe side. On the side force it is not, for the taller cribs: pushed sideways at the seat, the solid crib stops being stiff (the knee: slope under 10% of the starting slope) below the hand figure, because the crossings on the far side unload one after another before the whole crib tips, and because the load has moved sideways with the seat by then. The side force in the build table is the hand figure; multiply it by the ratio here. After the knee the model's force creeps up again as the push goes on. That is not counted: the wood in the push model is elastic, so piece edges never crush, and each loose piece is held by a soft spring (5 lb/in) so the solver can start.
+Solid model: every piece its own body resting on the next through contact, so a crossing can lift (case f17, [`docs/solid_cases.md`](../solid_cases.md)). On the crossing loads the hand check is on the safe side. On the side force it is not, for the taller cribs: pushed sideways at the seat, the solid crib stops being stiff (the knee: slope under 10% of the starting slope) below the hand figure, because the crossings on the far side unload one after another before the whole crib tips, and because the load has moved sideways with the seat by then. The side force in the build table is the hand figure (tipping about the crossings' outer edge, or sliding at friction 0.4*, whichever is less) times the ratio here, capped at 1; a crib with no reading of its own takes the ratio of the short crib with the same layers, which is the more slender. After the knee the model's force creeps up again as the push goes on. That is not counted: the wood in the push model is elastic, so piece edges never crush, and each loose piece is held by a soft spring (5 lb/in) so the solver can start.
 
 Bearing across the grain, from the solid model with the wood crushing (case f15):
 

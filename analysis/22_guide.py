@@ -153,7 +153,7 @@ keys = list(B.build)
 for i in range(0, len(keys), 3):
     gallery.append("| " + " | ".join(f'<img src="portfolio/img/{k}_views.png" width="250"><br>{P(k)}: {dz.BY_KEY[k].title.split(":")[0]}' for k in keys[i:i + 3]) + " |")
 
-crib_rows = "\n".join(f"| {r.crib}, {r.layers} layers | {r.height_in:g} in | {lb(r.allowable_lb)} | {r.tip_share * 100:.0f} % of the load | {usd(r.priced_usd)} plus two 2x12 |" for r in cribs.itertuples())
+crib_rows = "\n".join(f"| {r.crib}, {r.layers} layers | {r.height_in:g} in | {lb(r.allowable_lb)} | {r.side_share * 100:.0f} % of the load | {usd(r.priced_usd)} plus two 2x12 |" for r in cribs.itertuples())
 shore_rows = "\n".join(f"| {r.shore_ft} ft | {r.reach_min_in:g} to {r.reach_max_in:g} in | {lb(r.allowable_lb)} | {lb(single.loc[r.shore_ft, 'allowable_lb'])} | {usd(r.total_usd)} |" for r in sbuild.itertuples())
 tall_rows = "\n".join(f"| {P(k)} | {lb(tslope.loc[k].iloc[2])} | {lb(tslope.loc[k].iloc[3])} | {lb(tslope.loc[k].iloc[5])} | {lb(tslope.loc[k].iloc[6])} | {lb(tslope.loc[k].iloc[7])} |" for k in ("TC", "TS"))
 
@@ -247,7 +247,7 @@ beam never has more than one layer to fall. It is no taller than {kit.CRIB_HEIGH
 
 ![Crib and seat](../results/figs/T04_crib.png)
 
-| crib | height | allowable | side force that tips it | 4x4 lumber |
+| crib | height | allowable | side force that starts to move it | 4x4 lumber |
 |---|---|---|---|---|
 {crib_rows}
 
