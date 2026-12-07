@@ -450,6 +450,7 @@ Crib, solid model against hand check (`results/tools/crib_checks.csv`):
 | hardest crossing, share of the load | short crib, 4 layers | 0.309 | 0.2846 | 0.921 | mesh 0.5 in (12.7 mm) |
 | hardest crossing, share of the load | short crib, 8 layers | 0.368 | 0.3396 | 0.923 | mesh 1 in (25.4 mm) |
 | hardest crossing, share of the load | short crib, 12 layers | 0.427 | 0.3979 | 0.932 | mesh 0.7 in (17.8 mm) |
+| side force at which the crib starts to move, share of the load | long crib, 8 layers | 0.254 | 0.249 | 0.98 | hand: tips. Knee of the push curve at 0.31 in (7.9 mm) of travel; pushed 1 in (25.4 mm), side share 0.255 at the end |
 | side force at which the crib starts to move, share of the load | long crib, 12 layers | 0.176 | nan | nan | hand: tips. The push stopped at 0.34 in (8.6 mm) of 1 in (25.4 mm), still stiff (side share 0.128): no reading |
 | side force at which the crib starts to move, share of the load | short crib, 4 layers | 0.357 | 0.389 | 1.09 | hand: tips. Knee of the push curve at 0.17 in (4.3 mm) of travel; pushed 1 in (25.4 mm), side share 0.366 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers | 0.179 | 0.151 | 0.844 | hand: tips. Knee of the push curve at 0.18 in (4.6 mm) of travel; pushed 3 in (76.2 mm), side share 0.283 at the end |

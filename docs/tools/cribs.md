@@ -10,7 +10,7 @@ Calculated, not tested. Written by `analysis/tools/T04_cribs.py`; hand checks in
 |---|---|---|---|---|---|---|---|---|
 | short crib | 4 | 15.5 in (394 mm) | 2 x 2x12 at 18 in; 8 x 4x4 at 18 in | 2x12: not priced; 2 x 4x4 8 ft at $10.78 [HD] | $21.56 | 15,000 lb (66.7 kN) | 0.36 of the load | 0.357 x 1.00 (solid model of this crib) |
 | short crib | 8 | 29.5 in (749 mm) | 2 x 2x12 at 18 in; 16 x 4x4 at 18 in | 2x12: not priced; 4 x 4x4 8 ft at $10.78 [HD] | $43.12 | 12,591 lb (56.0 kN) | 0.15 of the load | 0.179 x 0.84 (solid model of this crib) |
-| long crib | 8 and a solid top layer | 33 in (838 mm) | 2 x 2x12 at 24 in; 16 x 4x4 at 24 in; 3 x 4x4 at 24 in | 2x12: not priced; 7 x 4x4 8 ft at $10.78 [HD] | $75.46 | 14,528 lb (64.6 kN) | 0.21 of the load | 0.254 x 0.84 (solid model of the short crib with the same layers) |
+| long crib | 8 and a solid top layer | 33 in (838 mm) | 2 x 2x12 at 24 in; 16 x 4x4 at 24 in; 3 x 4x4 at 24 in | 2x12: not priced; 7 x 4x4 8 ft at $10.78 [HD] | $75.46 | 14,528 lb (64.6 kN) | 0.25 of the load | 0.254 x 0.98 (solid model of this crib) |
 | long crib | 12 and a solid top layer | 47 in (1194 mm) | 2 x 2x12 at 24 in; 24 x 4x4 at 24 in; 3 x 4x4 at 24 in | 2x12: not priced; 9 x 4x4 8 ft at $10.78 [HD] | $97.02 | 13,251 lb (58.9 kN) | 0.14 of the load | 0.176 x 0.77 (solid model of the short crib with the same layers) |
 
 - Lumber: pressure-treated Southern Pine No.2, ground contact, from The Home Depot (Houston stores) [HD] or a lumber yard in [`docs/supplies.md`](../supplies.md). The 2x12 base boards are not priced: no listing price was read for them.
@@ -54,6 +54,7 @@ Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced 
 | hardest crossing, share of the load | short crib, 4 layers | 0.309 | 0.285 | 0.92 | mesh 0.5 in |
 | hardest crossing, share of the load | short crib, 8 layers | 0.368 | 0.340 | 0.92 | mesh 1 in |
 | hardest crossing, share of the load | short crib, 12 layers | 0.427 | 0.398 | 0.93 | mesh 0.7 in |
+| side force at which the crib starts to move, share of the load | long crib, 8 layers | 0.254 | 0.249 | 0.98 | hand: tips. Knee of the push curve at 0.31 in of travel; pushed 1 in, side share 0.255 at the end |
 | side force at which the crib starts to move, share of the load | long crib, 12 layers | 0.176 | nan | nan | hand: tips. The push stopped at 0.34 in of 1 in, still stiff (side share 0.128): no reading |
 | side force at which the crib starts to move, share of the load | short crib, 4 layers | 0.357 | 0.389 | 1.09 | hand: tips. Knee of the push curve at 0.17 in of travel; pushed 1 in, side share 0.366 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers | 0.179 | 0.151 | 0.84 | hand: tips. Knee of the push curve at 0.18 in of travel; pushed 3 in, side share 0.283 at the end |
