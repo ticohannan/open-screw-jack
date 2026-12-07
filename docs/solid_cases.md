@@ -230,6 +230,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 
 | crib | load | side force / load at the knee: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | the same with the knee's travel taken off | seat travel at the knee | pushed to | side force / load at the end | run |
 |---|---|---|---|---|---|---|---|---|---|
+| long crib, 8 layers | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.254 | - | - | nan of 1 in (nan mm) | nan | none |
 | long crib, 12 layers | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.34 of 1 in (9 mm) | 0.128 | none |
 | short crib, 4 layers | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.345 | 0.17 in (4.2 mm) | 1.00 of 1 in (25 mm) | 0.366 | base |
 | short crib, 8 layers | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 3.00 of 3 in (76 mm) | 0.283 | base |
