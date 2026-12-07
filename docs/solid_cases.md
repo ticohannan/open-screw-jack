@@ -218,12 +218,23 @@ The hand allowable is the design value; the wood's mean crushing stress is 1.67 
 
 | crib | height | hardest crossing, share of the load: solid model | hand check | crossings that lift | allowable by the wet bearing of the hardest crossing: solid / hand | mesh |
 |---|---|---|---|---|---|---|
-| long crib, 12 layers | 42 in (1067 mm) | not finished | 0.342 | - | - / 13,549 lb (60.3 kN) | 1 in (25.4 mm) |
+| long crib, 12 layers | 42 in (1067 mm) | 0.338 | 0.350 | 0 of 44 | 13,716 lb (61.0 kN) / 13,251 lb (58.9 kN) | 1 in (25.4 mm) |
 | short crib, 4 layers | 14 in (356 mm) | 0.285 | 0.309 | 0 of 12 | 16,294 lb (72.5 kN) / 15,000 lb (66.7 kN) | 0.75 in (19.0 mm) |
 | short crib, 8 layers | 28 in (711 mm) | 0.340 | 0.368 | 0 of 28 | 13,655 lb (60.7 kN) / 12,591 lb (56.0 kN) | 1 in (25.4 mm) |
 | short crib, 12 layers | 42 in (1067 mm) | 0.399 | 0.427 | 0 of 44 | 11,613 lb (51.7 kN) / 10,849 lb (48.3 kN) | 1 in (25.4 mm) |
 
 The crib stands 2 deg out of level with a side load of 2 % of the load, on a 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) seat; the layers rest on each other through contact at the crossings and can lift. The hand check (cribs: [`docs/site_kit.md`](site_kit.md)) gives the hardest crossing P/4 x (1 + offset / half the crossing spacing).
+
+Pushed sideways at the seat with the load held (case f17, push mode), the side force as a share of the load:
+
+| crib | load | peak side force / load: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | seat travel at the peak | run |
+|---|---|---|---|---|---|---|
+| long crib, 12 layers | 6,080 lb (27.0 kN) | 0.128 | 0.40 | 0.176 | 0.34 in (8.7 mm) (still rising at the end) | none |
+| short crib, 4 layers | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.16 in (4.2 mm) | base |
+| short crib, 8 layers | 6,080 lb (27.0 kN) | 0.185 | 0.40 | 0.179 | 1.00 in (25.4 mm) (still rising at the end) | small_step |
+| short crib, 12 layers | 6,080 lb (27.0 kN) | 0.105 | 0.40 | 0.119 | 1.00 in (25.4 mm) (still rising at the end) | base |
+
+The smaller of the two hand figures is what a crib should take sideways before it moves; friction 0.4* is an assumed value for wood on wood.
 
 ## Two 4x4s lapped and clamped (case f18)
 

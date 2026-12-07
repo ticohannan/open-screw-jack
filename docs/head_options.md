@@ -64,6 +64,8 @@ Standing free, pushed sideways across the beam (where the rocker does not turn),
 |---|---|---|---|
 | C1A | 3,040 lb (13.5 kN) | 8.8 deg (2.88 in (73.0 mm) at the head) | 7.3 deg (2.37 in (60.3 mm)) |
 | C1A | 6,080 lb (27.0 kN) | 8.4 deg (2.75 in (69.9 mm) at the head) | 5.8 deg (1.88 in (47.7 mm)) |
+| C1AR | 3,040 lb (13.5 kN) | 8.3 deg (2.96 in (75.3 mm) at the head) | 6.9 deg (2.44 in (61.9 mm)) |
+| C1AR | 6,080 lb (27.0 kN) | 7.8 deg (2.79 in (70.7 mm) at the head) | 5.8 deg (2.06 in (52.4 mm)) |
 | C1R | 3,040 lb (13.5 kN) | 7.4 deg (2.66 in (67.6 mm) at the head) | 5.9 deg (2.13 in (54.0 mm)) |
 | C1R | 6,080 lb (27.0 kN) | 6.7 deg (2.41 in (61.3 mm) at the head) | 4.7 deg (1.67 in (42.5 mm)) |
 | S1 | 3,040 lb (13.5 kN) | 9.0 deg (3.10 in (78.8 mm) at the head) | 8.0 deg (2.73 in (69.3 mm)) |
