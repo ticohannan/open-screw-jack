@@ -250,7 +250,16 @@ if len(oth):
           "the thinner screw (J1) first. A joist that sags slopes at its ends; set a joist jack near mid-span, where the joist is level, or pack the head.",
           "- The steel is elastic in this model, so a stress above yield in the column of largest stresses is only a measure of how far past the limit the slope goes. "
           "Where the wood's edge crushes at a smaller slope than the screw yields, the wood is dented first.",
-          "- The base of X1 and X2 is held in the model. On its pad the base can tilt a little, which sheds bending from the screw, so the held base is the harder case.", ""]
+          "- The base of X1 and X2 is held in the rows above. Rows marked pad, where there are any, have the base plate on its wood pad with contact that can open; "
+          "which of the two is harder on the screw is read from the table, not assumed.", ""]
+    padr = sl[sl.variant.str.endswith(" pad")]
+    if len(padr):
+        L += ["| jack, base on its pad | load | screw when level | slope at first yield of the screw | largest screw stress in the run | ran to | mesh |", "|---|---|---|---|---|---|---|"]
+        for r in finest(padr, ["variant", "load_lb"]).sort_values(["variant", "load_lb"]).itertuples():
+            L.append(f"| {r.variant.split()[0]} | {lbf(r.load_lb)} | {ks(r.screw_nominal_psi_level)} | {nr(r.slope_at_36ksi_nominal_deg, r.slope_run_deg)} | "
+                     f"{ks(r.screw_nominal_psi_max)} at {r.slope_at_nominal_max_deg:g} deg | {r.slope_run_deg:g} deg | {dec(r.mesh_h_in)} |")
+        L.append("")
+
 L += ["## Rocker head: what still reaches the screw", ""]
 ks = lambda v: f"{v / 1000:.1f} ksi ({v * 0.00689476:.0f} MPa)" if v is not None and pd.notna(v) else "-"
 if len(rock):

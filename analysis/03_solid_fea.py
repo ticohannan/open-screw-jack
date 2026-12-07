@@ -11,7 +11,7 @@ import os, sys, pathlib, math, json
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
 import numpy as np, pandas as pd
-from osj import fea, checks as ck, designs as dz
+from osj import fea, checks as ck, designs as dz, kit
 from osj.data import E_STEEL, Pipe
 from osj.plotstyle import use, SERIES, SEQ, MUTED, INK2, note
 plt = use()
@@ -932,7 +932,13 @@ if want("f11"):
                 s.cyl(0.0, zh, j.screw.d_minor / 2, "NUT", min(h, 0.15))
                 s.hexprism(zh - j.wrench_h, j.wrench_h, j.head_af, "NUT", h, r_in=j.screw.d_minor / 2)
                 za_f, zb_f = zc, zh - j.wrench_h                                              # the free screw: nut top to wrench nut
+                PADB = os.environ.get("OSJ_F11_BASE", "held") == "pad"                        # the base plate on its wood pad (contact, can lift) instead of held
+                if PADB:
+                    bp = [it for it in lay if it["name"] == "base plate/wood pad"][0]; tp = kit.PAD_A.layers[0].t; rp = dz.pad_hole_d(j) / 2
+                    assert rp > rn + 0.02, "the pad's hole must clear the nut"
+                    s.box(-j.base[0] / 2 - 1.0, -j.base[0] / 2 - 1.0, -tp, j.base[0] + 2.0, j.base[0] + 2.0, tp, "PADW", 1.5 * h, hole_r=rp)
             else:
+                PADB = False
                 z0 = 2.0; t = j.cap[1]; zc = z0 + t; zh = zc + j.h_screw
                 s.cyl(0, z0, j.body.OD / 2, "STEEL", 1.5 * h, r_in=j.body.ID / 2)
                 s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", h, hole_r=hole / 2)
@@ -983,6 +989,11 @@ if want("f11"):
                       and bb(tg)[3] < rw and bb(tg)[4] < rw and bb(tg)[0] > -rw and bb(tg)[1] > -rw]
                 assert i4, "no face between the wrench nut and the head plate"
                 m4, s4 = s.split(i4, {"HEAD"})                        # m4: nut and screw top; s4: head plate underside
+                if PADB:
+                    i5 = [tg for d, tg in gmsh.model.getEntities(2) if abs(com(tg)[2]) < 1e-6 and abs(bb(tg)[5] - bb(tg)[2]) < 1e-6
+                          and max(abs(bb(tg)[0]), abs(bb(tg)[3]), abs(bb(tg)[1]), abs(bb(tg)[4])) < j.base[0] / 2 + 1e-3]
+                    assert i5, "no face between the base plate and the pad"
+                    m5, s5 = s.split(i5, {"PADW"})                    # m5: base plate underside; s5: pad top
             plat = sorted({int(v) for v in s.elems["PLAT"][1].ravel()})
             R, Q = int(s.nid.max()) + 1, int(s.nid.max()) + 2
             pivot = os.environ.get("OSJ_F11_PIVOT", "beam")          # where the beam turns: "beam" (default, 0.3 in above the wood layer),
@@ -1023,6 +1034,12 @@ if want("f11"):
                     f"*ELEMENT, TYPE=SPRING1, ELSET=WTX\n{e0 + 4}, {wt[0]}\n{e0 + 5}, {wt[1]}", "*SPRING, ELSET=WTX\n1\n20.",
                     f"*ELEMENT, TYPE=SPRING1, ELSET=WTY\n{e0 + 6}, {wt[0]}\n{e0 + 7}, {wt[1]}", "*SPRING, ELSET=WTY\n2\n20.",
                     f"*ELEMENT, TYPE=SPRING1, ELSET=WTZ\n{e0 + 8}, {wt[0]}\n{e0 + 9}, {wt[1]}", "*SPRING, ELSET=WTZ\n3\n20."])   # hold the loose top plate until its contacts close
+            if PADB:    # the base plate on the pad: contact that can open, friction as wood on steel; soft springs stop it drifting
+                wb = [s.nearest(j.base[0] / 2, 0, t / 2), s.nearest(-j.base[0] / 2, 0, t / 2)]
+                extra += "\n" + "\n".join([
+                    s.contact_cards(s5, m5, k=2.0e5, mu=mu, name="C5", stick=2.0e4),
+                    f"*ELEMENT, TYPE=SPRING1, ELSET=WBX\n{e0 + 10}, {wb[0]}\n{e0 + 11}, {wb[1]}", "*SPRING, ELSET=WBX\n1\n20.",
+                    f"*ELEMENT, TYPE=SPRING1, ELSET=WBY\n{e0 + 12}, {wb[0]}\n{e0 + 13}, {wb[1]}", "*SPRING, ELSET=WBY\n2\n20."])
             if rec:     # hold the loose head plate until its contacts close
                 wt = [s.nearest(hw / 2, 0, zh + ht / 2), s.nearest(-hw / 2, 0, zh + ht / 2)]
                 extra += "\n" + "\n".join([
@@ -1038,14 +1055,15 @@ if want("f11"):
                 st2 = (f"*STEP, NLGEOM, INC=400\n*STATIC\n{sinc}, 1., 1e-6, {sinc}\n*BOUNDARY\n{Q}, 1, 1, {math.radians(slope):.8g}\n"
                        "*NODE PRINT, NSET=NROT\nRF\n*NODE PRINT, NSET=NREF\nRF\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
             st_ = fea.STEEL_EL if (elastic or slope) else fea.STEEL_PL
-            mats = [st_, st_.replace("NAME=STEEL", "NAME=NUT"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=PLAT")] + ([st_.replace("NAME=STEEL", "NAME=PIN")] if rk else []) + ([st_.replace("NAME=STEEL", "NAME=HEAD")] if rec else [])
+            mats = [st_, st_.replace("NAME=STEEL", "NAME=NUT"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=PLAT")] + ([st_.replace("NAME=STEEL", "NAME=PIN")] if rk else []) + ([st_.replace("NAME=STEEL", "NAME=HEAD")] if rec else []) + ([f"*MATERIAL, NAME=PADW\n*ELASTIC\n{bp['ks'] * tp:.1f}, 0.\n"] if PADB else [])
             if hc:      # stiffness ks over the layer's height and crushing pressure fu, both per unit of plan area (gaps counted)
                 mats.append(f"*MATERIAL, NAME=WOOD\n*ELASTIC\n{hb['ks'] * hc / fill:.6g}, 0.\n" +
                             ("" if wood == "columns_elastic" else f"*PLASTIC\n{hb['fu'] / fill:.6g}, 0.\n{1.1 * hb['fu'] / fill:.6g}, 1.\n"))
             ymap = os.environ.get("OSJ_F11_MAP", "") == "1"           # vertical load only: where and when the steel yields
             if ymap:
                 st1 = st1.replace("0.25, 1., 1e-6, 0.5", "0.1, 1., 1e-6, 0.1").replace("*END STEP", "*EL FILE\nS, PEEQ\n*END STEP")
-            job = s.write(mats, lambda x, y, z: abs(z) < 1e-6, [dict(kind="raw", text=st1)] + ([] if ymap else [dict(kind="raw", text=st2)]), extra=extra)
+            zfix = -tp if PADB else 0.0
+            job = s.write(mats, lambda x, y, z: abs(z - zfix) < 1e-6, [dict(kind="raw", text=st1)] + ([] if ymap else [dict(kind="raw", text=st2)]), extra=extra)
             if slope and os.environ.get("OSJ_F11_REREAD") == "1" and (FEA / tag / f"{job}.frd").exists():
                 rc = 0                                                # read the results already on disk again, no solve
             else:
@@ -1603,6 +1621,28 @@ if want("f17"):
                                 peak_side_share=round(float(cur.side_force_lb[ip]) / P, 3), travel_at_peak_in=float(cur.travel_in[ip]),
                                 travel_end_in=float(cur.travel_in.iloc[-1]), side_share_end=round(float(cur.side_force_lb.iloc[-1]) / P, 3))
                 print(prow, flush=True)
+                # where each piece is at the last converged increment: sideways travel, lift and tilt, to see which one lets go
+                frd_ = FEA / tag / f"{job}.frd"
+                dl = [bk for bk in s.read_frd(job) if bk["name"] == "DISP"] if frd_.exists() else []
+                if dl:
+                    u = s.field(dl[-1], 3); x_, y_, z_ = s.xyz.T; mrow = []; ax = PDOF - 1
+                    for mat, (ids, conn) in s.elems.items():
+                        if not (mat.startswith("L") and mat[1:].isdigit()):
+                            continue
+                        k_ = int(mat[1:]); nd = np.array([s.idx[int(n_)] for n_ in np.unique(conn)]); cross = (y_ if k_ % 2 == 0 else x_)[nd]
+                        groups = [("whole", np.ones(len(nd), bool))] if (top and k_ == nl) or np.ptp(cross) < W4 + 1e-6 else [("-", cross < 0), ("+", cross >= 0)]
+                        for nm_, m_ in groups:
+                            q = nd[m_]; q = q[~np.isnan(u[q, 0])]
+                            if len(q) < 4:
+                                continue
+                            c_ = (x_ if ax == 0 else y_)[q]; tilt = float(np.polyfit(c_ - c_.mean(), u[q, 2], 1)[0]) if np.ptp(c_) > 1e-6 else 0.0
+                            mrow.append(dict(layer=k_, piece=nm_, runs_along="x" if k_ % 2 == 0 else "y", z_mid_in=round(float(z_[q].mean()), 2), travel_in=round(float(u[q, ax].mean()), 4),
+                                             other_way_in=round(float(u[q, 1 - ax].mean()), 4), lift_in=round(float(u[q, 2].mean()), 4), lift_max_in=round(float(u[q, 2].max()), 4),
+                                             tilt_deg=round(math.degrees(math.atan(tilt)), 3)))
+                    if mrow:
+                        ml = pd.DataFrame(mrow).sort_values(["layer", "piece"]); ml["slip_on_layer_below_in"] = ml.travel_in - ml.layer.map(ml.groupby("layer").travel_in.mean().shift(1)).fillna(0.0)
+                        ml.to_csv(TAB / (f"crib_push_layers_{cname}_{nl}_{int(round(h * 1000))}_{PUSH:g}".replace("_0.", "_0p") + var + ".csv"), index=False)
+                        print(ml.to_string(index=False), flush=True)
                 if var:
                     prow.update(spring_lb_in=SPR, push_dof=PDOF)
                     merge_rows("fea_crib_push_checks.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in", "spring_lb_in", "push_dof"])

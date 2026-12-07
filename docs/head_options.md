@@ -52,7 +52,7 @@ First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. Readin
 - **Loose head (X1, X2).** The plate rocks on the wrench nut, so the screw's stress rises, then falls or levels off as the bearing moves, and climbs again late in the run. X2 does not reach yield at either load. X1 does not cross it before 1.15 deg, but at 6,080 lb (27.0 kN) it stands at 100% of yield at 0.5 deg already: on a sloping beam use X1 for the holding load only, and X2 or a tapered packer where one pier may take a doubled load.
 - **Channel head (J1, J1-C).** Welded to the screw like the pier jacks' plate, and it behaves the same: the screw yields at 0.17 to 0.57 deg, the thinner screw (J1) first. A joist that sags slopes at its ends; set a joist jack near mid-span, where the joist is level, or pack the head.
 - The steel is elastic in this model, so a stress above yield in the column of largest stresses is only a measure of how far past the limit the slope goes. Where the wood's edge crushes at a smaller slope than the screw yields, the wood is dented first.
-- The base of X1 and X2 is held in the model. On its pad the base can tilt a little, which sheds bending from the screw, so the held base is the harder case.
+- The base of X1 and X2 is held in the rows above. Rows marked pad, where there are any, have the base plate on its wood pad with contact that can open; which of the two is harder on the screw is read from the table, not assumed.
 
 ## Rocker head: what still reaches the screw
 

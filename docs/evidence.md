@@ -19,7 +19,7 @@ Each solver was first made to reproduce a known answer (beam deflection, Euler b
 | consideration | [X1](portfolio/X1.md) | [X2](portfolio/X2.md) | [C1A](portfolio/C1A.md) | [C1](portfolio/C1.md) | [S1](portfolio/S1.md) | [J1](portfolio/J1.md) | [J1-C](portfolio/J1-C.md) | [TC](portfolio/TC.md) | [TS](portfolio/TS.md) | load test |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [Strength when plumb: every part in the load path](#plumb) | hand | hand | hand | hand | hand | hand | hand | hand | hand | none |
-| [Head plate bending under the beam](#head) | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand | **none** | solid FE | none |
+| [Head plate bending under the beam](#head) | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand | n/a | solid FE | none |
 | [Cap plate under the nut (pier jacks)](#cap) | n/a | n/a | hand + solid FE | hand + solid FE | hand + solid FE | hand | hand | n/a | n/a | none |
 | [Recessed base plate (low-gap jacks X1 and X2)](#recess) | hand + solid FE | hand + solid FE | n/a | n/a | n/a | n/a | n/a | n/a | n/a | none |
 | [Steel bearing on wood](#wood) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | none |
@@ -29,7 +29,7 @@ Each solver was first made to reproduce a known answer (beam deflection, Euler b
 | [A beam whose underside is not level](#slope) | solid FE | solid FE | solid FE | solid FE | solid FE | solid FE | solid FE | hand | hand | none |
 | [Buckling of the whole jack and of tall posts](#buckling) | hand | hand | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand | hand + model | hand + model + solid FE | none |
 | [Pin through telescoping pipes (TS)](#pin) | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | solid FE | none |
-| [Geometry and mass](#geometry) | CAD check | CAD check | CAD check | CAD check | CAD check | CAD check | **none** | **none** | **none** | none |
+| [Geometry and mass](#geometry) | CAD check | CAD check | CAD check | CAD check | CAD check | CAD check | CAD check | CAD check | CAD check | none |
 | [Second analysis in SolidWorks Simulation](../solidworks/comparison/README.md) | 3 studies | 3 studies | 2 studies | 4 studies | 2 studies | 1 studies | **none** | **none** | 2 studies | none |
 
 ## Each consideration
@@ -58,7 +58,7 @@ Worked out on [`decision_table.md`](decision_table.md).
 
 **Assumes.** Elastic steel; the weld is a bonded joint without its fillet; wood as an elastic orthotropic block.
 
-**Not covered.** The weld itself (throat stress, heat-affected zone). Plastic reserve past first yield is not used in any rating.
+**Not covered.** The weld itself (throat stress, heat-affected zone). Plastic reserve past first yield is not used in any rating. TC has no head plate in this sense: its cap plate lies on the end of the post.
 
 **Run for.** X1, X2, C1A, C1, S1, J1, J1-C, TS. Solid model of the build itself: X1, X2, C1A, C1, S1, J1, TS.
 
@@ -163,7 +163,7 @@ Worked out on [`findings.md`](findings.md).
 
 **Assumes.** Beam depth 5-1/2 in (140 mm) (a 2x8 for the joist jacks); one slope direction, along the beam; rocker bar left dry.
 
-**Not covered.** The low-gap builds are run with the base plate held, not on its pad, and with one friction value at the loose head. The joist builds are run under a 2x8 only. One mesh for the low-gap and joist rows. S1 at the higher load was run to 0.5 deg only.
+**Not covered.** The low-gap builds are rated with the base plate held; rows with the base on its pad are on the page where they exist. One friction value at the loose head. The joist builds are run under a 2x8 only. One mesh for the low-gap and joist rows. S1 at the higher load was run to 0.5 deg only.
 
 **Run for.** X1, X2, C1A, C1, S1, J1, J1-C, TC, TS. Solid model of the build itself: X1, X2, C1A, C1, S1, J1, J1-C.
 
@@ -210,7 +210,7 @@ Worked out on [`solid_cases.md`](solid_cases.md).
 
 **Not covered.** No as-built measurement of a welded jack.
 
-**Run for.** X1, X2, C1A, C1, S1, J1.
+**Run for.** X1, X2, C1A, C1, S1, J1, J1-C, TC, TS.
 
 Worked out on [`cad_crosscheck.md`](cad_crosscheck.md).
 
@@ -377,7 +377,7 @@ Hand checks: 9 strength limit states plus the turning limit. Lowest allowable 5,
 | [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 2 rows, finest mesh 0.2 in (5.1 mm), up to 46,684 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
-| [Geometry and mass](evidence.md#geometry) | **not analysed** |
+| [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/J1C/`](../solidworks/parts/J1C/) |
 | Second analysis in SolidWorks Simulation | **none** |
 | Load test | **none** |
@@ -389,7 +389,7 @@ No solid model of this build itself for: head plate bending under the beam; cap 
 | consideration | what exists |
 |---|---|
 | [Strength when plumb: every part in the load path](evidence.md#plumb) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
-| [Head plate bending under the beam](evidence.md#head) | **not analysed** |
+| Head plate bending under the beam | does not apply to this build |
 | Cap plate under the nut (pier jacks) | does not apply to this build |
 | Recessed base plate (low-gap jacks X1 and X2) | does not apply to this build |
 | [Steel bearing on wood](evidence.md#wood) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows<br>solid FE (generic case, not this build): `results/tables/fea_wood_bearing.csv`: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): `results/tables/fea_plate_on_pine.csv`: 4 rows, up to 63,604 nodes |
@@ -399,12 +399,12 @@ No solid model of this build itself for: head plate bending under the beam; cap 
 | [A beam whose underside is not level](evidence.md#slope) | hand: `results/tables/tall_slope.csv`: 1 row |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/cost_tall.csv`: 3 rows<br>model: `results/tables/cost_tall.csv`: 3 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
-| [Geometry and mass](evidence.md#geometry) | **not analysed** |
+| [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/TC/`](../solidworks/parts/TC/) |
 | Second analysis in SolidWorks Simulation | **none** |
 | Load test | **none** |
 
-No solid model of this build itself for: head plate bending under the beam; steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
 
 ### TS: Tall strength build: 2" pipe telescoping in 2-1/2" pipe, 5/8 pin, 1-1/4"-5 Acme, 8 x 1/2 base
 
@@ -421,7 +421,7 @@ No solid model of this build itself for: head plate bending under the beam; stee
 | [A beam whose underside is not level](evidence.md#slope) | hand: `results/tables/tall_slope.csv`: 1 row |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/cost_tall.csv`: 3 rows<br>model: `results/tables/cost_tall.csv`: 3 rows<br>solid FE: `results/tables/fea_ts_buckling.csv`: 2 rows, finest mesh 0.25 in (6.3 mm), up to 193,633 nodes, all ran to the end |
 | [Pin through telescoping pipes (TS)](evidence.md#pin) | solid FE: `results/tables/fea_ts_pin.csv`: 4 rows, finest mesh 0.045 in (1.1 mm), up to 292,000 nodes, 0 of 4 ran to the end of the load step |
-| [Geometry and mass](evidence.md#geometry) | **not analysed** |
+| [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/TS/`](../solidworks/parts/TS/) |
 | Second analysis in SolidWorks Simulation | 2 studies (`osj_ts_fused_buckling`, `osj_ts_head_plate`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |

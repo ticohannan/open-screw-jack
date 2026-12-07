@@ -190,7 +190,7 @@ Method levels: hand (closed-form), model (beam, frame or stack model), solid FE 
 | [A beam whose underside is not level](../evidence.md#slope) | hand: `results/tables/tall_slope.csv`: 1 row |
 | [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/cost_tall.csv`: 3 rows<br>model: `results/tables/cost_tall.csv`: 3 rows<br>solid FE: `results/tables/fea_ts_buckling.csv`: 2 rows, finest mesh 0.25 in (6.3 mm), up to 193,633 nodes, all ran to the end |
 | [Pin through telescoping pipes (TS)](../evidence.md#pin) | solid FE: `results/tables/fea_ts_pin.csv`: 4 rows, finest mesh 0.045 in (1.1 mm), up to 292,000 nodes, 0 of 4 ran to the end of the load step |
-| [Geometry and mass](../evidence.md#geometry) | **not analysed** |
+| [Geometry and mass](../evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/TS/`](../../solidworks/parts/TS/) |
 | Second analysis in SolidWorks Simulation | 2 studies (`osj_ts_fused_buckling`, `osj_ts_head_plate`); results in [`solidworks/comparison/`](../../solidworks/comparison/README.md) |
 | Load test | **none** |

@@ -34,7 +34,8 @@ C = [
              "The stress is read outside a keep-out ring round the weld toe, where the sharp corner in the model gives a stress that grows with the mesh. "
              "The result is a stress per kip and the load at first yield, set beside the hand strip formula.",
          assumes="Elastic steel; the weld is a bonded joint without its fillet; wood as an elastic orthotropic block.",
-         missing="The weld itself (throat stress, heat-affected zone). Plastic reserve past first yield is not used in any rating.",
+         missing="The weld itself (throat stress, heat-affected zone). Plastic reserve past first yield is not used in any rating. "
+                 "TC has no head plate in this sense: its cap plate lies on the end of the post.",
          tables=dict(solid=[("fea_head_plate", "variant")], hand=[("limit_states_all", "variant")])),
     dict(id="cap", title="Cap plate under the nut (pier jacks)",
          page="findings.md",
@@ -98,7 +99,7 @@ C = [
              "the head plate loose on it with contact); J1 and J1-C have the channel head with its lugs under one 2x on edge. For the tall builds the slope is "
              "turned into an end eccentricity through the stiffness of the wood under the head and put through the column check.",
          assumes="Beam depth 5-1/2 in (a 2x8 for the joist jacks); one slope direction, along the beam; rocker bar left dry.",
-         missing="The low-gap builds are run with the base plate held, not on its pad, and with one friction value at the loose head. The joist builds are run under a 2x8 only. "
+         missing="The low-gap builds are rated with the base plate held; rows with the base on its pad are on the page where they exist. One friction value at the loose head. The joist builds are run under a 2x8 only. "
                  "One mesh for the low-gap and joist rows. S1 at the higher load was run to 0.5 deg only.",
          tables=dict(solid=[("fea_slope", "variant")], hand=[("tall_slope", "build")])),
     dict(id="buckling", title="Buckling of the whole jack and of tall posts",
@@ -164,7 +165,8 @@ def _d(b):
     return designs.BY_KEY[b]
 
 
-NOT_APPLICABLE = {"recess": lambda b: not _d(b).recess, "pin": lambda b: not _d(b).tele, "cap": lambda b: bool(_d(b).recess) or b in ("TC", "TS")}
+NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat on the end of the post, backed over its whole area
+                  "recess": lambda b: not _d(b).recess, "pin": lambda b: not _d(b).tele, "cap": lambda b: bool(_d(b).recess) or b in ("TC", "TS")}
 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.

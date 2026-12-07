@@ -203,15 +203,15 @@ Method levels: hand (closed-form), model (beam, frame or stack model), solid FE 
 | [Threads: holding, and turning under load](../evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Welds](../evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Lean, racking and tipping when the jack stands free](../evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
-| [A beam whose underside is not level](../evidence.md#slope) | **not analysed** |
+| [A beam whose underside is not level](../evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 2 rows, finest mesh 0.2 in (5.1 mm), up to 46,684 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
-| [Geometry and mass](../evidence.md#geometry) | **not analysed** |
+| [Geometry and mass](../evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/J1C/`](../../solidworks/parts/J1C/) |
 | Second analysis in SolidWorks Simulation | **none** |
 | Load test | **none** |
 
-No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
 
 ## Changes that address the weak points
 

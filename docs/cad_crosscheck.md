@@ -10,6 +10,9 @@ Each design is drawn twice with open tools: the CadQuery model in `cad/` (used f
 | X1 | 3 | 7 | 435,519 | 436,079 | 0.13 | Agree. The plate's round hole is filled with weld metal round the nut: the spec fuses the nut into a hex hole, CadQuery has the hole plus a weld-fill solid (until 2026-11-27 its gap was empty, -0.6 %). Neither model has the fillet beads top and bottom. |
 | X2 | 3 | 8 | 1,118,024 | 1,118,939 | 0.08 | As X1 (was -0.9 %). |
 | J1 | 3 | 9 | 514,542 | 514,800 | 0.05 | Agree, as C1. The channel head, lugs and coupling nut agree. |
+| J1-C | 3 | 9 | 822,988 | 823,359 | 0.05 | Agree, as J1. |
+| TC | 5 | 8 | 19,111,947 | 19,073,029 | -0.2 | The post, the foot with its screw and the nut agree part by part. CadQuery's socket and cap (each a plate and a length of square tube) are 4.8 % and 3.6 % lighter than the spec's; which of the two draws the tube differently has not been traced. Neither part is in a solid model. |
+| TS | 4 | 11 | 3,985,002 | 4,014,535 | 0.74 | The screw with its plates agrees to 1 mm3 and the nuts to 0.7 %. CadQuery has the 5/8 in pin as a solid (24,509 mm3), which the spec assembly leaves out; that is 0.62 of the 0.74 %. The rest is in the two pipes. |
 
 ## Not modelled
 

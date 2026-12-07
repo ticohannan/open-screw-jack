@@ -18,11 +18,11 @@ import cadquery as cq
 import pandas as pd
 D = ROOT / "handoff/solidworks/sw-parts"
 IN3 = 16387.064
-KEYS = ["C1", "C1A", "S1", "X1", "X2", "J1"]
+KEYS = ["C1", "C1A", "S1", "X1", "X2", "J1", "J1-C", "TC", "TS"]
 
 rows = []
 for k in KEYS:
-    asm = json.loads((D / "specs" / f"osj_{k.lower()}_asm.asm.json").read_text(encoding="utf-8"))
+    asm = json.loads((D / "specs" / f"osj_{k.lower().replace('-', '')}_asm.asm.json").read_text(encoding="utf-8"))
     parts = {c["part"]: json.loads((D / "drafts" / c["part"] / "metrics.json").read_text(encoding="utf-8"))["volume_mm3"] for c in asm["components"]}
     shp = cq.importers.importStep(str(ROOT / f"cad/step/{k}_jack_only.step")).val()
     solids = shp.Solids() if hasattr(shp, "Solids") else [shp]
@@ -42,6 +42,11 @@ NOTES = {
     "X1": "Agree. The plate's round hole is filled with weld metal round the nut: the spec fuses the nut into a hex hole, CadQuery has the hole plus a weld-fill solid (until 2026-11-27 its gap was empty, -0.6 %). Neither model has the fillet beads top and bottom.",
     "X2": "As X1 (was -0.9 %).",
     "J1": "Agree, as C1. The channel head, lugs and coupling nut agree.",
+    "J1-C": "Agree, as J1.",
+    "TC": "The post, the foot with its screw and the nut agree part by part. CadQuery's socket and cap (each a plate and a length of square tube) are 4.8 % and 3.6 % lighter than the spec's; "
+          "which of the two draws the tube differently has not been traced. Neither part is in a solid model.",
+    "TS": "The screw with its plates agrees to 1 mm3 and the nuts to 0.7 %. CadQuery has the 5/8 in pin as a solid (24,509 mm3), which the spec assembly leaves out; "
+          "that is 0.62 of the 0.74 %. The rest is in the two pipes.",
 }
 L = ["# The two open models of each jack", "",
      "Each design is drawn twice with open tools: the CadQuery model in `cad/` (used for the drawings and the solid finite-element models) "
