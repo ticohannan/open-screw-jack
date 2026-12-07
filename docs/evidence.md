@@ -434,25 +434,26 @@ Pads, packers and cribs are defined on [`site_kit.md`](site_kit.md); the tools b
 
 | tool | what was done | what is missing | page |
 |---|---|---|---|
-| Cribs and the seat under a jack | Hand: the share of the load on the hardest crossing, bearing across the grain at each crossing, the side force that tips the crib, height limit of three times the usable width. Solid: cribs of 4 to 12 layers with contact at every crossing and crushing wood, loaded through the seat; the hardest crossing is 3 to 9 % below the hand share. Sideways pushes of the solid cribs. | Tall cribs: the sideways push stopped before the side force peaked, so those rows are lower bounds. Rough-sawn or mixed lumber. No test. | [`tools/cribs.md`](tools/cribs.md) |
-| Timber shores, single and lapped | Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below. | Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. | [`tools/shores.md`](tools/shores.md) |
+| Cribs and the seat under a jack | Hand: the share of the load on the hardest crossing, bearing across the grain at each crossing, the side force that tips the crib, height limit of three times the usable width. Solid: cribs of 4 to 12 layers with contact at every crossing and crushing wood, loaded through the seat; the hardest crossing is below the hand share in every case, on up to three meshes. Sideways pushes of the short cribs through several inches of seat travel, read at the knee of the push curve: the taller cribs start to rock below the hand tipping figure. | The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The long crib's push stops early and gives no reading. The side force in the build table is still the hand figure. Pushes in one direction only. Rough-sawn or mixed lumber. No test. | [`tools/cribs.md`](tools/cribs.md) |
+| Timber shores, single and lapped | Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh). | Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. | [`tools/shores.md`](tools/shores.md) |
 | Nails and lags | Hand only: NDS lateral and withdrawal values for one nail and one lag, a cleat as a nail group, a nailed ledger lifted by posts, a lag group at a brace end. | No model and no test. Old, dense or split framing lumber is not covered. | [`tools/fasteners.md`](tools/fasteners.md) |
 | What holds by friction | Hand only: a pair of folding wedges under load, the foot of a leaning post, a beam pushed sideways on its pier, each over a range of friction values. | Friction values are assumed ranges with no source read and no measurement. | [`tools/sliding.md`](tools/sliding.md) |
 
-Lapped shore: 12 solid runs loaded to the frame model's allowable; largest combined stress ratio in a post 0.85 to 1.00 where the frame model has 1.00 (`results/tables/fea_lapped_shore.csv`).
+Lapped shore: 27 solid runs loaded to the frame model's allowable; largest combined stress ratio in a post 0.80 to 1.01 where the frame model has 1.00 (`results/tables/fea_lapped_shore.csv`).
 
 Crib, solid model against hand check (`results/tools/crib_checks.csv`):
 
 | check | case | hand | solid | solid / hand | note |
 |---|---|---|---|---|---|
+| hardest crossing, share of the load | long crib, 8 layers | 0.319 | 0.3081 | 0.966 | mesh 1 in (25.4 mm) |
 | hardest crossing, share of the load | long crib, 12 layers | 0.35 | 0.3381 | 0.966 | mesh 1 in (25.4 mm) |
 | hardest crossing, share of the load | short crib, 4 layers | 0.309 | 0.2846 | 0.921 | mesh 0.5 in (12.7 mm) |
 | hardest crossing, share of the load | short crib, 8 layers | 0.368 | 0.3396 | 0.923 | mesh 1 in (25.4 mm) |
 | hardest crossing, share of the load | short crib, 12 layers | 0.427 | 0.3979 | 0.932 | mesh 0.7 in (17.8 mm) |
-| side force to tip, share of the load | long crib, 12 layers | 0.176 | 0.128 | 0.727 | still rising when the push ended: a lower bound |
-| side force to tip, share of the load | short crib, 4 layers | 0.357 | 0.389 | 1.09 | peak reached |
-| side force to tip, share of the load | short crib, 8 layers | 0.179 | 0.185 | 1.034 | still rising when the push ended: a lower bound |
-| side force to tip, share of the load | short crib, 12 layers | 0.119 | 0.105 | 0.882 | still rising when the push ended: a lower bound |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers | 0.176 | nan | nan | hand: tips. The push stopped at 0.34 in (8.6 mm) of 1 in (25.4 mm), still stiff (side share 0.128): no reading |
+| side force at which the crib starts to move, share of the load | short crib, 4 layers | 0.357 | 0.389 | 1.09 | hand: tips. Knee of the push curve at 0.17 in (4.3 mm) of travel; pushed 1 in (25.4 mm), side share 0.366 at the end |
+| side force at which the crib starts to move, share of the load | short crib, 8 layers | 0.179 | 0.151 | 0.844 | hand: tips. Knee of the push curve at 0.18 in (4.6 mm) of travel; pushed 3 in (76.2 mm), side share 0.283 at the end |
+| side force at which the crib starts to move, share of the load | short crib, 12 layers | 0.119 | 0.091 | 0.765 | hand: tips. Knee of the push curve at 0.34 in (8.6 mm) of travel; pushed 3 in (76.2 mm), side share 0.163 at the end |
 
 ## How the designs got here
 
@@ -460,6 +461,8 @@ Each row is a point where an analysis result changed a design, a rating or a mod
 
 | date | item | kind | before | after | why |
 |---|---|---|---|---|---|
+| 2026-12-07 | cribs, 8 and 12 layers | result corrected | Sideways pushes reported the largest side force reached and called it a lower bound on the tipping force; the pushes had not peaked. | Pushes are read at the knee of the curve, where the crib stops being stiff. The taller cribs start to rock below the hand tipping figure; the ratio is in the check table. | Longer pushes showed the force still creeping up after several inches of travel, which a tipping crib cannot do: it comes from elastic wood and the springs that hold loose pieces in the model. The knee is close to block tipping once the seat's travel is taken off, and still below it. See [`tools/cribs.md`](tools/cribs.md). |
+| 2026-12-07 | lapped shore | result confirmed | The solid model's ratio was lowest for the shortest shores, on one mesh; a mesh effect was not ruled out. | Every row repeated on finer meshes with no change; the frame model is more conservative for short shores. | A single-mesh result that differs from its comparison has to be shown not to be the mesh before it is read. See [`tools/shores.md`](tools/shores.md). |
 | 2026-12-06 | lapped shore | design | Clamps drawn one near each end of the lap. | Both clamps on the lower post, 12 in (305 mm) apart, as the maker shows; allowables on the page are for that spacing. | The frame model depends on clamp spacing; the first model did not follow the maker's instructions. See [`tools/shores.md`](tools/shores.md). |
 | 2026-12-06 | tall builds TC, TS | rating | One allowable per height with an end eccentricity of depth/6, slope of the beam not considered. | Allowables at 0.25 to 2 deg of beam slope beside it, and the slope the page's figure covers. | The short-jack slope runs showed that a fraction of a degree matters; the tall check had no slope input. See [`tall_lifts.md`](tall_lifts.md). |
 | 2026-12-04 | crib, long | model error | Solid model of the long crib failed to converge. | A solid top layer of three 4x4s under the seat wherever the seat does not reach the crossings; the build table lists it. | The 6 in (152 mm) seat sat in the gap between the two top pieces: a mistake in the model that would also be a mistake on site. See [`tools/cribs.md`](tools/cribs.md). |

@@ -70,3 +70,44 @@ def lumber_cost(cut):
                 best = (nom, n, L, price, tag)
         out.append(best); total += best[1] * best[3]
     return out, total
+
+
+KNEE_STIFFNESS = 0.10    # a push curve's knee: the first point where its slope is under this share of its starting slope
+
+
+def push_knee(travel, force):
+    """Where a sideways push stops being stiff: (travel, force) at the first point whose tangent stiffness is below
+    KNEE_STIFFNESS of the starting stiffness, or None if the curve never gets there. Past the knee the crib is rocking or
+    sliding; force that builds up later in a model with elastic wood is not resistance to count on."""
+    import numpy as np
+    x, f = np.asarray(travel, float), np.asarray(force, float)
+    if len(x) < 5:
+        return None
+    k0 = f[3] / x[3]; k = np.gradient(f, x)
+    for j in range(2, len(x)):
+        if k[j] < KNEE_STIFFNESS * k0:
+            return float(x[j]), float(f[j])
+    return None
+
+
+def push_readings(tables_dir, push_table):
+    """One row per pushed crib from results/tables: the longest push at the finest mesh, its knee and its end."""
+    import pandas as pd, pathlib
+    rows = []
+    if not len(push_table):
+        return pd.DataFrame(rows)
+    for (c, n), g in push_table.groupby(["crib", "layers"], sort=False):
+        r = g.sort_values(["push_in", "mesh_h_in"], ascending=[False, True]).iloc[0]
+        nm = f"crib_push_curve_{c.split()[0]}_{n}_{int(round(r.mesh_h_in * 1000))}"
+        cand = [pathlib.Path(tables_dir) / f"{nm}_{r.push_in:g}.csv".replace("_0.", "_0p"), pathlib.Path(tables_dir) / f"{nm}.csv"]
+        f = next((p for p in cand if p.exists()), None)
+        kn = None
+        if f is not None:
+            d = pd.read_csv(f); kn = push_knee(d.travel_in, d.side_force_lb)
+        tip_h = r.hand_tip_share * r.height_to_load_in                 # half-width the hand check tips about, in
+        rows.append(dict(crib=c, layers=int(n), mesh_h_in=r.mesh_h_in, load_lb=r.load_lb, push_in=r.push_in, travel_end_in=r.travel_end_in, solver_rung=r.solver_rung,
+                         hand_slide_share=r.hand_slide_share, hand_tip_share=r.hand_tip_share,
+                         knee_travel_in=None if kn is None else round(kn[0], 3), knee_share=None if kn is None else round(kn[1] / r.load_lb, 3),
+                         hand_tip_at_knee_travel=None if kn is None else round((tip_h - kn[0]) / r.height_to_load_in, 3),
+                         end_share=r.side_share_end, ran_to_end=bool(abs(r.travel_end_in - r.push_in) < 1e-6)))
+    return pd.DataFrame(rows)

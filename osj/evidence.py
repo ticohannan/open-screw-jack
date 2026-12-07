@@ -128,11 +128,13 @@ TOOLS = [
     dict(id="cribs", title="Cribs and the seat under a jack", page="tools/cribs.md",
          done="Hand: the share of the load on the hardest crossing, bearing across the grain at each crossing, the side force that tips the crib, height limit of "
               "three times the usable width. Solid: cribs of 4 to 12 layers with contact at every crossing and crushing wood, loaded through the seat; the hardest "
-              "crossing is 3 to 9 % below the hand share. Sideways pushes of the solid cribs.",
-         missing="Tall cribs: the sideways push stopped before the side force peaked, so those rows are lower bounds. Rough-sawn or mixed lumber. No test."),
+              "crossing is below the hand share in every case, on up to three meshes. Sideways pushes of the short cribs through several inches of seat travel, "
+              "read at the knee of the push curve: the taller cribs start to rock below the hand tipping figure.",
+         missing="The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The long crib's push "
+                 "stops early and gives no reading. The side force in the build table is still the hand figure. Pushes in one direction only. Rough-sawn or mixed lumber. No test."),
     dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
-              "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below.",
+              "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh).",
          missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test."),
     dict(id="fasteners", title="Nails and lags", page="tools/fasteners.md",
          done="Hand only: NDS lateral and withdrawal values for one nail and one lag, a cleat as a nail group, a nailed ledger lifted by posts, a lag group at a brace end.",
@@ -164,6 +166,15 @@ NOT_APPLICABLE = {"recess": lambda b: not _d(b).recess, "pin": lambda b: not _d(
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-07", item="cribs, 8 and 12 layers", kind="result corrected",
+         was="Sideways pushes reported the largest side force reached and called it a lower bound on the tipping force; the pushes had not peaked.",
+         now="Pushes are read at the knee of the curve, where the crib stops being stiff. The taller cribs start to rock below the hand tipping figure; the ratio is in the check table.",
+         why="Longer pushes showed the force still creeping up after several inches of travel, which a tipping crib cannot do: it comes from elastic wood and the springs that hold loose "
+             "pieces in the model. The knee is close to block tipping once the seat's travel is taken off, and still below it.", page="tools/cribs.md"),
+    dict(date="2026-12-07", item="lapped shore", kind="result confirmed",
+         was="The solid model's ratio was lowest for the shortest shores, on one mesh; a mesh effect was not ruled out.",
+         now="Every row repeated on finer meshes with no change; the frame model is more conservative for short shores.",
+         why="A single-mesh result that differs from its comparison has to be shown not to be the mesh before it is read.", page="tools/shores.md"),
     dict(date="2026-12-06", item="lapped shore", kind="design",
          was="Clamps drawn one near each end of the lap.",
          now="Both clamps on the lower post, 12 in apart, as the maker shows; allowables on the page are for that spacing.",

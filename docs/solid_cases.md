@@ -228,14 +228,14 @@ The crib stands 2 deg out of level with a side load of 2 % of the load, on a 6 x
 
 Pushed sideways at the seat with the load held (case f17, push mode), the side force as a share of the load:
 
-| crib | load | peak side force / load: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | seat travel at the peak | run |
-|---|---|---|---|---|---|---|
-| long crib, 12 layers | 6,080 lb (27.0 kN) | at least 0.128 | 0.40 | 0.176 | 0.34 in (8.7 mm) (still rising at the end) | none |
-| short crib, 4 layers | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.21 in (5.3 mm) | base |
-| short crib, 8 layers | 6,080 lb (27.0 kN) | at least 0.286 | 0.40 | 0.179 | 2.74 in (69.5 mm) (still rising at the end) | base |
-| short crib, 12 layers | 6,080 lb (27.0 kN) | at least 0.163 | 0.40 | 0.119 | 3.00 in (76.2 mm) (still rising at the end) | base |
+| crib | load | side force / load at the knee: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | the same with the knee's travel taken off | seat travel at the knee | pushed to | side force / load at the end | run |
+|---|---|---|---|---|---|---|---|---|---|
+| long crib, 12 layers | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.34 of 1 in (9 mm) | 0.128 | none |
+| short crib, 4 layers | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.345 | 0.17 in (4.2 mm) | 1.00 of 1 in (25 mm) | 0.366 | base |
+| short crib, 8 layers | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 3.00 of 3 in (76 mm) | 0.283 | base |
+| short crib, 12 layers | 6,080 lb (27.0 kN) | 0.091 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 3.00 of 3 in (76 mm) | 0.163 | base |
 
-The smaller of the two hand figures is what a crib should take sideways before it moves; friction 0.4* is an assumed value for wood on wood.
+The knee is the first point of the push curve whose slope is under 10% of its starting slope: the crib has started to rock or slide. The low crib holds past its hand tipping figure and gives way near the friction value. The taller cribs rock below the hand tipping figure: the far crossings unload one by one before the crib tips as a block, and by the knee the load has moved sideways with the seat. Past the knee the force in the model creeps up as the push goes on; that is not counted as resistance (elastic wood, so piece edges cannot crush; a 5 lb/in spring holds each loose piece). Friction 0.4* is an assumed value for wood on wood.
 
 ## Two 4x4s lapped and clamped (case f18)
 

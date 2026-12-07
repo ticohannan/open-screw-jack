@@ -31,13 +31,13 @@ def _solid_note():
     if not f.exists():
         return "No solid model of the shore has been run. "
     d = pd.read_csv(f); d = d[d.finished.astype(str).str.lower().isin(["true", "1", "1.0"])]
-    mk = d[d.get("clamp_spacing_in", pd.Series(dtype=float)).notna()] if "clamp_spacing_in" in d else d.iloc[0:0]
+    mk = d[d.clamp_spacing_in == sh.CLAMP_SPACING_IN] if "clamp_spacing_in" in d else d.iloc[0:0]
     rng = lambda q: f"{q.solid_ratio.min():.2f} to {q.solid_ratio.max():.2f}"
     s = (f"A solid model of both posts with contact at the lap (case f18, [`docs/solid_cases.md`](../solid_cases.md)) was loaded to the frame model's allowable; its largest "
          f"combined stress ratio in a post, away from the clamps, is {rng(d)} over {len(d)} runs where the frame model has 1.00")
     if len(mk):
-        s += f", and {rng(mk)} for the {len(mk)} runs at the maker's spacing ({', '.join(f'{h / 12:g} ft ({h * 0.0254:.2f} m)' for h in mk.height_in)} tall)"
-    return s + ". The frame model is on the safe side, or within 1 %, in every run; the shortest shores differ most. "
+        s += f", and {rng(mk)} for the {len(mk)} runs at the maker's spacing ({', '.join(f'{h / 12:g} ft ({h * 0.0254:.2f} m)' for h in sorted(mk.height_in.unique()))} tall)"
+    return s + ". The frame model is on the safe side, or within 1 %, in every run; the shortest shores differ most, and the ratios do not move with the mesh (two or three meshes a row). "
 
 
 

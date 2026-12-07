@@ -41,7 +41,7 @@ Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced 
 1. A crib stands beside the jack and follows the beam up, so the beam can be let down onto it at any time. Add a layer for every 3-1/2 in (89 mm) of lift.
 2. Height: no more than 3 times the usable width (the site kit's table). Check it with a level; rebuild a crib that is more than 2 deg out (about 3/8 in in 12 in, 10 mm in 305 mm).
 3. Load it through wood or the seat plate on the crossings, never between them.
-4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is what it takes to tip one.
+4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is the hand figure for tipping; the solid model starts to rock below it (checks below).
 5. Pre-load a new crib (let the beam down on it and lift off again) before trusting its height: gaps between rough pieces close.
 6. A 4x4 post that stands on, or under, the side grain of a header or sole gets a post bearing plate at that end when it carries more than the bare-post figure below.
 
@@ -49,16 +49,17 @@ Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced 
 
 | check | case | hand | solid model | solid / hand | note |
 |---|---|---|---|---|---|
+| hardest crossing, share of the load | long crib, 8 layers | 0.319 | 0.308 | 0.97 | mesh 1 in |
 | hardest crossing, share of the load | long crib, 12 layers | 0.350 | 0.338 | 0.97 | mesh 1 in |
 | hardest crossing, share of the load | short crib, 4 layers | 0.309 | 0.285 | 0.92 | mesh 0.5 in |
 | hardest crossing, share of the load | short crib, 8 layers | 0.368 | 0.340 | 0.92 | mesh 1 in |
 | hardest crossing, share of the load | short crib, 12 layers | 0.427 | 0.398 | 0.93 | mesh 0.7 in |
-| side force to tip, share of the load | long crib, 12 layers | 0.176 | 0.128 | 0.73 | still rising when the push ended: a lower bound |
-| side force to tip, share of the load | short crib, 4 layers | 0.357 | 0.389 | 1.09 | peak reached |
-| side force to tip, share of the load | short crib, 8 layers | 0.179 | 0.185 | 1.03 | still rising when the push ended: a lower bound |
-| side force to tip, share of the load | short crib, 12 layers | 0.119 | 0.105 | 0.88 | still rising when the push ended: a lower bound |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers | 0.176 | nan | nan | hand: tips. The push stopped at 0.34 in of 1 in, still stiff (side share 0.128): no reading |
+| side force at which the crib starts to move, share of the load | short crib, 4 layers | 0.357 | 0.389 | 1.09 | hand: tips. Knee of the push curve at 0.17 in of travel; pushed 1 in, side share 0.366 at the end |
+| side force at which the crib starts to move, share of the load | short crib, 8 layers | 0.179 | 0.151 | 0.84 | hand: tips. Knee of the push curve at 0.18 in of travel; pushed 3 in, side share 0.283 at the end |
+| side force at which the crib starts to move, share of the load | short crib, 12 layers | 0.119 | 0.091 | 0.77 | hand: tips. Knee of the push curve at 0.34 in of travel; pushed 3 in, side share 0.163 at the end |
 
-Solid model: every piece its own body resting on the next through contact, so a crossing can lift (case f17, [`docs/solid_cases.md`](../solid_cases.md)). On the crossing loads the hand check is on the safe side. A row marked as a lower bound did not reach its peak and neither confirms nor contradicts the hand figure.
+Solid model: every piece its own body resting on the next through contact, so a crossing can lift (case f17, [`docs/solid_cases.md`](../solid_cases.md)). On the crossing loads the hand check is on the safe side. On the side force it is not, for the taller cribs: pushed sideways at the seat, the solid crib stops being stiff (the knee: slope under 10% of the starting slope) below the hand figure, because the crossings on the far side unload one after another before the whole crib tips, and because the load has moved sideways with the seat by then. The side force in the build table is the hand figure; multiply it by the ratio here. After the knee the model's force creeps up again as the push goes on. That is not counted: the wood in the push model is elastic, so piece edges never crush, and each loose piece is held by a soft spring (5 lb/in) so the solver can start.
 
 Bearing across the grain, from the solid model with the wood crushing (case f15):
 
