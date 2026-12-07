@@ -104,9 +104,9 @@ beam never has more than one layer to fall. It is no taller than 3 times its usa
 | crib | height | allowable | side force that starts to move it | 4x4 lumber |
 |---|---|---|---|---|
 | short crib, 4 layers | 15.5 in (394 mm) | 15,000 lb (66.7 kN) | 36 % of the load | $21.56 plus two 2x12 |
-| short crib, 8 layers | 29.5 in (749 mm) | 12,591 lb (56.0 kN) | 15 % of the load | $43.12 plus two 2x12 |
+| short crib, 8 layers | 29.5 in (749 mm) | 12,591 lb (56.0 kN) | 14 % of the load | $43.12 plus two 2x12 |
 | long crib, 8 layers | 33 in (838 mm) | 14,528 lb (64.6 kN) | 25 % of the load | $75.46 plus two 2x12 |
-| long crib, 12 layers | 47 in (1,194 mm) | 13,251 lb (58.9 kN) | 14 % of the load | $97.02 plus two 2x12 |
+| long crib, 12 layers | 47 in (1,194 mm) | 13,251 lb (58.9 kN) | 13 % of the load | $97.02 plus two 2x12 |
 
 When a jack has to stand on a crib it stands on a 6 x 6 x 3/8 steel seat over the crossings, never between them.
 Cut list, build and use steps, and the solid-model checks: [`tools/cribs.md`](tools/cribs.md).

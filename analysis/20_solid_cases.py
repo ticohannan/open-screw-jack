@@ -161,9 +161,10 @@ if len(cp_) and "peak_side_share" in cp_:
     L += ["Pushed sideways at the seat with the load held (case f17, push mode), the side force as a share of the load:", "",
           "| crib | load | side force / load at the knee: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | the same with the knee's travel taken off | seat travel at the knee | pushed to | side force / load at the end | run |", "|---|---|---|---|---|---|---|---|---|---|"]
     from osj.tools import cribs as _cb
-    for r in _cb.push_readings(TAB, cp_).itertuples():
+    _ck = pd.read_csv(TAB / "fea_crib_push_checks.csv") if (TAB / "fea_crib_push_checks.csv").exists() else None
+    for r in _cb.push_readings(TAB, cp_, _ck).itertuples():
         kn = pd.notna(r.knee_share)
-        L.append(f"| {r.crib}, {r.layers} layers | {lb(r.load_lb)} | {f'{r.knee_share:.3f}' if kn else 'no knee reached'} | {r.hand_slide_share:.2f} | {r.hand_tip_share:.3f} | "
+        L.append(f"| {r.crib}, {r.layers} layers, {r.run} | {lb(r.load_lb)} | {f'{r.knee_share:.3f}' if kn else 'no knee reached'} | {r.hand_slide_share:.2f} | {r.hand_tip_share:.3f} | "
                  f"{f'{r.hand_tip_at_knee_travel:.3f}' if kn else '-'} | {f'{r.knee_travel_in:.2f} in ({r.knee_travel_in * MM:.1f} mm)' if kn else '-'} | "
                  f"{r.travel_end_in:.2f} of {r.push_in:g} in ({r.travel_end_in * MM:.0f} mm) | {r.end_share:.3f} | {r.solver_rung} |")
     cp_ = cp_.iloc[0:0]
@@ -175,7 +176,8 @@ if len(cp_) and "peak_side_share" in cp_:
     L += ["", f"The knee is the first point of the push curve whose slope is under {_cb.KNEE_STIFFNESS:.0%} of its starting slope: the crib has started to rock or slide. "
           "The low crib holds past its hand tipping figure and gives way near the friction value. The taller cribs rock below the hand tipping figure: the far crossings unload one by one before the crib tips as a block, "
           "and by the knee the load has moved sideways with the seat. Past the knee the force in the model creeps up as the push goes on; that is not counted as resistance "
-          "(elastic wood, so piece edges cannot crush; a 5 lb/in spring holds each loose piece). Friction 0.4* is an assumed value for wood on wood.", ""]
+          "(elastic wood, so piece edges cannot crush; a 5 lb/in spring holds each loose piece). Rows with softer springs or pushed the other way check that the knee belongs to the crib and not to those helpers; "
+          "the build table takes the lowest. Friction 0.4* is an assumed value for wood on wood.", ""]
 if len(ls_) and "solid_ratio" in ls_:
     L += ["## Two 4x4s lapped and clamped (case f18)", "",
           "| shore | load (frame model's allowable) | largest combined ratio in a post: solid model | frame model | where | at the clamps (local) | mesh |", "|---|---|---|---|---|---|---|"]

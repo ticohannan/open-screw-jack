@@ -314,6 +314,7 @@ class Solid:
             return 0
         timeout = int(os.environ.get("OSJ_CCX_TIMEOUT", timeout))                               # seconds; long plastic runs
         t_end = time.time() + timeout
+        (self.dir / f"{job}_ladder.json").unlink(missing_ok=True)                               # an earlier attempt's record must not sit beside a new result
         rc, att = self._ccx(job, timeout)
         attempts = [dict(att, rung="base")]
         used = "base" if rc == 0 else None

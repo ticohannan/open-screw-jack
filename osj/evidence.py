@@ -131,9 +131,10 @@ TOOLS = [
          done="Hand: the share of the load on the hardest crossing, bearing across the grain at each crossing, the side force that tips the crib, height limit of "
               "three times the usable width. Solid: cribs of 4 to 12 layers with contact at every crossing and crushing wood, loaded through the seat; the hardest "
               "crossing is below the hand share in every case, on up to three meshes. Sideways pushes of the short cribs through several inches of seat travel, "
-              "read at the knee of the push curve: the taller cribs start to rock below the hand tipping figure.",
-         missing="The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The long crib's push "
-                 "stops early and gives no reading, so the long cribs are rated with the short crib's ratio. Pushes in one direction only. Rough-sawn or mixed lumber. No test."),
+              "read at the knee of the push curve: the taller cribs start to rock below the hand tipping figure. The knee does not move with springs ten times softer; "
+              "pushed across the base pieces it is the same or a little lower, and the lower is used.",
+         missing="The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The 12-layer long crib's push "
+                 "stops early in both directions and gives no reading, so it is rated with the short crib's ratio. Rough-sawn or mixed lumber. No test."),
     dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh).",
