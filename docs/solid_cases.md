@@ -241,10 +241,13 @@ The smaller of the two hand figures is what a crib should take sideways before i
 | shore | load (frame model's allowable) | largest combined ratio in a post: solid model | frame model | where | at the clamps (local) | mesh |
 |---|---|---|---|---|---|---|
 | 4 ft (1.22 m), lap 24 in (610 mm) | 5,433 lb (24.2 kN) | 0.855 | 1.000 | upper post, 36 in (914 mm) up | 3.74 | 0.75 in (19.0 mm) |
+| 6 ft (1.83 m), lap 18 in (457 mm) | 4,000 lb (17.8 kN) | 0.908 | 1.000 | upper post, 47 in (1194 mm) up | 3.95 | 0.75 in (19.0 mm) |
 | 6 ft (1.83 m), lap 24 in (610 mm) | 4,068 lb (18.1 kN) | 0.898 | 1.000 | upper post, 48 in (1219 mm) up | 3.42 | 0.75 in (19.0 mm) |
 | 6 ft (1.83 m), lap 36 in (914 mm) | 4,832 lb (21.5 kN) | 0.922 | 1.000 | upper post, 54 in (1372 mm) up | 3.50 | 0.75 in (19.0 mm) |
+| 8 ft (2.44 m), lap 18 in (457 mm) | 3,169 lb (14.1 kN) | 0.955 | 1.000 | upper post, 59 in (1499 mm) up | 5.49 | 0.75 in (19.0 mm) |
 | 8 ft (2.44 m), lap 24 in (610 mm) | 3,236 lb (14.4 kN) | 0.964 | 1.000 | upper post, 60 in (1524 mm) up | 4.20 | 0.75 in (19.0 mm) |
 | 8 ft (2.44 m), lap 36 in (914 mm) | 3,459 lb (15.4 kN) | 0.950 | 1.000 | upper post, 66 in (1676 mm) up | 4.01 | 0.75 in (19.0 mm) |
+| 10 ft (3.05 m), lap 18 in (457 mm) | 2,505 lb (11.1 kN) | 0.994 | 1.000 | upper post, 71 in (1803 mm) up | 6.30 | 0.75 in (19.0 mm) |
 | 10 ft (3.05 m), lap 24 in (610 mm) | 2,542 lb (11.3 kN) | 1.002 | 1.000 | upper post, 72 in (1829 mm) up | 4.88 | 0.75 in (19.0 mm) |
 | 10 ft (3.05 m), lap 36 in (914 mm) | 2,612 lb (11.6 kN) | 0.984 | 1.000 | upper post, 78 in (1981 mm) up | 3.52 | 0.35 in (8.9 mm) |
 
