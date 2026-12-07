@@ -218,6 +218,7 @@ The hand allowable is the design value; the wood's mean crushing stress is 1.67 
 
 | crib | height | hardest crossing, share of the load: solid model | hand check | crossings that lift | allowable by the wet bearing of the hardest crossing: solid / hand | mesh |
 |---|---|---|---|---|---|---|
+| long crib, 8 layers | 28 in (711 mm) | 0.308 | 0.319 | 0 of 28 | 15,051 lb (67.0 kN) / 14,528 lb (64.6 kN) | 1 in (25.4 mm) |
 | long crib, 12 layers | 42 in (1067 mm) | 0.338 | 0.350 | 0 of 44 | 13,716 lb (61.0 kN) / 13,251 lb (58.9 kN) | 1 in (25.4 mm) |
 | short crib, 4 layers | 14 in (356 mm) | 0.285 | 0.309 | 0 of 12 | 16,294 lb (72.5 kN) / 15,000 lb (66.7 kN) | 0.5 in (12.7 mm) |
 | short crib, 8 layers | 28 in (711 mm) | 0.340 | 0.368 | 0 of 28 | 13,655 lb (60.7 kN) / 12,591 lb (56.0 kN) | 1 in (25.4 mm) |
@@ -230,8 +231,8 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | crib | load | peak side force / load: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | seat travel at the peak | run |
 |---|---|---|---|---|---|---|
 | long crib, 12 layers | 6,080 lb (27.0 kN) | at least 0.128 | 0.40 | 0.176 | 0.34 in (8.7 mm) (still rising at the end) | none |
-| short crib, 4 layers | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.16 in (4.2 mm) | base |
-| short crib, 8 layers | 6,080 lb (27.0 kN) | at least 0.185 | 0.40 | 0.179 | 1.00 in (25.4 mm) (still rising at the end) | small_step |
+| short crib, 4 layers | 6,080 lb (27.0 kN) | at least 0.389 | 0.40 | 0.357 | 0.16 in (4.2 mm) (still rising at the end) | base |
+| short crib, 8 layers | 6,080 lb (27.0 kN) | at least 0.286 | 0.40 | 0.179 | 2.74 in (69.5 mm) (still rising at the end) | base |
 | short crib, 12 layers | 6,080 lb (27.0 kN) | at least 0.105 | 0.40 | 0.119 | 1.00 in (25.4 mm) (still rising at the end) | base |
 
 The smaller of the two hand figures is what a crib should take sideways before it moves; friction 0.4* is an assumed value for wood on wood.
@@ -240,15 +241,16 @@ The smaller of the two hand figures is what a crib should take sideways before i
 
 | shore | load (frame model's allowable) | largest combined ratio in a post: solid model | frame model | where | at the clamps (local) | mesh |
 |---|---|---|---|---|---|---|
-| 4 ft (1.22 m), lap 24 in (610 mm) | 5,433 lb (24.2 kN) | 0.855 | 1.000 | upper post, 36 in (914 mm) up | 3.74 | 0.75 in (19.0 mm) |
-| 6 ft (1.83 m), lap 18 in (457 mm) | 4,000 lb (17.8 kN) | 0.908 | 1.000 | upper post, 47 in (1194 mm) up | 3.95 | 0.75 in (19.0 mm) |
-| 6 ft (1.83 m), lap 24 in (610 mm) | 4,068 lb (18.1 kN) | 0.898 | 1.000 | upper post, 48 in (1219 mm) up | 3.42 | 0.75 in (19.0 mm) |
-| 6 ft (1.83 m), lap 36 in (914 mm) | 4,832 lb (21.5 kN) | 0.922 | 1.000 | upper post, 54 in (1372 mm) up | 3.50 | 0.75 in (19.0 mm) |
-| 8 ft (2.44 m), lap 18 in (457 mm) | 3,169 lb (14.1 kN) | 0.955 | 1.000 | upper post, 59 in (1499 mm) up | 5.49 | 0.75 in (19.0 mm) |
-| 8 ft (2.44 m), lap 24 in (610 mm) | 3,236 lb (14.4 kN) | 0.964 | 1.000 | upper post, 60 in (1524 mm) up | 4.20 | 0.75 in (19.0 mm) |
-| 8 ft (2.44 m), lap 36 in (914 mm) | 3,459 lb (15.4 kN) | 0.950 | 1.000 | upper post, 66 in (1676 mm) up | 4.01 | 0.75 in (19.0 mm) |
-| 10 ft (3.05 m), lap 18 in (457 mm) | 2,505 lb (11.1 kN) | 0.994 | 1.000 | upper post, 71 in (1803 mm) up | 6.30 | 0.75 in (19.0 mm) |
-| 10 ft (3.05 m), lap 24 in (610 mm) | 2,542 lb (11.3 kN) | 1.002 | 1.000 | upper post, 72 in (1829 mm) up | 4.88 | 0.75 in (19.0 mm) |
+| 4 ft (1.22 m), lap 18 in (457 mm) | 4,860 lb (21.6 kN) | 0.804 | 1.000 | lower post, 14 in (356 mm) up | 3.84 | 0.5 in (12.7 mm) |
+| 4 ft (1.22 m), lap 24 in (610 mm) | 5,433 lb (24.2 kN) | 0.858 | 1.000 | upper post, 36 in (914 mm) up | 3.99 | 0.5 in (12.7 mm) |
+| 6 ft (1.83 m), lap 18 in (457 mm) | 4,000 lb (17.8 kN) | 0.910 | 1.000 | upper post, 47 in (1194 mm) up | 2.43 | 0.35 in (8.9 mm) |
+| 6 ft (1.83 m), lap 24 in (610 mm) | 4,068 lb (18.1 kN) | 0.899 | 1.000 | upper post, 48 in (1219 mm) up | 3.91 | 0.5 in (12.7 mm) |
+| 6 ft (1.83 m), lap 36 in (914 mm) | 4,832 lb (21.5 kN) | 0.923 | 1.000 | upper post, 54 in (1372 mm) up | 4.68 | 0.5 in (12.7 mm) |
+| 8 ft (2.44 m), lap 18 in (457 mm) | 3,169 lb (14.1 kN) | 0.955 | 1.000 | upper post, 59 in (1499 mm) up | 3.29 | 0.35 in (8.9 mm) |
+| 8 ft (2.44 m), lap 24 in (610 mm) | 3,236 lb (14.4 kN) | 0.966 | 1.000 | upper post, 60 in (1524 mm) up | 4.92 | 0.5 in (12.7 mm) |
+| 8 ft (2.44 m), lap 36 in (914 mm) | 3,459 lb (15.4 kN) | 0.952 | 1.000 | upper post, 66 in (1676 mm) up | 4.69 | 0.5 in (12.7 mm) |
+| 10 ft (3.05 m), lap 18 in (457 mm) | 2,505 lb (11.1 kN) | 0.994 | 1.000 | upper post, 71 in (1803 mm) up | 7.30 | 0.5 in (12.7 mm) |
+| 10 ft (3.05 m), lap 24 in (610 mm) | 2,542 lb (11.3 kN) | 1.006 | 1.000 | upper post, 72 in (1829 mm) up | 7.09 | 0.5 in (12.7 mm) |
 | 10 ft (3.05 m), lap 36 in (914 mm) | 2,612 lb (11.6 kN) | 0.984 | 1.000 | upper post, 78 in (1981 mm) up | 3.52 | 0.35 in (8.9 mm) |
 
 Combined ratio (fc/Fc*)^2 + fb/Fb, axial stress and bending fitted across each post every 2 in (51 mm); the frame model is `osj/tools/shores.py` ([`docs/tools/shores.md`](tools/shores.md)). Within half a post's depth of a clamp the clamp passes the load between the posts and the slices are not beam-like; that local peak is listed apart.
