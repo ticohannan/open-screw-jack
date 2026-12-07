@@ -375,6 +375,7 @@ Drive the lags after the shims are in. For a sister, set the jack 6 to 12 in to 
 
 - No test of any kind. Proof-load each jack to 1.5 times its working load with cribbing beside it before trusting it.
 - The fillet welds round the recessed nut are not in the solid model.
+- Under a beam whose underside slopes: the screw stress of X1 and X2 with their loose heads is on [`head_options.md`](head_options.md), from a solid model with the base plate held; the same case with the base on its pad was not run.
 - Soil bearing is a presumptive code value, not measured.
 - A wedge-type low jack was not designed; it would need no hole but has about 1 in of lift.
 """

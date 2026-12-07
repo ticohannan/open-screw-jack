@@ -141,6 +141,12 @@ x1, x2 = fit.iloc[0], fit.iloc[1]
 maker = shores[shores.build.str.contains("12 in apart")].set_index("height_ft"); single = shores[shores.build == "single post"].set_index("height_ft")
 
 
+oth = rd(TAB / "head_slope_low_gap_joist.csv") if (TAB / "head_slope_low_gap_joist.csv").exists() else pd.DataFrame()
+other_rows = "\n".join(f"| {'loose head' if r.head_type.startswith('loose') else 'channel head'}, {P(r.jack)} | "
+                       f"{f'{r.first_yield_deg:.2f} deg' if r.first_yield_deg == r.first_yield_deg else f'no yield up to {r.slope_run_deg:g} deg'}"
+                       f"{' (within 3 % of yield from 0.5 deg on: see the page)' if r.first_yield_deg == r.first_yield_deg and r.first_yield_deg > 0.5 and r.psi_0p5deg >= 0.97 * 36000 else ''} | {lb(r.load_lb)} |" for r in oth.itertuples())
+
+
 def build_row(r):
     k = r.build
     free = lb(r.free2) if r.free2 else "none: hold both ends"
@@ -224,8 +230,10 @@ An old beam is rarely level. A head plate welded to the screw has to follow the 
 | welded, C1 / C1A / S1 | {c6.slope_at_first_yield_deg.min():.2f} to {c6.slope_at_first_yield_deg.max():.2f} deg | {lb(BRACED)} |
 | welded, C1 / C1A / S1 | {c3.slope_at_first_yield_deg.min():.2f} to {c3.slope_at_first_yield_deg.max():.2f} deg | {lb(HOLD)} |
 | rocker, bar left dry | {"no yield up to " + f"{dry_run:g} deg, the end of the runs" if dry_ok else "see the page"} | both loads |
+{other_rows}
 
 A quarter of a degree is 1/16 in in 12 in (1.3 mm in 305 mm): a welded head wants a level beam or a tapered packer.
+The low-gap jacks have a loose head plate that rocks on a nut; the joist jacks' channel head is welded and behaves like the welded plate.
 The rocker head is a top plate lagged to the beam that turns on a 1 in bar; pieces, build steps, use steps and checks are in
 [`head_options.md`](head_options.md). For the tall builds the same question is answered as a lower allowable:
 

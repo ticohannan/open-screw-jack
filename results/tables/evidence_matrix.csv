@@ -7,7 +7,7 @@ Steel bearing on wood,hand + solid FE (generic case),hand + solid FE (generic ca
 "Threads: holding, and turning under load",hand,hand,hand,hand,hand,hand,hand,hand,hand,none
 Welds,hand,hand,hand,hand,hand,hand,hand,hand,hand,none
 "Lean, racking and tipping when the jack stands free",model,model,model + solid FE,model + solid FE,model + solid FE,model,model,hand,hand,none
-A beam whose underside is not level,**none**,**none**,solid FE,solid FE,solid FE,**none**,**none**,hand,hand,none
+A beam whose underside is not level,solid FE,solid FE,solid FE,solid FE,solid FE,solid FE,solid FE,hand,hand,none
 Buckling of the whole jack and of tall posts,hand,hand,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand,hand + model,hand + model + solid FE,none
 Pin through telescoping pipes (TS),n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,solid FE,none
 Geometry and mass,CAD check,CAD check,CAD check,CAD check,CAD check,CAD check,**none**,**none**,**none**,none

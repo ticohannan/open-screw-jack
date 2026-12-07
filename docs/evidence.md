@@ -26,7 +26,7 @@ Each solver was first made to reproduce a known answer (beam deflection, Euler b
 | [Threads: holding, and turning under load](#threads) | hand | hand | hand | hand | hand | hand | hand | hand | hand | none |
 | [Welds](#welds) | hand | hand | hand | hand | hand | hand | hand | hand | hand | none |
 | [Lean, racking and tipping when the jack stands free](#lean) | model | model | model + solid FE | model + solid FE | model + solid FE | model | model | hand | hand | none |
-| [A beam whose underside is not level](#slope) | **none** | **none** | solid FE | solid FE | solid FE | **none** | **none** | hand | hand | none |
+| [A beam whose underside is not level](#slope) | solid FE | solid FE | solid FE | solid FE | solid FE | solid FE | solid FE | hand | hand | none |
 | [Buckling of the whole jack and of tall posts](#buckling) | hand | hand | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand | hand + model | hand + model + solid FE | none |
 | [Pin through telescoping pipes (TS)](#pin) | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | solid FE | none |
 | [Geometry and mass](#geometry) | CAD check | CAD check | CAD check | CAD check | CAD check | CAD check | **none** | **none** | **none** | none |
@@ -159,13 +159,13 @@ Worked out on [`findings.md`](findings.md).
 
 **Question.** A welded head must follow the beam's slope by bending the screw. At what slope does the screw first yield, and does a rocker head remove the problem?
 
-**How it was checked.** Solid model of the whole jack under a 5-1/2 in (140 mm) beam that is rotated to 1.5 deg under load, with contact at the head, crushing wood and yielding steel. The beam turns about its mid-depth; turning about its underside and its top bracket the answer. Read: the screw's nominal bending stress, the slope at first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. For the tall builds the slope is turned into an end eccentricity through the stiffness of the wood under the head and put through the column check.
+**How it was checked.** Solid model of the whole jack under a 5-1/2 in (140 mm) beam that is rotated to 1.5 deg under load, with contact at the head, crushing wood and yielding steel. The beam turns about its mid-depth; turning about its underside and its top bracket the answer. Read: the screw's nominal bending stress, the slope at first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. X1 and X2 have their own parts in the model (the nut through a held base plate, a wrench nut on the screw, the head plate loose on it with contact); J1 and J1-C have the channel head with its lugs under one 2x on edge. For the tall builds the slope is turned into an end eccentricity through the stiffness of the wood under the head and put through the column check.
 
-**Assumes.** Beam depth 5-1/2 in (140 mm); one slope direction (along the head's short side); rocker bar left dry.
+**Assumes.** Beam depth 5-1/2 in (140 mm) (a 2x8 for the joist jacks); one slope direction, along the beam; rocker bar left dry.
 
-**Not covered.** X1, X2 and the joist jacks have their own models in the slope case (the nut through a held base plate, a loose head plate on a wrench nut; the channel head with its lugs under one 2x on edge) but no rows in the table yet. The low-gap base is held, not on its pad. S1 at the higher load was run to 0.5 deg only.
+**Not covered.** The low-gap builds are run with the base plate held, not on its pad, and with one friction value at the loose head. The joist builds are run under a 2x8 only. One mesh for the low-gap and joist rows. S1 at the higher load was run to 0.5 deg only.
 
-**Run for.** C1A, C1, S1, TC, TS. Solid model of the build itself: C1A, C1, S1.
+**Run for.** X1, X2, C1A, C1, S1, J1, J1-C, TC, TS. Solid model of the build itself: X1, X2, C1A, C1, S1, J1, J1-C.
 
 Worked out on [`head_options.md`](head_options.md).
 
@@ -230,7 +230,7 @@ Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 7
 | [Threads: holding, and turning under load](evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Welds](evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Lean, racking and tipping when the jack stands free](evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
-| [A beam whose underside is not level](evidence.md#slope) | **not analysed** |
+| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 4 rows, finest mesh 0.2 in (5.1 mm), up to 50,329 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
@@ -238,7 +238,7 @@ Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 7
 | Second analysis in SolidWorks Simulation | 3 studies (`osj_x1_base_collapse`, `osj_x1_base_plate`, `osj_x1_head_plate`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |
 
-No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
 
 ### X2: Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head
 
@@ -254,7 +254,7 @@ Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 1
 | [Threads: holding, and turning under load](evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Welds](evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Lean, racking and tipping when the jack stands free](evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
-| [A beam whose underside is not level](evidence.md#slope) | **not analysed** |
+| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 2 rows, finest mesh 0.2 in (5.1 mm), up to 85,211 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
@@ -262,7 +262,7 @@ Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 1
 | Second analysis in SolidWorks Simulation | 3 studies (`osj_x2_base_collapse`, `osj_x2_base_plate`, `osj_x2_head_plate`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |
 
-No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
 
 ### C1A: Cost build, Acme: as C1 with a 1-1/4"-5 Acme screw in two heavy hex nuts
 
@@ -350,7 +350,7 @@ Hand checks: 9 strength limit states plus the turning limit. Lowest allowable 5,
 | [Threads: holding, and turning under load](evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Welds](evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Lean, racking and tipping when the jack stands free](evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
-| [A beam whose underside is not level](evidence.md#slope) | **not analysed** |
+| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 4 rows, finest mesh 0.2 in (5.1 mm), up to 35,477 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows<br>solid FE: `results/tables/fea_whole_jack_buckling.csv`: 1 row, up to 24,501 nodes |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
@@ -358,7 +358,7 @@ Hand checks: 9 strength limit states plus the turning limit. Lowest allowable 5,
 | Second analysis in SolidWorks Simulation | 1 studies (`osj_j1_fused_buckling`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |
 
-No solid model of this build itself for: cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free. Threads and welds are hand checks only, for every build.
 
 ### J1-C: Joist jack from C1 stock: 2" pipe, 1"-8 all-thread, coupling nut, channel head for one 2x, lag hole each side
 
@@ -374,7 +374,7 @@ Hand checks: 9 strength limit states plus the turning limit. Lowest allowable 5,
 | [Threads: holding, and turning under load](evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Welds](evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Lean, racking and tipping when the jack stands free](evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
-| [A beam whose underside is not level](evidence.md#slope) | **not analysed** |
+| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 2 rows, finest mesh 0.2 in (5.1 mm), up to 46,684 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | **not analysed** |
@@ -382,7 +382,7 @@ Hand checks: 9 strength limit states plus the turning limit. Lowest allowable 5,
 | Second analysis in SolidWorks Simulation | **none** |
 | Load test | **none** |
 
-No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
 
 ### TC: Tall cost build: 4x4 treated post on a 1"-8 screw foot, 6 x 3/8 base, lagged cap
 
@@ -467,6 +467,7 @@ Each row is a point where an analysis result changed a design, a rating or a mod
 
 | date | item | kind | before | after | why |
 |---|---|---|---|---|---|
+| 2026-12-07 | X1, X2, J1, J1-C | rating | No slope limit: the slope case could not build these jacks. | Slope limits on the head-options page. The channel head yields its screw at a fraction of a degree, like the pier jacks' welded head; the loose head of X2 does not reach yield, and X1 is near yield at a doubled load. | The coverage table showed the gap. The case got the low-gap base and loose head, and the channel head's lugs, as branches of the existing model. See [`head_options.md`](head_options.md). |
 | 2026-12-07 | cribs, 8 and 12 layers | rating | Sideways pushes reported the largest side force reached and called it a lower bound on the tipping force; the pushes had not peaked. | Pushes are read at the knee of the curve, where the crib stops being stiff. The taller cribs start to rock below the hand tipping figure; the build table's side force is now the hand figure times that ratio. | Longer pushes showed the force still creeping up after several inches of travel, which a tipping crib cannot do: it comes from elastic wood and the springs that hold loose pieces in the model. The knee is close to block tipping once the seat's travel is taken off, and still below it. See [`tools/cribs.md`](tools/cribs.md). |
 | 2026-12-07 | lapped shore | result confirmed | The solid model's ratio was lowest for the shortest shores, on one mesh; a mesh effect was not ruled out. | Every row repeated on finer meshes with no change; the frame model is more conservative for short shores. | A single-mesh result that differs from its comparison has to be shown not to be the mesh before it is read. See [`tools/shores.md`](tools/shores.md). |
 | 2026-12-06 | lapped shore | design | Clamps drawn one near each end of the lap. | Both clamps on the lower post, 12 in (305 mm) apart, as the maker shows; allowables on the page are for that spacing. | The frame model depends on clamp spacing; the first model did not follow the maker's instructions. See [`tools/shores.md`](tools/shores.md). |

@@ -213,7 +213,45 @@ L += ["", "Screw stress by beam theory: axial stress and bending fitted across t
       "[`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. "
       f"The beam's edge over the head reaches the wood's crushing pressure (column 5) at {wr.min():.1f} to {wr.max():.1f} times the slope at which the screw yields, "
       "so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.", "",
-      "## Rocker head: what still reaches the screw", ""]
+      "## The low-gap and joist jacks under sloping wood", "",
+      "The same model with their own parts. X1 and X2: the nut through the base plate, the base plate's underside held, a wrench nut on the screw and the head plate loose on it "
+      "(steel on steel, friction 0.3). J1 and J1-C: the channel head with its lugs, welded to the screw, under one 2x8 on edge. "
+      "The wood turns about its mid-depth; the bracket is the underside and the top.", "",
+      "| jack | head | under | load | screw when level | slope at first yield of the screw | bracket: underside / top | largest screw stress in the run | wood edge crushes at | mesh |",
+      "|---|---|---|---|---|---|---|---|---|---|"]
+oth = []
+for key in ("X1", "X2", "J1", "J1-C"):
+    j = dz.BY_KEY[key]; st_ = dz.design_site(j); pv = st_.beam["t"] / 2 if "t" in st_.beam else PV
+    g = sl[sl.variant.str.split().str[0] == key]
+    mid = g[g.variant.str.endswith(f"pivot {pv:g}")]
+    for r in finest(mid, ["load_lb"]).sort_values("load_lb").itertuples():
+        br = [g[(g.load_lb == r.load_lb) & g.variant.str.endswith(f"pivot {q:g}")] for q in (0.0, 2 * pv)]
+        brv = [b_.slope_at_36ksi_nominal_deg.iloc[0] if len(b_) else None for b_ in br]
+        brr = [b_.slope_run_deg.iloc[0] if len(b_) else None for b_ in br]
+        oth.append(dict(jack=key, head_type="loose plate on a wrench nut" if j.recess else "channel, welded", under="4x beam" if j.recess else "one 2x8 on edge", pivot_in=pv,
+                        load_lb=r.load_lb, level_psi=r.screw_nominal_psi_level, first_yield_deg=r.slope_at_36ksi_nominal_deg, slope_run_deg=r.slope_run_deg,
+                        low_deg=brv[0], high_deg=brv[1], low_run_deg=brr[0], high_run_deg=brr[1], max_psi=r.screw_nominal_psi_max, max_at_deg=r.slope_at_nominal_max_deg,
+                        drop_after_max_pct=r.screw_nominal_drop_after_max_pct, psi_0p5deg=r.screw_nominal_psi_0p5deg, wood_crush_deg=r.wood_crush_slope_deg, mesh_h_in=r.mesh_h_in, finished=r.finished))
+oth = pd.DataFrame(oth); oth.to_csv(TAB / "head_slope_low_gap_joist.csv", index=False)
+ks = lambda v: f"{v / 1000:.1f} ksi ({v * 0.00689476:.0f} MPa)" if v is not None and pd.notna(v) else "-"
+nr = lambda v, run: (f"{v:.2f} deg" if pd.notna(v) else (f"none to {run:g} deg" if run is not None and pd.notna(run) else "-"))
+for r in oth.itertuples():
+    L.append(f"| {r.jack} | {r.head_type} | {r.under} | {lbf(r.load_lb)} | {ks(r.level_psi)} | {nr(r.first_yield_deg, r.slope_run_deg)} | {nr(r.low_deg, r.low_run_deg)} / {nr(r.high_deg, r.high_run_deg)} | "
+             f"{ks(r.max_psi)} at {r.max_at_deg:g} deg | {dg(r.wood_crush_deg) if pd.notna(r.wood_crush_deg) else 'not reached'} | {dec(r.mesh_h_in)} |")
+if len(oth):
+    xj = oth[oth.head_type.str.startswith("loose")]; cj = oth[~oth.head_type.str.startswith("loose")]
+    L += ["", "First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. Reading the table:", "",
+          "- **Loose head (X1, X2).** The plate rocks on the wrench nut, so the screw's stress rises, then falls or levels off as the bearing moves, and climbs again late in the run. "
+          + ("X2 does not reach yield at either load. " if xj[xj.jack == "X2"].first_yield_deg.isna().all() else "")
+          + f"X1 does not cross it before {xj[xj.jack == 'X1'].first_yield_deg.min():.2f} deg, but at {lbf(xj[xj.jack == 'X1'].load_lb.max())} it stands at "
+          f"{xj[xj.jack == 'X1'].sort_values('load_lb').psi_0p5deg.iloc[-1] / 36000:.0%} of yield at 0.5 deg already: "
+          "on a sloping beam use X1 for the holding load only, and X2 or a tapered packer where one pier may take a doubled load.",
+          f"- **Channel head (J1, J1-C).** Welded to the screw like the pier jacks' plate, and it behaves the same: the screw yields at {cj.first_yield_deg.min():.2f} to {cj.first_yield_deg.max():.2f} deg, "
+          "the thinner screw (J1) first. A joist that sags slopes at its ends; set a joist jack near mid-span, where the joist is level, or pack the head.",
+          "- The steel is elastic in this model, so a stress above yield in the column of largest stresses is only a measure of how far past the limit the slope goes. "
+          "Where the wood's edge crushes at a smaller slope than the screw yields, the wood is dented first.",
+          "- The base of X1 and X2 is held in the model. On its pad the base can tilt a little, which sheds bending from the screw, so the held base is the harder case.", ""]
+L += ["## Rocker head: what still reaches the screw", ""]
 ks = lambda v: f"{v / 1000:.1f} ksi ({v * 0.00689476:.0f} MPa)" if v is not None and pd.notna(v) else "-"
 if len(rock):
     L += [f"Solid model of the jack with the rocker head (case f11 with a slope), the bar in its half pipe with contact and friction, the beam turning about its mid-depth as above:", "",

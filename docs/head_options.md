@@ -32,6 +32,28 @@ Measure the slope of the beam's underside along its length over 2 ft (610 mm) wi
 
 Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The beam's edge over the head reaches the wood's crushing pressure (column 5) at 1.0 to 3.2 times the slope at which the screw yields, so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
 
+## The low-gap and joist jacks under sloping wood
+
+The same model with their own parts. X1 and X2: the nut through the base plate, the base plate's underside held, a wrench nut on the screw and the head plate loose on it (steel on steel, friction 0.3). J1 and J1-C: the channel head with its lugs, welded to the screw, under one 2x8 on edge. The wood turns about its mid-depth; the bracket is the underside and the top.
+
+| jack | head | under | load | screw when level | slope at first yield of the screw | bracket: underside / top | largest screw stress in the run | wood edge crushes at | mesh |
+|---|---|---|---|---|---|---|---|---|---|
+| X1 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 1.44 deg | none to 1.5 deg / 1.35 deg | 37.0 ksi (255 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
+| X1 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 10.8 ksi (74 MPa) | 1.15 deg | - / - | 48.1 ksi (332 MPa) at 1.5 deg | 0.69 deg | 0.20 in (5.1 mm) |
+| X2 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | none to 1.5 deg | - / - | 13.7 ksi (95 MPa) at 0.2 deg | not reached | 0.20 in (5.1 mm) |
+| X2 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 5.4 ksi (37 MPa) | none to 1.5 deg | - / - | 27.2 ksi (188 MPa) at 0.4 deg | 0.77 deg | 0.20 in (5.1 mm) |
+| J1 | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 4.4 ksi (30 MPa) | 0.32 deg | 0.51 deg / 0.23 deg | 87.2 ksi (601 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
+| J1 | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 17.0 ksi (117 MPa) | 0.17 deg | - / - | 155.6 ksi (1073 MPa) at 1.5 deg | 0.33 deg | 0.20 in (5.1 mm) |
+| J1-C | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 2.3 ksi (16 MPa) | 0.57 deg | - / - | 49.1 ksi (338 MPa) at 1.5 deg | 0.42 deg | 0.20 in (5.1 mm) |
+| J1-C | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 9.1 ksi (63 MPa) | 0.29 deg | - / - | 80.1 ksi (552 MPa) at 1.5 deg | 0.15 deg | 0.20 in (5.1 mm) |
+
+First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. Reading the table:
+
+- **Loose head (X1, X2).** The plate rocks on the wrench nut, so the screw's stress rises, then falls or levels off as the bearing moves, and climbs again late in the run. X2 does not reach yield at either load. X1 does not cross it before 1.15 deg, but at 6,080 lb (27.0 kN) it stands at 100% of yield at 0.5 deg already: on a sloping beam use X1 for the holding load only, and X2 or a tapered packer where one pier may take a doubled load.
+- **Channel head (J1, J1-C).** Welded to the screw like the pier jacks' plate, and it behaves the same: the screw yields at 0.17 to 0.57 deg, the thinner screw (J1) first. A joist that sags slopes at its ends; set a joist jack near mid-span, where the joist is level, or pack the head.
+- The steel is elastic in this model, so a stress above yield in the column of largest stresses is only a measure of how far past the limit the slope goes. Where the wood's edge crushes at a smaller slope than the screw yields, the wood is dented first.
+- The base of X1 and X2 is held in the model. On its pad the base can tilt a little, which sheds bending from the screw, so the held base is the harder case.
+
 ## Rocker head: what still reaches the screw
 
 Solid model of the jack with the rocker head (case f11 with a slope), the bar in its half pipe with contact and friction, the beam turning about its mid-depth as above:
