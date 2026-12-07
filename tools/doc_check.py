@@ -6,6 +6,7 @@ Errors (exit 1 with --strict):
   E1  a page names a pad, packer, crib or the coring press without linking the page that defines it
   E2  a source tag [TAG] used on a page is not in docs/bibliography.md
   E3  a script in analysis/ is missing from the README's Reproduce list
+  E5  a suggested build or a tool page has no entry in docs/evidence.md, or an entry in osj/evidence.py is incomplete
   E4  a page on the dual-unit list has a length, load or pressure in imperial units with no metric value on the line
 Warnings:
   W1  a script in analysis/ has no notebook in notebooks/
@@ -44,6 +45,24 @@ for p in DOCS:
     elif bad and p.parent.name != "portfolio":
         warns.append(f"W3 {r}: {len(bad)} lines with imperial units only")
 
+evp = ROOT / "docs/evidence.md"                                       # E5: every suggested build and every tool page has its evidence entry
+if evp.exists():
+    evt = evp.read_text()
+    guide = (ROOT / "docs/guide.md").read_text() if (ROOT / "docs/guide.md").exists() else ""
+    for k in sorted(set(re.findall(r"\[([A-Z0-9-]+)\]\(portfolio/\1\.md\)", guide))):
+        if f"### {k}:" not in evt:
+            errors.append(f"E5 docs/evidence.md: build {k} is on docs/guide.md and has no section here (analysis/23_evidence.py BUILDS)")
+    for tp in sorted((ROOT / "docs/tools").glob("*.md")):
+        if tp.name != "README.md" and f"tools/{tp.name}" not in evt:
+            errors.append(f"E5 docs/evidence.md: docs/tools/{tp.name} has no row here (osj/evidence.py TOOLS)")
+    from osj import evidence as _ev
+    for c in _ev.C:
+        for k in ("question", "how", "assumes", "missing", "tables", "page"):
+            if not c.get(k):
+                errors.append(f"E5 osj/evidence.py: consideration {c.get('id')} has no '{k}'")
+    for h in _ev.HISTORY:
+        if not all(h.get(k) for k in ("date", "item", "kind", "was", "now", "why", "page")):
+            errors.append(f"E5 osj/evidence.py: HISTORY entry {h.get('date')} {h.get('item')} is incomplete")
 readme = (ROOT / "README.md").read_text()
 for s in sorted((ROOT / "analysis").glob("[0-9][0-9]_*.py")):
     if f"analysis/{s.name}" not in readme:

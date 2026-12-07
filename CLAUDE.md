@@ -20,6 +20,17 @@
 - Every script in `analysis/` has a notebook in `notebooks/`, made from the script (`jupytext`), never edited by hand. Heavy cases have a small setting that runs on a laptop; published fine-mesh tables say which run made them. Nothing in a notebook needs SolidWorks.
 - After a design change: rerun the scripts that read it (the README's Reproduce list), then `python tools/doc_check.py --strict` and `python tools/origin_check.py --strict`, before committing.
 
+## Engineering record rules
+These keep the reasoning on the pages as the work is done, so nobody has to rebuild it later from code or tables.
+- **Every item has a row.** A new jack, tool, plate or fixture is added to `osj/evidence.py` in the same commit as its definition: jacks in the build list of `analysis/23_evidence.py`, tools in `evidence.TOOLS` with what was done and what is missing. `tools/doc_check.py` fails when a suggested build or a tool page is absent from `docs/evidence.md`.
+- **Every check has a consideration.** A new kind of check (a hand formula, a model, a solid case) is added to `evidence.C` with its question, method, assumptions and what it leaves out, and names the result tables it writes. A solid case with no entry is not finished.
+- **Say what is missing when you add what is done.** Each entry's `missing` text is updated in the commit that adds a result. An item that does not apply to a build goes in `evidence.NOT_APPLICABLE`; anything else without a result shows as **none** on the page, and stays that way until it is run.
+- **Record the turn, not only the outcome.** When a result changes a design, a rating or a model, or shows an earlier result was wrong, add one entry to `evidence.HISTORY` in that commit: date, item, kind (`design`, `rating`, `model error`, `result corrected`), what the pages said before, what they say now, why, and the page. Wrong results are recorded, not erased.
+- **Alternatives that were dropped stay visible.** A design or option that was analysed and rejected keeps its row and its reason (the as-published builds in the decision table are the pattern); it is not deleted from the tables.
+- **Runs that stop early are results.** A solid run that did not reach the end of its load step is kept with `finished = False` and read up to where it stopped; the page says so. Never drop the row and never resubmit it unchanged.
+- **A page says how each number was obtained.** Next to a table: the method level (hand, model, solid FE), the mesh or the formula, what it was compared with and the ratio. A reader must not need the script to tell a hand estimate from a converged solid result.
+- After any of the above: `python analysis/23_evidence.py`, `python analysis/22_guide.py`, then the checks.
+
 ## Authorship and pushing
 - Commit as Tico Hannan <327236309+ticohannan@users.noreply.github.com>. Tico is the author: no Co-Authored-By, Claude-Session or "Generated with" lines in commits, files, reports or comments.
 - When Tico asks for a push, commit straight to main and push main: no branch and no pull request unless he asks. If the push is rejected, pull with rebase, rerun the tests and push again. Never force-push or rewrite history.

@@ -24,6 +24,23 @@ HEIGHTS_FT = (4, 6, 8, 10)
 LAPS_IN = (sh.MAKER_LAP_IN, 24, 36)        # the first puts the two clamps 12 in apart, as the maker fixes them
 OFFSET = sh.POST["d"]                 # in, the step in the load path: the posts sit side by side
 
+
+def _solid_note():
+    """What the solid model (case f18) says about the frame model, read from its table."""
+    f = ROOT / "results/tables/fea_lapped_shore.csv"
+    if not f.exists():
+        return "No solid model of the shore has been run. "
+    d = pd.read_csv(f); d = d[d.finished.astype(str).str.lower().isin(["true", "1", "1.0"])]
+    mk = d[d.get("clamp_spacing_in", pd.Series(dtype=float)).notna()] if "clamp_spacing_in" in d else d.iloc[0:0]
+    rng = lambda q: f"{q.solid_ratio.min():.2f} to {q.solid_ratio.max():.2f}"
+    s = (f"A solid model of both posts with contact at the lap (case f18, [`docs/solid_cases.md`](../solid_cases.md)) was loaded to the frame model's allowable; its largest "
+         f"combined stress ratio in a post, away from the clamps, is {rng(d)} over {len(d)} runs where the frame model has 1.00")
+    if len(mk):
+        s += f", and {rng(mk)} for the {len(mk)} runs at the maker's spacing ({', '.join(str(c).split(',')[0] for c in mk.case)})"
+    return s + ". The frame model is on the safe side, or within 1 %, in every run; the shortest shores differ most. "
+
+
+
 # %%
 g = WOOD[sh.POST["grade"]]
 rows = []
@@ -150,6 +167,6 @@ L += ["",
       f"6. Load: no more than the allowable in the table for its height. These shores are for the light supports around a repair (joists, a ledger, a temporary header); a pier's working load of {lbf(kit.DEMAND_WORK)} goes on a jack or a crib.",
       "7. To take it down: carry the load on something else first, pull the safety nails, knock the clamps up to free them, and lower the upper post by hand.", "",
       "### Check behind it", "",
-      "The allowable column is the frame model above at the maker's clamp spacing. A solid model of the same shore at wider clamp spacings (case f18, [`docs/solid_cases.md`](../solid_cases.md)) gives 0.95 to 1.00 of the frame model's limit. "
+      "The allowable column is the frame model above at the maker's clamp spacing. " + _solid_note() +
       "Nothing here has been load-tested; the maker's own ratings are for dry Douglas fir and are higher [ELLIS-CAT].", ""]
 (DOC / "shores.md").write_text("\n".join(L) + "\n"); print("wrote docs/tools/shores.md")

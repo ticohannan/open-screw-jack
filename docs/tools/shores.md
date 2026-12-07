@@ -77,5 +77,5 @@ Two 4x4s side by side and two shore clamps, fixed the maker's way [ELLIS-CAT]: b
 
 ### Check behind it
 
-The allowable column is the frame model above at the maker's clamp spacing. A solid model of the same shore at wider clamp spacings (case f18, [`docs/solid_cases.md`](../solid_cases.md)) gives 0.95 to 1.00 of the frame model's limit. Nothing here has been load-tested; the maker's own ratings are for dry Douglas fir and are higher [ELLIS-CAT].
+The allowable column is the frame model above at the maker's clamp spacing. A solid model of both posts with contact at the lap (case f18, [`docs/solid_cases.md`](../solid_cases.md)) was loaded to the frame model's allowable; its largest combined stress ratio in a post, away from the clamps, is 0.85 to 1.00 over 12 runs where the frame model has 1.00, and 0.91 to 0.99 for the 3 runs at the maker's spacing (6 ft, 8 ft, 10 ft). The frame model is on the safe side, or within 1 %, in every run; the shortest shores differ most. Nothing here has been load-tested; the maker's own ratings are for dry Douglas fir and are higher [ELLIS-CAT].
 

@@ -255,6 +255,8 @@ the published tables are made on Linux with 2.21) and compared table by table wi
 
 ## Changelog
 
+- 2026-12-06: `docs/evidence.md` (`analysis/23_evidence.py`, `osj/evidence.py`): each consideration with its method, assumptions and gaps; a build-by-consideration coverage table read from the result tables; how the designs changed and why; what was not done. `tools/doc_check.py` gains E5.
+- 2026-12-06: `docs/guide.md` (`analysis/22_guide.py`): one lift at one pier, the builds, the tools beside them and the pages behind each figure; it reads existing tables and adds no analysis. The notice at the top of the guide and the README is `notes.DISCLAIMER`.
 - 2026-12-03: f11 slope can turn the beam about any height above its underside (`OSJ_F11_PIVOT=<in>`), to bracket how far the underside slides over the head; the side push it causes sets most of the moment in a rocker build's screw.
 - 2026-12-03: f11 rocker diagnostics (`OSJ_F11_PIVOT=bar`, `OSJ_F11_HEAD_MU`) and their readings (side force on the beam, the bar's shift in its pipe). The head options page takes the rocker's screw stress from the solid model in place of the friction estimate.
 - 2026-12-02: f11 slope reads the screw's nominal stress (beam theory across the free screw) beside the peak stress, which sat on the screw's bonded corners and did not converge; `OSJ_F11_REREAD` reads results on disk again; rocker builds can be run in f11 with the bar in frictional contact with its half pipe.

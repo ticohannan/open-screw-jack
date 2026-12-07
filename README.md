@@ -4,6 +4,10 @@ Open analysis of shop-built screw jacks for leveling single-storey pier-and-beam
 CAD, closed-form checks, nonlinear stability sweeps and solid finite elements, all scripted in Python
 and reproducible on Linux or Windows.
 
+<!-- DISCLAIMER_START -->
+> **Read this first.** Tico Hannan is an engineer, but he is not your engineer and you are not his client. These pages are calculations shared for study: not a design for your house and not professional advice. Nothing here has been load-tested. Before you build any of it or put it under a real structure, hire a licensed engineer under contract for your job, and test and validate what you build.
+<!-- DISCLAIMER_END -->
+
 **Status: analysis only.** Nothing here has been load-tested. Every load figure is a calculation for
 code-minimum material and sound welds, not a rating. Proof-load a jack before trusting it, keep cribbing
 beside every jack, and crib or block the load at once after raising it (OSHA 1926.305).
@@ -26,6 +30,8 @@ Start here:
 
 | If you want | Read |
 |---|---|
+| the whole picture first: one lift at one pier, every piece, the figure that limits it | [`docs/guide.md`](docs/guide.md) |
+| what was checked for each build, by which method, and what was not | [`docs/evidence.md`](docs/evidence.md) |
 | which jack to build | [`docs/ranking.md`](docs/ranking.md): C1A and C1 (cost builds) and S1 (strength build) are the three pier jacks that meet every demand of the worked house |
 | how to build it | [`docs/portfolio/C1A.md`](docs/portfolio/C1A.md), [`docs/portfolio/C1.md`](docs/portfolio/C1.md), [`docs/portfolio/S1.md`](docs/portfolio/S1.md); low gaps: [`X1`](docs/portfolio/X1.md), [`X2`](docs/portfolio/X2.md), [coring press](docs/coring_press.md) for X1's hole; joists: [`J1`](docs/portfolio/J1.md), [`J1-C`](docs/portfolio/J1-C.md); tall: [`TC`](docs/portfolio/TC.md), [`TS`](docs/portfolio/TS.md) |
 | what to buy and where, which wrench, which grease | [`docs/supplies.md`](docs/supplies.md): sellers and item numbers for each build; plain-finish rod and nuts for anything welded |
@@ -172,10 +178,12 @@ python analysis/tools/T01_fasteners.py
 python analysis/tools/T02_sliding.py
 python analysis/tools/T03_shores.py
 python analysis/tools/T04_cribs.py
+python analysis/22_guide.py
+python analysis/23_evidence.py
 python analysis/tools/T99_index.py
 ```
 
-`10_optimize.py` reads the demand written by `09`; `11`, `12` and `15` read the tables of `01`, `02`, `03` and `09`; `16` reads `15`; run `06` again before `13`.
+`10_optimize.py` reads the demand written by `09`; `11`, `12` and `15` read the tables of `01`, `02`, `03` and `09`; `16` reads `15`; run `06` again before `13`; `22` reads the tables of `08`, `19`, `21`, `T03` and `T04`.
 `python analysis/03_solid_fea.py f6` runs one solid case alone (here the recessed-nut base plates); `OSJ_F2_KEYS=C1` limits the cap-plate case to one design, and `OSJ_STACK_KEYS=C1A` reruns the stack model for one design.
 
 The plastic and contact cases (`f2e`, `f6e`, `f10`, `f11`) and the tall bonded model (`f5t`) are heavy; each case's header in `analysis/03_solid_fea.py` lists its options, and `docs/solid_cases.md` shows which mesh made each published figure.

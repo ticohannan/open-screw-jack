@@ -3,6 +3,12 @@
 """Engineer-facing verdicts for each variant. Numbers quoted here are rounded from
 results/tables/decision_table.csv; the design sheets print the exact table values next to them."""
 
+# Shown at the top of the README and the guide.
+DISCLAIMER = ("**Read this first.** Tico Hannan is an engineer, but he is not your engineer and you are not his client. "
+              "These pages are calculations shared for study: not a design for your house and not professional advice. "
+              "Nothing here has been load-tested. Before you build any of it or put it under a real structure, hire a licensed engineer "
+              "under contract for your job, and test and validate what you build.")
+
 NOTES = {
     "D1-A": dict(
         verdict="Light duty. The 3 in plates crush pine at about 5.7 kip and the 1/4 in head plate is at the limit of what it can spread. Fine for interior floor piers when plumb.",

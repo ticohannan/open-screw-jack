@@ -1,0 +1,194 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Tico Hannan
+"""What was checked for each build, by which method, and what was not. Read by analysis/23_evidence.py.
+
+One entry per engineering consideration. `tables` maps a method level to the result tables that hold it; the script
+looks each build up in those tables, so the coverage matrix follows the results on disk. The prose says what the
+check is, what it assumes and what it leaves out. Levels:
+  hand   closed-form check (AISC 360, NDS, plate and contact formulas)
+  model  beam, frame or stack model (OpenSeesPy, PyNite, the beam eigen-solver)
+  solid  CalculiX solid finite elements
+  cad    volumes of the parametric definition against the CadQuery solids
+"""
+
+LEVELS = ("hand", "model", "solid", "cad")
+LEVEL_WORD = dict(hand="hand", model="model", solid="solid FE", cad="CAD check")
+
+# table name -> (column that names the build, or None when the table is one generic case)
+C = [
+    dict(id="plumb", title="Strength when plumb: every part in the load path",
+         page="decision_table.md",
+         question="With the load straight down the screw and the beam held sideways, which part reaches its limit first, and at what load?",
+         how="A closed-form check of each part in turn: the screw as a column between nut and head (yield and buckling, K = 2.0), thread stripping, "
+             "thread flank pressure while turning, the nut on the cap plate, the body pipe as a column in the sway and top-held modes, the fillet welds "
+             "(no end bearing counted), the head and base plates in bending, and the plates bearing on side-grain wood (NDS, Southern Pine No.2). Steel "
+             "checks follow AISC 360 with its safety factors; plate bending is rated at first yield with no further factor; wood bearing uses the NDS "
+             "allowable. The lowest allowable is the rating printed in the decision table.",
+         assumes="Code-minimum yield for each steel (the values are in `osj/data.py` and on each design sheet), full-size sound welds, dry lumber unless a wet row is shown, load centred on the head.",
+         missing="Measured material strength; weld quality; any load test.",
+         tables=dict(hand=[("limit_states_all", "variant"), ("mcilhenny_tall", "design")])),
+    dict(id="head", title="Head plate bending under the beam",
+         page="solid_cases.md",
+         question="The head plate is a small plate on a screw under a wide beam. Where does it first yield, and does the strip formula used by hand hold?",
+         how="Solid model of the plate on its screw pressed against a wood patch, for several patch widths (a 2x on edge, a 4x, a 6x) and plate meshes. "
+             "The stress is read outside a keep-out ring round the weld toe, where the sharp corner in the model gives a stress that grows with the mesh. "
+             "The result is a stress per kip and the load at first yield, set beside the hand strip formula.",
+         assumes="Elastic steel; the weld is a bonded joint without its fillet; wood as an elastic orthotropic block.",
+         missing="The weld itself (throat stress, heat-affected zone). Plastic reserve past first yield is not used in any rating.",
+         tables=dict(solid=[("fea_head_plate", "variant")], hand=[("limit_states_all", "variant")])),
+    dict(id="cap", title="Cap plate under the nut (pier jacks)",
+         page="findings.md",
+         question="The nut sits on a plate that spans the pipe. Does the plate dish, and how much load until it yields and until it collapses?",
+         how="Three solid models of the same plate: bonded and elastic (stress per kip), with the nut in contact on its seat so it can lift at the edge, "
+             "and elastic-plastic to a limit load. Yield-line and punching-shear formulas are set beside them. The collapse load is reported only as margin "
+             "over the first-yield rating.",
+         assumes="Bilinear steel at code-minimum yield; nut seat flat; friction on the seat as stated on the case's page.",
+         missing="Builds outside C1, C1A and S1 have the hand check of the nut seat only, or an elastic model (the as-published builds).",
+         tables=dict(hand=[("limit_states_all", "variant")], solid=[("fea_cap_plate", "variant"), ("fea_cap_plate_contact", "variant"), ("fea_cap_collapse_seat", "variant")])),
+    dict(id="recess", title="Recessed base plate (low-gap jacks X1 and X2)",
+         page="low_clearance.md",
+         question="The nut hangs through a hole in the base plate and the plate bears on a wood pad. Where does the plate first yield, and what is left before collapse?",
+         how="Solid model of the plate on its pad with the load entering round the hole: elastic stress per kip with a keep-out at the nut's edge, corner "
+             "lift, and an elastic-plastic run to a limit load at several meshes. A strip cantilever and the mean shear at the nut are the hand comparison.",
+         assumes="Uniform pad pressure in the hand check; the pad as an elastic block in the solid model.",
+         missing="The fillet welds round the recessed nut are not modelled. Soil under the pad is a presumptive code value.",
+         tables=dict(solid=[("fea_recess_base", "variant"), ("fea_recess_base_collapse", "variant")], hand=[("low_clearance_capacity", "design")])),
+    dict(id="wood", title="Steel bearing on wood",
+         page="solid_cases.md",
+         question="Most ratings end at wood crushing under a plate. Is the plate stiff enough to load its whole footprint, and how does wet lumber change it?",
+         how="NDS bearing across the grain with the bearing-area factor, by hand, for every plate. Solid models with crushing wood for the generic cases: "
+             "a jack seat on a crib crossing, a post on a plate and bare, crossed 4x4s, each dry and wet and at four meshes; and plates of three "
+             "thicknesses on pine to find the footprint that is really loaded.",
+         assumes="Southern Pine No.2 design values; wet-service factor for lumber above 19 % moisture; wood as bilinear in compression across the grain.",
+         missing="Species or grades other than Southern Pine No.2; decayed or split lumber; creep of the wood under a long hold (covered only for tall posts).",
+         tables=dict(hand=[("limit_states_all", "variant"), ("mcilhenny_tall", "design")], solid=[("fea_wood_bearing", None), ("fea_plate_on_pine", None)])),
+    dict(id="threads", title="Threads: holding, and turning under load",
+         page="findings.md",
+         question="Will the thread strip, and under what load can the screw still be turned without galling?",
+         how="Stripping by the shear area of the engaged threads against the nut's tensile strength. Turning by a flank pressure limit of 1,450 psi "
+             "for steel on steel, which gives the 'turn under' load, and the power-screw formula for the wrench torque at several friction values.",
+         assumes="Nut strength as marked on its page (some are assumed); the friction values listed with the torque table.",
+         missing="No torque has been measured. Thread fit and plating are as bought. Wear over repeated lifts is not estimated.",
+         tables=dict(hand=[("limit_states_all", "variant"), ("mcilhenny_tall", "design")])),
+    dict(id="welds", title="Welds",
+         page="methods.md",
+         question="Do the fillet welds carry the load if the pipe end does not bear on the plate?",
+         how="Fillet all round at its effective throat with E7018 strength and a safety factor of 2, counting no end bearing. Weld sizes and lengths are on "
+             "each build's weld schedule.",
+         assumes="A sound, full-size weld. Low-carbon rod and nuts where they are welded.",
+         missing="Not in any solid model. No procedure qualification, no inspection criteria, no fatigue check.",
+         tables=dict(hand=[("limit_states_all", "variant"), ("mcilhenny_tall", "design")])),
+    dict(id="lean", title="Lean, racking and tipping when the jack stands free",
+         page="findings.md",
+         question="If nothing else holds the beam sideways, how much load can the jack carry at 1, 2, 3 and 5 degrees of lean, and when does it tip?",
+         how="A two-dimensional stack model in the weak direction: pad, base plate on crushing no-tension seats, pipe, nut with its slop, screw and head, "
+             "pushed sideways under load until the screw yields or the stack tips. It is checked against rigid-block rocking and a crushing-seat formula "
+             "(within 2 %). For C1, C1A, S1 and their rocker versions a solid model with contact at every joint was pushed sideways as well, with crushing "
+             "and with elastic wood.",
+         assumes="Lean in the weak direction only; thread slop from the nominal fit; pad on firm ground.",
+         missing="Out-of-plane and torsional behaviour. The solid pushes tip farther than the hand formula for all ten cases, so the formula is kept as the rating; "
+                 "one rocker push past the tip did not finish.",
+         tables=dict(hand=[("mcilhenny_tall", "design")], model=[("allowable_vs_lean", "variant"), ("decision_table", "variant")], solid=[("fea_rocking", "variant")])),
+    dict(id="slope", title="A beam whose underside is not level",
+         page="head_options.md",
+         question="A welded head must follow the beam's slope by bending the screw. At what slope does the screw first yield, and does a rocker head remove the problem?",
+         how="Solid model of the whole jack under a 5-1/2 in beam that is rotated to 1.5 deg under load, with contact at the head, crushing wood and yielding steel. "
+             "The beam turns about its mid-depth; turning about its underside and its top bracket the answer. Read: the screw's nominal bending stress, the slope at "
+             "first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. For the tall builds the slope is "
+             "turned into an end eccentricity through the stiffness of the wood under the head and put through the column check.",
+         assumes="Beam depth 5-1/2 in; one slope direction (along the head's short side); rocker bar left dry.",
+         missing="X1, X2 and the joist jacks have no slope run. S1 at the higher load was run to 0.5 deg only.",
+         tables=dict(solid=[("fea_slope", "variant")], hand=[("tall_slope", "build")])),
+    dict(id="buckling", title="Buckling of the whole jack and of tall posts",
+         page="tall_lifts.md",
+         question="Does the jack buckle as a whole before a part yields, and what can a 6 to 14 ft post carry?",
+         how="Elastic buckling of the whole short jack as solids against an independent beam eigen-solver (the solids are a little lower: they have plate and pipe-wall "
+             "flexibility). Tall pipe posts by the steel column check and timber posts by the NDS column formula with an initial bow, an end eccentricity of "
+             "depth/6 and creep; a nonlinear beam model gives the sideways bow. The NDS formula is compared with a shore maker's published table.",
+         assumes="Bow of length/500 and length/240; both ends held sideways for every tall rating; creep factor 2.0 wet, 1.5 seasoned.",
+         missing="Knots, splits, spliced posts. Measured bow. The NDS 15.4 interaction equation is used from memory and marked on its page.",
+         tables=dict(solid=[("fea_whole_jack_buckling", "variant"), ("fea_ts_buckling", "variant")], model=[("cost_tall", "design")], hand=[("limit_states_all", "variant"), ("cost_tall", "design")])),
+    dict(id="pin", title="Pin through telescoping pipes (TS)",
+         page="solid_cases.md",
+         question="The load passes through one pin in four pipe walls. What limits it: pin shear, or the holes?",
+         how="Pin in double shear by hand; solid model of pin and both pipes with contact, elastic-plastic to a limit load at four meshes, reading the drop per kip.",
+         assumes="5/8 in pin of the stated grade; holes drilled to size.",
+         missing="Worn or oversize holes; a pin resting on a cut rim.",
+         tables=dict(solid=[("fea_ts_pin", "variant")], hand=[("limit_states_all", "variant")])),
+    dict(id="geometry", title="Geometry and mass",
+         page="cad_crosscheck.md",
+         question="Is the part that was analysed the part on the drawing?",
+         how="Each build is one parametric definition from which the drawings, cut list, STEP files and analysis dimensions are all made. Part volumes from the definition are compared "
+             "with the CadQuery solids, and the parts were rebuilt as native SolidWorks parts from the same definition.",
+         assumes="-", missing="No as-built measurement of a welded jack.",
+         tables=dict(cad=[("cad_crosscheck", "design")])),
+]
+
+TOOLS = [
+    dict(id="cribs", title="Cribs and the seat under a jack", page="tools/cribs.md",
+         done="Hand: the share of the load on the hardest crossing, bearing across the grain at each crossing, the side force that tips the crib, height limit of "
+              "three times the usable width. Solid: cribs of 4 to 12 layers with contact at every crossing and crushing wood, loaded through the seat; the hardest "
+              "crossing is 3 to 9 % below the hand share. Sideways pushes of the solid cribs.",
+         missing="Tall cribs: the sideways push stopped before the side force peaked, so those rows are lower bounds. Rough-sawn or mixed lumber. No test."),
+    dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
+         done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
+              "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below.",
+         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test."),
+    dict(id="fasteners", title="Nails and lags", page="tools/fasteners.md",
+         done="Hand only: NDS lateral and withdrawal values for one nail and one lag, a cleat as a nail group, a nailed ledger lifted by posts, a lag group at a brace end.",
+         missing="No model and no test. Old, dense or split framing lumber is not covered."),
+    dict(id="sliding", title="What holds by friction", page="tools/sliding.md",
+         done="Hand only: a pair of folding wedges under load, the foot of a leaning post, a beam pushed sideways on its pier, each over a range of friction values.",
+         missing="Friction values are assumed ranges with no source read and no measurement."),
+]
+
+NOT_DONE = [
+    ("Load test", "No jack, crib, shore or fastener group on these pages has been loaded."),
+    ("Weld quality", "Every weld is assumed sound and full size. No procedure, inspection or bend test is specified."),
+    ("Repeated use", "No fatigue, thread wear or corrosion allowance. The jacks are treated as temporary tools used a few times."),
+    ("Long holds", "Creep of wood is in the tall-post check only. A short jack left in place for months is not assessed; the IRC minimum for a permanent steel column is 3 in pipe."),
+    ("The house itself", "The beam's own bending and shear at the lift point, the old piers, and the framing above are outside the scope."),
+    ("Ground", "Soil bearing is a presumptive 1,500 psf, recalled from the IRC and marked on its page; no soil was measured."),
+    ("Direction", "Lean, slope and racking are analysed in each jack's weak direction only; twist and combined directions are not."),
+    ("Dynamics", "No impact, dropped load, wind on a lifted frame or seismic case."),
+]
+
+# Considerations that do not apply to a build (shown as n/a, not as a gap).
+NOT_APPLICABLE = {"recess": lambda b: b not in ("X1", "X2"), "pin": lambda b: b != "TS", "cap": lambda b: b in ("X1", "X2", "TC", "TS")}
+
+# How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
+# Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
+HISTORY = [
+    dict(date="2026-12-06", item="lapped shore", kind="design",
+         was="Clamps drawn one near each end of the lap.",
+         now="Both clamps on the lower post, 12 in apart, as the maker shows; allowables on the page are for that spacing.",
+         why="The frame model depends on clamp spacing; the first model did not follow the maker's instructions.", page="tools/shores.md"),
+    dict(date="2026-12-06", item="tall builds TC, TS", kind="rating",
+         was="One allowable per height with an end eccentricity of depth/6, slope of the beam not considered.",
+         now="Allowables at 0.25 to 2 deg of beam slope beside it, and the slope the page's figure covers.",
+         why="The short-jack slope runs showed that a fraction of a degree matters; the tall check had no slope input.", page="tall_lifts.md"),
+    dict(date="2026-12-04", item="crib, long", kind="model error",
+         was="Solid model of the long crib failed to converge.",
+         now="A solid top layer of three 4x4s under the seat wherever the seat does not reach the crossings; the build table lists it.",
+         why="The 6 in seat sat in the gap between the two top pieces: a mistake in the model that would also be a mistake on site.", page="tools/cribs.md"),
+    dict(date="2026-12-04", item="lapped shore", kind="result corrected",
+         was="Screening estimate: a lapped shore is stronger than a single post.",
+         now="A lapped shore carries 41 to 71 % of a single post of the same length.",
+         why="The estimate counted crookedness twice. Redone with the NDS column form and no added bow, and checked by hand statics.", page="tools/shores.md"),
+    dict(date="2026-12-04", item="welded and rocker heads", kind="rating",
+         was="Slope limits with the beam turning about its underside.",
+         now="Slope limits with the beam turning about its mid-depth, bracketed by the underside and the top; rocker bar left dry.",
+         why="Where the beam turns sets the side push on the head, which sets most of the screw's bending. Mid-depth is the neutral choice; both extremes are printed.", page="head_options.md"),
+    dict(date="2026-12-02", item="C1, C1A, S1", kind="design",
+         was="One head: a plate welded to the screw.",
+         now="A second head option, a top plate on a 1 in bar in a half pipe (C1R, C1AR, S1R).",
+         why="The slope runs put first yield of a welded head's screw at a fraction of a degree under a pier load.", page="head_options.md"),
+    dict(date="2026-11-29", item="X1", kind="design",
+         was="Loose head plate 3/8 in thick.",
+         now="Head plate 1/2 in with a centring collar.",
+         why="The head-plate bending check, added that day, put the 3/8 in plate below the demand.", page="low_clearance.md"),
+    dict(date="2026-11-29", item="solid case f11", kind="model error",
+         was="Wood columns under the beam about 15 % weak.",
+         now="Columns scaled for the gaps between them.",
+         why="The crushing area was not corrected for the gaps.", page="solid_cases.md"),
+]

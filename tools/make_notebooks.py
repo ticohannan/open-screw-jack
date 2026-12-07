@@ -6,7 +6,7 @@ Every script becomes a notebook (jupytext). The quick ones are also run, so they
 tables; the others are stored without outputs. Notebooks are never edited by hand."""
 import sys, pathlib, subprocess, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-QUICK = ["01_hand_checks", "04_cross_checks", "17_coring_cup", "19_site_kit", "20_solid_cases", "21_head_options"]     # seconds each, no solver
+QUICK = ["01_hand_checks", "04_cross_checks", "17_coring_cup", "19_site_kit", "20_solid_cases", "21_head_options", "22_guide", "23_evidence"]     # seconds each, no solver
 (ROOT / "notebooks/tools").mkdir(exist_ok=True)
 for s in sorted((ROOT / "analysis").glob("[0-9][0-9]_*.py")) + sorted((ROOT / "analysis/tools").glob("T[0-9][0-9]_*.py")):
     out = ROOT / "notebooks" / ("tools/" if s.parent.name == "tools" else "") / (s.stem + ".ipynb")

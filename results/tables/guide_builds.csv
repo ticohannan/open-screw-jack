@@ -1,0 +1,10 @@
+build,use,braced,free2,turn,each10,weight
+X1,gap under the beam too small for a pier jack,7110.0,4830.0,6230.0,42.79,7.8
+X2,"the same gap, more load",14410.0,9090.0,9400.0,118.12,19.5
+C1A,"pier, ordinary crawl space",9200.0,4830.0,6550.0,55.94,14.6
+C1,"pier, ordinary crawl space, hardware-store thread",8800.0,3600.0,6230.0,57.72,12.9
+S1,"pier, heavy or free-standing",15330.0,8250.0,9400.0,114.07,24.1
+J1,one sagging joist,5080.0,1640.0,3800.0,37.66,9.8
+J1-C,"one joist, made from C1 stock",5080.0,2650.0,6230.0,60.91,14.6
+TC,"wall plate or upper beam, 8 ft up",2750.0,0.0,,96.39,46.9
+TS,"the same height, more load",7100.0,0.0,,200.64,70.7

@@ -1,0 +1,13 @@
+,X1,X2,C1A,C1,S1,J1,J1-C,TC,TS,load test
+Strength when plumb: every part in the load path,hand,hand,hand,hand,hand,hand,hand,hand,hand,none
+Head plate bending under the beam,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand,**none**,solid FE,none
+Cap plate under the nut (pier jacks),n/a,n/a,hand + solid FE,hand + solid FE,hand + solid FE,hand,hand,n/a,n/a,none
+Recessed base plate (low-gap jacks X1 and X2),hand + solid FE,hand + solid FE,n/a,n/a,n/a,n/a,n/a,n/a,n/a,none
+Steel bearing on wood,hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),none
+"Threads: holding, and turning under load",hand,hand,hand,hand,hand,hand,hand,hand,hand,none
+Welds,hand,hand,hand,hand,hand,hand,hand,hand,hand,none
+"Lean, racking and tipping when the jack stands free",model,model,model + solid FE,model + solid FE,model + solid FE,model,model,hand,hand,none
+A beam whose underside is not level,**none**,**none**,solid FE,solid FE,solid FE,**none**,**none**,hand,hand,none
+Buckling of the whole jack and of tall posts,hand,hand,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand,hand + model,hand + model + solid FE,none
+Pin through telescoping pipes (TS),n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,solid FE,none
+Geometry and mass,CAD check,CAD check,CAD check,CAD check,CAD check,CAD check,**none**,**none**,**none**,none
