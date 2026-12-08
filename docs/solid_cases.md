@@ -196,6 +196,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | S1 pivot 0 | 6,080 lb (27.0 kN) | 14.0 ksi (97 MPa) | 33.7 ksi (233 MPa) | 55.3 ksi (381 MPa) | 87.0 ksi (600 MPa) | 0.28 deg | 0.2 in (5.1 mm) |
 | S1 pivot 2.75 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 30.6 ksi (211 MPa) | 44.4 ksi (306 MPa) | 59.2 ksi (408 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
 | S1 pivot 2.75 | 6,080 lb (27.0 kN) | 14.0 ksi (97 MPa) | 39.8 ksi (275 MPa) | not run | not run | 0.21 deg | 0.2 in (5.1 mm) |
+| S1 pivot 2.75 pad | 3,040 lb (13.5 kN) | 7.2 ksi (50 MPa) | 31.8 ksi (219 MPa) | 48.9 ksi (337 MPa) | 59.2 ksi (408 MPa) | 0.30 deg | 0.2 in (5.1 mm) |
 | S1 pivot 5.5 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 30.6 ksi (211 MPa) | 44.3 ksi (306 MPa) | 58.9 ksi (406 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
 | S1 pivot 5.5 | 6,080 lb (27.0 kN) | 14.0 ksi (97 MPa) | 43.8 ksi (302 MPa) | 60.9 ksi (420 MPa) | 86.6 ksi (597 MPa) | 0.18 deg | 0.2 in (5.1 mm) |
 | S1R pin 0.16 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 10.8 ksi (74 MPa) | 13.3 ksi (92 MPa) | 14.7 ksi (101 MPa) | not reached | 0.2 in (5.1 mm) |

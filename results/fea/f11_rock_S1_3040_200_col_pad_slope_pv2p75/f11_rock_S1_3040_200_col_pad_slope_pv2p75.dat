@@ -147,3 +147,234 @@
  forces (fx,fy,fz) for set NREF and time  0.1300000E+01
 
     137718  1.707132E-02  4.937246E+02 -3.040000E+03
+
+                                INCREMENT    10
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1333333E+01
+
+    137719  7.923565E+03  6.781580E-01  9.557197E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1333333E+01
+
+    137718  1.393591E-02  5.262034E+02 -3.040000E+03
+
+                                INCREMENT    11
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1366666E+01
+
+    137719  8.272076E+03  7.043214E-01  1.406561E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1366666E+01
+
+    137718  8.789273E-03  5.549464E+02 -3.040000E+03
+
+                                INCREMENT    12
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1400000E+01
+
+    137719  8.562452E+03  6.715675E-01  1.032186E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1400000E+01
+
+    137718  5.699817E-03  5.801880E+02 -3.040000E+03
+
+                                INCREMENT    13
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1433333E+01
+
+    137719  8.808090E+03  6.660757E-01  6.163464E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1433333E+01
+
+    137718  5.731510E-04  6.025761E+02 -3.040000E+03
+
+                                INCREMENT    14
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1466666E+01
+
+    137719  9.021923E+03  6.939978E-01  4.575001E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1466666E+01
+
+    137718 -5.683191E-03  6.228546E+02 -3.040000E+03
+
+                                INCREMENT    15
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1500000E+01
+
+    137719  9.209831E+03  7.534681E-01  2.828624E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1500000E+01
+
+    137718 -1.151891E-02  6.412956E+02 -3.040000E+03
+
+                                INCREMENT    16
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1533333E+01
+
+    137719  9.376187E+03  7.615848E-01  6.361920E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1533333E+01
+
+    137718 -1.576015E-02  6.581395E+02 -3.040000E+03
+
+                                INCREMENT    17
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1566666E+01
+
+    137719  9.521739E+03  7.925054E-01  1.132205E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1566666E+01
+
+    137718 -1.751458E-02  6.733339E+02 -3.040000E+03
+
+                                INCREMENT    18
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1599999E+01
+
+    137719  9.652247E+03  8.101896E-01 -5.277015E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1599999E+01
+
+    137718 -1.921338E-02  6.873131E+02 -3.040000E+03
+
+                                INCREMENT    19
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1633333E+01
+
+    137719  9.769862E+03  7.877979E-01 -2.248615E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1633333E+01
+
+    137718 -2.247636E-02  7.002330E+02 -3.040000E+03
+
+                                INCREMENT    20
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1666666E+01
+
+    137719  9.876584E+03  8.330278E-01 -3.848500E-03
+
+ forces (fx,fy,fz) for set NREF and time  0.1666666E+01
+
+    137718 -2.540776E-02  7.122563E+02 -3.040000E+03
+
+                                INCREMENT    21
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1699999E+01
+
+    137719  9.973162E+03  8.396304E-01 -6.663947E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1699999E+01
+
+    137718 -2.744182E-02  7.234137E+02 -3.040000E+03
+
+                                INCREMENT    22
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1733333E+01
+
+    137719  1.006101E+04  8.102643E-01 -7.162990E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1733333E+01
+
+    137718 -2.987682E-02  7.338215E+02 -3.040000E+03
+
+                                INCREMENT    23
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1766666E+01
+
+    137719  1.014065E+04  8.429241E-01 -7.953335E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1766666E+01
+
+    137718 -3.012714E-02  7.435154E+02 -3.040000E+03
+
+                                INCREMENT    24
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1799999E+01
+
+    137719  1.021287E+04  8.367999E-01  1.528240E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1799999E+01
+
+    137718 -3.001249E-02  7.525551E+02 -3.040000E+03
+
+                                INCREMENT    25
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1833333E+01
+
+    137719  1.027807E+04  8.356189E-01  7.363463E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1833333E+01
+
+    137718 -3.048247E-02  7.609699E+02 -3.040000E+03
+
+                                INCREMENT    26
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1866666E+01
+
+    137719  1.033680E+04  7.742839E-01  3.408177E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1866666E+01
+
+    137718 -2.864979E-02  7.687917E+02 -3.040000E+03
+
+                                INCREMENT    27
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1899999E+01
+
+    137719  1.038961E+04  7.772168E-01  4.737837E-04
+
+ forces (fx,fy,fz) for set NREF and time  0.1899999E+01
+
+    137718 -2.808194E-02  7.760721E+02 -3.040000E+03
+
+                                INCREMENT    28
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1933332E+01
+
+    137719  1.043689E+04  8.047722E-01 -6.361408E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1933332E+01
+
+    137718 -2.714130E-02  7.828452E+02 -3.040000E+03
+
+                                INCREMENT    29
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1966666E+01
+
+    137719  1.047903E+04  8.728845E-01 -9.872193E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1966666E+01
+
+    137718 -2.752848E-02  7.891416E+02 -3.040000E+03
+
+                                INCREMENT    30
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1999999E+01
+
+    137719  1.051641E+04  9.020201E-01 -1.174462E-01
+
+ forces (fx,fy,fz) for set NREF and time  0.1999999E+01
+
+    137718 -2.762311E-02  7.949980E+02 -3.040000E+03
