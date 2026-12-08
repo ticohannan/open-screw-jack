@@ -200,15 +200,15 @@ Method: the hand checks of [`docs/design_sheets.md`](design_sheets.md) for the r
 
 | build | load | welded: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |
 |---|---|---|---|---|---|---|
-| J1-CL | 1,300 lb (5.8 kN) | 0.58 deg | none to 1.5 deg | 13.8 ksi (95 MPa) at 1.5 deg | trial: 1-3/8 across flats, 1/2 high (narrower than the build's 1-1/2 nut) | 0.20 in (5.1 mm) |
-| J1-CL | 5,080 lb (22.6 kN) | 0.29 deg | 0.35 deg | 50.8 ksi (350 MPa) at 1.5 deg | trial: 1-3/8 across flats, 1/2 high (narrower than the build's 1-1/2 nut) | 0.20 in (5.1 mm) |
-| J1L | 1,300 lb (5.8 kN) | 0.33 deg | none to 1.5 deg | 23.8 ksi (164 MPa) at 1.5 deg | trial: 1 across flats, 1/2 high (narrower than the build's 1-1/8 nut) | 0.20 in (5.1 mm) |
-| J1L | 5,080 lb (22.6 kN) | 0.18 deg | 0.21 deg | 85.5 ksi (590 MPa) at 1.5 deg | trial: 1 across flats, 1/2 high (narrower than the build's 1-1/8 nut) | 0.20 in (5.1 mm) |
+| J1-CL | 1,300 lb (5.8 kN) | 0.58 deg | none to 1.5 deg | 13.2 ksi (91 MPa) at 1.5 deg | 1-1/2 hex nut, 7/8 high (as built) | 0.20 in (5.1 mm) |
+| J1-CL | 5,080 lb (22.6 kN) | 0.29 deg | 0.34 deg | 49.8 ksi (343 MPa) at 1.464 deg | 1-1/2 hex nut, 7/8 high (as built) | 0.20 in (5.1 mm) |
+| J1L | 1,300 lb (5.8 kN) | 0.33 deg | none to 1.5 deg | 25.5 ksi (176 MPa) at 1.5 deg | 1-1/8 hex nut, 0.656 high (as built) | 0.20 in (5.1 mm) |
+| J1L | 5,080 lb (22.6 kN) | 0.18 deg | none to 0 deg | 16.4 ksi (113 MPa) at 0 deg | 1-1/8 hex nut, 0.656 high (as built) | 0.20 in (5.1 mm) |
 
-Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3; one mesh each, not repeated on a second mesh. Base held; the body on its pad was not run for these builds. **Rows marked trial were run before the build was fixed, on a nut narrower than the hex nut the build uses. A wider nut lets the bearing move farther off the screw's centre, so the as-built limits may be lower; those rows are an indication until the as-built runs replace them.**
+Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3; one mesh each, not repeated on a second mesh. Base held; the body on its pad was not run for these builds.
 
 - **At 1,300 lb (5.8 kN), about what one joist puts on a jack,** the loose head takes the slope limit away: the screw does not reach yield in the run. The plate rocks on the nut and the screw stays nearly straight.
-- **At the 5,080 lb (22.6 kN) rating** the load holds the plate flat on the nut and the screw has to bend again: J1L 0.21 deg loose against 0.18 deg welded; J1-CL 0.35 deg loose against 0.29 deg welded. At that load neither head is for a sloping joist.
+- **At the 5,080 lb (22.6 kN) rating** the load holds the plate flat on the nut and the screw has to bend again: J1L none to 0 deg loose against 0.18 deg welded; J1-CL 0.34 deg loose against 0.29 deg welded. At that load neither head is for a sloping joist.
 
 ### Which to build
 
