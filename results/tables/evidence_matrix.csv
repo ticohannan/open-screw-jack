@@ -1,6 +1,6 @@
 ,X1,X2,C1A,C1,S1,J1,J1-C,TC,TS,load test
 Strength when plumb: every part in the load path,hand,hand,hand,hand,hand,hand,hand,hand,hand,none
-Head plate bending under the beam,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand,n/a,solid FE,none
+Head plate bending under the beam,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,hand + solid FE,n/a,solid FE,none
 Cap plate under the nut (pier jacks),n/a,n/a,hand + solid FE,hand + solid FE,hand + solid FE,hand,hand,n/a,n/a,none
 Recessed base plate (low-gap jacks X1 and X2),hand + solid FE,hand + solid FE,n/a,n/a,n/a,n/a,n/a,n/a,n/a,none
 Steel bearing on wood,hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),hand + solid FE (generic case),none

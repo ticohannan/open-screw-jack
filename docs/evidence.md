@@ -19,7 +19,7 @@ Each solver was first made to reproduce a known answer (beam deflection, Euler b
 | consideration | [X1](portfolio/X1.md) | [X2](portfolio/X2.md) | [C1A](portfolio/C1A.md) | [C1](portfolio/C1.md) | [S1](portfolio/S1.md) | [J1](portfolio/J1.md) | [J1-C](portfolio/J1-C.md) | [TC](portfolio/TC.md) | [TS](portfolio/TS.md) | load test |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [Strength when plumb: every part in the load path](#plumb) | hand | hand | hand | hand | hand | hand | hand | hand | hand | none |
-| [Head plate bending under the beam](#head) | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand | n/a | solid FE | none |
+| [Head plate bending under the beam](#head) | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | hand + solid FE | n/a | solid FE | none |
 | [Cap plate under the nut (pier jacks)](#cap) | n/a | n/a | hand + solid FE | hand + solid FE | hand + solid FE | hand | hand | n/a | n/a | none |
 | [Recessed base plate (low-gap jacks X1 and X2)](#recess) | hand + solid FE | hand + solid FE | n/a | n/a | n/a | n/a | n/a | n/a | n/a | none |
 | [Steel bearing on wood](#wood) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | hand + solid FE (generic case) | none |
@@ -60,7 +60,7 @@ Worked out on [`decision_table.md`](decision_table.md).
 
 **Not covered.** The weld itself (throat stress, heat-affected zone). Plastic reserve past first yield is not used in any rating. TC has no head plate in this sense: its cap plate lies on the end of the post.
 
-**Run for.** X1, X2, C1A, C1, S1, J1, J1-C, TS. Solid model of the build itself: X1, X2, C1A, C1, S1, J1, TS.
+**Run for.** X1, X2, C1A, C1, S1, J1, J1-C, TS. Solid model of the build itself: X1, X2, C1A, C1, S1, J1, J1-C, TS.
 
 Worked out on [`solid_cases.md`](solid_cases.md).
 
@@ -230,7 +230,7 @@ Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 7
 | [Threads: holding, and turning under load](evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Welds](evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Lean, racking and tipping when the jack stands free](evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
-| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 11 rows, finest mesh 0.125 in (3.2 mm), up to 91,852 nodes, all ran to the end |
+| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 20 rows, finest mesh 0.125 in (3.2 mm), up to 104,107 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
@@ -254,7 +254,7 @@ Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 1
 | [Threads: holding, and turning under load](evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Welds](evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Lean, racking and tipping when the jack stands free](evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
-| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 5 rows, finest mesh 0.15 in (3.8 mm), up to 137,645 nodes, all ran to the end |
+| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 6 rows, finest mesh 0.15 in (3.8 mm), up to 137,645 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
@@ -350,7 +350,7 @@ Hand checks: 9 strength limit states plus the turning limit. Lowest allowable 5,
 | [Threads: holding, and turning under load](evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Welds](evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Lean, racking and tipping when the jack stands free](evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
-| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 9 rows, finest mesh 0.125 in (3.2 mm), up to 66,887 nodes, all ran to the end |
+| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 11 rows, finest mesh 0.125 in (3.2 mm), up to 66,887 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows<br>solid FE: `results/tables/fea_whole_jack_buckling.csv`: 1 row, up to 24,501 nodes |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
@@ -367,14 +367,14 @@ Hand checks: 9 strength limit states plus the turning limit. Lowest allowable 5,
 | consideration | what exists |
 |---|---|
 | [Strength when plumb: every part in the load path](evidence.md#plumb) | hand: `results/tables/limit_states_all.csv`: 11 rows |
-| [Head plate bending under the beam](evidence.md#head) | hand: `results/tables/limit_states_all.csv`: 11 rows |
+| [Head plate bending under the beam](evidence.md#head) | hand: `results/tables/limit_states_all.csv`: 11 rows<br>solid FE: `results/tables/fea_head_plate.csv`: 3 rows, finest mesh 0.0625 in (1.6 mm), up to 570,397 nodes |
 | [Cap plate under the nut (pier jacks)](evidence.md#cap) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | Recessed base plate (low-gap jacks X1 and X2) | does not apply to this build |
 | [Steel bearing on wood](evidence.md#wood) | hand: `results/tables/limit_states_all.csv`: 11 rows<br>solid FE (generic case, not this build): `results/tables/fea_wood_bearing.csv`: 24 rows, finest mesh 0.125 in (3.2 mm), up to 272,220 nodes, 16 of 24 ran to the end of the load step<br>solid FE (generic case, not this build): `results/tables/fea_plate_on_pine.csv`: 4 rows, up to 63,604 nodes |
 | [Threads: holding, and turning under load](evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Welds](evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | [Lean, racking and tipping when the jack stands free](evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
-| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 5 rows, finest mesh 0.125 in (3.2 mm), up to 101,633 nodes, all ran to the end |
+| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 7 rows, finest mesh 0.125 in (3.2 mm), up to 101,633 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
@@ -382,7 +382,7 @@ Hand checks: 9 strength limit states plus the turning limit. Lowest allowable 5,
 | Second analysis in SolidWorks Simulation | **none** |
 | Load test | **none** |
 
-No solid model of this build itself for: head plate bending under the beam; cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts. Threads and welds are hand checks only, for every build.
 
 ### TC: Tall cost build: 4x4 treated post on a 1"-8 screw foot, 6 x 3/8 base, lagged cap
 
@@ -451,10 +451,11 @@ Crib, solid model against hand check (`results/tools/crib_checks.csv`):
 | hardest crossing, share of the load | short crib, 8 layers | 0.368 | 0.3396 | 0.923 | mesh 1 in (25.4 mm) |
 | hardest crossing, share of the load | short crib, 12 layers | 0.427 | 0.3979 | 0.932 | mesh 0.7 in (17.8 mm) |
 | side force at which the crib starts to move, share of the load | long crib, 8 layers, pushed along the base pieces | 0.254 | 0.249 | 0.98 | hand: tips. Knee of the push curve at 0.31 in (7.9 mm) of travel; pushed 1 in (25.4 mm), side share 0.255 at the end |
-| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces | 0.176 | nan | nan | hand: tips. The push stopped at 0.34 in (8.6 mm) of 1 in (25.4 mm), still stiff (side share 0.128): no reading |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces | 0.176 | nan | nan | hand: tips. The push stopped at 0.25 in (6.3 mm) of 1 in (25.4 mm), still stiff (side share 0.146): no reading |
 | side force at which the crib starts to move, share of the load | short crib, 4 layers, pushed along the base pieces | 0.357 | 0.389 | 1.09 | hand: tips. Knee of the push curve at 0.17 in (4.3 mm) of travel; pushed 1 in (25.4 mm), side share 0.366 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers, pushed along the base pieces | 0.179 | 0.151 | 0.844 | hand: tips. Knee of the push curve at 0.18 in (4.6 mm) of travel; pushed 3 in (76.2 mm), side share 0.283 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 12 layers, pushed along the base pieces | 0.119 | 0.091 | 0.765 | hand: tips. Knee of the push curve at 0.34 in (8.6 mm) of travel; pushed 3 in (76.2 mm), side share 0.163 at the end |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces, load 3,040 lb (13.5 kN) | 0.176 | nan | nan | hand: tips. The push stopped at 0.13 in (3.3 mm) of 1 in (25.4 mm), still stiff (side share 0.149): no reading |
 | side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed across the base pieces | 0.176 | nan | nan | hand: tips. The push stopped at 0.28 in (7.1 mm) of 1 in (25.4 mm), still stiff (side share 0.152): no reading |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers, pushed along the base pieces, springs 0.5 lb/in | 0.179 | 0.151 | 0.844 | hand: tips. Knee of the push curve at 0.18 in (4.6 mm) of travel; pushed 0.2373 in (6 mm), side share 0.155 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers, pushed across the base pieces | 0.179 | 0.137 | 0.765 | hand: tips. Knee of the push curve at 0.16 in (4.1 mm) of travel; pushed 1 in (25.4 mm), side share 0.180 at the end |

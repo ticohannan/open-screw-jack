@@ -4,6 +4,7 @@ long crib,12,along the base pieces,1.0,6080.0,1.0,0.2505,none,0.4,0.176,,,,0.146
 short crib,4,along the base pieces,1.0,6080.0,1.0,1.0,base,0.4,0.357,0.165,0.389,0.345,0.366,True
 short crib,8,along the base pieces,1.0,6080.0,3.0,3.0,base,0.4,0.179,0.18,0.151,0.173,0.283,True
 short crib,12,along the base pieces,1.0,6080.0,3.0,3.0,base,0.4,0.119,0.341,0.091,0.111,0.163,True
+long crib,12,"along the base pieces, load 3,040 lb",1.0,3040.0,1.0,0.1266,none,0.4,0.176,,,,0.149,False
 long crib,12,across the base pieces,1.0,6080.0,1.0,0.278,none,0.4,0.176,,,,0.152,False
 short crib,8,"along the base pieces, springs 0.5 lb/in",1.0,6080.0,1.0,0.2373,none,0.4,0.179,0.185,0.151,0.172,0.155,False
 short crib,8,across the base pieces,1.0,6080.0,1.0,1.0,base,0.4,0.179,0.161,0.137,0.173,0.18,True
