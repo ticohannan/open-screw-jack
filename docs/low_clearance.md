@@ -14,7 +14,7 @@ Portfolio pages with drawings, cut lists and build steps: [X1](portfolio/X1.md),
 - **J1 is sized to the joist.** Six inches of a 2x edge takes 5,085 lb (22.6 kN); J1's weakest steel part is at 5,262 lb (23.4 kN) and its screw may be turned under 3,800 lb (16.9 kN). J1-C is the same head on C1 stock.
 - **A joist needs far less than a pier:** 200 to 750 lb (3.34 kN) to hold it level, and no more than about 1,297 lb (5.77 kN) before the joist itself reaches its allowable bending stress.
 - **A set sag cannot be jacked out.** Pushing a 12 ft (3.66 m) 2x10 only 0.25 in (6.3 mm) past level puts it at its allowable bending stress. Hold the joist where it is sound and fit the sister to it.
-- **Cost each in a batch of 4 / 10 / 16:** J1 $57 / $38 / $36; J1-C $91 / $61 / $54.
+- **Cost each in a batch of 4 / 10 / 16:** J1 $56 / $37 / $35; J1-C $91 / $61 / $54.
 
 ## 1. The 5 in (127 mm) gap
 
@@ -183,9 +183,9 @@ Joists span 12 ft (3.66 m) from the eave beam to the spine. Lifting at mid-span:
 | free-standing at 2 deg on one solid 8x8x16 block, 2x8 cap, lb | 1,534 | 2,529 |
 | free-standing at 2 deg on two layers of crossed 4x4 crib, lb | 1,250 | 2,153 |
 | free-standing at 2 deg on one 4x4 block (3.5 wide), lb | 1,418 | 2,385 |
-| each in a batch of 4, $ | 56.5 | 90.8 |
-| each in a batch of 10, $ | 37.7 | 60.9 |
-| each in a batch of 16, $ | 35.6 | 54 |
+| each in a batch of 4, $ | 56.3 | 90.8 |
+| each in a batch of 10, $ | 37.5 | 60.9 |
+| each in a batch of 16, $ | 35.4 | 54 |
 
 #### J1 limit states under one 2x
 

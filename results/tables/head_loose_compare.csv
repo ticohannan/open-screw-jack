@@ -1,5 +1,5 @@
-jack,head,key,height_in,rating_lb,rating_by,strength_lb,strength_by,free_1deg_lb,free_2deg_lb,free_3deg_lb
-J1,welded,J1,18.0,3800,threads: turning under load (wear/galling),5085,top: bearing on wood (side grain),2542,1632,1169
-J1,loose,J1L,18.0,3800,threads: turning under load (wear/galling),5085,top: bearing on wood (side grain),1632,0,0
-J1-C,welded,J1-C,18.875,5085,top: bearing on wood (side grain),5085,top: bearing on wood (side grain),3566,2643,2005
-J1-C,loose,J1-CL,18.875,5085,top: bearing on wood (side grain),5085,top: bearing on wood (side grain),1905,1698,0
+jack,head,key,height_in,rating_lb,rating_by,strength_lb,strength_by,free_1deg_lb,free_2deg_lb,free_3deg_lb,each_of_4_usd,estimated_share_4,each_of_10_usd,estimated_share_10
+J1,welded,J1,18.0,3800,threads: turning under load (wear/galling),5085,top: bearing on wood (side grain),2542,1632,1169,56.32,0.56,37.46,0.44
+J1,loose,J1L,18.0,3800,threads: turning under load (wear/galling),5085,top: bearing on wood (side grain),1632,0,0,57.14,0.56,38.28,0.44
+J1-C,welded,J1-C,18.875,5085,top: bearing on wood (side grain),5085,top: bearing on wood (side grain),3566,2643,2005,90.8,0.21,60.91,0.19
+J1-C,loose,J1-CL,18.875,5085,top: bearing on wood (side grain),5085,top: bearing on wood (side grain),1905,1698,0,92.5,0.21,62.61,0.19

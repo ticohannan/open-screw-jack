@@ -193,16 +193,16 @@
   "height": 13.8,
   "cost": {
    "4": {
-    "each": 37.2,
-    "surplus": 24.7
+    "each": 36.6,
+    "surplus": 24.1
    },
    "10": {
-    "each": 21.66,
-    "surplus": 17.45
+    "each": 21.06,
+    "surplus": 16.85
    },
    "16": {
-    "each": 20.19,
-    "surplus": 15.63
+    "each": 19.59,
+    "surplus": 15.03
    }
   }
  },
@@ -469,16 +469,16 @@
   "height": 18.0,
   "cost": {
    "4": {
-    "each": 56.52,
-    "surplus": 34.78
+    "each": 56.32,
+    "surplus": 34.58
    },
    "10": {
-    "each": 37.66,
-    "surplus": 27.53
+    "each": 37.46,
+    "surplus": 27.33
    },
    "16": {
-    "each": 35.6,
-    "surplus": 25.72
+    "each": 35.4,
+    "surplus": 25.52
    }
   }
  },

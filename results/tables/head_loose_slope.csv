@@ -1,0 +1,5 @@
+build,load_lb,welded_deg,welded_run_deg,first_yield_deg,slope_run_deg,max_psi,max_at_deg,mesh_h_in,as_built,nut
+J1L,1300.0,0.327,1.5,,1.5,23836.0,1.5,0.2,False,"trial: 1 across flats, 1/2 high (narrower than the build's 1-1/8 nut)"
+J1L,5080.0,0.185,1.5,0.209,1.5,85508.0,1.5,0.2,False,"trial: 1 across flats, 1/2 high (narrower than the build's 1-1/8 nut)"
+J1-CL,1300.0,0.577,1.5,,1.5,13791.0,1.5,0.2,False,"trial: 1-3/8 across flats, 1/2 high (narrower than the build's 1-1/2 nut)"
+J1-CL,5080.0,0.295,1.5,0.351,1.5,50783.0,1.5,0.2,False,"trial: 1-3/8 across flats, 1/2 high (narrower than the build's 1-1/2 nut)"

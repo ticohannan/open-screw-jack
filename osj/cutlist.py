@@ -141,14 +141,17 @@ def cutlist(j: Jack):
             add("head nut", ("hardware", f"{'heavy ' if j.nut_heavy else ''}hex nut {lab}"), 0, f"{lab} nut welded flush with the screw end",
                 weight=STEEL_LB_IN3 * 0.866 * j.af**2 * j.nut_h * 0.62)
         else:
-            if kind == "swivel" and not j.recess:
+            if j.head_nut:
+                add("head nut", ("hardware", f"hex nut {lab}"), 0, f"{lab} hex nut, plain finish, welded round the screw's top flush with its end; the loose head sits on it",
+                    weight=STEEL_LB_IN3 * (0.866 * j.head_af**2 - math.pi / 4 * D**2) * j.head_nut)
+            if kind == "swivel" and not j.loose_head:
                 add("head cup", _pipe(Pipe("1-1/2")), 1.0, '1-1/2" Sch 40 pipe cup under the head plate', weight=_wt_pipe(Pipe("1-1/2"), 1))
             w, L = (4.0, tb) if j.key == "M1-H" else (tb, j.head_len or tb)
             hh = f'{lag["head_n"]} x 7/16 holes on the long centre line, 3/4 in from each end' if lag.get("head_n") else ""
-            if j.recess:
+            if j.loose_head:
                 hh = "none (solid plate)"
             add("head plate", _flat(tt, w), L, f"{w:g} x {L:g} x {tt:g} head plate", holes=hh, weight=_wt_flat(tt, w, L))
-            if j.recess:
+            if j.loose_head:
                 from .designs import head_collar, COLLAR_H
                 cp = head_collar(j)
                 add("head collar", _pipe(cp), COLLAR_H, f'{cp.label} pipe, {COLLAR_H:g} in slice, tack-welded centred under the head plate', weight=_wt_pipe(cp, COLLAR_H))
@@ -199,10 +202,12 @@ def welds(j: Jack):
     if not j.post:
         if kind == "nut":
             W.append(("head nut to the screw end, all round", 0.1875, math.pi * j.screw.D))
-        elif j.recess:
+        elif j.loose_head:
             from .designs import COLLAR_TACK
             leg, Lt, n = COLLAR_TACK
             W.append((f"head collar to the underside of the head plate, {n} tacks equally spaced", leg, n * Lt))
+            if j.head_nut:
+                W.append(("head nut to the screw, all round on its underside", 0.1875, math.pi * j.screw.D))
         elif kind == "swivel":
             W.append(("cup to the underside of the head plate, all round", 0.1875, math.pi * 1.9))
         else:

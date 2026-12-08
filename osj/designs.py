@@ -187,8 +187,8 @@ COLLAR_TACK = (0.125, 0.5, 3)   # leg, length (in), number: tack welds holding t
 
 def head_collar(j: Jack):
     """Pipe a loose head plate's centring collar is sliced from: the smallest Sch 40 whose bore clears the wrench
-    nut's corners by 1/16 in on the diameter. X1 (1-1/2 in nut): 2 in; X2 (2-3/8 in nut): 3 in; J1L (1 in nut): 1-1/4 in;
-    J1-CL (1-3/8 in nut): 2 in. The joist builds' collars are slices of their own body pipe."""
+    nut's corners by 1/16 in on the diameter. X1 (1-1/2 in nut): 2 in; X2 (2-3/8 in nut): 3 in; J1L (1-1/8 in nut): 1-1/4 in;
+    J1-CL (1-1/2 in nut): 2 in. The joist builds' collars are slices of their own body pipe."""
     need = (j.head_af or j.af) / math.cos(math.radians(30)) + 0.0625
     for nps in ("1-1/4", "1-1/2", "2", "2-1/2", "3", "3-1/2", "4"):
         p = Pipe(nps)
@@ -686,17 +686,16 @@ BY_KEY.update({v.key: v for v in ROCKER_VARIANTS})
 
 # ---- loose channel head for the joist jacks (docs/head_options.md) ----
 LOOSE_KEYS = ("J1", "J1-C")
-LOOSE_NUT_H = 0.5         # in, slice of the build's own coupling nut welded round the screw's top; the height the solid model (case f11) used
 
 
 def loose_jack(key):
-    """The joist jack `key` with its channel head left loose: a slice of coupling nut is welded round the screw's top,
-    flush with its end, and the head plate with its lugs sits on that nut, kept centred by a slice of the body's pipe
-    tacked under the plate. The screw no longer has to bend to follow the joist; the head no longer steadies the jack."""
+    """The joist jack `key` with its channel head left loose: a standard hex nut of the screw's thread is welded round
+    the screw's top, flush with its end, and the head plate with its lugs sits on that nut, kept centred by a slice of
+    the body's pipe tacked under the plate. The nut is the wrench hold that stops the screw turning. The screw no longer has to bend to follow the joist; the head no longer steadies the jack."""
     import dataclasses
     j = BY_KEY[key]
     return dataclasses.replace(j, key=key + "L", title=j.title.replace("channel head", "loose channel head"),
-                               top=("swivel",) + tuple(j.top[1:]), head_af=j.af, head_nut=LOOSE_NUT_H,
+                               top=("swivel",) + tuple(j.top[1:]), head_af=nut_af(j.screw.D, False), head_nut=nut_height(j.screw.D, False),
                                assumed=list(j.assumed) + ["the head nut's top is left dry so the screw does not turn with the jacking nut"],
                                notes="the welded build with the head left loose on a nut: see docs/head_options.md for which to use")
 

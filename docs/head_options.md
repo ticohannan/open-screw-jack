@@ -173,7 +173,7 @@ Solid models beside the strip and Hertz checks ([`docs/solid_cases.md`](solid_ca
 
 ## Loose channel head for the joist jacks (J1L, J1-CL)
 
-J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to the screw. A short slice of coupling nut is welded round the screw's top, flush with its end, and the head plate with its lugs sits on that nut, kept centred by a slice of pipe tacked under the plate. Pipe, plates, screw, jacking nut and lugs are those of the welded build. Both stay in the list: each is the better one somewhere.
+J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to the screw. A standard hex nut of the screw's thread is welded round the screw's top, flush with its end, and the head plate with its lugs sits on that nut, kept centred by a slice of pipe tacked under the plate. Pipe, plates, screw, jacking nut and lugs are those of the welded build. Both stay in the list: each is the better one somewhere.
 
 ![loose channel head](../results/figs/LOOSE_head.png)
 
@@ -186,19 +186,29 @@ J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to
 | J1-C | welded | 18.88 in (479.4 mm) | 5,085 lb (22.6 kN) | top: bearing on wood (side grain) | 3,566 lb (15.9 kN) | 2,643 lb (11.8 kN) | 2,005 lb (8.9 kN) |
 | J1-CL | loose | 18.88 in (479.4 mm) | 5,085 lb (22.6 kN) | top: bearing on wood (side grain) | 1,905 lb (8.5 kN) | 1,698 lb (7.6 kN) | none |
 
+| build | material, each in a batch of 4 | each in a batch of 10 | share of that at estimated prices |
+|---|---|---|---|
+| J1 | $56.32 | $37.46 | 44 % |
+| J1L | $57.14 | $38.28 | 44 % |
+| J1-C | $90.80 | $60.91 | 19 % |
+| J1-CL | $92.50 | $62.61 | 19 % |
+
+Cost as on the portfolio pages ([`docs/cost.md`](cost.md)): whole sticks bought, hardware each, consumables; the loose build adds one hex nut and takes its collar from the body pipe's stick.
+
+
 Method: the hand checks of [`docs/design_sheets.md`](design_sheets.md) for the rating; the free-standing figure is the rocking estimate with a factor of 2.5, the loose head taken as a hinge at the head nut. The rating does not change: it is set below the head in both builds. Free-standing, the loose build carries less or nothing, because the head no longer steadies the jack.
 
-| jack | load | welded: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | mesh, loose run |
-|---|---|---|---|---|---|
-| J1 | 1,300 lb (5.8 kN) | 0.33 deg | none to 1.5 deg | 23.8 ksi (164 MPa) at 1.5 deg | 0.20 in (5.1 mm) |
-| J1 | 5,080 lb (22.6 kN) | 0.18 deg | 0.21 deg | 85.5 ksi (590 MPa) at 1.5 deg | 0.20 in (5.1 mm) |
-| J1-C | 1,300 lb (5.8 kN) | 0.58 deg | none to 1.5 deg | 13.8 ksi (95 MPa) at 1.5 deg | 0.20 in (5.1 mm) |
-| J1-C | 5,080 lb (22.6 kN) | 0.29 deg | 0.35 deg | 50.8 ksi (350 MPa) at 1.5 deg | 0.20 in (5.1 mm) |
+| build | load | welded: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |
+|---|---|---|---|---|---|---|
+| J1-CL | 1,300 lb (5.8 kN) | 0.58 deg | none to 1.5 deg | 13.8 ksi (95 MPa) at 1.5 deg | trial: 1-3/8 across flats, 1/2 high (narrower than the build's 1-1/2 nut) | 0.20 in (5.1 mm) |
+| J1-CL | 5,080 lb (22.6 kN) | 0.29 deg | 0.35 deg | 50.8 ksi (350 MPa) at 1.5 deg | trial: 1-3/8 across flats, 1/2 high (narrower than the build's 1-1/2 nut) | 0.20 in (5.1 mm) |
+| J1L | 1,300 lb (5.8 kN) | 0.33 deg | none to 1.5 deg | 23.8 ksi (164 MPa) at 1.5 deg | trial: 1 across flats, 1/2 high (narrower than the build's 1-1/8 nut) | 0.20 in (5.1 mm) |
+| J1L | 5,080 lb (22.6 kN) | 0.18 deg | 0.21 deg | 85.5 ksi (590 MPa) at 1.5 deg | trial: 1 across flats, 1/2 high (narrower than the build's 1-1/8 nut) | 0.20 in (5.1 mm) |
 
-Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3, head nut 1/2 in (13 mm) high and as wide across flats as the coupling nut; one mesh each, not repeated on a second mesh. Base held; the body on its pad was not run for these builds.
+Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3; one mesh each, not repeated on a second mesh. Base held; the body on its pad was not run for these builds. **Rows marked trial were run before the build was fixed, on a nut narrower than the hex nut the build uses. A wider nut lets the bearing move farther off the screw's centre, so the as-built limits may be lower; those rows are an indication until the as-built runs replace them.**
 
 - **At 1,300 lb (5.8 kN), about what one joist puts on a jack,** the loose head takes the slope limit away: the screw does not reach yield in the run. The plate rocks on the nut and the screw stays nearly straight.
-- **At the 5,080 lb (22.6 kN) rating** the load holds the plate flat on the nut and the screw has to bend again: J1 0.21 deg loose against 0.18 deg welded; J1-C 0.35 deg loose against 0.29 deg welded. At that load neither head is for a sloping joist.
+- **At the 5,080 lb (22.6 kN) rating** the load holds the plate flat on the nut and the screw has to bend again: J1L 0.21 deg loose against 0.18 deg welded; J1-CL 0.35 deg loose against 0.29 deg welded. At that load neither head is for a sloping joist.
 
 ### Which to build
 
@@ -208,8 +218,8 @@ Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.
 | joist sloping where the jack stands (near a sagging joist's end), ordinary joist load | no: the screw bends | yes |
 | jack must stand without a brace while it is set | yes, within the free-standing figures | no: brace it or lag the head to the joist first |
 | head lagged to the joist before the jack goes under | awkward: the whole jack hangs from the lags | yes: the head goes up alone, the jack is slid under it |
-| turning the jacking nut | the lugs on the joist stop the screw turning | friction on the head nut stops it; a wrench on the head nut if it slips |
-| pieces to make | fewer | one nut slice and one pipe slice more, three tacks in place of the head weld |
+| turning the jacking nut | the lugs on the joist stop the screw turning | friction on the head nut stops it; a wrench on the head nut if it slips (the same wrench as for the build's other hex nuts of that thread) |
+| pieces to make | fewer | one hex nut and one pipe slice more, three tacks in place of the head weld |
 
 ### Pieces
 
@@ -217,13 +227,13 @@ The cut list of the welded build ([`docs/portfolio/J1.md`](portfolio/J1.md), [`d
 
 | build | head nut | collar | added weight | where to buy |
 |---|---|---|---|---|
-| J1L | 1/2 in (13 mm) slice sawn square from a second 3/4"-10 UNC plain coupling nut, 1 in (25 mm) across flats (the jacking nut uses the first one whole; one nut 2-1/4 in (57 mm) long makes 3 slices) | 1/4 in (6 mm) slice of 1-1/4" Sch 40 black pipe, 1.660 in (42.16 mm) outside, 1.380 in (35.05 mm) bore, an offcut of the body pipe; 0.23 in (5.7 mm) slack round the nut's corners | 0.11 lb (0.05 kg) | coupling nut $4.58 [ZORO-CN] (excerpt); pipe as the body ([`docs/supplies.md`](supplies.md)) |
-| J1-CL | 1/2 in (13 mm) slice sawn square from a second 1"-8 UNC plain coupling nut, 1-3/8 in (35 mm) across flats (the jacking nut uses the first one whole; one nut 2-3/4 in (70 mm) long makes 4 slices) | 1/4 in (6 mm) slice of 2" Sch 40 black pipe, 2.375 in (60.32 mm) outside, 2.067 in (52.50 mm) bore, an offcut of the body pipe; 0.48 in (12.2 mm) slack round the nut's corners | 0.20 lb (0.09 kg) | coupling nut $11.39 [ZORO-CN] (excerpt); pipe as the body ([`docs/supplies.md`](supplies.md)) |
+| J1L | one 3/4"-10 UNC plain hex nut, 1-1/8 in (29 mm) across flats, 0.656 in (17 mm) high; 0.406 in (10 mm) of it shows below the collar for the wrench | 1/4 in (6 mm) slice of 1-1/4" Sch 40 black pipe, 1.660 in (42.16 mm) outside, 1.380 in (35.05 mm) bore, an offcut of the body pipe; 0.08 in (2.1 mm) slack round the nut's corners (file the pipe's inside seam flush) | 0.17 lb (0.08 kg) | hex nut $0.50 [USCC] (excerpt); pipe as the body ([`docs/supplies.md`](supplies.md)) |
+| J1-CL | one 1"-8 UNC plain hex nut, 1-1/2 in (38 mm) across flats, 7/8 in (22 mm) high; 5/8 in (16 mm) of it shows below the collar for the wrench | 1/4 in (6 mm) slice of 2" Sch 40 black pipe, 2.375 in (60.32 mm) outside, 2.067 in (52.50 mm) bore, an offcut of the body pipe; 0.34 in (8.5 mm) slack round the nut's corners | 0.36 lb (0.16 kg) | hex nut $1.39 [USCC] (excerpt); pipe as the body ([`docs/supplies.md`](supplies.md)) |
 
 ### Build steps
 
 1. Build the body, cap plate, screw and jacking nut as for the welded build. Do not weld the head plate to the screw.
-2. **Head nut:** saw a 1/2 in (13 mm) slice square off the second coupling nut and file the burrs. Run it onto the top of the screw until the screw end is level with its top face, and weld it to the screw all round on its underside. Grind the top flat, nut and screw end together, to bright metal. Do not paint or grease it.
+2. **Head nut:** run the hex nut onto the top of the screw until the screw end is level with its top face, and weld it to the screw all round on its underside, keeping the weld clear of the flats. Grind the top flat, nut and screw end together, to bright metal. Do not paint or grease it.
 3. **Head:** weld the two lugs on edge along the head plate as for the welded build, and drill the lag hole in each. The plate has no hole for the screw.
 4. **Collar:** cut a 1/4 in (6 mm) slice of the pipe, square, and file the burrs. Scribe its outside circle on the centre of the plate's underside, set the slice on it and tack it with 3 tacks 1/2 in (13 mm) long, 1/8 in (3 mm) fillet, equally spaced round the outside.
 5. Set the head on the nut and check that it sits flat, turns freely and rocks a little each way without the collar binding on the nut.
@@ -234,7 +244,7 @@ The cut list of the welded build ([`docs/portfolio/J1.md`](portfolio/J1.md), [`d
 2. Hold the head up under the joist, lugs either side, shim the lugs to the joist's thickness and run one lag through each lug into the joist.
 3. Stand the jack on the pad under the head and run the screw up until the head nut enters the collar and seats on the plate. Check that the jack is plumb.
 4. Brace the jack, or have a second person steady it, until it carries load: it does not stand by itself as the welded build does.
-5. Lift by turning the jacking nut. If the screw turns with it, hold the head nut with a thin open-end wrench below the collar.
+5. Lift by turning the jacking nut. If the screw turns with it, hold the head nut with an open-end wrench below the collar.
 6. Before each lift check that the head nut is still inside the collar all round.
 
 ### Checks
@@ -242,9 +252,9 @@ The cut list of the welded build ([`docs/portfolio/J1.md`](portfolio/J1.md), [`d
 | build | check | result | how |
 |---|---|---|---|
 | J1L | collar tack welds | 26,573 lb (118.2 kN) | 3 tacks 0.125 in x 0.5 in, E70, two carrying; side push P tan 2 deg; collar sliced from 1-1/4" Sch 40 pipe |
-| J1L | screw stays still while the jacking nut is turned | holds dry | friction on the head nut's dry top can hold 2.1 times the torque the thread puts into the screw at thread friction 0.25 (the highest of the torque table); greased it holds 0.46 times: leave it dry [FRIC-STEEL]; the nut's top and the screw end taken as a disc 1 in across under even pressure |
+| J1L | screw stays still while the jacking nut is turned | holds dry | friction on the head nut's dry top can hold 2.4 times the torque the thread puts into the screw at thread friction 0.25 (the highest of the torque table); greased it holds 0.52 times: leave it dry [FRIC-STEEL]; the nut's top and the screw end taken as a disc 1.125 in across under even pressure |
 | J1-CL | collar tack welds | 26,573 lb (118.2 kN) | 3 tacks 0.125 in x 0.5 in, E70, two carrying; side push P tan 2 deg; collar sliced from 2" Sch 40 pipe |
-| J1-CL | screw stays still while the jacking nut is turned | holds dry | friction on the head nut's dry top can hold 2.2 times the torque the thread puts into the screw at thread friction 0.25 (the highest of the torque table); greased it holds 0.47 times: leave it dry [FRIC-STEEL]; the nut's top and the screw end taken as a disc 1.375 in across under even pressure |
+| J1-CL | screw stays still while the jacking nut is turned | holds dry | friction on the head nut's dry top can hold 2.4 times the torque the thread puts into the screw at thread friction 0.25 (the highest of the torque table); greased it holds 0.52 times: leave it dry [FRIC-STEEL]; the nut's top and the screw end taken as a disc 1.5 in across under even pressure |
 | both | rating | as the welded build | hand checks; nothing below the head changes |
 | both | slope of the joist | table above | solid model with contact, one mesh |
 | both | head plate and lugs bearing on the nut alone | none | the welded channel head was run as a solid plate case; the loose one's plate stress was not read from the slope runs |

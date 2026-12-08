@@ -922,7 +922,8 @@ if want("f11"):
             s = fea.Solid(tag, FEA / tag)
             ht = j.top[2]; hl = j.head_len; hw = j.top[1]; bw = site.beam["w"]
             rk = j.rocker; rec = bool(j.recess)
-            loose = rec or os.environ.get("OSJ_F11_HEAD", "") == "loose"   # the head plate sits on a nut with contact; welded otherwise
+            loose = rec or j.head_nut > 0 or os.environ.get("OSJ_F11_HEAD", "") == "loose"   # the head plate sits on a nut with contact; welded otherwise
+            haf = j.head_af if (rec or j.head_nut > 0) else j.af          # the nut under a loose head: the build's own, or (option on a welded build) as wide as its jacking nut
             BTN = float(os.environ.get("OSJ_F11_BUTTON", "0")) if loose else 0.0   # option: a round button of this diameter on the nut, so the plate bears near the centre
             BTN_H = 0.125
             if rec:     # low-gap build: the nut is welded through the base plate and the screw stands up out of it; the base plate's
@@ -956,9 +957,9 @@ if want("f11"):
                 s.hexprism(zc, j.nut_h, j.af, "NUT", h, r_in=j.screw.d_minor / 2)
                 s.cyl(z0 - 0.5, 0.5 + t + j.h_screw, j.screw.d_minor / 2, "NUT", min(h, 0.15))
                 za_f, zb_f = zc + j.nut_h, zh
-                if os.environ.get("OSJ_F11_HEAD", "") == "loose":      # option: the head not welded but loose on a nut welded to the screw's top
-                    LNUT = float(os.environ.get("OSJ_F11_HEAD_NUT_H", "0.5"))
-                    s.hexprism(zh - LNUT, LNUT, j.af, "NUT", h, r_in=j.screw.d_minor / 2); zb_f = zh - LNUT
+                if loose:      # the head not welded but loose on a nut welded to the screw's top: the build's head nut (J1L, J1-CL), or the option on a welded build
+                    LNUT = j.head_nut if j.head_nut > 0 else float(os.environ.get("OSJ_F11_HEAD_NUT_H", "0.5"))
+                    s.hexprism(zh - LNUT, LNUT, haf, "NUT", h, r_in=j.screw.d_minor / 2); zb_f = zh - LNUT
             if rk:      # rocker head: welded head plate, half pipe on it, bar under a loose top plate; rocking line along x (across the beam)
                 occ = s.occ; hr = min(h, max(0.06, h / 5)); st_t, Lr = rk["seat_t"], rk["len"]
                 Ro_, Ri_, Rb_ = rk["pipe"].OD / 2, rk["pipe"].ID / 2, rk["bar_d"] / 2
@@ -1001,7 +1002,7 @@ if want("f11"):
                 m1, s1 = s.split(i1, {"NUT"})
             m2, s2 = s.split(i2, {"PLAT", "WOOD"} & set(s.elems))         # m2: head top faces, s2: platen or wood faces
             if loose:                                                 # the loose head plate on the nut and the screw's end, or on the button
-                rw = (BTN / 2 if BTN else (j.head_af if rec else j.af) / math.cos(math.radians(30)) / 2) + 1e-3
+                rw = (BTN / 2 if BTN else haf / math.cos(math.radians(30)) / 2) + 1e-3
                 i4 = [tg for d, tg in gmsh.model.getEntities(2) if abs(com(tg)[2] - zhp) < 1e-6 and abs(bb(tg)[5] - bb(tg)[2]) < 1e-6
                       and bb(tg)[3] < rw and bb(tg)[4] < rw and bb(tg)[0] > -rw and bb(tg)[1] > -rw]
                 assert i4, "no face between the wrench nut and the head plate"

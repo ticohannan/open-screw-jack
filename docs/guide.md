@@ -49,7 +49,7 @@ A different house needs its own three numbers; the method on that page is a trib
 | [C1A](portfolio/C1A.md) | pier, ordinary crawl space | 9,200 lb (40.9 kN) | 4,830 lb (21.5 kN) | 6,550 lb (29.1 kN) | 14.6 lb (6.6 kg) | $55.94 |
 | [C1](portfolio/C1.md) | pier, ordinary crawl space, hardware-store thread | 8,800 lb (39.1 kN) | 3,600 lb (16.0 kN) | 6,230 lb (27.7 kN) | 12.9 lb (5.9 kg) | $57.72 |
 | [S1](portfolio/S1.md) | pier, heavy or free-standing | 15,330 lb (68.2 kN) | 8,250 lb (36.7 kN) | 9,400 lb (41.8 kN) | 24.1 lb (10.9 kg) | $114.07 |
-| [J1](portfolio/J1.md) | one sagging joist | 5,080 lb (22.6 kN) | 1,640 lb (7.30 kN) | 3,800 lb (16.9 kN) | 9.8 lb (4.4 kg) | $37.66 |
+| [J1](portfolio/J1.md) | one sagging joist | 5,080 lb (22.6 kN) | 1,640 lb (7.30 kN) | 3,800 lb (16.9 kN) | 9.8 lb (4.4 kg) | $37.46 |
 | [J1-C](portfolio/J1-C.md) | one joist, made from C1 stock | 5,080 lb (22.6 kN) | 2,650 lb (11.8 kN) | 6,230 lb (27.7 kN) | 14.6 lb (6.6 kg) | $60.91 |
 | [TC](portfolio/TC.md) | wall plate or upper beam, 8 ft (2.44 m) up | 2,750 lb (12.2 kN) | none: hold both ends | see its page | 46.9 lb (21.3 kg) | $96.39 |
 | [TS](portfolio/TS.md) | the same height, more load | 7,100 lb (31.6 kN) | none: hold both ends | see its page | 70.7 lb (32.1 kg) | $200.64 |

@@ -57,7 +57,7 @@ HARDWARE = {   # each
     'heavy hex nut 1-1/4"-5 Acme': (3.19, "excerpt", "ZORO"),               # sold in 12s ($38.28); Roton single $20.30
     'heavy hex nut 1-1/2"-4 Acme': (21.86, "listed", "ROTON"),               # part 89426, 2-3/8 across flats, 1-1/2 long [ROTON-150]
     'hex nut 1-1/4"-7 UNC': (3.00, "estimate", "typical; no listing read"),
-    'hex nut 3/4"-10 UNC': (0.70, "excerpt", "ZORO-CN"),                     # plain, sold in 50s
+    'hex nut 3/4"-10 UNC': (0.50, "excerpt", "USCC"),                        # plain Grade 2, SKU HNG2-34, wrench 1-1/8, sold singly (read 2026-12-08); $0.70 each in 50s at [ZORO-CN]
     "stop collar": (0.50, "estimate", "a cut ring of scrap pipe or a flat washer"),
     "bolt 1/2 x 6 A307": (2.50, "estimate", "typical; no listing read"),
     'coupling nut 1"-8 UNC ': (7.00, "estimate", ""),

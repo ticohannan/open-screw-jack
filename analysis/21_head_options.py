@@ -191,6 +191,8 @@ for k in LKEYS:
                  strength_lb=round(g["allowable"]), strength_by=g["mode"])
         for a in LEANS:
             r[f"free_{a:g}deg_lb"] = round(dz.freestanding_allowable(j, site, a))
+        for nq in (4, 10):
+            bc = cost.batch_cost(j, nq); r[f"each_of_{nq}_usd"] = bc["retail_each"]; r[f"estimated_share_{nq}"] = bc["estimated_share"]
         lrows.append(r)
     j = dz.BY_KEY[k + "L"]; site = dz.design_site(j); cp = dz.head_collar(j); lab = j.screw.label
     for r in dz.evaluate(j, site):
@@ -201,13 +203,13 @@ for k in LKEYS:
                      note=f"friction on the head nut's dry top can hold {seat_t['dry'] / max(thr_t.values()):.1f} times the torque the thread puts into the screw "
                           f"at thread friction {max(thr_t):g} (the highest of the torque table); greased it holds {seat_t['greased'] / max(thr_t.values()):.2f} times: leave it dry "
                           f"[FRIC-STEEL]; the nut's top and the screw end taken as a disc {j.head_af:g} in across under even pressure"))
-    nut_key = f"coupling nut {lab}"; nut_usd, nut_status, nut_tag = cost.HARDWARE[nut_key]
+    nut_key = f"hex nut {lab}"; nut_usd, nut_status, nut_tag = cost.HARDWARE[nut_key]
     nut_lb = STEEL_LB_IN3 * (0.866 * j.head_af**2 - math.pi / 4 * j.screw.D**2) * j.head_nut
     col_lb = STEEL_LB_IN3 * math.pi / 4 * (cp.OD**2 - cp.ID**2) * dz.COLLAR_H
-    lpc.append(dict(jack=j.key, thread=lab, nut_af_in=j.head_af, nut_h_in=j.head_nut, nut_len_in=dz.BY_KEY[k].nut_h, collar_pipe=cp.label, collar_od_in=cp.OD, collar_id_in=cp.ID,
+    lpc.append(dict(jack=j.key, thread=lab, nut_af_in=j.head_af, nut_h_in=j.head_nut, collar_pipe=cp.label, collar_od_in=cp.OD, collar_id_in=cp.ID,
                     collar_h_in=dz.COLLAR_H, collar_from_body=cp.label == j.body.label, slack_in=round(cp.ID - j.head_af / math.cos(math.radians(30)), 3),
                     added_weight_lb=round(nut_lb + col_lb, 2), nut_usd=nut_usd, nut_status=nut_status, nut_tag=nut_tag,
-                    hex_below_collar_in=j.head_nut - dz.COLLAR_H))
+                    hex_below_collar_in=round(j.head_nut - dz.COLLAR_H, 3)))
 lcmp = pd.DataFrame(lrows); lcmp.to_csv(TAB / "head_loose_compare.csv", index=False)
 lchk = pd.DataFrame(lchk); lchk.to_csv(TAB / "head_loose_checks.csv", index=False)
 lpc = pd.DataFrame(lpc); lpc.to_csv(TAB / "head_loose_pieces.csv", index=False)
@@ -234,7 +236,7 @@ a.add_patch(Rectangle((-0.75, tt), 1.5, 3.0, fill=False, ls=":", ec="0.4")); a.t
 for txt, xy, xt in ((f"head plate {size(W, Lh, tt)}, loose, no hole", (-W / 2 + 0.3, tt / 2), (-5.5, 1.4)),
                     (f"lugs {size(lt, lh)} on edge, {frac(gap)} clear,\none lag through each", (gap / 2 + lt, tt + lh * 0.6), (2.0, 2.4)),
                     (f"collar: {frac(ch)} slice of {cp.label} pipe,\n3 tacks to the plate", (cp.OD / 2 - 0.05, -ch / 2), (2.0, -0.9)),
-                    (f"head nut: {frac(hn)} slice of the {j.screw.label.split(' ')[0]} coupling nut,\nwelded round the screw, top ground flat, left dry", (-af / 2, -hn * 0.75), (-5.5, -1.5)),
+                    (f"head nut: {j.screw.label.split(' ')[0]} hex nut, {frac(af)} across flats,\nwelded round the screw, top ground flat, left dry", (-af / 2, -hn * 0.75), (-5.5, -1.5)),
                     ("screw", (D / 2, -1.6), (2.0, -1.9))):
     a.annotate(txt, xy, xytext=xt, fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
 a = ax[1]
@@ -242,7 +244,7 @@ piece(a, -Lh / 2, tt, Lh, lh, fc="#a1d99b", alpha=0.5)
 a.add_patch(Rectangle((-5.2, tt), 10.4, 2.6, fill=False, ls=":", ec="0.4")); a.text(0, tt + 2.25, "joist", ha="center", fontsize=8, color="0.3")
 a.add_patch(Circle((0, tt + lh / 2), 0.156, fc="w", ec="k")); a.annotate("5/16 hole for the lag", (0.15, tt + lh / 2), xytext=(1.2, tt + lh / 2 - 0.1), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
 a.annotate("", (-Lh / 2, -2.05), (Lh / 2, -2.05), arrowprops=dict(arrowstyle="<->", lw=0.7)); a.text(1.3, -2.35, f"head {Lh:g} in along the joist", fontsize=8)
-a.annotate(f"{frac(hn - ch)} of the hex shows below\nthe collar for a thin wrench", (-af / 2, -(hn + ch) / 2), xytext=(-5.5, -1.5), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
+a.annotate(f"{frac(hn - ch)} of the hex shows below\nthe collar for a wrench", (-af / 2, -(hn + ch) / 2), xytext=(-5.5, -1.5), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
 fig.suptitle("J1-CL loose channel head (J1L is the same with its own sizes)", fontsize=10)
 fig.tight_layout(); fig.savefig(FIG / "LOOSE_head.png", dpi=130); plt.close(fig)
 
@@ -437,9 +439,20 @@ if len(tp):
     L += [""]
 
 # ---- loose channel head (J1L, J1-CL) ----
-lv = var[var.label == "loose"] if len(var) else pd.DataFrame()
+fyd = lambda r: None if r is None else r.slope_at_36ksi_nominal_deg
+lrun = []                                    # slope runs of the loose builds: their own (hex nut), else the earlier trial on a narrower nut
+for k in LKEYS:
+    jw, jl = dz.BY_KEY[k], dz.BY_KEY[k + "L"]; pv = dz.design_site(jw).beam["t"] / 2
+    for load in sorted(sl[sl.variant == f"{k} pivot {pv:g}"].load_lb.unique()):
+        w = srow(k, pv, load); own = srow(k + "L", pv, load); trial = srow(k, pv, load, "loose"); r = own if own is not None else trial
+        if r is None:
+            continue
+        lrun.append(dict(build=jl.key, load_lb=load, welded_deg=fyd(w), welded_run_deg=w.slope_run_deg, first_yield_deg=fyd(r), slope_run_deg=r.slope_run_deg, max_psi=r.screw_nominal_psi_max,
+                         max_at_deg=r.slope_at_nominal_max_deg, mesh_h_in=r.mesh_h_in, as_built=own is not None,
+                         nut=f"{frac(jl.head_af)} hex nut, {frac(jl.head_nut)} high (as built)" if own is not None else f"trial: {frac(jw.af)} across flats, 1/2 high (narrower than the build's {frac(jl.head_af)} nut)"))
+lv = pd.DataFrame(lrun); lv.to_csv(TAB / "head_loose_slope.csv", index=False)
 L += ["## Loose channel head for the joist jacks (J1L, J1-CL)", "",
-      "J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to the screw. A short slice of coupling nut is welded round the screw's top, flush with its end, "
+      "J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to the screw. A standard hex nut of the screw's thread is welded round the screw's top, flush with its end, "
       "and the head plate with its lugs sits on that nut, kept centred by a slice of pipe tacked under the plate. Pipe, plates, screw, jacking nut and lugs are those of the welded build. "
       "Both stay in the list: each is the better one somewhere.", "",
       "![loose channel head](../results/figs/LOOSE_head.png)", "",
@@ -447,20 +460,26 @@ L += ["## Loose channel head for the joist jacks (J1L, J1-CL)", "",
       "| build | head | height | rating (first yield) | governed by | free-standing at 1 deg lean | at 2 deg | at 3 deg |", "|---|---|---|---|---|---|---|---|"]
 for r in lcmp.itertuples():
     L.append(f"| {r.key} | {r.head} | {dec(r.height_in)} | {lbf(r.rating_lb)} | {r.rating_by} | " + " | ".join(lbf(getattr(r, f"free_{a:g}deg_lb")) if getattr(r, f"free_{a:g}deg_lb") else "none" for a in LEANS) + " |")
+L += ["", "| build | material, each in a batch of 4 | each in a batch of 10 | share of that at estimated prices |", "|---|---|---|---|"]
+for r in lcmp.itertuples():
+    L.append(f"| {r.key} | ${r.each_of_4_usd:.2f} | ${r.each_of_10_usd:.2f} | {100 * r.estimated_share_10:.0f} % |")
+L += ["", "Cost as on the portfolio pages ([`docs/cost.md`](cost.md)): whole sticks bought, hardware each, consumables; the loose build adds one hex nut and takes its collar from the body pipe's stick.", ""]
 L += ["", "Method: the hand checks of [`docs/design_sheets.md`](design_sheets.md) for the rating; the free-standing figure is the rocking estimate with a factor of 2.5, the loose head taken as a hinge at the head nut. "
       "The rating does not change: it is set below the head in both builds. Free-standing, the loose build carries less or nothing, because the head no longer steadies the jack.", ""]
 if len(lv):
-    L += ["| jack | load | welded: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | mesh, loose run |", "|---|---|---|---|---|---|"]
-    for r in lv.sort_values(["jack", "load_lb"]).itertuples():
-        L.append(f"| {r.jack} | {lbf(r.load_lb)} | {nr(r.as_built_deg, r.as_built_run_deg)} | {nr(r.first_yield_deg, r.slope_run_deg)} | {ks(r.max_psi)} at {r.max_at_deg:g} deg | {dec(r.mesh_h_in)} |")
+    L += ["| build | load | welded: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |", "|---|---|---|---|---|---|---|"]
+    for r in lv.sort_values(["build", "load_lb"]).itertuples():
+        L.append(f"| {r.build} | {lbf(r.load_lb)} | {nr(r.welded_deg, r.welded_run_deg)} | {nr(r.first_yield_deg, r.slope_run_deg)} | {ks(r.max_psi)} at {r.max_at_deg:g} deg | {r.nut} | {dec(r.mesh_h_in)} |")
     low_l = lv[lv.load_lb == lv.load_lb.min()]; hi_l = lv[lv.load_lb == lv.load_lb.max()]
-    L += ["", "Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3, "
-          f"head nut {inch(dz.LOOSE_NUT_H)} high and as wide across flats as the coupling nut; one mesh each, not repeated on a second mesh. Base held; the body on its pad was not run for these builds.", "",
+    L += ["", "Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3; "
+          "one mesh each, not repeated on a second mesh. Base held; the body on its pad was not run for these builds."
+          + ("" if lv.as_built.all() else " **Rows marked trial were run before the build was fixed, on a nut narrower than the hex nut the build uses. A wider nut lets the bearing move farther off the screw's centre, "
+             "so the as-built limits may be lower; those rows are an indication until the as-built runs replace them.**"), "",
           "- **At " + lbf(low_l.load_lb.iloc[0]) + ", about what one joist puts on a jack,** the loose head "
           + ("takes the slope limit away: the screw does not reach yield in the run." if low_l.first_yield_deg.isna().all() else "raises the slope limit.")
           + " The plate rocks on the nut and the screw stays nearly straight.",
           "- **At the " + lbf(hi_l.load_lb.iloc[0]) + " rating** the load holds the plate flat on the nut and the screw has to bend again: "
-          + "; ".join(f"{r.jack} {nr(r.first_yield_deg, r.slope_run_deg)} loose against {nr(r.as_built_deg, r.as_built_run_deg)} welded" for r in hi_l.itertuples())
+          + "; ".join(f"{r.build} {nr(r.first_yield_deg, r.slope_run_deg)} loose against {nr(r.welded_deg, r.welded_run_deg)} welded" for r in hi_l.itertuples())
           + ". At that load neither head is for a sloping joist.", ""]
 L += ["### Which to build", "",
       "| | welded head (J1, J1-C) | loose head (J1L, J1-CL) |", "|---|---|---|",
@@ -468,19 +487,20 @@ L += ["### Which to build", "",
       "| joist sloping where the jack stands (near a sagging joist's end), ordinary joist load | no: the screw bends | yes |",
       "| jack must stand without a brace while it is set | yes, within the free-standing figures | no: brace it or lag the head to the joist first |",
       "| head lagged to the joist before the jack goes under | awkward: the whole jack hangs from the lags | yes: the head goes up alone, the jack is slid under it |",
-      "| turning the jacking nut | the lugs on the joist stop the screw turning | friction on the head nut stops it; a wrench on the head nut if it slips |",
-      "| pieces to make | fewer | one nut slice and one pipe slice more, three tacks in place of the head weld |", "",
+      "| turning the jacking nut | the lugs on the joist stop the screw turning | friction on the head nut stops it; a wrench on the head nut if it slips (the same wrench as for the build's other hex nuts of that thread) |",
+      "| pieces to make | fewer | one hex nut and one pipe slice more, three tacks in place of the head weld |", "",
       "### Pieces", "",
       "The cut list of the welded build ([`docs/portfolio/J1.md`](portfolio/J1.md), [`docs/portfolio/J1-C.md`](portfolio/J1-C.md)), with the weld of head plate to screw left out, plus:", "",
       "| build | head nut | collar | added weight | where to buy |", "|---|---|---|---|---|"]
 for r in lpc.itertuples():
-    L.append(f"| {r.jack} | {inch(r.nut_h_in)} slice sawn square from a second {r.thread} plain coupling nut, {inch(r.nut_af_in)} across flats (the jacking nut uses the first one whole; one nut {inch(r.nut_len_in)} long makes {int(r.nut_len_in // (r.nut_h_in + cost.KERF))} slices) | "
+    L.append(f"| {r.jack} | one {r.thread} plain hex nut, {inch(r.nut_af_in)} across flats, {inch(r.nut_h_in)} high; {inch(r.hex_below_collar_in)} of it shows below the collar for the wrench | "
              f"{inch(r.collar_h_in)} slice of {r.collar_pipe} black pipe, {dec(r.collar_od_in, 3)} outside, {dec(r.collar_id_in, 3)} bore" + (", an offcut of the body pipe" if r.collar_from_body else "")
-             + f"; {dec(r.slack_in, 2)} slack round the nut's corners | {r.added_weight_lb:.2f} lb ({r.added_weight_lb * 0.4536:.2f} kg) | coupling nut ${r.nut_usd:.2f} [{r.nut_tag}] ({r.nut_status}); pipe as the body ([`docs/supplies.md`](supplies.md)) |")
+             + f"; {dec(r.slack_in, 2)} slack round the nut's corners" + (" (file the pipe's inside seam flush)" if r.slack_in < 0.1 else "")
+             + f" | {r.added_weight_lb:.2f} lb ({r.added_weight_lb * 0.4536:.2f} kg) | hex nut ${r.nut_usd:.2f} [{r.nut_tag}] ({r.nut_status}); pipe as the body ([`docs/supplies.md`](supplies.md)) |")
 L += ["", "### Build steps", "",
       "1. Build the body, cap plate, screw and jacking nut as for the welded build. Do not weld the head plate to the screw.",
-      f"2. **Head nut:** saw a {inch(dz.LOOSE_NUT_H)} slice square off the second coupling nut and file the burrs. Run it onto the top of the screw until the screw end is level with its top face, "
-      "and weld it to the screw all round on its underside. Grind the top flat, nut and screw end together, to bright metal. Do not paint or grease it.",
+      "2. **Head nut:** run the hex nut onto the top of the screw until the screw end is level with its top face, "
+      "and weld it to the screw all round on its underside, keeping the weld clear of the flats. Grind the top flat, nut and screw end together, to bright metal. Do not paint or grease it.",
       "3. **Head:** weld the two lugs on edge along the head plate as for the welded build, and drill the lag hole in each. The plate has no hole for the screw.",
       f"4. **Collar:** cut a {inch(dz.COLLAR_H)} slice of the pipe, square, and file the burrs. Scribe its outside circle on the centre of the plate's underside, set the slice on it and tack it with "
       f"{dz.COLLAR_TACK[2]} tacks {inch(dz.COLLAR_TACK[1])} long, {inch(dz.COLLAR_TACK[0])} fillet, equally spaced round the outside.",
@@ -490,7 +510,7 @@ L += ["", "### Build steps", "",
       "2. Hold the head up under the joist, lugs either side, shim the lugs to the joist's thickness and run one lag through each lug into the joist.",
       "3. Stand the jack on the pad under the head and run the screw up until the head nut enters the collar and seats on the plate. Check that the jack is plumb.",
       "4. Brace the jack, or have a second person steady it, until it carries load: it does not stand by itself as the welded build does.",
-      "5. Lift by turning the jacking nut. If the screw turns with it, hold the head nut with a thin open-end wrench below the collar.",
+      "5. Lift by turning the jacking nut. If the screw turns with it, hold the head nut with an open-end wrench below the collar.",
       "6. Before each lift check that the head nut is still inside the collar all round.", "",
       "### Checks", "",
       "| build | check | result | how |", "|---|---|---|---|"]

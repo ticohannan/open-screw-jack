@@ -170,7 +170,7 @@ Method levels: hand (closed-form), model (beam, frame or stack model), solid FE 
 | [Threads: holding, and turning under load](../evidence.md#threads) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
 | [Welds](../evidence.md#welds) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
 | [Lean, racking and tipping when the jack stands free](../evidence.md#lean) | hand: `results/tables/mcilhenny_tall.csv`: 3 rows |
-| [A beam whose underside is not level](../evidence.md#slope) | hand: `results/tables/tall_slope.csv`: 1 row |
+| [A beam whose underside is not level](../evidence.md#slope) | hand: `results/tables/tall_slope.csv`: 1 row<br>solid FE (generic case, not this build): `results/tables/fea_tall_head_bed.csv`: 8 rows, finest mesh 0.35 in (8.9 mm), up to 85,129 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/cost_tall.csv`: 3 rows<br>model: `results/tables/cost_tall.csv`: 3 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](../evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |

@@ -10,7 +10,7 @@ labour and tools are not counted.
 - **Batch size matters because steel is sold in sticks.** At 4 jacks most of what you pay for is left over. At 10 to 16 the cost per jack settles.
 - **Surplus (less-than-prime) steel roughly halves the steel cost.** Texas Iron & Metal listed plate at $59.50 to $73.50 per 100 lb (445 N) in its July 2026 specials; $0.75 per lb is used here to allow for small pieces. Retail cut lengths at Steel Supply L.P. work out near $1.47 per lb for flat bar and $2.05 per lb for pipe.
 - **Rod and nuts cost more than first priced.** The 1 in (25.4 mm) rod is now the plain-finish one ($37.91, or $89.13 for three) because it is welded; the first table used a zinc-plated rod at $18.94. The 1-1/2 in (38.1 mm) Acme rod ($22.31 per ft) and nut ($21.86) are now the maker's listed prices. C1 rose about $10 a jack at ten and S1 about $24.
-- **Low-clearance and joist jacks:** X1 about $43 and X2 about $118 each at ten; J1 about $38 and J1-C about $61 (`low_clearance.md`).
+- **Low-clearance and joist jacks:** X1 about $43 and X2 about $118 each at ten; J1 about $37 and J1-C about $61 (`low_clearance.md`).
 - **For a tall 4x4 post, buying the screw hardware is cheaper than building it.** Import 4x4 shore jacks were listed near $39 and the Akron near $94, against $96 per TC including its post, lagged base and cap. Seller ratings were not verified.
 
 ## Cost per jack
@@ -27,7 +27,7 @@ labour and tools are not counted.
 | D2-B | 115.28 | 48.8 | 91.4 | 43.6 | 0.17 | 96.8 | 42.2 | 134.87 | 36.2 |
 | D3-A | 90.5 | 54.6 | 60.7 | 49.4 | 0.16 | 63.3 | 48.1 | 80.1 | 15.7 |
 | D3-B | 119.97 | 54.5 | 71.9 | 49.2 | 0.14 | 70.5 | 47.9 | 83.6 | 20 |
-| D3-M | 37.2 | 24.7 | 21.7 | 17.4 | 0.44 | 20.2 | 15.6 | 13.4 | 3.1 |
+| D3-M | 36.6 | 24.1 | 21.1 | 16.9 | 0.46 | 19.6 | 15 | 12.8 | 3.1 |
 | D4 | 17 | 17 | 11.3 | 11.3 | 0.58 | 9.78 | 9.78 | 8.76 | 7 |
 | D5 | 79.1 | 62.2 | 60.9 | 51.2 | 0.13 | 58.8 | 50.8 | 45.6 | 30.9 |
 | M1 | 212.63 | 59.3 | 99.9 | 48.3 | 0.19 | 87.1 | 47.9 | 86.9 | 25.5 |
@@ -39,7 +39,7 @@ labour and tools are not counted.
 | S1 | 158.00 | 94.6 | 114.07 | 89.4 | 0.18 | 114.67 | 88.1 | 105.09 | 24.1 |
 | X1 | 70.8 | 37.9 | 42.8 | 32 | 0.15 | 37.1 | 29.8 | 31.7 | 7.8 |
 | X2 | 149.77 | 102.18 | 118.12 | 96.9 | 0.18 | 114.52 | 95.6 | 103.93 | 19.5 |
-| J1 | 56.5 | 34.8 | 37.7 | 27.5 | 0.44 | 35.6 | 25.7 | 27.4 | 9.8 |
+| J1 | 56.3 | 34.6 | 37.5 | 27.3 | 0.44 | 35.4 | 25.5 | 27.2 | 9.8 |
 | J1-C | 90.8 | 54.5 | 60.9 | 42.9 | 0.19 | 54 | 40.1 | 52.7 | 14.6 |
 | TC | 127.77 | 79.5 | 96.4 | 71.8 | 0.11 | 87.8 | 69.8 | 77.4 | 46.9 |
 | TS | 262.78 | 103.60 | 200.64 | 96.4 | 0.06 | 191.50 | 94.6 | 181.58 | 70.7 |
@@ -157,7 +157,7 @@ Any flat bar or pipe size not in the table is priced by weight at the retail rat
 | heavy hex nut 1-1/4"-5 Acme | 3.19 | excerpt | ZORO |
 | heavy hex nut 1-1/2"-4 Acme | 21.9 | listed | ROTON |
 | hex nut 1-1/4"-7 UNC | 3 | estimate | typical; no listing read |
-| hex nut 3/4"-10 UNC | 0.7 | excerpt | ZORO-CN |
+| hex nut 3/4"-10 UNC | 0.5 | excerpt | USCC |
 | stop collar | 0.5 | estimate | a cut ring of scrap pipe or a flat washer |
 | bolt 1/2 x 6 A307 | 2.5 | estimate | typical; no listing read |
 | bolt 5/8 x 5 Gr 5 | 3.5 | estimate | typical; no listing read |

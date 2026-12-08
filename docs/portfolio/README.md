@@ -14,7 +14,7 @@ Tall designs (TC, TS) are listed at 8 ft and held at both ends.
 | [D2-B](D2-B.md) | Telescoping jack: 2-1/2" in 3" pipe, pinned through both pipes | 5,300 | 1,450 | 1,980 | 36 | 91.4 |
 | [D3-A](D3-A.md) | Threaded-rod jack as first built: 3" pipe, 1-1/4"-7 rod, 4 x 1/4 plates | 2,320 | 2,320 | 3,570 | 16 | 60.7 |
 | [D3-B](D3-B.md) | Threaded-rod jack with the wider base added: 6 x 3/8 base, 4 x 3/8 head plate | 8,650 | 4,630 | 3,570 | 20 | 71.9 |
-| [D3-M](D3-M.md) | Mini threaded-rod jack: 3/4" pipe, 3/4"-10 rod | 830 | 830 | 1,110 | 3 | 21.7 |
+| [D3-M](D3-M.md) | Mini threaded-rod jack: 3/4" pipe, 3/4"-10 rod | 830 | 830 | 1,110 | 3 | 21.1 |
 | [D4](D4.md) | Light-duty site-built jack: 3/8"-16 hanger bolt in a 4x4 post | 720 | 0 | 270 | 7 | 11.3 |
 | [D5](D5.md) | Commercial benchmark: 1-1/4" Acme post jack on a 4x4 Southern Pine post (6 ft shore) | 6,400 | 1,020 | 3,270 | 31 | 60.9 |
 | [M1](M1.md) | Proposed: guided Acme jack, 3" pipe, 1-1/4"-5 Acme, 6 x 1/2 base, swivel head | 10,230 | 3,060 | 3,270 | 25 | 99.9 |
@@ -26,7 +26,7 @@ Tall designs (TC, TS) are listed at 8 ft and held at both ends.
 | [S1](S1.md) | Strength build: 2" pipe, 1-1/2"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head | 15,330 | 8,250 | 9,400 | 24 | 114 |
 | [X1](X1.md) | Low-clearance cost build: 1"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head | 7,110 | 4,830 | 6,230 | 8 | 42.8 |
 | [X2](X2.md) | Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head | 14,410 | 9,090 | 9,400 | 19 | 118 |
-| [J1](J1.md) | Joist jack, sized to the joist: 1-1/4" pipe, 3/4"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side | 5,080 | 1,640 | 3,800 | 10 | 37.7 |
+| [J1](J1.md) | Joist jack, sized to the joist: 1-1/4" pipe, 3/4"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side | 5,080 | 1,640 | 3,800 | 10 | 37.5 |
 | [J1-C](J1-C.md) | Joist jack from C1 stock: 2" pipe, 1"-8 all-thread, coupling nut, channel head for one 2x, lag hole each side | 5,080 | 2,650 | 6,230 | 15 | 60.9 |
 | [TC](TC.md) | Tall cost build: 4x4 treated post on a 1"-8 screw foot, 6 x 3/8 base, lagged cap | 2,750 | - | 6,230 | 47 | 96.4 |
 | [TS](TS.md) | Tall strength build: 2" pipe telescoping in 2-1/2" pipe, 5/8 pin, 1-1/4"-5 Acme, 8 x 1/2 base | 7,100 | - | 6,550 | 71 | 201 |

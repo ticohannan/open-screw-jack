@@ -11,7 +11,7 @@ Source: Everlast forum. Calculated, not tested. Units: inches and pounds.
 | Screw may be turned under | 1,108 lb (4.93 kN) |
 | Height at full extension | 13.8 in (351 mm) |
 | Weight | 3 lb (13 N) |
-| Material cost each, batch of 4 / 10 / 16 | $37 / $22 / $20 (with surplus steel $25 / $17 / $16) |
+| Material cost each, batch of 4 / 10 / 16 | $37 / $21 / $20 (with surplus steel $24 / $17 / $15) |
 | Ranking among the short jacks | 17 of 18: safety 2.1, usability 5.7, cost 9.0 |
 
 ## Where it is safe
@@ -83,10 +83,10 @@ Closed height = pipe length + 1.81 in (46 mm) of plates and nut. Cut the pipe to
 | 3/4" Sch 40 pipe | 1 x 10.5 ft | 24.4 | estimate | by weight at the 2 to 3 in pipe price |
 | flat bar 1/4 x 2 | 1 x 4 ft | 11.5 | estimate | by weight at the 1/2 x 6 flat price, +15 % for a 4 ft cut |
 | 3/4"-10 UNC rod | 4 x 3 ft | 80 | excerpt | USCC |
-| hex nut 3/4"-10 UNC | 30 each | 21 | excerpt | ZORO-CN |
+| hex nut 3/4"-10 UNC | 30 each | 15 | excerpt | USCC |
 | electrodes, cut-off wheels, paint, one large drill bit |  | 60.3 | estimate | see osj/cost.py |
 
-Total $217 for 10, or $22 each; 44 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md); sellers, item numbers, wrench sizes and lubricant: [`docs/supplies.md`](../supplies.md).
+Total $211 for 10, or $21 each; 46 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md); sellers, item numbers, wrench sizes and lubricant: [`docs/supplies.md`](../supplies.md).
 
 ## Analysis results
 
@@ -188,7 +188,7 @@ Method levels: hand (closed-form), model (beam, frame or stack model), solid FE 
 | [Threads: holding, and turning under load](../evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 9 rows |
 | [Welds](../evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 9 rows |
 | [Lean, racking and tipping when the jack stands free](../evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row |
-| [A beam whose underside is not level](../evidence.md#slope) | **not analysed** |
+| [A beam whose underside is not level](../evidence.md#slope) | solid FE (generic case, not this build): `results/tables/fea_tall_head_bed.csv`: 8 rows, finest mesh 0.35 in (8.9 mm), up to 85,129 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 9 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](../evidence.md#geometry) | **not analysed** |

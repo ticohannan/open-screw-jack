@@ -50,7 +50,7 @@ flat bar 1/4 x 3,30.0,1 x 4 ft,19.42,5.03,18.0,listed,SSLP,D3-M
 "3/4"" Sch 40 pipe",80.0,1 x 10.5 ft,24.37,5.94,46.0,estimate,by weight at the 2 to 3 in pipe price,D3-M
 flat bar 1/4 x 2,20.0,1 x 4 ft,11.51,2.23,28.0,estimate,"by weight at the 1/2 x 6 flat price, +15 % for a 4 ft cut",D3-M
 "3/4""-10 UNC rod",89.1,4 x 3 ft,79.96,79.96,54.9,excerpt,USCC,D3-M
-"hex nut 3/4""-10 UNC",0.0,30 each,21.0,21.0,0.0,excerpt,ZORO-CN,D3-M
+"hex nut 3/4""-10 UNC",0.0,30 each,15.0,15.0,0.0,excerpt,USCC,D3-M
 "electrodes, cut-off wheels, paint, one large drill bit",0.0,,60.3,60.3,0.0,estimate,see osj/cost.py,D3-M
 4x4 treated Southern Pine,240.0,4 x 8 ft,43.12,43.12,144.0,excerpt,HD,D4
 2x4 treated Southern Pine,80.0,1 x 8 ft,3.98,3.98,16.0,excerpt,HD,D4
@@ -140,7 +140,7 @@ flat bar 1/4 x 3,30.0,1 x 4 ft,19.42,5.03,18.0,listed,SSLP,J1
 "3/4""-10 UNC rod",95.0,4 x 3 ft,79.96,79.96,49.0,excerpt,USCC,J1
 flat bar 1/4 x 2,120.0,3 x 4 ft,34.53,13.4,24.0,estimate,"by weight at the 1/2 x 6 flat price, +15 % for a 4 ft cut",J1
 "coupling nut 3/4""-10 UNC",0.0,10 each,45.8,45.8,0.0,excerpt,ZORO-CN,J1
-"hex nut 3/4""-10 UNC",0.0,10 each,7.0,7.0,0.0,excerpt,ZORO-CN,J1
+"hex nut 3/4""-10 UNC",0.0,10 each,5.0,5.0,0.0,excerpt,USCC,J1
 lag 1/4 x 1-1/2,0.0,20 each,1.8,1.8,0.0,excerpt,ZORO-CN,J1
 shim set,0.0,10 each,5.0,5.0,0.0,estimate,"offcuts of sheet metal, hardboard and plywood",J1
 "electrodes, cut-off wheels, paint, one large drill bit",0.0,,77.1,77.1,0.0,estimate,see osj/cost.py,J1
