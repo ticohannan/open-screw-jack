@@ -58,6 +58,7 @@ First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. Readin
 |---|---|---|---|---|---|---|
 | X1 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | none to 1.5 deg | 28.6 ksi (197 MPa) at 1.5 deg | 1.5 deg | 0.20 in (5.1 mm) |
 | X1 | 6,080 lb (27.0 kN) | 10.8 ksi (75 MPa) | 0.24 deg | 46.9 ksi (323 MPa) at 0.6 deg | 1.5 deg | 0.20 in (5.1 mm) |
+| X2 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | none to 1.5 deg | 15.2 ksi (105 MPa) at 0.25 deg | 1.5 deg | 0.20 in (5.1 mm) |
 | X2 | 6,080 lb (27.0 kN) | 5.4 ksi (37 MPa) | none to 1.5 deg | 30.1 ksi (207 MPa) at 0.45 deg | 1.5 deg | 0.20 in (5.1 mm) |
 
 ## Rocker head: what still reaches the screw
