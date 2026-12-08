@@ -205,11 +205,14 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | S1R pin 0.74 pivot 5.5 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.9 ksi (96 MPa) | 14.1 ksi (97 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 5.5 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 24.7 ksi (170 MPa) | 27.1 ksi (187 MPa) | 27.4 ksi (189 MPa) | not reached | 0.2 in (5.1 mm) |
 | X1 pivot 0 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 24.7 ksi (170 MPa) | 30.1 ksi (207 MPa) | 32.4 ksi (223 MPa) | not reached | 0.2 in (5.1 mm) |
-| X1 pivot 2.75 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 25.3 ksi (174 MPa) | 26.5 ksi (183 MPa) | 36.9 ksi (254 MPa) | 0.95 deg | 0.2 in (5.1 mm) |
-| X1 pivot 2.75 | 6,080 lb (27.0 kN) | 12.8 ksi (88 MPa) | 40.7 ksi (281 MPa) | 50.3 ksi (346 MPa) | 54.0 ksi (372 MPa) | 0.20 deg | 0.2 in (5.1 mm) |
+| X1 pivot 2.75 | 3,040 lb (13.5 kN) | 6.5 ksi (45 MPa) | 26.8 ksi (185 MPa) | 28.2 ksi (195 MPa) | 36.5 ksi (251 MPa) | 0.98 deg | 0.15 in (3.8 mm) |
+| X1 pivot 2.75 | 6,080 lb (27.0 kN) | 13.1 ksi (90 MPa) | 42.9 ksi (296 MPa) | 53.2 ksi (367 MPa) | 54.9 ksi (379 MPa) | 0.18 deg | 0.15 in (3.8 mm) |
+| X1 pivot 2.75 pad | 3,040 lb (13.5 kN) | 7.5 ksi (52 MPa) | 25.5 ksi (176 MPa) | 27.4 ksi (189 MPa) | 31.8 ksi (219 MPa) | 1.22 deg | 0.2 in (5.1 mm) |
+| X1 pivot 2.75 pad | 6,080 lb (27.0 kN) | 15.0 ksi (103 MPa) | 39.2 ksi (270 MPa) | 50.9 ksi (351 MPa) | 53.9 ksi (371 MPa) | 0.22 deg | 0.2 in (5.1 mm) |
 | X1 pivot 5.5 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 28.5 ksi (196 MPa) | 38.6 ksi (266 MPa) | 42.4 ksi (292 MPa) | 0.42 deg | 0.2 in (5.1 mm) |
-| X2 pivot 2.75 | 3,040 lb (13.5 kN) | 3.3 ksi (23 MPa) | 15.7 ksi (108 MPa) | 15.3 ksi (105 MPa) | 14.9 ksi (103 MPa) | not reached | 0.2 in (5.1 mm) |
+| X2 pivot 2.75 | 3,040 lb (13.5 kN) | 3.5 ksi (24 MPa) | 15.9 ksi (109 MPa) | 15.5 ksi (107 MPa) | 15.2 ksi (105 MPa) | not reached | 0.15 in (3.8 mm) |
 | X2 pivot 2.75 | 6,080 lb (27.0 kN) | 6.6 ksi (46 MPa) | 28.7 ksi (198 MPa) | 31.0 ksi (214 MPa) | 29.6 ksi (204 MPa) | not reached | 0.2 in (5.1 mm) |
+| X2 pivot 2.75 pad | 6,080 lb (27.0 kN) | 9.7 ksi (67 MPa) | 29.6 ksi (204 MPa) | 32.3 ksi (223 MPa) | 30.9 ksi (213 MPa) | not reached | 0.2 in (5.1 mm) |
 
 A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel is kept elastic, so stresses over 36 ksi (248 MPa) only show how fast the stress climbs.
 
