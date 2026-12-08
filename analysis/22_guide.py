@@ -211,7 +211,8 @@ A different house needs its own three numbers; the method on that page is a trib
   Lift in stages: X jack, crib, then a pier jack once it fits.
 - **Ordinary crawl space:** {P("C1A")}, {P("C1")} or {P("S1")}. These three meet all three demands of the worked house
   ([`ranking.md`](ranking.md)); the earlier as-published builds do not, and their pages say why ([`findings.md`](findings.md)).
-- **One joist:** {P("J1")} or {P("J1-C")}, with a channel head that holds a single 2x.
+- **One joist:** {P("J1")} or {P("J1-C")}, with a channel head that holds a single 2x. Each can be built with the head welded or loose
+  (J1L, J1-CL): loose where the joist slopes at the jack, welded where the jack must stand without a brace ([`head_options.md`](head_options.md#loose-channel-head-for-the-joist-jacks-j1l-j1-cl)).
 - **Above about 4 ft:** {P("TC")} (a 4x4 post on a screw foot) or {P("TS")} (telescoping pipe). A tall jack does not stand on its own
   at any load: both ends are held sideways ([`tall_lifts.md`](tall_lifts.md) sections 3 and 4).
 
@@ -232,7 +233,8 @@ An old beam is rarely level. A head plate welded to the screw has to follow the 
 {other_rows}
 
 A quarter of a degree is 1/16 in in 12 in (1.3 mm in 305 mm): a welded head wants a level beam or a tapered packer.
-The low-gap jacks have a loose head plate that rocks on a nut; the joist jacks' channel head is welded and behaves like the welded plate.
+The low-gap jacks have a loose head plate that rocks on a nut; the joist jacks' channel head is welded and behaves like the welded plate, unless it is built loose (J1L, J1-CL): then the screw
+does not yield under a joist's ordinary load in the slopes that were run, and at the full rating its limit is close to the welded one's.
 The rocker head is a top plate lagged to the beam that turns on a 1 in bar; pieces, build steps, use steps and checks are in
 [`head_options.md`](head_options.md). For the tall builds the same question is answered as a lower allowable:
 

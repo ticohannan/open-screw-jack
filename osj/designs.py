@@ -56,6 +56,8 @@ class Jack:
     tele: dict = None                     # telescoping body
     post: dict = None                     # timber post column
     rocker: dict = None                   # rocker head on top of the welded head plate (ROCKER, `rocker_jack`)
+    head_nut: float = 0.0                 # loose head on a build with a body: height of the nut welded round the screw's top, flush with
+                                          # its end, that the head plate sits on (`loose_jack`); 0 = the head is welded or on a cup
     assumed: list = field(default_factory=list)
     notes: str = ""
 
@@ -64,6 +66,9 @@ class Jack:
     def af(self): return self.af_nut or nut_af(self.screw.D, self.nut_heavy)
     @property
     def nut_h(self): return self.nut_len or nut_height(self.screw.D, self.nut_heavy)
+    @property
+    def loose_head(self):                                    # the head plate sits loose on a nut welded to the screw, centred by a collar
+        return self.recess or self.head_nut > 0
     @property
     def h_screw(self):                                       # nut seat to underside of head
         return self.ext if self.recess else self.nut_h + self.ext
@@ -182,9 +187,10 @@ COLLAR_TACK = (0.125, 0.5, 3)   # leg, length (in), number: tack welds holding t
 
 def head_collar(j: Jack):
     """Pipe a loose head plate's centring collar is sliced from: the smallest Sch 40 whose bore clears the wrench
-    nut's corners by 1/16 in on the diameter. X1 (1-1/2 in nut): 2 in; X2 (2-3/8 in nut): 3 in."""
+    nut's corners by 1/16 in on the diameter. X1 (1-1/2 in nut): 2 in; X2 (2-3/8 in nut): 3 in; J1L (1 in nut): 1-1/4 in;
+    J1-CL (1-3/8 in nut): 2 in. The joist builds' collars are slices of their own body pipe."""
     need = (j.head_af or j.af) / math.cos(math.radians(30)) + 0.0625
-    for nps in ("1-1/2", "2", "2-1/2", "3", "3-1/2", "4"):
+    for nps in ("1-1/4", "1-1/2", "2", "2-1/2", "3", "3-1/2", "4"):
         p = Pipe(nps)
         if p.ID >= need:
             return p
@@ -326,11 +332,11 @@ def evaluate(j: Jack, site: Site = None):
             sig1 = 3 * arm**2 / (d_ * hw_ * ht_**2)  # psi per lb
             add("head plate: first yield in bending", 36e3 / (scf * sig1), 1.00,
                 f"{how}, the factor the solid models show (results/tables/fea_head_plate.csv); t = {ht_:g} in, overhang {arm:.2f} in")
-        if j.recess:                                 # the collar's tacks hold the plate centred against a side push of P tan 2 deg
-            leg, Lt, n = COLLAR_TACK
-            cap = 0.3 * 70e3 * 0.707 * leg * Lt * (n - 1) / 2.0          # E70 fillet, ASD 0.3 Fexx; one tack of three taken as lost
-            add("head collar: tack welds", cap / math.tan(math.radians(2.0)), 1.00,
-                f"{n} tacks {leg:g} in x {Lt:g} in, E70, two carrying; side push P tan 2 deg; collar sliced from {head_collar(j).label} pipe")
+    if j.loose_head and not j.rocker and not j.post and kind_ == "swivel":   # the collar's tacks hold the plate centred against a side push of P tan 2 deg
+        leg, Lt, n = COLLAR_TACK
+        cap = 0.3 * 70e3 * 0.707 * leg * Lt * (n - 1) / 2.0          # E70 fillet, ASD 0.3 Fexx; one tack of three taken as lost
+        add("head collar: tack welds", cap / math.tan(math.radians(2.0)), 1.00,
+            f"{n} tacks {leg:g} in x {Lt:g} in, E70, two carrying; side push P tan 2 deg; collar sliced from {head_collar(j).label} pipe")
     return rows
 
 
@@ -677,6 +683,36 @@ def rocker_contact_yield(j: Jack):
 
 ROCKER_VARIANTS = [rocker_jack(k) for k in ROCKER_KEYS]
 BY_KEY.update({v.key: v for v in ROCKER_VARIANTS})
+
+# ---- loose channel head for the joist jacks (docs/head_options.md) ----
+LOOSE_KEYS = ("J1", "J1-C")
+LOOSE_NUT_H = 0.5         # in, slice of the build's own coupling nut welded round the screw's top; the height the solid model (case f11) used
+
+
+def loose_jack(key):
+    """The joist jack `key` with its channel head left loose: a slice of coupling nut is welded round the screw's top,
+    flush with its end, and the head plate with its lugs sits on that nut, kept centred by a slice of the body's pipe
+    tacked under the plate. The screw no longer has to bend to follow the joist; the head no longer steadies the jack."""
+    import dataclasses
+    j = BY_KEY[key]
+    return dataclasses.replace(j, key=key + "L", title=j.title.replace("channel head", "loose channel head"),
+                               top=("swivel",) + tuple(j.top[1:]), head_af=j.af, head_nut=LOOSE_NUT_H,
+                               assumed=list(j.assumed) + ["the head nut's top is left dry so the screw does not turn with the jacking nut"],
+                               notes="the welded build with the head left loose on a nut: see docs/head_options.md for which to use")
+
+
+def loose_head_turning(j: Jack, fs=(0.10, 0.15, 0.25)):
+    """Whether the screw stays still while the jacking nut is turned under load: the torque the thread puts into the
+    screw per lb of load (in) at each thread friction of `torque_table`, and the torque friction on the head nut's top
+    can resist per lb, dry and greased (in). The nut's top with the screw end is taken as a full disc of the
+    across-flats diameter under even pressure."""
+    r = (j.head_af or j.af) / 2
+    thread = {f: ck.raise_torque(j.screw, 1.0, f, f, d_collar=(j.af + j.screw.D + j.hole_clear) / 2)[1] for f in fs}
+    return thread, {k: 2.0 / 3.0 * mu * r for k, mu in ROCKER_MU.items()}
+
+
+LOOSE_VARIANTS = [loose_jack(k) for k in LOOSE_KEYS]
+BY_KEY.update({v.key: v for v in LOOSE_VARIANTS})
 
 SITES = {
     "4x beam":            Site(name="4x beam (3.5 in wide)"),

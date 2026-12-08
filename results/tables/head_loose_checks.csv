@@ -1,0 +1,5 @@
+jack,check,value_lb,note
+J1L,collar tack welds,26573.0,"3 tacks 0.125 in x 0.5 in, E70, two carrying; side push P tan 2 deg; collar sliced from 1-1/4"" Sch 40 pipe"
+J1L,screw stays still while the jacking nut is turned,,friction on the head nut's dry top can hold 2.1 times the torque the thread puts into the screw at thread friction 0.25 (the highest of the torque table); greased it holds 0.46 times: leave it dry [FRIC-STEEL]; the nut's top and the screw end taken as a disc 1 in across under even pressure
+J1-CL,collar tack welds,26573.0,"3 tacks 0.125 in x 0.5 in, E70, two carrying; side push P tan 2 deg; collar sliced from 2"" Sch 40 pipe"
+J1-CL,screw stays still while the jacking nut is turned,,friction on the head nut's dry top can hold 2.2 times the torque the thread puts into the screw at thread friction 0.25 (the highest of the torque table); greased it holds 0.47 times: leave it dry [FRIC-STEEL]; the nut's top and the screw end taken as a disc 1.375 in across under even pressure

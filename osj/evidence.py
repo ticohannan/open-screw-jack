@@ -96,11 +96,11 @@ C = [
          how="Solid model of the whole jack under a 5-1/2 in beam that is rotated to 1.5 deg under load, with contact at the head, crushing wood and yielding steel. "
              "The beam turns about its mid-depth; turning about its underside and its top bracket the answer. Read: the screw's nominal bending stress, the slope at "
              "first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. X1 and X2 have their own parts in the model (the nut through the base plate, a wrench nut on the screw, "
-             "the head plate loose on it with contact) and are run twice, with the base plate held and on its wood pad, and rated at the lower; J1 and J1-C have the channel head with its lugs under one 2x on edge. For the tall builds the slope is "
+             "the head plate loose on it with contact) and are run twice, with the base plate held and on its wood pad, and rated at the lower; J1 and J1-C have the channel head with its lugs under one 2x on edge, welded to the screw and, for the builds J1L and J1-CL, loose on a nut welded round the screw's top with contact. For the tall builds the slope is "
              "turned into an end eccentricity through the stiffness of the wood under the head and put through the column check; that stiffness is a bed of springs "
              "scaled by a solid model of the beam under a turning square face (case f19).",
          assumes="Beam depth 5-1/2 in (a 2x8 for the joist jacks); one slope direction, along the beam; rocker bar left dry.",
-         missing="The wood over the short jacks' heads is a bed of separate columns, which a solid beam is stiffer than in turning; the effect on their slope limits has not been run. The tall builds' bed check is linear with the beam's top held. One friction value at the loose head and at the pad. The variants tried (a button on the nut, a loose channel head) are single runs with no drawing or build steps. The joist builds are run under a 2x8 only. "
+         missing="The wood over the short jacks' heads is a bed of separate columns, which a solid beam is stiffer than in turning; the effect on their slope limits has not been run. The tall builds' bed check is linear with the beam's top held. One friction value at the loose head and at the pad. The button on X1's nut is a variant tried in single runs, with no drawing or build steps. The loose-head joist builds J1L and J1-CL: base held only (not on the pad), one mesh, the head plate's own stress on the nut not read, the free-standing figures a hand estimate with the head as a hinge and no solid push, and the screw-turning check a friction estimate. The joist builds are run under a 2x8 only. "
                  "One mesh for the low-gap and joist rows. S1 at the higher load was run to 0.5 deg only.",
          tables=dict(solid=[("fea_slope", "variant"), ("fea_tall_head_bed", None)], hand=[("tall_slope", "build")])),
     dict(id="buckling", title="Buckling of the whole jack and of tall posts",
@@ -182,6 +182,12 @@ HISTORY = [
          was="Slope limit read with the base plate held: first yield at 1.15 deg at the doubled pier load.",
          now="Rated at the lower of two bases, held and on its wood pad: 0.24 deg at the doubled load, on the pad. Unchanged at the holding load and for X2.",
          why="A held base was assumed to be the harder case for the screw. Run on the pad, with contact that can open, it was not.", page="head_options.md"),
+    dict(date="2026-12-08", item="J1, J1-C", kind="design",
+         was="One head: the channel welded to the screw. The loose channel head was listed as a variant tried, not adopted.",
+         now="Two builds each: welded (J1, J1-C) and loose on a nut welded round the screw's top (J1L, J1-CL), with pieces, build steps, use steps, a drawing and checks.",
+         why="Each is better somewhere. Loose: no slope limit at a joist's working load, and the head can be lagged up before the jack goes under. Welded: the jack stands without a brace "
+             "and the lugs stop the screw turning. The rating is the same and neither follows a slope at the full rating.",
+         page="head_options.md"),
     dict(date="2026-12-08", item="X1, J1, J1-C", kind="design",
          was="No alternative to the loose plate on a nut (X1) or the welded channel head (J1, J1-C) had been tried.",
          now="A button on X1's nut and a loose channel head on the joist jacks were run and are listed as variants tried, not adopted.",
