@@ -9,6 +9,7 @@ Written by `analysis/20_solid_cases.py` from the tables in `results/tables/`. Ea
 | C1 | 4 x 6 x 0.375 in | screw end, welded | 9,680 lb (43.1 kN) | 9,760 / 9,660 / 9,700 / 9,680 | 2.5 / 3.0 / 4.5 / 6.0 | 8,800 lb (39.1 kN) |
 | C1A | 4 x 6 x 0.375 in | screw end, welded | 10,240 lb (45.5 kN) | 10,330 / 10,300 / 10,230 / 10,240 | 2.5 / 3.0 / 4.5 / 6.0 | 9,200 lb (40.9 kN) |
 | J1 | 4 x 6 x 0.25 in | screw end, welded, lugs on the plate | 5,950 lb (26.5 kN) | 6,080 / 6,000 / 5,970 / 5,960 / 5,950 | 1.7 / 2.0 / 3.0 / 4.0 / 5.0 | 5,080 lb (22.6 kN) |
+| J1-C | 4 x 6 x 0.375 in | screw end, welded, lugs on the plate | 16,860 lb (75.0 kN) | 16,930 / 16,890 / 16,860 | 3.0 / 4.5 / 6.0 | 5,080 lb (22.6 kN) |
 | S1 | 4 x 8 x 0.75 in | screw end, welded | 17,430 lb (77.5 kN) | 16,690 / 17,210 / 16,180 / 17,460 / 17,070 / 17,430 | 3.0 / 4.5 / 5.0 / 6.0 / 8.0 / 10.0 | 15,330 lb (68.2 kN) |
 | TS | 4 x 8 x 0.5 in | screw end, welded | 12,760 lb (56.8 kN) | 12,660 / 12,250 / 13,150 / 12,760 | 3.0 / 3.3 / 4.5 / 6.0 |  |
 | X1 | 4 x 6 x 0.375 in (not the design) | one edge of the 1.5 in nut | 5,660 lb (25.2 kN) | 5,660 | 4.0 | 7,110 lb (31.6 kN) |
@@ -250,6 +251,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | short crib, 4 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.345 | 0.17 in (4.2 mm) | 1.00 of 1 in (25 mm) | 0.366 | base |
 | short crib, 8 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 3.00 of 3 in (76 mm) | 0.283 | base |
 | short crib, 12 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.091 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 3.00 of 3 in (76 mm) | 0.163 | base |
+| long crib, 12 layers, along the base pieces, load 3,040 lb | 3,040 lb (13.5 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.13 of 1 in (3 mm) | 0.149 | none |
 | long crib, 12 layers, across the base pieces | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.28 of 1 in (7 mm) | 0.152 | none |
 | short crib, 8 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.172 | 0.18 in (4.7 mm) | 0.24 of 1 in (6 mm) | 0.155 | none |
 | short crib, 8 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.137 | 0.40 | 0.179 | 0.173 | 0.16 in (4.1 mm) | 1.00 of 1 in (25 mm) | 0.180 | base |
