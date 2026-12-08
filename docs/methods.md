@@ -255,6 +255,7 @@ the published tables are made on Linux with 2.21) and compared table by table wi
 
 ## Changelog
 
+- 2026-12-08: options of case f11 for trying head variants: `OSJ_F11_BUTTON` (a round button of that diameter, 1/8 in high, on the nut under a loose head plate), `OSJ_F11_HEAD=loose` (a pier or joist jack's head loose on a nut welded to the screw's top, not welded), `OSJ_F11_PAD_LAYERS` (one or two 2x under a low-gap base). The crib push's per-piece table skips output written from an increment that did not converge.
 - 2026-12-07: the two open CAD models are compared for J1-C, TC and TS as well. Case f11 option `OSJ_F11_BASE=pad` sets a low-gap build's base plate on its wood pad (a slab with the layout's bearing stiffness, contact that can open) instead of holding it. A crib push writes where each piece is at its last increment (`crib_push_layers_*.csv`: travel, lift, tilt, slip on the layer below).
 - 2026-12-07: slope limits for X1, X2, J1 and J1-C from case f11 (`results/tables/head_slope_low_gap_joist.csv`, a new section of `head_options.md`, rows in the guide).
 - 2026-12-07: crib pushes repeated with the holding springs ten times softer and across the base pieces: the knee does not move with the springs, and across it is the same or up to 9 % lower. The build table rates each crib at the lowest ratio of its pushes; the 8-layer long crib has its own reading. `Solid.run` removes an earlier run's retry record before it starts.

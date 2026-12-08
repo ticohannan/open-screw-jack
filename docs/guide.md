@@ -81,9 +81,9 @@ An old beam is rarely level. A head plate welded to the screw has to follow the 
 | loose head, [X1](portfolio/X1.md) | 1.15 deg (within 3 % of yield from 0.5 deg on: see the page) | 6,080 lb (27.0 kN) |
 | loose head, [X2](portfolio/X2.md) | no yield up to 1.5 deg | 3,040 lb (13.5 kN) |
 | loose head, [X2](portfolio/X2.md) | no yield up to 1.5 deg | 6,080 lb (27.0 kN) |
-| channel head, [J1](portfolio/J1.md) | 0.32 deg | 1,300 lb (5.78 kN) |
-| channel head, [J1](portfolio/J1.md) | 0.17 deg | 5,080 lb (22.6 kN) |
-| channel head, [J1-C](portfolio/J1-C.md) | 0.57 deg | 1,300 lb (5.78 kN) |
+| channel head, [J1](portfolio/J1.md) | 0.33 deg | 1,300 lb (5.78 kN) |
+| channel head, [J1](portfolio/J1.md) | 0.18 deg | 5,080 lb (22.6 kN) |
+| channel head, [J1-C](portfolio/J1-C.md) | 0.58 deg | 1,300 lb (5.78 kN) |
 | channel head, [J1-C](portfolio/J1-C.md) | 0.29 deg | 5,080 lb (22.6 kN) |
 
 A quarter of a degree is 1/16 in (1.6 mm) in 12 in (305 mm) (1.3 mm in 305 mm): a welded head wants a level beam or a tapered packer.

@@ -55,7 +55,7 @@ Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced 
 | hardest crossing, share of the load | short crib, 8 layers | 0.368 | 0.340 | 0.92 | mesh 1 in |
 | hardest crossing, share of the load | short crib, 12 layers | 0.427 | 0.398 | 0.93 | mesh 0.7 in |
 | side force at which the crib starts to move, share of the load | long crib, 8 layers, pushed along the base pieces | 0.254 | 0.249 | 0.98 | hand: tips. Knee of the push curve at 0.31 in of travel; pushed 1 in, side share 0.255 at the end |
-| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces | 0.176 | nan | nan | hand: tips. The push stopped at 0.34 in of 1 in, still stiff (side share 0.128): no reading |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces | 0.176 | nan | nan | hand: tips. The push stopped at 0.25 in of 1 in, still stiff (side share 0.146): no reading |
 | side force at which the crib starts to move, share of the load | short crib, 4 layers, pushed along the base pieces | 0.357 | 0.389 | 1.09 | hand: tips. Knee of the push curve at 0.17 in of travel; pushed 1 in, side share 0.366 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers, pushed along the base pieces | 0.179 | 0.151 | 0.84 | hand: tips. Knee of the push curve at 0.18 in of travel; pushed 3 in, side share 0.283 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 12 layers, pushed along the base pieces | 0.119 | 0.091 | 0.77 | hand: tips. Knee of the push curve at 0.34 in of travel; pushed 3 in, side share 0.163 at the end |

@@ -922,6 +922,9 @@ if want("f11"):
             s = fea.Solid(tag, FEA / tag)
             ht = j.top[2]; hl = j.head_len; hw = j.top[1]; bw = site.beam["w"]
             rk = j.rocker; rec = bool(j.recess)
+            loose = rec or os.environ.get("OSJ_F11_HEAD", "") == "loose"   # the head plate sits on a nut with contact; welded otherwise
+            BTN = float(os.environ.get("OSJ_F11_BUTTON", "0")) if loose else 0.0   # option: a round button of this diameter on the nut, so the plate bears near the centre
+            BTN_H = 0.125
             if rec:     # low-gap build: the nut is welded through the base plate and the screw stands up out of it; the base plate's
                         # underside is held (stiffer than a pad, so the screw's bending is not understated). A wrench nut is welded
                         # on the screw's top and the head plate sits loose on it.
@@ -934,7 +937,7 @@ if want("f11"):
                 za_f, zb_f = zc, zh - j.wrench_h                                              # the free screw: nut top to wrench nut
                 PADB = os.environ.get("OSJ_F11_BASE", "held") == "pad"                        # the base plate on its wood pad (contact, can lift) instead of held
                 if PADB:
-                    bp = [it for it in lay if it["name"] == "base plate/wood pad"][0]; tp = kit.PAD_A.layers[0].t; rp = dz.pad_hole_d(j) / 2
+                    bp = [it for it in lay if it["name"] == "base plate/wood pad"][0]; tp = kit.PAD_A.layers[0].t * int(os.environ.get("OSJ_F11_PAD_LAYERS", "1")); rp = dz.pad_hole_d(j) / 2   # one 2x flat, or two
                     assert rp > rn + 0.02, "the pad's hole must clear the nut"
                     s.box(-j.base[0] / 2 - 1.0, -j.base[0] / 2 - 1.0, -tp, j.base[0] + 2.0, j.base[0] + 2.0, tp, "PADW", 1.5 * h, hole_r=rp)
             else:
@@ -945,6 +948,9 @@ if want("f11"):
                 s.hexprism(zc, j.nut_h, j.af, "NUT", h, r_in=j.screw.d_minor / 2)
                 s.cyl(z0 - 0.5, 0.5 + t + j.h_screw, j.screw.d_minor / 2, "NUT", min(h, 0.15))
                 za_f, zb_f = zc + j.nut_h, zh
+                if os.environ.get("OSJ_F11_HEAD", "") == "loose":      # option: the head not welded but loose on a nut welded to the screw's top
+                    LNUT = float(os.environ.get("OSJ_F11_HEAD_NUT_H", "0.5"))
+                    s.hexprism(zh - LNUT, LNUT, j.af, "NUT", h, r_in=j.screw.d_minor / 2); zb_f = zh - LNUT
             if rk:      # rocker head: welded head plate, half pipe on it, bar under a loose top plate; rocking line along x (across the beam)
                 occ = s.occ; hr = min(h, max(0.06, h / 5)); st_t, Lr = rk["seat_t"], rk["len"]
                 Ro_, Ri_, Rb_ = rk["pipe"].OD / 2, rk["pipe"].ID / 2, rk["bar_d"] / 2
@@ -960,8 +966,11 @@ if want("f11"):
                 s.vols += [(seat, "NUT", 1.5 * h), (ring, "NUT", hr), (bar, "PIN", hr), (top_, "NUT", 1.5 * h)]
                 zt_ = ztp + ht
             else:
-                s.vols.append((s.occ.addBox(-hw / 2, -hl / 2, zh, hw, hl, ht), "HEAD" if rec else "NUT", 1.5 * h))
-                zt_ = zh + ht
+                zhp = zh + (BTN_H if BTN else 0.0)                   # underside of the head plate
+                if BTN:
+                    s.cyl(zh, BTN_H, BTN / 2, "NUT", min(h, 0.1))
+                s.vols.append((s.occ.addBox(-hw / 2, -hl / 2, zhp, hw, hl, ht), "HEAD" if loose else "NUT", 1.5 * h))
+                zt_ = zhp + ht
                 if j.lugs:                                            # channel head: a lug each side of the joist, along it
                     lh, lt, lg = j.lugs
                     for sg in (-1, 1):
@@ -983,12 +992,13 @@ if want("f11"):
             if not rec:
                 m1, s1 = s.split(i1, {"NUT"})
             m2, s2 = s.split(i2, {"PLAT", "WOOD"} & set(s.elems))         # m2: head top faces, s2: platen or wood faces
-            if rec:                                                   # the loose head plate on the wrench nut and the screw's end
-                rw = j.head_af / math.cos(math.radians(30)) / 2 + 1e-3
-                i4 = [tg for d, tg in gmsh.model.getEntities(2) if abs(com(tg)[2] - zh) < 1e-6 and abs(bb(tg)[5] - bb(tg)[2]) < 1e-6
+            if loose:                                                 # the loose head plate on the nut and the screw's end, or on the button
+                rw = (BTN / 2 if BTN else (j.head_af if rec else j.af) / math.cos(math.radians(30)) / 2) + 1e-3
+                i4 = [tg for d, tg in gmsh.model.getEntities(2) if abs(com(tg)[2] - zhp) < 1e-6 and abs(bb(tg)[5] - bb(tg)[2]) < 1e-6
                       and bb(tg)[3] < rw and bb(tg)[4] < rw and bb(tg)[0] > -rw and bb(tg)[1] > -rw]
                 assert i4, "no face between the wrench nut and the head plate"
                 m4, s4 = s.split(i4, {"HEAD"})                        # m4: nut and screw top; s4: head plate underside
+            if rec:
                 if PADB:
                     i5 = [tg for d, tg in gmsh.model.getEntities(2) if abs(com(tg)[2]) < 1e-6 and abs(bb(tg)[5] - bb(tg)[2]) < 1e-6
                           and max(abs(bb(tg)[0]), abs(bb(tg)[3]), abs(bb(tg)[1]), abs(bb(tg)[4])) < j.base[0] / 2 + 1e-3]
@@ -1008,7 +1018,8 @@ if want("f11"):
             wk = [s.nearest(j.af / 2, 0, zc + j.nut_h / 2), s.nearest(-j.af / 2, 0, zc + j.nut_h / 2)]
             e0 = ne + 1
             extra = "\n".join([
-                s.contact_cards(s4, m4, k=1.0e7, mu=mu, name="C1", stick=2.0e5) if rec else s.contact_cards(m1, s1, k=1.0e7, mu=mu, name="C1", stick=2.0e5),
+                *([] if rec else [s.contact_cards(m1, s1, k=1.0e7, mu=mu, name="C1", stick=2.0e5)]),
+                *([s.contact_cards(s4, m4, k=1.0e7, mu=mu, name="C4", stick=2.0e5)] if loose else []),
                 s.contact_cards(s2, m2, k=1.0e6 if hc else hb["ks"], mu=float(os.environ.get("OSJ_F11_HEAD_MU", mu)), name="C2",
                                 stick=1.0e5 if hc else hb["ks"]),      # slave: head top; master: platen
                 "*NSET, NSET=PLAT"] + [", ".join(str(v) for v in plat[i:i + 12]) for i in range(0, len(plat), 12)] + [
@@ -1040,8 +1051,8 @@ if want("f11"):
                     s.contact_cards(s5, m5, k=2.0e5, mu=mu, name="C5", stick=2.0e4),
                     f"*ELEMENT, TYPE=SPRING1, ELSET=WBX\n{e0 + 10}, {wb[0]}\n{e0 + 11}, {wb[1]}", "*SPRING, ELSET=WBX\n1\n20.",
                     f"*ELEMENT, TYPE=SPRING1, ELSET=WBY\n{e0 + 12}, {wb[0]}\n{e0 + 13}, {wb[1]}", "*SPRING, ELSET=WBY\n2\n20."])
-            if rec:     # hold the loose head plate until its contacts close
-                wt = [s.nearest(hw / 2, 0, zh + ht / 2), s.nearest(-hw / 2, 0, zh + ht / 2)]
+            if loose:   # hold the loose head plate until its contacts close
+                wt = [s.nearest(hw / 2, 0, zhp + ht / 2), s.nearest(-hw / 2, 0, zhp + ht / 2)]
                 extra += "\n" + "\n".join([
                     f"*ELEMENT, TYPE=SPRING1, ELSET=WTX\n{e0 + 4}, {wt[0]}\n{e0 + 5}, {wt[1]}", "*SPRING, ELSET=WTX\n1\n20.",
                     f"*ELEMENT, TYPE=SPRING1, ELSET=WTY\n{e0 + 6}, {wt[0]}\n{e0 + 7}, {wt[1]}", "*SPRING, ELSET=WTY\n2\n20.",
@@ -1055,7 +1066,7 @@ if want("f11"):
                 st2 = (f"*STEP, NLGEOM, INC=400\n*STATIC\n{sinc}, 1., 1e-6, {sinc}\n*BOUNDARY\n{Q}, 1, 1, {math.radians(slope):.8g}\n"
                        "*NODE PRINT, NSET=NROT\nRF\n*NODE PRINT, NSET=NREF\nRF\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
             st_ = fea.STEEL_EL if (elastic or slope) else fea.STEEL_PL
-            mats = [st_, st_.replace("NAME=STEEL", "NAME=NUT"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=PLAT")] + ([st_.replace("NAME=STEEL", "NAME=PIN")] if rk else []) + ([st_.replace("NAME=STEEL", "NAME=HEAD")] if rec else []) + ([f"*MATERIAL, NAME=PADW\n*ELASTIC\n{bp['ks'] * tp:.1f}, 0.\n"] if PADB else [])
+            mats = [st_, st_.replace("NAME=STEEL", "NAME=NUT"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=PLAT")] + ([st_.replace("NAME=STEEL", "NAME=PIN")] if rk else []) + ([st_.replace("NAME=STEEL", "NAME=HEAD")] if loose else []) + ([f"*MATERIAL, NAME=PADW\n*ELASTIC\n{bp['ks'] * kit.PAD_A.layers[0].t:.1f}, 0.\n"] if PADB else [])
             if hc:      # stiffness ks over the layer's height and crushing pressure fu, both per unit of plan area (gaps counted)
                 mats.append(f"*MATERIAL, NAME=WOOD\n*ELASTIC\n{hb['ks'] * hc / fill:.6g}, 0.\n" +
                             ("" if wood == "columns_elastic" else f"*PLASTIC\n{hb['fu'] / fill:.6g}, 0.\n{1.1 * hb['fu'] / fill:.6g}, 1.\n"))
@@ -1625,6 +1636,7 @@ if want("f17"):
                 # where each piece is at the last converged increment: sideways travel, lift and tilt, to see which one lets go
                 frd_ = FEA / tag / f"{job}.frd"
                 dl = [bk for bk in s.read_frd(job) if bk["name"] == "DISP"] if frd_.exists() else []
+                dl = [bk for bk in dl if np.nanmax(np.abs(s.field(bk, 3))) < 5.0 * max(PUSH, 1.0)]     # drop blocks written from an increment that blew up
                 if dl:
                     u = s.field(dl[-1], 3); x_, y_, z_ = s.xyz.T; mrow = []; ax = PDOF - 1
                     for mat, (ids, conn) in s.elems.items():
