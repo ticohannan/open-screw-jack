@@ -125,6 +125,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1 pivot 0 | 6,080 lb (27.0 kN) | 21.5 ksi (148 MPa) | 36.5 ksi (251 MPa) | 55.4 ksi (382 MPa) | 91.8 ksi (633 MPa) | 0.24 deg | 0.2 in (5.1 mm) |
 | C1 pivot 2.75 | 3,040 lb (13.5 kN) | 10.8 ksi (74 MPa) | 35.3 ksi (243 MPa) | 56.4 ksi (389 MPa) | 81.2 ksi (560 MPa) | 0.26 deg | 0.2 in (5.1 mm) |
 | C1 pivot 2.75 | 6,080 lb (27.0 kN) | 21.5 ksi (148 MPa) | 45.3 ksi (313 MPa) | 70.5 ksi (486 MPa) | 112.4 ksi (775 MPa) | 0.17 deg | 0.2 in (5.1 mm) |
+| C1 pivot 2.75 pad | 6,080 lb (27.0 kN) | 21.5 ksi (148 MPa) | 35.3 ksi (244 MPa) | 53.1 ksi (366 MPa) | 87.9 ksi (606 MPa) | 0.26 deg | 0.2 in (5.1 mm) |
 | C1 pivot 5.5 | 3,040 lb (13.5 kN) | 10.8 ksi (74 MPa) | 41.2 ksi (284 MPa) | 64.5 ksi (445 MPa) | 82.2 ksi (567 MPa) | 0.20 deg | 0.2 in (5.1 mm) |
 | C1 pivot 5.5 | 6,080 lb (27.0 kN) | 21.5 ksi (148 MPa) | 53.0 ksi (365 MPa) | 82.3 ksi (568 MPa) | 128.1 ksi (883 MPa) | 0.13 deg | 0.2 in (5.1 mm) |
 | C1A | 3,040 lb (13.5 kN) | 13.4 ksi (92 MPa) | 38.2 ksi (264 MPa) | 57.7 ksi (398 MPa) | 83.8 ksi (578 MPa) | 0.23 deg | 0.1 in (2.5 mm) |
@@ -235,6 +236,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | X2 pivot 2.75 | 6,080 lb (27.0 kN) | 7.0 ksi (48 MPa) | 29.1 ksi (201 MPa) | 31.4 ksi (217 MPa) | 30.1 ksi (208 MPa) | not reached | 0.15 in (3.8 mm) |
 | X2 pivot 2.75 pad | 3,040 lb (13.5 kN) | 4.8 ksi (33 MPa) | 16.3 ksi (112 MPa) | 15.8 ksi (109 MPa) | 15.4 ksi (106 MPa) | not reached | 0.2 in (5.1 mm) |
 | X2 pivot 2.75 pad | 6,080 lb (27.0 kN) | 9.7 ksi (67 MPa) | 29.6 ksi (204 MPa) | 32.3 ksi (223 MPa) | 30.9 ksi (213 MPa) | not reached | 0.2 in (5.1 mm) |
+| X2 pivot 2.75 pad_bed4 | 6,080 lb (27.0 kN) | 9.7 ksi (67 MPa) | 30.1 ksi (208 MPa) | 31.4 ksi (216 MPa) | 29.8 ksi (206 MPa) | not reached | 0.2 in (5.1 mm) |
 
 A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel is kept elastic, so stresses over 36 ksi (248 MPa) only show how fast the stress climbs.
 
