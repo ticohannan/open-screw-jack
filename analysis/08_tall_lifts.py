@@ -386,7 +386,7 @@ if fe:
 A("## 6. What is assumed or not done\n")
 A("- Initial bow (length/500 and length/240) and end eccentricity (depth/6) are assumptions, not measurements. Sight down the actual post.\n"
   "- The bending values for 4x6 (1,000 psi) and 6x6 (850 psi) are confirmed [SPIB-DV]. The creep factor is 2.0 for wet lumber and 1.5 for seasoned lumber [NDS-CREEP]; the plot uses 2.0. The 2 % brace allowance is a rule of thumb [BRACE-2PCT]. "
-  "The eccentric-load interaction is that of NDS 15.4; the section is confirmed to exist, its equation was not re-read (`*`).\n"
+  "The eccentric-load interaction is that of NDS 15.4 [NDS-15.4]; its terms were read against the posted 2018 edition.\n"
   "- Knots, splits and grade below No.2 are not covered. Spliced posts are not covered.\n"
   "- CAD for three representative assemblies is in `cad/step/T-*.step`.\n")
 (DOC / "tall_lifts.md").write_text(dual("\n".join(S))); print("wrote docs/tall_lifts.md")

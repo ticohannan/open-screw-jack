@@ -110,7 +110,7 @@ C = [
              "flexibility). Tall pipe posts by the steel column check and timber posts by the NDS column formula with an initial bow, an end eccentricity of "
              "depth/6 and creep; a nonlinear beam model gives the sideways bow. The NDS formula is compared with a shore maker's published table.",
          assumes="Bow of length/500 and length/240; both ends held sideways for every tall rating; creep factor 2.0 wet, 1.5 seasoned.",
-         missing="Knots, splits, spliced posts. Measured bow. The NDS 15.4 interaction equation is used from memory and marked on its page.",
+         missing="Knots, splits, spliced posts. Measured bow.",
          tables=dict(solid=[("fea_whole_jack_buckling", "variant"), ("fea_ts_buckling", "variant")], model=[("cost_tall", "design")], hand=[("limit_states_all", "variant"), ("cost_tall", "design")])),
     dict(id="pin", title="Pin through telescoping pipes (TS)",
          page="solid_cases.md",
@@ -155,7 +155,7 @@ NOT_DONE = [
     ("Repeated use", "No fatigue, thread wear or corrosion allowance. The jacks are treated as temporary tools used a few times."),
     ("Long holds", "Creep of wood is in the tall-post check only. A short jack left in place for months is not assessed; the IRC minimum for a permanent steel column is 3 in pipe."),
     ("The house itself", "The beam's own bending and shear at the lift point, the old piers, and the framing above are outside the scope."),
-    ("Ground", "Soil bearing is a presumptive 1,500 psf, recalled from the IRC and marked on its page; no soil was measured."),
+    ("Ground", "Soil bearing is the presumptive 1,500 psf of the IRC table for clay; no soil was measured."),
     ("Direction", "Lean, slope and racking are analysed in each jack's weak direction only; twist and combined directions are not."),
     ("Dynamics", "No impact, dropped load, wind on a lifted frame or seismic case."),
 ]

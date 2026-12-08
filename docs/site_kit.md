@@ -19,7 +19,7 @@ Treated lumber is sold wet. Bearing across the grain is therefore taken at 379 p
 
 ## Loads used here
 
-The worked example is one pier of the McIlhenny house (`docs/mcilhenny.md`): 3,040 lb (13.5 kN) on the jack, and twice that, 6,080 lb (27.0 kN), as the braced demand (`docs/low_clearance.md`). Soil: 1,500 psf (72 kPa) presumptive bearing for clay [IRC-SOIL]*, a value for permanent footings. For another load, scale the soil pressures in proportion.
+The worked example is one pier of the McIlhenny house (`docs/mcilhenny.md`): 3,040 lb (13.5 kN) on the jack, and twice that, 6,080 lb (27.0 kN), as the braced demand (`docs/low_clearance.md`). Soil: 1,500 psf (72 kPa) presumptive bearing for clay [IRC-SOIL], a value for permanent footings. For another load, scale the soil pressures in proportion.
 
 ## Pads under X1 and X2
 
@@ -75,4 +75,4 @@ A braced value applies when the top of the jack cannot move sideways: the head p
 
 ## Sources
 
-[HD-PT] lumber sizes and treatment; [SP-DV] Southern Pine design values and wet-service factor; [IRC-SOIL]* presumptive soil bearing (recalled, IRC Table R401.4.1); [CRIB] crib capacity per crossing, overhang and height rule. Full entries in `docs/bibliography.md`.
+[HD-PT] lumber sizes and treatment; [SP-DV] Southern Pine design values and wet-service factor; [IRC-SOIL] presumptive soil bearing (IRC Table R401.4.1); [CRIB] crib capacity per crossing, overhang and height rule. Full entries in `docs/bibliography.md`.

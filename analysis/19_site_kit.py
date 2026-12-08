@@ -101,7 +101,7 @@ L = ["# Pads, packers and cribs", "",
      f"({psi(kit.WOOD[kit.GRADE]['Fc_perp'])}) times the wet-service factor {kit.CM_WET['Fc_perp']:g} [SP-DV].", "",
      "## Loads used here", "",
      f"The worked example is one pier of the McIlhenny house (`docs/mcilhenny.md`): {lbf(kit.DEMAND_WORK)} on the jack, and twice that, {lbf(kit.DEMAND_BRACED)}, "
-     f"as the braced demand (`docs/low_clearance.md`). Soil: {psf(SOIL)} presumptive bearing for clay [IRC-SOIL]*, a value for permanent footings. "
+     f"as the braced demand (`docs/low_clearance.md`). Soil: {psf(SOIL)} presumptive bearing for clay [IRC-SOIL], a value for permanent footings. "
      "For another load, scale the soil pressures in proportion.", "",
      "## Pads under X1 and X2", "",
      "| piece | cut | notes |", "|---|---|---|",
@@ -146,7 +146,7 @@ L = ["# Pads, packers and cribs", "",
      "(`docs/design_sheets/`), and the floor above is still tied to the rest of the house. A jack that is only standing under a beam uses the free-standing value. "
      "Lag screws hold the jack to the house; they do not hold the house (`docs/mcilhenny.md`).", "",
      "## Sources", "",
-     "[HD-PT] lumber sizes and treatment; [SP-DV] Southern Pine design values and wet-service factor; [IRC-SOIL]* presumptive soil bearing (recalled, IRC Table R401.4.1); "
+     "[HD-PT] lumber sizes and treatment; [SP-DV] Southern Pine design values and wet-service factor; [IRC-SOIL] presumptive soil bearing (IRC Table R401.4.1); "
      "[CRIB] crib capacity per crossing, overhang and height rule. Full entries in `docs/bibliography.md`.", ""]
 (DOC / "site_kit.md").write_text("\n".join(L))
 print("wrote docs/site_kit.md")

@@ -178,7 +178,7 @@ Worked out on [`head_options.md`](head_options.md).
 
 **Assumes.** Bow of length/500 and length/240; both ends held sideways for every tall rating; creep factor 2.0 wet, 1.5 seasoned.
 
-**Not covered.** Knots, splits, spliced posts. Measured bow. The NDS 15.4 interaction equation is used from memory and marked on its page.
+**Not covered.** Knots, splits, spliced posts. Measured bow.
 
 **Run for.** X1, X2, C1A, C1, S1, J1, J1-C, TC, TS. Solid model of the build itself: C1A, C1, S1, J1, TS.
 
@@ -492,7 +492,7 @@ Each row is a point where an analysis result changed a design, a rating or a mod
 | **Repeated use** | No fatigue, thread wear or corrosion allowance. The jacks are treated as temporary tools used a few times. |
 | **Long holds** | Creep of wood is in the tall-post check only. A short jack left in place for months is not assessed; the IRC minimum for a permanent steel column is 3 in (76.2 mm) pipe. |
 | **The house itself** | The beam's own bending and shear at the lift point, the old piers, and the framing above are outside the scope. |
-| **Ground** | Soil bearing is a presumptive 1,500 psf (71.8 kPa), recalled from the IRC and marked on its page; no soil was measured. |
+| **Ground** | Soil bearing is the presumptive 1,500 psf (71.8 kPa) of the IRC table for clay; no soil was measured. |
 | **Direction** | Lean, slope and racking are analysed in each jack's weak direction only; twist and combined directions are not. |
 | **Dynamics** | No impact, dropped load, wind on a lifted frame or seismic case. |
 

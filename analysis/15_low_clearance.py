@@ -317,7 +317,7 @@ Demands: {R_B:,.0f} lb braced, {R_F:,.0f} lb free-standing at 2 degrees, {R_T:,.
 {md(pads)}
 
 A 2x pad spreads load only about {ov:.0f} in past the base plate before it bends or shears (`osj/house.py`), so a longer pad does not help.
-Every case is over the 1,500 psf presumptive value [IRC-SOIL]*. That value is for permanent footings; under a jack the pad will bed in, and part of the first stroke goes into the ground.
+Every case is over the 1,500 psf presumptive value [IRC-SOIL]. That value is for permanent footings; under a jack the pad will bed in, and part of the first stroke goes into the ground.
 A second 2x12 crosswise under the first (hole through both) brings X1 to about {LIFT / (11.25 * min(24, 11.25 + 2 * ov)) * 144:,.0f} psf.
 
 ## 3. Turning effort and lubricant
