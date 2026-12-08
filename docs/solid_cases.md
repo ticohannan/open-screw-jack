@@ -133,6 +133,10 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1A pivot 0 | 6,080 lb (27.0 kN) | 26.0 ksi (179 MPa) | 33.4 ksi (230 MPa) | 50.7 ksi (350 MPa) | 81.6 ksi (563 MPa) | 0.29 deg | 0.2 in (5.1 mm) |
 | C1A pivot 2.75 | 3,040 lb (13.5 kN) | 13.0 ksi (90 MPa) | 30.2 ksi (208 MPa) | 44.7 ksi (308 MPa) | 63.8 ksi (440 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
 | C1A pivot 2.75 | 6,080 lb (27.0 kN) | 26.0 ksi (179 MPa) | 40.0 ksi (276 MPa) | 60.2 ksi (415 MPa) | 88.6 ksi (611 MPa) | 0.21 deg | 0.2 in (5.1 mm) |
+| C1A pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 22.7 ksi (156 MPa) | 41.6 ksi (287 MPa) | 62.9 ksi (434 MPa) | 90.7 ksi (625 MPa) | 0.20 deg | 0.2 in (5.1 mm) |
+| C1A pivot 2.75 bed4 | 6,080 lb (27.0 kN) | 20.2 ksi (139 MPa) | 42.6 ksi (294 MPa) | 64.0 ksi (441 MPa) | 91.5 ksi (631 MPa) | 0.19 deg | 0.2 in (5.1 mm) |
+| C1A pivot 2.75 pad | 3,040 lb (13.5 kN) | 12.8 ksi (89 MPa) | 31.0 ksi (214 MPa) | 49.0 ksi (338 MPa) | 74.8 ksi (516 MPa) | 0.32 deg | 0.2 in (5.1 mm) |
+| C1A pivot 2.75 pad | 6,080 lb (27.0 kN) | 25.6 ksi (177 MPa) | 43.5 ksi (300 MPa) | 61.9 ksi (427 MPa) | 97.6 ksi (673 MPa) | 0.15 deg | 0.2 in (5.1 mm) |
 | C1A pivot 5.5 | 3,040 lb (13.5 kN) | 13.0 ksi (90 MPa) | 33.3 ksi (229 MPa) | 44.7 ksi (308 MPa) | 63.9 ksi (440 MPa) | 0.29 deg | 0.2 in (5.1 mm) |
 | C1A pivot 5.5 | 6,080 lb (27.0 kN) | 26.0 ksi (179 MPa) | 44.9 ksi (310 MPa) | 66.0 ksi (455 MPa) | 88.1 ksi (607 MPa) | 0.17 deg | 0.2 in (5.1 mm) |
 | C1AR pin 0.16 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 14.4 ksi (99 MPa) | 18.4 ksi (127 MPa) | 21.2 ksi (146 MPa) | not reached | 0.2 in (5.1 mm) |
@@ -214,12 +218,17 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | X1 pivot 2.75 | 3,040 lb (13.5 kN) | 6.5 ksi (45 MPa) | 26.8 ksi (185 MPa) | 28.2 ksi (195 MPa) | 36.5 ksi (251 MPa) | 0.98 deg | 0.15 in (3.8 mm) |
 | X1 pivot 2.75 | 6,080 lb (27.0 kN) | 12.8 ksi (88 MPa) | 42.0 ksi (290 MPa) | 52.0 ksi (359 MPa) | 53.6 ksi (369 MPa) | 0.19 deg | 0.125 in (3.2 mm) |
 | X1 pivot 2.75 btn75 | 6,080 lb (27.0 kN) | 12.4 ksi (85 MPa) | 28.6 ksi (197 MPa) | 41.5 ksi (286 MPa) | 63.2 ksi (436 MPa) | 0.39 deg | 0.2 in (5.1 mm) |
+| X1 pivot 2.75 head 0.1 pad_btn75_w10 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 25.0 ksi (172 MPa) | 33.8 ksi (233 MPa) | 48.6 ksi (335 MPa) | 0.56 deg | 0.2 in (5.1 mm) |
 | X1 pivot 2.75 pad | 3,040 lb (13.5 kN) | 7.5 ksi (52 MPa) | 25.5 ksi (176 MPa) | 27.4 ksi (189 MPa) | 31.8 ksi (219 MPa) | 1.22 deg | 0.2 in (5.1 mm) |
 | X1 pivot 2.75 pad | 6,080 lb (27.0 kN) | 14.1 ksi (97 MPa) | 42.4 ksi (292 MPa) | 55.6 ksi (383 MPa) | 59.1 ksi (407 MPa) | 0.19 deg | 0.15 in (3.8 mm) |
 | X1 pivot 2.75 pad2 | 6,080 lb (27.0 kN) | 15.0 ksi (103 MPa) | 39.8 ksi (274 MPa) | 52.9 ksi (365 MPa) | 56.3 ksi (388 MPa) | 0.21 deg | 0.2 in (5.1 mm) |
 | X1 pivot 2.75 pad_btn50 | 6,080 lb (27.0 kN) | 15.6 ksi (107 MPa) | 21.1 ksi (146 MPa) | 30.2 ksi (208 MPa) | 47.4 ksi (327 MPa) | 0.66 deg | 0.2 in (5.1 mm) |
 | X1 pivot 2.75 pad_btn75 | 3,040 lb (13.5 kN) | 7.6 ksi (53 MPa) | 16.8 ksi (116 MPa) | 24.6 ksi (170 MPa) | 38.3 ksi (264 MPa) | 0.91 deg | 0.2 in (5.1 mm) |
 | X1 pivot 2.75 pad_btn75 | 6,080 lb (27.0 kN) | 15.4 ksi (106 MPa) | 23.1 ksi (159 MPa) | 32.0 ksi (221 MPa) | 48.7 ksi (336 MPa) | 0.62 deg | 0.15 in (3.8 mm) |
+| X1 pivot 2.75 pad_btn75_g | 3,040 lb (13.5 kN) | 7.6 ksi (53 MPa) | 11.8 ksi (82 MPa) | 12.1 ksi (83 MPa) | 12.3 ksi (85 MPa) | not reached | 0.2 in (5.1 mm) |
+| X1 pivot 2.75 pad_btn75_g | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 24.5 ksi (169 MPa) | 26.3 ksi (181 MPa) | 28.1 ksi (194 MPa) | not reached | 0.2 in (5.1 mm) |
+| X1 pivot 2.75 pad_g | 3,040 lb (13.5 kN) | 7.5 ksi (52 MPa) | 19.8 ksi (137 MPa) | 28.1 ksi (194 MPa) | 32.5 ksi (224 MPa) | not reached | 0.2 in (5.1 mm) |
+| X1 pivot 2.75 pad_g | 6,080 lb (27.0 kN) | 15.0 ksi (103 MPa) | 30.0 ksi (207 MPa) | 39.7 ksi (274 MPa) | 54.6 ksi (376 MPa) | 0.41 deg | 0.2 in (5.1 mm) |
 | X1 pivot 5.5 | 3,040 lb (13.5 kN) | 6.5 ksi (45 MPa) | 28.2 ksi (194 MPa) | 38.1 ksi (262 MPa) | 41.7 ksi (287 MPa) | 0.44 deg | 0.15 in (3.8 mm) |
 | X1 pivot 5.5 pad | 6,080 lb (27.0 kN) | 15.0 ksi (103 MPa) | 43.6 ksi (301 MPa) | 50.6 ksi (349 MPa) | 68.5 ksi (472 MPa) | 0.17 deg | 0.2 in (5.1 mm) |
 | X2 pivot 2.75 | 3,040 lb (13.5 kN) | 3.5 ksi (24 MPa) | 15.9 ksi (109 MPa) | 15.5 ksi (107 MPa) | 15.2 ksi (105 MPa) | not reached | 0.15 in (3.8 mm) |
@@ -278,16 +287,22 @@ The slope check of the tall builds needs to know how stiffly the beam resists th
 
 | lumber | face along the beam | mesh | nodes | pressing in: solid / springs | turning: solid / springs |
 |---|---|---|---|---|---|
+| dry | 3.5 in (89 mm) | 0.25 in (6.3 mm) | 210,616 | 2.32 | 6.81 |
 | dry | 3.5 in (89 mm) | 0.35 in (8.9 mm) | 82,567 | 2.33 | 6.91 |
 | dry | 3.5 in (89 mm) | 0.5 in (12.7 mm) | 29,639 | 2.34 | 7.04 |
+| dry | 4 in (102 mm) | 0.25 in (6.3 mm) | 214,152 | 2.18 | 5.98 |
 | dry | 4 in (102 mm) | 0.35 in (8.9 mm) | 85,129 | 2.19 | 6.05 |
 | dry | 4 in (102 mm) | 0.5 in (12.7 mm) | 30,164 | 2.20 | 6.15 |
+| dry | 6 in (152 mm) | 0.25 in (6.3 mm) | 230,263 | 1.84 | 4.11 |
+| wet | 3.5 in (89 mm) | 0.25 in (6.3 mm) | 210,616 | 2.32 | 6.81 |
 | wet | 3.5 in (89 mm) | 0.35 in (8.9 mm) | 82,567 | 2.33 | 6.91 |
 | wet | 3.5 in (89 mm) | 0.5 in (12.7 mm) | 29,639 | 2.34 | 7.04 |
+| wet | 4 in (102 mm) | 0.25 in (6.3 mm) | 214,152 | 2.18 | 5.98 |
 | wet | 4 in (102 mm) | 0.35 in (8.9 mm) | 85,129 | 2.19 | 6.05 |
 | wet | 4 in (102 mm) | 0.5 in (12.7 mm) | 30,164 | 2.20 | 6.15 |
+| wet | 6 in (152 mm) | 0.25 in (6.3 mm) | 230,263 | 1.84 | 4.11 |
 
-The solid beam is 6.1 to 7.0 times as stiff in turning as the springs: the load spreads along the grain, which separate springs cannot do. [`tall_lifts.md`](tall_lifts.md) section 3a multiplies its bed by the ratio at the finest mesh. The wood over the short jacks' heads in case f11 is a bed of separate columns too.
+The solid beam is 4.1 to 7.0 times as stiff in turning as the springs: the load spreads along the grain, which separate springs cannot do. [`tall_lifts.md`](tall_lifts.md) section 3a multiplies its bed by the ratio at the finest mesh. The wood over the short jacks' heads in case f11 is a bed of separate columns too.
 
 ## Two 4x4s lapped and clamped (case f18)
 
