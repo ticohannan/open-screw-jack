@@ -192,6 +192,10 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | J1 pivot 7.25 | 1,300 lb (5.8 kN) | 6.4 ksi (44 MPa) | 37.6 ksi (259 MPa) | 61.7 ksi (425 MPa) | 76.8 ksi (530 MPa) | 0.24 deg | 0.15 in (3.8 mm) |
 | J1-C pivot 3.625 | 1,300 lb (5.8 kN) | 3.5 ksi (24 MPa) | 23.7 ksi (163 MPa) | 35.3 ksi (243 MPa) | 47.2 ksi (325 MPa) | 0.52 deg | 0.15 in (3.8 mm) |
 | J1-C pivot 3.625 | 5,080 lb (22.6 kN) | 15.9 ksi (109 MPa) | 40.6 ksi (280 MPa) | 62.7 ksi (432 MPa) | 83.9 ksi (579 MPa) | 0.20 deg | 0.125 in (3.2 mm) |
+| J1-C pivot 3.625 bed2 | 1,300 lb (5.8 kN) | 4.0 ksi (27 MPa) | 26.9 ksi (186 MPa) | 37.5 ksi (258 MPa) | 50.6 ksi (349 MPa) | 0.46 deg | 0.2 in (5.1 mm) |
+| J1-C pivot 3.625 bed2 | 5,080 lb (22.6 kN) | 15.4 ksi (107 MPa) | 40.3 ksi (278 MPa) | 62.9 ksi (434 MPa) | 80.7 ksi (557 MPa) | 0.21 deg | 0.2 in (5.1 mm) |
+| J1-C pivot 3.625 bed4 | 1,300 lb (5.8 kN) | 3.9 ksi (27 MPa) | 29.0 ksi (200 MPa) | 38.8 ksi (267 MPa) | 52.6 ksi (362 MPa) | 0.43 deg | 0.2 in (5.1 mm) |
+| J1-C pivot 3.625 bed4 | 5,080 lb (22.6 kN) | 15.3 ksi (105 MPa) | 44.2 ksi (305 MPa) | 68.1 ksi (469 MPa) | 84.0 ksi (579 MPa) | 0.18 deg | 0.2 in (5.1 mm) |
 | J1-C pivot 3.625 loose | 1,300 lb (5.8 kN) | 2.8 ksi (19 MPa) | 13.3 ksi (92 MPa) | 14.1 ksi (97 MPa) | 14.4 ksi (99 MPa) | not reached | 0.2 in (5.1 mm) |
 | J1-C pivot 3.625 loose | 5,080 lb (22.6 kN) | 10.9 ksi (75 MPa) | 29.5 ksi (203 MPa) | 43.1 ksi (297 MPa) | 51.4 ksi (354 MPa) | 0.35 deg | 0.2 in (5.1 mm) |
 | J1-CL pivot 3.625 | 1,300 lb (5.8 kN) | 2.7 ksi (18 MPa) | 12.8 ksi (88 MPa) | 13.1 ksi (90 MPa) | 13.2 ksi (91 MPa) | not reached | 0.2 in (5.1 mm) |
@@ -241,6 +245,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | X1 pivot 2.75 pad | 3,040 lb (13.5 kN) | 7.5 ksi (52 MPa) | 25.5 ksi (176 MPa) | 27.4 ksi (189 MPa) | 31.8 ksi (219 MPa) | 1.22 deg | 0.2 in (5.1 mm) |
 | X1 pivot 2.75 pad | 6,080 lb (27.0 kN) | 14.1 ksi (97 MPa) | 42.4 ksi (292 MPa) | 55.6 ksi (383 MPa) | 59.1 ksi (407 MPa) | 0.19 deg | 0.15 in (3.8 mm) |
 | X1 pivot 2.75 pad2 | 6,080 lb (27.0 kN) | 15.0 ksi (103 MPa) | 39.8 ksi (274 MPa) | 52.9 ksi (365 MPa) | 56.3 ksi (388 MPa) | 0.21 deg | 0.2 in (5.1 mm) |
+| X1 pivot 2.75 pad_bed4 | 6,080 lb (27.0 kN) | 15.0 ksi (103 MPa) | 42.4 ksi (292 MPa) | 51.6 ksi (356 MPa) | 53.1 ksi (366 MPa) | 0.18 deg | 0.2 in (5.1 mm) |
 | X1 pivot 2.75 pad_btn50 | 6,080 lb (27.0 kN) | 15.6 ksi (107 MPa) | 21.1 ksi (146 MPa) | 30.2 ksi (208 MPa) | 47.4 ksi (327 MPa) | 0.66 deg | 0.2 in (5.1 mm) |
 | X1 pivot 2.75 pad_btn75 | 3,040 lb (13.5 kN) | 7.6 ksi (53 MPa) | 16.8 ksi (116 MPa) | 24.6 ksi (170 MPa) | 38.3 ksi (264 MPa) | 0.91 deg | 0.2 in (5.1 mm) |
 | X1 pivot 2.75 pad_btn75 | 6,080 lb (27.0 kN) | 15.4 ksi (106 MPa) | 23.1 ksi (159 MPa) | 32.0 ksi (221 MPa) | 48.7 ksi (336 MPa) | 0.62 deg | 0.15 in (3.8 mm) |
