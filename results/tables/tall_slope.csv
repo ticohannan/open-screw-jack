@@ -1,3 +1,3 @@
 build,"height, ft","head face, in","allowable on this page (eccentricity depth/6), lb","level beam, lb","0.25 deg, lb","0.5 deg, lb","1 deg, lb","2 deg, lb","slope the page's allowable covers, deg",bed stiffness: solid / springs,"at 0.5 deg with the plain spring bed, lb"
-TC,8.0,3.5,2750,3550,2700,2250,2050,2000,0.23,6.91,2800
-TS,8.0,4.0,7100,9200,7950,6750,4900,4350,0.42,6.05,7700
+TC,8.0,3.5,2750,3550,2700,2250,2050,2000,0.23,6.81,2800
+TS,8.0,4.0,7100,9200,7950,6750,4900,4350,0.42,5.98,7700

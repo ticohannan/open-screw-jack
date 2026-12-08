@@ -155,8 +155,8 @@ The head of a tall build is square to its post, so under a sloping beam the load
 
 | build | height, ft (m) | head face, in (mm) | allowable on this page (eccentricity depth/6), lb (kN) | level beam, lb (kN) | 0.25 deg, lb (kN) | 0.5 deg, lb (kN) | 1 deg, lb (kN) | 2 deg, lb (kN) | slope the page's allowable covers, deg | bed stiffness: solid / springs | at 0.5 deg with the plain spring bed, lb (kN) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TC | 8 (2.44) | 3.5 (88.9) | 2,750 (12.2) | 3,550 (15.8) | 2,700 (12.0) | 2,250 (10.0) | 2,050 (9.12) | 2,000 (8.90) | 0.23 | 6.91 | 2,800 (12.5) |
-| TS | 8 (2.44) | 4 (102) | 7,100 (31.6) | 9,200 (40.9) | 7,950 (35.4) | 6,750 (30.0) | 4,900 (21.8) | 4,350 (19.3) | 0.42 | 6.05 | 7,700 (34.3) |
+| TC | 8 (2.44) | 3.5 (88.9) | 2,750 (12.2) | 3,550 (15.8) | 2,700 (12.0) | 2,250 (10.0) | 2,050 (9.12) | 2,000 (8.90) | 0.23 | 6.81 | 2,800 (12.5) |
+| TS | 8 (2.44) | 4 (102) | 7,100 (31.6) | 9,200 (40.9) | 7,950 (35.4) | 6,750 (30.0) | 4,900 (21.8) | 4,350 (19.3) | 0.42 | 5.98 | 7,700 (34.3) |
 
 - The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about 0.2 deg (0.05 in (1.3 mm) per ft); measure the beam's underside with a digital level over 2 ft (0.610 m) before setting a tall build.
 - Steeper than that, use the table's figure for the slope measured.
@@ -183,7 +183,7 @@ The head of a tall build is square to its post, so under a sloping beam the load
 
 The elastic beam-column formula used for the bow matches OpenSeesPy. The fibre-model peak loads sit above the AISC nominal strength, as expected: the AISC curve also allows for residual stress, which the model leaves out.
 
-Solid model (CalculiX, 69,365 nodes): 3 in (76.2 mm) pipe jack, 6 ft (1.83 m), fixed base, free head: elastic buckling, lb 39,411 against 39,640 from the beam eigen-solver (ratio 0.994).
+Solid model (CalculiX, 69,195 nodes): 3 in (76.2 mm) pipe jack, 6 ft (1.83 m), fixed base, free head: elastic buckling, lb 39,411 against 39,640 from the beam eigen-solver (ratio 0.994).
 
 ## 6. What is assumed or not done
 
