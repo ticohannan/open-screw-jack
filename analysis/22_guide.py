@@ -143,8 +143,7 @@ maker = shores[shores.build.str.contains("12 in apart")].set_index("height_ft");
 
 oth = rd(TAB / "head_slope_low_gap_joist.csv") if (TAB / "head_slope_low_gap_joist.csv").exists() else pd.DataFrame()
 other_rows = "\n".join(f"| {'loose head' if r.head_type.startswith('loose') else 'channel head'}, {P(r.jack)} | "
-                       f"{f'{r.first_yield_deg:.2f} deg' if r.first_yield_deg == r.first_yield_deg else f'no yield up to {r.slope_run_deg:g} deg'}"
-                       f"{' (within 3 % of yield from 0.5 deg on: see the page)' if r.first_yield_deg == r.first_yield_deg and r.first_yield_deg > 0.5 and r.psi_0p5deg >= 0.97 * 36000 else ''} | {lb(r.load_lb)} |" for r in oth.itertuples())
+                       f"{f'{r.rated_first_yield_deg:.2f} deg' if r.rated_first_yield_deg == r.rated_first_yield_deg else f'no yield up to {r.slope_run_deg:g} deg'} | {lb(r.load_lb)} |" for r in oth.itertuples())
 
 
 def build_row(r):

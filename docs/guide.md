@@ -78,7 +78,7 @@ An old beam is rarely level. A head plate welded to the screw has to follow the 
 | welded, C1 / C1A / S1 | 0.30 to 0.43 deg | 3,040 lb (13.5 kN) |
 | rocker, bar left dry | no yield up to 1.5 deg, the end of the runs | both loads |
 | loose head, [X1](portfolio/X1.md) | 1.44 deg | 3,040 lb (13.5 kN) |
-| loose head, [X1](portfolio/X1.md) | 1.15 deg (within 3 % of yield from 0.5 deg on: see the page) | 6,080 lb (27.0 kN) |
+| loose head, [X1](portfolio/X1.md) | 0.24 deg | 6,080 lb (27.0 kN) |
 | loose head, [X2](portfolio/X2.md) | no yield up to 1.5 deg | 3,040 lb (13.5 kN) |
 | loose head, [X2](portfolio/X2.md) | no yield up to 1.5 deg | 6,080 lb (27.0 kN) |
 | channel head, [J1](portfolio/J1.md) | 0.33 deg | 1,300 lb (5.78 kN) |

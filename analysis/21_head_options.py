@@ -214,51 +214,90 @@ L += ["", "Screw stress by beam theory: axial stress and bending fitted across t
       f"The beam's edge over the head reaches the wood's crushing pressure (column 5) at {wr.min():.1f} to {wr.max():.1f} times the slope at which the screw yields, "
       "so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.", "",
       "## The low-gap and joist jacks under sloping wood", "",
-      "The same model with their own parts. X1 and X2: the nut through the base plate, the base plate's underside held, a wrench nut on the screw and the head plate loose on it "
+      "The same model with their own parts. X1 and X2: the nut through the base plate, the base plate held at its underside or set on its wood pad, a wrench nut on the screw and the head plate loose on it "
       "(steel on steel, friction 0.3). J1 and J1-C: the channel head with its lugs, welded to the screw, under one 2x8 on edge. "
       "The wood turns about its mid-depth; the bracket is the underside and the top.", "",
       "| jack | head | under | load | screw when level | slope at first yield of the screw | bracket: underside / top | largest screw stress in the run | wood edge crushes at | mesh |",
       "|---|---|---|---|---|---|---|---|---|---|"]
-oth = []
-for key in ("X1", "X2", "J1", "J1-C"):
-    j = dz.BY_KEY[key]; st_ = dz.design_site(j); pv = st_.beam["t"] / 2 if "t" in st_.beam else PV
-    g = sl[sl.variant.str.split().str[0] == key]
-    mid = g[g.variant.str.endswith(f"pivot {pv:g}")]
-    for r in finest(mid, ["load_lb"]).sort_values("load_lb").itertuples():
-        br = [g[(g.load_lb == r.load_lb) & g.variant.str.endswith(f"pivot {q:g}")] for q in (0.0, 2 * pv)]
-        brv = [b_.slope_at_36ksi_nominal_deg.iloc[0] if len(b_) else None for b_ in br]
-        brr = [b_.slope_run_deg.iloc[0] if len(b_) else None for b_ in br]
-        oth.append(dict(jack=key, head_type="loose plate on a wrench nut" if j.recess else "channel, welded", under="4x beam" if j.recess else "one 2x8 on edge", pivot_in=pv,
-                        load_lb=r.load_lb, level_psi=r.screw_nominal_psi_level, first_yield_deg=r.slope_at_36ksi_nominal_deg, slope_run_deg=r.slope_run_deg,
-                        low_deg=brv[0], high_deg=brv[1], low_run_deg=brr[0], high_run_deg=brr[1], max_psi=r.screw_nominal_psi_max, max_at_deg=r.slope_at_nominal_max_deg,
-                        drop_after_max_pct=r.screw_nominal_drop_after_max_pct, psi_0p5deg=r.screw_nominal_psi_0p5deg, wood_crush_deg=r.wood_crush_slope_deg, mesh_h_in=r.mesh_h_in, finished=r.finished))
-oth = pd.DataFrame(oth); oth.to_csv(TAB / "head_slope_low_gap_joist.csv", index=False)
 ks = lambda v: f"{v / 1000:.1f} ksi ({v * 0.00689476:.0f} MPa)" if v is not None and pd.notna(v) else "-"
 nr = lambda v, run: (f"{v:.2f} deg" if pd.notna(v) else (f"none to {run:g} deg" if run is not None and pd.notna(run) else "-"))
+VARIANTS = {"pad2": "base on two 2x", "pad_btn75": "3/4 in button on the wrench nut, base on its pad", "pad_btn50": "1/2 in button on the wrench nut, base on its pad",
+            "btn75": "3/4 in button on the wrench nut, base held", "loose": "channel head loose on a 1/2 in high nut welded to the screw's top"}
+
+
+def srow(key, pv, load, label=""):
+    """The finest-mesh slope row of one jack, pivot, load and run label, or None."""
+    g = sl[(sl.variant == f"{key} pivot {pv:g}" + (f" {label}" if label else "")) & (sl.load_lb == load)]
+    return None if not len(g) else g.sort_values("mesh_h_in").iloc[0]
+
+
+fy = lambda r: None if r is None else r.slope_at_36ksi_nominal_deg
+oth, var = [], []
+for key in ("X1", "X2", "J1", "J1-C"):
+    j = dz.BY_KEY[key]; st_ = dz.design_site(j); pv = st_.beam["t"] / 2 if "t" in st_.beam else PV
+    loads = sorted(sl[sl.variant == f"{key} pivot {pv:g}"].load_lb.unique())
+    for load in loads:
+        r = srow(key, pv, load); rp = srow(key, pv, load, "pad")
+        cand = [(x.slope_at_36ksi_nominal_deg if pd.notna(x.slope_at_36ksi_nominal_deg) else float("inf"), nm, x) for x, nm in ((r, "held"), (rp, "pad")) if x is not None]
+        rated, rbase, rr = min(cand, key=lambda c: c[0])
+        lab = "pad" if rbase == "pad" else ""
+        br = [srow(key, q, load, lab) for q in (0.0, 2 * pv)]
+        oth.append(dict(jack=key, head_type="loose plate on a wrench nut" if j.recess else "channel, welded", under="4x beam" if j.recess else "one 2x8 on edge", pivot_in=pv,
+                        load_lb=load, level_psi=r.screw_nominal_psi_level, held_first_yield_deg=fy(r), held_run_deg=r.slope_run_deg,
+                        pad_first_yield_deg=fy(rp), pad_run_deg=None if rp is None else rp.slope_run_deg,
+                        rated_first_yield_deg=None if rated == float("inf") else rated, rated_base=rbase, slope_run_deg=rr.slope_run_deg,
+                        low_deg=fy(br[0]), high_deg=fy(br[1]), low_run_deg=None if br[0] is None else br[0].slope_run_deg, high_run_deg=None if br[1] is None else br[1].slope_run_deg,
+                        max_psi=rr.screw_nominal_psi_max, max_at_deg=rr.slope_at_nominal_max_deg, wood_crush_deg=rr.wood_crush_slope_deg, mesh_h_in=rr.mesh_h_in, finished=rr.finished))
+        for lb_, desc in VARIANTS.items():
+            v = srow(key, pv, load, lb_)
+            if v is not None:
+                var.append(dict(jack=key, variant=desc, label=lb_, load_lb=load, first_yield_deg=fy(v), slope_run_deg=v.slope_run_deg, as_built_deg=oth[-1]["rated_first_yield_deg"],
+                                as_built_run_deg=rr.slope_run_deg, max_psi=v.screw_nominal_psi_max, max_at_deg=v.slope_at_nominal_max_deg, wood_crush_deg=v.wood_crush_slope_deg, mesh_h_in=v.mesh_h_in))
+oth = pd.DataFrame(oth); oth.to_csv(TAB / "head_slope_low_gap_joist.csv", index=False)
+var = pd.DataFrame(var); var.to_csv(TAB / "head_slope_variants.csv", index=False)
+L[-2] = "| jack | head | under | load | screw when level | first yield: base held | first yield: base on its pad | rated at | bracket for the rated case: underside / top | largest screw stress, rated case | wood edge crushes at | mesh |"
+L[-1] = "|---|---|---|---|---|---|---|---|---|---|---|---|"
 for r in oth.itertuples():
-    L.append(f"| {r.jack} | {r.head_type} | {r.under} | {lbf(r.load_lb)} | {ks(r.level_psi)} | {nr(r.first_yield_deg, r.slope_run_deg)} | {nr(r.low_deg, r.low_run_deg)} / {nr(r.high_deg, r.high_run_deg)} | "
+    L.append(f"| {r.jack} | {r.head_type} | {r.under} | {lbf(r.load_lb)} | {ks(r.level_psi)} | {nr(r.held_first_yield_deg, r.held_run_deg)} | "
+             f"{nr(r.pad_first_yield_deg, r.pad_run_deg) if pd.notna(r.pad_run_deg) else ('not run' if r.head_type.startswith('loose') else 'n/a')} | "
+             f"**{nr(r.rated_first_yield_deg, r.slope_run_deg)}** | {nr(r.low_deg, r.low_run_deg)} / {nr(r.high_deg, r.high_run_deg)} | "
              f"{ks(r.max_psi)} at {r.max_at_deg:g} deg | {dg(r.wood_crush_deg) if pd.notna(r.wood_crush_deg) else 'not reached'} | {dec(r.mesh_h_in)} |")
 if len(oth):
     xj = oth[oth.head_type.str.startswith("loose")]; cj = oth[~oth.head_type.str.startswith("loose")]
-    L += ["", "First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. Reading the table:", "",
-          "- **Loose head (X1, X2).** The plate rocks on the wrench nut, so the screw's stress rises, then falls or levels off as the bearing moves, and climbs again late in the run. "
-          + ("X2 does not reach yield at either load. " if xj[xj.jack == "X2"].first_yield_deg.isna().all() else "")
-          + f"X1 does not cross it before {xj[xj.jack == 'X1'].first_yield_deg.min():.2f} deg, but at {lbf(xj[xj.jack == 'X1'].load_lb.max())} it stands at "
-          f"{xj[xj.jack == 'X1'].sort_values('load_lb').psi_0p5deg.iloc[-1] / 36000:.0%} of yield at 0.5 deg already: "
-          "on a sloping beam use X1 for the holding load only, and X2 or a tapered packer where one pier may take a doubled load.",
-          f"- **Channel head (J1, J1-C).** Welded to the screw like the pier jacks' plate, and it behaves the same: the screw yields at {cj.first_yield_deg.min():.2f} to {cj.first_yield_deg.max():.2f} deg, "
+    x1 = xj[xj.jack == "X1"].sort_values("load_lb"); x2 = xj[xj.jack == "X2"]
+    L += ["", "First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. The rated slope is the lower of the two bases. Reading the table:", "",
+          "- **Loose head (X1, X2).** The plate rocks on the wrench nut, so the screw's stress rises, then falls or levels off as the bearing moves, and may climb again late in the run. "
+          "For the low-gap base two cases were run: the base plate held, and the base plate on its wood pad with contact that can open. Neither is always the harder one, so both are shown. "
+          + ("X2 does not reach yield on either base at either load. " if x2.rated_first_yield_deg.isna().all() else "")
+          + (f"X1 at {lbf(x1.load_lb.iloc[0])} " + ("does not reach yield" if pd.isna(x1.rated_first_yield_deg.iloc[0]) else f"is good to {x1.rated_first_yield_deg.iloc[0]:.2f} deg")
+             + f"; at {lbf(x1.load_lb.iloc[-1])} its screw yields at {x1.rated_first_yield_deg.iloc[-1]:.2f} deg on the {x1.rated_base.iloc[-1]}. "
+             "On a sloping beam X1 is for the holding load only; where one pier may take a doubled load use X2, or a tapered packer that makes the bearing level." if len(x1) else ""),
+          f"- **Channel head (J1, J1-C).** Welded to the screw like the pier jacks' plate, and it behaves the same: the screw yields at {cj.rated_first_yield_deg.min():.2f} to {cj.rated_first_yield_deg.max():.2f} deg, "
           "the thinner screw (J1) first. A joist that sags slopes at its ends; set a joist jack near mid-span, where the joist is level, or pack the head.",
           "- The steel is elastic in this model, so a stress above yield in the column of largest stresses is only a measure of how far past the limit the slope goes. "
-          "Where the wood's edge crushes at a smaller slope than the screw yields, the wood is dented first.",
-          "- The base of X1 and X2 is held in the rows above. Rows marked pad, where there are any, have the base plate on its wood pad with contact that can open; "
-          "which of the two is harder on the screw is read from the table, not assumed.", ""]
-    padr = sl[sl.variant.str.endswith(" pad")]
-    if len(padr):
-        L += ["| jack, base on its pad | load | screw when level | slope at first yield of the screw | largest screw stress in the run | ran to | mesh |", "|---|---|---|---|---|---|---|"]
-        for r in finest(padr, ["variant", "load_lb"]).sort_values(["variant", "load_lb"]).itertuples():
-            L.append(f"| {r.variant.split()[0]} | {lbf(r.load_lb)} | {ks(r.screw_nominal_psi_level)} | {nr(r.slope_at_36ksi_nominal_deg, r.slope_run_deg)} | "
-                     f"{ks(r.screw_nominal_psi_max)} at {r.slope_at_nominal_max_deg:g} deg | {r.slope_run_deg:g} deg | {dec(r.mesh_h_in)} |")
-        L.append("")
+          "Where the wood's edge crushes at a smaller slope than the screw yields, the wood is dented first.", ""]
+if len(var):
+    L += ["### Variants tried, not adopted", "",
+          "Changes to these four builds that were run to see what they do to the slope limit. None is in the drawings, cut lists or ratings.", "",
+          "| jack | variant | load | slope at first yield of the screw | as built | largest screw stress in the run | wood edge crushes at | mesh |", "|---|---|---|---|---|---|---|---|"]
+    for r in var.sort_values(["jack", "label", "load_lb"]).itertuples():
+        L.append(f"| {r.jack} | {r.variant} | {lbf(r.load_lb)} | {nr(r.first_yield_deg, r.slope_run_deg)} | {nr(r.as_built_deg, r.as_built_run_deg)} | {ks(r.max_psi)} at {r.max_at_deg:g} deg | "
+                 f"{dg(r.wood_crush_deg) if pd.notna(r.wood_crush_deg) else 'not reached'} | {dec(r.mesh_h_in)} |")
+    b75 = var[var.label == "pad_btn75"].sort_values("load_lb"); lo = var[var.label == "loose"]
+    L += ["", "Reading the table:", ""]
+    if len(b75) >= 2:
+        f_ = lambda r_: ("no yield" if pd.isna(r_.first_yield_deg) else f"{r_.first_yield_deg:.2f} deg"); g_ = lambda r_: ("no yield" if pd.isna(r_.as_built_deg) else f"{r_.as_built_deg:.2f} deg")
+        L.append(f"- **A button on X1's wrench nut** keeps the bearing near the centre. At {lbf(b75.load_lb.iloc[-1])} it moves first yield from {g_(b75.iloc[-1])} to {f_(b75.iloc[-1])}; "
+                 f"at {lbf(b75.load_lb.iloc[0])} it goes the other way, from {g_(b75.iloc[0])} to {f_(b75.iloc[0])}. Why the lighter load is worse off has not been worked out. "
+                 "It evens the two loads out; it does not remove the limit.")
+    if len(lo):
+        low_l = lo[lo.load_lb == lo.load_lb.min()]; hi_l = lo[lo.load_lb == lo.load_lb.max()]
+        L.append(f"- **A loose channel head on the joist jacks** " + ("removes the limit" if low_l.first_yield_deg.isna().all() else "raises the limit") + f" at {lbf(low_l.load_lb.iloc[0])}, about what one joist takes, "
+                 f"and changes little at the {lbf(hi_l.load_lb.iloc[0])} rating ({', '.join(f'{r.jack} {r.first_yield_deg:.2f} deg against {r.as_built_deg:.2f}' for r in hi_l.itertuples())}).")
+    p2 = var[var.label == "pad2"]
+    if len(p2):
+        L.append(f"- **Two 2x under X1's base** change nothing that matters ({p2.first_yield_deg.iloc[0]:.2f} deg against {p2.as_built_deg.iloc[0]:.2f}).")
+    L.append("")
 
 L += ["## Rocker head: what still reaches the screw", ""]
 ks = lambda v: f"{v / 1000:.1f} ksi ({v * 0.00689476:.0f} MPa)" if v is not None and pd.notna(v) else "-"

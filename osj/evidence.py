@@ -95,11 +95,11 @@ C = [
          question="A welded head must follow the beam's slope by bending the screw. At what slope does the screw first yield, and does a rocker head remove the problem?",
          how="Solid model of the whole jack under a 5-1/2 in beam that is rotated to 1.5 deg under load, with contact at the head, crushing wood and yielding steel. "
              "The beam turns about its mid-depth; turning about its underside and its top bracket the answer. Read: the screw's nominal bending stress, the slope at "
-             "first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. X1 and X2 have their own parts in the model (the nut through a held base plate, a wrench nut on the screw, "
-             "the head plate loose on it with contact); J1 and J1-C have the channel head with its lugs under one 2x on edge. For the tall builds the slope is "
+             "first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. X1 and X2 have their own parts in the model (the nut through the base plate, a wrench nut on the screw, "
+             "the head plate loose on it with contact) and are run twice, with the base plate held and on its wood pad, and rated at the lower; J1 and J1-C have the channel head with its lugs under one 2x on edge. For the tall builds the slope is "
              "turned into an end eccentricity through the stiffness of the wood under the head and put through the column check.",
          assumes="Beam depth 5-1/2 in (a 2x8 for the joist jacks); one slope direction, along the beam; rocker bar left dry.",
-         missing="The low-gap builds are rated with the base plate held; rows with the base on its pad are on the page where they exist. One friction value at the loose head. The joist builds are run under a 2x8 only. "
+         missing="One friction value at the loose head and at the pad. The variants tried (a button on the nut, a loose channel head) are single runs with no drawing or build steps. The joist builds are run under a 2x8 only. "
                  "One mesh for the low-gap and joist rows. S1 at the higher load was run to 0.5 deg only.",
          tables=dict(solid=[("fea_slope", "variant")], hand=[("tall_slope", "build")])),
     dict(id="buckling", title="Buckling of the whole jack and of tall posts",
@@ -135,7 +135,7 @@ TOOLS = [
               "read at the knee of the push curve: the taller cribs start to rock below the hand tipping figure. The knee does not move with springs ten times softer; "
               "pushed across the base pieces it is the same or a little lower, and the lower is used.",
          missing="The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The 12-layer long crib's push "
-                 "stops early in both directions and gives no reading, so it is rated with the short crib's ratio. Rough-sawn or mixed lumber. No test."),
+                 "stops early in both directions and at half the load, while every piece is still in place and the crib still stiff; the cause is not known and it is rated with the short crib's ratio. Rough-sawn or mixed lumber. No test."),
     dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh).",
@@ -171,6 +171,15 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-08", item="X1", kind="rating",
+         was="Slope limit read with the base plate held: first yield at 1.15 deg at the doubled pier load.",
+         now="Rated at the lower of two bases, held and on its wood pad: 0.24 deg at the doubled load, on the pad. Unchanged at the holding load and for X2.",
+         why="A held base was assumed to be the harder case for the screw. Run on the pad, with contact that can open, it was not.", page="head_options.md"),
+    dict(date="2026-12-08", item="X1, J1, J1-C", kind="design",
+         was="No alternative to the loose plate on a nut (X1) or the welded channel head (J1, J1-C) had been tried.",
+         now="A button on X1's nut and a loose channel head on the joist jacks were run and are listed as variants tried, not adopted.",
+         why="The button raises X1's limit at the doubled load and lowers it at the holding load; the loose channel head removes the limit at a joist's working load and barely moves it at the rating.",
+         page="head_options.md"),
     dict(date="2026-12-07", item="X1, X2, J1, J1-C", kind="rating",
          was="No slope limit: the slope case could not build these jacks.",
          now="Slope limits on the head-options page. The channel head yields its screw at a fraction of a degree, like the pier jacks' welded head; "
