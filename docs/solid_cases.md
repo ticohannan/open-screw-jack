@@ -174,12 +174,12 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1R pin 0.74 pivot 5.5 fine | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 18.0 ksi (124 MPa) | 19.2 ksi (132 MPa) | 18.8 ksi (129 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 5.5 fine | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 27.1 ksi (187 MPa) | 34.3 ksi (237 MPa) | 36.5 ksi (251 MPa) | 0.69 deg | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot bar | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.5 ksi (121 MPa) | 18.3 ksi (126 MPa) | 19.7 ksi (136 MPa) | not reached | 0.2 in (5.1 mm) |
-| J1 pivot 0 | 1,300 lb (5.8 kN) | 7.3 ksi (50 MPa) | 20.5 ksi (141 MPa) | 35.8 ksi (247 MPa) | 63.1 ksi (435 MPa) | 0.50 deg | 0.2 in (5.1 mm) |
-| J1 pivot 3.625 | 1,300 lb (5.8 kN) | 7.3 ksi (50 MPa) | 29.9 ksi (206 MPa) | 50.0 ksi (344 MPa) | 72.9 ksi (503 MPa) | 0.32 deg | 0.2 in (5.1 mm) |
-| J1 pivot 3.625 | 5,080 lb (22.6 kN) | 28.5 ksi (196 MPa) | 46.5 ksi (321 MPa) | 72.4 ksi (499 MPa) | 117.4 ksi (809 MPa) | 0.15 deg | 0.2 in (5.1 mm) |
-| J1 pivot 7.25 | 1,300 lb (5.8 kN) | 7.3 ksi (50 MPa) | 37.4 ksi (258 MPa) | 61.8 ksi (426 MPa) | 77.3 ksi (533 MPa) | 0.24 deg | 0.2 in (5.1 mm) |
-| J1-C pivot 3.625 | 1,300 lb (5.8 kN) | 4.0 ksi (27 MPa) | 23.5 ksi (162 MPa) | 35.2 ksi (242 MPa) | 47.3 ksi (326 MPa) | 0.53 deg | 0.2 in (5.1 mm) |
-| J1-C pivot 3.625 | 5,080 lb (22.6 kN) | 15.6 ksi (107 MPa) | 34.6 ksi (238 MPa) | 55.0 ksi (379 MPa) | 75.1 ksi (518 MPa) | 0.27 deg | 0.2 in (5.1 mm) |
+| J1 pivot 0 | 1,300 lb (5.8 kN) | 6.4 ksi (44 MPa) | 20.7 ksi (143 MPa) | 35.7 ksi (246 MPa) | 62.6 ksi (431 MPa) | 0.51 deg | 0.15 in (3.8 mm) |
+| J1 pivot 3.625 | 1,300 lb (5.8 kN) | 6.4 ksi (44 MPa) | 30.1 ksi (208 MPa) | 49.9 ksi (344 MPa) | 72.7 ksi (501 MPa) | 0.32 deg | 0.15 in (3.8 mm) |
+| J1 pivot 3.625 | 5,080 lb (22.6 kN) | 28.6 ksi (197 MPa) | 53.5 ksi (369 MPa) | 81.3 ksi (561 MPa) | 129.4 ksi (892 MPa) | 0.09 deg | 0.125 in (3.2 mm) |
+| J1 pivot 7.25 | 1,300 lb (5.8 kN) | 6.4 ksi (44 MPa) | 37.6 ksi (259 MPa) | 61.7 ksi (425 MPa) | 76.8 ksi (530 MPa) | 0.24 deg | 0.15 in (3.8 mm) |
+| J1-C pivot 3.625 | 1,300 lb (5.8 kN) | 3.5 ksi (24 MPa) | 23.7 ksi (163 MPa) | 35.3 ksi (243 MPa) | 47.2 ksi (325 MPa) | 0.52 deg | 0.15 in (3.8 mm) |
+| J1-C pivot 3.625 | 5,080 lb (22.6 kN) | 15.9 ksi (109 MPa) | 40.6 ksi (280 MPa) | 62.7 ksi (432 MPa) | 83.9 ksi (579 MPa) | 0.20 deg | 0.125 in (3.2 mm) |
 | S1 | 3,040 lb (13.5 kN) | 6.2 ksi (43 MPa) | 33.2 ksi (229 MPa) | 49.6 ksi (342 MPa) | 65.9 ksi (455 MPa) | 0.28 deg | 0.1 in (2.5 mm) |
 | S1 | 6,080 lb (27.0 kN) | 12.4 ksi (85 MPa) | 42.2 ksi (291 MPa) | 66.3 ksi (457 MPa) | 97.6 ksi (673 MPa) | 0.20 deg | 0.1 in (2.5 mm) |
 | S1 pivot 0 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 27.7 ksi (191 MPa) | 43.7 ksi (302 MPa) | 58.7 ksi (405 MPa) | 0.37 deg | 0.2 in (5.1 mm) |
@@ -204,14 +204,14 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | S1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 20.3 ksi (140 MPa) | 25.4 ksi (175 MPa) | 26.9 ksi (185 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 5.5 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.9 ksi (96 MPa) | 14.1 ksi (97 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 5.5 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 24.7 ksi (170 MPa) | 27.1 ksi (187 MPa) | 27.4 ksi (189 MPa) | not reached | 0.2 in (5.1 mm) |
-| X1 pivot 0 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 24.7 ksi (170 MPa) | 30.1 ksi (207 MPa) | 32.4 ksi (223 MPa) | not reached | 0.2 in (5.1 mm) |
+| X1 pivot 0 | 3,040 lb (13.5 kN) | 6.5 ksi (45 MPa) | 25.9 ksi (178 MPa) | 31.6 ksi (218 MPa) | 34.0 ksi (235 MPa) | not reached | 0.15 in (3.8 mm) |
 | X1 pivot 2.75 | 3,040 lb (13.5 kN) | 6.5 ksi (45 MPa) | 26.8 ksi (185 MPa) | 28.2 ksi (195 MPa) | 36.5 ksi (251 MPa) | 0.98 deg | 0.15 in (3.8 mm) |
-| X1 pivot 2.75 | 6,080 lb (27.0 kN) | 13.1 ksi (90 MPa) | 42.9 ksi (296 MPa) | 53.2 ksi (367 MPa) | 54.9 ksi (379 MPa) | 0.18 deg | 0.15 in (3.8 mm) |
+| X1 pivot 2.75 | 6,080 lb (27.0 kN) | 12.8 ksi (88 MPa) | 42.0 ksi (290 MPa) | 52.0 ksi (359 MPa) | 53.6 ksi (369 MPa) | 0.19 deg | 0.125 in (3.2 mm) |
 | X1 pivot 2.75 pad | 3,040 lb (13.5 kN) | 7.5 ksi (52 MPa) | 25.5 ksi (176 MPa) | 27.4 ksi (189 MPa) | 31.8 ksi (219 MPa) | 1.22 deg | 0.2 in (5.1 mm) |
 | X1 pivot 2.75 pad | 6,080 lb (27.0 kN) | 15.0 ksi (103 MPa) | 39.2 ksi (270 MPa) | 50.9 ksi (351 MPa) | 53.9 ksi (371 MPa) | 0.22 deg | 0.2 in (5.1 mm) |
-| X1 pivot 5.5 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 28.5 ksi (196 MPa) | 38.6 ksi (266 MPa) | 42.4 ksi (292 MPa) | 0.42 deg | 0.2 in (5.1 mm) |
+| X1 pivot 5.5 | 3,040 lb (13.5 kN) | 6.5 ksi (45 MPa) | 28.2 ksi (194 MPa) | 38.1 ksi (262 MPa) | 41.7 ksi (287 MPa) | 0.44 deg | 0.15 in (3.8 mm) |
 | X2 pivot 2.75 | 3,040 lb (13.5 kN) | 3.5 ksi (24 MPa) | 15.9 ksi (109 MPa) | 15.5 ksi (107 MPa) | 15.2 ksi (105 MPa) | not reached | 0.15 in (3.8 mm) |
-| X2 pivot 2.75 | 6,080 lb (27.0 kN) | 6.6 ksi (46 MPa) | 28.7 ksi (198 MPa) | 31.0 ksi (214 MPa) | 29.6 ksi (204 MPa) | not reached | 0.2 in (5.1 mm) |
+| X2 pivot 2.75 | 6,080 lb (27.0 kN) | 7.0 ksi (48 MPa) | 29.1 ksi (201 MPa) | 31.4 ksi (217 MPa) | 30.1 ksi (208 MPa) | not reached | 0.15 in (3.8 mm) |
 | X2 pivot 2.75 pad | 6,080 lb (27.0 kN) | 9.7 ksi (67 MPa) | 29.6 ksi (204 MPa) | 32.3 ksi (223 MPa) | 30.9 ksi (213 MPa) | not reached | 0.2 in (5.1 mm) |
 
 A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel is kept elastic, so stresses over 36 ksi (248 MPa) only show how fast the stress climbs.
@@ -246,7 +246,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | crib | load | side force / load at the knee: solid model | to slide a layer (friction 0.4*) | to tip about the base's edge | the same with the knee's travel taken off | seat travel at the knee | pushed to | side force / load at the end | run |
 |---|---|---|---|---|---|---|---|---|---|
 | long crib, 8 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.249 | 0.40 | 0.254 | 0.244 | 0.31 in (7.9 mm) | 1.00 of 1 in (25 mm) | 0.255 | base |
-| long crib, 12 layers, along the base pieces | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.34 of 1 in (9 mm) | 0.128 | none |
+| long crib, 12 layers, along the base pieces | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.25 of 1 in (6 mm) | 0.146 | none |
 | short crib, 4 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.345 | 0.17 in (4.2 mm) | 1.00 of 1 in (25 mm) | 0.366 | base |
 | short crib, 8 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 3.00 of 3 in (76 mm) | 0.283 | base |
 | short crib, 12 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.091 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 3.00 of 3 in (76 mm) | 0.163 | base |

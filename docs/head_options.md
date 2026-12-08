@@ -39,18 +39,18 @@ The same model with their own parts. X1 and X2: the nut through the base plate, 
 | jack | head | under | load | screw when level | slope at first yield of the screw | bracket: underside / top | largest screw stress in the run | wood edge crushes at | mesh |
 |---|---|---|---|---|---|---|---|---|---|
 | X1 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 1.44 deg | none to 1.5 deg / 1.35 deg | 36.9 ksi (254 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
-| X1 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 10.8 ksi (74 MPa) | 1.15 deg | - / - | 48.1 ksi (331 MPa) at 1.5 deg | 0.65 deg | 0.15 in (3.8 mm) |
+| X1 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 10.8 ksi (74 MPa) | 1.15 deg | - / - | 48.3 ksi (333 MPa) at 1.5 deg | 0.66 deg | 0.12 in (3.2 mm) |
 | X2 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | none to 1.5 deg | - / - | 13.7 ksi (95 MPa) at 0.2 deg | not reached | 0.15 in (3.8 mm) |
-| X2 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 5.4 ksi (37 MPa) | none to 1.5 deg | - / - | 27.2 ksi (188 MPa) at 0.4 deg | 0.77 deg | 0.20 in (5.1 mm) |
-| J1 | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 4.4 ksi (30 MPa) | 0.32 deg | 0.51 deg / 0.23 deg | 87.2 ksi (601 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
-| J1 | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 17.0 ksi (117 MPa) | 0.17 deg | - / - | 155.6 ksi (1073 MPa) at 1.5 deg | 0.33 deg | 0.20 in (5.1 mm) |
-| J1-C | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 2.3 ksi (16 MPa) | 0.57 deg | - / - | 49.1 ksi (338 MPa) at 1.5 deg | 0.42 deg | 0.20 in (5.1 mm) |
-| J1-C | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 9.1 ksi (63 MPa) | 0.29 deg | - / - | 80.1 ksi (552 MPa) at 1.5 deg | 0.15 deg | 0.20 in (5.1 mm) |
+| X2 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 5.4 ksi (37 MPa) | none to 1.5 deg | - / - | 27.2 ksi (188 MPa) at 0.4 deg | 0.68 deg | 0.15 in (3.8 mm) |
+| J1 | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 4.2 ksi (29 MPa) | 0.33 deg | 0.52 deg / 0.24 deg | 85.9 ksi (592 MPa) at 1.5 deg | 1.50 deg | 0.15 in (3.8 mm) |
+| J1 | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 16.5 ksi (114 MPa) | 0.18 deg | - / - | 151.6 ksi (1045 MPa) at 1.5 deg | 0.18 deg | 0.12 in (3.2 mm) |
+| J1-C | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 2.3 ksi (16 MPa) | 0.58 deg | - / - | 48.7 ksi (336 MPa) at 1.5 deg | 0.41 deg | 0.15 in (3.8 mm) |
+| J1-C | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 9.1 ksi (63 MPa) | 0.29 deg | - / - | 79.2 ksi (546 MPa) at 1.5 deg | 0.07 deg | 0.12 in (3.2 mm) |
 
 First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. Reading the table:
 
-- **Loose head (X1, X2).** The plate rocks on the wrench nut, so the screw's stress rises, then falls or levels off as the bearing moves, and climbs again late in the run. X2 does not reach yield at either load. X1 does not cross it before 1.15 deg, but at 6,080 lb (27.0 kN) it stands at 99% of yield at 0.5 deg already: on a sloping beam use X1 for the holding load only, and X2 or a tapered packer where one pier may take a doubled load.
-- **Channel head (J1, J1-C).** Welded to the screw like the pier jacks' plate, and it behaves the same: the screw yields at 0.17 to 0.57 deg, the thinner screw (J1) first. A joist that sags slopes at its ends; set a joist jack near mid-span, where the joist is level, or pack the head.
+- **Loose head (X1, X2).** The plate rocks on the wrench nut, so the screw's stress rises, then falls or levels off as the bearing moves, and climbs again late in the run. X2 does not reach yield at either load. X1 does not cross it before 1.15 deg, but at 6,080 lb (27.0 kN) it stands at 100% of yield at 0.5 deg already: on a sloping beam use X1 for the holding load only, and X2 or a tapered packer where one pier may take a doubled load.
+- **Channel head (J1, J1-C).** Welded to the screw like the pier jacks' plate, and it behaves the same: the screw yields at 0.18 to 0.58 deg, the thinner screw (J1) first. A joist that sags slopes at its ends; set a joist jack near mid-span, where the joist is level, or pack the head.
 - The steel is elastic in this model, so a stress above yield in the column of largest stresses is only a measure of how far past the limit the slope goes. Where the wood's edge crushes at a smaller slope than the screw yields, the wood is dented first.
 - The base of X1 and X2 is held in the rows above. Rows marked pad, where there are any, have the base plate on its wood pad with contact that can open; which of the two is harder on the screw is read from the table, not assumed.
 

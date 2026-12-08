@@ -1,0 +1,31 @@
+{
+ "used": "none",
+ "attempts": [
+  {
+   "exit": 201,
+   "minutes": 46.2,
+   "errors": [
+    "*ERROR: too many cutbacks",
+    "best solution and residuals are in the frd file"
+   ],
+   "last_step": 2,
+   "last_inc": 15,
+   "last_step_time": 0.25052,
+   "progress": 1.25052,
+   "rung": "base"
+  },
+  {
+   "exit": 201,
+   "minutes": 64.2,
+   "errors": [
+    "*ERROR: too many cutbacks",
+    "best solution and residuals are in the frd file"
+   ],
+   "last_step": 2,
+   "last_inc": 19,
+   "last_step_time": 0.21657,
+   "progress": 1.21657,
+   "rung": "small_step"
+  }
+ ]
+}
