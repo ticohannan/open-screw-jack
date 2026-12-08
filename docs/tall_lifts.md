@@ -151,16 +151,16 @@ Half a degree is 1 in (25.4 mm) of lean in 10 ft (3.05 m), which is about what a
 
 ## 3a. Under a beam whose underside slopes
 
-The head of a tall build is square to its post, so under a sloping beam the load moves toward the high edge of the head. Beam-column allowable with both ends held, wet lumber, the beam taken as a bed of springs under the head (across-grain modulus over a 5.5 in (140 mm) beam, no tension) and the post or pipe free to turn its head toward the slope as it bends (`tall.head_ecc`):
+The head of a tall build is square to its post, so under a sloping beam the load moves toward the high edge of the head. Beam-column allowable with both ends held, wet lumber, and the post or pipe free to turn its head toward the slope as it bends (`tall.head_ecc`). The beam over the head is a bed of springs with no tension. A bed of springs as long as the beam is deep (across-grain modulus over 5.5 in (140 mm)) is too soft: a solid model of the beam, grain along it, resists a square face turning into it several times more stiffly, because the load spreads along the grain (case f19, [`solid_cases.md`](solid_cases.md), `results/tables/fea_tall_head_bed.csv`). The spring stiffness is multiplied by that ratio, shown in the table; the last column is what the plain springs gave at 0.5 deg.
 
-| build | height, ft (m) | head face, in (mm) | allowable on this page (eccentricity depth/6), lb (kN) | level beam, lb (kN) | 0.25 deg, lb (kN) | 0.5 deg, lb (kN) | 1 deg, lb (kN) | 2 deg, lb (kN) | slope the page's allowable covers, deg |
-|---|---|---|---|---|---|---|---|---|---|
-| TC | 8 (2.44) | 3.5 (88.9) | 2,750 (12.2) | 3,550 (15.8) | 3,150 (14.0) | 2,800 (12.5) | 2,350 (10.5) | 2,200 (9.79) | 0.5 |
-| TS | 8 (2.44) | 4 (102) | 7,100 (31.6) | 9,200 (40.9) | 8,400 (37.4) | 7,700 (34.3) | 6,300 (28.0) | 5,000 (22.2) | 0.7 |
+| build | height, ft (m) | head face, in (mm) | allowable on this page (eccentricity depth/6), lb (kN) | level beam, lb (kN) | 0.25 deg, lb (kN) | 0.5 deg, lb (kN) | 1 deg, lb (kN) | 2 deg, lb (kN) | slope the page's allowable covers, deg | bed stiffness: solid / springs | at 0.5 deg with the plain spring bed, lb (kN) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| TC | 8 (2.44) | 3.5 (88.9) | 2,750 (12.2) | 3,550 (15.8) | 2,700 (12.0) | 2,250 (10.0) | 2,050 (9.12) | 2,000 (8.90) | 0.23 | 6.91 | 2,800 (12.5) |
+| TS | 8 (2.44) | 4 (102) | 7,100 (31.6) | 9,200 (40.9) | 7,950 (35.4) | 6,750 (30.0) | 4,900 (21.8) | 4,350 (19.3) | 0.42 | 6.05 | 7,700 (34.3) |
 
-- The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about 0.5 deg (0.10 in (2.5 mm) per ft); measure the beam's underside with a digital level over 2 ft (0.610 m) before setting a tall build.
+- The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about 0.2 deg (0.05 in (1.3 mm) per ft); measure the beam's underside with a digital level over 2 ft (0.610 m) before setting a tall build.
 - Steeper than that, use the table's figure for the slope measured.
-- Other limits (the screw, the base, bearing) cap these figures as they do in section 1. Calculated with a beam model; no solid model of a tall build under a slope has been run.
+- Other limits (the screw, the base, bearing) cap these figures as they do in section 1. Calculated with a beam model whose head stiffness comes from the solid case above. That case is linear and holds the beam's top face, so it is the stiff end of what a real beam does; no solid model of a whole tall build under a slope has been run.
 
 ## 4. Bracing and set-up
 

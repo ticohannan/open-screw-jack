@@ -941,9 +941,17 @@ if want("f11"):
                     assert rp > rn + 0.02, "the pad's hole must clear the nut"
                     s.box(-j.base[0] / 2 - 1.0, -j.base[0] / 2 - 1.0, -tp, j.base[0] + 2.0, j.base[0] + 2.0, tp, "PADW", 1.5 * h, hole_r=rp)
             else:
-                PADB = False
-                z0 = 2.0; t = j.cap[1]; zc = z0 + t; zh = zc + j.h_screw
-                s.cyl(0, z0, j.body.OD / 2, "STEEL", 1.5 * h, r_in=j.body.ID / 2)
+                PADB = os.environ.get("OSJ_F11_BASE", "held") == "pad"   # option: the whole body on its base plate on the wood pad, not a 2 in stub held at its foot
+                if PADB:
+                    bp = [it for it in lay if it["name"] == "base plate/wood pad"][0]; tp = kit.PAD_A.layers[0].t * int(os.environ.get("OSJ_F11_PAD_LAYERS", "1"))
+                    tb = j.base[1]; Lb = [it for it in lay if it["name"] == "body"][0]["L"]; z0 = tb + Lb
+                    s.box(-j.base[0] / 2 - 1.0, -j.base[0] / 2 - 1.0, -tp, j.base[0] + 2.0, j.base[0] + 2.0, tp, "PADW", 1.5 * h)
+                    s.box(-j.base[0] / 2, -j.base[0] / 2, 0.0, j.base[0], j.base[0], tb, "STEEL", 1.5 * h)
+                    s.cyl(tb, Lb, j.body.OD / 2, "STEEL", 2.0 * h, r_in=j.body.ID / 2)
+                else:
+                    z0 = 2.0
+                    s.cyl(0, z0, j.body.OD / 2, "STEEL", 1.5 * h, r_in=j.body.ID / 2)
+                t = j.cap[1]; zc = z0 + t; zh = zc + j.h_screw
                 s.box(-j.cap[0] / 2, -j.cap[0] / 2, z0, j.cap[0], j.cap[0], t, "STEEL", h, hole_r=hole / 2)
                 s.hexprism(zc, j.nut_h, j.af, "NUT", h, r_in=j.screw.d_minor / 2)
                 s.cyl(z0 - 0.5, 0.5 + t + j.h_screw, j.screw.d_minor / 2, "NUT", min(h, 0.15))
@@ -998,7 +1006,7 @@ if want("f11"):
                       and bb(tg)[3] < rw and bb(tg)[4] < rw and bb(tg)[0] > -rw and bb(tg)[1] > -rw]
                 assert i4, "no face between the wrench nut and the head plate"
                 m4, s4 = s.split(i4, {"HEAD"})                        # m4: nut and screw top; s4: head plate underside
-            if rec:
+            if PADB:
                 if PADB:
                     i5 = [tg for d, tg in gmsh.model.getEntities(2) if abs(com(tg)[2]) < 1e-6 and abs(bb(tg)[5] - bb(tg)[2]) < 1e-6
                           and max(abs(bb(tg)[0]), abs(bb(tg)[3]), abs(bb(tg)[1]), abs(bb(tg)[4])) < j.base[0] / 2 + 1e-3]
@@ -1019,7 +1027,7 @@ if want("f11"):
             e0 = ne + 1
             extra = "\n".join([
                 *([] if rec else [s.contact_cards(m1, s1, k=1.0e7, mu=mu, name="C1", stick=2.0e5)]),
-                *([s.contact_cards(s4, m4, k=1.0e7, mu=mu, name="C4", stick=2.0e5)] if loose else []),
+                *([s.contact_cards(s4, m4, k=1.0e7, mu=float(os.environ.get("OSJ_F11_SEAT_MU", mu)), name="C4", stick=2.0e5)] if loose else []),   # head plate on its nut or button
                 s.contact_cards(s2, m2, k=1.0e6 if hc else hb["ks"], mu=float(os.environ.get("OSJ_F11_HEAD_MU", mu)), name="C2",
                                 stick=1.0e5 if hc else hb["ks"]),      # slave: head top; master: platen
                 "*NSET, NSET=PLAT"] + [", ".join(str(v) for v in plat[i:i + 12]) for i in range(0, len(plat), 12)] + [
@@ -1046,7 +1054,7 @@ if want("f11"):
                     f"*ELEMENT, TYPE=SPRING1, ELSET=WTY\n{e0 + 6}, {wt[0]}\n{e0 + 7}, {wt[1]}", "*SPRING, ELSET=WTY\n2\n20.",
                     f"*ELEMENT, TYPE=SPRING1, ELSET=WTZ\n{e0 + 8}, {wt[0]}\n{e0 + 9}, {wt[1]}", "*SPRING, ELSET=WTZ\n3\n20."])   # hold the loose top plate until its contacts close
             if PADB:    # the base plate on the pad: contact that can open, friction as wood on steel; soft springs stop it drifting
-                wb = [s.nearest(j.base[0] / 2, 0, t / 2), s.nearest(-j.base[0] / 2, 0, t / 2)]
+                wb = [s.nearest(j.base[0] / 2, 0, j.base[1] / 2), s.nearest(-j.base[0] / 2, 0, j.base[1] / 2)]
                 extra += "\n" + "\n".join([
                     s.contact_cards(s5, m5, k=2.0e5, mu=mu, name="C5", stick=2.0e4),
                     f"*ELEMENT, TYPE=SPRING1, ELSET=WBX\n{e0 + 10}, {wb[0]}\n{e0 + 11}, {wb[1]}", "*SPRING, ELSET=WBX\n1\n20.",
@@ -1068,7 +1076,7 @@ if want("f11"):
             st_ = fea.STEEL_EL if (elastic or slope) else fea.STEEL_PL
             mats = [st_, st_.replace("NAME=STEEL", "NAME=NUT"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=PLAT")] + ([st_.replace("NAME=STEEL", "NAME=PIN")] if rk else []) + ([st_.replace("NAME=STEEL", "NAME=HEAD")] if loose else []) + ([f"*MATERIAL, NAME=PADW\n*ELASTIC\n{bp['ks'] * kit.PAD_A.layers[0].t:.1f}, 0.\n"] if PADB else [])
             if hc:      # stiffness ks over the layer's height and crushing pressure fu, both per unit of plan area (gaps counted)
-                mats.append(f"*MATERIAL, NAME=WOOD\n*ELASTIC\n{hb['ks'] * hc / fill:.6g}, 0.\n" +
+                mats.append(f"*MATERIAL, NAME=WOOD\n*ELASTIC\n{hb['ks'] * hc / fill * float(os.environ.get('OSJ_F11_BED', '1')):.6g}, 0.\n" +   # OSJ_F11_BED: the wood bed that many times stiffer (crushing value unchanged)
                             ("" if wood == "columns_elastic" else f"*PLASTIC\n{hb['fu'] / fill:.6g}, 0.\n{1.1 * hb['fu'] / fill:.6g}, 1.\n"))
             ymap = os.environ.get("OSJ_F11_MAP", "") == "1"           # vertical load only: where and when the steel yields
             if ymap:
@@ -1167,6 +1175,8 @@ if want("f11"):
                     cv["wood_peak_psi"] = np.round(wv)
                 if len(M) == len(Mth) and b1:
                     cv["moment_inlb"] = [0.0] + [round(m_) for m_ in M]
+                    if side and len(side) == len(M):
+                        cv["side_force_lb"] = [0.0] + [round(abs(v_)) for v_ in side]      # the beam's sideways push on the head, per increment
                 if len(side) == len(th_):
                     cv["platen_side_force_lb"] = np.round(np.abs(side))
                 cv.to_csv(FEA / tag / "slope_curve.csv", index=False)  # per-increment curve beside the deck
@@ -1693,3 +1703,64 @@ if want("f17"):
             print(row, flush=True)
             merge_rows("fea_crib_tower.csv", pd.DataFrame([row]), ["crib", "layers", "mesh_h_in"])
     print(pd.read_csv(TAB / "fea_crib_tower.csv").to_string(index=False))
+
+
+# %% [markdown]
+# ## f19 - the wood under a tall build's head: how stiffly a beam resists a square face turning into it
+# The slope check of the tall builds (`osj/tall.py`, `head_ecc`) treats the beam over the head as a bed of springs, each
+# as long as the beam is deep, with no spreading of load beyond the face. This case checks that bed against a solid
+# beam: an orthotropic block (grain along the beam), its top face held, and a rigid square face pressed into its underside
+# and turned about the axis across the beam. Linear, no lift-off: it gives the stiffness the hand model starts from,
+# not the cap at load on the edge. Small enough to run on a laptop.
+
+# %%
+if want("f19"):
+    from osj import data as od, tall as tl
+    import re
+    rows = []
+    g = tl.WOOD["SP No.2 2x6/4x6"]; D = tl.BEAM_DEPTH; BW = 3.5
+    for wet in (True, False):
+        EL = g["E"] * (tl.CM_WET["E"] if wet else 1.0); o = od.WOOD_ORTHO
+        ET, ER = o["ET_EL"] * EL, o["ER_EL"] * EL; Ep = od.E_perp(EL)
+        for face in [float(x) for x in os.environ.get("OSJ_F19_FACES", "3.5,4.0").split(",")]:
+            for h in [float(x) for x in os.environ.get("OSJ_F19_H", "0.5,0.35").split(",")]:
+                fx = min(face, BW); Lb = face + 4 * D                                    # beam length: two depths clear each side
+                tag = f"f19_bed_{'wet' if wet else 'dry'}_{int(round(face * 100))}_{int(round(h * 1000))}"
+                s = fea.Solid(tag, FEA / tag)
+                s.box(-BW / 2, -Lb / 2, 0.0, BW, Lb, D, "BEAM", h)
+                s.box(-fx / 2, -face / 2, 0.0, fx, face, D, "BEAM", h)                  # a block under the face, so the face is a patch of the mesh
+                nn, ne = s.mesh(hmax=1.5 * h)
+                x_, y_, z_ = s.xyz.T
+                fn = [int(n) for n, c in zip(s.nid, s.xyz) if abs(c[2]) < 1e-6 and abs(c[0]) <= fx / 2 + 1e-6 and abs(c[1]) <= face / 2 + 1e-6]
+                # x across the beam (T), y along the grain (L), z through the depth (R): engineering constants E1,E2,E3,nu12,nu13,nu23,G12,G13,G23
+                mat = (f"*MATERIAL, NAME=BEAM\n*ELASTIC, TYPE=ENGINEERING CONSTANTS\n{ET:.6g}, {EL:.6g}, {ER:.6g}, {o['nuLT'] * ET / EL:.6g}, {o['nuRT'] * ET / ER:.6g}, {o['nuLR']:.6g}, "
+                       f"{o['GLT_EL'] * EL:.6g}, {o['GRT_EL'] * EL:.6g},\n{o['GLR_EL'] * EL:.6g}\n")
+                d0, th0 = 0.01, 0.001                                                     # in, rad
+                def step(dd, th):
+                    return ("*STEP\n*STATIC\n*BOUNDARY\n" + "\n".join(f"{n}, 3, 3, {dd + th * s.xyz[s.idx[n], 1]:.8g}" for n in fn) +
+                            "\n*NODE PRINT, NSET=FACE, TOTALS=ONLY\nRF\n*NODE PRINT, NSET=FACE\nRF\n*END STEP")
+                job = s.write([mat], lambda x, y, z: abs(z - D) < 1e-6, [dict(kind="raw", text=step(d0, 0.0)), dict(kind="raw", text=step(0.0, th0))],
+                              extra="*NSET, NSET=FACE\n" + ",\n".join(str(n) for n in fn))
+                rc = s.run(job, timeout=1500)
+                txt = (FEA / tag / f"{job}.dat").read_text(errors="ignore")
+                blocks = re.split(r"forces \(fx,fy,fz\) for set FACE and time", txt)[1:]
+                def read(bk):
+                    out = {}
+                    for ln in bk.splitlines()[1:]:
+                        p_ = ln.split()
+                        if len(p_) == 4 and p_[0].isdigit():
+                            out[int(p_[0])] = float(p_[3])
+                        elif out and not p_:
+                            continue
+                    return out
+                rf = [read(bk) for bk in blocks]
+                if len(rf) < 2 or not rf[0] or not rf[1]:
+                    print(f"f19 {tag}: no reactions read (rc {rc})"); raise SystemExit(3)
+                P1 = sum(rf[0].values()); M2 = sum(v * s.xyz[s.idx[n], 1] for n, v in rf[1].items())
+                kv_fe = abs(P1) / d0; K_fe = abs(M2) / th0
+                A = fx * face; I = fx * face**3 / 12; kb = Ep / D
+                rows.append(dict(lumber="wet" if wet else "dry", face_in=face, face_across_in=fx, mesh_h_in=h, nodes=nn, finished=rc == 0,
+                                 hand_bed_psi_per_in=round(kb), kv_hand_lb_per_in=round(kb * A), kv_fe_lb_per_in=round(kv_fe), kv_fe_over_hand=round(kv_fe / (kb * A), 3),
+                                 K_hand_inlb_per_rad=round(kb * I), K_fe_inlb_per_rad=round(K_fe), K_fe_over_hand=round(K_fe / (kb * I), 3)))
+                print(rows[-1], flush=True)
+    print(merge_rows("fea_tall_head_bed.csv", pd.DataFrame(rows), ["lumber", "face_in", "mesh_h_in"]).to_string(index=False))

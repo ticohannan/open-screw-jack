@@ -97,11 +97,12 @@ C = [
              "The beam turns about its mid-depth; turning about its underside and its top bracket the answer. Read: the screw's nominal bending stress, the slope at "
              "first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. X1 and X2 have their own parts in the model (the nut through the base plate, a wrench nut on the screw, "
              "the head plate loose on it with contact) and are run twice, with the base plate held and on its wood pad, and rated at the lower; J1 and J1-C have the channel head with its lugs under one 2x on edge. For the tall builds the slope is "
-             "turned into an end eccentricity through the stiffness of the wood under the head and put through the column check.",
+             "turned into an end eccentricity through the stiffness of the wood under the head and put through the column check; that stiffness is a bed of springs "
+             "scaled by a solid model of the beam under a turning square face (case f19).",
          assumes="Beam depth 5-1/2 in (a 2x8 for the joist jacks); one slope direction, along the beam; rocker bar left dry.",
-         missing="One friction value at the loose head and at the pad. The variants tried (a button on the nut, a loose channel head) are single runs with no drawing or build steps. The joist builds are run under a 2x8 only. "
+         missing="The wood over the short jacks' heads is a bed of separate columns, which a solid beam is stiffer than in turning; the effect on their slope limits has not been run. The tall builds' bed check is linear with the beam's top held. One friction value at the loose head and at the pad. The variants tried (a button on the nut, a loose channel head) are single runs with no drawing or build steps. The joist builds are run under a 2x8 only. "
                  "One mesh for the low-gap and joist rows. S1 at the higher load was run to 0.5 deg only.",
-         tables=dict(solid=[("fea_slope", "variant")], hand=[("tall_slope", "build")])),
+         tables=dict(solid=[("fea_slope", "variant"), ("fea_tall_head_bed", None)], hand=[("tall_slope", "build")])),
     dict(id="buckling", title="Buckling of the whole jack and of tall posts",
          page="tall_lifts.md",
          question="Does the jack buckle as a whole before a part yields, and what can a 6 to 14 ft post carry?",
@@ -171,6 +172,12 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-08", item="tall builds TC, TS", kind="rating",
+         was="Slope allowables with the beam over the head as a bed of springs as long as the beam is deep.",
+         now="The same check with the bed stiffened by the ratio a solid beam gives (about 6 to 7); the allowables at a quarter to one degree are lower, "
+             "and the slope covered by the page's main figures is smaller.",
+         why="A solid model of the beam, grain along it, resists a turning face far more stiffly than separate springs: the load spreads along the grain. "
+             "The page had said the spring bed did not understate the moment; it did.", page="tall_lifts.md"),
     dict(date="2026-12-08", item="X1", kind="rating",
          was="Slope limit read with the base plate held: first yield at 1.15 deg at the doubled pier load.",
          now="Rated at the lower of two bases, held and on its wood pad: 0.24 deg at the doubled load, on the pad. Unchanged at the holding load and for X2.",

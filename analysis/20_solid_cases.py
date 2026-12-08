@@ -178,6 +178,17 @@ if len(cp_) and "peak_side_share" in cp_:
           "and by the knee the load has moved sideways with the seat. Past the knee the force in the model creeps up as the push goes on; that is not counted as resistance "
           "(elastic wood, so piece edges cannot crush; a 5 lb/in spring holds each loose piece). Rows with softer springs or pushed the other way check that the knee belongs to the crib and not to those helpers; "
           "the build table takes the lowest. Friction 0.4* is an assumed value for wood on wood.", ""]
+tb_ = rd("fea_tall_head_bed.csv")
+if len(tb_):
+    L += ["## The wood over a tall build's head (case f19)", "",
+          "The slope check of the tall builds needs to know how stiffly the beam resists the head turning into it. By hand that is a bed of springs, each as long as the beam is deep, "
+          "under the head's face only. Here a solid beam (3-1/2 in wide, 5-1/2 in deep, grain along it, its top face held) has a rigid face pressed and turned into its underside. "
+          "Linear, face bonded: it gives the stiffness at small slopes, not the limit when the load reaches the face's edge.", "",
+          "| lumber | face along the beam | mesh | nodes | pressing in: solid / springs | turning: solid / springs |", "|---|---|---|---|---|---|"]
+    for r in tb_.sort_values(["lumber", "face_in", "mesh_h_in"]).itertuples():
+        L.append(f"| {r.lumber} | {r.face_in:g} in ({r.face_in * MM:.0f} mm) | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) | {int(r.nodes):,} | {r.kv_fe_over_hand:.2f} | {r.K_fe_over_hand:.2f} |")
+    L += ["", f"The solid beam is {tb_.K_fe_over_hand.min():.1f} to {tb_.K_fe_over_hand.max():.1f} times as stiff in turning as the springs: the load spreads along the grain, which separate springs cannot do. "
+          "[`tall_lifts.md`](tall_lifts.md) section 3a multiplies its bed by the ratio at the finest mesh. The wood over the short jacks' heads in case f11 is a bed of separate columns too.", ""]
 if len(ls_) and "solid_ratio" in ls_:
     L += ["## Two 4x4s lapped and clamped (case f18)", "",
           "| shore | load (frame model's allowable) | largest combined ratio in a post: solid model | frame model | where | at the clamps (local) | mesh |", "|---|---|---|---|---|---|---|"]

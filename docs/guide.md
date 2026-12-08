@@ -93,8 +93,8 @@ The rocker head is a top plate lagged to the beam that turns on a 1 in (25.4 mm)
 
 | tall build, 8 ft (2.44 m) | on its page | level beam | 0.5 deg | 1 deg | 2 deg |
 |---|---|---|---|---|---|
-| [TC](portfolio/TC.md) | 2,750 lb (12.2 kN) | 3,550 lb (15.8 kN) | 2,800 lb (12.5 kN) | 2,350 lb (10.5 kN) | 2,200 lb (9.79 kN) |
-| [TS](portfolio/TS.md) | 7,100 lb (31.6 kN) | 9,200 lb (40.9 kN) | 7,700 lb (34.3 kN) | 6,300 lb (28.0 kN) | 5,000 lb (22.2 kN) |
+| [TC](portfolio/TC.md) | 2,750 lb (12.2 kN) | 3,550 lb (15.8 kN) | 2,250 lb (10.0 kN) | 2,050 lb (9.12 kN) | 2,000 lb (8.90 kN) |
+| [TS](portfolio/TS.md) | 7,100 lb (31.6 kN) | 9,200 lb (40.9 kN) | 6,750 lb (30.0 kN) | 4,900 lb (21.8 kN) | 4,350 lb (19.3 kN) |
 
 ## 4. Under the jack: pads. On top: a packer
 

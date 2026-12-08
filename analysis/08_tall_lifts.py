@@ -324,6 +324,18 @@ A("Half a degree is 1 in of lean in 10 ft, which is about what a careful set-up 
 # ---- the tall builds under a beam whose underside slopes
 from osj import designs as dz_
 srows = []
+
+
+def _spring_only(j, sdeg):
+    """The same allowable with the plain spring bed (ratio 1), for comparison."""
+    col, scr = tall.column_of(j); best = 0.0
+    for i in range(1, 401):
+        P_ = 50.0 * i
+        if tall.allowable(col, j.height, ecc=tall.head_ecc(col, j.height, P_, sdeg, j.top[1], wet=True, screw=scr, bed=1.0), wet=True, screw=scr) >= P_:
+            best = P_
+    return best
+
+
 for key in ("TC", "TS"):
     j = dz_.BY_KEY[key]; col_, scr_ = tall.column_of(j); dep_ = tall.props(col_)[2]
     base = tall.allowable(col_, j.height, ecc=dep_ / 6, wet=True, screw=scr_)
@@ -336,16 +348,22 @@ for key in ("TC", "TS"):
         m_ = 0.5 * (lo_ + hi_)
         lo_, hi_ = (m_, hi_) if tall.allowable_on_slope(j, m_)[0] > base else (lo_, m_)
     row["slope the page's allowable covers, deg"] = round(lo_, 2)
+    row["bed stiffness: solid / springs"] = round(tall.bed_ratio(j.top[1]), 2)
+    row["at 0.5 deg with the plain spring bed, lb"] = int(_spring_only(j, 0.5))
     srows.append(row)
 ts = pd.DataFrame(srows); ts.to_csv(TAB / "tall_slope.csv", index=False); print(ts.to_string(index=False))
 A("## 3a. Under a beam whose underside slopes\n")
 A("The head of a tall build is square to its post, so under a sloping beam the load moves toward the high edge of the head. "
-  "Beam-column allowable with both ends held, wet lumber, the beam taken as a bed of springs under the head (across-grain modulus over a 5.5 in beam, no tension) "
-  "and the post or pipe free to turn its head toward the slope as it bends (`tall.head_ecc`):\n\n" + md(ts) + "\n")
-A(f"- The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about {ts.iloc[:, -1].min():.1f} deg "
-  f"({12 * math.tan(math.radians(ts.iloc[:, -1].min())):.2f} in per ft); measure the beam's underside with a digital level over 2 ft before setting a tall build.\n"
+  "Beam-column allowable with both ends held, wet lumber, and the post or pipe free to turn its head toward the slope as it bends (`tall.head_ecc`). "
+  "The beam over the head is a bed of springs with no tension. A bed of springs as long as the beam is deep (across-grain modulus over 5.5 in) is too soft: "
+  "a solid model of the beam, grain along it, resists a square face turning into it several times more stiffly, because the load spreads along the grain "
+  "(case f19, [`solid_cases.md`](solid_cases.md), `results/tables/fea_tall_head_bed.csv`). The spring stiffness is multiplied by that ratio, shown in the table; "
+  "the last column is what the plain springs gave at 0.5 deg.\n\n" + md(ts) + "\n")
+A(f"- The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about {ts["slope the page's allowable covers, deg"].min():.1f} deg "
+  f"({12 * math.tan(math.radians(ts["slope the page's allowable covers, deg"].min())):.2f} in per ft); measure the beam's underside with a digital level over 2 ft before setting a tall build.\n"
   "- Steeper than that, use the table's figure for the slope measured.\n"
-  "- Other limits (the screw, the base, bearing) cap these figures as they do in section 1. Calculated with a beam model; no solid model of a tall build under a slope has been run.\n")
+  "- Other limits (the screw, the base, bearing) cap these figures as they do in section 1. Calculated with a beam model whose head stiffness comes from the solid case above. "
+  "That case is linear and holds the beam's top face, so it is the stiff end of what a real beam does; no solid model of a whole tall build under a slope has been run.\n")
 
 A("## 4. Bracing and set-up\n")
 A("- **Brace force.** A brace that holds a leaning column plumb must resist the load times the tangent of the lean, plus a stability allowance. "

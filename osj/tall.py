@@ -174,18 +174,35 @@ BEAM_DEPTH = 5.5        # in, the 4x6 or 6x6 beam the head bears on
 SLOPES_DEG = (0.25, 0.5, 1.0, 2.0)
 
 
-def head_ecc(col, L, P, slope_deg, face, beam_grade="SP No.2 2x6/4x6", wet=True, screw=None):
+def bed_ratio(face, wet=True):
+    """Solid model / spring bed: how much stiffer a solid beam resists a square face turning into it than a bed of
+    springs as long as the beam is deep (case f19, results/tables/fea_tall_head_bed.csv; finest mesh, the face nearest
+    in size). 1.0 if the table is not there."""
+    import pathlib
+    f = pathlib.Path(__file__).resolve().parents[1] / "results/tables/fea_tall_head_bed.csv"
+    if not f.exists():
+        return 1.0
+    import pandas as pd
+    d = pd.read_csv(f); d = d[(d.lumber == ("wet" if wet else "dry")) & d.finished.astype(str).str.lower().isin(["true", "1"])]
+    if not len(d):
+        return 1.0
+    d = d[d.face_in == min(d.face_in.unique(), key=lambda v: abs(v - face))]
+    return float(d.sort_values("mesh_h_in").K_fe_over_hand.iloc[0])
+
+
+def head_ecc(col, L, P, slope_deg, face, beam_grade="SP No.2 2x6/4x6", wet=True, screw=None, bed=None):
     """Eccentricity (in) of the load at the head of a column held sideways at both ends, under a beam whose underside
     slopes by `slope_deg` across a square bearing face of side `face`.
-    The beam is a bed of springs under the face (across-grain modulus over the beam depth, no tension, no crushing cap,
-    so the moment is not understated); the column, pinned at its foot, turns its head by M L / (3 EI) x 1 / (1 - P / Pe)
+    The beam is a bed of springs under the face (no tension, no crushing cap). Its stiffness is the across-grain modulus
+    over the beam depth times `bed`, the ratio by which a solid beam is stiffer in turning than such springs
+    (`bed_ratio`, case f19; pass 1.0 for the plain spring bed); the column, pinned at its foot, turns its head by M L / (3 EI) x 1 / (1 - P / Pe)
     toward the slope. The moment is where the two agree. It cannot pass P x face / 2 (load on the edge)."""
     from .data import E_perp
     th = math.radians(slope_deg)
     if th <= 0 or P <= 0:
         return 0.0
     g = WOOD[beam_grade]
-    k = E_perp(g["E"]) * (CM_WET["E"] if wet else 1.0) / BEAM_DEPTH          # psi per in
+    k = E_perp(g["E"]) * (CM_WET["E"] if wet else 1.0) / BEAM_DEPTH * (bed_ratio(face, wet) if bed is None else bed)   # psi per in
     _, I, _, E = props(col)
     Le = eff_length(col, L, True, screw)
     Pe = math.pi**2 * E * I / Le**2

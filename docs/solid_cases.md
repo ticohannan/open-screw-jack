@@ -272,6 +272,23 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 
 The knee is the first point of the push curve whose slope is under 10% of its starting slope: the crib has started to rock or slide. The low crib holds past its hand tipping figure and gives way near the friction value. The taller cribs rock below the hand tipping figure: the far crossings unload one by one before the crib tips as a block, and by the knee the load has moved sideways with the seat. Past the knee the force in the model creeps up as the push goes on; that is not counted as resistance (elastic wood, so piece edges cannot crush; a 5 lb/in spring holds each loose piece). Rows with softer springs or pushed the other way check that the knee belongs to the crib and not to those helpers; the build table takes the lowest. Friction 0.4* is an assumed value for wood on wood.
 
+## The wood over a tall build's head (case f19)
+
+The slope check of the tall builds needs to know how stiffly the beam resists the head turning into it. By hand that is a bed of springs, each as long as the beam is deep, under the head's face only. Here a solid beam (3-1/2 in wide, 5-1/2 in deep, grain along it, its top face held) has a rigid face pressed and turned into its underside. Linear, face bonded: it gives the stiffness at small slopes, not the limit when the load reaches the face's edge.
+
+| lumber | face along the beam | mesh | nodes | pressing in: solid / springs | turning: solid / springs |
+|---|---|---|---|---|---|
+| dry | 3.5 in (89 mm) | 0.35 in (8.9 mm) | 82,567 | 2.33 | 6.91 |
+| dry | 3.5 in (89 mm) | 0.5 in (12.7 mm) | 29,639 | 2.34 | 7.04 |
+| dry | 4 in (102 mm) | 0.35 in (8.9 mm) | 85,129 | 2.19 | 6.05 |
+| dry | 4 in (102 mm) | 0.5 in (12.7 mm) | 30,164 | 2.20 | 6.15 |
+| wet | 3.5 in (89 mm) | 0.35 in (8.9 mm) | 82,567 | 2.33 | 6.91 |
+| wet | 3.5 in (89 mm) | 0.5 in (12.7 mm) | 29,639 | 2.34 | 7.04 |
+| wet | 4 in (102 mm) | 0.35 in (8.9 mm) | 85,129 | 2.19 | 6.05 |
+| wet | 4 in (102 mm) | 0.5 in (12.7 mm) | 30,164 | 2.20 | 6.15 |
+
+The solid beam is 6.1 to 7.0 times as stiff in turning as the springs: the load spreads along the grain, which separate springs cannot do. [`tall_lifts.md`](tall_lifts.md) section 3a multiplies its bed by the ratio at the finest mesh. The wood over the short jacks' heads in case f11 is a bed of separate columns too.
+
 ## Two 4x4s lapped and clamped (case f18)
 
 | shore | load (frame model's allowable) | largest combined ratio in a post: solid model | frame model | where | at the clamps (local) | mesh |
