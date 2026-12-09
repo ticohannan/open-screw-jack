@@ -60,6 +60,7 @@ Start here:
 | Pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
 | Welded, rocker and loose heads | [`docs/head_options.md`](docs/head_options.md) |
 | Coring press for the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
+| Fabrication sheets, thread profiles and drill templates | [`docs/fabrication.md`](docs/fabrication.md) |
 
 How the designs got from published plans to these builds, with the load cases drawn: [`docs/story.md`](docs/story.md).
 <!-- TOOLS_END -->
@@ -202,6 +203,8 @@ python analysis/tools/T03_shores.py
 python analysis/tools/T04_cribs.py
 python analysis/22_guide.py
 python analysis/23_evidence.py
+python analysis/24_story.py
+python analysis/25_fabrication.py
 python analysis/tools/T99_index.py
 ```
 

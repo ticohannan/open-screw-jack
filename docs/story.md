@@ -70,3 +70,4 @@ Each recommended build was taken through the same list of questions. The picture
 | Pads, packers and cribs: sizes and cut lists | [`site_kit.md`](site_kit.md) |
 | Welded, rocker and loose heads | [`head_options.md`](head_options.md) |
 | Coring press for the hole under an X1 pad | [`coring_press.md`](coring_press.md) |
+| Fabrication sheets, thread profiles and drill templates | [`fabrication.md`](fabrication.md) |

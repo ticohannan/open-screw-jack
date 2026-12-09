@@ -186,7 +186,9 @@ def parts(j: Jack, site: Site = None, context=True):
         if kind == "nut":
             add("head_nut", hexnut(D, j.af, j.nut_h), "nut", "steel", f"{th.label} nut welded flush with the screw end", zloc=z - j.nut_h)
         else:
-            if kind == "swivel" and not j.recess:
+            if j.head_nut:
+                add("head_nut_loose", hexnut(D, j.head_af, j.head_nut), "nut", "steel", f"{th.label} hex nut welded round the screw's top, flush with its end; the loose head sits on it", zloc=z - j.head_nut)
+            if kind == "swivel" and not j.loose_head:
                 add("head_cup", tube(1.900, 1.610, 1.0), "pipe", "A53-B", '1-1/2" Sch 40 x 1 long cup welded under the head plate', zloc=z - 1.0)
             b2 = 4.0 if j.key == "M1-H" else j.head_len
             hp = plate(tb, tt, b2=b2)
@@ -194,12 +196,13 @@ def parts(j: Jack, site: Site = None, context=True):
                 hp = hp.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 90)
             if lag.get("head_n") and j.head_len:
                 hp = drilled(hp, [(0, j.head_len / 2 - 0.75), (0, -(j.head_len / 2 - 0.75))], 0.4375)
-            if j.recess:
+            if j.loose_head:
                 from .designs import head_collar, COLLAR_H
                 cp = head_collar(j)
-                add("head_collar", tube(cp.OD, cp.ID, COLLAR_H), "pipe", "A53-B", f"{cp.label} x {COLLAR_H:g} slice, tack-welded under the head plate round the wrench nut", zloc=z - COLLAR_H)
+                add("head_collar", tube(cp.OD, cp.ID, COLLAR_H), "pipe", "A53-B", f"{cp.label} x {COLLAR_H:g} slice, tack-welded under the head plate round the {'wrench' if j.recess else 'head'} nut", zloc=z - COLLAR_H)
             add("head_plate", hp, "plate", "A36", f"{tb:g} x {(b2 or tb):g} x {tt:g} head plate" +
                 (" (loose and solid: sits on the wrench nut, centred by its collar)" if j.recess else
+                 " (loose and solid: sits on the head nut, centred by its collar)" if j.head_nut else
                  (" (loose on the screw, held by the cup)" if kind == "swivel" else " welded to the screw")))
             z += tt
             if j.lugs:

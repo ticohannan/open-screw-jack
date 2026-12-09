@@ -86,7 +86,7 @@ def fix_link(src: pathlib.Path, url: str, is_img: bool) -> str:
         missing.append((src, url)); return url
     if tgt in PAGESET:
         return rel(here, site_path(tgt)) + frag
-    if is_img or tgt.suffix.lower() in IMG or tgt.suffix == ".html":
+    if is_img or tgt.suffix.lower() in IMG or tgt.suffix in (".html", ".pdf"):
         copy(tgt); return rel(here, site_path(tgt)) + frag
     return f"{REPO}/blob/main/{tgt.relative_to(ROOT).as_posix()}{frag}"
 

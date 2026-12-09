@@ -121,7 +121,7 @@ def section(j, path, title=None):
         xr = W + 1.0
         if nut is not None and not tall and j.body:
             ztop_nut = max(p["shape"].BoundingBox().zmax for p in ps if p["name"].startswith("jacking_nut"))
-            zhead = min(p["shape"].BoundingBox().zmin for p in ps if p["name"] in ("head_plate", "head_nut", "head_cup")) if j.top[0] != "nut" else H - j.nut_h
+            zhead = min(p["shape"].BoundingBox().zmin for p in ps if p["name"] in ("head_plate", "head_nut", "head_nut_loose", "head_cup")) if j.top[0] != "nut" else H - j.nut_h
             if zhead - ztop_nut > 0.3:
                 _vdim(ax, xr, ztop_nut, zhead, f"{frac(zhead - ztop_nut)} screw exposed, max", side=1)
         if j.recess:
@@ -162,8 +162,8 @@ def section(j, path, title=None):
         zh = next((p["shape"].BoundingBox().zmin for p in ps if p["name"] == "head_plate"), None)
         if j.key == "D4":
             spots = []
-        if j.recess and zh is not None:
-            spots.append(("wrench nut to the screw", j.screw.D / 2, zh - j.wrench_h))
+        if j.loose_head and zh is not None:
+            spots.append(("wrench nut to the screw" if j.recess else "head nut to the screw", j.screw.D / 2, zh - (j.wrench_h if j.recess else j.head_nut)))
             spots.append(("head collar", (j.head_af or j.af) / 1.6, zh))
         elif not j.post and j.top[0] != "nut" and zh is not None:
             spots.append(("head plate to the screw" if j.top[0] != "swivel" else "cup", j.screw.D / 2 if j.top[0] != "swivel" else 0.95, zh))
@@ -224,6 +224,7 @@ def plate_specs(j):
             holes = []
         out.append(dict(name="head plate", w=w, l=L, t=tt, holes=holes,
                         note="loose and solid: it sits on the wrench nut;\na pipe-slice collar tacked under it keeps it centred" if j.recess else
+                        "loose and solid: it sits on the head nut;\na pipe-slice collar tacked under it keeps it centred" if j.head_nut else
                         ("screw end welded on the centre" if kind != "swivel" else "cup welded on the centre of the underside")))
         if j.lugs:
             lh, lt, gap = j.lugs
