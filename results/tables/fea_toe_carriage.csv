@@ -1,14 +1,20 @@
 build,model,where,mesh_h_in,nodes,fe_psi_per_kip,hand_psi_per_kip,first_yield_lb
+TJ12,carriage,apron,0.15,315704,3770,3556,9550.0
 TJ12,carriage,apron,0.2,154333,3766,3556,9560.0
 TJ12,carriage,apron,0.3,61769,3764,3556,9560.0
+TJ12,carriage,arms,0.15,315704,4728,2500,7610.0
 TJ12,carriage,arms,0.2,154333,4380,2500,8220.0
 TJ12,carriage,arms,0.3,61769,6174,2500,5830.0
+TJ12,carriage,toe,0.15,315704,2215,2667,16260.0
 TJ12,carriage,toe,0.2,154333,2145,2667,16780.0
 TJ12,carriage,toe,0.3,61769,2097,2667,17170.0
+TJ12,mast and base,base plate,0.15,299894,321,4934,112090.0
 TJ12,mast and base,base plate,0.2,147982,321,4934,112030.0
 TJ12,mast and base,base plate,0.3,59966,322,4934,111690.0
+TJ12,mast and base,mast,0.15,299894,3215,3078,10890.0
 TJ12,mast and base,mast,0.2,147982,3201,3078,10930.0
 TJ12,mast and base,mast,0.3,59966,3202,3078,10930.0
+TJ12,mast and base,pad under the plate,0.15,299894,82,40,4590.0
 TJ12,mast and base,pad under the plate,0.2,147982,78,40,4840.0
 TJ12,mast and base,pad under the plate,0.3,59966,73,40,5200.0
 TJ4,carriage,apron,0.15,281846,3235,3111,11130.0
