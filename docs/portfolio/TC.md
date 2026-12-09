@@ -49,7 +49,7 @@ CAD: [`TC.step`](../../cad/step/TC.step) with pad and beam, [`TC_jack_only.step`
 | jacking nut | 1 | coupling nut 1"-8 UNC | 0 (0) |  | 1"-8 UNC coupling nut, 2.75 long, carries the socket | 0.9 (0.408) |
 | socket plate | 1 | flat bar 3/8 x 4 | 4.5 (114) | 1 x 1.125 hole | 3/8 plate under the socket, clearance hole | 2.15 (0.975) |
 | post socket | 4 | flat bar 1/4 x 4 | 6 (152) |  | socket box: four 1/4 x 4 flats, 6 long, welded square around the post | 6.81 (3.09) |
-| top cap plate | 1 | flat bar 3/8 x 4 | 8 (203) | 2 x 7/16 holes on the long centre line, 3/4 in (19 mm) from each end | 4 x 8 x 3/8 plate on top of the post, long side along the beam | 3.4 (1.54) |
+| top cap plate | 1 | flat bar 3/8 x 4 | 8 (203) | 2 x 7/16 holes on the long center line, 3/4 in (19 mm) from each end | 4 x 8 x 3/8 plate on top of the post, long side along the beam | 3.4 (1.54) |
 | top cap straps | 4 | flat bar 1/4 x 4 | 4 (102) | 1 x 5/16 hole each (screw into the post) | four 1/4 x 4 flats, 4 long, welded square under the cap plate around the post | 4.54 (2.06) |
 | post | 1 | 4x4 treated Southern Pine | 89.2 (2,266) |  | 3.5 x 3.5 post, 1.125 hole 9 deep in the lower end | 22.2 (10.1) |
 | lag screws | 6 | lag 3/8 x 4 | 0 (0) |  | 3/8 x 4 hex lag screws with washers (used when the jack is fastened down) | 0.72 (0.327) |
@@ -58,15 +58,15 @@ CAD: [`TC.step`](../../cad/step/TC.step) with pad and beam, [`TC_jack_only.step`
 
 | joint | size | length, in (mm) |
 |---|---|---|
-| screw to base plate, all round | 1/4 in (6.3 mm) fillet | 3.1 (78.7) |
+| screw to base plate, all around | 1/4 in (6.3 mm) fillet | 3.1 (78.7) |
 | socket box corners and box to socket plate | 3/16 in (4.8 mm) fillet | 40 (1,016) |
 | top cap straps: corners and straps to cap plate | 3/16 in (4.8 mm) fillet | 32 (813) |
 
 ### Steps
 
 1. **Cut** every piece in the cut list. Square the pipe ends: a 1/16 in (1.6 mm) gap under a square is the limit. Break all sharp edges.
-2. **Drill** (do not torch): four 7/16 in (11.1 mm) holes in the base plate, 3/4 in (19 mm) in from each edge; two 7/16 in (11.1 mm) holes in the head or cap plate on its long centre line, 3/4 in (19 mm) from each end; a 1-1/8 in (28.6 mm) hole 9 in (229 mm) deep in the centre of the post's lower end (so the screw can be run right down), and the same hole through the socket plate.
-3. **Foot:** stand the screw on the centre of the base plate, check it is square both ways and weld all round.
+2. **Drill** (do not torch): four 7/16 in (11.1 mm) holes in the base plate, 3/4 in (19 mm) in from each edge; two 7/16 in (11.1 mm) holes in the head or cap plate on its long center line, 3/4 in (19 mm) from each end; a 1-1/8 in (28.6 mm) hole 9 in (229 mm) deep in the center of the post's lower end (so the screw can be run right down), and the same hole through the socket plate.
+3. **Foot:** stand the screw on the center of the base plate, check it is square both ways and weld all around.
 4. **Socket:** weld four 1/4 x 4 flats into a box 3-5/8 in square inside, weld the box to the socket plate, and set it on the jacking nut over the screw.
 5. **Top cap:** weld four 1/4 x 4 x 4 flats into the same size box under the 4 x 8 cap plate; fix it to the post top with one screw through each strap.
 6. **Post:** cut the post to length (overall height less the foot), square both ends, and stand it in the socket over the screw.
@@ -97,7 +97,7 @@ Total $964 for 10, or $96 each; 11 % of that is estimated prices. Sources: [`doc
 
 | failure mode | expected onset, lb (kN) | safety factor | allowable, lb (kN) |
 |---|---|---|---|
-| column: with bow, off-centre load and the soft screw | 17,812 (79.2) | - | 2,751 (12.2) |
+| column: with bow, off-center load and the soft screw | 17,812 (79.2) | - | 2,751 (12.2) |
 | top: bearing on wood | 7,744 (34.4) | - | 5,134 (22.8) |
 | threads: turning under load | 6,230 (27.7) | 1 | 6,230 (27.7) |
 | base: bearing on wood block | 14,578 (64.8) | - | 9,411 (41.9) |
@@ -136,7 +136,7 @@ Total $964 for 10, or $96 each; 11 % of that is estimated prices. Sources: [`doc
 
 **Reading.** Lags keep the jack from being kicked out and tie it to the house. They are minimal bracing: they hold the jack, not the house.
 
-### 4. Column with bow, off-centre load and the soft screw (AISC 360 H1 for pipe, NDS 15.4 for the post)
+### 4. Column with bow, off-center load and the soft screw (AISC 360 H1 for pipe, NDS 15.4 for the post)
 
 | height, ft (m) | allowable, lb (kN) | governed by | elastic buckling load, lb (kN) | bow at allowable, in (mm) | bow at 1,500 lb (6.67 kN), in (mm) | bow at 1,500 lb (6.67 kN) left on (creep 1.5), in (mm) |
 |---|---|---|---|---|---|---|

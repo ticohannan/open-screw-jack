@@ -45,7 +45,7 @@ CAD: [`D3-A.step`](../../cad/step/D3-A.step) with pad and beam, [`D3-A_jack_only
 |---|---|---|---|---|---|---|
 | base plate | 1 | flat bar 1/4 x 4 | 4 (102) |  | 4 x 4 x 0.25 plate | 1.13 (0.513) |
 | body pipe | 1 | 3" Sch 40 pipe | 12 (305) |  | 3" Sch 40 pipe, square ends | 7.58 (3.44) |
-| cap plate | 1 | flat bar 1/4 x 4 | 4 (102) | 1 x 1.312 hole, centred | 4 x 4 x 0.25 plate | 1.13 (0.513) |
+| cap plate | 1 | flat bar 1/4 x 4 | 4 (102) | 1 x 1.312 hole, centered | 4 x 4 x 0.25 plate | 1.13 (0.513) |
 | jacking nut | 1 | heavy hex nut 1-1/4"-7 UNC | 0 (0) |  | 1-1/4"-7 UNC heavy hex nut | 0.76 (0.345) |
 | jack screw | 1 | 1-1/4"-7 UNC rod | 13.5 (343) |  | 1-1/4"-7 UNC rod | 4.15 (1.88) |
 | stop nut | 1 | hex nut 1-1/4"-7 UNC | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.0907) |
@@ -55,19 +55,19 @@ CAD: [`D3-A.step`](../../cad/step/D3-A.step) with pad and beam, [`D3-A_jack_only
 
 | joint | size | length, in (mm) |
 |---|---|---|
-| body pipe to base plate, all round | 3/16 in (4.8 mm) fillet | 11 (279) |
-| cap plate to pipe, all round | 3/16 in (4.8 mm) fillet | 11 (279) |
+| body pipe to base plate, all around | 3/16 in (4.8 mm) fillet | 11 (279) |
+| cap plate to pipe, all around | 3/16 in (4.8 mm) fillet | 11 (279) |
 | stop nut or collar to the screw end | 1/8 in (3.2 mm) fillet | 3.9 (99.1) |
-| head nut to the screw end, all round | 3/16 in (4.8 mm) fillet | 3.9 (99.1) |
+| head nut to the screw end, all around | 3/16 in (4.8 mm) fillet | 3.9 (99.1) |
 
 ### Steps
 
 1. **Cut** every piece in the cut list. Square the pipe ends: a 1/16 in (1.6 mm) gap under a square is the limit. Break all sharp edges.
-2. **Drill** (do not torch): one 1-5/16 in (33.3 mm) hole in the centre of the cap plate.
-3. **Base:** stand the pipe on the centre of the base plate, tack at four points, check it is square both ways, then weld all round.
+2. **Drill** (do not torch): one 1-5/16 in (33.3 mm) hole in the center of the cap plate.
+3. **Base:** stand the pipe on the center of the base plate, tack at four points, check it is square both ways, then weld all around.
 4. **Screw:** weld the stop nut or collar on the bottom end of the screw, pass the screw up through the cap plate from below, then thread the jacking nut on from the top.
-5. **Head:** run the second nut flush with the top of the screw and weld it all round.
-6. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
+5. **Head:** run the second nut flush with the top of the screw and weld it all around.
+6. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all around.
 7. **Welds:** E6011 1/8 in (3.2 mm) stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in (25.4 mm) back from the joint and weld outdoors.
 8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
 9. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in (1.6 mm) across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
@@ -172,7 +172,7 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ## Against the McIlhenny house demands
 
-- Braced allowable 2,324 lb (10.3 kN) against 6,080 lb (a pier with both neighbours unloaded): short of it.
+- Braced allowable 2,324 lb (10.3 kN) against 6,080 lb (a pier with both neighbors unloaded): short of it.
 - Free-standing allowable at 2 degrees 2,320 lb (10.3 kN) against 3,040 lb (one pier while lifting): short of it.
 - Turning limit 3,567 lb (15.9 kN) against 4,560 lb (leading the lift): short of it; lift with a bottle jack and use this jack to hold.
 
@@ -201,7 +201,7 @@ Method levels: hand (closed-form), model (beam, frame or stack model), solid FE 
 | [A beam whose underside is not level](../evidence.md#slope) | solid FE (generic case, not this build): `results/tables/fea_tall_head_bed.csv`: 14 rows, finest mesh 0.25 in (6.3 mm), up to 230,263 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 11 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
-| [Geometry and mass](../evidence.md#geometry) | **not analysed** |
+| [Geometry and mass](../evidence.md#geometry) | **not analyzed** |
 | Second analysis in SolidWorks Simulation | **none** |
 | Load test | **none** |
 

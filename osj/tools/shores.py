@@ -99,7 +99,7 @@ def shore(H, lap=None, with_slip=True, wet=True, nseg=24, bow_sign=1.0, bow=0.0)
 
 # ---- the shore as built (docs/tools/shores.md): the maker's way of fixing the clamps [ELLIS-CAT]
 CLAMP_TOP_IN = 2.0          # top clamp below the top of the lower post
-CLAMP_SPACING_IN = 12.0     # second clamp below the first, centre to centre
+CLAMP_SPACING_IN = 12.0     # second clamp below the first, center to center
 CLAMP_END_IN = 3.0          # the model's clamps sit this far from each end of the lap
 MAKER_LAP_IN = CLAMP_SPACING_IN + 2 * CLAMP_END_IN      # the lap that puts the model's clamps 12 in apart
 CLAMP_PRICE = (14.32, "OCM-CLAMP")                      # $ each, 4x4 shore clamp, online

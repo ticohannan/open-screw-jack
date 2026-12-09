@@ -141,7 +141,7 @@ fig, ax = plt.subplots(1, 2, figsize=(12, 4.6))
 def plate(a, x0, y0, w, h, **kw):
     a.add_patch(Rectangle((x0, y0), w, h, fill=True, fc=kw.get("fc", "#d9d9d9"), ec="k", lw=1))
 j = dz.BY_KEY["C1R"]; r_ = j.rocker; st_ = r_["seat_t"]; Ro, wall = pipe.OD / 2, pipe.t_nom; Rb = r_["bar_d"] / 2
-yb = st_ + wall + Rb                      # bar centre above the bottom of the welded head plate
+yb = st_ + wall + Rb                      # bar center above the bottom of the welded head plate
 tp0 = st_ + wall + 2 * Rb                 # underside of the top plate
 # along the beam (section through the bar): the rocking view
 a = ax[0]; Ls, Lt, tt = r_["seat_len"], j.head_len, j.top[2]
@@ -184,7 +184,7 @@ fig.tight_layout(); fig.savefig(FIG / "ROCKER_head.png", dpi=130); plt.close(fig
 # %% [markdown]
 # ## Loose channel head for the joist jacks
 # `designs.LOOSE_VARIANTS` (J1L, J1-CL): the welded builds J1 and J1-C with the head left loose on a nut welded
-# round the screw's top. Writes `head_loose_compare.csv`, `head_loose_pieces.csv`, `head_loose_checks.csv` and
+# around the screw's top. Writes `head_loose_compare.csv`, `head_loose_pieces.csv`, `head_loose_checks.csv` and
 # `results/figs/LOOSE_head.png`.
 
 # %%
@@ -228,7 +228,7 @@ def piece(a, x0, y0, w, h, fc="#d9d9d9", **kw):
     a.add_patch(Rectangle((x0, y0), w, h, fc=fc, ec="k", lw=1, **kw))
 for a, (pw, title) in zip(ax, ((W, "Across the joist"), (Lh, "Along the joist: the head follows the joist's slope"))):
     piece(a, -D / 2, -2.0, D, 2.0, fc="#f0f0f0")                      # screw
-    piece(a, -af / 2, -hn, af, hn, fc="#fdae6b")                      # head nut round the screw's top
+    piece(a, -af / 2, -hn, af, hn, fc="#fdae6b")                      # head nut around the screw's top
     piece(a, -D / 2, -hn, D, hn, fc="#f0f0f0", ls="--")
     for sgn in (-1, 1):                                               # collar walls in section
         x0 = sgn * cp.ID / 2 if sgn > 0 else -cp.OD / 2
@@ -238,21 +238,78 @@ for a, (pw, title) in zip(ax, ((W, "Across the joist"), (Lh, "Along the joist: t
 a = ax[0]
 for sgn in (-1, 1):
     piece(a, sgn * gap / 2 if sgn > 0 else -gap / 2 - lt, tt, lt, lh, fc="#a1d99b")
-a.add_patch(Rectangle((-0.75, tt), 1.5, 3.0, fill=False, ls=":", ec="0.4")); a.text(0, tt + 2.5, "2x joist", ha="center", fontsize=8, color="0.3")
-for txt, xy, xt in ((f"head plate {size(W, Lh, tt)}, loose, no hole", (-W / 2 + 0.3, tt / 2), (-5.5, 1.4)),
-                    (f"lugs {size(lt, lh)} on edge, {frac(gap)} clear,\none lag through each", (gap / 2 + lt, tt + lh * 0.6), (2.0, 2.4)),
+a.add_patch(Rectangle((-0.75, tt), 1.5, 3.0, fc="#f3e6c8", ls=":", ec="0.4")); a.text(0, tt + 2.6, "2x joist", ha="center", fontsize=8, color="0.3")
+sw = (gap - 1.5) / 2
+for sgn in (-1, 1):                                                   # side shims and the two lags, drawn in one section though they are 2 in apart along the joist
+    piece(a, 0.75 if sgn > 0 else -0.75 - sw, tt, sw, lh, fc="#bcbddc")
+    xo = sgn * (gap / 2 + lt); zl = tt + lh / 2 + sgn * 0.25
+    a.add_patch(Rectangle((min(xo, xo - sgn * 1.5), zl - 0.125), 1.5, 0.25, fc="#636363", ec="k", lw=0.6, zorder=4))
+    a.add_patch(Rectangle((xo if sgn > 0 else xo - 0.17, zl - 0.22), 0.17, 0.44, fc="#636363", ec="k", lw=0.6, zorder=4))
+a.annotate(f"side shims, {frac(sw)} each side,\nfill the lugs to the joist", (-0.75 - sw / 2, tt + lh * 0.85), xytext=(-5.5, 3.1), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
+a.annotate("1/4 x 1-1/2 lag through each lug\n(the two are 2 in apart along the joist)", (gap / 2 + lt + 0.17, tt + lh / 2 + 0.25), xytext=(2.0, 3.25), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
+for txt, xy, xt in ((f"head plate {size(W, Lh, tt)}, loose, no hole", (-W / 2 + 0.3, tt / 2), (-5.5, 0.9)),
+                    (f"lugs {size(lt, lh)} on edge, {frac(gap)} clear", (gap / 2 + lt, tt + lh * 0.2), (2.0, 1.2)),
                     (f"collar: {frac(ch)} slice of {cp.label} pipe,\n3 tacks to the plate", (cp.OD / 2 - 0.05, -ch / 2), (2.0, -0.9)),
-                    (f"head nut: {j.screw.label.split(' ')[0]} hex nut, {frac(af)} across flats,\nwelded round the screw, top ground flat, left dry", (-af / 2, -hn * 0.75), (-5.5, -1.5)),
+                    (f"head nut: {j.screw.label.split(' ')[0]} hex nut, {frac(af)} across flats,\nwelded around the screw, top ground flat, left dry", (-af / 2, -hn * 0.75), (-5.5, -1.5)),
                     ("screw", (D / 2, -1.6), (2.0, -1.9))):
     a.annotate(txt, xy, xytext=xt, fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
 a = ax[1]
 piece(a, -Lh / 2, tt, Lh, lh, fc="#a1d99b", alpha=0.5)
-a.add_patch(Rectangle((-5.2, tt), 10.4, 2.6, fill=False, ls=":", ec="0.4")); a.text(0, tt + 2.25, "joist", ha="center", fontsize=8, color="0.3")
-a.add_patch(Circle((0, tt + lh / 2), 0.156, fc="w", ec="k")); a.annotate("5/16 hole for the lag", (0.15, tt + lh / 2), xytext=(1.2, tt + lh / 2 - 0.1), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
+a.add_patch(Rectangle((-5.2, tt), 10.4, 2.6, fill=False, ls=":", ec="0.4")); a.text(-4.6, tt + 2.25, "joist", ha="center", fontsize=8, color="0.3")
+a.add_patch(Circle((dz.LUG_LAG_OFFSET, tt + lh / 2), 0.156, fc="w", ec="k")); a.add_patch(Circle((-dz.LUG_LAG_OFFSET, tt + lh / 2), 0.156, fc="w", ec="0.5", ls="--"))
+a.annotate("5/16 holes for the lags: near lug solid,\nfar lug dashed, 2 in apart", (dz.LUG_LAG_OFFSET + 0.15, tt + lh / 2), xytext=(1.5, tt + lh + 0.3), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
 a.annotate("", (-Lh / 2, -2.05), (Lh / 2, -2.05), arrowprops=dict(arrowstyle="<->", lw=0.7)); a.text(1.3, -2.35, f"head {Lh:g} in along the joist", fontsize=8)
 a.annotate(f"{frac(hn - ch)} of the hex shows below\nthe collar for a wrench", (-af / 2, -(hn + ch) / 2), xytext=(-5.5, -1.5), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
 fig.suptitle("J1-CL loose channel head (J1L is the same with its own sizes)", fontsize=10)
 fig.tight_layout(); fig.savefig(FIG / "LOOSE_head.png", dpi=130); plt.close(fig)
+
+# %% [markdown]
+# ## How the slope runs are set up (schematic)
+# `results/figs/SLOPE_setup.png`: what the solid model of case f11 holds, loads and turns for each kind of head.
+
+# %%
+from matplotlib.patches import Polygon as _Poly, FancyArrowPatch as _Arrow
+import textwrap as _tw
+def _jk(a, kind):
+    """One jack in elevation under a beam turned about a pivot: kind = welded | lowgap | loose | rocker."""
+    R_ = lambda x, z, w, h, fc, **kw: a.add_patch(Rectangle((x, z), w, h, fc=fc, ec="k", lw=0.9, **kw))
+    th = math.radians(5.0); zt = 3.2
+    if kind == "lowgap":
+        R_(-1.6, -0.5, 3.2, 0.5, "#e6cfa5"); a.text(-1.55, -0.72, "wood pad: contact that can open", fontsize=7.5, va="top")
+        R_(-1.0, 0.0, 2.0, 0.15, "#c9ced6"); R_(-0.3, -0.35, 0.6, 0.7, "#fdae6b"); R_(-0.12, -0.3, 0.24, 2.3, "#aab2bc"); R_(-0.3, 1.7, 0.6, 0.3, "#fdae6b"); zt = 2.0
+    else:
+        a.plot([-1.3, 1.3], [0, 0], color="k", lw=1.2)
+        for x in [-1.2 + 0.2 * i for i in range(13)]:
+            a.plot([x, x - 0.15], [0, -0.18], color="k", lw=0.6)
+        a.text(-1.3, -0.3, "base held", fontsize=7.5, va="top")
+        R_(-0.9, 0.0, 1.8, 0.12, "#c9ced6"); R_(-0.28, 0.12, 0.56, 1.7, "#d9dde3"); R_(-0.45, 1.82, 0.9, 0.1, "#c9ced6"); R_(-0.22, 1.92, 0.44, 0.22, "#fdae6b"); R_(-0.1, 0.5, 0.2, zt - 0.5, "#aab2bc")
+        if kind == "loose":
+            R_(-0.26, zt - 0.2, 0.52, 0.2, "#fdae6b")
+        if kind == "rocker":
+            R_(-0.7, zt, 1.4, 0.1, "#c9ced6"); a.add_patch(Circle((0, zt + 0.22), 0.12, fc="#636363", ec="k")); zt += 0.34
+    c, s_ = math.cos(th), math.sin(th); rot = lambda x, z, x0=0.0, z0=zt: (x0 + x * c - z * s_, z0 + x * s_ + z * c)
+    a.add_patch(_Poly([rot(-0.75, 0), rot(0.75, 0), rot(0.75, 0.12), rot(-0.75, 0.12)], closed=True, fc="#c9ced6", ec="k", lw=0.9))            # head plate, following the beam
+    a.add_patch(_Poly([rot(-2.0, 0.12), rot(2.0, 0.12), rot(2.0, 1.5), rot(-2.0, 1.5)], closed=True, fc="#e6cfa5", ec="k", lw=0.9))            # the beam
+    for x in [-0.6 + 0.2 * i for i in range(7)]:                                                                                                # the bed of springs in the wood over the head
+        p0, p1 = rot(x, 0.14), rot(x, 0.42); a.plot([p0[0], p1[0]], [p0[1], p1[1]], color="#8c6d31", lw=1.0)
+    for zp, mk, lab in ((0.12, "o", "underside"), (0.81, "X", "mid-depth (rated)"), (1.5, "o", "top")):
+        px, pz = rot(0, zp); a.plot([px], [pz], marker=mk, ms=7 if mk == "X" else 4, color="#c62828", zorder=6); a.text(px + 2.15, pz, lab, fontsize=7.5, color="#c62828", va="center")
+    a.text(2.15, zt + 1.95, "pivot of the turn:", fontsize=7.5, color="#c62828")
+    a.add_patch(_Arrow((0, zt + 2.6), (0, zt + 1.62), arrowstyle="-|>", mutation_scale=11, color="#c62828", lw=1.6)); a.text(0.12, zt + 2.35, "P", color="#c62828", fontsize=9)
+    a.set_aspect("equal"); a.axis("off"); a.set_xlim(-2.6, 4.6); a.set_ylim(-1.3, 6.4)
+
+
+fig, axs = plt.subplots(1, 4, figsize=(15, 6.2))
+for a, (kind, title, cap) in zip(axs, (
+        ("welded", "Welded head (C1, C1A, S1, J1, J1-C)", "Head plate bonded to the screw. Load P first, then the beam is turned in steps to 1.5 deg. The screw has to bend to follow it. Read: the screw's stress by beam theory against 36 ksi."),
+        ("lowgap", "Low-gap jack on its pad (X1, X2)", "The nut hangs through the base plate; the base plate sits on a wood pad it can lift off. The head plate is loose on the wrench nut with friction. Run with the base held as well."),
+        ("loose", "Loose channel head (J1L, J1-CL)", "The head plate sits on a nut welded around the screw's top, with friction, under one 2x on edge. Run at two friction values, on the pad, and with the stiffer bed."),
+        ("rocker", "Rocker head (C1R, C1AR, S1R)", "A round bar under a loose top plate lies in a half pipe welded on the head plate, with contact and friction, dry and greased. The bar rolls as the beam turns."))):
+    _jk(a, kind); a.set_title(title, fontsize=9.5, loc="left")
+    a.text(0.0, -0.02, "\n".join(_tw.wrap(cap, 50)), fontsize=8, va="top", color="0.2", transform=a.transAxes)
+fig.suptitle("Case f11 with a slope: what is held, loaded and turned (schematic; the 5 deg tilt is drawn several times too large)\n"
+             "Brown strokes: the beam's wood over the head, a bed of springs; every rated row is also run with the bed 2 and 4 times stiffer.", fontsize=10)
+fig.tight_layout(rect=(0, 0.17, 1, 0.92)); fig.savefig(FIG / "SLOPE_setup.png", dpi=130); plt.close(fig)
 
 # %% [markdown]
 # ## Page
@@ -274,24 +331,28 @@ L += ["", f"The free-standing figures are for a jack standing alone, leaning 2 d
       "Across the beam the rocker does not turn and both heads give the same figure.", "",
       "Use the welded head where the beam is level along its length within the limit below, or where the jack is braced. Use the rocker head where the beam slopes more than that, "
       "or where it will be lifted unevenly from one end. The low-clearance builds X1 and X2 already have loose heads ([`docs/low_clearance.md`](low_clearance.md)).", "",
+      "## How the slope runs are set up", "",
+      "![slope test setup](../results/figs/SLOPE_setup.png)", "",
+      "Every slope figure on this page comes from the same solid model (case f11, [`docs/solid_cases.md`](solid_cases.md)) with the head and base of the build in question. "
+      "The load goes on first; the beam is then turned about a line across it, at its mid-depth for the rated figure and at its underside and its top for the bracket. Nothing has been tested.", "",
       "## Welded head: how much slope it can follow", "",
       "Measure the slope of the beam's underside along its length over 2 ft (610 mm) with a digital level before setting a welded-head jack. "
       f"The screw first yields when the beam slopes by the figures below. They are rated with the beam turning about its mid-depth, {dec(PV)} above its underside "
       "(a beam that bends turns about its middle, so its underside slides over the head by the slope times half its depth); "
       f"the bracket gives the same with the beam turning about its underside and about its top ({dec(BR[1])} up).", "",
-      "| jack | load | **rated: slope at first yield of the screw** | wood bed as modelled | bed 2 times stiffer | bed 4 times stiffer | body on its pad (bed as modelled) | bracket: underside / top | beam edge crushes at | mesh |",
+      "| jack | load | **rated: slope at first yield of the screw** | wood bed as modeled | bed 2 times stiffer | bed 4 times stiffer | body on its pad (bed as modeled) | bracket: underside / top | beam edge crushes at | mesh |",
       "|---|---|---|---|---|---|---|---|---|---|"]
 dg = lambda v: "-" if v is None or pd.isna(v) else f"{v:.2f} deg"
 wr = (slope.wood_crush_deg / slope.slope_at_first_yield_deg).dropna()
 for r in slope.itertuples():
-    fy = pc(r.slope_at_first_yield_deg) if pd.notna(r.slope_at_first_yield_deg) else f"not reached by {r.slope_run_deg:g} deg"
+    fy = pc(r.slope_at_first_yield_deg) if pd.notna(r.slope_at_first_yield_deg) else f"no yield up to {r.slope_run_deg:g} deg"
     L.append(f"| {r.jack} | {lbf(r.load_lb)} | **{fy}** | {dg(r.spring_bed_deg)} | {dg(r.bed2_deg)} | {dg(r.bed4_deg)} | {dg(r.pad_deg) if pd.notna(r.pad_run_deg) else 'not run'} | {dg(r.first_yield_pivot_low_deg)} / {dg(r.first_yield_pivot_high_deg)} | "
              f"{dg(r.wood_crush_deg) if pd.notna(r.wood_crush_deg) else 'not reached'} | {dec(r.mesh_h_in)} |")
 L += ["", "Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head "
       "(the largest stress at the screw's bonded corners grows with the mesh and is not used). "
       "From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, "
       "[`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. "
-      "**The rated slope is the lowest of three runs of the wood bed.** The beam's wood under the head is modelled as a bed of springs; a solid beam spreads the load along its grain and is "
+      "**The rated slope is the lowest of three runs of the wood bed.** The beam's wood under the head is modeled as a bed of springs; a solid beam spreads the load along its grain and is "
       "2 to 3.5 times stiffer in turning than those springs (case f19), and a stiffer bed bends the screw sooner. Each rated row was therefore run again with the bed 2 and 4 times stiffer, "
       f"and the rating takes the lowest: {100 * (1 - (slope.slope_at_first_yield_deg / slope.spring_bed_deg).max()):.0f} to {100 * (1 - (slope.slope_at_first_yield_deg / slope.spring_bed_deg).min()):.0f} % below the spring-bed figure. "
       "With the body standing on its pad in place of a held base the limit is higher, so the held base is the rated one. The bracket and the beam-edge column are from the spring-bed run. "
@@ -304,7 +365,7 @@ L += ["", "Screw stress by beam theory: axial stress and bending fitted across t
       "| jack | head | under | load | screw when level | slope at first yield of the screw | bracket: underside / top | largest screw stress in the run | wood edge crushes at | mesh |",
       "|---|---|---|---|---|---|---|---|---|---|"]
 ks = lambda v: f"{v / 1000:.1f} ksi ({v * 0.00689476:.0f} MPa)" if v is not None and pd.notna(v) else "-"
-nr = lambda v, run: (f"{v:.2f} deg" if pd.notna(v) else (f"none to {run:g} deg" if run is not None and pd.notna(run) else "-"))
+nr = lambda v, run: (f"{v:.2f} deg" if pd.notna(v) else (f"no yield up to {run:g} deg" if run is not None and pd.notna(run) else "-"))
 VARIANTS = {"pad2": "base on two 2x", "pad_btn75": "3/4 in button on the wrench nut, base on its pad", "pad_btn50": "1/2 in button on the wrench nut, base on its pad",
             "btn75": "3/4 in button on the wrench nut, base held",
             "pad_btn75_g16": "3/4 in button, seat greased (friction 0.16), base on its pad", "btn75_g16": "3/4 in button, seat greased (friction 0.16), base held",
@@ -379,9 +440,9 @@ if len(var):
     L += ["", "Reading the table:", ""]
     if len(b75) >= 2:
         f_ = lambda r_: ("no yield" if pd.isna(r_.first_yield_deg) else f"{r_.first_yield_deg:.2f} deg"); g_ = lambda r_: ("no yield" if pd.isna(r_.as_built_deg) else f"{r_.as_built_deg:.2f} deg")
-        L.append(f"- **A button on X1's wrench nut** keeps the bearing near the centre. At {lbf(b75.load_lb.iloc[-1])} it moves first yield from {g_(b75.iloc[-1])} to {f_(b75.iloc[-1])}; "
+        L.append(f"- **A button on X1's wrench nut** keeps the bearing near the center. At {lbf(b75.load_lb.iloc[-1])} it moves first yield from {g_(b75.iloc[-1])} to {f_(b75.iloc[-1])}; "
                  f"at {lbf(b75.load_lb.iloc[0])} it goes the other way, from {g_(b75.iloc[0])} to {f_(b75.iloc[0])}. "
-                 "The cause is friction on the button, not the head's moment: with the bearing held near the centre the plate drags the screw's top sideways as the beam's underside slides. "
+                 "The cause is friction on the button, not the head's moment: with the bearing held near the center the plate drags the screw's top sideways as the beam's underside slides. "
                  + (lambda g5, g16: (f"With the seat's friction at 0.05 the screw does not yield at either load ({ks(g5.max_psi.max())} at most); at 0.16, this project's figure for greased steel, "
                                      f"it yields at {' and '.join(f_(r_) for r_ in g16.itertuples())}, about where the dry button does. Grease does not get the friction low enough, so the button is not adopted.")
                     if len(g5) and len(g16) else "")(var[var.label == "pad_btn75_g"], var[var.label == "pad_btn75_g16"].sort_values("load_lb")))
@@ -397,8 +458,8 @@ if len(rock):
           "| jack | bar | friction* | load | screw stress, beam level | at 1 deg | largest to the end of the run | slope at first yield | bracket: underside / top | mesh |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rock.sort_values(["jack", "load_lb", "friction"]).itertuples():
-        fy = pc(r.slope_at_first_yield_deg) if pd.notna(r.slope_at_first_yield_deg) else f"not reached by {r.slope_run_deg:g} deg"
-        br = " / ".join(dg(v) if pd.notna(v) else f"not by {r.slope_run_deg:g} deg" for v in (r.first_yield_pivot_low_deg, r.first_yield_pivot_high_deg))
+        fy = pc(r.slope_at_first_yield_deg) if pd.notna(r.slope_at_first_yield_deg) else f"no yield up to {r.slope_run_deg:g} deg"
+        br = " / ".join(dg(v) if pd.notna(v) else f"no yield up to {r.slope_run_deg:g} deg" for v in (r.first_yield_pivot_low_deg, r.first_yield_pivot_high_deg))
         L.append(f"| {r.jack}R | {r.bar} | {r.friction:g} | {lbf(r.load_lb)} | {ks(r.screw_psi_level)} | {ks(r.screw_psi_1deg)} | {ks(r.screw_psi_max)} | {fy} | {br} | {dec(r.mesh_h_in)} |")
     wl = slope.groupby("jack").slope_at_first_yield_deg.min()
     rk_fy = rock[rock.bar == dz.ROCKER_BAR].slope_at_first_yield_deg
@@ -420,10 +481,10 @@ L += [
       "![rocker head](../results/figs/ROCKER_head.png)", "",
       "| piece | C1 and C1A | S1 | stock | where to buy |", "|---|---|---|---|---|"]
 p1, p2 = pieces.set_index("jack").loc["C1"], pieces.set_index("jack").loc["S1"]
-L += [f"| loose top plate, 2 lag holes 7/16 in (11 mm) on the long centre line 3/4 in (19 mm) from each end | {p1.top_plate} in | {p2.top_plate} in | A36 flat bar | Steel Supply L.P., Houston [SSLP]; the 4 x 6 x 1/2 blank is the same piece as the X1 head plate; 3/4 x 4 is not among the listed flat sizes (cut from 3/4 in plate, as for the S1 head) |",
+L += [f"| loose top plate, 2 lag holes 7/16 in (11 mm) on the long center line 3/4 in (19 mm) from each end | {p1.top_plate} in | {p2.top_plate} in | A36 flat bar | Steel Supply L.P., Houston [SSLP]; the 4 x 6 x 1/2 blank is the same piece as the X1 head plate; 3/4 x 4 is not among the listed flat sizes (cut from 3/4 in plate, as for the S1 head) |",
       f"| bar | {inch(r0['bar_d'])} round x {inch(r0['len'])} | same | A36 hot-rolled round | Steel Supply L.P., Houston [SSLP-RND] |",
       f"| half pipe | 1 in Sch 40, {inch(r0['len'])} long, split lengthwise | same | 1 in x 6 in black steel nipple: one makes two halves | The Home Depot [HD-NIP1] |",
-      f"| end stops, 2 | {size(tab_t, tab_w, tab_h)} in | same | offcut of the 3/8 x 4 flat bar the jack's plates come from | Steel Supply L.P. [SSLP] |",
+      f"| end stops, 2 | {size(tab_t, tab_w, tab_h)} in | same | cutoff of the 3/8 x 4 flat bar the jack's plates come from | Steel Supply L.P. [SSLP] |",
       f"| welds | flare-bevel, both sides, bar to top plate and half pipe to head plate, {inch(r0['len'])} each; end stops: 1/8 in (3 mm) fillet each side | same | E7018 | as the jack |", "",
       "| jack | added height | added weight | material, each* |", "|---|---|---|---|"]
 for r in pieces.itertuples():
@@ -432,12 +493,12 @@ L += ["", f"Material: plate at the cheapest listed stick per inch [SSLP], bar by
       "## Rocker head: build steps", "",
       "1. Build the jack with its welded head as drawn.",
       "2. Cut the middle 3 in (76 mm) of a 1 in x 6 in black nipple (clear of the threads) and split it lengthwise through its axis with a cut-off wheel or band saw. Grind the cut edges flat and break the inside corners; each half is one seat.",
-      "3. Mark the centre line of the welded head plate across the beam (the plate's short way). Lay a half pipe on it, open side up, centred on the screw, and weld it with a flare-bevel weld along both sides.",
-      "4. Cut the bar 3 in (76 mm) long and grind the ends square. Mark the top plate's centre line across its short way, lay the bar on it centred, and weld it with a flare-bevel weld along both sides. Drill the two lag holes.",
+      "3. Mark the center line of the welded head plate across the beam (the plate's short way). Lay a half pipe on it, open side up, centered on the screw, and weld it with a flare-bevel weld along both sides.",
+      "4. Cut the bar 3 in (76 mm) long and grind the ends square. Mark the top plate's center line across its short way, lay the bar on it centered, and weld it with a flare-bevel weld along both sides. Drill the two lag holes.",
       f"5. Set the bar in the half pipe and weld the two end stops under the top plate, one at each end of the bar, each {inch(1 / 16)} clear of the half pipe's end, so the top plate cannot slide off across the beam.",
       "6. Clean the bar and the inside of the half pipe of scale and spatter so the bar turns freely. Leave them dry.", "",
       "## Rocker head: use steps", "",
-      "1. Lag the top plate to the underside of the beam, long side along the beam, centred where the jack will stand.",
+      "1. Lag the top plate to the underside of the beam, long side along the beam, centered where the jack will stand.",
       "2. Set the jack under it on its pad ([`docs/site_kit.md`](site_kit.md)) and run the screw up until the bar seats in the half pipe; check that the end stops straddle the half pipe.",
       f"3. Lift. If the jack stands free, brace it along the beam unless its free-standing figure above passes {lbf(kit.DEMAND_WORK)}.",
       "4. Keep grit out of the half pipe; check that the top plate turns on the bar before each lift.", "",
@@ -466,6 +527,9 @@ for k in LKEYS:
     jw, jl = dz.BY_KEY[k], dz.BY_KEY[k + "L"]; pv = dz.design_site(jw).beam["t"] / 2
     for load in sorted(sl[sl.variant == f"{k} pivot {pv:g}"].load_lb.unique()):
         w = srow(k, pv, load); own = srow(k + "L", pv, load); own74 = srow(k + "L", pv, load, "mu74"); trial = srow(k, pv, load, "loose")
+        ss = srow(k + "L", pv, load, "ss")                     # the same run with smaller steps, where the first one stopped
+        if own is not None and own.slope_run_deg < 0.05 and ss is not None:
+            own = ss
         stopped = own is not None and own.slope_run_deg < 0.05 and own74 is not None
         if stopped:
             own = own74
@@ -475,13 +539,13 @@ for k in LKEYS:
         if r is None:
             continue
         lrun.append(dict(build=jl.key, load_lb=load, welded_deg=min(wb) if wb else None, welded_run_deg=w.slope_run_deg,
-                         **{f"{lb_}_deg": fyd(x) for lb_, x in extra.items()}, **{f"{lb_}_psi": None if x is None else x.screw_nominal_psi_max for lb_, x in extra.items()}, first_yield_deg=fyd(r), slope_run_deg=r.slope_run_deg, max_psi=r.screw_nominal_psi_max,
+                         **{f"{lb_}_deg": fyd(x) for lb_, x in extra.items()}, **{f"{lb_}_psi": None if x is None else x.screw_nominal_psi_max for lb_, x in extra.items()}, first_yield_deg=min([v for v in [fyd(r)] + [fyd(x) for x in extra.values()] if v is not None and pd.notna(v)], default=None), as_run_deg=fyd(r), slope_run_deg=r.slope_run_deg, max_psi=r.screw_nominal_psi_max,
                          max_at_deg=r.slope_at_nominal_max_deg, mesh_h_in=r.mesh_h_in, as_built=own is not None,
                          nut=(f"{frac(jl.head_af)} hex nut (as built)" + (", seat friction 0.74; the run at 0.3 stopped at the first tilt step" if stopped else ", seat friction 0.3")) if own is not None else f"trial: {frac(jw.af)} across flats, 1/2 high (narrower than the build's {frac(jl.head_af)} nut)"))
 lv = pd.DataFrame(lrun); lv.to_csv(TAB / "head_loose_slope.csv", index=False)
 L += ["## Loose channel head for the joist jacks (J1L, J1-CL)", "",
-      "J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to the screw. A standard hex nut of the screw's thread is welded round the screw's top, flush with its end, "
-      "and the head plate with its lugs sits on that nut, kept centred by a slice of pipe tacked under the plate. Pipe, plates, screw, jacking nut and lugs are those of the welded build. "
+      "J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to the screw. A standard hex nut of the screw's thread is welded around the screw's top, flush with its end, "
+      "and the head plate with its lugs sits on that nut, kept centered by a slice of pipe tacked under the plate. Pipe, plates, screw, jacking nut and lugs are those of the welded build. "
       "Both stay in the list: each is the better one somewhere.", "",
       "![loose channel head](../results/figs/LOOSE_head.png)", "",
       "### Welded or loose", "",
@@ -495,7 +559,7 @@ L += ["", "Cost as on the portfolio pages ([`docs/cost.md`](cost.md)): whole sti
 L += ["", "Method: the hand checks of [`docs/decision_table.md`](decision_table.md) for the rating; the free-standing figure is the rocking estimate with a factor of 2.5, the loose head taken as a hinge at the head nut. "
       "The rating does not change: it is set below the head in both builds. Free-standing, the loose build carries less or nothing, because the head no longer steadies the jack.", ""]
 if len(lv):
-    L += ["| build | load | welded, rated: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |", "|---|---|---|---|---|---|---|"]
+    L += ["| build | load | welded, rated: slope at first yield of the screw | loose, rated (lowest of its runs): slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |", "|---|---|---|---|---|---|---|"]
     for r in lv.sort_values(["build", "load_lb"]).itertuples():
         L.append(f"| {r.build} | {lbf(r.load_lb)} | {nr(r.welded_deg, r.welded_run_deg)} | {nr(r.first_yield_deg, r.slope_run_deg)} | {ks(r.max_psi)} at {r.max_at_deg:g} deg | {r.nut} | {dec(r.mesh_h_in)} |")
     low_l = lv[lv.load_lb == lv.load_lb.min()]; hi_l = lv[lv.load_lb == lv.load_lb.max()]
@@ -504,14 +568,16 @@ if len(lv):
           + "; ".join(f"{r.build} at {lbf(r.load_lb)}: " + ", ".join(f"{nm} {'no yield' if pd.isna(getattr(r, lb_ + '_deg')) else dg(getattr(r, lb_ + '_deg'))}"
                                                                      for lb_, nm in (("mu74", "friction 0.74"), ("pad", "on pad"), ("bed4", "bed 4x")) if pd.notna(getattr(r, lb_ + "_psi")))
                       for r in lv.sort_values(["build", "load_lb"]).itertuples() if any(pd.notna(getattr(r, lb_ + "_psi")) for lb_ in ("mu74", "pad", "bed4"))) + "."
-          + ("" if lv.as_built.all() else " **Rows marked trial were run before the build was fixed, on a nut narrower than the hex nut the build uses. A wider nut lets the bearing move farther off the screw's centre, "
+          + ("" if lv.as_built.all() else " **Rows marked trial were run before the build was fixed, on a nut narrower than the hex nut the build uses. A wider nut lets the bearing move farther off the screw's center, "
              "so the as-built limits may be lower; those rows are an indication until the as-built runs replace them.**"), "",
           "- **At " + lbf(low_l.load_lb.iloc[0]) + ", about what one joist puts on a jack,** the loose head "
           + ("takes the slope limit away: the screw does not reach yield in the run." if low_l.first_yield_deg.isna().all() else "raises the slope limit.")
           + " The plate rocks on the nut and the screw stays nearly straight.",
           "- **At the " + lbf(hi_l.load_lb.iloc[0]) + " rating** the load holds the plate flat on the nut and the screw has to bend again: "
           + "; ".join(f"{r.build} {nr(r.first_yield_deg, r.slope_run_deg)} loose against {nr(r.welded_deg, r.welded_run_deg)} welded" for r in hi_l.itertuples())
-          + ". At that load neither head is for a sloping joist.", ""]
+          + ". These are the lowest of each build's runs: with the wood bed 4 times stiffer the loose head's limit at this load falls as the welded head's does ("
+          + "; ".join(f"{r.build} {dg(r.as_run_deg)} as run, {dg(r.bed4_deg)} with the stiffer bed" for r in hi_l.itertuples() if pd.notna(r.bed4_deg))
+          + "). At that load neither head is for a sloping joist.", ""]
 L += ["### Which to build", "",
       "| | welded head (J1, J1-C) | loose head (J1L, J1-CL) |", "|---|---|---|",
       "| joist level where the jack stands (near mid-span) | either | either |",
@@ -525,24 +591,24 @@ L += ["### Which to build", "",
       "| build | head nut | collar | added weight | where to buy |", "|---|---|---|---|---|"]
 for r in lpc.itertuples():
     L.append(f"| {r.jack} | one {r.thread} plain hex nut, {inch(r.nut_af_in)} across flats, {inch(r.nut_h_in)} high; {inch(r.hex_below_collar_in)} of it shows below the collar for the wrench | "
-             f"{inch(r.collar_h_in)} slice of {r.collar_pipe} black pipe, {dec(r.collar_od_in, 3)} outside, {dec(r.collar_id_in, 3)} bore" + (", an offcut of the body pipe" if r.collar_from_body else "")
-             + f"; {dec(r.slack_in, 2)} slack round the nut's corners" + (" (file the pipe's inside seam flush)" if r.slack_in < 0.1 else "")
+             f"{inch(r.collar_h_in)} slice of {r.collar_pipe} black pipe, {dec(r.collar_od_in, 3)} outside, {dec(r.collar_id_in, 3)} bore" + (", an cutoff of the body pipe" if r.collar_from_body else "")
+             + f"; {dec(r.slack_in, 2)} slack around the nut's corners" + (" (file the pipe's inside seam flush)" if r.slack_in < 0.1 else "")
              + f" | {r.added_weight_lb:.2f} lb ({r.added_weight_lb * 0.4536:.2f} kg) | hex nut ${r.nut_usd:.2f} [{r.nut_tag}] ({r.nut_status}); pipe as the body ([`docs/supplies.md`](supplies.md)) |")
 L += ["", "### Build steps", "",
       "1. Build the body, cap plate, screw and jacking nut as for the welded build. Do not weld the head plate to the screw.",
       "2. **Head nut:** run the hex nut onto the top of the screw until the screw end is level with its top face, "
-      "and weld it to the screw all round on its underside, keeping the weld clear of the flats. Grind the top flat, nut and screw end together, to bright metal. Do not paint or grease it.",
+      "and weld it to the screw all around on its underside, keeping the weld clear of the flats. Grind the top flat, nut and screw end together, to bright metal. Do not paint or grease it.",
       "3. **Head:** weld the two lugs on edge along the head plate as for the welded build, and drill the lag hole in each. The plate has no hole for the screw.",
-      f"4. **Collar:** cut a {inch(dz.COLLAR_H)} slice of the pipe, square, and file the burrs. Scribe its outside circle on the centre of the plate's underside, set the slice on it and tack it with "
-      f"{dz.COLLAR_TACK[2]} tacks {inch(dz.COLLAR_TACK[1])} long, {inch(dz.COLLAR_TACK[0])} fillet, equally spaced round the outside.",
+      f"4. **Collar:** cut a {inch(dz.COLLAR_H)} slice of the pipe, square, and file the burrs. Scribe its outside circle on the center of the plate's underside, set the slice on it and tack it with "
+      f"{dz.COLLAR_TACK[2]} tacks {inch(dz.COLLAR_TACK[1])} long, {inch(dz.COLLAR_TACK[0])} fillet, equally spaced around the outside.",
       "5. Set the head on the nut and check that it sits flat, turns freely and rocks a little each way without the collar binding on the nut.", "",
       "### Use steps", "",
       "1. Set the pad ([`docs/site_kit.md`](site_kit.md)) under the joist where the jack will stand.",
-      "2. Hold the head up under the joist, lugs either side, shim the lugs to the joist's thickness and run one lag through each lug into the joist.",
+      "2. Hold the head up under the joist with a lug on each side, slip the side shims between the lugs and the joist until the head is snug, and run one lag through each lug and its shim into the joist.",
       "3. Stand the jack on the pad under the head and run the screw up until the head nut enters the collar and seats on the plate. Check that the jack is plumb.",
       "4. Brace the jack, or have a second person steady it, until it carries load: it does not stand by itself as the welded build does.",
       "5. Lift by turning the jacking nut. If the screw turns with it, hold the head nut with an open-end wrench below the collar.",
-      "6. Before each lift check that the head nut is still inside the collar all round.", "",
+      "6. Before each lift check that the head nut is still inside the collar all around.", "",
       "### Checks", "",
       "| build | check | result | how |", "|---|---|---|---|"]
 for r in lchk.itertuples():

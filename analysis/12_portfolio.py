@@ -11,7 +11,7 @@
 import sys, pathlib, math, json, os, re
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
-from osj.units import dual          # metric values in brackets after inch-pound ones
+from osj.units import dual          # metric values in parentheses after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, cost, cutlist as cl, drawings as dr, tall, checks as ck, house as hs
 from osj import evidence as evd
@@ -53,7 +53,7 @@ def md(df, fmt="{:,.0f}"):
 
 
 def short(mode):
-    return (mode.replace(" (side grain)", "").replace(" (fillet all round, no end bearing assumed)", "").replace(" (yield line, simply supported edge)", "")
+    return (mode.replace(" (side grain)", "").replace(" (fillet all around, no end bearing assumed)", "").replace(" (yield line, simply supported edge)", "")
             .replace(" (K=2.1 on full height)", "").replace(" (K=2.0)", "").replace(" under load (wear/galling)", " under load").replace(" (Ke=1.0, CD=1.0)", ""))
 
 
@@ -66,7 +66,7 @@ def demand_lines(k, braced, free2, turn, tall_h=None):
         t4 = dem["top_plate_line_plf"] * 4; t8w = 1.5 * dem["top_plate_with_wall_plf"] * 8
         return [f"Eave top-plate lift, a post every 4 ft, roof and ceiling only: {t4:,.0f} lb per post. Allowable {braced:,.0f} lb at {tall_h} ft: {ok(braced, t4)} it.",
                 f"A post every 8 ft, leading, with the wall hanging from the plate: {t8w:,.0f} lb per post: {ok(braced, t8w)} it."]
-    return [f"Braced allowable {braced:,.0f} lb against {R_B:,.0f} lb (a pier with both neighbours unloaded): {ok(braced, R_B)} it.",
+    return [f"Braced allowable {braced:,.0f} lb against {R_B:,.0f} lb (a pier with both neighbors unloaded): {ok(braced, R_B)} it.",
             f"Free-standing allowable at 2 degrees {free2:,.0f} lb against {R_F:,.0f} lb (one pier while lifting): {ok(free2, R_F)} it.",
             f"Turning limit {turn:,.0f} lb against {R_T:,.0f} lb (leading the lift): {ok(turn, R_T)} it" +
             ("." if turn >= R_T else "; lift with a bottle jack and use this jack to hold.")]
@@ -99,7 +99,7 @@ def results_figure(j, ev, path, is_tall):
     if j.lag and k != "D4":
         ax.plot(Ps / 1000, [min(dz.sway_tip_angle(j, site, p, lagged=True)[0], 30) for p in Ps], color=SERIES[2], ls="--", lw=1.4, label="closed form, plates lagged")
     if k == "D4":
-        ax.text(0.5, 0.5, "not analysed for lean:\npositioning screw only", ha="center", va="center", transform=ax.transAxes, color=MUTED)
+        ax.text(0.5, 0.5, "not analyzed for lean:\npositioning screw only", ha="center", va="center", transform=ax.transAxes, color=MUTED)
     ax.set_ylim(0, 25 if is_tall or (j.lag and k != "TS") else None); ax.set_xlabel("load, kip"); ax.set_ylabel("lean, degrees")
     ax.set_title("Lean at which it tips if nothing else holds the house", fontsize=10); ax.legend(fontsize=7.5, frameon=False)
     # (c) allowable vs lean / height
@@ -125,7 +125,7 @@ def results_figure(j, ev, path, is_tall):
         ax.set_xticks(range(len(LEANS))); ax.set_xticklabels([f"{a:g}°" for a in LEANS]); ax.set_xlabel("out of plumb"); ax.set_ylabel("allowable load, kip")
         ax.set_title("Free-standing allowable against lean", fontsize=10); ax.grid(axis="x", visible=False)
     else:
-        ax.text(0.5, 0.5, "not analysed", ha="center", va="center", transform=ax.transAxes, color=MUTED); ax.set_title("Free-standing allowable against lean", fontsize=10)
+        ax.text(0.5, 0.5, "not analyzed", ha="center", va="center", transform=ax.transAxes, color=MUTED); ax.set_title("Free-standing allowable against lean", fontsize=10)
     # (d) bearing surface or bow
     ax = axs[1, 1]
     if is_tall:
@@ -145,7 +145,7 @@ def results_figure(j, ev, path, is_tall):
         if vals:
             ax.bar(range(len(vals)), vals, color=SERIES[0], width=0.6)
             ax.axhline(LIFT / 1000, color=SERIES[1], lw=1); ax.text(len(vals) - 0.5, LIFT / 1000, "pier while lifting ", ha="right", va="bottom", fontsize=7.5, color=SERIES[1])
-            ax.axhline(R_B / 1000, color=MUTED, lw=1, ls="--"); ax.text(len(vals) - 0.5, R_B / 1000, "neighbours unloaded ", ha="right", va="bottom", fontsize=7.5, color=MUTED)
+            ax.axhline(R_B / 1000, color=MUTED, lw=1, ls="--"); ax.text(len(vals) - 0.5, R_B / 1000, "neighbors unloaded ", ha="right", va="bottom", fontsize=7.5, color=MUTED)
             ax.set_xticks(range(len(vals))); ax.set_xticklabels(names, fontsize=7.5)
         else:
             ax.text(0.5, 0.5, "the fender washer bears on a 2x4 block:\nabout 0.7 kip", ha="center", va="center", transform=ax.transAxes, color=MUTED)
@@ -167,7 +167,7 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
         braced, gov, bc = tall.braced(j, wet=(k == "TC"))
         col_, scr_ = tall.column_of(j)
         ev = [r for r in ev if not any(t in r["mode"] for t in ("timber post", "body pipe", "inner pipe column"))]
-        ev.append(dict(mode="column: with bow, off-centre load and the soft screw", nominal=tall.euler(col_, j.height, screw=scr_), omega=None,
+        ev.append(dict(mode="column: with bow, off-center load and the soft screw", nominal=tall.euler(col_, j.height, screw=scr_), omega=None,
                        allowable=bc, note="held at both ends; onset shown is the elastic buckling load", kind="strength"))
     else:
         g = dz.governing(ev); braced, gov = g["allowable"], g["mode"]
@@ -290,10 +290,10 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
               "**Reading.** Elastic buckling of the whole jack is several times the allowable: yielding and wood bearing govern, not elastic instability.", ""]
     if k in recfe.index:
         c = recfe.loc[k]
-        T += ["### 5. Base plate round the recessed nut (CalculiX solid model, 10-node tetrahedra)", "",
+        T += ["### 5. Base plate around the recessed nut (CalculiX solid model, 10-node tetrahedra)", "",
               f"- Nut held along its bore, uniform pad pressure on the underside of the plate. von Mises stress in the plate: {c.plate_vm_psi_per_kip:,.0f} psi per kip; first yield at {c.first_yield_lb:,.0f} lb.",
               f"- A strip cantilevering from the nut gives {c.strip_cantilever_psi_per_kip:,.0f} psi per kip, so the peak is {c.plate_vm_psi_per_kip / c.strip_cantilever_psi_per_kip:.2f} times the strip value. The hand check uses 2.0.",
-              f"- Mean shear on the plate round the nut: {c.mean_shear_at_nut_psi_per_kip:,.0f} psi per kip.", "",
+              f"- Mean shear on the plate around the nut: {c.mean_shear_at_nut_psi_per_kip:,.0f} psi per kip.", "",
               f"![base plate](../../results/figs/L3_recess_{k}.png)", "",
               "**Reading.** The plate first yields at the nut, on the surface, long before it could fold: plastic collapse is about 2.5 times higher. The allowable is kept at or below first yield. "
               "Plate and nut are bonded through the plate thickness in this model; the fillet welds are checked by hand only.", ""]
@@ -316,7 +316,7 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
             rows_.append({"height, ft": hgt, "allowable, lb": a, "governed by": short(g2), "elastic buckling load, lb": tall.euler(col, jj.height, screw=scr),
                           "bow at allowable, in": round(tall.sideways_of(jj, a), 2), "bow at 1,500 lb, in": round(tall.sideways_of(jj, 1500), 2),
                           "bow at 1,500 lb left on (creep 1.5), in": round(tall.sideways_of(jj, 1500, creep=1.5), 2) if k == "TC" else np.nan})
-        T += ["### 4. Column with bow, off-centre load and the soft screw (AISC 360 H1 for pipe, NDS 15.4 for the post)", "", md(pd.DataFrame(rows_)), "",
+        T += ["### 4. Column with bow, off-center load and the soft screw (AISC 360 H1 for pipe, NDS 15.4 for the post)", "", md(pd.DataFrame(rows_)), "",
               f"**Reading.** The column, not the screw or the bearing, sets the load at these heights. Initial bow is taken as length/{'240' if k == 'TC' else '500'} "
               + ("and the treated post is taken as wet. " if k == "TC" else "plus the slop of the slip joint. ") +
               "A bow that keeps growing as load goes on is the warning to stop.", ""]
@@ -326,7 +326,7 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
         for size in ("2x6", "2x8", "2x10"):
             lv, per, _ = hs.joist_prop(size, 24, 12, 50)
             push = hs.FB[size] * 1.15 / hs.joist_stress_at_prop(size, 12, per)
-            jl.append(f"{size} at 24 in centres spanning 12 ft: {lv:,.0f} lb holds it level under 50 psf; the joist reaches its own allowable bending stress {push:.2f} in past level, "
+            jl.append(f"{size} at 24 in centers spanning 12 ft: {lv:,.0f} lb holds it level under 50 psf; the joist reaches its own allowable bending stress {push:.2f} in past level, "
                       f"at {lv + per * push:,.0f} lb on the jack. Turning limit {turn:,.0f} lb and allowable {braced:,.0f} lb both cover that.")
         S += ["## Against joist loads (estimated)", ""] + [f"- {x}" for x in jl] + ["", "Worked through in [`docs/low_clearance.md`](../low_clearance.md).", ""]
     else:

@@ -40,7 +40,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | top: bearing on wood (side grain) | 1,034 (4.60) | - | 826 (3.67) | effective footprint 1.12 x 0.97 in (28.4 x 24.6 mm) (nut 1.125 x 0.66) |
 | threads: turning under load (wear/galling) | 1,108 (4.93) | 1 | 1,108 (4.93) | flank pressure limit 1450 psi (10.00 MPa); holding a static load is not limited by this |
 | body pipe: column, sway mode (K=2.1 on full height) | 7,458 (33.2) | 1.67 | 4,466 (19.9) | 3/4" Sch 40, KL = 29 in (737 mm) |
-| weld: pipe to plates (fillet all round, no end bearing assumed) | 9,487 (42.2) | 2 | 4,744 (21.1) | 0.113 in (2.9 mm) effective leg, E6011 |
+| weld: pipe to plates (fillet all around, no end bearing assumed) | 9,487 (42.2) | 2 | 4,744 (21.1) | 0.113 in (2.9 mm) effective leg, E6011 |
 | screw: yield/buckling (K=2.0) | 9,242 (41.1) | 1.67 | 5,534 (24.6) | root dia 0.627 in (15.9 mm), free length 4.66 in (118 mm) |
 | base: bearing on wood block (side grain) | 8,492 (37.8) | - | 5,721 (25.4) | effective footprint 3.00 x 3.00 in (76.2 x 76.2 mm) (plate 3 x 0.25) |
 | body pipe: column, top held (K=1.0) | 10,015 (44.5) | 1.67 | 5,997 (26.7) | KL = 14 in (356 mm) |

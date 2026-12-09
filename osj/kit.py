@@ -25,7 +25,7 @@ CRIB_OVERHANG = 4.0       # in, each end of each crib piece past the piece it cr
 CRIB_HEIGHT_RATIO = 3.0   # crib height / usable width [CRIB]
 
 
-# ---- units: imperial first, metric in brackets ----
+# ---- units: imperial first, metric in parentheses ----
 def _frac(x):
     from .drawings import frac
     return frac(x)

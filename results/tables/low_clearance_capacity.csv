@@ -1,5 +1,5 @@
 design,lumber,"braced allowable, lb",governed by,"free-standing at 2 deg, lb","turning limit, lb","tips at, deg, under 3,040 lb",meets all three
-X1,dry,7109.439966037568,base plate: first yield round the nut,4830.0,6229.9862556389735,12.0,True
+X1,dry,7109.439966037568,base plate: first yield around the nut,4830.0,6229.9862556389735,12.0,True
 X1,wet pad and beam,5323.882922950795,base: bearing on wood block,3657.401989682512,6229.9862556389735,12.0,False
-X2,dry,14414.777143972802,base plate: first yield round the nut,9090.0,9395.325529641974,22.8,True
+X2,dry,14414.777143972802,base plate: first yield around the nut,9090.0,9395.325529641974,22.8,True
 X2,wet pad and beam,10599.4,top: bearing on wood,6162.030957462848,9395.325529641974,21.8,True

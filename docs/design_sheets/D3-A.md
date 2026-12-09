@@ -44,7 +44,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | base: bearing on wood block (side grain) | 15,097 (67.2) | - | 9,888 (44.0) | effective footprint 4.00 x 4.00 in (102 x 102 mm) (plate 4 x 0.25) |
 | screw: yield/buckling (K=2.0) | 25,445 (113) | 1.67 | 15,236 (67.8) | root dia 1.075 in (27.3 mm), free length 9.25 in (235 mm) |
 | cap plate: punching shear around the nut | 33,929 (151) | 1.5 | 22,619 (101) | solid FE collapse of the 1/4 in (6.3 mm) plates falls between the clamped yield-line value and this value |
-| weld: pipe to plates (fillet all round, no end bearing assumed) | 52,474 (233) | 2 | 26,237 (117) | 0.188 in (4.8 mm) effective leg, E6011 |
+| weld: pipe to plates (fillet all around, no end bearing assumed) | 52,474 (233) | 2 | 26,237 (117) | 0.188 in (4.8 mm) effective leg, E6011 |
 | body pipe: column, sway mode (K=2.1 on full height) | 66,770 (297) | 1.67 | 39,982 (178) | 3" Sch 40, KL = 48 in (1,219 mm) |
 | body pipe: column, top held (K=1.0) | 71,440 (318) | 1.67 | 42,778 (190) | KL = 23 in (584 mm) |
 | threads: stripping | 112,268 (499) | 2 | 56,134 (250) | engaged length 1.25 in (31.8 mm), nut Fu 60 ksi (414 MPa) assumed |

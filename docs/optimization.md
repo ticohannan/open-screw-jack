@@ -1,4 +1,4 @@
-# Design search: cost-optimised and strength-optimised builds
+# Design search: cost-optimized and strength-optimized builds
 
 Made by `analysis/10_optimize.py`. Everything here is calculated, not tested.
 
@@ -60,7 +60,7 @@ Lowest cost for each step up in free-standing capacity:
 
 ## The builds chosen, and what was added to the search result
 
-- **C1** was the lowest-cost pick when the search was first run, with a 4 x 6 head instead of 4 x 4 to make room for two lag holes on the beam's centre line. At today's prices its Acme twin (last row, built as C1A) is a dollar or two cheaper and carries more sideways.
+- **C1** was the lowest-cost pick when the search was first run, with a 4 x 6 head instead of 4 x 4 to make room for two lag holes on the beam's center line. At today's prices its Acme twin (last row, built as C1A) is a dollar or two cheaper and carries more sideways.
 - **S1** is the "most free-standing capacity per dollar" pick with a second nut (turning limit 9,400 lb (41.8 kN) instead of 4,700 lb (20.9 kN)) and lag holes in base and head.
 
 | design | braced allowable, lb | turning limit, lb | free-standing at 2 deg, closed form, lb | free-standing at 2 deg, with the stack model, lb | lagged, closed form, lb | on a single 2x, flat head, lb | on a single 2x, saddle head, lb | cost, stock used, $ | weight, lb |

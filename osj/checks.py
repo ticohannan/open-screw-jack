@@ -4,7 +4,7 @@
 
 Every function returns nominal strength in lb (expected onset of that failure
 mode with code-minimum material) so that different safety factors can be
-applied afterwards.  ASD safety factors (omega) follow AISC 360 for steel;
+applied afterward.  ASD safety factors (omega) follow AISC 360 for steel;
 wood values are NDS allowable stresses and already contain their own margin.
 """
 import math

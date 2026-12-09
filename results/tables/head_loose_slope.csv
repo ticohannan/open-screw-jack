@@ -1,5 +1,5 @@
-build,load_lb,welded_deg,welded_run_deg,mu74_deg,pad_deg,bed4_deg,mu74_psi,pad_psi,bed4_psi,first_yield_deg,slope_run_deg,max_psi,max_at_deg,mesh_h_in,as_built,nut
-J1L,1300.0,0.275,1.5,,,,25562.0,28471.0,25514.0,,1.5,25503.0,1.5,0.2,True,"1-1/8 hex nut (as built), seat friction 0.3"
-J1L,5080.0,0.146,1.5,0.192,,0.158,93333.0,,93718.0,0.192,1.5,93333.0,1.5,0.2,True,"1-1/8 hex nut (as built), seat friction 0.74; the run at 0.3 stopped at the first tilt step"
-J1-CL,1300.0,0.461,1.5,,,,13242.0,15385.0,13197.0,,1.5,13197.0,1.5,0.2,True,"1-1/2 hex nut (as built), seat friction 0.3"
-J1-CL,5080.0,0.201,1.5,0.341,,0.237,49921.0,,49514.0,0.342,1.5,49785.0,1.464,0.2,True,"1-1/2 hex nut (as built), seat friction 0.3"
+build,load_lb,welded_deg,welded_run_deg,mu74_deg,pad_deg,bed4_deg,mu74_psi,pad_psi,bed4_psi,first_yield_deg,as_run_deg,slope_run_deg,max_psi,max_at_deg,mesh_h_in,as_built,nut
+J1L,1300.0,0.275,1.5,,,,25562.0,28471.0,25514.0,,,1.5,25503.0,1.5,0.2,True,"1-1/8 hex nut (as built), seat friction 0.3"
+J1L,5080.0,0.146,1.5,0.192,,0.158,93333.0,,93718.0,0.158,0.192,1.5,93100.0,1.5,0.2,True,"1-1/8 hex nut (as built), seat friction 0.3"
+J1-CL,1300.0,0.461,1.5,,,,13242.0,15385.0,13197.0,,,1.5,13197.0,1.5,0.2,True,"1-1/2 hex nut (as built), seat friction 0.3"
+J1-CL,5080.0,0.201,1.5,0.341,,0.237,49921.0,,49514.0,0.237,0.342,1.5,49785.0,1.464,0.2,True,"1-1/2 hex nut (as built), seat friction 0.3"

@@ -1,13 +1,13 @@
 # McIlhenny house: loads, bearing, pads, lag bracing and tall lifts
 
-Calculated with `analysis/09_mcilhenny.py` from the description of the house: 24 ft (7.32 m) wide, single storey, built 1920,
+Calculated with `analysis/09_mcilhenny.py` from the description of the house: 24 ft (7.32 m) wide, single story, built 1920,
 4x6 perimeter beams, a 6x6 beam down the middle, cinderblock piers at 6 or 8 ft (2.44 m), 2x4 walls and plates.
 Nothing here was measured. Every unit load below is an estimate to be replaced by a measurement; the
 tables scale in proportion.
 
 ## Summary
 
-- **A pier under an eave wall or the spine carries about 2,256 to 3,040 lb (13.5 kN) while lifting** (dead load plus contents, 6 and 8 ft (2.44 m) spacing); under the gable ends about 830 to 1,107 lb (4.92 kN). Leading a lift raises that toward 4,560 lb (20.3 kN), and the bound with both neighbours unloaded is 6,080 lb (27.0 kN).
+- **A pier under an eave wall or the spine carries about 2,256 to 3,040 lb (13.5 kN) while lifting** (dead load plus contents, 6 and 8 ft (2.44 m) spacing); under the gable ends about 830 to 1,107 lb (4.92 kN). Leading a lift raises that toward 4,560 lb (20.3 kN), and the bound with both neighbors unloaded is 6,080 lb (27.0 kN).
 - **Jack demands used for the design search:** allowable when braced at least 6,080 lb (27.0 kN), free-standing at 2 degrees at least 3,040 lb (13.5 kN), screw turned under at least 4,560 lb (20.3 kN).
 - **Against a 2x on edge a flat plate carries less than half of what it carries on a 4x.** A 4 x 4 plate is allowed 3,710 lb (16.5 kN) on a single joist against 8,650 lb (38.5 kN) on a 4x beam. An 8 in (203 mm) saddle with side lugs brings a single joist to 6,780 lb (30.2 kN).
 - **Lag screws through the plate holes keep the jack from being kicked out; they do not make a short jack much harder to tip.** Two 3/8 in (9.5 mm) lags in the head hold 384 lb (1.71 kN) sideways, which covers the thrust of a 5,000 lb (22.2 kN) jack leaning 4.4 degrees. The tip-over lean of the short jacks barely changes because the screw bends first.
@@ -23,7 +23,7 @@ tables scale in proportion.
 | roof dead load, on plan | 10 psf (0.479 kPa) | estimate (rafters, deck, one layer of shingles) |
 | ceiling dead load | 5 psf (0.239 kPa) | estimate |
 | exterior wall | 10 psf (0.479 kPa) of wall, 9.5 ft (2.90 m) high | estimate; wall height assumed |
-| interior bearing wall on the spine | 8 psf (0.383 kPa) of wall | estimate; assumes ceiling joists bear on a centre wall |
+| interior bearing wall on the spine | 8 psf (0.383 kPa) of wall | estimate; assumes ceiling joists bear on a center wall |
 | contents left in during the lift | 10 psf (0.479 kPa) of floor | estimate |
 | floor live load (in service) | 40 psf (1.92 kPa) | IRC Table R301.5, confirmed |
 | attic live load (in service) | 10 psf (0.479 kPa) | IRC Table R301.5, attic without storage, confirmed |
@@ -37,7 +37,7 @@ Roof framing is assumed to bear on the two eave walls; floor joists span from ea
 
 ![pier reactions](../results/figs/M_pier_reactions.png)
 
-| beam line | pier spacing, ft (m) | dead, lb/ft (kg/m) | lifting, lb/ft (kg/m) | pier reaction while lifting, lb (kN) | leading the lift (x1.5), lb (kN) | neighbours unloaded (x2), lb (kN) | in service with live load, lb (kN) |
+| beam line | pier spacing, ft (m) | dead, lb/ft (kg/m) | lifting, lb/ft (kg/m) | pier reaction while lifting, lb (kN) | leading the lift (x1.5), lb (kN) | neighbors unloaded (x2), lb (kN) | in service with live load, lb (kN) |
 |---|---|---|---|---|---|---|---|
 | eave wall (perimeter 4x6) | 6 (1.83) | 320 (476) | 380 (566) | 2,280 (10.1) | 3,420 (15.2) | 4,560 (20.3) | 4,485 (20.0) |
 | eave wall (perimeter 4x6) | 8 (2.44) | 320 (476) | 380 (566) | 3,040 (13.5) | 4,560 (20.3) | 6,080 (27.0) | 5,980 (26.6) |
@@ -48,7 +48,7 @@ Roof framing is assumed to bear on the two eave walls; floor joists span from ea
 
 "In service" is dead load plus 0.75 of floor, attic and roof live load, or dead plus full floor live load, whichever is greater. It is what a pier sees after the work, not what a jack lifts.
 
-Raising one support ahead of its neighbours adds load through the beam's stiffness, as long as the neighbours stay in contact:
+Raising one support ahead of its neighbors adds load through the beam's stiffness, as long as the neighbors stay in contact:
 
 | beam | pier spacing, ft (m) | extra reaction per inch of lead, lb (kN) |
 |---|---|---|
@@ -57,7 +57,7 @@ Raising one support ahead of its neighbours adds load through the beam's stiffne
 | 6x6 | 6 (1.83) | 1,471 (6.54) |
 | 6x6 | 8 (2.44) | 621 (2.76) |
 
-The wall on top of the beam is far stiffer than the beam, so in practice a leading jack picks up load quickly until the neighbouring piers unload. That is why twice the tributary load is used as the bound.
+The wall on top of the beam is far stiffer than the beam, so in practice a leading jack picks up load quickly until the neighboring piers unload. That is why twice the tributary load is used as the bound.
 
 Beam bending between piers (continuous beam, modern dressed sizes and No.2 values; 4x6 and 6x6 bending values recalled):
 
@@ -94,7 +94,7 @@ Allowable load, lb, by head and by what it pushes against (Southern Pine No.2, d
 
 ## 4. Spreader boards under several joists
 
-One jack at the centre of a board that picks up 2, 3 or 4 joists (equal joist loads, 6 in (152 mm) head, 7-day load duration factor 1.25). Total load on the jack, lb:
+One jack at the center of a board that picks up 2, 3 or 4 joists (equal joist loads, 6 in (152 mm) head, 7-day load duration factor 1.25). Total load on the jack, lb:
 
 | board | joist spacing, in (mm) | 2 joists, lb (kN) | 2: limit | 3 joists, lb (kN) | 3: limit | 4 joists, lb (kN) | 4: limit |
 |---|---|---|---|---|---|---|---|
@@ -130,7 +130,7 @@ At the presumptive 1,500 psf (71.8 kPa) for clay (not measured for this site; so
 
 ## 6. Lag screws through the plate holes
 
-The optimised builds have four 7/16 in (11.1 mm) holes in the base plate and two in the head plate for 3/8 x 4 lag screws
+The optimized builds have four 7/16 in (11.1 mm) holes in the base plate and two in the head plate for 3/8 x 4 lag screws
 (2-1/2 in (63.5 mm) of thread in the wood, 5/16 in (7.9 mm) pilot holes). NDS reference values per screw in Southern Pine:
 880 lb (3.91 kN) withdrawal and 192 lb (854 N) sideways across the grain through a 3/8 in (9.5 mm) plate (yield-limit equations, recalled).
 
@@ -196,14 +196,14 @@ Lag screws are minimal bracing. They hold the jack to the house; they do not hol
 
 Demand when the eave wall's top plate is lifted, per post:
 
-| post spacing, ft (m) | roof and ceiling only, lb (kN) | leading (x1.5), lb (kN) | with the wall hanging from the plate, lb (kN) | leading (x1.5) , lb (kN) |
+| post spacing, ft (m) | roof and ceiling only, lb (kN) | leading (x1.5), lb (kN) | with the wall hanging from the plate, lb (kN) | with the wall, leading (x1.5), lb (kN) |
 |---|---|---|---|---|
 | 2 (0.610) | 330 (1.47) | 495 (2.20) | 520 (2.31) | 780 (3.47) |
 | 4 (1.22) | 660 (2.94) | 990 (4.40) | 1,040 (4.63) | 1,560 (6.94) |
 | 6 (1.83) | 990 (4.40) | 1,485 (6.61) | 1,560 (6.94) | 2,340 (10.4) |
 | 8 (2.44) | 1,320 (5.87) | 1,980 (8.81) | 2,080 (9.25) | 3,120 (13.9) |
 
-The two optimised tall builds (TC values use wet-service factors because treated posts are sold wet):
+The two optimized tall builds (TC values use wet-service factors because treated posts are sold wet):
 
 ![tall](../results/figs/M_tall_7_8_9.png)
 
@@ -227,6 +227,6 @@ Other columns with the 1-1/4 in (31.8 mm) Acme screw, held at both ends, lb:
 | 4x6 SP No.2 post | 5,260 | 4,510 | 3,880 | 4,930 | 4,210 | 3,620 |
 | 6x6 SP No.2 post | 8,330 | 7,950 | 7,500 | 8,110 | 7,710 | 7,250 |
 
-- Lumber bow is taken as length/240 and pipe bow as length/500, with the load one-sixth of the depth off centre. Sight down the actual post and reject one that is worse.
+- Lumber bow is taken as length/240 and pipe bow as length/500, with the load one-sixth of the depth off center. Sight down the actual post and reject one that is worse.
 - At 9 ft (2.74 m) a treated 4x4 is good for one post every 4 to 6 ft (1.83 m) under the eave plate, not every 8 ft (2.44 m). Use TS, a 4x6 braced in its weak direction, or closer posts for more.
 - None of the tall builds may stand free. Lag both ends and brace in two directions (`tall_lifts.md`).

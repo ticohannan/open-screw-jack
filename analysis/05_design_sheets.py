@@ -10,7 +10,7 @@
 import sys, pathlib, math
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
-from osj.units import dual          # metric values in brackets after inch-pound ones
+from osj.units import dual          # metric values in parentheses after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, checks as ck
 TAB, DOC = ROOT / "results/tables", ROOT / "docs"

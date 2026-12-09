@@ -133,7 +133,7 @@ NOTES = {
         fix=["Tack or shim the joint once the height is set to take out the slop between the pipes.",
              "Weld a tab with a 1/2 in hole at mid-height of the outer pipe for a 2x4 brace."]),
     "X1": dict(
-        verdict="Lowest jack here: 2 in tall on its pad with the screw down, and 3-1/2 in of lift. The coupling nut hangs below the base plate in a hole through the pad, so the ground under the pad needs a 2 in hole about 5 in deep. It meets all three McIlhenny pier demands. The two welds round the nut carry the whole load.",
+        verdict="Lowest jack here: 2 in tall on its pad with the screw down, and 3-1/2 in of lift. The coupling nut hangs below the base plate in a hole through the pad, so the ground under the pad needs a 2 in hole about 5 in deep. It meets all three McIlhenny pier demands. The two welds around the nut carry the whole load.",
         use=["Starting a lift where a sunken pier leaves about 5 in between the soil and a 4x6 beam: one stroke brings the gap to about 8-3/8 in, enough for a short bottle jack on a pad.",
              "Lifting or holding a pier of about 3 kip (4.5 kip when leading), on a 2x12 pad, beside cribbing."],
         dont=["Where a hole cannot be made under the pad: the screw then has under 1 in of travel.",

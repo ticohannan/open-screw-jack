@@ -4,7 +4,7 @@ Made by `analysis/24_story.py` from the decision table, the ranking and the evid
 
 ## From free plans to the builds on these pages
 
-**1. The plans people already use.** The work began with screw-jack plans that are free to read: Everlast forum, Fine Homebuilding, Mother Earth News. Each was modelled as written, with every assumption the source leaves open listed on its design sheet ([decision table](decision_table.md)). Against the three demands of the [worked house](mcilhenny.md) (carry 6,080 lb (27.0 kN) plumb and braced, 3,040 lb (13.5 kN) standing free at 2 deg of lean, and turn the screw under 4,560 lb (20.3 kN)), the published pier jacks (D1-A, D1-B, D1-C, D1-D, D2-A, D2-B, D3-A, D3-B, D3-M, D4) meet 0 to 2 of the three; none meets all three. Braced, they carry 720 lb (3.20 kN) to 8,650 lb (38.5 kN); their screws can be turned under 270 lb (1.20 kN) to 3,570 lb (15.9 kN).
+**1. The plans people already use.** The work began with screw-jack plans that are free to read: Everlast forum, Fine Homebuilding, Mother Earth News. Each was modeled as written, with every assumption the source leaves open listed on its design sheet ([decision table](decision_table.md)). Against the three demands of the [worked house](mcilhenny.md) (carry 6,080 lb (27.0 kN) plumb and braced, 3,040 lb (13.5 kN) standing free at 2 deg of lean, and turn the screw under 4,560 lb (20.3 kN)), the published pier jacks (D1-A, D1-B, D1-C, D1-D, D2-A, D2-B, D3-A, D3-B, D3-M, D4) meet 0 to 2 of the three; none meets all three. Braced, they carry 720 lb (3.20 kN) to 8,650 lb (38.5 kN); their screws can be turned under 270 lb (1.20 kN) to 3,570 lb (15.9 kN).
 
 What goes wrong in them, in the order it showed up:
 
@@ -13,13 +13,13 @@ What goes wrong in them, in the order it showed up:
 - **Nothing stops the head moving sideways.** A swivel or a bare nut under the beam lets the jack rock; standing free it tips at a few degrees of lean.
 - **Long screws.** Capacity falls quickly with the length of screw showing above the nut.
 
-**2. First repairs.** The earlier proposals (M1, M1-F, M1-H, M2) kept the published layouts and fixed one weak point each: a wider, thicker base, a welded head plate along the beam, a guided Acme screw. They meet 2 to 2 of the three demands and cost more than the builds that followed, so they stay in the tables as the record of what was tried.
+**2. First repairs.** The earlier proposals (M1, M1-F, M1-H, M2) kept the published layouts and fixed one weak point each: a wider, thicker base, a welded head plate along the beam, a guided Acme screw. Each meets 2 of the three demands and cost more than the builds that followed, so they stay in the tables as the record of what was tried.
 
-**3. A search, then the recommended builds.** With the limits known, the parts were chosen by a search over stock sizes ([optimization](optimization.md)): C1, C1A, S1 meet all three demands (3 of 3 at the least). C1 and C1A are the cost builds, S1 the strength build. The same parts were then rearranged for jobs a pier jack cannot do: X1 and X2 for a 5 in (127 mm) gap, J1 and J1-C for one joist, TC and TS for tall lifts, rocker and loose heads for sloping wood ([head options](head_options.md)).
+**3. A search, then the recommended builds.** With the limits known, the parts were chosen by a search over stock sizes ([optimization](optimization.md)): C1, C1A, S1 meet all three demands. C1 and C1A are the cost builds, S1 the strength build. The same parts were then rearranged for jobs a pier jack cannot do: X1 and X2 for a 5 in (127 mm) gap, J1 and J1-C for one joist, TC and TS for tall lifts, rocker and loose heads for sloping wood ([head options](head_options.md)).
 
 ![the three demands](../results/figs/STORY_demands.png)
 
-Bars: allowable load at first yield from the hand checks. Dashed line: what the worked house needs. Colours: where the build stands.
+Bars: allowable load at first yield from the hand checks. Dashed line: what the worked house needs. Colors: where the build stands.
 
 | build | standing | from | plumb and braced | standing free at 2 deg | screw turned under load | demands met |
 |---|---|---|---|---|---|---|
@@ -52,7 +52,7 @@ Each recommended build was taken through the same list of questions. The picture
 |---|---|---|
 | 1. Plumb and braced | load straight down the screw: bearing on wood, plates, threads, welds, the screw as a column | [decision table](decision_table.md), [design sheets](decision_table.md); [what was checked for each build](evidence.md) |
 | 2. Standing free, leaning | the jack rocks on its base and its head; the lean it tips at falls as load rises | [findings](findings.md), [solid cases](solid_cases.md); [what was checked for each build](evidence.md) |
-| 3. Head off the screw's line | a beam that bears off centre bends the screw where it leaves the nut | [solid cases](solid_cases.md); [what was checked for each build](evidence.md) |
+| 3. Head off the screw's line | a beam that bears off center bends the screw where it leaves the nut | [solid cases](solid_cases.md); [what was checked for each build](evidence.md) |
 | 4. Buckling | long screw or long body: the whole jack bows before the steel yields | [findings](findings.md), [tall lifts](tall_lifts.md); [what was checked for each build](evidence.md) |
 | 5. Sloping beam | a welded head must follow the beam's slope by bending the screw; a loose or rocker head turns instead | [head options](head_options.md); [what was checked for each build](evidence.md) |
 | 6. Pushed sideways | wind, a bumped beam, uneven lifting: sideways load at the head | [solid cases](solid_cases.md); [what was checked for each build](evidence.md) |

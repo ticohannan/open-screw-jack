@@ -28,7 +28,7 @@ on a jack are used on every page:
 |---|---|---|
 | holding | 3,040 lb (13.5 kN) | one pier's share while the house is lifted evenly |
 | turning | 4,560 lb (20.3 kN) | the jack that leads the lift carries half as much again and its screw is turned under that |
-| braced | 6,080 lb (27.0 kN) | both neighbours unloaded: the most one jack can see, with the beam held sideways |
+| braced | 6,080 lb (27.0 kN) | both neighbors unloaded: the most one jack can see, with the beam held sideways |
 
 A different house needs its own three numbers; the method on that page is a tributary-area sum and takes a tape measure.
 
@@ -87,7 +87,7 @@ An old beam is rarely level. A head plate welded to the screw has to follow the 
 | channel head, [J1-C](portfolio/J1-C.md) | 0.46 deg | 1,300 lb (5.78 kN) |
 | channel head, [J1-C](portfolio/J1-C.md) | 0.20 deg | 5,080 lb (22.6 kN) |
 
-A quarter of a degree is 1/16 in (1.6 mm) in 12 in (305 mm) (1.3 mm in 305 mm): a welded head wants a level beam or a tapered packer.
+A quarter of a degree is 1/16 in (1.6 mm) over 12 in (305 mm) (1.3 mm over 305 mm): a welded head wants a level beam or a tapered packer.
 The low-gap jacks have a loose head plate that rocks on a nut; the joist jacks' channel head is welded and behaves like the welded plate, unless it is built loose (J1L, J1-CL): then the screw
 does not yield under a joist's ordinary load in the slopes that were run, and at the full rating its limit is close to the welded one's.
 The rocker head is a top plate lagged to the beam that turns on a 1 in (25.4 mm) bar; pieces, build steps, use steps and checks are in

@@ -171,14 +171,14 @@ For 10 jacks: $2,006 ($201 each); 6 % of that is estimated prices. Welded bought
 
 Lists for other quantities: `python -c "from osj import designs as dz, cost; print(cost.batch_cost(dz.BY_KEY['C1'], 4))"`.
 
-## Centring collars for the X head plates
+## Centering collars for the X head plates
 
-The loose head plate of X1 and X2 is solid; a 1/4 in (6.3 mm) slice of pipe tack-welded under it, round the wrench nut, keeps it centred (`docs/portfolio/X1.md`, step "Collar").
+The loose head plate of X1 and X2 is solid; a 1/4 in (6.3 mm) slice of pipe tack-welded under it, around the wrench nut, keeps it centered (`docs/portfolio/X1.md`, step "Collar").
 
 | jack | wrench nut across corners | pipe | bore | where to get it | cost per collar |
 |---|---|---|---|---|---|
-| X1 | 1.73 in | 2" Sch 40 black | 2.067 in | an offcut of the 2 in pipe bought for C1, C1A or S1; or a 2 x 10 in black steel nipple, Home Depot 202337722, $10.62, which gives about 25 slices [HD-NIP] | about $0.45 from the nipple; nothing from an offcut |
-| X2 | 2.74 in | 3" Sch 40 black | 3.068 in | a 3 in x close black nipple, Legend Valve 355-200E, $9.49 at Zoro [ZORO-NIP], about 8 slices; or an offcut at Steel Supply, L.P. [SSLP] | about $1.20 |
+| X1 | 1.73 in | 2" Sch 40 black | 2.067 in | an cutoff of the 2 in pipe bought for C1, C1A or S1; or a 2 x 10 in black steel nipple, Home Depot 202337722, $10.62, which gives about 25 slices [HD-NIP] | about $0.45 from the nipple; nothing from an cutoff |
+| X2 | 2.74 in | 3" Sch 40 black | 3.068 in | a 3 in x close black nipple, Legend Valve 355-200E, $9.49 at Zoro [ZORO-NIP], about 8 slices; or an cutoff at Steel Supply, L.P. [SSLP] | about $1.20 |
 
 Cut with a cut-off wheel, hacksaw or band saw; a pipe cutter leaves a rolled burr inside, which must be filed off so the nut turns freely. Black pipe only: a galvanized nipple must not be welded.
 
@@ -275,7 +275,7 @@ Pier jacks at 3,040 lb (13.5 kN), joist jacks at 1,500 lb (6.67 kN). Greased, X1
 | Moly-lithium EP grease, NLGI 2 (Super Tech) | 5.32 | 14 oz cartridge | [Walmart](https://www.walmart.com/ip/235342424) |
 | Moly-fortified lithium-complex EP grease (Valvoline) | 9.10 | 14.1 oz cartridge | [Walmart](https://www.walmart.com/ip/1190977679) |
 | SAE 30 engine oil (Super Tech) | 4.48 | 1 quart | [Walmart](https://www.walmart.com/ip/16565394) |
-| Anti-seize paste (Permatex, aluminium-copper-graphite) | 11.57 | 8 oz brush-top | [Walmart](https://www.walmart.com/ip/Permatex-Anti-Seize-Lubricant-8-00-oz-Brush-Top-Bottle-Each/20056284) |
+| Anti-seize paste (Permatex, aluminum-copper-graphite) | 11.57 | 8 oz brush-top | [Walmart](https://www.walmart.com/ip/Permatex-Anti-Seize-Lubricant-8-00-oz-Brush-Top-Bottle-Each/20056284) |
 
 1. **Moly EP grease is the recommendation.** It stays on a vertical thread, keeps water out between uses, and its extreme-pressure solids are made for slow sliding under high contact pressure, which is what a jack thread is. One cartridge does every jack here many times over. Brush it into the thread and onto the face the nut turns on.
 2. **SAE 30 engine oil is acceptable.** It is inside the sourced range, and the turning limit used in this study (1,450 psi (10.00 MPa) flank pressure) does not depend on which of the two is used. It drains and washes off, so oil the thread before every lift and expect the effort to climb as it thins out.

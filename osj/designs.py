@@ -17,7 +17,7 @@ RECESS_PROUD = 0.25    # in, how far a recessed nut stands above the base plate 
 HEAD_SCF_WELDED = 1.15  # head plate welded on the screw end: peak stress / strip value; 1.05 to 1.12 in the CalculiX models (C1, C1A, S1, TS)
 HEAD_SCF_EDGE = ((0.55, 1.30), (0.95, 0.95))   # loose head plate bearing on one edge of its nut: (overhang / plate width, factor),
                         # straight line between; 1.20 and 1.18 (X1 with a 3/8 and a 1/2 in plate) and 0.94 (X2) in the CalculiX models
-RECESS_SCF = 2.0       # peak plate stress round a recessed nut / strip-cantilever value: 1.88 (X1) and 1.95 (X2) in the CalculiX models
+RECESS_SCF = 2.0       # peak plate stress around a recessed nut / strip-cantilever value: 1.88 (X1) and 1.95 (X2) in the CalculiX models
 P_WEAR = 1450.0   # psi, flank pressure limit for turning a steel screw in a steel nut under load:
                   # upper end of the 1100-1450 psi steel-on-steel range [INV-PS]; bronze nuts allow up to 2200 psi
 
@@ -56,7 +56,7 @@ class Jack:
     tele: dict = None                     # telescoping body
     post: dict = None                     # timber post column
     rocker: dict = None                   # rocker head on top of the welded head plate (ROCKER, `rocker_jack`)
-    head_nut: float = 0.0                 # loose head on a build with a body: height of the nut welded round the screw's top, flush with
+    head_nut: float = 0.0                 # loose head on a build with a body: height of the nut welded around the screw's top, flush with
                                           # its end, that the head plate sits on (`loose_jack`); 0 = the head is welded or on a cup
     assumed: list = field(default_factory=list)
     notes: str = ""
@@ -67,7 +67,7 @@ class Jack:
     @property
     def nut_h(self): return self.nut_len or nut_height(self.screw.D, self.nut_heavy)
     @property
-    def loose_head(self):                                    # the head plate sits loose on a nut welded to the screw, centred by a collar
+    def loose_head(self):                                    # the head plate sits loose on a nut welded to the screw, centered by a collar
         return self.recess or self.head_nut > 0
     @property
     def h_screw(self):                                       # nut seat to underside of head
@@ -144,7 +144,7 @@ def top_footprint(j: Jack, fp):
 def lag_moments(j: Jack, site: Site, P, crush="mean"):
     """Extra hinge moment (base, head), in-lb, that lag screws through the plate holes add to a rocking
     interface.  Each lag in tension is taken at LAG_TIP_FACTOR x the NDS reference withdrawal value
-    (mean ultimate is about 4.5 x, [WH-LAG]); the tip-over load is still divided by 2.5 afterwards."""
+    (mean ultimate is about 4.5 x, [WH-LAG]); the tip-over load is still divided by 2.5 afterward."""
     if not j.lag:
         return 0.0, 0.0
     g = j.lag
@@ -156,7 +156,7 @@ def lag_moments(j: Jack, site: Site, P, crush="mean"):
         a = P / (site.fc_perp("SP No.2 2x4/4x4") * f * b)
         Mb = (g["base_n"] / 2) * W * max(b - g["base_edge"] - a / 2, 0.0)      # the far row pulls, the near row is ignored
     head = site.header or site.beam
-    if g.get("head_n") and head["w"] >= 3.0:                                   # lags on the centre line of a 4x member
+    if g.get("head_n") and head["w"] >= 3.0:                                   # lags on the center line of a 4x member
         d = j.head_len or j.top[1]
         a = P / (site.fc_perp(head["grade"]) * f * d)
         Mh = g["head_n"] * W * max(min(head["w"], j.top[1]) / 2 - a / 2, 0.0)
@@ -186,7 +186,7 @@ COLLAR_TACK = (0.125, 0.5, 3)   # leg, length (in), number: tack welds holding t
 
 
 def head_collar(j: Jack):
-    """Pipe a loose head plate's centring collar is sliced from: the smallest Sch 40 whose bore clears the wrench
+    """Pipe a loose head plate's centering collar is sliced from: the smallest Sch 40 whose bore clears the wrench
     nut's corners by 1/16 in on the diameter. X1 (1-1/2 in nut): 2 in; X2 (2-3/8 in nut): 3 in; J1L (1-1/8 in nut): 1-1/4 in;
     J1-CL (1-1/2 in nut): 2 in. The joist builds' collars are slices of their own body pipe."""
     need = (j.head_af or j.af) / math.cos(math.radians(30)) + 0.0625
@@ -247,14 +247,14 @@ def evaluate(j: Jack, site: Site = None):
         # 7 welds
         w, el = j.weld
         w_eff = min(w, j.body.t_nom)
-        add("weld: pipe to plates (fillet all round, no end bearing assumed)",
+        add("weld: pipe to plates (fillet all around, no end bearing assumed)",
             ck.fillet_weld(w_eff, math.pi * j.body.OD, ELECTRODE[el]["FEXX"]), 2.00,
             f"{w_eff:.3f} in effective leg, {el}")
     if j.recess:
         w, el = j.weld
         per = 6 * j.af / math.sqrt(3)
-        add("weld: jacking nut to base plate (one fillet all round counted; a second is made on the other face)",
-            ck.fillet_weld(w, per, ELECTRODE[el]["FEXX"]), 2.00, f"{w:.3f} in leg, {per:.1f} in round the hex, {el}; this weld carries the whole load")
+        add("weld: jacking nut to base plate (one fillet all around counted; a second is made on the other face)",
+            ck.fillet_weld(w, per, ELECTRODE[el]["FEXX"]), 2.00, f"{w:.3f} in leg, {per:.1f} in around the hex, {el}; this weld carries the whole load")
         haf = j.head_af or j.af
         A_h = 0.866 * haf**2 - math.pi / 4 * (th.D + j.hole_clear)**2
         add("wrench nut: bearing on the loose head plate", ck.plate_bearing_steel(A_h, 36e3), 2.00, f"ring area {A_h:.2f} in^2")
@@ -263,7 +263,7 @@ def evaluate(j: Jack, site: Site = None):
         A_ = b_ * b_ - math.pi * (j.af / 2)**2
         m_ = b_ / 2 - j.af / 2
         sig1 = 3 * m_**2 / (A_ * t_b**2)                    # psi per lb: a strip cantilevering from the nut under uniform pad pressure
-        add("base plate: first yield round the nut (uniform pad pressure)", 36e3 / (RECESS_SCF * sig1), 1.00,
+        add("base plate: first yield around the nut (uniform pad pressure)", 36e3 / (RECESS_SCF * sig1), 1.00,
             f"strip formula x {RECESS_SCF:g}, the factor the solid model shows (results/tables/fea_recess_base.csv); plastic collapse is about 2.5 times higher")
     if j.tele:
         t_ = j.tele
@@ -332,7 +332,7 @@ def evaluate(j: Jack, site: Site = None):
             sig1 = 3 * arm**2 / (d_ * hw_ * ht_**2)  # psi per lb
             add("head plate: first yield in bending", 36e3 / (scf * sig1), 1.00,
                 f"{how}, the factor the solid models show (results/tables/fea_head_plate.csv); t = {ht_:g} in, overhang {arm:.2f} in")
-    if j.loose_head and not j.rocker and not j.post and kind_ == "swivel":   # the collar's tacks hold the plate centred against a side push of P tan 2 deg
+    if j.loose_head and not j.rocker and not j.post and kind_ == "swivel":   # the collar's tacks hold the plate centered against a side push of P tan 2 deg
         leg, Lt, n = COLLAR_TACK
         cap = 0.3 * 70e3 * 0.707 * leg * Lt * (n - 1) / 2.0          # E70 fillet, ASD 0.3 Fexx; one tack of three taken as lost
         add("head collar: tack welds", cap / math.tan(math.radians(2.0)), 1.00,
@@ -549,7 +549,7 @@ VARIANTS = [
          notes="hold-only screw: lift with a bottle jack, then run the nut up; keep 3 in or less of screw exposed"),
 ]
 
-# ---- optimised builds (docs/optimization.md explains how each was chosen) ----
+# ---- optimized builds (docs/optimization.md explains how each was chosen) ----
 VARIANTS += [
     Jack("C1", 'Cost build: 2" pipe, 1"-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head',
          "this study (design search)", body=P2, body_len=12, base=(4, .375), cap=(4, .375), screw=UNC_1, screw_mat="LCROD",
@@ -580,14 +580,14 @@ VARIANTS += [
          assumed=["1 in-8 plain-finish coupling nut 2-3/4 long, 1-3/8 across flats", "low-carbon plain all-thread at 36 ksi yield",
                   "a 2 in hole about 5 in deep can be made in the ground under the pad",
                   "the loose head plate is solid (no hole for the screw end) and 1/2 in thick, so that it stays below yield when a beam out of square puts it on one edge of the wrench nut; "
-                  "a 1/4 in slice of 2 in Sch 40 pipe tack-welded under it, round the wrench nut, keeps it centred"],
+                  "a 1/4 in slice of 2 in Sch 40 pipe tack-welded under it, around the wrench nut, keeps it centered"],
          notes="the nut hangs below the base plate, so only the base plate, the wrench nut and the head plate stand above the pad"),
     Jack("X2", 'Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head',
          "this study", screw=ACME_1_1_2, screw_mat="ACME-LC", recess=True, role="low", nut_heavy=True, nut_len=3.0, wrench_h=1.5, head_af=2.375,
          ext=1.5 + 3.5, base=(6, .5), top=("swivel", 4, .75), head_len=8.0, weld=(0.25, "E7018"),
          assumed=["Acme hex nuts 2-3/8 across flats and 1-1/2 long, as the maker lists them", "mild-steel screw strength (36 ksi)",
                   "a 2-7/8 in hole about 5 in deep can be made in the ground under the pad",
-                  "the loose head plate is solid and 3/4 in thick; a 1/4 in slice of 3 in Sch 40 pipe tack-welded under it, round the wrench nut, keeps it centred"],
+                  "the loose head plate is solid and 3/4 in thick; a 1/4 in slice of 3 in Sch 40 pipe tack-welded under it, around the wrench nut, keeps it centered"],
          notes="same layout as X1 with the S1 screw: twice the lift per turn and half as much again turning capacity"),
     Jack("J1", 'Joist jack, sized to the joist: 1-1/4" pipe, 3/4"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side',
          "this study", body=Pipe("1-1/4"), body_len=12, base=(4, .25), cap=(3, .25), screw=UNC_3_4, screw_mat="LCROD",
@@ -646,7 +646,7 @@ ROCKER_FLARE = 5.0 / 16   # flare-bevel weld effective throat / radius of the ro
 ROCKER_MU = dict(greased=0.16, dry=0.74)   # static friction, mild steel on mild steel [FRIC-STEEL]
 ROCKER_BAR = "dry"                          # the bar is left dry: the solid model (case f11) gives it no more screw stress than greased
 SLOPE_PIVOT_IN = 2.75                       # in above the beam's underside: a 5.5 in deep beam that bends turns about its mid-depth;
-SLOPE_BEDS = (2, 4)                         # slope limits are rated at the lowest of the wood bed as modelled (springs) and this many times stiffer:
+SLOPE_BEDS = (2, 4)                         # slope limits are rated at the lowest of the wood bed as modeled (springs) and this many times stiffer:
                                             # a solid beam is 2 to 3.5 times stiffer in turning than the springs (case f19), so 4 bounds it
 SLOPE_PIVOT_BRACKET = (0.0, 5.5)            # slope limits are rated there, with the underside and the top shown beside
 ROCKER_TOP = {"C1": (4.0, 6.0, 0.5), "C1A": (4.0, 6.0, 0.5), "S1": (4.0, 8.0, 0.75)}   # loose top plate: across, along the beam, thickness
@@ -693,7 +693,7 @@ STANDING = {"recommended": "recommended", "earlier": "earlier proposal, supersed
 def standing(key):
     """(kind, words) for a build key: `recommended` (the builds of this study that the pages tell a reader to build),
     `earlier` (this study's first proposals, superseded by the cost and strength builds), `published` (plans as found:
-    analysed as the starting point, none meets all three demands of the ranking) or `reference` (a bought jack)."""
+    analyzed as the starting point, none meets all three demands of the ranking) or `reference` (a bought jack)."""
     j = BY_KEY.get(key) or next((t for t in TALL_VARIANTS if t.key == key), None)
     if j is None:
         return None
@@ -702,13 +702,16 @@ def standing(key):
     return kind, STANDING[kind]
 
 
+LUG_LAG_OFFSET = 1.0      # in, each lug's lag hole from the middle of the lug's length, the two lugs turned end for end: 1-1/2 in lags from both sides
+                          # of a 1-1/2 in joist would meet if the holes faced each other
+
 # ---- loose channel head for the joist jacks (docs/head_options.md) ----
 LOOSE_KEYS = ("J1", "J1-C")
 
 
 def loose_jack(key):
     """The joist jack `key` with its channel head left loose: a standard hex nut of the screw's thread is welded round
-    the screw's top, flush with its end, and the head plate with its lugs sits on that nut, kept centred by a slice of
+    the screw's top, flush with its end, and the head plate with its lugs sits on that nut, kept centered by a slice of
     the body's pipe tacked under the plate. The nut is the wrench hold that stops the screw turning. The screw no longer has to bend to follow the joist; the head no longer steadies the jack."""
     import dataclasses
     j = BY_KEY[key]

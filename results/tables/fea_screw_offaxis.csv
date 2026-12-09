@@ -1,7 +1,7 @@
 quantity,solid_fe,closed_form,ratio
 "axial stress per kip, psi (0.5 in above the nut)",1769,1776,0.996
 "bending stress per 100 lb sideways at the head, psi",5862,5874,0.998
-"extreme-fibre stress at 5 kip, load 1 deg off the screw axis, psi",14694,14741,0.997
-"extreme-fibre stress at 5 kip, load 2 deg off the screw axis, psi",20545,20604,0.997
-"extreme-fibre stress at 5 kip, load 3 deg off the screw axis, psi",26402,26474,0.997
-"extreme-fibre stress at 5 kip, load 5 deg off the screw axis, psi",38153,38250,0.997
+"extreme-fiber stress at 5 kip, load 1 deg off the screw axis, psi",14694,14741,0.997
+"extreme-fiber stress at 5 kip, load 2 deg off the screw axis, psi",20545,20604,0.997
+"extreme-fiber stress at 5 kip, load 3 deg off the screw axis, psi",26402,26474,0.997
+"extreme-fiber stress at 5 kip, load 5 deg off the screw axis, psi",38153,38250,0.997

@@ -34,12 +34,12 @@ Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced 
 3. First layer: two pieces across the base boards' grain, their outer faces on the 4 in (102 mm) marks of the layer to come.
 4. Every layer above at right angles to the one below, each piece on the marks, so every piece runs 4 in (102 mm) past the pieces it crosses [CRIB].
 5. Sight down each corner as it goes up: the four stacks of crossings must stand plumb, one directly over the other.
-6. Under a jack: finish with a solid layer (pieces side by side) wherever the two top pieces are more than 5 in (127 mm) apart, which is always the case on the long crib, and put the seat plate on it, centred. On the short crib the seat spans the two top pieces and bears 1-1/2 in (38 mm) on each.
+6. Under a jack: finish with a solid layer (pieces side by side) wherever the two top pieces are more than 5 in (127 mm) apart, which is always the case on the long crib, and put the seat plate on it, centered. On the short crib the seat spans the two top pieces and bears 1-1/2 in (38 mm) on each.
 
 ## Use
 
 1. A crib stands beside the jack and follows the beam up, so the beam can be let down onto it at any time. Add a layer for every 3-1/2 in (89 mm) of lift.
-2. Height: no more than 3 times the usable width (the site kit's table). Check it with a level; rebuild a crib that is more than 2 deg out (about 3/8 in in 12 in, 10 mm in 305 mm).
+2. Height: no more than 3 times the usable width (the site kit's table). Check it with a level; rebuild a crib that is more than 2 deg out (about 3/8 in over 12 in, 10 mm over 305 mm).
 3. Load it through wood or the seat plate on the crossings, never between them.
 4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is where a crib under load starts to rock or slide: the hand figure times the solid model's ratio (checks below).
 5. Pre-load a new crib (let the beam down on it and lift off again) before trusting its height: gaps between rough pieces close.
@@ -55,12 +55,12 @@ Flat bar from Steel Supply, L.P., Houston, cut to length at the counter; priced 
 | hardest crossing, share of the load | short crib, 8 layers | 0.368 | 0.340 | 0.92 | mesh 1 in |
 | hardest crossing, share of the load | short crib, 12 layers | 0.427 | 0.398 | 0.93 | mesh 0.7 in |
 | side force at which the crib starts to move, share of the load | long crib, 8 layers, pushed along the base pieces | 0.254 | 0.249 | 0.98 | hand: tips. Knee of the push curve at 0.31 in of travel; pushed 1 in, side share 0.255 at the end |
-| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces | 0.176 | nan | nan | hand: tips. The push stopped at 0.25 in of 1 in, still stiff (side share 0.146): no reading |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces | 0.176 | not reached | not reached | hand: tips. The push stopped at 0.25 in of 1 in, still stiff (side share 0.146): no reading |
 | side force at which the crib starts to move, share of the load | short crib, 4 layers, pushed along the base pieces | 0.357 | 0.389 | 1.09 | hand: tips. Knee of the push curve at 0.17 in of travel; pushed 1 in, side share 0.366 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers, pushed along the base pieces | 0.179 | 0.151 | 0.84 | hand: tips. Knee of the push curve at 0.18 in of travel; pushed 3 in, side share 0.283 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 12 layers, pushed along the base pieces | 0.119 | 0.091 | 0.77 | hand: tips. Knee of the push curve at 0.34 in of travel; pushed 3 in, side share 0.163 at the end |
-| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces, load 3,040 lb | 0.176 | nan | nan | hand: tips. The push stopped at 0.13 in of 1 in, still stiff (side share 0.149): no reading |
-| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed across the base pieces | 0.176 | nan | nan | hand: tips. The push stopped at 0.28 in of 1 in, still stiff (side share 0.152): no reading |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces, load 3,040 lb | 0.176 | not reached | not reached | hand: tips. The push stopped at 0.13 in of 1 in, still stiff (side share 0.149): no reading |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed across the base pieces | 0.176 | not reached | not reached | hand: tips. The push stopped at 0.28 in of 1 in, still stiff (side share 0.152): no reading |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers, pushed along the base pieces, springs 0.5 lb/in | 0.179 | 0.151 | 0.84 | hand: tips. Knee of the push curve at 0.18 in of travel; pushed 0.2373 in, side share 0.155 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers, pushed across the base pieces | 0.179 | 0.137 | 0.77 | hand: tips. Knee of the push curve at 0.16 in of travel; pushed 1 in, side share 0.180 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 12 layers, pushed along the base pieces, springs 0.5 lb/in | 0.119 | 0.090 | 0.76 | hand: tips. Knee of the push curve at 0.34 in of travel; pushed 1 in, side share 0.100 at the end |

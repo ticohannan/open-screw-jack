@@ -18,7 +18,7 @@
 | [C1](design_sheets/C1.md) | recommended | 18.9 (480) | 8,800 (39.1) | top: bearing on wood (side grain) | 4,970 (22.1) | 3,600 (16.0) | 2,650 (11.8) | 1,490 (6.63) | 6,230 (27.7) |
 | [C1A](design_sheets/C1A.md) | recommended | 18.6 (472) | 9,200 (40.9) | top: bearing on wood (side grain) | 5,420 (24.1) | 4,830 (21.5) | 4,130 (18.4) | 2,770 (12.3) | 6,550 (29.1) |
 | [S1](design_sheets/S1.md) | recommended | 19.5 (495) | 15,330 (68.2) | top: bearing on wood (side grain) | 9,220 (41.0) | 8,250 (36.7) | 6,770 (30.1) | 4,480 (19.9) | 9,400 (41.8) |
-| [X1](design_sheets/X1.md) | recommended | 5.5 (140) | 7,110 (31.6) | base plate: first yield round the nut (uniform pad pressure) | 5,460 (24.3) | 4,830 (21.5) | 3,910 (17.4) | 2,700 (12.0) | 6,230 (27.7) |
-| [X2](design_sheets/X2.md) | recommended | 6.5 (165) | 14,410 (64.1) | base plate: first yield round the nut (uniform pad pressure) | 9,870 (43.9) | 9,090 (40.4) | 8,320 (37.0) | 6,210 (27.6) | 9,400 (41.8) |
+| [X1](design_sheets/X1.md) | recommended | 5.5 (140) | 7,110 (31.6) | base plate: first yield around the nut (uniform pad pressure) | 5,460 (24.3) | 4,830 (21.5) | 3,910 (17.4) | 2,700 (12.0) | 6,230 (27.7) |
+| [X2](design_sheets/X2.md) | recommended | 6.5 (165) | 14,410 (64.1) | base plate: first yield around the nut (uniform pad pressure) | 9,870 (43.9) | 9,090 (40.4) | 8,320 (37.0) | 6,210 (27.6) | 9,400 (41.8) |
 | [J1](design_sheets/J1.md) | recommended | 18 (457) | 5,080 (22.6) | top: bearing on wood (side grain) | 2,550 (11.3) | 1,640 (7.30) | 1,130 (5.03) | 0 (0) | 3,800 (16.9) |
 | [J1-C](design_sheets/J1-C.md) | recommended | 18.9 (480) | 5,080 (22.6) | top: bearing on wood (side grain) | 3,720 (16.5) | 2,650 (11.8) | 2,010 (8.94) | 0 (0) | 6,230 (27.7) |

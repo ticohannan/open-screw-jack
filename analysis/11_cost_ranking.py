@@ -9,7 +9,7 @@
 import sys, pathlib, math, json
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
-from osj.units import dual          # metric values in brackets after inch-pound ones
+from osj.units import dual          # metric values in parentheses after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, cost, cutlist as cl, tall
 from osj.plotstyle import use, SERIES, MUTED, STATUS, INK2
@@ -184,7 +184,7 @@ S = f"""# Material cost: 4, 10 and 16 jacks
 
 Made by `analysis/11_cost_ranking.py` from the cut lists (`osj/cutlist.py`) and the price table in `osj/cost.py`.
 Prices were read on 2026-11-24 and 2026-11-25 from the sellers' web listings. Where to buy each line, with item numbers: [`supplies.md`](supplies.md). Walk-in prices, tax and delivery will differ, and
-labour and tools are not counted.
+labor and tools are not counted.
 
 ## Summary
 
@@ -212,7 +212,7 @@ labour and tools are not counted.
 
 {md(com, '{:,.2f}')}
 
-Light telescoping jack posts are cheap, but their ratings are for a plumb, concentric load and most of the listings read here did not show one. They were not analysed.
+Light telescoping jack posts are cheap, but their ratings are for a plumb, concentric load and most of the listings read here did not show one. They were not analyzed.
 
 ## What to buy for 10 jacks
 
@@ -281,7 +281,7 @@ All capacities are calculated, not tested.
 
 ## How the scores are made
 
-**Rated pier load** is the largest lifting-load pier the jack suits: the least of braced allowable / 2 (both neighbours may unload), free-standing allowable at 2 degrees, and turning limit / 1.5 (the leading jack).
+**Rated pier load** is the largest lifting-load pier the jack suits: the least of braced allowable / 2 (both neighbors may unload), free-standing allowable at 2 degrees, and turning limit / 1.5 (the leading jack).
 
 **Safety, 0 to 10:** 40 % braced allowable against {R_B:,.0f} lb; 30 % free-standing allowable at 2 degrees against {R_F:,.0f} lb; 15 % lean at which it tips under {LIFT:,.0f} lb, against 10 degrees; 15 % allowable on a single 2x on edge against {LIFT:,.0f} lb. Each ratio is capped at 1.
 
@@ -289,7 +289,7 @@ All capacities are calculated, not tested.
 
 **Cost, 0 to 10:** cheapest per jack in a batch of 10 scores 10, dearest 0.
 
-**Overall:** 45 % safety, 30 % usability, 25 % cost. Designs that meet all three demands are listed first. The weights are a judgement; change them in the script and rerun.
+**Overall:** 45 % safety, 30 % usability, 25 % cost. Designs that meet all three demands are listed first. The weights are a judgment; change them in the script and rerun.
 
 ## Inputs to the scores
 

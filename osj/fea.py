@@ -129,7 +129,7 @@ class Solid:
         return len(self.nid), eid
 
     def surfaces(self, pred):
-        """Surface tags whose centre of mass satisfies pred(x, y, z)."""
+        """Surface tags whose center of mass satisfies pred(x, y, z)."""
         return [t for d, t in gmsh.model.getEntities(2) if pred(*self.occ.getCenterOfMass(2, t))]
 
     def surf_nodes(self, pred):
@@ -445,7 +445,7 @@ class Solid:
         pl = pv.Plotter(off_screen=True, window_size=(1300, 1000))
         m = g.clip(normal=clip_normal, origin=(0, 0.001, 0)) if clip_normal else g
         pl.add_mesh(m, scalars=title, clim=clim, cmap=cmap, show_edges=False,
-                    scalar_bar_args=dict(title=units, color="#0b0b0b", vertical=True, fmt="%.2f" if units == "normalised" else "%.0f",
+                    scalar_bar_args=dict(title=units, color="#0b0b0b", vertical=True, fmt="%.2f" if units == "normalized" else "%.0f",
                                          position_x=0.86, position_y=0.25, height=0.5, width=0.06, title_font_size=18, label_font_size=16))
         pl.add_text(f"{self.name}: {title}", font_size=11, color="#0b0b0b", position="upper_left")
         pl.set_background("#fcfcfb"); pl.enable_parallel_projection(); pl.view_vector((1.0, -1.7, 0.6), viewup=(0, 0, 1))

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright (c) 2026, Tico Hannan
 # %% [markdown]
-# # 02 - Out-of-plumb, racking and overload behaviour of each stack (OpenSeesPy)
+# # 02 - Out-of-plumb, racking and overload behavior of each stack (OpenSeesPy)
 # Run from the repo root:  `python analysis/02_stack_stability.py`
 #
 # For every variant and load the head of the jack is pushed sideways while it stays level
@@ -51,7 +51,7 @@ def run(j, site, P, items=None, stopped_is_tip=False):
 
 
 def envelope(tips):
-    """Tip-over lean cannot grow with load: a running minimum removes solver artefacts (conservative)."""
+    """Tip-over lean cannot grow with load: a running minimum removes solver artifacts (conservative)."""
     return np.fmin.accumulate(np.asarray(tips, float))
 
 # %% [markdown]

@@ -47,7 +47,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | head plate: first yield in bending | 16,790 (74.7) | 1 | 16,790 (74.7) | welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.5 in (12.7 mm), overhang 1.58 in (40.1 mm) |
 | cap plate: bending under the nut (yield line, simply supported edge) | 32,231 (143) | 1.67 | 19,300 (85.9) | t = 0.5 in (12.7 mm); allowable stays below first yield in the solid FE models; clamped-edge bound 64.5 kip (287 kN) |
 | telescope: inner pipe column (K=2.1 on full height) | 35,657 (159) | 1.67 | 21,352 (95.0) | 2-1/2" Sch 40 |
-| weld: pipe to plates (fillet all round, no end bearing assumed) | 52,474 (233) | 2 | 26,237 (117) | 0.188 in (4.8 mm) effective leg, E6011 |
+| weld: pipe to plates (fillet all around, no end bearing assumed) | 52,474 (233) | 2 | 26,237 (117) | 0.188 in (4.8 mm) effective leg, E6011 |
 | nut seat: bearing on cap plate | 57,057 (254) | 2 | 28,528 (127) | seat area 0.88 in (22.4 mm)^2 |
 | telescope: inner pipe net section at holes | 48,328 (215) | 1.67 | 28,939 (129) | - |
 | threads: stripping | 64,177 (285) | 2 | 32,088 (143) | engaged length 0.88 in (22.4 mm), nut Fu 60 ksi (414 MPa) assumed |

@@ -17,7 +17,7 @@ M2,this study,earlier,"earlier proposal, superseded",pier,8650.0,3800.0,1980.0,t
 C1,this study (design search),recommended,recommended,pier,8800.0,3600.0,6230.0,top: bearing on wood (side grain),True,True,True,3
 C1A,this study (design search),recommended,recommended,pier,9200.0,4830.0,6550.0,top: bearing on wood (side grain),True,True,True,3
 S1,this study (design search),recommended,recommended,pier,15330.0,8250.0,9400.0,top: bearing on wood (side grain),True,True,True,3
-X1,this study,recommended,recommended,low,7110.0,4830.0,6230.0,base plate: first yield round the nut (uniform pad pressure),True,True,True,3
-X2,this study,recommended,recommended,low,14410.0,9090.0,9400.0,base plate: first yield round the nut (uniform pad pressure),True,True,True,3
+X1,this study,recommended,recommended,low,7110.0,4830.0,6230.0,base plate: first yield around the nut (uniform pad pressure),True,True,True,3
+X2,this study,recommended,recommended,low,14410.0,9090.0,9400.0,base plate: first yield around the nut (uniform pad pressure),True,True,True,3
 J1,this study,recommended,recommended,joist,5080.0,1640.0,3800.0,top: bearing on wood (side grain),False,False,False,0
 J1-C,this study,recommended,recommended,joist,5080.0,2650.0,6230.0,top: bearing on wood (side grain),False,False,True,1

@@ -45,7 +45,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | head plate: first yield in bending | 9,349 (41.6) | 1 | 9,349 (41.6) | welded on the screw end, strip formula x 1.15, the factor the solid models show (results/tables/fea_head_plate.csv); t = 0.375 in (9.5 mm), overhang 1.64 in (41.7 mm) |
 | base: bearing on wood block (side grain) | 15,097 (67.2) | - | 9,888 (44.0) | effective footprint 4.00 x 4.00 in (102 x 102 mm) (plate 4 x 0.375) |
 | screw: yield/buckling (K=2.0) | 25,478 (113) | 1.67 | 15,257 (67.9) | root dia 0.999 in (25.4 mm), free length 5.50 in (140 mm) |
-| weld: pipe to plates (fillet all round, no end bearing assumed) | 34,120 (152) | 2 | 17,060 (75.9) | 0.154 in (3.9 mm) effective leg, E7018 |
+| weld: pipe to plates (fillet all around, no end bearing assumed) | 34,120 (152) | 2 | 17,060 (75.9) | 0.154 in (3.9 mm) effective leg, E7018 |
 | body pipe: column, sway mode (K=2.1 on full height) | 31,009 (138) | 1.67 | 18,568 (82.6) | 2" Sch 40, KL = 39 in (991 mm) |
 | body pipe: column, top held (K=1.0) | 34,162 (152) | 1.67 | 20,456 (91.0) | KL = 19 in (483 mm) |
 | nut seat: bearing on cap plate | 115,903 (516) | 2 | 57,951 (258) | seat area 1.79 in (45.5 mm)^2 |

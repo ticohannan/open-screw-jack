@@ -142,7 +142,7 @@ flat bar 1/4 x 2,120.0,3 x 4 ft,34.53,13.4,24.0,estimate,"by weight at the 1/2 x
 "coupling nut 3/4""-10 UNC",0.0,10 each,45.8,45.8,0.0,excerpt,ZORO-CN,J1
 "hex nut 3/4""-10 UNC",0.0,10 each,5.0,5.0,0.0,excerpt,USCC,J1
 lag 1/4 x 1-1/2,0.0,20 each,1.8,1.8,0.0,excerpt,ZORO-CN,J1
-shim set,0.0,10 each,5.0,5.0,0.0,estimate,"offcuts of sheet metal, hardboard and plywood",J1
+shim set,0.0,10 each,5.0,5.0,0.0,estimate,"cutoffs of sheet metal, hardboard and plywood",J1
 "electrodes, cut-off wheels, paint, one large drill bit",0.0,,77.1,77.1,0.0,estimate,see osj/cost.py,J1
 flat bar 3/8 x 4,140.0,2 x 10 ft,152.3,46.9,100.0,listed,SSLP,J1-C
 "2"" Sch 40 pipe",120.0,1 x 10.5 ft,81.89,28.8,6.0,listed,SSLP,J1-C
@@ -151,7 +151,7 @@ flat bar 1/4 x 2,120.0,3 x 4 ft,34.53,13.4,24.0,estimate,"by weight at the 1/2 x
 "coupling nut 1""-8 UNC",0.0,10 each,113.9,113.9,0.0,excerpt,ZORO-CN,J1-C
 "hex nut 1""-8 UNC",0.0,10 each,13.9,13.9,0.0,excerpt,USCC,J1-C
 lag 1/4 x 1-1/2,0.0,20 each,1.8,1.8,0.0,excerpt,ZORO-CN,J1-C
-shim set,0.0,10 each,5.0,5.0,0.0,estimate,"offcuts of sheet metal, hardboard and plywood",J1-C
+shim set,0.0,10 each,5.0,5.0,0.0,estimate,"cutoffs of sheet metal, hardboard and plywood",J1-C
 "electrodes, cut-off wheels, paint, one large drill bit",0.0,,78.71,78.71,0.0,estimate,see osj/cost.py,J1-C
 flat bar 3/8 x 6,60.0,1 x 10 ft,111.22,30.15,60.0,listed,SSLP,TC
 "1""-8 UNC rod",120.0,5 x 3 ft,164.95,164.95,60.0,excerpt,BOLTDEPOT,TC

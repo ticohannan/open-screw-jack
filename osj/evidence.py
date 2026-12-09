@@ -24,14 +24,14 @@ C = [
              "(no end bearing counted), the head and base plates in bending, and the plates bearing on side-grain wood (NDS, Southern Pine No.2). Steel "
              "checks follow AISC 360 with its safety factors; plate bending is rated at first yield with no further factor; wood bearing uses the NDS "
              "allowable. The lowest allowable is the rating printed in the decision table.",
-         assumes="Code-minimum yield for each steel (the values are in `osj/data.py` and on each design sheet), full-size sound welds, dry lumber unless a wet row is shown, load centred on the head.",
+         assumes="Code-minimum yield for each steel (the values are in `osj/data.py` and on each design sheet), full-size sound welds, dry lumber unless a wet row is shown, load centered on the head.",
          missing="Measured material strength; weld quality; any load test.",
          tables=dict(hand=[("limit_states_all", "variant"), ("mcilhenny_tall", "design")])),
     dict(id="head", title="Head plate bending under the beam",
          page="solid_cases.md",
          question="The head plate is a small plate on a screw under a wide beam. Where does it first yield, and does the strip formula used by hand hold?",
          how="Solid model of the plate on its screw pressed against a wood patch, for several patch widths (a 2x on edge, a 4x, a 6x) and plate meshes. "
-             "The stress is read outside a keep-out ring round the weld toe, where the sharp corner in the model gives a stress that grows with the mesh. "
+             "The stress is read outside a keep-out ring around the weld toe, where the sharp corner in the model gives a stress that grows with the mesh. "
              "The result is a stress per kip and the load at first yield, set beside the hand strip formula.",
          assumes="Elastic steel; the weld is a bonded joint without its fillet; wood as an elastic orthotropic block.",
          missing="The weld itself (throat stress, heat-affected zone). Plastic reserve past first yield is not used in any rating. "
@@ -49,10 +49,10 @@ C = [
     dict(id="recess", title="Recessed base plate (low-gap jacks X1 and X2)",
          page="low_clearance.md",
          question="The nut hangs through a hole in the base plate and the plate bears on a wood pad. Where does the plate first yield, and what is left before collapse?",
-         how="Solid model of the plate on its pad with the load entering round the hole: elastic stress per kip with a keep-out at the nut's edge, corner "
+         how="Solid model of the plate on its pad with the load entering around the hole: elastic stress per kip with a keep-out at the nut's edge, corner "
              "lift, and an elastic-plastic run to a limit load at several meshes. A strip cantilever and the mean shear at the nut are the hand comparison.",
          assumes="Uniform pad pressure in the hand check; the pad as an elastic block in the solid model.",
-         missing="The fillet welds round the recessed nut are not modelled. Soil under the pad is a presumptive code value.",
+         missing="The fillet welds around the recessed nut are not modeled. Soil under the pad is a presumptive code value.",
          tables=dict(solid=[("fea_recess_base", "variant"), ("fea_recess_base_collapse", "variant")], hand=[("low_clearance_capacity", "design")])),
     dict(id="wood", title="Steel bearing on wood",
          page="solid_cases.md",
@@ -74,7 +74,7 @@ C = [
     dict(id="welds", title="Welds",
          page="methods.md",
          question="Do the fillet welds carry the load if the pipe end does not bear on the plate?",
-         how="Fillet all round at its effective throat with E7018 strength and a safety factor of 2, counting no end bearing. Weld sizes and lengths are on "
+         how="Fillet all around at its effective throat with E7018 strength and a safety factor of 2, counting no end bearing. Weld sizes and lengths are on "
              "each build's weld schedule.",
          assumes="A sound, full-size weld. Low-carbon rod and nuts where they are welded.",
          missing="Not in any solid model. No procedure qualification, no inspection criteria, no fatigue check.",
@@ -87,7 +87,7 @@ C = [
              "(within 2 %). For C1, C1A, S1 and their rocker versions a solid model with contact at every joint was pushed sideways as well, with crushing "
              "and with elastic wood.",
          assumes="Lean in the weak direction only; thread slop from the nominal fit; pad on firm ground.",
-         missing="Out-of-plane and torsional behaviour. The solid pushes tip farther than the hand formula for all ten cases, so the formula is kept as the rating; "
+         missing="Out-of-plane and torsional behavior. The solid pushes tip farther than the hand formula for all ten cases, so the formula is kept as the rating; "
                  "one rocker push past the tip did not finish.",
          tables=dict(hand=[("mcilhenny_tall", "design")], model=[("allowable_vs_lean", "variant"), ("decision_table", "variant")], solid=[("fea_rocking", "variant")])),
     dict(id="slope", title="A beam whose underside is not level",
@@ -96,7 +96,7 @@ C = [
          how="Solid model of the whole jack under a 5-1/2 in beam that is rotated to 1.5 deg under load, with contact at the head, crushing wood and yielding steel. "
              "The beam turns about its mid-depth; turning about its underside and its top bracket the answer. Read: the screw's nominal bending stress, the slope at "
              "first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. X1 and X2 have their own parts in the model (the nut through the base plate, a wrench nut on the screw, "
-             "the head plate loose on it with contact) and are run twice, with the base plate held and on its wood pad, and rated at the lower; J1 and J1-C have the channel head with its lugs under one 2x on edge, welded to the screw and, for the builds J1L and J1-CL, loose on a nut welded round the screw's top with contact. For the tall builds the slope is "
+             "the head plate loose on it with contact) and are run twice, with the base plate held and on its wood pad, and rated at the lower; J1 and J1-C have the channel head with its lugs under one 2x on edge, welded to the screw and, for the builds J1L and J1-CL, loose on a nut welded around the screw's top with contact. For the tall builds the slope is "
              "turned into an end eccentricity through the stiffness of the wood under the head and put through the column check; that stiffness is a bed of springs "
              "scaled by a solid model of the beam under a turning square face (case f19).",
          assumes="Beam depth 5-1/2 in (a 2x8 for the joist jacks); one slope direction, along the beam; rocker bar left dry.",
@@ -121,7 +121,7 @@ C = [
          tables=dict(solid=[("fea_ts_pin", "variant")], hand=[("limit_states_all", "variant")])),
     dict(id="geometry", title="Geometry and mass",
          page="cad_crosscheck.md",
-         question="Is the part that was analysed the part on the drawing?",
+         question="Is the part that was analyzed the part on the drawing?",
          how="Each build is one parametric definition from which the drawings, cut list, STEP files and analysis dimensions are all made. Part volumes from the definition are compared "
              "with the CadQuery solids, and the parts were rebuilt as native SolidWorks parts from the same definition.",
          assumes="-", missing="No as-built measurement of a welded jack.",
@@ -163,7 +163,7 @@ NOT_DONE = [
     ("Long holds", "Creep of wood is in the tall-post check only. A short jack left in place for months is not assessed; the IRC minimum for a permanent steel column is 3 in pipe."),
     ("The house itself", "The beam's own bending and shear at the lift point, the old piers, and the framing above are outside the scope."),
     ("Ground", "Soil bearing is the presumptive 1,500 psf of the IRC table for clay; no soil was measured."),
-    ("Direction", "Lean, slope and racking are analysed in each jack's weak direction only; twist and combined directions are not."),
+    ("Direction", "Lean, slope and racking are analyzed in each jack's weak direction only; twist and combined directions are not."),
     ("Dynamics", "No impact, dropped load, wind on a lifted frame or seismic case."),
 ]
 
@@ -189,6 +189,17 @@ HISTORY = [
          was="Slope limit read with the base plate held: first yield at 1.15 deg at the doubled pier load.",
          now="Rated at the lower of two bases, held and on its wood pad: 0.24 deg at the doubled load, on the pad. Unchanged at the holding load and for X2.",
          why="A held base was assumed to be the harder case for the screw. Run on the pad, with contact that can open, it was not.", page="head_options.md"),
+    dict(date="2026-12-09", item="J1L, J1-CL", kind="rating",
+         was="At the full rating the loose heads' slope limit was read from one run each (0.19 and 0.34 deg), and the stiffer wood bed had only been tried at a joist's ordinary load, where it changed nothing.",
+         now="Rated at the lowest of their runs. With the bed 4 times stiffer the limit at the full rating falls to 0.16 and 0.24 deg, still above the welded heads' 0.15 and 0.20 deg. "
+             "J1L's run at seat friction 0.3, which had stopped, ran to the end with smaller steps and agrees with the 0.74 run.",
+         why="The stiffer-bed runs at the full rating had not been made; they show the loose head is not free of the bed once the load holds the plate flat on its nut.",
+         page="head_options.md"),
+    dict(date="2026-12-09", item="J1, J1-C, J1L, J1-CL", kind="design",
+         was="One lag hole in the middle of each lug, so the two 1-1/2 in lags faced each other through a 1-1/2 in joist and would have met.",
+         now="Each lug's hole is 1 in from the middle of its length and one lug is turned end for end, so the lags are 2 in apart along the joist.",
+         why="Found while drawing the lags and shims into the head's cross-section.",
+         page="head_options.md"),
     dict(date="2026-12-09", item="toe-jack carriage (TJ4, TJ12)", kind="design",
          was="No tool for a beam sunk below the 5-1/2 in the low-gap jacks need.",
          now="A welded carriage for a bought bottle jack with a toe 7/8 in above the ground, in two sizes, as a screening design with hand checks and coarse solid models.",
@@ -197,7 +208,7 @@ HISTORY = [
          page="tools/toe_carriage.md"),
     dict(date="2026-12-09", item="C1, C1A, S1, J1, J1-C, X1", kind="rating",
          was="Slope limits of the welded heads and of X1 rated from one run each, the beam's wood under the head a bed of springs.",
-         now="Rated at the lowest of three runs: the bed as modelled and 2 and 4 times stiffer. The limits fall by 9 to 31 % (J1-C at its full rating most).",
+         now="Rated at the lowest of three runs: the bed as modeled and 2 and 4 times stiffer. The limits fall by 9 to 31 % (J1-C at its full rating most).",
          why="A solid beam is 2 to 3.5 times stiffer in turning than the spring bed (case f19), and a stiffer bed bends the screw sooner (first seen on C1A, then on every rated row). "
              "The earlier figures were on the unsafe side. The loose heads (X2, J1L, J1-CL at a joist's load) do not change with the bed.",
          page="head_options.md"),
@@ -214,7 +225,7 @@ HISTORY = [
          page="head_options.md"),
     dict(date="2026-12-08", item="J1, J1-C", kind="design",
          was="One head: the channel welded to the screw. The loose channel head was listed as a variant tried, not adopted.",
-         now="Two builds each: welded (J1, J1-C) and loose on a standard hex nut welded round the screw's top (J1L, J1-CL), with pieces, build steps, use steps, a drawing and checks.",
+         now="Two builds each: welded (J1, J1-C) and loose on a standard hex nut welded around the screw's top (J1L, J1-CL), with pieces, build steps, use steps, a drawing and checks.",
          why="Each is better somewhere. Loose: no slope limit at a joist's working load, and the head can be lagged up before the jack goes under. Welded: the jack stands without a brace "
              "and the lugs stop the screw turning. The rating is the same and neither follows a slope at the full rating.",
          page="head_options.md"),
@@ -263,7 +274,7 @@ HISTORY = [
          why="The slope runs put first yield of a welded head's screw at a fraction of a degree under a pier load.", page="head_options.md"),
     dict(date="2026-11-29", item="X1", kind="design",
          was="Loose head plate 3/8 in thick.",
-         now="Head plate 1/2 in with a centring collar.",
+         now="Head plate 1/2 in with a centering collar.",
          why="The head-plate bending check, added that day, put the 3/8 in plate below the demand.", page="low_clearance.md"),
     dict(date="2026-11-29", item="solid case f11", kind="model error",
          was="Wood columns under the beam about 15 % weak.",
@@ -345,7 +356,7 @@ def build_table(build, up=""):
         lv, word, lines = cov[c["id"]]
         if word == "n/a":
             L.append(f"| {c['title']} | does not apply to this build |"); continue
-        L.append(f"| [{c['title']}]({up}evidence.md#{c['id']}) | " + ("<br>".join(lines) if lines else "**not analysed**") + " |")
+        L.append(f"| [{c['title']}]({up}evidence.md#{c['id']}) | " + ("<br>".join(lines) if lines else "**not analyzed**") + " |")
         if not any(x.startswith("solid") and "generic" not in x for x in lines) and c["id"] not in ("threads", "welds", "geometry", "plumb"):
             gaps.append(c["title"].split(":")[0].lower())
     k = build.replace("-", "")

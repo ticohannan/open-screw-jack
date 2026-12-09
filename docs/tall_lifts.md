@@ -14,7 +14,7 @@ Scope: a 1-1/4 in-5 Acme screw jack (the M1 head, 5 in (127 mm) of screw exposed
 
 ## 1. Both ends held sideways: allowable load, lb (kN)
 
-Assumptions: pin ends; an initial bow of length/500 for pipe (allowing for one joint) and length/240 for lumber; the load one-sixth of the depth off centre at the ends (a head plate bearing on one edge); the soft screw at one end included in the buckling length; AISC 360 H1 for pipe (A53-B, 35 ksi (241 MPa)), NDS 15.4 for posts, normal load duration, dry. Capped at 14,809 lb (65.9 kN), the allowable of the 1-1/4 in (31.8 mm) screw itself.
+Assumptions: pin ends; an initial bow of length/500 for pipe (allowing for one joint) and length/240 for lumber; the load one-sixth of the depth off center at the ends (a head plate bearing on one edge); the soft screw at one end included in the buckling length; AISC 360 H1 for pipe (A53-B, 35 ksi (241 MPa)), NDS 15.4 for posts, normal load duration, dry. Capped at 14,809 lb (65.9 kN), the allowable of the 1-1/4 in (31.8 mm) screw itself.
 
 | column | 6 ft (1.83 m) | 8 ft (2.44 m) | 10 ft (3.05 m) | 12 ft (3.66 m) | 14 ft (4.27 m) |
 |---|---|---|---|---|---|
@@ -29,9 +29,9 @@ Assumptions: pin ends; an initial bow of length/500 for pipe (allowing for one j
 
 ![allowable vs height](../results/figs/T_allowable_vs_height.png)
 
-How much the imperfections cost (lb): a perfectly straight, centred column, then with the bow, then with bow and eccentricity.
+How much the imperfections cost (lb): a perfectly straight, centered column, then with the bow, then with bow and eccentricity.
 
-| column | height, ft (m) | slenderness KL/r | elastic buckling, lb (kN) | straight and centred, lb (kN) | with bow, lb (kN) | with bow and eccentricity, lb (kN) |
+| column | height, ft (m) | slenderness KL/r | elastic buckling, lb (kN) | straight and centered, lb (kN) | with bow, lb (kN) | with bow and eccentricity, lb (kN) |
 |---|---|---|---|---|---|---|
 | 2 in Sch 40 pipe | 8 (2.44) | 123 | 19,120 (85.1) | 9,900 (44.0) | 7,510 (33.4) | 5,850 (26.0) |
 | 2 in Sch 40 pipe | 12 (3.66) | 183 | 8,620 (38.3) | 4,550 (20.2) | 3,650 (16.2) | 3,140 (14.0) |
@@ -62,7 +62,7 @@ The post or pipe is not the only limit. A post end bearing on a pine beam is lim
 
 ## 2. Sideways bow at mid-height, in (mm)
 
-Offset of the middle of the column from a straight line between its ends, including the initial bow, with the load one-sixth of the depth off centre. Short-term stiffness.
+Offset of the middle of the column from a straight line between its ends, including the initial bow, with the load one-sixth of the depth off center. Short-term stiffness.
 
 Under 2 kip (8.90 kN):
 
@@ -158,7 +158,7 @@ The head of a tall build is square to its post, so under a sloping beam the load
 | TC | 8 (2.44) | 3.5 (88.9) | 2,750 (12.2) | 3,550 (15.8) | 2,700 (12.0) | 2,250 (10.0) | 2,050 (9.12) | 2,000 (8.90) | 0.23 | 6.81 | 2,800 (12.5) |
 | TS | 8 (2.44) | 4 (102) | 7,100 (31.6) | 9,200 (40.9) | 7,950 (35.4) | 6,750 (30.0) | 4,900 (21.8) | 4,350 (19.3) | 0.42 | 5.98 | 7,700 (34.3) |
 
-- The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about 0.2 deg (0.05 in (1.3 mm) per ft); measure the beam's underside with a digital level over 2 ft (0.610 m) before setting a tall build.
+- The allowables in section 1 assume the load one-sixth of the depth off center. That covers a slope of about 0.2 deg (0.05 in (1.3 mm) per ft); measure the beam's underside with a digital level over 2 ft (0.610 m) before setting a tall build.
 - Steeper than that, use the table's figure for the slope measured.
 - Other limits (the screw, the base, bearing) cap these figures as they do in section 1. Calculated with a beam model whose head stiffness comes from the solid case above. That case is linear and holds the beam's top face, so it is the stiff end of what a real beam does; no solid model of a whole tall build under a slope has been run.
 
@@ -177,13 +177,13 @@ The head of a tall build is square to its post, so under a sloping beam the load
 |---|---|---|---|
 | 3 in (76.2 mm) pipe, 10 ft (3.05 m): mid-height offset at 0.5 Pe, in | 0.477 | 0.48 | 0.993 |
 | 4x6 post, 10 ft (3.05 m): mid-height offset at 0.5 Pe, in | 0.994 | 1 | 0.994 |
-| 3 in (76.2 mm) pipe, 6 ft (1.83 m): peak load with an L/1000 bow, lb (fibre model vs AISC nominal) | 64,671 | 60,003 | 1.08 |
-| 3 in (76.2 mm) pipe, 10 ft (3.05 m): peak load with an L/1000 bow, lb (fibre model vs AISC nominal) | 44,481 | 42,477 | 1.05 |
-| 3 in (76.2 mm) pipe, 14 ft (4.27 m): peak load with an L/1000 bow, lb (fibre model vs AISC nominal) | 25,738 | 25,286 | 1.02 |
+| 3 in (76.2 mm) pipe, 6 ft (1.83 m): peak load with an L/1000 bow, lb (fiber model vs AISC nominal) | 64,671 | 60,003 | 1.08 |
+| 3 in (76.2 mm) pipe, 10 ft (3.05 m): peak load with an L/1000 bow, lb (fiber model vs AISC nominal) | 44,481 | 42,477 | 1.05 |
+| 3 in (76.2 mm) pipe, 14 ft (4.27 m): peak load with an L/1000 bow, lb (fiber model vs AISC nominal) | 25,738 | 25,286 | 1.02 |
 
-The elastic beam-column formula used for the bow matches OpenSeesPy. The fibre-model peak loads sit above the AISC nominal strength, as expected: the AISC curve also allows for residual stress, which the model leaves out.
+The elastic beam-column formula used for the bow matches OpenSeesPy. The fiber-model peak loads sit above the AISC nominal strength, as expected: the AISC curve also allows for residual stress, which the model leaves out.
 
-Solid model (CalculiX, 69,195 nodes): 3 in (76.2 mm) pipe jack, 6 ft (1.83 m), fixed base, free head: elastic buckling, lb 39,411 against 39,640 from the beam eigen-solver (ratio 0.994).
+Solid model (CalculiX, 69,365 nodes): 3 in (76.2 mm) pipe jack, 6 ft (1.83 m), fixed base, free head: elastic buckling, lb 39,411 against 39,640 from the beam eigen-solver (ratio 0.994).
 
 ## 6. What is assumed or not done
 

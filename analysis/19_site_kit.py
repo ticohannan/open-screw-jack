@@ -128,7 +128,7 @@ L = ["# Pads, packers and cribs", "",
      "## Cribs", "",
      "A crib stands beside the jack and is built up as the beam rises, so that the beam can be let down onto it. Pieces are short so they can be placed by hand under a low beam.", "",
      "| piece | cut | notes |", "|---|---|---|",
-     f"| Crib base | two 2x12, {inch(cs.base.length)} long | side by side on levelled ground, {inch(cs.base.width, 0)} x {inch(cs.base.length)} |",
+     f"| Crib base | two 2x12, {inch(cs.base.length)} long | side by side on leveled ground, {inch(cs.base.width, 0)} x {inch(cs.base.length)} |",
      f"| Short crib piece | 4x4, {inch(cs.length)} long | five from one 8 ft 4x4; two per layer |",
      f"| Long crib piece | 4x4, {inch(cl.length)} long | four from one 8 ft 4x4; two per layer; base boards {inch(cl.base.length)} long |", "",
      f"Build: first layer of two pieces across the base boards' grain, each {inch(kit.CRIB_OVERHANG)} from the base's ends; every layer above at right angles to the one below, "

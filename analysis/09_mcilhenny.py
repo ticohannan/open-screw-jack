@@ -10,7 +10,7 @@
 import sys, pathlib, math, json, copy
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
-from osj.units import dual          # metric values in brackets after inch-pound ones
+from osj.units import dual          # metric values in parentheses after inch-pound ones
 import numpy as np, pandas as pd
 from osj import house as hs, designs as dz, checks as ck, tall
 from osj.data import WOOD
@@ -48,7 +48,7 @@ for nm, v in lines.items():
     for s in H.pier_spacings_ft:
         rows.append({"beam line": nm, "pier spacing, ft": s, "dead, lb/ft": v["dead"], "lifting, lb/ft": v["lift"],
                      "pier reaction while lifting, lb": v["lift"] * s, "leading the lift (x1.5), lb": 1.5 * v["lift"] * s,
-                     "neighbours unloaded (x2), lb": 2 * v["lift"] * s, "in service with live load, lb": v["design"] * s})
+                     "neighbors unloaded (x2), lb": 2 * v["lift"] * s, "in service with live load, lb": v["design"] * s})
 piers = pd.DataFrame(rows); piers.to_csv(TAB / "mcilhenny_piers.csv", index=False)
 print(piers.round(0).to_string(index=False))
 worst = piers["pier reaction while lifting, lb"].max()
@@ -69,7 +69,7 @@ fig, ax = plt.subplots(figsize=(7.6, 4.2))
 lab = [f'{r["beam line"].split(" (")[0]}\n{r["pier spacing, ft"]:g} ft' for _, r in piers.iterrows()]
 x = np.arange(len(piers)); w = 0.2
 for i, (c, nm) in enumerate((("pier reaction while lifting, lb", "lifting (dead + contents)"), ("leading the lift (x1.5), lb", "leading the lift, x1.5"),
-                             ("neighbours unloaded (x2), lb", "neighbours unloaded, x2"), ("in service with live load, lb", "in service, with live load"))):
+                             ("neighbors unloaded (x2), lb", "neighbors unloaded, x2"), ("in service with live load, lb", "in service, with live load"))):
     ax.bar(x + (i - 1.5) * w, piers[c] / 1000, w * 0.9, color=SERIES[i], label=nm)
 ax.set_xticks(x); ax.set_xticklabels(lab, fontsize=8); ax.set_ylabel("load on one pier or jack, kip")
 ax.set_title("McIlhenny house: estimated load at one pier"); ax.legend(fontsize=8, frameon=False)
@@ -177,7 +177,7 @@ for name, col in tall.COLUMNS.items():
     gen.append(row)
 gen = pd.DataFrame(gen); gen.to_csv(TAB / "mcilhenny_tall_columns.csv", index=False); print(gen.to_string(index=False))
 tp = pd.DataFrame([{"post spacing, ft": s, "roof and ceiling only, lb": H.top_plate_line() * s, "leading (x1.5), lb": 1.5 * H.top_plate_line() * s,
-                    "with the wall hanging from the plate, lb": H.top_plate_line(True) * s, "leading (x1.5) , lb": 1.5 * H.top_plate_line(True) * s}
+                    "with the wall hanging from the plate, lb": H.top_plate_line(True) * s, "with the wall, leading (x1.5), lb": 1.5 * H.top_plate_line(True) * s}
                    for s in (2, 4, 6, 8)])
 
 fig, ax = plt.subplots(figsize=(7.6, 4.2))
@@ -209,7 +209,7 @@ u = pd.DataFrame([
     ("roof dead load, on plan", f"{H.roof_dead:g} psf", "estimate (rafters, deck, one layer of shingles)"),
     ("ceiling dead load", f"{H.ceiling_dead:g} psf", "estimate"),
     ("exterior wall", f"{H.wall_dead:g} psf of wall, {H.wall_height_ft:g} ft high", "estimate; wall height assumed"),
-    ("interior bearing wall on the spine", f"{H.partition_dead:g} psf of wall", "estimate; assumes ceiling joists bear on a centre wall"),
+    ("interior bearing wall on the spine", f"{H.partition_dead:g} psf of wall", "estimate; assumes ceiling joists bear on a center wall"),
     ("contents left in during the lift", f"{H.contents:g} psf of floor", "estimate"),
     ("floor live load (in service)", f"{H.floor_live:g} psf", "IRC Table R301.5, confirmed"),
     ("attic live load (in service)", f"{H.attic_live:g} psf", "IRC Table R301.5, attic without storage, confirmed"),
@@ -219,14 +219,14 @@ u = pd.DataFrame([
 ], columns=["item", "value used", "basis"])
 S = f"""# {H.name}: loads, bearing, pads, lag bracing and tall lifts
 
-Calculated with `analysis/09_mcilhenny.py` from the description of the house: 24 ft wide, single storey, built 1920,
+Calculated with `analysis/09_mcilhenny.py` from the description of the house: 24 ft wide, single story, built 1920,
 4x6 perimeter beams, a 6x6 beam down the middle, cinderblock piers at 6 or 8 ft, 2x4 walls and plates.
 Nothing here was measured. Every unit load below is an estimate to be replaced by a measurement; the
 tables scale in proportion.
 
 ## Summary
 
-- **A pier under an eave wall or the spine carries about {piers[~piers['beam line'].str.startswith('gable')]['pier reaction while lifting, lb'].min():,.0f} to {worst:,.0f} lb while lifting** (dead load plus contents, 6 and 8 ft spacing); under the gable ends about {piers[piers['beam line'].str.startswith('gable')]['pier reaction while lifting, lb'].min():,.0f} to {piers[piers['beam line'].str.startswith('gable')]['pier reaction while lifting, lb'].max():,.0f} lb. Leading a lift raises that toward {1.5 * worst:,.0f} lb, and the bound with both neighbours unloaded is {2 * worst:,.0f} lb.
+- **A pier under an eave wall or the spine carries about {piers[~piers['beam line'].str.startswith('gable')]['pier reaction while lifting, lb'].min():,.0f} to {worst:,.0f} lb while lifting** (dead load plus contents, 6 and 8 ft spacing); under the gable ends about {piers[piers['beam line'].str.startswith('gable')]['pier reaction while lifting, lb'].min():,.0f} to {piers[piers['beam line'].str.startswith('gable')]['pier reaction while lifting, lb'].max():,.0f} lb. Leading a lift raises that toward {1.5 * worst:,.0f} lb, and the bound with both neighbors unloaded is {2 * worst:,.0f} lb.
 - **Jack demands used for the design search:** allowable when braced at least {demand['braced_required_lb']:,.0f} lb, free-standing at 2 degrees at least {demand['free_required_lb']:,.0f} lb, screw turned under at least {demand['turn_required_lb']:,.0f} lb.
 - **Against a 2x on edge a flat plate carries less than half of what it carries on a 4x.** A 4 x 4 plate is allowed {brg.loc[brg['head'] == '4 x 4 x 1/2 plate', '2x on edge'].iloc[0]:,.0f} lb on a single joist against {brg.loc[brg['head'] == '4 x 4 x 1/2 plate', '4x beam'].iloc[0]:,.0f} lb on a 4x beam. An 8 in saddle with side lugs brings a single joist to {brg.iloc[-1]['2x on edge']:,.0f} lb.
 - **Lag screws through the plate holes keep the jack from being kicked out; they do not make a short jack much harder to tip.** Two 3/8 in lags in the head hold {2 * Z:,.0f} lb sideways, which covers the thrust of a 5,000 lb jack leaning {math.degrees(math.atan(2 * Z / 5000)):.1f} degrees. The tip-over lean of the short jacks barely changes because the screw bends first.
@@ -248,11 +248,11 @@ Roof framing is assumed to bear on the two eave walls; floor joists span from ea
 
 "In service" is dead load plus 0.75 of floor, attic and roof live load, or dead plus full floor live load, whichever is greater. It is what a pier sees after the work, not what a jack lifts.
 
-Raising one support ahead of its neighbours adds load through the beam's stiffness, as long as the neighbours stay in contact:
+Raising one support ahead of its neighbors adds load through the beam's stiffness, as long as the neighbors stay in contact:
 
 {md(lead)}
 
-The wall on top of the beam is far stiffer than the beam, so in practice a leading jack picks up load quickly until the neighbouring piers unload. That is why twice the tributary load is used as the bound.
+The wall on top of the beam is far stiffer than the beam, so in practice a leading jack picks up load quickly until the neighboring piers unload. That is why twice the tributary load is used as the bound.
 
 Beam bending between piers (continuous beam, modern dressed sizes and No.2 values; 4x6 and 6x6 bending values recalled):
 
@@ -270,7 +270,7 @@ Allowable load, lb, by head and by what it pushes against (Southern Pine No.2, d
 
 ## 4. Spreader boards under several joists
 
-One jack at the centre of a board that picks up 2, 3 or 4 joists (equal joist loads, 6 in head, 7-day load duration factor 1.25). Total load on the jack, lb:
+One jack at the center of a board that picks up 2, 3 or 4 joists (equal joist loads, 6 in head, 7-day load duration factor 1.25). Total load on the jack, lb:
 
 {md(sp)}
 
@@ -288,7 +288,7 @@ At the presumptive {hs.SOIL_PSF:,.0f} psf for clay (not measured for this site; 
 
 ## 6. Lag screws through the plate holes
 
-The optimised builds have four 7/16 in holes in the base plate and two in the head plate for 3/8 x 4 lag screws
+The optimized builds have four 7/16 in holes in the base plate and two in the head plate for 3/8 x 4 lag screws
 (2-1/2 in of thread in the wood, 5/16 in pilot holes). NDS reference values per screw in Southern Pine:
 {W:,.0f} lb withdrawal and {Z:,.0f} lb sideways across the grain through a 3/8 in plate (yield-limit equations, recalled).
 
@@ -317,7 +317,7 @@ Demand when the eave wall's top plate is lifted, per post:
 
 {md(tp)}
 
-The two optimised tall builds (TC values use wet-service factors because treated posts are sold wet):
+The two optimized tall builds (TC values use wet-service factors because treated posts are sold wet):
 
 ![tall](../results/figs/M_tall_7_8_9.png)
 
@@ -327,7 +327,7 @@ Other columns with the 1-1/4 in Acme screw, held at both ends, lb:
 
 {md(gen)}
 
-- Lumber bow is taken as length/240 and pipe bow as length/500, with the load one-sixth of the depth off centre. Sight down the actual post and reject one that is worse.
+- Lumber bow is taken as length/240 and pipe bow as length/500, with the load one-sixth of the depth off center. Sight down the actual post and reject one that is worse.
 - At 9 ft a treated 4x4 is good for one post every 4 to 6 ft under the eave plate, not every 8 ft. Use TS, a 4x6 braced in its weak direction, or closer posts for more.
 - None of the tall builds may stand free. Lag both ends and brace in two directions (`tall_lifts.md`).
 """

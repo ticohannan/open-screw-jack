@@ -2,7 +2,7 @@
 
 Made by `analysis/11_cost_ranking.py` from the cut lists (`osj/cutlist.py`) and the price table in `osj/cost.py`.
 Prices were read on 2026-11-24 and 2026-11-25 from the sellers' web listings. Where to buy each line, with item numbers: [`supplies.md`](supplies.md). Walk-in prices, tax and delivery will differ, and
-labour and tools are not counted.
+labor and tools are not counted.
 
 ## Summary
 
@@ -70,7 +70,7 @@ labour and tools are not counted.
 | Tel-O-Post 79G floor jack, to 93 in | 60.4 | not read | WALMART | excerpt |
 | Akron C-79 floor jack, 4 ft 5 in to 7 ft 9 in | 258.59 | not read | WALMART | excerpt |
 
-Light telescoping jack posts are cheap, but their ratings are for a plumb, concentric load and most of the listings read here did not show one. They were not analysed.
+Light telescoping jack posts are cheap, but their ratings are for a plumb, concentric load and most of the listings read here did not show one. They were not analyzed.
 
 ## What to buy for 10 jacks
 
@@ -151,7 +151,7 @@ Any flat bar or pipe size not in the table is priced by weight at the retail rat
 | coupling nut 1"-8 UNC | 11.4 | excerpt | ZORO-CN |
 | coupling nut 3/4"-10 UNC | 4.58 | excerpt | ZORO-CN |
 | lag 1/4 x 1-1/2 | 0.09 | excerpt | ZORO-CN |
-| shim set | 0.5 | estimate | offcuts of sheet metal, hardboard and plywood |
+| shim set | 0.5 | estimate | cutoffs of sheet metal, hardboard and plywood |
 | hex bolt 1"-8 UNC x 6 | 6 | estimate | typical A307 bolt; no listing read |
 | heavy hex nut 1-1/4"-7 UNC | 4.45 | excerpt | ZORO |
 | heavy hex nut 1-1/4"-5 Acme | 3.19 | excerpt | ZORO |

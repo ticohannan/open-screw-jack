@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright (c) 2026, Tico Hannan
 # %% [markdown]
-# # 10 - Design search: cost-optimised and strength-and-stability-optimised short jacks
+# # 10 - Design search: cost-optimized and strength-and-stability-optimized short jacks
 # Run from the repo root:  `python analysis/10_optimize.py`
 # Every combination of the stock sizes below is checked with the Layer-1 limit states and the closed-form
 # rocking estimate, priced per inch of stock used, and filtered against the McIlhenny house demands.
@@ -11,7 +11,7 @@
 import sys, pathlib, itertools, math
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
-from osj.units import dual          # metric values in brackets after inch-pound ones
+from osj.units import dual          # metric values in parentheses after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, cost, cutlist as cl
 from osj.data import Pipe
@@ -177,7 +177,7 @@ btw_roton = btw - nutline["cost"] / 10 + 2 * ROTON_NUT
 final = pd.DataFrame(final); final.to_csv(TAB / "opt_final.csv", index=False)
 fin = final.set_index("design")
 bk = pd.read_csv(TAB / "fea_whole_jack_buckling.csv").set_index("variant")
-S = f"""# Design search: cost-optimised and strength-optimised builds
+S = f"""# Design search: cost-optimized and strength-optimized builds
 
 Made by `analysis/10_optimize.py`. Everything here is calculated, not tested.
 
@@ -224,7 +224,7 @@ Lowest cost for each step up in free-standing capacity:
 
 ## The builds chosen, and what was added to the search result
 
-- **C1** was the lowest-cost pick when the search was first run, with a 4 x 6 head instead of 4 x 4 to make room for two lag holes on the beam's centre line. At today's prices its Acme twin (last row, built as C1A) is a dollar or two cheaper and carries more sideways.
+- **C1** was the lowest-cost pick when the search was first run, with a 4 x 6 head instead of 4 x 4 to make room for two lag holes on the beam's center line. At today's prices its Acme twin (last row, built as C1A) is a dollar or two cheaper and carries more sideways.
 - **S1** is the "most free-standing capacity per dollar" pick with a second nut (turning limit 9,400 lb instead of 4,700 lb) and lag holes in base and head.
 
 {md(final)}

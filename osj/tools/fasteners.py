@@ -52,7 +52,7 @@ def slip_modulus(D, steel_side=False):
 
 def group_elastic(xy, force, at):
     """Force on each fastener of a group of equal fasteners at points xy (n x 2) from a load `force` (2-vector) whose
-    line of action passes through `at`: an equal share plus the twist about the group's centre. Returns (n x 2)."""
+    line of action passes through `at`: an equal share plus the twist about the group's center. Returns (n x 2)."""
     xy = np.asarray(xy, float); force = np.asarray(force, float); c = xy.mean(axis=0); r = xy - c
     M = (at[0] - c[0]) * force[1] - (at[1] - c[1]) * force[0]
     J = float((r**2).sum())

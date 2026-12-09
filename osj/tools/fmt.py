@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright (c) 2026, Tico Hannan
-"""Imperial-first text with the metric value in brackets, for the tool pages (small forces and decimal inches,
+"""Imperial-first text with the metric value in parentheses, for the tool pages (small forces and decimal inches,
 which `osj.kit.inch` and `osj.kit.lbf` round too coarsely)."""
 
 

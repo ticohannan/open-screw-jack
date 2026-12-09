@@ -53,7 +53,7 @@ A crib stands beside the jack and is built up as the beam rises, so that the bea
 
 | piece | cut | notes |
 |---|---|---|
-| Crib base | two 2x12, 18 in (457 mm) long | side by side on levelled ground, 22-1/2 in (572 mm) x 18 in (457 mm) |
+| Crib base | two 2x12, 18 in (457 mm) long | side by side on leveled ground, 22-1/2 in (572 mm) x 18 in (457 mm) |
 | Short crib piece | 4x4, 18 in (457 mm) long | five from one 8 ft 4x4; two per layer |
 | Long crib piece | 4x4, 24 in (610 mm) long | four from one 8 ft 4x4; two per layer; base boards 24 in (610 mm) long |
 

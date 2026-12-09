@@ -20,7 +20,7 @@ Set-up and the order to run the scripts are in the README under "Reproduce".
 
 1. **Numbers come from tables or named constants.** No hand-typed figure on a page.
 2. **Ratings are first yield.** A collapse load may be shown as margin, never as a load to use.
-3. **Imperial first, metric in brackets** for anything a person builds or loads.
+3. **Imperial first, metric in parentheses** for anything a person builds or loads.
 4. **Anything a person is told to build** has a cut list, build steps, use steps, a drawing and the check behind it,
    with every piece buyable over the counter and its seller cited in `docs/bibliography.md`.
 5. **Every outside figure has a source tag** with its status (read, recalled, assumed). A recalled value is marked `*`.
@@ -37,7 +37,7 @@ written from `osj/evidence.py` and from the result tables, so it cannot claim a 
 - When you add a result, update what is still missing.
 - When a result changes a design, a rating or a model, or shows an earlier result was wrong, add a row to
   `evidence.HISTORY`: what the pages said before, what they say now, and why. Mistakes that were found stay in the record.
-- A design that was analysed and rejected keeps its row and its reason.
+- A design that was analyzed and rejected keeps its row and its reason.
 - A solid run that stopped early is kept and marked; it is never dropped and never resubmitted unchanged.
 
 ## Adding a jack
@@ -58,16 +58,16 @@ written from `osj/evidence.py` and from the result tables, so it cannot claim a 
 
 1. Put its model in `osj/tools/<name>.py` and its script in `analysis/tools/T<nn>_<name>.py`, which writes
    `docs/tools/<name>.md` with a cut list, build steps, use steps, a drawing and the check behind it.
-2. Read the maker's instructions for any bought part before modelling it, and cite them.
+2. Read the maker's instructions for any bought part before modeling it, and cite them.
 3. Add the tool to `evidence.TOOLS` with what was done and what is missing. `doc_check` fails without it.
 4. Solid cases for tools are cases of `analysis/03_solid_fea.py`, as for jacks.
 
 ## SolidWorks output
 
-Files that SolidWorks saved, exported, rendered or computed go only under `solidworks/`, which has its own licence
+Files that SolidWorks saved, exported, rendered or computed go only under `solidworks/`, which has its own license
 ([`LICENSING.md`](LICENSING.md)). Everything else is BSD-3-Clause. `tools/origin_check.py --strict` checks the split.
 
-## Licence of contributions
+## License of contributions
 
-By sending a change you agree that it is published under the repo's licences: BSD-3-Clause, and CC BY-NC 4.0 for
+By sending a change you agree that it is published under the repo's licenses: BSD-3-Clause, and CC BY-NC 4.0 for
 anything under `solidworks/`.

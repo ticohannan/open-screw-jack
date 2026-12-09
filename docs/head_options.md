@@ -17,11 +17,17 @@ The free-standing figures are for a jack standing alone, leaning 2 degrees, with
 
 Use the welded head where the beam is level along its length within the limit below, or where the jack is braced. Use the rocker head where the beam slopes more than that, or where it will be lifted unevenly from one end. The low-clearance builds X1 and X2 already have loose heads ([`docs/low_clearance.md`](low_clearance.md)).
 
+## How the slope runs are set up
+
+![slope test setup](../results/figs/SLOPE_setup.png)
+
+Every slope figure on this page comes from the same solid model (case f11, [`docs/solid_cases.md`](solid_cases.md)) with the head and base of the build in question. The load goes on first; the beam is then turned about a line across it, at its mid-depth for the rated figure and at its underside and its top for the bracket. Nothing has been tested.
+
 ## Welded head: how much slope it can follow
 
 Measure the slope of the beam's underside along its length over 2 ft (610 mm) with a digital level before setting a welded-head jack. The screw first yields when the beam slopes by the figures below. They are rated with the beam turning about its mid-depth, 2.75 in (69.8 mm) above its underside (a beam that bends turns about its middle, so its underside slides over the head by the slope times half its depth); the bracket gives the same with the beam turning about its underside and about its top (5.50 in (139.7 mm) up).
 
-| jack | load | **rated: slope at first yield of the screw** | wood bed as modelled | bed 2 times stiffer | bed 4 times stiffer | body on its pad (bed as modelled) | bracket: underside / top | beam edge crushes at | mesh |
+| jack | load | **rated: slope at first yield of the screw** | wood bed as modeled | bed 2 times stiffer | bed 4 times stiffer | body on its pad (bed as modeled) | bracket: underside / top | beam edge crushes at | mesh |
 |---|---|---|---|---|---|---|---|---|---|
 | C1 | 3,040 lb (13.5 kN) | **0.26 deg (0.055 in per ft, 4.6 mm per m)** | 0.30 deg | 0.28 deg | 0.26 deg | not run | 0.42 deg / 0.24 deg | 0.95 deg | 0.20 in (5.1 mm) |
 | C1 | 6,080 lb (27.0 kN) | **0.20 deg (0.041 in per ft, 3.4 mm per m)** | 0.23 deg | 0.21 deg | 0.20 deg | 0.38 deg | 0.34 deg / 0.17 deg | 0.50 deg | 0.20 in (5.1 mm) |
@@ -30,7 +36,7 @@ Measure the slope of the beam's underside along its length over 2 ft (610 mm) wi
 | S1 | 3,040 lb (13.5 kN) | **0.37 deg (0.078 in per ft, 6.5 mm per m)** | 0.41 deg | 0.38 deg | 0.37 deg | 0.42 deg | 0.43 deg / 0.41 deg | 0.63 deg | 0.20 in (5.1 mm) |
 | S1 | 6,080 lb (27.0 kN) | **0.21 deg (0.044 in per ft, 3.6 mm per m)** | 0.26 deg | 0.23 deg | 0.21 deg | not run | 0.33 deg / 0.22 deg | 0.37 deg | 0.20 in (5.1 mm) |
 
-Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. **The rated slope is the lowest of three runs of the wood bed.** The beam's wood under the head is modelled as a bed of springs; a solid beam spreads the load along its grain and is 2 to 3.5 times stiffer in turning than those springs (case f19), and a stiffer bed bends the screw sooner. Each rated row was therefore run again with the bed 2 and 4 times stiffer, and the rating takes the lowest: 9 to 20 % below the spring-bed figure. With the body standing on its pad in place of a held base the limit is higher, so the held base is the rated one. The bracket and the beam-edge column are from the spring-bed run. The beam's edge over the head reaches the wood's crushing pressure (column 5) at 1.2 to 3.6 times the slope at which the screw yields, so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
+Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. **The rated slope is the lowest of three runs of the wood bed.** The beam's wood under the head is modeled as a bed of springs; a solid beam spreads the load along its grain and is 2 to 3.5 times stiffer in turning than those springs (case f19), and a stiffer bed bends the screw sooner. Each rated row was therefore run again with the bed 2 and 4 times stiffer, and the rating takes the lowest: 9 to 20 % below the spring-bed figure. With the body standing on its pad in place of a held base the limit is higher, so the held base is the rated one. The bracket and the beam-edge column are from the spring-bed run. The beam's edge over the head reaches the wood's crushing pressure (column 5) at 1.2 to 3.6 times the slope at which the screw yields, so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
 
 ## The low-gap and joist jacks under sloping wood
 
@@ -38,10 +44,10 @@ The same model with their own parts. X1 and X2: the nut through the base plate, 
 
 | jack | head | under | load | screw when level | first yield: base held | first yield: base on its pad | lowest with the bed 2 or 4 times stiffer | rated at | bracket for the rated case: underside / top | largest screw stress, rated case | wood edge crushes at | mesh |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| X1 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 1.44 deg | none to 1.5 deg | not run | **1.44 deg** (held) | none to 1.5 deg / 1.35 deg | 36.9 ksi (254 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
+| X1 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 1.44 deg | no yield up to 1.5 deg | not run | **1.44 deg** (held) | no yield up to 1.5 deg / 1.35 deg | 36.9 ksi (254 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
 | X1 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 10.8 ksi (74 MPa) | 1.15 deg | 0.24 deg | 0.21 deg | **0.21 deg** (pad, bed 4x) | 0.30 deg / 0.24 deg | 45.1 ksi (311 MPa) at 0.5 deg | 0.30 deg | 0.20 in (5.1 mm) |
-| X2 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | none to 1.5 deg | none to 1.5 deg | not run | **none to 1.5 deg** (held) | - / - | 13.7 ksi (95 MPa) at 0.2 deg | not reached | 0.15 in (3.8 mm) |
-| X2 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 5.4 ksi (37 MPa) | none to 1.5 deg | none to 1.5 deg | no yield | **none to 1.5 deg** (held) | - / - | 27.2 ksi (188 MPa) at 0.4 deg | 0.68 deg | 0.15 in (3.8 mm) |
+| X2 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg | not run | **no yield up to 1.5 deg** (held) | - / - | 13.7 ksi (95 MPa) at 0.2 deg | not reached | 0.15 in (3.8 mm) |
+| X2 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 5.4 ksi (37 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg | no yield | **no yield up to 1.5 deg** (held) | - / - | 27.2 ksi (188 MPa) at 0.4 deg | 0.68 deg | 0.15 in (3.8 mm) |
 | J1 | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 4.2 ksi (29 MPa) | 0.33 deg | n/a | 0.28 deg | **0.28 deg** (held, bed 4x) | 0.52 deg / 0.24 deg | 89.7 ksi (618 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
 | J1 | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 16.5 ksi (114 MPa) | 0.18 deg | n/a | 0.15 deg | **0.15 deg** (held, bed 4x) | - / - | 171.9 ksi (1185 MPa) at 1.5 deg | 0.00 deg | 0.20 in (5.1 mm) |
 | J1-C | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 2.3 ksi (16 MPa) | 0.58 deg | n/a | 0.46 deg | **0.46 deg** (held, bed 4x) | - / - | 52.3 ksi (360 MPa) at 1.5 deg | 0.55 deg | 0.20 in (5.1 mm) |
@@ -65,16 +71,16 @@ Changes to these four builds that were run to see what they do to the slope limi
 | X1 | 1/2 in button on the wrench nut, base on its pad | 6,080 lb (27.0 kN) | 0.65 deg | 0.21 deg | 64.2 ksi (443 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
 | X1 | 3/4 in button on the wrench nut, base on its pad | 3,040 lb (13.5 kN) | 1.02 deg | 1.44 deg | 45.9 ksi (317 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
 | X1 | 3/4 in button on the wrench nut, base on its pad | 6,080 lb (27.0 kN) | 0.76 deg | 0.21 deg | 62.1 ksi (428 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
-| X1 | 3/4 in button, seat friction 0.05, base on its pad | 3,040 lb (13.5 kN) | none to 1.5 deg | 1.44 deg | 10.6 ksi (73 MPa) at 0.65 deg | not reached | 0.20 in (5.1 mm) |
-| X1 | 3/4 in button, seat friction 0.05, base on its pad | 6,080 lb (27.0 kN) | none to 1.5 deg | 0.21 deg | 23.6 ksi (163 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
+| X1 | 3/4 in button, seat friction 0.05, base on its pad | 3,040 lb (13.5 kN) | no yield up to 1.5 deg | 1.44 deg | 10.6 ksi (73 MPa) at 0.65 deg | not reached | 0.20 in (5.1 mm) |
+| X1 | 3/4 in button, seat friction 0.05, base on its pad | 6,080 lb (27.0 kN) | no yield up to 1.5 deg | 0.21 deg | 23.6 ksi (163 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
 | X1 | 3/4 in button, seat greased (friction 0.16), base on its pad | 3,040 lb (13.5 kN) | 1.35 deg | 1.44 deg | 37.2 ksi (257 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
 | X1 | 3/4 in button, seat greased (friction 0.16), base on its pad | 6,080 lb (27.0 kN) | 0.79 deg | 0.21 deg | 59.0 ksi (407 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
-| X1 | plain nut, seat friction 0.05, base on its pad | 3,040 lb (13.5 kN) | none to 1.5 deg | 1.44 deg | 32.7 ksi (226 MPa) at 1.1 deg | not reached | 0.20 in (5.1 mm) |
+| X1 | plain nut, seat friction 0.05, base on its pad | 3,040 lb (13.5 kN) | no yield up to 1.5 deg | 1.44 deg | 32.7 ksi (226 MPa) at 1.1 deg | not reached | 0.20 in (5.1 mm) |
 | X1 | plain nut, seat friction 0.05, base on its pad | 6,080 lb (27.0 kN) | 0.39 deg | 0.21 deg | 59.3 ksi (409 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
 
 Reading the table:
 
-- **A button on X1's wrench nut** keeps the bearing near the centre. At 6,080 lb (27.0 kN) it moves first yield from 0.21 deg to 0.76 deg; at 3,040 lb (13.5 kN) it goes the other way, from 1.44 deg to 1.02 deg. The cause is friction on the button, not the head's moment: with the bearing held near the centre the plate drags the screw's top sideways as the beam's underside slides. With the seat's friction at 0.05 the screw does not yield at either load (23.6 ksi (163 MPa) at most); at 0.16, this project's figure for greased steel, it yields at 1.35 deg and 0.79 deg, about where the dry button does. Grease does not get the friction low enough, so the button is not adopted.
+- **A button on X1's wrench nut** keeps the bearing near the center. At 6,080 lb (27.0 kN) it moves first yield from 0.21 deg to 0.76 deg; at 3,040 lb (13.5 kN) it goes the other way, from 1.44 deg to 1.02 deg. The cause is friction on the button, not the head's moment: with the bearing held near the center the plate drags the screw's top sideways as the beam's underside slides. With the seat's friction at 0.05 the screw does not yield at either load (23.6 ksi (163 MPa) at most); at 0.16, this project's figure for greased steel, it yields at 1.35 deg and 0.79 deg, about where the dry button does. Grease does not get the friction low enough, so the button is not adopted.
 - **Two 2x under X1's base** change nothing that matters (0.23 deg against 0.21).
 
 ## Rocker head: what still reaches the screw
@@ -83,18 +89,18 @@ Solid model of the jack with the rocker head (case f11 with a slope), the bar in
 
 | jack | bar | friction* | load | screw stress, beam level | at 1 deg | largest to the end of the run | slope at first yield | bracket: underside / top | mesh |
 |---|---|---|---|---|---|---|---|---|---|
-| C1R | greased | 0.16 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 21.3 ksi (147 MPa) | 22.0 ksi (151 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
-| C1R | dry | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 17.2 ksi (118 MPa) | 17.8 ksi (123 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
-| C1R | greased | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 37.9 ksi (261 MPa) | 41.3 ksi (285 MPa) | 0.85 deg (0.177 in per ft, 14.8 mm per m) | not by 1.5 deg / 0.49 deg | 0.20 in (5.1 mm) |
-| C1R | dry | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.8 ksi (220 MPa) | 31.9 ksi (220 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
-| C1AR | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 20.1 ksi (139 MPa) | 20.5 ksi (141 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
-| C1AR | dry | 0.74 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 18.4 ksi (127 MPa) | 18.4 ksi (127 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
-| C1AR | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 38.0 ksi (262 MPa) | 39.5 ksi (273 MPa) | 0.73 deg (0.153 in per ft, 12.7 mm per m) | not by 1.5 deg / 0.42 deg | 0.20 in (5.1 mm) |
-| C1AR | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 35.3 ksi (243 MPa) | 35.6 ksi (246 MPa) | not reached by 1.5 deg | not by 1.5 deg / 0.61 deg | 0.20 in (5.1 mm) |
-| S1R | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.8 ksi (95 MPa) | 14.0 ksi (97 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
-| S1R | dry | 0.74 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 12.7 ksi (88 MPa) | 12.8 ksi (88 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
-| S1R | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 26.4 ksi (182 MPa) | 27.2 ksi (188 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
-| S1R | dry | 0.74 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.6 ksi (170 MPa) | 24.8 ksi (171 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
+| C1R | greased | 0.16 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 21.3 ksi (147 MPa) | 22.0 ksi (151 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1R | dry | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 17.2 ksi (118 MPa) | 17.8 ksi (123 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1R | greased | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 37.9 ksi (261 MPa) | 41.3 ksi (285 MPa) | 0.85 deg (0.177 in per ft, 14.8 mm per m) | no yield up to 1.5 deg / 0.49 deg | 0.20 in (5.1 mm) |
+| C1R | dry | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.8 ksi (220 MPa) | 31.9 ksi (220 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1AR | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 20.1 ksi (139 MPa) | 20.5 ksi (141 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1AR | dry | 0.74 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 18.4 ksi (127 MPa) | 18.4 ksi (127 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1AR | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 38.0 ksi (262 MPa) | 39.5 ksi (273 MPa) | 0.73 deg (0.153 in per ft, 12.7 mm per m) | no yield up to 1.5 deg / 0.42 deg | 0.20 in (5.1 mm) |
+| C1AR | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 35.3 ksi (243 MPa) | 35.6 ksi (246 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / 0.61 deg | 0.20 in (5.1 mm) |
+| S1R | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.8 ksi (95 MPa) | 14.0 ksi (97 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| S1R | dry | 0.74 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 12.7 ksi (88 MPa) | 12.8 ksi (88 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| S1R | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 26.4 ksi (182 MPa) | 27.2 ksi (188 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| S1R | dry | 0.74 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.6 ksi (170 MPa) | 24.8 ksi (171 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 
 The welded head on the same jack first yields at C1 0.20 deg (0.041 in per ft, 3.4 mm per m), C1A 0.24 deg (0.050 in per ft, 4.2 mm per m), S1 0.21 deg (0.044 in per ft, 3.6 mm per m). With the rocker and the bar dry, no run reaches first yield.
 Under the rocker the beam's edge never reaches the wood's crushing pressure; the highest reading at 1 deg is 824 psi (5.68 MPa).
@@ -126,10 +132,10 @@ This says when the jack tips over, not when its steel yields; the formula stays 
 
 | piece | C1 and C1A | S1 | stock | where to buy |
 |---|---|---|---|---|
-| loose top plate, 2 lag holes 7/16 in (11 mm) on the long centre line 3/4 in (19 mm) from each end | 4 x 6 x 1/2 in | 4 x 8 x 3/4 in | A36 flat bar | Steel Supply L.P., Houston [SSLP]; the 4 x 6 x 1/2 blank is the same piece as the X1 head plate; 3/4 x 4 is not among the listed flat sizes (cut from 3/4 in plate, as for the S1 head) |
+| loose top plate, 2 lag holes 7/16 in (11 mm) on the long center line 3/4 in (19 mm) from each end | 4 x 6 x 1/2 in | 4 x 8 x 3/4 in | A36 flat bar | Steel Supply L.P., Houston [SSLP]; the 4 x 6 x 1/2 blank is the same piece as the X1 head plate; 3/4 x 4 is not among the listed flat sizes (cut from 3/4 in plate, as for the S1 head) |
 | bar | 1 in (25 mm) round x 3 in (76 mm) | same | A36 hot-rolled round | Steel Supply L.P., Houston [SSLP-RND] |
 | half pipe | 1 in Sch 40, 3 in (76 mm) long, split lengthwise | same | 1 in x 6 in black steel nipple: one makes two halves | The Home Depot [HD-NIP1] |
-| end stops, 2 | 3/8 x 1-1/4 x 7/8 in | same | offcut of the 3/8 x 4 flat bar the jack's plates come from | Steel Supply L.P. [SSLP] |
+| end stops, 2 | 3/8 x 1-1/4 x 7/8 in | same | cutoff of the 3/8 x 4 flat bar the jack's plates come from | Steel Supply L.P. [SSLP] |
 | welds | flare-bevel, both sides, bar to top plate and half pipe to head plate, 3 in (76 mm) each; end stops: 1/8 in (3 mm) fillet each side | same | E7018 | as the jack |
 
 | jack | added height | added weight | material, each* |
@@ -144,14 +150,14 @@ Material: plate at the cheapest listed stick per inch [SSLP], bar by weight at t
 
 1. Build the jack with its welded head as drawn.
 2. Cut the middle 3 in (76 mm) of a 1 in x 6 in black nipple (clear of the threads) and split it lengthwise through its axis with a cut-off wheel or band saw. Grind the cut edges flat and break the inside corners; each half is one seat.
-3. Mark the centre line of the welded head plate across the beam (the plate's short way). Lay a half pipe on it, open side up, centred on the screw, and weld it with a flare-bevel weld along both sides.
-4. Cut the bar 3 in (76 mm) long and grind the ends square. Mark the top plate's centre line across its short way, lay the bar on it centred, and weld it with a flare-bevel weld along both sides. Drill the two lag holes.
+3. Mark the center line of the welded head plate across the beam (the plate's short way). Lay a half pipe on it, open side up, centered on the screw, and weld it with a flare-bevel weld along both sides.
+4. Cut the bar 3 in (76 mm) long and grind the ends square. Mark the top plate's center line across its short way, lay the bar on it centered, and weld it with a flare-bevel weld along both sides. Drill the two lag holes.
 5. Set the bar in the half pipe and weld the two end stops under the top plate, one at each end of the bar, each 1/16 in (2 mm) clear of the half pipe's end, so the top plate cannot slide off across the beam.
 6. Clean the bar and the inside of the half pipe of scale and spatter so the bar turns freely. Leave them dry.
 
 ## Rocker head: use steps
 
-1. Lag the top plate to the underside of the beam, long side along the beam, centred where the jack will stand.
+1. Lag the top plate to the underside of the beam, long side along the beam, centered where the jack will stand.
 2. Set the jack under it on its pad ([`docs/site_kit.md`](site_kit.md)) and run the screw up until the bar seats in the half pipe; check that the end stops straddle the half pipe.
 3. Lift. If the jack stands free, brace it along the beam unless its free-standing figure above passes 3,040 lb (13.5 kN).
 4. Keep grit out of the half pipe; check that the top plate turns on the bar before each lift.
@@ -180,7 +186,7 @@ Solid models beside the strip and Hertz checks ([`docs/solid_cases.md`](solid_ca
 
 ## Loose channel head for the joist jacks (J1L, J1-CL)
 
-J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to the screw. A standard hex nut of the screw's thread is welded round the screw's top, flush with its end, and the head plate with its lugs sits on that nut, kept centred by a slice of pipe tacked under the plate. Pipe, plates, screw, jacking nut and lugs are those of the welded build. Both stay in the list: each is the better one somewhere.
+J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to the screw. A standard hex nut of the screw's thread is welded around the screw's top, flush with its end, and the head plate with its lugs sits on that nut, kept centered by a slice of pipe tacked under the plate. Pipe, plates, screw, jacking nut and lugs are those of the welded build. Both stay in the list: each is the better one somewhere.
 
 ![loose channel head](../results/figs/LOOSE_head.png)
 
@@ -205,17 +211,17 @@ Cost as on the portfolio pages ([`docs/cost.md`](cost.md)): whole sticks bought,
 
 Method: the hand checks of [`docs/decision_table.md`](decision_table.md) for the rating; the free-standing figure is the rocking estimate with a factor of 2.5, the loose head taken as a hinge at the head nut. The rating does not change: it is set below the head in both builds. Free-standing, the loose build carries less or nothing, because the head no longer steadies the jack.
 
-| build | load | welded, rated: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |
+| build | load | welded, rated: slope at first yield of the screw | loose, rated (lowest of its runs): slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |
 |---|---|---|---|---|---|---|
-| J1-CL | 1,300 lb (5.8 kN) | 0.46 deg | none to 1.5 deg | 13.2 ksi (91 MPa) at 1.5 deg | 1-1/2 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
-| J1-CL | 5,080 lb (22.6 kN) | 0.20 deg | 0.34 deg | 49.8 ksi (343 MPa) at 1.464 deg | 1-1/2 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
-| J1L | 1,300 lb (5.8 kN) | 0.28 deg | none to 1.5 deg | 25.5 ksi (176 MPa) at 1.5 deg | 1-1/8 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
-| J1L | 5,080 lb (22.6 kN) | 0.15 deg | 0.19 deg | 93.3 ksi (644 MPa) at 1.5 deg | 1-1/8 hex nut (as built), seat friction 0.74; the run at 0.3 stopped at the first tilt step | 0.20 in (5.1 mm) |
+| J1-CL | 1,300 lb (5.8 kN) | 0.46 deg | no yield up to 1.5 deg | 13.2 ksi (91 MPa) at 1.5 deg | 1-1/2 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
+| J1-CL | 5,080 lb (22.6 kN) | 0.20 deg | 0.24 deg | 49.8 ksi (343 MPa) at 1.464 deg | 1-1/2 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
+| J1L | 1,300 lb (5.8 kN) | 0.28 deg | no yield up to 1.5 deg | 25.5 ksi (176 MPa) at 1.5 deg | 1-1/8 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
+| J1L | 5,080 lb (22.6 kN) | 0.15 deg | 0.16 deg | 93.1 ksi (642 MPa) at 1.5 deg | 1-1/8 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
 
 Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3; one mesh each, not repeated on a second mesh, base held. Each build was also run with the seat at dry-steel friction 0.74 (the nut's top is left dry), with the body on its pad and with the wood bed 4 times stiffer: J1-CL at 1,300 lb (5.8 kN): friction 0.74 no yield, on pad no yield, bed 4x no yield; J1-CL at 5,080 lb (22.6 kN): friction 0.74 0.34 deg, bed 4x 0.24 deg; J1L at 1,300 lb (5.8 kN): friction 0.74 no yield, on pad no yield, bed 4x no yield; J1L at 5,080 lb (22.6 kN): friction 0.74 0.19 deg, bed 4x 0.16 deg.
 
 - **At 1,300 lb (5.8 kN), about what one joist puts on a jack,** the loose head takes the slope limit away: the screw does not reach yield in the run. The plate rocks on the nut and the screw stays nearly straight.
-- **At the 5,080 lb (22.6 kN) rating** the load holds the plate flat on the nut and the screw has to bend again: J1L 0.19 deg loose against 0.15 deg welded; J1-CL 0.34 deg loose against 0.20 deg welded. At that load neither head is for a sloping joist.
+- **At the 5,080 lb (22.6 kN) rating** the load holds the plate flat on the nut and the screw has to bend again: J1L 0.16 deg loose against 0.15 deg welded; J1-CL 0.24 deg loose against 0.20 deg welded. These are the lowest of each build's runs: with the wood bed 4 times stiffer the loose head's limit at this load falls as the welded head's does (J1L 0.19 deg as run, 0.16 deg with the stiffer bed; J1-CL 0.34 deg as run, 0.24 deg with the stiffer bed). At that load neither head is for a sloping joist.
 
 ### Which to build
 
@@ -234,25 +240,25 @@ The cut list of the welded build ([`docs/portfolio/J1.md`](portfolio/J1.md), [`d
 
 | build | head nut | collar | added weight | where to buy |
 |---|---|---|---|---|
-| J1L | one 3/4"-10 UNC plain hex nut, 1-1/8 in (29 mm) across flats, 0.656 in (17 mm) high; 0.406 in (10 mm) of it shows below the collar for the wrench | 1/4 in (6 mm) slice of 1-1/4" Sch 40 black pipe, 1.660 in (42.16 mm) outside, 1.380 in (35.05 mm) bore, an offcut of the body pipe; 0.08 in (2.1 mm) slack round the nut's corners (file the pipe's inside seam flush) | 0.17 lb (0.08 kg) | hex nut $0.50 [USCC] (excerpt); pipe as the body ([`docs/supplies.md`](supplies.md)) |
-| J1-CL | one 1"-8 UNC plain hex nut, 1-1/2 in (38 mm) across flats, 7/8 in (22 mm) high; 5/8 in (16 mm) of it shows below the collar for the wrench | 1/4 in (6 mm) slice of 2" Sch 40 black pipe, 2.375 in (60.32 mm) outside, 2.067 in (52.50 mm) bore, an offcut of the body pipe; 0.34 in (8.5 mm) slack round the nut's corners | 0.36 lb (0.16 kg) | hex nut $1.39 [USCC] (excerpt); pipe as the body ([`docs/supplies.md`](supplies.md)) |
+| J1L | one 3/4"-10 UNC plain hex nut, 1-1/8 in (29 mm) across flats, 0.656 in (17 mm) high; 0.406 in (10 mm) of it shows below the collar for the wrench | 1/4 in (6 mm) slice of 1-1/4" Sch 40 black pipe, 1.660 in (42.16 mm) outside, 1.380 in (35.05 mm) bore, an cutoff of the body pipe; 0.08 in (2.1 mm) slack around the nut's corners (file the pipe's inside seam flush) | 0.17 lb (0.08 kg) | hex nut $0.50 [USCC] (excerpt); pipe as the body ([`docs/supplies.md`](supplies.md)) |
+| J1-CL | one 1"-8 UNC plain hex nut, 1-1/2 in (38 mm) across flats, 7/8 in (22 mm) high; 5/8 in (16 mm) of it shows below the collar for the wrench | 1/4 in (6 mm) slice of 2" Sch 40 black pipe, 2.375 in (60.32 mm) outside, 2.067 in (52.50 mm) bore, an cutoff of the body pipe; 0.34 in (8.5 mm) slack around the nut's corners | 0.36 lb (0.16 kg) | hex nut $1.39 [USCC] (excerpt); pipe as the body ([`docs/supplies.md`](supplies.md)) |
 
 ### Build steps
 
 1. Build the body, cap plate, screw and jacking nut as for the welded build. Do not weld the head plate to the screw.
-2. **Head nut:** run the hex nut onto the top of the screw until the screw end is level with its top face, and weld it to the screw all round on its underside, keeping the weld clear of the flats. Grind the top flat, nut and screw end together, to bright metal. Do not paint or grease it.
+2. **Head nut:** run the hex nut onto the top of the screw until the screw end is level with its top face, and weld it to the screw all around on its underside, keeping the weld clear of the flats. Grind the top flat, nut and screw end together, to bright metal. Do not paint or grease it.
 3. **Head:** weld the two lugs on edge along the head plate as for the welded build, and drill the lag hole in each. The plate has no hole for the screw.
-4. **Collar:** cut a 1/4 in (6 mm) slice of the pipe, square, and file the burrs. Scribe its outside circle on the centre of the plate's underside, set the slice on it and tack it with 3 tacks 1/2 in (13 mm) long, 1/8 in (3 mm) fillet, equally spaced round the outside.
+4. **Collar:** cut a 1/4 in (6 mm) slice of the pipe, square, and file the burrs. Scribe its outside circle on the center of the plate's underside, set the slice on it and tack it with 3 tacks 1/2 in (13 mm) long, 1/8 in (3 mm) fillet, equally spaced around the outside.
 5. Set the head on the nut and check that it sits flat, turns freely and rocks a little each way without the collar binding on the nut.
 
 ### Use steps
 
 1. Set the pad ([`docs/site_kit.md`](site_kit.md)) under the joist where the jack will stand.
-2. Hold the head up under the joist, lugs either side, shim the lugs to the joist's thickness and run one lag through each lug into the joist.
+2. Hold the head up under the joist with a lug on each side, slip the side shims between the lugs and the joist until the head is snug, and run one lag through each lug and its shim into the joist.
 3. Stand the jack on the pad under the head and run the screw up until the head nut enters the collar and seats on the plate. Check that the jack is plumb.
 4. Brace the jack, or have a second person steady it, until it carries load: it does not stand by itself as the welded build does.
 5. Lift by turning the jacking nut. If the screw turns with it, hold the head nut with an open-end wrench below the collar.
-6. Before each lift check that the head nut is still inside the collar all round.
+6. Before each lift check that the head nut is still inside the collar all around.
 
 ### Checks
 

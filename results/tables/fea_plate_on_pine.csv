@@ -1,4 +1,4 @@
-plate,nodes,mean_psi,under_pipe_psi,p95_psi,edge_mid_psi,ratio_centre_to_mean,settle_in,layer1_effective_size_in
+plate,nodes,mean_psi,under_pipe_psi,p95_psi,edge_mid_psi,ratio_center_to_mean,settle_in,layer1_effective_size_in
 4 x 4 x 0.25,48165,312,310,326,267,0.99,0.0066,4.0
 4 x 4 x 0.5,30797,312,221,316,272,0.71,0.0054,4.0
 6 x 6 x 0.25,63604,139,299,304,69,2.15,0.0063,4.08

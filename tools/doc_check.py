@@ -27,7 +27,7 @@ bib = (ROOT / "docs/bibliography.md").read_text()
 tags = set(re.findall(r"^\| ([A-Z][A-Z0-9-]+) \|", bib, flags=re.M)) | set(re.findall(r"\[([A-Z][A-Z0-9-]{2,})\]", bib))
 sys.path.insert(0, str(ROOT))
 from osj import designs as _dz
-KEYS = set(_dz.BY_KEY)                                              # design names in brackets are links, not sources
+KEYS = set(_dz.BY_KEY)                                              # design names in parentheses are links, not sources
 MUST_LINK = {"docs/low_clearance.md", "docs/coring_press.md", "docs/site_kit.md", "docs/portfolio/X1.md", "docs/portfolio/X2.md", "README.md"}
 for p in DOCS:
     t = p.read_text(); r = rel(p)

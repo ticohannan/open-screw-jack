@@ -10,7 +10,7 @@
 import sys, pathlib, math, os, copy, contextlib
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
-from osj.units import dual          # metric values in brackets after inch-pound ones
+from osj.units import dual          # metric values in parentheses after inch-pound ones
 import numpy as np, pandas as pd
 import openseespy.opensees as ops
 from osj import tall, checks as ck, designs as dz, stack as st
@@ -54,7 +54,7 @@ def md(df):
 # %%
 def ops_column(col, L, bow, P_frac=None, fiber=False, nel=12):
     """Pin-ended column with a sine bow. Elastic: returns mid-height deflection growth at P_frac * Pe.
-    Fibre (steel pipe): pushes down to failure and returns the peak load."""
+    Fiber (steel pipe): pushes down to failure and returns the peak load."""
     A, I, dep, E = tall.props(col)
     ops.wipe(); ops.model("basic", "-ndm", 2, "-ndf", 3); ops.geomTransf("Corotational", 1)
     for i in range(nel + 1):
@@ -100,7 +100,7 @@ with quiet():
     for L in (72.0, 120.0, 168.0):
         peak = ops_column(c3, L, L / 1000.0, fiber=True)
         p = c3["pipe"]
-        val.append(dict(check=f"3 in pipe, {L / 12:.0f} ft: peak load with an L/1000 bow, lb (fibre model vs AISC nominal)", opensees=round(peak),
+        val.append(dict(check=f"3 in pipe, {L / 12:.0f} ft: peak load with an L/1000 bow, lb (fiber model vs AISC nominal)", opensees=round(peak),
                         formula=round(ck.aisc_column(p.A, p.r, L, p.Fy))))
 val = pd.DataFrame(val); val["ratio"] = (val.opensees / val.formula).round(3)
 val.to_csv(TAB / "tall_validation.csv", index=False); print(val.to_string(index=False))
@@ -139,7 +139,7 @@ for ax, kind, ttl in zip(axs, ("pipe", "wood"), ("Schedule 40 pipe extensions", 
         ax.plot(H, [min(tall.allowable(col, h * 12), SCREW_ALLOW) / 1000 for h in H], color=c, ls="--", lw=1.1)
     ax.set_title(ttl); ax.set_xlabel("height, ft"); ax.legend()
 axs[0].set_ylabel("allowable load, kip"); axs[0].set_ylim(0, 18)
-note(axs[0], "Both ends held sideways. Solid: initial bow plus load one-sixth of the depth off centre. Dashed: bow only. Capped at the screw's 16.6 kip.")
+note(axs[0], "Both ends held sideways. Solid: initial bow plus load one-sixth of the depth off center. Dashed: bow only. Capped at the screw's 16.6 kip.")
 fig.savefig(FIG / "T_allowable_vs_height.png"); plt.close(fig)
 
 fig, axs = plt.subplots(1, 2, figsize=(11.5, 4.6))
@@ -258,7 +258,7 @@ def piv(colname, kind=None):
 
 
 def pivm(colname, unit, kind=None):
-    """The same table with the metric value in brackets in every cell: lb (kN) or in (mm)."""
+    """The same table with the metric value in parentheses in every cell: lb (kN) or in (mm)."""
     p = piv(colname, kind)
     def cell(v):
         if not isinstance(v, (int, float, np.integer, np.floating)) or np.isnan(v):
@@ -292,14 +292,14 @@ A(f"- **A tall jack must be held sideways at the top and the bottom.** Standing 
   "- **Timber creeps.** Left under load, a post's bow keeps growing; treat a tall timber shore as a short-term lift and replace it with framing or a steel column.\n")
 
 A("## 1. Both ends held sideways: allowable load, lb (kN)\n")
-A("Assumptions: pin ends; an initial bow of length/500 for pipe (allowing for one joint) and length/240 for lumber; the load one-sixth of the depth off centre at the ends "
+A("Assumptions: pin ends; an initial bow of length/500 for pipe (allowing for one joint) and length/240 for lumber; the load one-sixth of the depth off center at the ends "
   "(a head plate bearing on one edge); the soft screw at one end included in the buckling length; AISC 360 H1 for pipe (A53-B, 35 ksi), "
   f"NDS 15.4 for posts, normal load duration, dry. Capped at {SCREW_ALLOW:,.0f} lb, the allowable of the 1-1/4 in screw itself.\n")
 A(md(pivm("usable_lb", "lb")) + "\n")
 A("![allowable vs height](../results/figs/T_allowable_vs_height.png)\n")
-A("How much the imperfections cost (lb): a perfectly straight, centred column, then with the bow, then with bow and eccentricity.\n")
+A("How much the imperfections cost (lb): a perfectly straight, centered column, then with the bow, then with bow and eccentricity.\n")
 t = br[br.height_ft.isin([8, 12])][["column", "height_ft", "slenderness", "euler_lb", "ideal_lb", "with_bow_lb", "with_bow_and_ecc_lb"]]
-t.columns = ["column", "height, ft", "slenderness KL/r", "elastic buckling, lb", "straight and centred, lb", "with bow, lb", "with bow and eccentricity, lb"]
+t.columns = ["column", "height, ft", "slenderness KL/r", "elastic buckling, lb", "straight and centered, lb", "with bow, lb", "with bow and eccentricity, lb"]
 A(md(t) + "\n")
 A("Wet lumber (above 19 % moisture, which includes most freshly bought treated posts), lb:\n")
 A(md(pivm("wet_lb", "lb", "wood")) + "\n")
@@ -307,7 +307,7 @@ A("The post or pipe is not the only limit. A post end bearing on a pine beam is 
   "use a steel plate or a hardwood cap to spread it. NDS does not allow a column more slender than length/depth = 50, which is 14 ft 7 in for a 3.5 in post.\n")
 
 A("## 2. Sideways bow at mid-height, in (mm)\n")
-A("Offset of the middle of the column from a straight line between its ends, including the initial bow, with the load one-sixth of the depth off centre. Short-term stiffness.\n")
+A("Offset of the middle of the column from a straight line between its ends, including the initial bow, with the load one-sixth of the depth off center. Short-term stiffness.\n")
 A("Under 2 kip:\n\n" + md(pivm("offset_at_2kip_in", "in")) + "\n")
 A("Under 4 kip (`no limit` means the load is at or above the elastic buckling load):\n\n" + md(pivm("offset_at_4kip_in", "in")) + "\n")
 A("At the allowable load:\n\n" + md(pivm("offset_at_usable_in", "in")) + "\n")
@@ -359,7 +359,7 @@ A("The head of a tall build is square to its post, so under a sloping beam the l
   "a solid model of the beam, grain along it, resists a square face turning into it several times more stiffly, because the load spreads along the grain "
   "(case f19, [`solid_cases.md`](solid_cases.md), `results/tables/fea_tall_head_bed.csv`). The spring stiffness is multiplied by that ratio, shown in the table; "
   "the last column is what the plain springs gave at 0.5 deg.\n\n" + md(ts) + "\n")
-A(f"- The allowables in section 1 assume the load one-sixth of the depth off centre. That covers a slope of about {ts["slope the page's allowable covers, deg"].min():.1f} deg "
+A(f"- The allowables in section 1 assume the load one-sixth of the depth off center. That covers a slope of about {ts["slope the page's allowable covers, deg"].min():.1f} deg "
   f"({12 * math.tan(math.radians(ts["slope the page's allowable covers, deg"].min())):.2f} in per ft); measure the beam's underside with a digital level over 2 ft before setting a tall build.\n"
   "- Steeper than that, use the table's figure for the slope measured.\n"
   "- Other limits (the screw, the base, bearing) cap these figures as they do in section 1. Calculated with a beam model whose head stiffness comes from the solid case above. "
@@ -380,7 +380,7 @@ A("- **Brace force.** A brace that holds a leaning column plumb must resist the 
 
 A("## 5. Checks\n")
 A(md(val) + "\n")
-A("The elastic beam-column formula used for the bow matches OpenSeesPy. The fibre-model peak loads sit above the AISC nominal strength, as expected: the AISC curve also allows for residual stress, which the model leaves out.\n")
+A("The elastic beam-column formula used for the bow matches OpenSeesPy. The fiber-model peak loads sit above the AISC nominal strength, as expected: the AISC curve also allows for residual stress, which the model leaves out.\n")
 if fe:
     A(f"Solid model (CalculiX, {fe['nodes']:,} nodes): {fe['case']} {fe['solid_fe']:,} against {fe['beam_solver']:,} from the beam eigen-solver (ratio {fe['ratio']}).\n")
 A("## 6. What is assumed or not done\n")

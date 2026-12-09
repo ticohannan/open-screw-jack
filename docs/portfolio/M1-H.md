@@ -45,7 +45,7 @@ CAD: [`M1-H.step`](../../cad/step/M1-H.step) with pad and beam, [`M1-H_jack_only
 |---|---|---|---|---|---|---|
 | base plate | 1 | flat bar 1/2 x 6 | 6 (152) |  | 6 x 6 x 0.5 plate | 5.1 (2.31) |
 | body pipe | 1 | 3" Sch 40 pipe | 12 (305) |  | 3" Sch 40 pipe, square ends | 7.58 (3.44) |
-| cap plate | 1 | flat bar 1/2 x 4.5 | 4.5 (114) | 1 x 1.312 hole, centred | 4.5 x 4.5 x 0.5 plate | 2.87 (1.30) |
+| cap plate | 1 | flat bar 1/2 x 4.5 | 4.5 (114) | 1 x 1.312 hole, centered | 4.5 x 4.5 x 0.5 plate | 2.87 (1.30) |
 | guide sleeve | 1 | 1-1/4" Sch 80 pipe | 5 (127) |  | 1-1/4" Sch 80 pipe (ID 1.278) | 1.25 (0.567) |
 | jacking nut | 1 | heavy hex nut 1-1/4"-5 Acme | 0 (0) |  | 1-1/4"-5 Acme heavy hex nut | 0.76 (0.345) |
 | jack screw | 1 | 1-1/4"-5 Acme rod | 12.8 (325) |  | 1-1/4"-5 Acme rod | 3.92 (1.78) |
@@ -56,21 +56,21 @@ CAD: [`M1-H.step`](../../cad/step/M1-H.step) with pad and beam, [`M1-H_jack_only
 
 | joint | size | length, in (mm) |
 |---|---|---|
-| body pipe to base plate, all round | 3/16 in (4.8 mm) fillet | 11 (279) |
-| cap plate to pipe, all round | 3/16 in (4.8 mm) fillet | 11 (279) |
-| guide sleeve to the underside of the cap plate, all round | 3/16 in (4.8 mm) fillet | 5.2 (132) |
+| body pipe to base plate, all around | 3/16 in (4.8 mm) fillet | 11 (279) |
+| cap plate to pipe, all around | 3/16 in (4.8 mm) fillet | 11 (279) |
+| guide sleeve to the underside of the cap plate, all around | 3/16 in (4.8 mm) fillet | 5.2 (132) |
 | stop nut or collar to the screw end | 1/8 in (3.2 mm) fillet | 3.9 (99.1) |
-| head plate to the screw end, all round | 1/4 in (6.3 mm) fillet | 3.9 (99.1) |
+| head plate to the screw end, all around | 1/4 in (6.3 mm) fillet | 3.9 (99.1) |
 
 ### Steps
 
 1. **Cut** every piece in the cut list. Square the pipe ends: a 1/16 in (1.6 mm) gap under a square is the limit. Break all sharp edges.
-2. **Drill** (do not torch): one 1-5/16 in (33.3 mm) hole in the centre of the cap plate.
-3. **Base:** stand the pipe on the centre of the base plate, tack at four points, check it is square both ways, then weld all round.
-4. **Guide:** centre the 1-1/4" Sch 80 sleeve on the underside of the cap plate around the hole (use the screw as an arbor) and weld all round.
+2. **Drill** (do not torch): one 1-5/16 in (33.3 mm) hole in the center of the cap plate.
+3. **Base:** stand the pipe on the center of the base plate, tack at four points, check it is square both ways, then weld all around.
+4. **Guide:** center the 1-1/4" Sch 80 sleeve on the underside of the cap plate around the hole (use the screw as an arbor) and weld all around.
 5. **Screw:** weld the stop nut or collar on the bottom end of the screw, pass the screw up through the cap plate from below and the guide, then thread the jacking nut on from the top.
-6. **Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round. Keep spatter off the threads with a wet rag or anti-spatter.
-7. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
+6. **Head:** center the head plate on the screw end, long side along the beam, tack, check square, weld all around. Keep spatter off the threads with a wet rag or anti-spatter.
+7. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all around.
 8. **Welds:** E7018 1/8 in (3.2 mm) stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in (25.4 mm) back from the joint and weld outdoors.
 9. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
 10. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in (1.6 mm) across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
@@ -174,7 +174,7 @@ No solid model was run for this design. The cap-plate and whole-jack models were
 
 ## Against the McIlhenny house demands
 
-- Braced allowable 14,809 lb (65.9 kN) against 6,080 lb (a pier with both neighbours unloaded): meets it.
+- Braced allowable 14,809 lb (65.9 kN) against 6,080 lb (a pier with both neighbors unloaded): meets it.
 - Free-standing allowable at 2 degrees 5,190 lb (23.1 kN) against 3,040 lb (one pier while lifting): meets it.
 - Turning limit 3,274 lb (14.6 kN) against 4,560 lb (leading the lift): short of it; lift with a bottle jack and use this jack to hold.
 
@@ -199,7 +199,7 @@ Method levels: hand (closed-form), model (beam, frame or stack model), solid FE 
 | [A beam whose underside is not level](../evidence.md#slope) | solid FE (generic case, not this build): `results/tables/fea_tall_head_bed.csv`: 14 rows, finest mesh 0.25 in (6.3 mm), up to 230,263 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 12 rows |
 | Pin through telescoping pipes (TS) | does not apply to this build |
-| [Geometry and mass](../evidence.md#geometry) | **not analysed** |
+| [Geometry and mass](../evidence.md#geometry) | **not analyzed** |
 | Second analysis in SolidWorks Simulation | **none** |
 | Load test | **none** |
 

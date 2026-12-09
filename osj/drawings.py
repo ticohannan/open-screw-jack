@@ -188,7 +188,7 @@ def section(j, path, title=None):
 
 
 def plate_specs(j):
-    """Flat parts with their holes: list of dict(name, w, l, t, holes=[(x, y, d)], note).  x across, y along; origin at the centre."""
+    """Flat parts with their holes: list of dict(name, w, l, t, holes=[(x, y, d)], note).  x across, y along; origin at the center."""
     out = []
     lag = j.lag or {}
     hole = j.screw.D + j.hole_clear
@@ -202,10 +202,10 @@ def plate_specs(j):
                         note="hole saw, annular cutter, or torch and grind;\nthe nut is welded in it, standing 1/4 above the top face"))
     else:
         out.append(dict(name="base plate", w=bb, l=bb, t=bt, holes=[(sx * e, sy * e, 0.4375) for sx in (1, -1) for sy in (1, -1)] if lag.get("base_n") else [],
-                        note="pipe or screw welded on the centre"))
+                        note="pipe or screw welded on the center"))
     if j.body:
         cb, ct = j.cap
-        out.append(dict(name="cap plate", w=cb, l=cb, t=ct, holes=[(0, 0, hole)], note="drill, do not torch, the centre hole"))
+        out.append(dict(name="cap plate", w=cb, l=cb, t=ct, holes=[(0, 0, hole)], note="drill, do not torch, the center hole"))
         if j.guide_plate:
             gs, gt = j.guide_plate
             out.append(dict(name="guide plate", w=gs, l=gs, t=gt, holes=[(0, 0, hole)], note="clip the corners until it slides into the pipe"))
@@ -223,12 +223,12 @@ def plate_specs(j):
         if j.recess:
             holes = []
         out.append(dict(name="head plate", w=w, l=L, t=tt, holes=holes,
-                        note="loose and solid: it sits on the wrench nut;\na pipe-slice collar tacked under it keeps it centred" if j.recess else
-                        "loose and solid: it sits on the head nut;\na pipe-slice collar tacked under it keeps it centred" if j.head_nut else
-                        ("screw end welded on the centre" if kind != "swivel" else "cup welded on the centre of the underside")))
+                        note="loose and solid: it sits on the wrench nut;\na pipe-slice collar tacked under it keeps it centered" if j.recess else
+                        "loose and solid: it sits on the head nut;\na pipe-slice collar tacked under it keeps it centered" if j.head_nut else
+                        ("screw end welded on the center" if kind != "swivel" else "cup welded on the center of the underside")))
         if j.lugs:
             lh, lt, gap = j.lugs
-            out.append(dict(name="saddle lug (2 off)", w=lh, l=L, t=lt, holes=[(0, 0, 0.3125)], note=f"welded on edge, {frac(gap)} clear between the pair"))
+            out.append(dict(name="saddle lug (2 off)", w=lh, l=L, t=lt, holes=[(0, 1.0, 0.3125)], note=f"welded on edge, {frac(gap)} clear between the pair; turn one end for end, so the two lag holes are 2 in apart along the joist"))
     return out
 
 
@@ -254,9 +254,9 @@ def plates(j, path):
             if xs or ys:
                 ed = [frac(w / 2 - xs[0])] if xs else []
                 ed += [frac(L / 2 - ys[0])] if ys else []
-                txt += f"\nhole centres {' and '.join(sorted(set(ed)))} from the edge"
+                txt += f"\nhole centers {' and '.join(sorted(set(ed)))} from the edge"
             else:
-                txt += "\non the centre"
+                txt += "\non the center"
         else:
             txt = "no holes"
         ax.set_title(f"{s['name']}\n{frac(s['t'])} thick", fontsize=8.5)

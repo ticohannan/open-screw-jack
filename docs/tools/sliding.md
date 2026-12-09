@@ -2,6 +2,10 @@
 
 Calculated, not tested. Written by `analysis/tools/T02_sliding.py`; formulas in `osj/tools/sliding.py`; tables in `results/tools/`. Every friction value here is an assumption (`*`) with its tag in [`docs/bibliography.md`](../bibliography.md); none has been measured on this lumber.
 
+![what is checked](../../results/figs/T02_checks.png)
+
+All three are statics with an assumed friction value, by hand; none is a solid model and none was tested.
+
 ## A pair of folding wedges under load
 
 The pair holds while the friction on its sloping joint is more than the taper. A sideways force of 2 % of the load is added; hammering nearby is taken to leave 50 % of the friction*.

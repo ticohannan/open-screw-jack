@@ -358,7 +358,7 @@ st = study("osj_v2_clamped_plate", "osj_v2_disk",
             {"id": "collapse", "type": "nonlinear", "load_case": "press", "load_steps": 100, "max_factor": 24, "limit_ratio": 3, "probe": "centre", "plasticity_tol": 0.05}],
            {"rim": {"type": "cylinder", "d": "disk_d"}, "top": {"normal": "+z", "at": "zmax"}},
            {"centre": {"region": "top", "stat": "max"}},
-           [{"study": "static", "quantity": "disp_mm", "at": "centre", "value": round(float(pb.centre_defl_per_100psi_in) * IN, 4), "tol_pct": 5,
+           [{"study": "static", "quantity": "disp_mm", "at": "centre", "value": round(float(pb.center_defl_per_100psi_in) * IN, 4), "tol_pct": 5,
              "closed_form": f"CalculiX C3D10 (results/tables/fea_plate_benchmark.csv, case f9, mesh {pb.mesh_h_in} in); thin-plate theory p a^4 / (64 D) = "
                             f"{pb.thin_plate_theory_in * IN:.4f} mm (shear adds a few percent at radius / thickness 10)"},
             {"study": "collapse", "quantity": "limit_load_n", "at": "centre", "value": round(float(pb.limit_pressure_psi) * A_in2 * LBF, 0), "tol_pct": 10,

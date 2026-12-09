@@ -1,6 +1,6 @@
 check,opensees,formula,ratio
 "3 in pipe, 10 ft: mid-height offset at 0.5 Pe, in",0.4768,0.48,0.993
 "4x6 post, 10 ft: mid-height offset at 0.5 Pe, in",0.9936,1.0,0.994
-"3 in pipe, 6 ft: peak load with an L/1000 bow, lb (fibre model vs AISC nominal)",64671.0,60003.0,1.078
-"3 in pipe, 10 ft: peak load with an L/1000 bow, lb (fibre model vs AISC nominal)",44481.0,42477.0,1.047
-"3 in pipe, 14 ft: peak load with an L/1000 bow, lb (fibre model vs AISC nominal)",25738.0,25286.0,1.018
+"3 in pipe, 6 ft: peak load with an L/1000 bow, lb (fiber model vs AISC nominal)",64671.0,60003.0,1.078
+"3 in pipe, 10 ft: peak load with an L/1000 bow, lb (fiber model vs AISC nominal)",44481.0,42477.0,1.047
+"3 in pipe, 14 ft: peak load with an L/1000 bow, lb (fiber model vs AISC nominal)",25738.0,25286.0,1.018

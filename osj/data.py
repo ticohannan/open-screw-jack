@@ -76,7 +76,7 @@ class Thread:
     D: float          # major diameter, in
     tpi: float        # threads per inch
     form: str = "UN"  # "UN" or "ACME"
-    minor: float = None  # measured or catalogue root diameter; None = basic profile
+    minor: float = None  # measured or catalog root diameter; None = basic profile
 
     @property
     def p(self): return 1.0 / self.tpi

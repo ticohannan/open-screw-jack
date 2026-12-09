@@ -2,10 +2,10 @@
 
 Calculated, not tested. Written by `analysis/tools/T03_shores.py`; model in `osj/tools/shores.py`; table `results/tools/shores.csv`. Sources in [`docs/bibliography.md`](../bibliography.md).
 
-## What was modelled
+## What was modeled
 
 - Posts: SP No.2 2x4/4x4, 3.5 x 3.5 in (89 x 89 mm), wet, minimum modulus, pinned at the foot and held sideways at the head, no initial bow (the column factor Cp already allows for crookedness).
-- Lapped pair: the two posts side by side, so the load steps 3.5 in (89 mm) from one to the other; two clamps 3 in (76 mm) from the ends of the lap. Each end of the shore is held on its own post's centre line, as it is when the header sits on the upper post and the lower post on its sole.
+- Lapped pair: the two posts side by side, so the load steps 3.5 in (89 mm) from one to the other; two clamps 3 in (76 mm) from the ends of the lap. Each end of the shore is held on its own post's center line, as it is when the header sits on the upper post and the lower post on its sole.
 - Clamp slip along the posts: a power law through the published test, 0.005 in at 2,000 lb (8.9 kN) and 0.319 in at 9,000 lb (40.0 kN) on the pair [ELLIS-CLAMP]. Clamp stiffness across the posts 100,000 lb/in*.
 - Allowable: the load where (fc/Fc*)^2 + fb/Fb reaches 1.0 for either post (the combined check of NDS 3.9.2 [NDS]), with the second-order moments taken from the model; Fc* = Fc Cp for the full height.
 
@@ -41,7 +41,7 @@ Calculated, not tested. Written by `analysis/tools/T03_shores.py`; model in `osj
 
 ## The shore as built
 
-Two 4x4s side by side and two shore clamps, fixed the maker's way [ELLIS-CAT]: both clamps nailed to the lower post, the top one 2 in (51 mm) below its top and the second 12 in (305 mm) below that, centre to centre. The upper post slides through both clamps and locks where it is left. Drawn for 8 ft (2.44 m):
+Two 4x4s side by side and two shore clamps, fixed the maker's way [ELLIS-CAT]: both clamps nailed to the lower post, the top one 2 in (51 mm) below its top and the second 12 in (305 mm) below that, center to center. The upper post slides through both clamps and locks where it is left. Drawn for 8 ft (2.44 m):
 
 ![shore](../../results/figs/T03_shore.png)
 
@@ -62,7 +62,7 @@ Two 4x4s side by side and two shore clamps, fixed the maker's way [ELLIS-CAT]: b
 ### Build
 
 1. Cut the two posts square. Mark the lower post 2 in (51 mm) and 14 in (356 mm) below its top.
-2. Nail the first clamp to the lower post with its centre on the upper mark and the second on the lower mark, both opening to the same side, with duplex nails [ELLIS-CAT].
+2. Nail the first clamp to the lower post with its center on the upper mark and the second on the lower mark, both opening to the same side, with duplex nails [ELLIS-CAT].
 3. Check: the upper post slides through both clamps by hand and stays where it is let go.
 
 ### Use
@@ -71,7 +71,7 @@ Two 4x4s side by side and two shore clamps, fixed the maker's way [ELLIS-CAT]: b
 2. Slide the upper post up through the clamps until it is tight under the header. It must pass through both clamps with at least 3 in (76 mm) showing below the lower one.
 3. Seat each clamp with a hammer on its lug, then drive a safety nail into the upper post just above each clamp; the nail carries no load, it keeps the clamp from working loose [ELLIS-CAT].
 4. Toe-nail or cleat the head to the header and the foot to the sole so neither can be kicked out ([`fasteners.md`](fasteners.md)).
-5. Check plumb again. A shore out of plumb by more than 1 in in 8 ft (25 mm in 2.4 m) is reset, not loaded.
+5. Check plumb again. A shore out of plumb by more than 1 in over 8 ft (25 mm over 2.4 m) is reset, not loaded.
 6. Load: no more than the allowable in the table for its height. These shores are for the light supports around a repair (joists, a ledger, a temporary header); a pier's working load of 3,040 lb (13.5 kN) goes on a jack or a crib.
 7. To take it down: carry the load on something else first, pull the safety nails, knock the clamps up to free them, and lower the upper post by hand.
 

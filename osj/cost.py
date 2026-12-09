@@ -5,7 +5,7 @@
 Prices were read on 2026-11-24 (web listings; walk-in prices will differ).  Each entry has a
 status: "listed" (read from the seller's page that day), "excerpt" (from a search-result excerpt,
 page not opened) or "estimate" (no listing found; the basis is stated).  Tags point at
-docs/bibliography.md section 7.  Labour, tools, tax and delivery are not included.
+docs/bibliography.md section 7.  Labor, tools, tax and delivery are not included.
 """
 import math
 from .cutlist import cutlist, welds, STEEL_LB_IN3
@@ -51,7 +51,7 @@ HARDWARE = {   # each
     'coupling nut 1"-8 UNC': (11.39, "excerpt", "ZORO-CN"),                  # plain Grade A, 2-3/4 x 1-3/8 AF, Zoro G013330634 (sold in 2s); $9.49 at [USCC]
     'coupling nut 3/4"-10 UNC': (4.58, "excerpt", "ZORO-CN"),                # zinc, 2-1/4 long, Zoro G2643155 (2 for $9.15); it is not welded
     "lag 1/4 x 1-1/2": (0.09, "excerpt", "ZORO-CN"),                         # 100 for $8.89, Zoro G0584385
-    "shim set": (0.50, "estimate", "offcuts of sheet metal, hardboard and plywood"),
+    "shim set": (0.50, "estimate", "cutoffs of sheet metal, hardboard and plywood"),
     'hex bolt 1"-8 UNC x 6': (6.00, "estimate", "typical A307 bolt; no listing read"),
     'heavy hex nut 1-1/4"-7 UNC': (4.45, "excerpt", "ZORO"),
     'heavy hex nut 1-1/4"-5 Acme': (3.19, "excerpt", "ZORO"),               # sold in 12s ($38.28); Roton single $20.30

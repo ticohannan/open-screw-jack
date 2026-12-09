@@ -22,7 +22,7 @@ Tall build at 96 in (2,438 mm) (8.0 ft (2.44 m)) under the beam. The whole study
 | telescope: pin bearing in outer pipe holes | 33,982 (151) | 2 | 16,991 (75.6) |  |
 | body pipe: column, top held (K=1.0) | 33,139 (147) | 1.67 | 19,843 (88.3) | KL = 96 in (2,438 mm) |
 | base: bearing on wood block (side grain) | 41,949 (187) | in the wood value | 25,119 (112) | effective footprint 6.67 x 6.67 in (169 x 169 mm) (plate 8 x 0.5) |
-| weld: pipe to plates (fillet all round, no end bearing assumed) | 50,287 (224) | 2 | 25,144 (112) | 0.188 in (4.8 mm) effective leg, E7018 |
+| weld: pipe to plates (fillet all around, no end bearing assumed) | 50,287 (224) | 2 | 25,144 (112) | 0.188 in (4.8 mm) effective leg, E7018 |
 | nut seat: bearing on cap plate | 115,903 (516) | 2 | 57,951 (258) | seat area 1.79 in (45.5 mm)^2 |
 | threads: stripping | 180,513 (803) | 2 | 90,257 (401) | engaged length 2.50 in (63.5 mm), nut Fu 60 ksi (414 MPa) assumed |
 

@@ -45,7 +45,7 @@ Free-standing values are the lesser of the plumb allowable and the tip-over load
 | cap plate: bending under the nut (yield line, simply supported edge) | 20,339 (90.5) | 1.67 | 12,179 (54.2) | t = 0.375 in (9.5 mm); allowable stays below first yield in the solid FE models; clamped-edge bound 40.7 kip (181 kN) |
 | screw: yield/buckling (K=2.0) | 25,445 (113) | 1.67 | 15,236 (67.8) | root dia 1.075 in (27.3 mm), free length 9.25 in (235 mm) |
 | base: bearing on wood block (side grain) | 33,968 (151) | - | 20,340 (90.5) | effective footprint 6.00 x 6.00 in (152 x 152 mm) (plate 6 x 0.375) |
-| weld: pipe to plates (fillet all round, no end bearing assumed) | 52,474 (233) | 2 | 26,237 (117) | 0.188 in (4.8 mm) effective leg, E6011 |
+| weld: pipe to plates (fillet all around, no end bearing assumed) | 52,474 (233) | 2 | 26,237 (117) | 0.188 in (4.8 mm) effective leg, E6011 |
 | cap plate: punching shear around the nut | 50,894 (226) | 1.5 | 33,929 (151) | solid FE collapse of the 1/4 in (6.3 mm) plates falls between the clamped yield-line value and this value |
 | body pipe: column, sway mode (K=2.1 on full height) | 67,083 (298) | 1.67 | 40,170 (179) | 3" Sch 40, KL = 47 in (1,194 mm) |
 | body pipe: column, top held (K=1.0) | 71,516 (318) | 1.67 | 42,824 (190) | KL = 22 in (559 mm) |

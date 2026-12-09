@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright (c) 2026, Tico Hannan
-"""Imperial first, metric in brackets, added to a finished page.
+"""Imperial first, metric in parentheses, added to a finished page.
 
 `dual(text)` goes through markdown text and puts a metric value after every length, area, load, pressure and torque
 written in inch-pound units: "24 in" -> "24 in (610 mm)", "6,080 lb" -> "6,080 lb (27.0 kN)". In a table whose column
 heading ends in a unit ("height, in"), the heading becomes "height, in (mm)" and each number in the column gets its
-metric value in brackets. Values that already have a bracket after the unit are left alone, so it can be run twice.
+metric value in parentheses. Values that already have a bracket after the unit are left alone, so it can be run twice.
 Trade names of sizes are not dimensions and are left as sold: 2x12, 1"-8, "1-1/2 in Sch 40", "3/8 in-16".
 """
 import re

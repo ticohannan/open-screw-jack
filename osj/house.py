@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright (c) 2026, Tico Hannan
-"""Load take-down for a single-storey pier-and-beam house, and the wood pieces around a jack:
+"""Load take-down for a single-story pier-and-beam house, and the wood pieces around a jack:
 ground pads, spreader (header) boards and the beam between piers.  Units: ft and psf for the
 take-down, in/lb/psi for the members.  Unit loads are estimates to be replaced by measurements."""
 from dataclasses import dataclass, field
@@ -34,22 +34,22 @@ class House:
     floor_live: float = 40.0               # IRC Table R301.5 [IRC-LOADS] (confirmed)
     roof_live: float = 20.0                # IRC roof live load, no snow [IRC-LOADS]*
     attic_live: float = 10.0               # IRC Table R301.5, attic without storage (confirmed)
-    centre_wall: bool = True               # ceiling joists bear on a wall over the spine (assumed)
+    center_wall: bool = True               # ceiling joists bear on a wall over the spine (assumed)
 
     def lines(self):
         """Line loads in lb/ft on each beam line: dict(name -> dict(dead, lift, design))."""
         half = self.width_ft / 2
         trib_floor_eave, trib_floor_spine = half / 2, half
         roof = self.roof_dead * (half + self.overhang_ft)
-        ceil_e = self.ceiling_dead * (half / 2 if self.centre_wall else half)
-        ceil_s = self.ceiling_dead * half if self.centre_wall else 0.0
+        ceil_e = self.ceiling_dead * (half / 2 if self.center_wall else half)
+        ceil_s = self.ceiling_dead * half if self.center_wall else 0.0
         eave_d = roof + ceil_e + self.wall_dead * self.wall_height_ft + self.floor_dead * trib_floor_eave
-        spine_d = self.floor_dead * trib_floor_spine + (self.partition_dead * self.wall_height_ft + ceil_s if self.centre_wall else 0.0)
+        spine_d = self.floor_dead * trib_floor_spine + (self.partition_dead * self.wall_height_ft + ceil_s if self.center_wall else 0.0)
         gable_d = self.wall_dead * (self.wall_height_ft + 3.0) + self.floor_dead * 0.67
         out = {}
         for nm, d, tf, lr, at in (("eave wall (perimeter 4x6)", eave_d, trib_floor_eave, self.roof_live * (half + self.overhang_ft),
-                                   self.attic_live * (half / 2 if self.centre_wall else half)),
-                                  ("spine (6x6)", spine_d, trib_floor_spine, 0.0, self.attic_live * half if self.centre_wall else 0.0),
+                                   self.attic_live * (half / 2 if self.center_wall else half)),
+                                  ("spine (6x6)", spine_d, trib_floor_spine, 0.0, self.attic_live * half if self.center_wall else 0.0),
                                   ("gable end wall (perimeter 4x6)", gable_d, 0.67, 0.0, 0.0)):
             lift = d + self.contents * tf
             design = d + 0.75 * (self.floor_live * tf + lr + at)        # ASD D + 0.75 L + 0.75 Lr
@@ -59,13 +59,13 @@ class House:
     def top_plate_line(self, with_wall=False):
         """lb/ft picked up when the eave wall's top plate is lifted (roof and ceiling; plus the wall if it is lifted too)."""
         half = self.width_ft / 2
-        w = self.roof_dead * (half + self.overhang_ft) + self.ceiling_dead * (half / 2 if self.centre_wall else half)
+        w = self.roof_dead * (half + self.overhang_ft) + self.ceiling_dead * (half / 2 if self.center_wall else half)
         return w + (self.wall_dead * self.wall_height_ft if with_wall else 0.0)
 
 
 def beam_lead_stiffness(size, span_ft, E):
     """Extra reaction, lb per inch, when one support of a continuous beam is raised ahead of its two
-    neighbours (beam alone, neighbours staying in contact): 6 E I / s^3."""
+    neighbors (beam alone, neighbors staying in contact): 6 E I / s^3."""
     b, d = DRESSED[size]
     return 6 * E * b * d**3 / 12 / (span_ft * 12.0)**3
 
@@ -91,8 +91,8 @@ def pad_overhang_limit(t, soil_psf=SOIL_PSF, Fb=900.0, flat=1.15):
 
 
 def spreader(size, flat, n_joists, spacing_in, P_total, head_len=6.0, CD=1.25, on_edge_width=1.5):
-    """A header board under several joists with one jack at its centre.  size e.g. '4x6';
-    flat=True lays the wide face against the joists.  Returns dict of utilisation ratios.
+    """A header board under several joists with one jack at its center.  size e.g. '4x6';
+    flat=True lays the wide face against the joists.  Returns dict of utilization ratios.
     Joist loads are taken equal; the board is a double cantilever from the jack head."""
     b0, d0 = DRESSED[size]
     b, d = (d0, b0) if flat else (b0, d0)             # b = width against the joists, d = depth in bending

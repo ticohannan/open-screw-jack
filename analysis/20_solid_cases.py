@@ -24,7 +24,7 @@ summ = rd("summary_layer1.csv").set_index("variant")
 L = ["# Solid-model results as they stand", "",
      "Written by `analysis/20_solid_cases.py` from the tables in `results/tables/`. Each figure is from the finest finished mesh; the series beside it runs coarse to fine. "
      "What each case models is in [`docs/methods.md`](methods.md), section 5. **Ratings are first yield; collapse loads are shown only as margin.** "
-     "Loads are in lb with kN in brackets; stresses are per 1,000 lb of load.", ""]
+     "Loads are in lb with kN in parentheses; stresses are per 1,000 lb of load.", ""]
 
 # ---- head plates (f12)
 hp = rd("fea_head_plate.csv")
@@ -58,7 +58,7 @@ L.append("")
 # ---- X base plates (f6c, f6e)
 ko, bc = rd("fea_recess_base_keepout.csv"), rd("fea_recess_base_collapse.csv")
 if len(ko):
-    L += ["## X1 and X2 base plates round the recessed nut (cases f6c, f6e)", "", "| design | stress on the top face, 3 mm keep-out | first yield | plastic collapse (margin only) | collapse over the meshes, lb |", "|---|---|---|---|---|"]
+    L += ["## X1 and X2 base plates around the recessed nut (cases f6c, f6e)", "", "| design | stress on the top face, 3 mm keep-out | first yield | plastic collapse (margin only) | collapse over the meshes, lb |", "|---|---|---|---|---|"]
     for v, g in ko.groupby("variant", sort=False):
         g = g.sort_values("mesh_factor"); b = bc[bc.variant == v].sort_values("mesh_factor") if len(bc) else bc
         L.append(f"| {v} | {per_kip(g.top_max_keepout_psi.iloc[-1])} | {lb(36e3 / g.top_max_keepout_psi.iloc[-1] * 1000)} | {lb(b.collapse_lb.iloc[-1]) if len(b) else ''} | {series(b.collapse_lb) if len(b) else ''} |")
@@ -80,7 +80,7 @@ if len(tp):
     L += ["## Pin joint of the telescoping jack TS (case f13)", "",
           "| pin double shear, allowable (the check) | pin double shear, nominal | load where the joint's drop is 3 times the elastic line (margin only) | over the meshes, lb | elastic drop |", "|---|---|---|---|---|",
           f"| {lb(r.pin_shear_allow_lb)} | {lb(r.pin_shear_nominal_lb)} | {lb(r.collapse_lb)} | {series(tp.collapse_lb)} at mesh {series(tp.mesh_h_in, str)} in | "
-          f"{r.drop_per_kip_in * 1000:.2f} thousandths of an inch per kip ({r.drop_per_kip_in * MM * 1000:.0f} micrometres) |", "",
+          f"{r.drop_per_kip_in * 1000:.2f} thousandths of an inch per kip ({r.drop_per_kip_in * MM * 1000:.0f} micrometers) |", "",
           f"TS is rated by its inner pipe as a column ({lb(dz.governing(dz.evaluate(dz.BY_KEY['TS'], dz.design_site(dz.BY_KEY['TS'])))['allowable'])}), far below the pin joint. The joint softens by local yielding at the holes and bending of the pin before the pin shears.", ""]
 
 # ---- rocking
@@ -140,7 +140,7 @@ if len(wb_):
         L.append(f"| {r.case.replace('3-1/2 x 7-1/2 x 3/8 plate', '3-1/2 x 7-1/2 x 3/8 in (89 x 191 x 9.5 mm) plate').replace('6 x 6 x 3/8 plate', '6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate')} | {r.lumber} | {lb(r.hand_allow_lb)} | {opt(r.get('bend_lb'))} | {r.bend_over_hand if pd.notna(r.get('bend_over_hand')) else ''} | {opt(r.get('limit3_lb'))} | "
                  f"{(opt(r.get('plate_first_yield_lb')) if 'plate' in k else '')} | {lb(r.max_load_run_lb)} | {r.mesh_h_in:g} in ({r.mesh_h_in * MM:.1f} mm) |")
     L += ["", f"The hand allowable is the design value; the wood's mean crushing stress is {__import__('osj.data', fromlist=['x']).FC_PERP_MEAN_FACTOR:g} times it, so a bend near that multiple is what the hand check expects. "
-          "The wood is taken isotropic at its across-grain values (`docs/methods.md`, section 5); the layer under the jack is a closed layer of loose pieces with a joint under the jack's centre (cribs: [`docs/site_kit.md`](site_kit.md)). In the jack-on-a-crib rows the load is on part of the wood's face; an isotropic plastic material carries such a load at about three times its crushing stress, which wood across the grain is not known to do, so those rows do not raise the hand allowable.", ""]
+          "The wood is taken isotropic at its across-grain values (`docs/methods.md`, section 5); the layer under the jack is a closed layer of loose pieces with a joint under the jack's center (cribs: [`docs/site_kit.md`](site_kit.md)). In the jack-on-a-crib rows the load is on part of the wood's face; an isotropic plastic material carries such a load at about three times its crushing stress, which wood across the grain is not known to do, so those rows do not raise the hand allowable.", ""]
 
 # ---- crib tower (f17) and lapped clamp shore (f18): solid checks of the shoring tools' hand and frame models
 ct, ls_ = rd("fea_crib_tower.csv"), rd("fea_lapped_shore.csv")

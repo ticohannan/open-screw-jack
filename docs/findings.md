@@ -65,8 +65,8 @@ Each solver was made to reproduce a known answer before it was used on the jacks
 | C1 | 18.9 (480) | 8,800 (39.1) | top: bearing on wood (side grain) | 9,180 (40.8) | head plate: first yield in bending | 6,230 (27.7) |
 | C1A | 18.6 (472) | 9,200 (40.9) | top: bearing on wood (side grain) | 9,350 (41.6) | head plate: first yield in bending | 6,550 (29.1) |
 | S1 | 19.5 (495) | 15,330 (68.2) | top: bearing on wood (side grain) | 16,940 (75.4) | head plate: first yield in bending | 9,400 (41.8) |
-| X1 | 5.5 (140) | 7,110 (31.6) | base plate: first yield round the nut (uniform pad pressure) | 7,110 (31.6) | base plate: first yield round the nut (uniform pad pressure) | 6,230 (27.7) |
-| X2 | 6.5 (165) | 14,410 (64.1) | base plate: first yield round the nut (uniform pad pressure) | 14,410 (64.1) | base plate: first yield round the nut (uniform pad pressure) | 9,400 (41.8) |
+| X1 | 5.5 (140) | 7,110 (31.6) | base plate: first yield around the nut (uniform pad pressure) | 7,110 (31.6) | base plate: first yield around the nut (uniform pad pressure) | 6,230 (27.7) |
+| X2 | 6.5 (165) | 14,410 (64.1) | base plate: first yield around the nut (uniform pad pressure) | 14,410 (64.1) | base plate: first yield around the nut (uniform pad pressure) | 9,400 (41.8) |
 | J1 | 18 (457) | 5,080 (22.6) | top: bearing on wood (side grain) | 5,260 (23.4) | screw: yield/buckling (K=2.0) | 3,800 (16.9) |
 | J1-C | 18.9 (480) | 5,080 (22.6) | top: bearing on wood (side grain) | 10,390 (46.2) | screw: yield/buckling (K=2.0) | 6,230 (27.7) |
 
@@ -215,10 +215,10 @@ The solid model confirms the bending stress the hand formula predicts when the l
 |---|---|---|---|
 | axial stress per kip, psi (0.5 in (12.7 mm) above the nut) | 1,769 | 1,776 | 0.996 |
 | bending stress per 100 lb (445 N) sideways at the head, psi | 5,862 | 5,874 | 0.998 |
-| extreme-fibre stress at 5 kip (22.2 kN), load 1 deg off the screw axis, psi | 14,694 | 14,741 | 0.997 |
-| extreme-fibre stress at 5 kip (22.2 kN), load 2 deg off the screw axis, psi | 20,545 | 20,604 | 0.997 |
-| extreme-fibre stress at 5 kip (22.2 kN), load 3 deg off the screw axis, psi | 26,402 | 26,474 | 0.997 |
-| extreme-fibre stress at 5 kip (22.2 kN), load 5 deg off the screw axis, psi | 38,153 | 38,250 | 0.997 |
+| extreme-fiber stress at 5 kip (22.2 kN), load 1 deg off the screw axis, psi | 14,694 | 14,741 | 0.997 |
+| extreme-fiber stress at 5 kip (22.2 kN), load 2 deg off the screw axis, psi | 20,545 | 20,604 | 0.997 |
+| extreme-fiber stress at 5 kip (22.2 kN), load 3 deg off the screw axis, psi | 26,402 | 26,474 | 0.997 |
+| extreme-fiber stress at 5 kip (22.2 kN), load 5 deg off the screw axis, psi | 38,153 | 38,250 | 0.997 |
 
 **F8. A swivel head trades screw bending for sway resistance.** M1 (swivel) keeps moment out of the screw from a beam that is not square to the jack, but free-standing it is allowed 3.1 kip (13.8 kN) at 2 degrees against 5.1 kip (22.7 kN) for the same jack with a fixed head (M1-F). A swivel head on an unguided screw would leave the screw as a link pinned at the top and rocking on its nut at the bottom; an early trial of that combination was unstable in the stack model and was dropped. A swivel head needs a guide sleeve.
 
@@ -331,7 +331,7 @@ The solid model confirms the bending stress the hand formula predicts when the l
 
 ![tall extension](../results/figs/L2_tall_extension.png)
 
-**F12. Pipe extensions.** Cutting pipe threads removes roughly half the wall at the thread root (an estimate, not modelled), which still leaves more squash strength than the wood allows. The real cost of a threaded joint is angular misfit: any kink at the joint acts like extra lean, and the taller the jack the more it costs. Prefer a one-piece pipe cut to length, or a flanged joint (plates welded square to both pipe ends and bolted). Malleable-iron fittings are castings without a structural rating and were not analysed as load-bearing parts.
+**F12. Pipe extensions.** Cutting pipe threads removes roughly half the wall at the thread root (an estimate, not modeled), which still leaves more squash strength than the wood allows. The real cost of a threaded joint is angular misfit: any kink at the joint acts like extra lean, and the taller the jack the more it costs. Prefer a one-piece pipe cut to length, or a flanged joint (plates welded square to both pipe ends and bolted). Malleable-iron fittings are castings without a structural rating and were not analyzed as load-bearing parts.
 
 Timber post on a 1-1/4 in (31.8 mm) Acme post jack, Southern Pine No.2 4x4:
 
@@ -362,12 +362,12 @@ Timber post on a 1-1/4 in (31.8 mm) Acme post jack, Southern Pine No.2 4x4:
 | Q4. Screw buckling vs extension | `results/figs/L1_screw_vs_extension.png`. A 1 in (25.4 mm) mild-steel bolt keeps about 10.8 kip (48.0 kN) allowable at 5 in (127 mm) exposed and about 9 kip (40.0 kN) at 8 in (203 mm); yield and bending govern before elastic buckling. |
 | Q5. Whole-assembly buckling | Sections 5 to 8. Rocking on the bearing surfaces, not elastic buckling, is the stability limit for stacks under about 4 ft (1.22 m). |
 | Q6. Cap and top plate bending | Section 3 (cap) and F3 (head plate). |
-| Q7. Weld sizing | A 3/16 in (4.8 mm) fillet all round the pipe carries more than the wood allows in every variant, with no credit for end bearing. Weld quality is the unknown, not weld size. |
+| Q7. Weld sizing | A 3/16 in (4.8 mm) fillet all around the pipe carries more than the wood allows in every variant, with no credit for end bearing. Weld quality is the unknown, not weld size. |
 | Q8. Out-of-plumb tolerance | The lean table in section 5 and each design sheet. |
 | Q9. Base bearing | On pine the base plate is checked like the head. On concrete a 4 in (102 mm) plate at 5 kip (22.2 kN) is 310 psi (2.14 MPa), far below concrete bearing strength. Pads on soil are sized in `site_kit.md` and section 5 of `mcilhenny.md` against a presumptive soil value. |
 | Q10. Torque | Section 4. |
 | Q11. Safety factor | AISC allowable factors for steel (1.67 and 2.00), NDS values for wood, 2.5 on the mean tip-over load for free-standing stability. A shop-built jack should also be proof-loaded. |
-| Q12. Corrosion allowance | Not analysed. Paint or galvanize anything left under the house; a jack left in place should meet the IRC minimum of 3 in Schedule 40 pipe. |
+| Q12. Corrosion allowance | Not analyzed. Paint or galvanize anything left under the house; a jack left in place should meet the IRC minimum of 3 in Schedule 40 pipe. |
 | Q13. Wood bearing values | Confirmed: 565 psi (3.90 MPa) for Southern Pine No.2 dimension lumber, 375 psi (2.59 MPa) for 5x5 and larger timbers, x 0.67 wet. The bearing-area factor Cb adds 7 to 12 % for plates 3 to 5 in (127 mm) long. |
 
 ## 10. Proposed changes
@@ -407,7 +407,7 @@ All use material from a steel yard and a fastener house: A53-B Schedule 40 and 8
 **Details that apply to every build.**
 - Head plate at least 1/2 in (12.7 mm) thick; never a bare nut against wood.
 - 3/8 in (9.5 mm) cap plate on 2 in (50.8 mm) pipe, 1/2 in (12.7 mm) on 3 in (76.2 mm) pipe.
-- Fillet welds 3/16 in (4.8 mm) all round both ends of the pipe; tack opposite sides first and check the plates are square to the pipe before welding out.
+- Fillet welds 3/16 in (4.8 mm) all around both ends of the pipe; tack opposite sides first and check the plates are square to the pipe before welding out.
 - Telescoping bodies: pin through both pipes with a 5/8 in (15.9 mm) pin or a Grade 8 bolt, at least 12 in (305 mm) of overlap.
 - Mark each jack with its allowable load. Proof-load it in a press or against a gauged bottle jack before first use.
 - Galvanized pipe gives off zinc fume when welded: grind the coating back and ventilate.
@@ -419,6 +419,6 @@ The full account, consideration by consideration and build by build, is [`eviden
 - No physical test. Weld quality, real material strength and thread fit are assumed.
 - The solid cases named in this page's sections 3 and 6 bond every joint. Later cases have contact with lift-off, friction, yielding steel and crushing wood (cap plate under a loose nut, recessed bases, sloping beams, sideways pushes, cribs, lapped shores: `solid_cases.md`); welds and threads are in no solid model.
 - Creep of wood under a long hold, outside the tall-post check.
-- Out-of-plane and torsional behaviour; the stack model is two-dimensional in the weak direction.
+- Out-of-plane and torsional behavior; the stack model is two-dimensional in the weak direction.
 - Measured soil or pier capacity under the jack, and the beam's own bending and shear at the lift point.
 - Selected cases were repeated in SolidWorks Simulation (`solidworks/comparison/`); racking, slope and contact cases were not.

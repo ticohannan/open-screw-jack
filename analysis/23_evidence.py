@@ -34,7 +34,7 @@ tab = ev._tab
 ls = tab("limit_states_all"); dec = tab("decision_table").set_index("variant")
 P = lambda k: f"[{k}](portfolio/{k}.md)"
 L = ["# What was checked, how, and what is missing", "", f"> {notes.DISCLAIMER}", "",
-     "This page is for an engineer deciding how far to trust these designs. It lists every consideration that was analysed, the method and its assumptions, "
+     "This page is for an engineer deciding how far to trust these designs. It lists every consideration that was analyzed, the method and its assumptions, "
      "which builds it was run for, and what was left out. Nothing here was measured or load-tested: every entry is a calculation.",
      "", "Three levels of method are named throughout:", "",
      "- **hand**: a closed-form check (AISC 360, NDS, plate and contact formulas), coded in `osj/checks.py` and run for every build.",
@@ -45,7 +45,7 @@ L = ["# What was checked, how, and what is missing", "", f"> {notes.DISCLAIMER}"
      "", "Each solver was first made to reproduce a known answer (beam deflection, Euler buckling, rigid-block rocking, a clamped plate, a pipe hinge); "
      "those ratios are in [`findings.md`](findings.md) section 1 and [`solid_cases.md`](solid_cases.md).",
      "", "## Coverage at a glance", "",
-     "**none** means the consideration applies to the build and was not analysed. n/a means the build has no such part.", "",
+     "**none** means the consideration applies to the build and was not analyzed. n/a means the build has no such part.", "",
      "| consideration | " + " | ".join(P(b) for b in BUILDS) + " | load test |", "|---|" + "---|" * (len(BUILDS) + 1)]
 for c in ev.C:
     L.append(f"| [{c['title']}](#{c['id']}) | " + " | ".join(M.loc[c["title"], b] for b in BUILDS) + " | none |")
@@ -81,7 +81,8 @@ if "frame_ratio" in fin and "solid_ratio" in fin and len(fin):
     q = (fin.solid_ratio / fin.frame_ratio).dropna()
     L += ["", f"Lapped shore: {len(q)} solid runs loaded to the frame model's allowable; largest combined stress ratio in a post {q.min():.2f} to {q.max():.2f} where the frame model has 1.00 (`results/tables/fea_lapped_shore.csv`)."]
 L += ["", "Crib, solid model against hand check (`results/tools/crib_checks.csv`):", "", "| check | case | hand | solid | solid / hand | note |", "|---|---|---|---|---|---|"]
-L += [f"| {r.check} | {r.case} | {r.hand:g} | {r.solid:g} | {r.solid_over_hand:g} | {r.note} |" for r in cp.itertuples()]
+_g = lambda v: f"{v:g}" if pd.notna(v) else "not reached"
+L += [f"| {r.check} | {r.case} | {_g(r.hand)} | {_g(r.solid)} | {_g(r.solid_over_hand)} | {r.note} |" for r in cp.itertuples()]
 
 L += ["", "## How the designs got here", "",
       "Each row is a point where an analysis result changed a design, a rating or a model, or showed that an earlier result was wrong. Newest first.", "",

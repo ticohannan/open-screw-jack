@@ -154,7 +154,7 @@ row("play of the sleeve on the mast", lambda r: f"{r.slop_deg:.1f} deg")
 row("material, one carriage with its jack", lambda r: usd(r.each_of_1_usd))
 row("material each, four carriages", lambda r: f"{usd(r.each_of_4_usd)} ({100 * r.estimated_share_4:.0f} % at estimated prices)")
 L += ["", "\\* The maker lists the lowest and highest saddle heights; the split between hydraulic stroke and extension screw is not listed and is taken as "
-      f"{100 * toe.STROKE_SHARE:.0f} % stroke. The ram is taken on the centre of the jack's base. Measure the jack in hand before cutting.", "",
+      f"{100 * toe.STROKE_SHARE:.0f} % stroke. The ram is taken on the center of the jack's base. Measure the jack in hand before cutting.", "",
       "![TJ12 side view](../../results/figs/T05_toe_TJ12.png)", "",
       "## Against the low-gap screw jacks", "",
       "| | gap needed under the beam | rating | lifts or holds | material each | weight |", "|---|---|---|---|---|---|"]
@@ -204,8 +204,8 @@ for r in search.itertuples():
 L += ["", "What the search showed:", "",
       "- **The wood sets the toe.** Wet side-grain bearing is low, so the lip has to be as long as a 4x beam allows (3 in) and 6 in wide; a short lip keeps the steel small and cannot carry the load.",
       "- **A long lip needs a 3/4 in front bar.** With a 1/2 in apron and toe, bending through the plate's thickness limits both below the targets.",
-      "- **The toe-to-apron joint must be welded through.** Two plain fillets carry about a third of what the apron can; the foot of the apron is bevelled and welded through to the toe plate.",
-      "- **The mast's weld governs before the mast.** A fillet as large as the pipe's wall, all round, on a 2-1/2 or 3 in pipe; a 2 in mast is too small for either build.",
+      "- **The toe-to-apron joint must be welded through.** Two plain fillets carry about a third of what the apron can; the foot of the apron is beveled and welded through to the toe plate.",
+      "- **The mast's weld governs before the mast.** A fillet as large as the pipe's wall, all around, on a 2-1/2 or 3 in pipe; a 2 in mast is too small for either build.",
       "- **The base plate is thick.** The load's line is at the toe, so the pad pushes up on the plate in front of the jack; a 1/2 in plate yields there.", "",
       "## Cut list", ""]
 for key in builds.build:
@@ -222,11 +222,11 @@ L += ["Steel from a Houston steel yard that sells cut lengths over the counter (
       "## Build steps", "",
       "1. **Measure the jack.** Base length and width, height with the ram and screw down, where the ram sits on the base, and the hydraulic stroke. If any differs from the table above, stop: the cut list is for the jack as listed.",
       "2. **Cut** every piece. Square both ends of both pipes; deburr the sleeve's bore so it slides on the mast.",
-      "3. **Mast:** stand the mast square on the base plate at its place behind the jack, tack at four points, check square both ways, then weld all round with a fillet as large as the pipe's wall, in two passes.",
+      "3. **Mast:** stand the mast square on the base plate at its place behind the jack, tack at four points, check square both ways, then weld all around with a fillet as large as the pipe's wall, in two passes.",
       "4. **Arms to sleeve:** clamp the two arms on edge against the sides of the sleeve, flush with its top end, parallel and level; weld each arm to the sleeve with a 1/4 in fillet along the top and bottom edges of the arm.",
-      "5. **Seat plate:** weld it across the underside of the arms, centred where the ram will be, 1/4 in fillet all round each arm. Its underside is the face the ram pushes on: keep it flat and free of spatter.",
+      "5. **Seat plate:** weld it across the underside of the arms, centered where the ram will be, 1/4 in fillet all around each arm. Its underside is the face the ram pushes on: keep it flat and free of spatter.",
       "6. **Apron:** bevel the foot of the apron 45 deg on both faces to a 1/8 in land. Butt the arms' front ends against the back of the apron at its top, square, and weld each arm to it with 1/4 in fillets on both sides.",
-      "7. **Toe:** set the apron's bevelled foot on the back end of the toe plate, square, the toe pointing forward. Weld through from both sides, root pass then fill, and finish with a 1/4 in cover fillet each side. "
+      "7. **Toe:** set the apron's beveled foot on the back end of the toe plate, square, the toe pointing forward. Weld through from both sides, root pass then fill, and finish with a 1/4 in cover fillet each side. "
       "This is the joint the tool depends on: no undercut, no cold lap; grind out and reweld anything doubtful.",
       "8. **Fit:** slide the sleeve onto the mast, stand the jack on the base plate under the seat plate, and check that the toe clears the base plate by 1/8 in with the jack down and that the frame runs up the mast without binding.",
       "9. **Finish:** paint everything except the mast and the sleeve's bore; grease those.", "",

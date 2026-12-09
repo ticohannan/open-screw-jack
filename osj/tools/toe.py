@@ -29,7 +29,7 @@ STEEL_LB_IN3 = 0.2836
 SLEEVE_OF = {"2": "2-1/2", "2-1/2": "3", "3": "3-1/2"}        # mast pipe -> sleeve pipe (Sch 40): the next size slides over it
 
 # Bottle jacks used as examples. Heights and base sizes from the maker's manual [HF-BJ]; the ram is taken on the
-# centre of the base* (measure the jack in hand: on many it sits toward one side).
+# center of the base* (measure the jack in hand: on many it sits toward one side).
 JACKS = {
     "HF4": dict(name="Pittsburgh 4 ton bottle jack, Harbor Freight item 56684", cap_lb=8000, hmin=7.25, hmax=14.0, base_x=3.625, base_y=4.0, lb=7.5,
                 usd=29.99, status="listed", tag="HF-BJ4"),
@@ -114,13 +114,13 @@ class Carriage:
         add("mast: bending below the sleeve", FY_PIPE * m.S / e, f"{m.label} pipe, S = {m.S:.3f} in3, moment P x {e:.2f} in; A53-B, 35 ksi")
         leg = math.ceil(m.t * 16) / 16                       # a fillet as large as the pipe's wall, two passes
         Sw = math.pi * m.OD**2 / 4 * 0.707 * leg
-        add("mast to base plate: fillet all round", WELD_PSI * Sw / e, f"{leg:g} in fillet on the {m.OD:g} in circle, weld modulus pi d^2 / 4 x throat")
+        add("mast to base plate: fillet all around", WELD_PSI * Sw / e, f"{leg:g} in fillet on the {m.OD:g} in circle, weld modulus pi d^2 / 4 x throat")
         lw = 0.25; Sw2 = 4 * ha**2 / 6 * 0.707 * lw
         add("arms to sleeve: fillets", WELD_PSI * Sw2 / e, f"four {lw:g} in fillets {ha:g} in long, as a line group in bending")
         fil = WELD_PSI / math.hypot(1 / (2 * wf * 0.707 * lw), m_ap / (wf * (tf + lw)) / (0.707 * lw))
         self_fillet = fil                                    # what two plain fillets would give: the reason the joint is a groove weld
         add("toe to apron: full-penetration groove weld", out[1]["allowable"],
-            f"the apron's foot bevelled both sides and welded through to the toe plate, so the joint is as strong as the apron; two {lw:g} in fillets alone would give {fil:,.0f} lb")
+            f"the apron's foot beveled both sides and welded through to the toe plate, so the joint is as strong as the apron; two {lw:g} in fillets alone would give {fil:,.0f} lb")
         fc = WOOD["SP No.2 2x6/4x6"]["Fc_perp"] * (CM_WET["Fc_perp"] if site_wet else 1.0)
         add("toe on the beam's underside: side-grain bearing", fc * wf * self.lip, f"{wf:g} x {self.lip:g} in of the beam's edge at {fc:.0f} psi" + (" (wet)" if site_wet else ""))
         L = self.base_len; xc = self.x_base0 + L / 2; eb = self.x_toe - xc
@@ -129,7 +129,7 @@ class Carriage:
         else:
             c = 3 * (L / 2 - abs(eb)); q1 = 2 / (wb * c) if c > 0 else float("inf"); how = f"triangle of pressure over {max(c, 0):.1f} in"
         add("base plate on its wood pad: side-grain bearing at the front edge", fc / q1 / PAD_EDGE,
-            f"the load's line is {eb:.2f} in in front of the plate's centre: {how}, {fc:.0f} psi, x {PAD_EDGE:g} for a plate that is not rigid")
+            f"the load's line is {eb:.2f} in in front of the plate's center: {how}, {fc:.0f} psi, x {PAD_EDGE:g} for a plate that is not rigid")
         xj = self.J["base_x"] / 2; cant = self.x_base0 + L - xj                     # plate in front of the jack's base, loaded from below by the pad
         if abs(eb) <= L / 6:
             qf = q1; qj = (1 / (wb * L)) * (1 + 6 * eb / L * (2 * (xj - xc) / L)); mom = wb * cant**2 * (qj / 2 + (qf - qj) / 3)

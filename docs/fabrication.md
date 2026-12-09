@@ -4,11 +4,11 @@ Made by `analysis/25_fabrication.py` from the build definitions (`osj/fab.py`). 
 
 Each PDF holds, in this order:
 
-1. **General arrangement:** a section through the centre line with numbered parts and numbered welds, the parts list (what each piece is, its cut length, its holes) and the weld schedule (joint, fillet leg, length).
+1. **General arrangement:** a section through the center line with numbered parts and numbered welds, the parts list (what each piece is, its cut length, its holes) and the weld schedule (joint, fillet leg, length).
 2. **Plates, cut and drill:** every plate in plan with its holes lettered and a table giving each hole's distance from the left and bottom edges, its diameter and how to make it.
 3. **Assembly order:** the build steps, in the order they are done, with the wrenches the build needs.
 4. **Screw thread:** the real profile of the build's thread, enlarged, with its dimensions and how the calculations and models treat it.
-5. **Drill templates, full size:** one page per plate that has holes or a circle to scribe. Print at 100 %, check the two scale bars with a rule, cut on the outline, tape it to the plate, centre-punch the crosses.
+5. **Drill templates, full size:** one page per plate that has holes or a circle to scribe. Print at 100 %, check the two scale bars with a ruler, cut on the outline, tape it to the plate, center-punch the crosses.
 
 | build | what it is | US Letter | A4 | pages | plates with a full-size template |
 |---|---|---|---|---|---|
@@ -27,7 +27,7 @@ Each PDF holds, in this order:
 A plate too wide for the paper is split into two half templates with a match line.
 Text on the sheets sits in tables and numbered balloons, so labels cannot run over each other or over the drawing; each sheet was rendered and read for that before it was published.
 
-CAD files of the same builds (STEP) are in [`cad/step/`](../cad/step/); SolidWorks files are under [`solidworks/`](../solidworks/README.md) with their own licence.
+CAD files of the same builds (STEP) are in [`cad/step/`](../cad/step/); SolidWorks files are under [`solidworks/`](../solidworks/README.md) with their own license.
 
 ## Threads in use
 

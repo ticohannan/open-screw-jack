@@ -2,9 +2,9 @@
 # Copyright (c) 2026, Tico Hannan
 """Parametric CAD (CadQuery) for every variant: parts list, STEP assembly, renders.
 
-Threads are modelled as plain cylinders at the major diameter (cosmetic); the thread
+Threads are modeled as plain cylinders at the major diameter (cosmetic); the thread
 call-out travels in the part name and the BOM.  Z is up, the origin is on the ground
-under the centre of the jack.  Units: inches (STEP is written in inches).
+under the center of the jack.  Units: inches (STEP is written in inches).
 """
 import math
 import cadquery as cq
@@ -86,7 +86,7 @@ def parts(j: Jack, site: Site = None, context=True):
         from .designs import plate_hole_d, RECESS_PROUD
         from .cutlist import nut_kind, rod_length
         bp = drilled(bp, [(0, 0)], plate_hole_d(j))
-        add("base_plate", bp, "plate", "A36", f"{bb:g} x {bb:g} x {bt:g} plate, {plate_hole_d(j):g} hole in the centre")
+        add("base_plate", bp, "plate", "A36", f"{bb:g} x {bb:g} x {bt:g} plate, {plate_hole_d(j):g} hole in the center")
         fill = cq.Workplane("XY").circle(plate_hole_d(j) / 2).extrude(bt).cut(cq.Workplane("XY").polygon(6, j.af / math.cos(math.radians(30))).extrude(bt)).val()
         add("weld_fill", fill, "weld", "E7018", "weld metal filling the gap between the hole and the nut, the full plate thickness", zloc=None)
         z += bt
@@ -187,7 +187,7 @@ def parts(j: Jack, site: Site = None, context=True):
             add("head_nut", hexnut(D, j.af, j.nut_h), "nut", "steel", f"{th.label} nut welded flush with the screw end", zloc=z - j.nut_h)
         else:
             if j.head_nut:
-                add("head_nut_loose", hexnut(D, j.head_af, j.head_nut), "nut", "steel", f"{th.label} hex nut welded round the screw's top, flush with its end; the loose head sits on it", zloc=z - j.head_nut)
+                add("head_nut_loose", hexnut(D, j.head_af, j.head_nut), "nut", "steel", f"{th.label} hex nut welded around the screw's top, flush with its end; the loose head sits on it", zloc=z - j.head_nut)
             if kind == "swivel" and not j.loose_head:
                 add("head_cup", tube(1.900, 1.610, 1.0), "pipe", "A53-B", '1-1/2" Sch 40 x 1 long cup welded under the head plate', zloc=z - 1.0)
             b2 = 4.0 if j.key == "M1-H" else j.head_len
@@ -199,17 +199,18 @@ def parts(j: Jack, site: Site = None, context=True):
             if j.loose_head:
                 from .designs import head_collar, COLLAR_H
                 cp = head_collar(j)
-                add("head_collar", tube(cp.OD, cp.ID, COLLAR_H), "pipe", "A53-B", f"{cp.label} x {COLLAR_H:g} slice, tack-welded under the head plate round the {'wrench' if j.recess else 'head'} nut", zloc=z - COLLAR_H)
+                add("head_collar", tube(cp.OD, cp.ID, COLLAR_H), "pipe", "A53-B", f"{cp.label} x {COLLAR_H:g} slice, tack-welded under the head plate around the {'wrench' if j.recess else 'head'} nut", zloc=z - COLLAR_H)
             add("head_plate", hp, "plate", "A36", f"{tb:g} x {(b2 or tb):g} x {tt:g} head plate" +
-                (" (loose and solid: sits on the wrench nut, centred by its collar)" if j.recess else
-                 " (loose and solid: sits on the head nut, centred by its collar)" if j.head_nut else
+                (" (loose and solid: sits on the wrench nut, centered by its collar)" if j.recess else
+                 " (loose and solid: sits on the head nut, centered by its collar)" if j.head_nut else
                  (" (loose on the screw, held by the cup)" if kind == "swivel" else " welded to the screw")))
             z += tt
             if j.lugs:
                 lh, lt, gap = j.lugs
                 for sgn, nm in ((1, "saddle_lug_a"), (-1, "saddle_lug_b")):
                     lug = cq.Workplane("XY").box(lt, j.head_len or tb, lh, centered=(True, True, False)).translate((sgn * (gap + lt) / 2, 0, 0))
-                    lug = lug.cut(cq.Workplane("YZ").workplane(offset=-10).center(0, lh / 2).circle(0.15625).extrude(20)).val()
+                    from .designs import LUG_LAG_OFFSET
+                    lug = lug.cut(cq.Workplane("YZ").workplane(offset=-10).center(sgn * LUG_LAG_OFFSET, lh / 2).circle(0.15625).extrude(20)).val()
                     add(nm, lug, "plate", "A36", f"{lt:g} x {lh:g} flat on edge, {(j.head_len or tb):g} long")
     if context:
         bm = site.beam

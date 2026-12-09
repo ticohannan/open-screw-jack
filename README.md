@@ -1,6 +1,6 @@
 # open-screw-jack
 
-Open analysis of shop-built screw jacks for leveling single-storey pier-and-beam houses:
+Open analysis of shop-built screw jacks for leveling single-story pier-and-beam houses:
 CAD, closed-form checks, nonlinear stability sweeps and solid finite elements, all scripted in Python
 and reproducible on Linux or Windows.
 
@@ -94,14 +94,14 @@ in a steel nut should not be turned (lift with a bottle jack and run the nut up 
 | [C1](docs/design_sheets/C1.md) | recommended | 18.9 | 8,800 | top: bearing on wood (side grain) | 4,970 | 3,600 | 2,650 | 1,490 | 6,230 |
 | [C1A](docs/design_sheets/C1A.md) | recommended | 18.6 | 9,200 | top: bearing on wood (side grain) | 5,420 | 4,830 | 4,130 | 2,770 | 6,550 |
 | [S1](docs/design_sheets/S1.md) | recommended | 19.5 | 15,330 | top: bearing on wood (side grain) | 9,220 | 8,250 | 6,770 | 4,480 | 9,400 |
-| [X1](docs/design_sheets/X1.md) | recommended | 5.5 | 7,110 | base plate: first yield round the nut (uniform pad pressure) | 5,460 | 4,830 | 3,910 | 2,700 | 6,230 |
-| [X2](docs/design_sheets/X2.md) | recommended | 6.5 | 14,410 | base plate: first yield round the nut (uniform pad pressure) | 9,870 | 9,090 | 8,320 | 6,210 | 9,400 |
+| [X1](docs/design_sheets/X1.md) | recommended | 5.5 | 7,110 | base plate: first yield around the nut (uniform pad pressure) | 5,460 | 4,830 | 3,910 | 2,700 | 6,230 |
+| [X2](docs/design_sheets/X2.md) | recommended | 6.5 | 14,410 | base plate: first yield around the nut (uniform pad pressure) | 9,870 | 9,090 | 8,320 | 6,210 | 9,400 |
 | [J1](docs/design_sheets/J1.md) | recommended | 18 | 5,080 | top: bearing on wood (side grain) | 2,550 | 1,640 | 1,130 | 0 | 3,800 |
 | [J1-C](docs/design_sheets/J1-C.md) | recommended | 18.9 | 5,080 | top: bearing on wood (side grain) | 3,720 | 2,650 | 2,010 | 0 | 6,230 |
 <!-- DECISION_TABLE_END -->
 
 Demand in the worked house: about 3.0 kip (13.3 kN) on a pier while lifting, 4.6 kip (20.5 kN) on the jack leading the lift, and 6.1 kip (27.1 kN)
-as the bound when both neighbours unload (`docs/mcilhenny.md`). C1A, C1, S1, X1 and X2 are the only designs whose screws may be
+as the bound when both neighbors unload (`docs/mcilhenny.md`). C1A, C1, S1, X1 and X2 are the only designs whose screws may be
 turned under a leading pier; the others hold, and are raised with a bottle jack. J1 and J1-C are rated under one 2x joist on edge, not a beam.
 
 Each design has a portfolio page in [`docs/portfolio/`](docs/portfolio/README.md) and a shorter sheet in

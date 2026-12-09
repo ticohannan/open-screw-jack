@@ -126,21 +126,21 @@ S1,jacking_nut_2,1,steel,"1-1/2""-4 Acme heavy hex nut, upper of two, tack-welde
 S1,jack_screw,1,ACME-LC,"1-1/2""-4 Acme rod x 10.4 long",5.2
 S1,stop_nut,1,steel,1.92 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
 S1,head_plate,1,A36,4 x 8 x 0.75 head plate welded to the screw,6.74
-X1,base_plate,1,A36,"4 x 4 x 0.375 plate, 1.625 hole in the centre",1.48
+X1,base_plate,1,A36,"4 x 4 x 0.375 plate, 1.625 hole in the center",1.48
 X1,weld_fill,1,E7018,"weld metal filling the gap between the hole and the nut, the full plate thickness",0.05
 X1,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 long, welded through the base plate",0.66
 X1,jack_screw,1,LCROD,"1""-8 UNC rod x 7.12 long",1.59
 X1,wrench_nut,1,steel,"1""-8 UNC hex nut welded on the screw (wrench 1.5 in)",0.29
-X1,head_collar,1,A53-B,"2"" Sch 40 x 0.25 slice, tack-welded under the head plate round the wrench nut",0.08
-X1,head_plate,1,A36,"4 x 6 x 0.5 head plate (loose and solid: sits on the wrench nut, centred by its collar)",3.4
-X2,base_plate,1,A36,"6 x 6 x 0.5 plate, 2.8125 hole in the centre",4.22
+X1,head_collar,1,A53-B,"2"" Sch 40 x 0.25 slice, tack-welded under the head plate around the wrench nut",0.08
+X1,head_plate,1,A36,"4 x 6 x 0.5 head plate (loose and solid: sits on the wrench nut, centered by its collar)",3.4
+X2,base_plate,1,A36,"6 x 6 x 0.5 plate, 2.8125 hole in the center",4.22
 X2,weld_fill,1,E7018,"weld metal filling the gap between the hole and the nut, the full plate thickness",0.19
 X2,jacking_nut,1,steel,"1-1/2""-4 Acme hex nut, upper of two, welded through the base plate",1.33
 X2,jacking_nut_2,1,steel,"1-1/2""-4 Acme hex nut, lower of two, welded to the upper",1.33
 X2,jack_screw,1,ACME-LC,"1-1/2""-4 Acme rod x 8.00 long",4.01
 X2,wrench_nut,1,steel,"1-1/2""-4 Acme hex nut welded on the screw (wrench 2.375 in)",1.33
-X2,head_collar,1,A53-B,"3"" Sch 40 x 0.25 slice, tack-welded under the head plate round the wrench nut",0.16
-X2,head_plate,1,A36,"4 x 8 x 0.75 head plate (loose and solid: sits on the wrench nut, centred by its collar)",6.81
+X2,head_collar,1,A53-B,"3"" Sch 40 x 0.25 slice, tack-welded under the head plate around the wrench nut",0.16
+X2,head_plate,1,A36,"4 x 8 x 0.75 head plate (loose and solid: sits on the wrench nut, centered by its collar)",6.81
 J1,base_plate,1,A36,4 x 4 x 0.25 plate,1.13
 J1,body_pipe,1,A53-B,"1-1/4"" Sch 40 x 12 long",2.28
 J1,cap_plate,1,A36,"3 x 3 x 0.25 plate, 0.812 hole",0.6

@@ -9,7 +9,7 @@
 import sys, pathlib, math
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
-from osj.units import dual          # metric values in brackets after inch-pound ones
+from osj.units import dual          # metric values in parentheses after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, cost, cutlist as cl, supplies as sp
 from osj.drawings import frac
@@ -148,14 +148,14 @@ Quantities buy whole sticks; leftovers are in `docs/cost.md`. "excerpt" prices c
 """ + "\n".join(sections) + f"""
 Lists for other quantities: `python -c "from osj import designs as dz, cost; print(cost.batch_cost(dz.BY_KEY['C1'], 4))"`.
 
-## Centring collars for the X head plates
+## Centering collars for the X head plates
 
-The loose head plate of X1 and X2 is solid; a 1/4 in slice of pipe tack-welded under it, round the wrench nut, keeps it centred (`docs/portfolio/X1.md`, step "Collar").
+The loose head plate of X1 and X2 is solid; a 1/4 in slice of pipe tack-welded under it, around the wrench nut, keeps it centered (`docs/portfolio/X1.md`, step "Collar").
 
 | jack | wrench nut across corners | pipe | bore | where to get it | cost per collar |
 |---|---|---|---|---|---|
-| X1 | {xc1:.2f} in | {p1.label} black | {p1.ID:.3f} in | an offcut of the 2 in pipe bought for C1, C1A or S1; or a 2 x 10 in black steel nipple, Home Depot 202337722, $10.62, which gives about 25 slices [HD-NIP] | about $0.45 from the nipple; nothing from an offcut |
-| X2 | {xc2:.2f} in | {p2.label} black | {p2.ID:.3f} in | a 3 in x close black nipple, Legend Valve 355-200E, $9.49 at Zoro [ZORO-NIP], about 8 slices; or an offcut at Steel Supply, L.P. [SSLP] | about $1.20 |
+| X1 | {xc1:.2f} in | {p1.label} black | {p1.ID:.3f} in | an cutoff of the 2 in pipe bought for C1, C1A or S1; or a 2 x 10 in black steel nipple, Home Depot 202337722, $10.62, which gives about 25 slices [HD-NIP] | about $0.45 from the nipple; nothing from an cutoff |
+| X2 | {xc2:.2f} in | {p2.label} black | {p2.ID:.3f} in | a 3 in x close black nipple, Legend Valve 355-200E, $9.49 at Zoro [ZORO-NIP], about 8 slices; or an cutoff at Steel Supply, L.P. [SSLP] | about $1.20 |
 
 Cut with a cut-off wheel, hacksaw or band saw; a pipe cutter leaves a rolled burr inside, which must be filed off so the nut turns freely. Black pipe only: a galvanized nipple must not be welded.
 

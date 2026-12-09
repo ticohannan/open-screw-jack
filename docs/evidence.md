@@ -2,7 +2,7 @@
 
 > **Read this first.** Tico Hannan is an engineer, but he is not your engineer and you are not his client. These pages are calculations shared for study: not a design for your house and not professional advice. Nothing here has been load-tested. Before you build any of it or put it under a real structure, hire a licensed engineer under contract for your job, and test and validate what you build.
 
-This page is for an engineer deciding how far to trust these designs. It lists every consideration that was analysed, the method and its assumptions, which builds it was run for, and what was left out. Nothing here was measured or load-tested: every entry is a calculation.
+This page is for an engineer deciding how far to trust these designs. It lists every consideration that was analyzed, the method and its assumptions, which builds it was run for, and what was left out. Nothing here was measured or load-tested: every entry is a calculation.
 
 Three levels of method are named throughout:
 
@@ -14,7 +14,7 @@ Each solver was first made to reproduce a known answer (beam deflection, Euler b
 
 ## Coverage at a glance
 
-**none** means the consideration applies to the build and was not analysed. n/a means the build has no such part.
+**none** means the consideration applies to the build and was not analyzed. n/a means the build has no such part.
 
 | consideration | [X1](portfolio/X1.md) | [X2](portfolio/X2.md) | [C1A](portfolio/C1A.md) | [C1](portfolio/C1.md) | [S1](portfolio/S1.md) | [J1](portfolio/J1.md) | [J1-C](portfolio/J1-C.md) | [TC](portfolio/TC.md) | [TS](portfolio/TS.md) | load test |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -41,7 +41,7 @@ Each solver was first made to reproduce a known answer (beam deflection, Euler b
 
 **How it was checked.** A closed-form check of each part in turn: the screw as a column between nut and head (yield and buckling, K = 2.0), thread stripping, thread flank pressure while turning, the nut on the cap plate, the body pipe as a column in the sway and top-held modes, the fillet welds (no end bearing counted), the head and base plates in bending, and the plates bearing on side-grain wood (NDS, Southern Pine No.2). Steel checks follow AISC 360 with its safety factors; plate bending is rated at first yield with no further factor; wood bearing uses the NDS allowable. The lowest allowable is the rating printed in the decision table.
 
-**Assumes.** Code-minimum yield for each steel (the values are in `osj/data.py` and on each design sheet), full-size sound welds, dry lumber unless a wet row is shown, load centred on the head.
+**Assumes.** Code-minimum yield for each steel (the values are in `osj/data.py` and on each design sheet), full-size sound welds, dry lumber unless a wet row is shown, load centered on the head.
 
 **Not covered.** Measured material strength; weld quality; any load test.
 
@@ -54,7 +54,7 @@ Worked out on [`decision_table.md`](decision_table.md).
 
 **Question.** The head plate is a small plate on a screw under a wide beam. Where does it first yield, and does the strip formula used by hand hold?
 
-**How it was checked.** Solid model of the plate on its screw pressed against a wood patch, for several patch widths (a 2x on edge, a 4x, a 6x) and plate meshes. The stress is read outside a keep-out ring round the weld toe, where the sharp corner in the model gives a stress that grows with the mesh. The result is a stress per kip and the load at first yield, set beside the hand strip formula.
+**How it was checked.** Solid model of the plate on its screw pressed against a wood patch, for several patch widths (a 2x on edge, a 4x, a 6x) and plate meshes. The stress is read outside a keep-out ring around the weld toe, where the sharp corner in the model gives a stress that grows with the mesh. The result is a stress per kip and the load at first yield, set beside the hand strip formula.
 
 **Assumes.** Elastic steel; the weld is a bonded joint without its fillet; wood as an elastic orthotropic block.
 
@@ -84,11 +84,11 @@ Worked out on [`findings.md`](findings.md).
 
 **Question.** The nut hangs through a hole in the base plate and the plate bears on a wood pad. Where does the plate first yield, and what is left before collapse?
 
-**How it was checked.** Solid model of the plate on its pad with the load entering round the hole: elastic stress per kip with a keep-out at the nut's edge, corner lift, and an elastic-plastic run to a limit load at several meshes. A strip cantilever and the mean shear at the nut are the hand comparison.
+**How it was checked.** Solid model of the plate on its pad with the load entering around the hole: elastic stress per kip with a keep-out at the nut's edge, corner lift, and an elastic-plastic run to a limit load at several meshes. A strip cantilever and the mean shear at the nut are the hand comparison.
 
 **Assumes.** Uniform pad pressure in the hand check; the pad as an elastic block in the solid model.
 
-**Not covered.** The fillet welds round the recessed nut are not modelled. Soil under the pad is a presumptive code value.
+**Not covered.** The fillet welds around the recessed nut are not modeled. Soil under the pad is a presumptive code value.
 
 **Run for.** X1, X2. Solid model of the build itself: X1, X2.
 
@@ -129,7 +129,7 @@ Worked out on [`findings.md`](findings.md).
 
 **Question.** Do the fillet welds carry the load if the pipe end does not bear on the plate?
 
-**How it was checked.** Fillet all round at its effective throat with E7018 strength and a safety factor of 2, counting no end bearing. Weld sizes and lengths are on each build's weld schedule.
+**How it was checked.** Fillet all around at its effective throat with E7018 strength and a safety factor of 2, counting no end bearing. Weld sizes and lengths are on each build's weld schedule.
 
 **Assumes.** A sound, full-size weld. Low-carbon rod and nuts where they are welded.
 
@@ -148,7 +148,7 @@ Worked out on [`methods.md`](methods.md).
 
 **Assumes.** Lean in the weak direction only; thread slop from the nominal fit; pad on firm ground.
 
-**Not covered.** Out-of-plane and torsional behaviour. The solid pushes tip farther than the hand formula for all ten cases, so the formula is kept as the rating; one rocker push past the tip did not finish.
+**Not covered.** Out-of-plane and torsional behavior. The solid pushes tip farther than the hand formula for all ten cases, so the formula is kept as the rating; one rocker push past the tip did not finish.
 
 **Run for.** X1, X2, C1A, C1, S1, J1, J1-C, TC, TS. Solid model of the build itself: C1A, C1, S1.
 
@@ -159,7 +159,7 @@ Worked out on [`findings.md`](findings.md).
 
 **Question.** A welded head must follow the beam's slope by bending the screw. At what slope does the screw first yield, and does a rocker head remove the problem?
 
-**How it was checked.** Solid model of the whole jack under a 5-1/2 in (140 mm) beam that is rotated to 1.5 deg under load, with contact at the head, crushing wood and yielding steel. The beam turns about its mid-depth; turning about its underside and its top bracket the answer. Read: the screw's nominal bending stress, the slope at first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. X1 and X2 have their own parts in the model (the nut through the base plate, a wrench nut on the screw, the head plate loose on it with contact) and are run twice, with the base plate held and on its wood pad, and rated at the lower; J1 and J1-C have the channel head with its lugs under one 2x on edge, welded to the screw and, for the builds J1L and J1-CL, loose on a nut welded round the screw's top with contact. For the tall builds the slope is turned into an end eccentricity through the stiffness of the wood under the head and put through the column check; that stiffness is a bed of springs scaled by a solid model of the beam under a turning square face (case f19).
+**How it was checked.** Solid model of the whole jack under a 5-1/2 in (140 mm) beam that is rotated to 1.5 deg under load, with contact at the head, crushing wood and yielding steel. The beam turns about its mid-depth; turning about its underside and its top bracket the answer. Read: the screw's nominal bending stress, the slope at first yield and the slope at which the beam's edge starts to crush. The rocker builds were run greased and dry. X1 and X2 have their own parts in the model (the nut through the base plate, a wrench nut on the screw, the head plate loose on it with contact) and are run twice, with the base plate held and on its wood pad, and rated at the lower; J1 and J1-C have the channel head with its lugs under one 2x on edge, welded to the screw and, for the builds J1L and J1-CL, loose on a nut welded around the screw's top with contact. For the tall builds the slope is turned into an end eccentricity through the stiffness of the wood under the head and put through the column check; that stiffness is a bed of springs scaled by a solid model of the beam under a turning square face (case f19).
 
 **Assumes.** Beam depth 5-1/2 in (140 mm) (a 2x8 for the joist jacks); one slope direction, along the beam; rocker bar left dry.
 
@@ -202,7 +202,7 @@ Worked out on [`solid_cases.md`](solid_cases.md).
 <a id="geometry"></a>
 ### Geometry and mass
 
-**Question.** Is the part that was analysed the part on the drawing?
+**Question.** Is the part that was analyzed the part on the drawing?
 
 **How it was checked.** Each build is one parametric definition from which the drawings, cut list, STEP files and analysis dimensions are all made. Part volumes from the definition are compared with the CadQuery solids, and the parts were rebuilt as native SolidWorks parts from the same definition.
 
@@ -218,7 +218,7 @@ Worked out on [`cad_crosscheck.md`](cad_crosscheck.md).
 
 ### X1: Low-clearance cost build: 1"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head
 
-Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 7,109 lb (31.6 kN), base plate: first yield round the nut (uniform pad pressure); next 7,878 lb (35 kN), head plate: first yield in bending. Full list on its [portfolio page](portfolio/X1.md) and [design sheet](design_sheets/X1.md).
+Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 7,109 lb (31.6 kN), base plate: first yield around the nut (uniform pad pressure); next 7,878 lb (35 kN), head plate: first yield in bending. Full list on its [portfolio page](portfolio/X1.md) and [design sheet](design_sheets/X1.md).
 
 | consideration | what exists |
 |---|---|
@@ -242,7 +242,7 @@ No solid model of this build itself for: steel bearing on wood; lean, racking an
 
 ### X2: Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head
 
-Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 14,415 lb (64.1 kN), base plate: first yield round the nut (uniform pad pressure); next 15,142 lb (67.4 kN), head plate: first yield in bending. Full list on its [portfolio page](portfolio/X2.md) and [design sheet](design_sheets/X2.md).
+Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 14,415 lb (64.1 kN), base plate: first yield around the nut (uniform pad pressure); next 15,142 lb (67.4 kN), head plate: first yield in bending. Full list on its [portfolio page](portfolio/X2.md) and [design sheet](design_sheets/X2.md).
 
 | consideration | what exists |
 |---|---|
@@ -278,7 +278,7 @@ Hand checks: 8 strength limit states plus the turning limit. Lowest allowable 9,
 | [Threads: holding, and turning under load](evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 10 rows |
 | [Welds](evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 10 rows |
 | [Lean, racking and tipping when the jack stands free](evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row<br>solid FE: `results/tables/fea_rocking.csv`: 12 rows, finest mesh 0.2 in (5.1 mm), up to 110,885 nodes, 0 of 12 ran to the end of the load step |
-| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 34 rows, finest mesh 0.1 in (2.5 mm), up to 186,776 nodes, all ran to the end<br>solid FE (generic case, not this build): `results/tables/fea_tall_head_bed.csv`: 14 rows, finest mesh 0.25 in (6.3 mm), up to 230,263 nodes, all ran to the end |
+| [A beam whose underside is not level](evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 35 rows, finest mesh 0.1 in (2.5 mm), up to 186,776 nodes, all ran to the end<br>solid FE (generic case, not this build): `results/tables/fea_tall_head_bed.csv`: 14 rows, finest mesh 0.25 in (6.3 mm), up to 230,263 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 10 rows<br>solid FE: `results/tables/fea_whole_jack_buckling.csv`: 1 row, up to 36,385 nodes |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
@@ -452,12 +452,12 @@ Crib, solid model against hand check (`results/tools/crib_checks.csv`):
 | hardest crossing, share of the load | short crib, 8 layers | 0.368 | 0.3396 | 0.923 | mesh 1 in (25.4 mm) |
 | hardest crossing, share of the load | short crib, 12 layers | 0.427 | 0.3979 | 0.932 | mesh 0.7 in (17.8 mm) |
 | side force at which the crib starts to move, share of the load | long crib, 8 layers, pushed along the base pieces | 0.254 | 0.249 | 0.98 | hand: tips. Knee of the push curve at 0.31 in (7.9 mm) of travel; pushed 1 in (25.4 mm), side share 0.255 at the end |
-| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces | 0.176 | nan | nan | hand: tips. The push stopped at 0.25 in (6.3 mm) of 1 in (25.4 mm), still stiff (side share 0.146): no reading |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces | 0.176 | not reached | not reached | hand: tips. The push stopped at 0.25 in (6.3 mm) of 1 in (25.4 mm), still stiff (side share 0.146): no reading |
 | side force at which the crib starts to move, share of the load | short crib, 4 layers, pushed along the base pieces | 0.357 | 0.389 | 1.09 | hand: tips. Knee of the push curve at 0.17 in (4.3 mm) of travel; pushed 1 in (25.4 mm), side share 0.366 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers, pushed along the base pieces | 0.179 | 0.151 | 0.844 | hand: tips. Knee of the push curve at 0.18 in (4.6 mm) of travel; pushed 3 in (76.2 mm), side share 0.283 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 12 layers, pushed along the base pieces | 0.119 | 0.091 | 0.765 | hand: tips. Knee of the push curve at 0.34 in (8.6 mm) of travel; pushed 3 in (76.2 mm), side share 0.163 at the end |
-| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces, load 3,040 lb (13.5 kN) | 0.176 | nan | nan | hand: tips. The push stopped at 0.13 in (3.3 mm) of 1 in (25.4 mm), still stiff (side share 0.149): no reading |
-| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed across the base pieces | 0.176 | nan | nan | hand: tips. The push stopped at 0.28 in (7.1 mm) of 1 in (25.4 mm), still stiff (side share 0.152): no reading |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed along the base pieces, load 3,040 lb (13.5 kN) | 0.176 | not reached | not reached | hand: tips. The push stopped at 0.13 in (3.3 mm) of 1 in (25.4 mm), still stiff (side share 0.149): no reading |
+| side force at which the crib starts to move, share of the load | long crib, 12 layers, pushed across the base pieces | 0.176 | not reached | not reached | hand: tips. The push stopped at 0.28 in (7.1 mm) of 1 in (25.4 mm), still stiff (side share 0.152): no reading |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers, pushed along the base pieces, springs 0.5 lb/in | 0.179 | 0.151 | 0.844 | hand: tips. Knee of the push curve at 0.18 in (4.6 mm) of travel; pushed 0.2373 in (6 mm), side share 0.155 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 8 layers, pushed across the base pieces | 0.179 | 0.137 | 0.765 | hand: tips. Knee of the push curve at 0.16 in (4.1 mm) of travel; pushed 1 in (25.4 mm), side share 0.180 at the end |
 | side force at which the crib starts to move, share of the load | short crib, 12 layers, pushed along the base pieces, springs 0.5 lb/in | 0.119 | 0.09 | 0.756 | hand: tips. Knee of the push curve at 0.34 in (8.6 mm) of travel; pushed 1 in (25.4 mm), side share 0.100 at the end |
@@ -471,11 +471,13 @@ Each row is a point where an analysis result changed a design, a rating or a mod
 |---|---|---|---|---|---|
 | 2026-12-08 | tall builds TC, TS | rating | Slope allowables with the beam over the head as a bed of springs as long as the beam is deep. | The same check with the bed stiffened by the ratio a solid beam gives (about 6 to 7); the allowables at a quarter to one degree are lower, and the slope covered by the page's main figures is smaller. | A solid model of the beam, grain along it, resists a turning face far more stiffly than separate springs: the load spreads along the grain. The page had said the spring bed did not understate the moment; it did. See [`tall_lifts.md`](tall_lifts.md). |
 | 2026-12-08 | X1 | rating | Slope limit read with the base plate held: first yield at 1.15 deg at the doubled pier load. | Rated at the lower of two bases, held and on its wood pad: 0.24 deg at the doubled load, on the pad. Unchanged at the holding load and for X2. | A held base was assumed to be the harder case for the screw. Run on the pad, with contact that can open, it was not. See [`head_options.md`](head_options.md). |
+| 2026-12-09 | J1L, J1-CL | rating | At the full rating the loose heads' slope limit was read from one run each (0.19 and 0.34 deg), and the stiffer wood bed had only been tried at a joist's ordinary load, where it changed nothing. | Rated at the lowest of their runs. With the bed 4 times stiffer the limit at the full rating falls to 0.16 and 0.24 deg, still above the welded heads' 0.15 and 0.20 deg. J1L's run at seat friction 0.3, which had stopped, ran to the end with smaller steps and agrees with the 0.74 run. | The stiffer-bed runs at the full rating had not been made; they show the loose head is not free of the bed once the load holds the plate flat on its nut. See [`head_options.md`](head_options.md). |
+| 2026-12-09 | J1, J1-C, J1L, J1-CL | design | One lag hole in the middle of each lug, so the two 1-1/2 in (38.1 mm) lags faced each other through a 1-1/2 in (38.1 mm) joist and would have met. | Each lug's hole is 1 in (25.4 mm) from the middle of its length and one lug is turned end for end, so the lags are 2 in (50.8 mm) apart along the joist. | Found while drawing the lags and shims into the head's cross-section. See [`head_options.md`](head_options.md). |
 | 2026-12-09 | toe-jack carriage (TJ4, TJ12) | design | No tool for a beam sunk below the 5-1/2 in (140 mm) the low-gap jacks need. | A welded carriage for a bought bottle jack with a toe 7/8 in (22.2 mm) above the ground, in two sizes, as a screening design with hand checks and coarse solid models. | First sizing by hand put the limits in the wood (bearing under a 3 in (76.2 mm) lip), the toe-to-apron joint (plain fillets carry a third of the apron) and the mast's weld. The first solid models then read above the hand checks at the arms' joint to the sleeve and at the pad under the jack, and took TJ12 below its target. See [`tools/toe_carriage.md`](tools/toe_carriage.md). |
-| 2026-12-09 | C1, C1A, S1, J1, J1-C, X1 | rating | Slope limits of the welded heads and of X1 rated from one run each, the beam's wood under the head a bed of springs. | Rated at the lowest of three runs: the bed as modelled and 2 and 4 times stiffer. The limits fall by 9 to 31 % (J1-C at its full rating most). | A solid beam is 2 to 3.5 times stiffer in turning than the spring bed (case f19), and a stiffer bed bends the screw sooner (first seen on C1A, then on every rated row). The earlier figures were on the unsafe side. The loose heads (X2, J1L, J1-CL at a joist's load) do not change with the bed. See [`head_options.md`](head_options.md). |
+| 2026-12-09 | C1, C1A, S1, J1, J1-C, X1 | rating | Slope limits of the welded heads and of X1 rated from one run each, the beam's wood under the head a bed of springs. | Rated at the lowest of three runs: the bed as modeled and 2 and 4 times stiffer. The limits fall by 9 to 31 % (J1-C at its full rating most). | A solid beam is 2 to 3.5 times stiffer in turning than the spring bed (case f19), and a stiffer bed bends the screw sooner (first seen on C1A, then on every rated row). The earlier figures were on the unsafe side. The loose heads (X2, J1L, J1-CL at a joist's load) do not change with the bed. See [`head_options.md`](head_options.md). |
 | 2026-12-09 | J1L, J1-CL | result confirmed | Slope rows from a trial nut narrower than the hex nut the builds use. | Run on the as-built hex nut: no yield to 1.5 deg at a joist's load, also at dry-steel seat friction 0.74, on the pad and with the bed 4 times stiffer; at the full rating above the welded build. J1L at the full rating is from the friction 0.74 run; its run at 0.3 stopped at the first tilt step. | The wider nut was expected to cost some slope; it did not. See [`head_options.md`](head_options.md). |
 | 2026-12-09 | X1 | design | A button on the wrench nut listed as a variant that helps at one load and hurts at the other, cause unknown. | Closed, not adopted. The cause is friction on the button: at seat friction 0.05 the screw never yields, at 0.16 (greased steel) it yields about where the dry button does. | Grease does not bring the friction low enough, and the button makes the holding load worse than the plain nut. See [`head_options.md`](head_options.md). |
-| 2026-12-08 | J1, J1-C | design | One head: the channel welded to the screw. The loose channel head was listed as a variant tried, not adopted. | Two builds each: welded (J1, J1-C) and loose on a standard hex nut welded round the screw's top (J1L, J1-CL), with pieces, build steps, use steps, a drawing and checks. | Each is better somewhere. Loose: no slope limit at a joist's working load, and the head can be lagged up before the jack goes under. Welded: the jack stands without a brace and the lugs stop the screw turning. The rating is the same and neither follows a slope at the full rating. See [`head_options.md`](head_options.md). |
+| 2026-12-08 | J1, J1-C | design | One head: the channel welded to the screw. The loose channel head was listed as a variant tried, not adopted. | Two builds each: welded (J1, J1-C) and loose on a standard hex nut welded around the screw's top (J1L, J1-CL), with pieces, build steps, use steps, a drawing and checks. | Each is better somewhere. Loose: no slope limit at a joist's working load, and the head can be lagged up before the jack goes under. Welded: the jack stands without a brace and the lugs stop the screw turning. The rating is the same and neither follows a slope at the full rating. See [`head_options.md`](head_options.md). |
 | 2026-12-08 | X1, J1, J1-C | design | No alternative to the loose plate on a nut (X1) or the welded channel head (J1, J1-C) had been tried. | A button on X1's nut and a loose channel head on the joist jacks were run and are listed as variants tried, not adopted. | The button raises X1's limit at the doubled load and lowers it at the holding load; the loose channel head removes the limit at a joist's working load and barely moves it at the rating. See [`head_options.md`](head_options.md). |
 | 2026-12-07 | X1, X2, J1, J1-C | rating | No slope limit: the slope case could not build these jacks. | Slope limits on the head-options page. The channel head yields its screw at a fraction of a degree, like the pier jacks' welded head; the loose head of X2 does not reach yield, and X1 is near yield at a doubled load. | The coverage table showed the gap. The case got the low-gap base and loose head, and the channel head's lugs, as branches of the existing model. See [`head_options.md`](head_options.md). |
 | 2026-12-07 | cribs, 8 and 12 layers | rating | Sideways pushes reported the largest side force reached and called it a lower bound on the tipping force; the pushes had not peaked. | Pushes are read at the knee of the curve, where the crib stops being stiff. The taller cribs start to rock below the hand tipping figure; the build table's side force is now the hand figure times that ratio. | Longer pushes showed the force still creeping up after several inches of travel, which a tipping crib cannot do: it comes from elastic wood and the springs that hold loose pieces in the model. The knee is close to block tipping once the seat's travel is taken off, and still below it. See [`tools/cribs.md`](tools/cribs.md). |
@@ -486,7 +488,7 @@ Each row is a point where an analysis result changed a design, a rating or a mod
 | 2026-12-04 | lapped shore | result corrected | Screening estimate: a lapped shore is stronger than a single post. | A lapped shore carries 41 to 71 % of a single post of the same length. | The estimate counted crookedness twice. Redone with the NDS column form and no added bow, and checked by hand statics. See [`tools/shores.md`](tools/shores.md). |
 | 2026-12-04 | welded and rocker heads | rating | Slope limits with the beam turning about its underside. | Slope limits with the beam turning about its mid-depth, bracketed by the underside and the top; rocker bar left dry. | Where the beam turns sets the side push on the head, which sets most of the screw's bending. Mid-depth is the neutral choice; both extremes are printed. See [`head_options.md`](head_options.md). |
 | 2026-12-02 | C1, C1A, S1 | design | One head: a plate welded to the screw. | A second head option, a top plate on a 1 in (25.4 mm) bar in a half pipe (C1R, C1AR, S1R). | The slope runs put first yield of a welded head's screw at a fraction of a degree under a pier load. See [`head_options.md`](head_options.md). |
-| 2026-11-29 | X1 | design | Loose head plate 3/8 in (9.5 mm) thick. | Head plate 1/2 in (12.7 mm) with a centring collar. | The head-plate bending check, added that day, put the 3/8 in (9.5 mm) plate below the demand. See [`low_clearance.md`](low_clearance.md). |
+| 2026-11-29 | X1 | design | Loose head plate 3/8 in (9.5 mm) thick. | Head plate 1/2 in (12.7 mm) with a centering collar. | The head-plate bending check, added that day, put the 3/8 in (9.5 mm) plate below the demand. See [`low_clearance.md`](low_clearance.md). |
 | 2026-11-29 | solid case f11 | model error | Wood columns under the beam about 15 % weak. | Columns scaled for the gaps between them. | The crushing area was not corrected for the gaps. See [`solid_cases.md`](solid_cases.md). |
 
 ## Not done for anything on these pages
@@ -499,7 +501,7 @@ Each row is a point where an analysis result changed a design, a rating or a mod
 | **Long holds** | Creep of wood is in the tall-post check only. A short jack left in place for months is not assessed; the IRC minimum for a permanent steel column is 3 in (76.2 mm) pipe. |
 | **The house itself** | The beam's own bending and shear at the lift point, the old piers, and the framing above are outside the scope. |
 | **Ground** | Soil bearing is the presumptive 1,500 psf (71.8 kPa) of the IRC table for clay; no soil was measured. |
-| **Direction** | Lean, slope and racking are analysed in each jack's weak direction only; twist and combined directions are not. |
+| **Direction** | Lean, slope and racking are analyzed in each jack's weak direction only; twist and combined directions are not. |
 | **Dynamics** | No impact, dropped load, wind on a lifted frame or seismic case. |
 
 Sources and their status (read, recalled, assumed) are in [`bibliography.md`](bibliography.md). A value written from memory is marked `*` on the page that uses it.

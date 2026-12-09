@@ -136,7 +136,7 @@ def render(src: pathlib.Path):
             f"<title>{html.escape(title)} - open-screw-jack</title><style>{CSS}</style></head><body>"
             f'<header><div class="in"><a class="home" href="{rel(here, pathlib.Path("index.html"))}">open-screw-jack</a>{nav}<a href="{REPO}">Repository</a></div></header>'
             f"<main>{body}</main>"
-            f'<footer>Copyright Tico Hannan. {lic}; licences: <a href="{rel(here, site_path(ROOT / "LICENSING.md"))}">LICENSING</a>. '
+            f'<footer>Copyright Tico Hannan. {lic}; licenses: <a href="{rel(here, site_path(ROOT / "LICENSING.md"))}">LICENSING</a>. '
             f'Source of this page: <a href="{REPO}/blob/main/{src.relative_to(ROOT).as_posix()}">{src.relative_to(ROOT).as_posix()}</a>. '
             f"Calculations only; nothing here has been load-tested.</footer></body></html>")
     d = OUT / here; d.parent.mkdir(parents=True, exist_ok=True); d.write_text(page)

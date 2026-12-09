@@ -3,9 +3,9 @@
 Units are inch, pound-force and psi. 1 kip (4.45 kN) = 1,000 lb (4.45 kN).
 Source tags such as [SP-DV] refer to `docs/bibliography.md`.
 
-## 1. What is being analysed
+## 1. What is being analyzed
 
-A shop-built screw jack under a wood beam of a single-storey, stick-framed, pier-and-beam house, with whatever
+A shop-built screw jack under a wood beam of a single-story, stick-framed, pier-and-beam house, with whatever
 wood blocks are under it and over it. Each variant in `osj/designs.py` is a data record; every analysis layer
 reads the same record, so the CAD, the hand checks and the simulations cannot drift apart.
 
@@ -35,7 +35,7 @@ Welding by stick (E6011 / E7018) or self-shielded flux core (E71T-11).
 | Cap plate bending | yield line for a stiff punch (the nut) on a plate simply supported at the pipe wall; checked against solid FE (findings, section 3) | 1.67 |
 | Cap plate punching shear | 0.6 Fy on the cylinder under the nut | 1.50 |
 | Pipe body | AISC 360 E3, K = 2.1 on the full jack height (free to sway) and K = 1.0 (top held) | 1.67 |
-| Welds | fillet all round, 0.60 FEXX on the throat, no credit for end bearing | 2.00 |
+| Welds | fillet all around, 0.60 FEXX on the throat, no credit for end bearing | 2.00 |
 | Telescoping pin | bolt shear 0.45 Fu per plane, hole bearing 2.4 d t Fu, rim bearing 1.8 Fy | 2.00 |
 | Timber post | NDS column stability factor Cp, Ke = 1.0, CD = 1.0 | in NDS values |
 | Wood bearing, side grain | NDS Fc-perp x Cb on the *effective* plate footprint | in NDS values |
@@ -54,7 +54,7 @@ allowable ([D245], recalled). The onset value is used only inside the stability 
 
 The stack is a chain of two kinds of element:
 
-- beam-columns for the pipe, the screw and a timber post, with yielding fibre sections (Fy from the material
+- beam-columns for the pipe, the screw and a timber post, with yielding fiber sections (Fy from the material
   table, 0.5 % strain hardening) and corotational geometry, so plastic hinges and P-delta are captured;
 - bearing interfaces wherever two bodies simply rest on each other: 48 compression-only springs across the
   contact width that lift off on one side and crush on the other. Wood-to-anything interfaces use the
@@ -71,7 +71,7 @@ the stack returns. From that single curve:
   (`designs.sway_tip_angle`). The closed form ignores strain hardening of the screw, so it is the lower of the
   two wherever the screw hinges; the model can exceed it only by straining the screw toward its ultimate
   strength. Where the solver stops before the stack tips, the closed form alone is used.
-- **peak sideways resistance** H/P: what the jack can resist from wind, people or a neighbouring jack being run up.
+- **peak sideways resistance** H/P: what the jack can resist from wind, people or a neighboring jack being run up.
 - **lean at first screw yield**: where the screw starts to take a permanent bend.
 - **sideways force on the house** at a given lean, for the braced case.
 
@@ -86,7 +86,7 @@ mean-strength calculation, not to tests.
 What the stack model leaves out: friction is assumed sufficient at every interface (the required coefficient
 is H/P, tabulated in `results/tables/sideways_force_vs_lean.csv`; compare with roughly 0.2 to 0.5 for steel on
 wood, an assumed range); thread slop in the nut; the bolt head touching the pipe wall as a secondary stop;
-creep of wood under sustained load; out-of-plane behaviour (the model is 2D and uses the weak direction).
+creep of wood under sustained load; out-of-plane behavior (the model is 2D and uses the weak direction).
 
 ### Layer 3 solid models
 
@@ -94,17 +94,17 @@ Second-order tetrahedra (C3D10), parts that touch are meshed as one conforming b
 
 - V1 cantilever pipe: tip deflection and Euler buckling against closed form.
 - F2 cap plate under the nut: elastic stress per kip and an elastic-plastic run to collapse, for four cap plates.
-- F3 screw with the load off its axis: extreme-fibre stress against P/A + M/S.
+- F3 screw with the load off its axis: extreme-fiber stress against P/A + M/S.
 - F4 steel base plate on an orthotropic Southern Pine block: bearing stress under 1/4 and 1/2 in (12.7 mm) plates.
 - F5 whole-jack elastic buckling against an independent beam eigen-solver.
 
 Known limits of these first cases: bonded interfaces cannot lift off (so F4 slightly flatters thin plates at their edges; the later cases in the table below have contact where it matters); threads
-are not modelled; welds are not modelled as separate bodies; CalculiX linear buckling is known to misbehave on
+are not modeled; welds are not modeled as separate bodies; CalculiX linear buckling is known to misbehave on
 some models [see bibliography, Software], so every buckling factor is paired with a beam-theory value.
 
 ## 3. Load cases
 
-### Illustrative pier loads for a single-storey stick-framed house
+### Illustrative pier loads for a single-story stick-framed house
 
 Dead load: floor 10 psf (0.479 kPa), roof plus ceiling 15 psf (0.718 kPa), walls 10 psf (0.479 kPa) of wall area. Live load: 40 psf (1.92 kPa) floor,
 20 psf (0.958 kPa) roof ([IRC-LOADS], recalled). These are generic; measure the actual spans.
@@ -117,7 +117,7 @@ Dead load: floor 10 psf (0.479 kPa), roof plus ceiling 15 psf (0.718 kPa), walls
 | perimeter pier, 6 ft (1.83 m) spacing, 28 ft (8.53 m) wide house | 3 ft (0.914 m) of floor, 9 ft (2.74 m) wall, 16 ft (4.88 m) of roof | about 4.8 kip (21.4 kN) |
 | perimeter pier, 8 ft (2.44 m) spacing | same per foot | about 6.4 kip (28.5 kN) |
 
-Lifting effect: a jack that raises its point above the neighbours picks up their share. Allow 1.5 to 2 times
+Lifting effect: a jack that raises its point above the neighbors picks up their share. Allow 1.5 to 2 times
 the resting load while lifting, so 3 to 13 kip (57.8 kN) can appear at one jack.
 
 ### Cases run
@@ -160,10 +160,10 @@ or opened in PrePoMax or CalculiX CGX.
 The scripts are in Jupytext "percent" format: `jupytext --to ipynb analysis/*.py` turns each into a notebook
 (copies are in `notebooks/`).
 
-## Methods added for the McIlhenny house, cost and optimised builds
+## Methods added for the McIlhenny house, cost and optimized builds
 
 - **Load take-down** (`osj/house.py`, `analysis/09_mcilhenny.py`): line loads on the eave beams and the spine from unit loads, pier reaction = line load x spacing.
-  Jack demands: 2 x the lifting reaction when braced (both neighbours unloaded), 1 x free-standing at 2 degrees, 1.5 x for turning the screw (the leading jack).
+  Jack demands: 2 x the lifting reaction when braced (both neighbors unloaded), 1 x free-standing at 2 degrees, 1.5 x for turning the screw (the leading jack).
 - **Lag screws** (`osj/checks.py`): NDS reference withdrawal W = 1800 G^1.5 D^0.75 per inch of thread, and the NDS yield-limit equations for a lag through a steel side plate, wood loaded across the grain.
   In the tip-over estimate a lag in tension is counted at twice its reference withdrawal value (mean ultimate is about 4.5 times), and the tip-over load is still divided by 2.5.
 - **Guide clearance**: a screw in a guide can tilt by clearance / guide length before the guide acts. That angle is subtracted from the lean the jack tolerates (`guide_slop`).
@@ -178,9 +178,9 @@ The scripts are in Jupytext "percent" format: `jupytext --to ipynb analysis/*.py
 ## Methods added for the low-clearance and joist jacks
 
 - **Recessed nut** (`recess=True` in `osj/designs.py`): the jacking nut is welded through the base plate and hangs below it; the screw turns and carries a welded wrench nut; the head plate is loose.
-  The screw is built in at the nut and the loose head is a hinge in the rocking model. Extra limit states: one fillet weld round the nut (a second is made but not counted), the wrench nut bearing on the head plate, plate shear round the nut,
-  and first yield of the base plate round the nut.
-- **Base plate round the nut**: the plate is a strip cantilevering from the nut under uniform pad pressure, stress 3 m^2 / (A t^2) per pound, times 2.0.
+  The screw is built in at the nut and the loose head is a hinge in the rocking model. Extra limit states: one fillet weld around the nut (a second is made but not counted), the wrench nut bearing on the head plate, plate shear around the nut,
+  and first yield of the base plate around the nut.
+- **Base plate around the nut**: the plate is a strip cantilevering from the nut under uniform pad pressure, stress 3 m^2 / (A t^2) per pound, times 2.0.
   The factor comes from two CalculiX models (`analysis/03_solid_fea.py f6`: 1.88 and 1.92). The allowable is first yield, with no further factor, because plastic collapse of the plate is about 2.5 times higher.
 - **Pad hole**: the hole through the pad for the nut is taken off the base plate's bearing area.
 - **Joist jacks** are rated under one 2x on edge (`design_site`), not under a 4x beam, in every table.
@@ -192,7 +192,7 @@ The scripts are in Jupytext "percent" format: `jupytext --to ipynb analysis/*.py
 ## 5. Solid cases added after the first release
 
 Current numbers for every case below are in [`docs/solid_cases.md`](solid_cases.md), written from the tables by
-`analysis/20_solid_cases.py`. This section says what each case models and what was learnt about modelling it.
+`analysis/20_solid_cases.py`. This section says what each case models and what was learned about modeling it.
 Options (environment variables) are listed in each case's header in `analysis/03_solid_fea.py`.
 
 **How stress is read.** Plates meet nuts, pipes and welds at sharp corners, where the computed stress grows without
@@ -209,23 +209,23 @@ three times the elastic line, read between load steps. A collapse load is margin
 | f2d | C1 cap plate with the load on a 0.5 mm seat the nut's size and no nut: a lower bound on the plate's first yield, because the whole load arrives on a thin ring |
 | f10 | C1 cap plate with the nut as a separate body in contact (friction 0.2), elastic: the estimate of first yield under a real loose nut |
 | f2e | plastic collapse of the cap plate on its pipe stub, load on the seat; the seat yields like the plate (`OSJ_F2E_SEAT=plastic`), because an elastic seat bonded to a yielding plate holds its top face in and overstates collapse |
-| f6c, f6e | X1 and X2 base plate round the recessed nut: elastic stress on the top face with the keep-out (f6c), plastic collapse (f6e) |
-| f12 | head plate in bending (J1's channel head has its two lugs bonded on the plate and the 2x bearing between them): a stub of whatever the plate sits on, fixed below; the beam's pressure on a 0.5 mm pad the size of the bearing patch; elastic. Welded heads: screw end with the fillet weld. Loose heads (X1, X2): the top of the wrench nut, and one edge of it with the pressure rising linearly so that its resultant is over that edge (a beam out of square). Lag holes are not modelled |
+| f6c, f6e | X1 and X2 base plate around the recessed nut: elastic stress on the top face with the keep-out (f6c), plastic collapse (f6e) |
+| f12 | head plate in bending (J1's channel head has its two lugs bonded on the plate and the 2x bearing between them): a stub of whatever the plate sits on, fixed below; the beam's pressure on a 0.5 mm pad the size of the bearing patch; elastic. Welded heads: screw end with the fillet weld. Loose heads (X1, X2): the top of the wrench nut, and one edge of it with the pressure rising linearly so that its resultant is over that edge (a beam out of square). Lag holes are not modeled |
 | f5, f5t | elastic buckling of the whole jack with every joint bonded, against a stepped-beam eigenvalue |
 | f11 | rocking of the screw between the nut seat and the beam under a sideways push: stub and cap plate fixed below; nut, screw at root diameter and head plate as one elastic-plastic body; a rigid level platen for the beam; steel contact at the nut seat and a wood layer at the head (friction 0.3). The wood is 1 in (25.4 mm) tall separate square columns at 0.5 in (12.7 mm) pitch whose stiffness and crushing stress, per unit of plan area, are the bearing stiffness and crushing pressure of the formula. Step 1 loads the platen, step 2 moves it sideways with large displacements on; the stack tips where the side force falls to zero. `OSJ_F11_MAP=1` instead maps where the steel yields under vertical load alone |
-| f13 | the pin joint of the telescoping jack TS: a quarter model of both pipe stubs and the 5/8 in (15.9 mm) pin, all elastic-plastic, the pin in contact with its holes (no clearance, friction 0.2), the pipes' annular gap modelled; read as stiffness and the 3-times load |
-| f14 | two loose plates of the shoring tools, elastic, read as f12. Rocker top plate: 4 x 6 x 1/2, 4 x 6 x 5/8 and 4 x 8 x 3/4 in (102 x 152 x 12.7, 102 x 152 x 15.9, 102 x 203 x 19.1 mm) on a 1 in (25.4 mm) round bar welded under its centre line, the bar and its welds taken as a bonded strip 1 in wide, a 3-1/2 in (89 mm) beam pressing evenly on top. Toe plate: 3/4 x 4 and 1 x 3 in (19.1 x 102, 25.4 x 76 mm) flat bar standing 3 in (76 mm) out of a heel that holds it on both faces, load centred 1-1/2 in (38 mm) from the heel. Each is compared with its strip formula |
-| f15 | wood crushing across the grain (cribs and pads: [`docs/site_kit.md`](site_kit.md)), quarter models, joints bonded, lower timber on a full support: one crossing of two 4x4s (dry and wet); a 4x4 post end on the edge of a 4x6 header, bare and through a 3-1/2 x 7-1/2 x 3/8 in (89 x 191 x 9.5 mm) plate; C1's base on a solid layer of 4x4s, bare and on a 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate. Wood across the grain is isotropic at `data.E_perp`, flat from the mean crushing stress (`data.FC_PERP_MEAN_FACTOR` times Fc_perp) to 1.2 times it at 50 % strain; this leaves out the grain's stiffness along the piece, and where the load is on part of a face (the jack on a crib) an isotropic plastic material carries about three times its crushing stress, which wood is not known to do; those rows do not raise the hand allowable. The layer under the jack is a closed layer of loose pieces with a joint under the jack's centre. Read: the load where the squeeze is 1.25 times the elastic line (the bend of the curve), the 3-times load (margin only), and the load where the steel plate first yields |
-| f16 | the rocker's pin in its seat: a 1 in (25.4 mm) round bar in a lengthwise half of 1 in Sch 40 pipe (inside diameter 1.049 in (26.6 mm), and 1.082 in (27.5 mm) for a wall 12.5 % thin), a slice across the pin held in plane strain, steel elastic, frictionless contact, the pipe bonded to a 3/8 in (9.5 mm) plate along a strip 0.23 in (6 mm) wide. Read: the load on a 3-1/2 in (89 mm) pin at which the largest von Mises stress within 0.2 in (5 mm) of the contact, leaving out 3 mm round the edge of the pipe-to-plate joint (a notch that the welds fill), reaches 36 ksi (248 MPa). Compared with Hertz line contact, yield taken at a peak pressure of 1.67 Fy |
-| f11 with `OSJ_F11_SLOPE` | the f11 model with the stack held upright and the beam tilted along its length instead of pushed sideways, steel elastic. Read: the stress in the screw between the nut and the head against the beam's slope, and the slope at which it reaches 36 ksi (248 MPa): what a welded head can follow. The screw is one piece with its nut and head, so it meets them at sharp corners whose peak stress grows with the mesh; the stress used is the nominal one of beam theory, fitted across seven slices of the free screw and carried to the nut's top face and the head. With a rocker build (C1R, C1AR, S1R) the half pipe, the bar and the loose top plate are modelled, the bar in contact with the pipe with the pin's friction (`OSJ_F11_PIN_MU`) |
+| f13 | the pin joint of the telescoping jack TS: a quarter model of both pipe stubs and the 5/8 in (15.9 mm) pin, all elastic-plastic, the pin in contact with its holes (no clearance, friction 0.2), the pipes' annular gap modeled; read as stiffness and the 3-times load |
+| f14 | two loose plates of the shoring tools, elastic, read as f12. Rocker top plate: 4 x 6 x 1/2, 4 x 6 x 5/8 and 4 x 8 x 3/4 in (102 x 152 x 12.7, 102 x 152 x 15.9, 102 x 203 x 19.1 mm) on a 1 in (25.4 mm) round bar welded under its center line, the bar and its welds taken as a bonded strip 1 in wide, a 3-1/2 in (89 mm) beam pressing evenly on top. Toe plate: 3/4 x 4 and 1 x 3 in (19.1 x 102, 25.4 x 76 mm) flat bar standing 3 in (76 mm) out of a heel that holds it on both faces, load centered 1-1/2 in (38 mm) from the heel. Each is compared with its strip formula |
+| f15 | wood crushing across the grain (cribs and pads: [`docs/site_kit.md`](site_kit.md)), quarter models, joints bonded, lower timber on a full support: one crossing of two 4x4s (dry and wet); a 4x4 post end on the edge of a 4x6 header, bare and through a 3-1/2 x 7-1/2 x 3/8 in (89 x 191 x 9.5 mm) plate; C1's base on a solid layer of 4x4s, bare and on a 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate. Wood across the grain is isotropic at `data.E_perp`, flat from the mean crushing stress (`data.FC_PERP_MEAN_FACTOR` times Fc_perp) to 1.2 times it at 50 % strain; this leaves out the grain's stiffness along the piece, and where the load is on part of a face (the jack on a crib) an isotropic plastic material carries about three times its crushing stress, which wood is not known to do; those rows do not raise the hand allowable. The layer under the jack is a closed layer of loose pieces with a joint under the jack's center. Read: the load where the squeeze is 1.25 times the elastic line (the bend of the curve), the 3-times load (margin only), and the load where the steel plate first yields |
+| f16 | the rocker's pin in its seat: a 1 in (25.4 mm) round bar in a lengthwise half of 1 in Sch 40 pipe (inside diameter 1.049 in (26.6 mm), and 1.082 in (27.5 mm) for a wall 12.5 % thin), a slice across the pin held in plane strain, steel elastic, frictionless contact, the pipe bonded to a 3/8 in (9.5 mm) plate along a strip 0.23 in (6 mm) wide. Read: the load on a 3-1/2 in (89 mm) pin at which the largest von Mises stress within 0.2 in (5 mm) of the contact, leaving out 3 mm around the edge of the pipe-to-plate joint (a notch that the welds fill), reaches 36 ksi (248 MPa). Compared with Hertz line contact, yield taken at a peak pressure of 1.67 Fy |
+| f11 with `OSJ_F11_SLOPE` | the f11 model with the stack held upright and the beam tilted along its length instead of pushed sideways, steel elastic. Read: the stress in the screw between the nut and the head against the beam's slope, and the slope at which it reaches 36 ksi (248 MPa): what a welded head can follow. The screw is one piece with its nut and head, so it meets them at sharp corners whose peak stress grows with the mesh; the stress used is the nominal one of beam theory, fitted across seven slices of the free screw and carried to the nut's top face and the head. With a rocker build (C1R, C1AR, S1R) the half pipe, the bar and the loose top plate are modeled, the bar in contact with the pipe with the pin's friction (`OSJ_F11_PIN_MU`) |
 | f8, f9 | benchmarks for the plastic set-up: the plastic hinge of a pipe cantilever against beam theory, and a clamped disc under pressure against plate theory |
 
-**What the cases showed about modelling.**
+**What the cases showed about modeling.**
 - A nut meshed as one solid with its plate stiffens the plate and understates its stress; a load on a thin seat overstates it. The contact model sits between them.
 - A reference model must have the part's geometry, material and probe point before two analyses are compared: a round nut for a hex one, an elastic seat on a yielding plate, or a different probe each moved a collapse load by 10 % or more.
 - The underside of a thick plate next to its support still moves with the mesh after the keep-out; the smooth face opposite does not. Where the two differ, the larger is used and the mesh series is shown.
-- CalculiX 2.21 and 2.22 did not converge with a tabular pressure-overclosure law in surface-to-surface contact; crushing wood is modelled with yielding columns instead.
-- The loose head plates were first modelled on the bare screw end, which is not the design; those rows are kept in the table and labelled.
+- CalculiX 2.21 and 2.22 did not converge with a tabular pressure-overclosure law in surface-to-surface contact; crushing wood is modeled with yielding columns instead.
+- The loose head plates were first modeled on the bare screw end, which is not the design; those rows are kept in the table and labeled.
 
 ## 6. What is reported as a rating
 
@@ -255,7 +255,7 @@ the published tables are made on Linux with 2.21) and compared table by table wi
 
 ## Changelog
 
-- 2026-12-09: slope limits are rated at the lowest of the wood bed as modelled and 2 and 4 times stiffer (`designs.SLOPE_BEDS`; runs labelled `bed2`, `bed4` in `fea_slope.csv`), for the welded pier heads (`head_slope_limits.csv`: `slope_at_first_yield_deg` is now the rated value, `spring_bed_deg` the earlier one) and for the low-gap and joist builds (lowest of every base and bed run). The loose joist builds' rows are the as-built hex-nut runs. X1's button is closed with its seat-friction runs (0.05, 0.16).
+- 2026-12-09: slope limits are rated at the lowest of the wood bed as modeled and 2 and 4 times stiffer (`designs.SLOPE_BEDS`; runs labeled `bed2`, `bed4` in `fea_slope.csv`), for the welded pier heads (`head_slope_limits.csv`: `slope_at_first_yield_deg` is now the rated value, `spring_bed_deg` the earlier one) and for the low-gap and joist builds (lowest of every base and bed run). The loose joist builds' rows are the as-built hex-nut runs. X1's button is closed with its seat-friction runs (0.05, 0.16).
 - 2026-12-08: loose-head joist builds J1L and J1-CL (`designs.loose_jack`, `LOOSE_VARIANTS`; field `Jack.head_nut`, property `loose_head`): the hand checks treat the head as a hinge on the head nut, the collar's tack check now applies to any loose head, `designs.head_collar` may pick 1-1/4 in pipe, and `designs.loose_head_turning` compares the thread's torque on the screw with the friction on the head nut's top. Their section of `head_options.md` is written by `analysis/21_head_options.py` (`head_loose_compare.csv`, `head_loose_pieces.csv`, `head_loose_checks.csv`, `LOOSE_head.png`); case f11 run with the key J1L or J1-CL uses the build's own head nut; until those rows exist the page shows the earlier `loose` trial runs (a narrower nut) and marks them (`head_loose_slope.csv`). `cutlist` and `welds` list the head nut and collar of a loose head, so `cost.batch_cost` prices the whole build. The 3/4"-10 hex nut is priced singly at [USCC].
 - 2026-12-08: case f19 (the wood over a tall build's head: a solid orthotropic beam against a turning square face, compared with the spring bed of `tall.head_ecc`); `tall.bed_ratio` reads its table and scales the bed, so `tall_slope.csv` and section 3a of `tall_lifts.md` change. Case f11: `OSJ_F11_BASE=pad` also for the pier jacks (whole body on its base plate on the pad), `OSJ_F11_SEAT_MU` (friction where a loose head sits), `OSJ_F11_BED` (wood bed that many times stiffer); the slope curve gains the side force per increment.
 - 2026-12-08: X1 and X2 slope limits are the lower of the base held and the base on its pad (`head_slope_low_gap_joist.csv`); variants tried are in `head_slope_variants.csv` and a table on `head_options.md`. J1-C channel head in bending on three meshes (case f12).
@@ -274,11 +274,11 @@ the published tables are made on Linux with 2.21) and compared table by table wi
 - 2026-12-02: rocker-head builds C1R, C1AR and S1R (`designs.ROCKER_VARIANTS`, `docs/head_options.md`): the welded build with a half pipe on its head plate and a loose top plate on a 1 in bar. Checks: top plate strip, bar-in-pipe Hertz contact with the thin wall, friction moment into the screw from the solid model, free-standing with the rocking line as a hinge along the beam and as a 3 in steel bearing across it.
 - 2026-12-02: f16 leaves the edge of the pipe-to-plate joint out of its reading and lists that stress beside it; the joint is a sharp notch in the model whose stress grew with the mesh. f15 ends the jack-on-a-crib case with the plate at 3 times the hand allowable. f14 adds the 1 x 4 in toe plate.
 - 2026-12-01: checks for the shoring and repair tools start in their own tree (`osj/tools/`, `analysis/tools/`, `docs/tools/`, `results/tools/`): nails by the yield-limit equations, fastener groups by the elastic method, a ledger on studs, wedges, post feet and a beam sliding on its pier.
-- 2026-12-01: solid case f16 (the rocker's pin in a half pipe) and the slope option of f11 (a welded head under a beam sloped along its length) added. f15: the layer of 4x4s under a jack is now separate pieces with a joint under the centre (it was one slab), and the steel plate's readings are matched to the load by the step time stored with each result (they were matched by position, which was wrong whenever the solver skipped a requested output time). `fea.Solid.read_frd` returns the step time of each block.
+- 2026-12-01: solid case f16 (the rocker's pin in a half pipe) and the slope option of f11 (a welded head under a beam sloped along its length) added. f15: the layer of 4x4s under a jack is now separate pieces with a joint under the center (it was one slab), and the steel plate's readings are matched to the load by the step time stored with each result (they were matched by position, which was wrong whenever the solver skipped a requested output time). `fea.Solid.read_frd` returns the step time of each block.
 - 2026-12-01: solid cases f14 (rocker top plate and toe plate of the shoring tools) and f15 (wood crushing under a crib crossing, a post end and a jack on a crib) added. `tools/repro_compare.py` reports a table in which no row finds its partner, and no longer compares node counts and other columns that describe the run.
 - 2026-11-30: tall-pipe sweep (`tall_pipe_extension.csv`) takes the lower of the stack model and the closed form, as the short-jack sweeps do, and no longer counts a solver stop as tipping. Its free-standing figures fall by 20 to 60 %: for example the 36 in (914 mm) one-piece pipe at 1 degree of lean from 7,490 to 5,290 lb (23.5 kN). Case f13 (TS pin joint) added.
-- 2026-11-30: X1 and X2 head plates made solid, centred by a tack-welded pipe-slice collar, screw end flush with the wrench nut; channel head of J1 added to case f12; section 7 added.
-- 2026-11-29: head-plate bending check added to the design checks; X1's loose head plate changed from 3/8 to 1/2 in (12.7 mm) with a centring collar; pads, packers and cribs defined in `osj/kit.py`; pad hole and ground hole sizes unified; this page reorganised (results moved to `docs/solid_cases.md`).
+- 2026-11-30: X1 and X2 head plates made solid, centered by a tack-welded pipe-slice collar, screw end flush with the wrench nut; channel head of J1 added to case f12; section 7 added.
+- 2026-11-29: head-plate bending check added to the design checks; X1's loose head plate changed from 3/8 to 1/2 in (12.7 mm) with a centering collar; pads, packers and cribs defined in `osj/kit.py`; pad hole and ground hole sizes unified; this page reorganised (results moved to `docs/solid_cases.md`).
 - 2026-11-29: cases f12 (head plates) and the f11 yield map; f11 wood columns scaled for their gaps (earlier runs had them about 15 % weak).
 - 2026-11-28: cases f6e, f5t, f10, f11; collapse of the X base plates worked out as margin, ratings left on first yield.
 - 2026-11-28: case f9 (clamped disc); f2e seat made to yield with the plate.

@@ -308,7 +308,7 @@ function render() {
     const l3 = baseLayout("lean, degrees", "sideways resistance, % of load", 280); l3.showlegend = false; l3.margin.t = 12; l3.yaxis.rangemode = "normal";
     l3.shapes = [{ type: "line", x0: lean, x1: lean, y0: 0, y1: 1, yref: "paper", line: { color: ink, width: 2 } }];
     Plotly.react("cCurve", t3, l3, CFG);
-    $("curveNote").textContent = `Stack model at ${Math.round(nc.P).toLocaleString("en-US")} lb, the nearest analysed load. Above zero the jack pushes back toward plumb; ` +
+    $("curveNote").textContent = `Stack model at ${Math.round(nc.P).toLocaleString("en-US")} lb, the nearest analyzed load. Above zero the jack pushes back toward plumb; ` +
       `where the curve crosses zero it falls over unless the house is braced. Mean wood strength, no safety factor.`;
   } else { $("curveSec").hidden = true; }
 }

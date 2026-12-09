@@ -148,11 +148,11 @@ L += ["", f"Flat bar from Steel Supply, L.P., Houston, cut to length at the coun
       "3. First layer: two pieces across the base boards' grain, their outer faces on the 4 in (102 mm) marks of the layer to come.",
       "4. Every layer above at right angles to the one below, each piece on the marks, so every piece runs 4 in (102 mm) past the pieces it crosses [CRIB].",
       "5. Sight down each corner as it goes up: the four stacks of crossings must stand plumb, one directly over the other.",
-      f"6. Under a jack: finish with a solid layer (pieces side by side) wherever the two top pieces are more than {inmm(cb.SEAT['size'][0] - 1.0)} apart, which is always the case on the long crib, and put the seat plate on it, centred. "
+      f"6. Under a jack: finish with a solid layer (pieces side by side) wherever the two top pieces are more than {inmm(cb.SEAT['size'][0] - 1.0)} apart, which is always the case on the long crib, and put the seat plate on it, centered. "
       "On the short crib the seat spans the two top pieces and bears 1-1/2 in (38 mm) on each.", "",
       "## Use", "",
       "1. A crib stands beside the jack and follows the beam up, so the beam can be let down onto it at any time. Add a layer for every 3-1/2 in (89 mm) of lift.",
-      f"2. Height: no more than 3 times the usable width (the site kit's table). Check it with a level; rebuild a crib that is more than {cb.TILT_DEG:g} deg out (about 3/8 in in 12 in, 10 mm in 305 mm).",
+      f"2. Height: no more than 3 times the usable width (the site kit's table). Check it with a level; rebuild a crib that is more than {cb.TILT_DEG:g} deg out (about 3/8 in over 12 in, 10 mm over 305 mm).",
       "3. Load it through wood or the seat plate on the crossings, never between them.",
       "4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is where a crib under load starts to rock or slide: the hand figure times the solid model's ratio (checks below).",
       "5. Pre-load a new crib (let the beam down on it and lift off again) before trusting its height: gaps between rough pieces close.",
@@ -160,7 +160,8 @@ L += ["", f"Flat bar from Steel Supply, L.P., Houston, cut to length at the coun
       "## Checks behind it", ""]
 if len(checks):
     L += ["| check | case | hand | solid model | solid / hand | note |", "|---|---|---|---|---|---|"]
-    L += [f"| {r.check} | {r.case} | {r.hand:.3f} | {r.solid:.3f} | {r.solid_over_hand:.2f} | {r.note} |" for r in checks.itertuples()]
+    _g = lambda v, nd: f"{v:.{nd}f}" if pd.notna(v) else "not reached"
+    L += [f"| {r.check} | {r.case} | {_g(r.hand, 3)} | {_g(r.solid, 3)} | {_g(r.solid_over_hand, 2)} | {r.note} |" for r in checks.itertuples()]
     L += ["", "Solid model: every piece its own body resting on the next through contact, so a crossing can lift (case f17, [`docs/solid_cases.md`](../solid_cases.md)). "
           "On the crossing loads the hand check is on the safe side. On the side force it is not, for the taller cribs: pushed sideways at the seat, the solid crib stops being stiff "
           f"(the knee: slope under {cb.KNEE_STIFFNESS:.0%} of the starting slope) below the hand figure, because the crossings on the far side unload one after another before the whole crib tips, "

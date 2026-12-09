@@ -22,7 +22,7 @@ INK, MUTED, WELD = "#111111", "#666666", "#b00020"
 TB_H = 0.62                     # title block height, in
 mm = lambda x: f"{x * 25.4:.1f}"
 DRILL_NOTE = {True: "drill", False: "hole saw"}
-DRILL_HELP = "Drill: centre-punch, 1/8 in pilot, then step up to size. Hole saw: or an annular cutter; never a torch for a hole a screw or nut passes through."
+DRILL_HELP = "Drill: center-punch, 1/8 in pilot, then step up to size. Hole saw: or an annular cutter; never a torch for a hole a screw or nut passes through."
 
 
 def f32(x):
@@ -162,7 +162,7 @@ def page_arrangement(sh, j):
                     or (key == "jacking_nuts" and nm.startswith("jacking_nut")) or (key == "jacking_nut" and nm == "jacking_nut"):
                 item.setdefault(nm, i)
     dw = 3.7; x0 = sh.left; yb = sh.bot
-    ytop = sh.para(sh.left, sh.top, "General arrangement: section through the centre line. Circles: item numbers of the parts list. Triangles: welds of the weld schedule.") - 0.1
+    ytop = sh.para(sh.left, sh.top, "General arrangement: section through the center line. Circles: item numbers of the parts list. Triangles: welds of the weld schedule.") - 0.1
     hh = (ytop - yb - (0.25 if tall else 0)) / len(spans)
     for k, (zlo, zhi) in enumerate(spans):
         ax = sh.axes(x0, ytop - (k + 1) * hh - (0.25 * k if tall else 0), dw, hh)
@@ -312,7 +312,7 @@ def page_template(sh, j, p, xr=None, part=""):
     w, l = p["w"], p["l"]; x0, x1 = xr or (-w / 2, w / 2)
     sc, note = _scribe(j, p)
     sh.text(sh.left, sh.top, f"Drill template, full size: {p['name']}{part}", fontsize=9.5, weight="bold")
-    sh.para(sh.left, sh.top - 0.2, "Print at 100 % (no \"fit to page\"). Check both scale bars with a rule before use. Cut on the outline, tape to the plate with the edges lined up, centre-punch every cross, then remove the paper and drill." + (" The " + note + "." if note else ""), fs=6.9)
+    sh.para(sh.left, sh.top - 0.2, "Print at 100 % (no \"fit to page\"). Check both scale bars with a ruler before use. Cut on the outline, tape to the plate with the edges lined up, center-punch every cross, then remove the paper and drill." + (" The " + note + "." if note else ""), fs=6.9)
     aw = x1 - x0 + 0.5; ah = l + 0.5
     ox = (sh.left + sh.right) / 2 - aw / 2; oy = sh.bot + 0.55 + ((sh.top - 0.6) - (sh.bot + 0.55) - ah) / 2
     ax = sh.axes(ox, oy, aw, ah, equal=False)

@@ -71,7 +71,7 @@ ax.barh(y - 0.2, B.free2, 0.36, color=C_FR, label="standing free, 2 deg lean")
 for yi, r in zip(y, B.itertuples()):
     ax.text(r.braced + 150, yi + 0.2, f"{r.braced:,.0f}", va="center", fontsize=8, color=INK)
     ax.text(r.free2 + 150, yi - 0.2, f"{r.free2:,.0f}" if r.free2 else "do not stand free", va="center", fontsize=8, color=INK)
-for v, t in ((HOLD, "one pier,\nlifting"), (TURN, "leading\nthe lift"), (BRACED, "neighbours\nunloaded")):
+for v, t in ((HOLD, "one pier,\nlifting"), (TURN, "leading\nthe lift"), (BRACED, "neighbors\nunloaded")):
     ax.axvline(v, color=MUTED, lw=1, ls=(0, (4, 3)), zorder=0); ax.text(v, len(B) - 0.3, t, ha="center", va="bottom", fontsize=7.5, color=INK, bbox=dict(fc="white", ec="none", pad=1.5))
 ax.set_yticks(y); ax.set_yticklabels(B.build); ax.set_ylim(-0.6, len(B) + 0.55)
 ax.set_xlabel("allowable load at first yield, lb (1,000 lb = 4.45 kN)"); ax.set_xlim(0, B.braced.max() * 1.12)
@@ -192,7 +192,7 @@ on a jack are used on every page:
 |---|---|---|
 | holding | {lb(HOLD)} | one pier's share while the house is lifted evenly |
 | turning | {lb(TURN)} | the jack that leads the lift carries half as much again and its screw is turned under that |
-| braced | {lb(BRACED)} | both neighbours unloaded: the most one jack can see, with the beam held sideways |
+| braced | {lb(BRACED)} | both neighbors unloaded: the most one jack can see, with the beam held sideways |
 
 A different house needs its own three numbers; the method on that page is a tributary-area sum and takes a tape measure.
 
@@ -232,7 +232,7 @@ An old beam is rarely level. A head plate welded to the screw has to follow the 
 | rocker, bar left dry | {"no yield up to " + f"{dry_run:g} deg, the end of the runs" if dry_ok else "see the page"} | both loads |
 {other_rows}
 
-A quarter of a degree is 1/16 in in 12 in (1.3 mm in 305 mm): a welded head wants a level beam or a tapered packer.
+A quarter of a degree is 1/16 in over 12 in (1.3 mm over 305 mm): a welded head wants a level beam or a tapered packer.
 The low-gap jacks have a loose head plate that rocks on a nut; the joist jacks' channel head is welded and behaves like the welded plate, unless it is built loose (J1L, J1-CL): then the screw
 does not yield under a joist's ordinary load in the slopes that were run, and at the full rating its limit is close to the welded one's.
 The rocker head is a top plate lagged to the beam that turns on a 1 in bar; pieces, build steps, use steps and checks are in

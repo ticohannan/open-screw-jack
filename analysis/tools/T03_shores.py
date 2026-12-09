@@ -64,11 +64,11 @@ print(tab.to_string(index=False))
 L = ["# Timber shores: one 4x4 post, and two 4x4s lapped and clamped", "",
      "Calculated, not tested. Written by `analysis/tools/T03_shores.py`; model in `osj/tools/shores.py`; table `results/tools/shores.csv`. "
      "Sources in [`docs/bibliography.md`](../bibliography.md).", "",
-     "## What was modelled", "",
+     "## What was modeled", "",
      f"- Posts: {sh.POST['grade']}, {sh.POST['b']:g} x {sh.POST['d']:g} in (89 x 89 mm), wet, minimum modulus, "
      "pinned at the foot and held sideways at the head, no initial bow (the column factor Cp already allows for crookedness).",
      f"- Lapped pair: the two posts side by side, so the load steps {OFFSET:g} in (89 mm) from one to the other; two clamps 3 in (76 mm) from the ends of the lap. "
-     "Each end of the shore is held on its own post's centre line, as it is when the header sits on the upper post and the lower post on its sole.",
+     "Each end of the shore is held on its own post's center line, as it is when the header sits on the upper post and the lower post on its sole.",
      f"- Clamp slip along the posts: a power law through the published test, {sh.SLIP_PTS[0][1]:g} in at {lbf(sh.SLIP_PTS[0][0])} and "
      f"{sh.SLIP_PTS[1][1]:g} in at {lbf(sh.SLIP_PTS[1][0])} on the pair [ELLIS-CLAMP]. Clamp stiffness across the posts {sh.CLAMP_SIDE_K:,.0f} lb/in*.",
      "- Allowable: the load where (fc/Fc*)^2 + fb/Fb reaches 1.0 for either post (the combined check of NDS 3.9.2 [NDS]), with the second-order moments taken from the model; Fc* = Fc Cp for the full height.", "",
@@ -108,7 +108,7 @@ for hf, (lo, up) in sh.BUILDS.items():
     L4, p4, t4 = stick("4x4", 12 * (lo + up)) if any(x[0] >= 12 * (lo + up) for x in cost.LUMBER["4x4"]) else (None, None, None)
     if L4 is None:                                        # two sticks
         (La, pa, ta), (Lb, pb, tb) = stick("4x4", 12 * lo), stick("4x4", 12 * up); p4, t4, L4 = pa + pb, ta, La + Lb
-    reach_lo = max(lo, up) * 12 + sh.CLAMP_TOP_IN         # shortest: the upper post just proud of the lower one
+    reach_lo = max(lo, up) * 12 + sh.CLAMP_TOP_IN         # shortest: the upper post just above the lower one
     reach_hi = (lo + up) * 12 - sh.MAKER_LAP_IN           # tallest: the upper post still through both clamps
     brow.append(dict(shore_ft=hf, lower_ft=lo, upper_ft=up, reach_min_in=reach_lo, reach_max_in=reach_hi, lumber_bought_in=L4, lumber_usd=p4, lumber_tag=t4,
                      clamps_usd=2 * sh.CLAMP_PRICE[0], total_usd=round(p4 + 2 * sh.CLAMP_PRICE[0], 2),
@@ -138,7 +138,7 @@ fig.tight_layout(); fig.savefig(FIG / "T03_shore.png", dpi=130); plt.close(fig)
 usd = lambda v: f"${v:,.2f}"
 L += ["## The shore as built", "",
       "Two 4x4s side by side and two shore clamps, fixed the maker's way [ELLIS-CAT]: both clamps nailed to the lower post, "
-      f"the top one {sh.CLAMP_TOP_IN:g} in (51 mm) below its top and the second {sh.CLAMP_SPACING_IN:g} in (305 mm) below that, centre to centre. "
+      f"the top one {sh.CLAMP_TOP_IN:g} in (51 mm) below its top and the second {sh.CLAMP_SPACING_IN:g} in (305 mm) below that, center to center. "
       "The upper post slides through both clamps and locks where it is left. Drawn for 8 ft (2.44 m):", "",
       "![shore](../../results/figs/T03_shore.png)", "",
       "### Cut list and cost", "",
@@ -156,14 +156,14 @@ L += ["",
       "a 4x4 end on wet side grain is good for more than any lapped shore here ([`cribs.md`](cribs.md), post bearing).", "",
       "### Build", "",
       "1. Cut the two posts square. Mark the lower post 2 in (51 mm) and 14 in (356 mm) below its top.",
-      "2. Nail the first clamp to the lower post with its centre on the upper mark and the second on the lower mark, both opening to the same side, with duplex nails [ELLIS-CAT].",
+      "2. Nail the first clamp to the lower post with its center on the upper mark and the second on the lower mark, both opening to the same side, with duplex nails [ELLIS-CAT].",
       "3. Check: the upper post slides through both clamps by hand and stays where it is let go.", "",
       "### Use", "",
       "1. Lay the sole on firm, level ground under the point to be held. Stand the lower post on it, plumb both ways.",
       "2. Slide the upper post up through the clamps until it is tight under the header. It must pass through both clamps with at least 3 in (76 mm) showing below the lower one.",
       "3. Seat each clamp with a hammer on its lug, then drive a safety nail into the upper post just above each clamp; the nail carries no load, it keeps the clamp from working loose [ELLIS-CAT].",
       "4. Toe-nail or cleat the head to the header and the foot to the sole so neither can be kicked out ([`fasteners.md`](fasteners.md)).",
-      "5. Check plumb again. A shore out of plumb by more than 1 in in 8 ft (25 mm in 2.4 m) is reset, not loaded.",
+      "5. Check plumb again. A shore out of plumb by more than 1 in over 8 ft (25 mm over 2.4 m) is reset, not loaded.",
       f"6. Load: no more than the allowable in the table for its height. These shores are for the light supports around a repair (joists, a ledger, a temporary header); a pier's working load of {lbf(kit.DEMAND_WORK)} goes on a jack or a crib.",
       "7. To take it down: carry the load on something else first, pull the safety nails, knock the clamps up to free them, and lower the upper post by hand.", "",
       "### Check behind it", "",

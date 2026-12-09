@@ -9,7 +9,7 @@
 import sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
-from osj.units import dual          # metric values in brackets after inch-pound ones
+from osj.units import dual          # metric values in parentheses after inch-pound ones
 import numpy as np, pandas as pd
 TAB, DOC = ROOT / "results/tables", ROOT / "docs"
 
@@ -93,7 +93,7 @@ if pine is not None:
     q = pine.set_index("plate")
     a, b, c4 = q.loc["6 x 6 x 0.25"], q.loc["6 x 6 x 0.5"], q.loc["4 x 4 x 0.25"]
     A(f"The solid model of a base plate on an orthotropic pine block (case F4, 5 kip through a 2 in pipe) shows the same thing. "
-      f"Under a 6 x 6 x 1/4 plate the wood below the pipe carries {a.under_pipe_psi:.0f} psi, {a.ratio_centre_to_mean:.1f} times the average and about the same as under a "
+      f"Under a 6 x 6 x 1/4 plate the wood below the pipe carries {a.under_pipe_psi:.0f} psi, {a.ratio_center_to_mean:.1f} times the average and about the same as under a "
       f"4 x 4 x 1/4 plate ({c4.under_pipe_psi:.0f} psi), while the plate edge carries {a.edge_mid_psi:.0f} psi: the extra plate does nothing. "
       f"A 6 x 6 x 1/2 plate brings the peak down to {b.under_pipe_psi:.0f} psi. The effective size the hand method gives for the 1/4 in plate "
       f"({a.layer1_effective_size_in:.2f} in) matches the size implied by the FE peak stress ({(5000 / a.under_pipe_psi) ** 0.5:.2f} in).\n")
@@ -214,10 +214,10 @@ if tall is not None:
     A("3 in Schedule 40 body with the M1-F head and base, free-standing. A kink is the angular misfit at a mid-height joint.\n")
     A(md(tall) + "\n")
     A("![tall extension](../results/figs/L2_tall_extension.png)\n")
-A("**F12. Pipe extensions.** Cutting pipe threads removes roughly half the wall at the thread root (an estimate, not modelled), which still leaves more squash strength "
+A("**F12. Pipe extensions.** Cutting pipe threads removes roughly half the wall at the thread root (an estimate, not modeled), which still leaves more squash strength "
   "than the wood allows. The real cost of a threaded joint is angular misfit: any kink at the joint acts like extra lean, "
   "and the taller the jack the more it costs. Prefer a one-piece pipe cut to length, or a flanged joint (plates welded square to both pipe ends and bolted). "
-  "Malleable-iron fittings are castings without a structural rating and were not analysed as load-bearing parts.\n")
+  "Malleable-iron fittings are castings without a structural rating and were not analyzed as load-bearing parts.\n")
 if post is not None:
     A("Timber post on a 1-1/4 in Acme post jack, Southern Pine No.2 4x4:\n")
     A(md(post) + "\n")
@@ -236,12 +236,12 @@ A("| Q3. Thread stripping and nut bearing | Stripping allowable is about 3 times
 A("| Q4. Screw buckling vs extension | `results/figs/L1_screw_vs_extension.png`. A 1 in mild-steel bolt keeps about 10.8 kip allowable at 5 in exposed and about 9 kip at 8 in; yield and bending govern before elastic buckling. |")
 A("| Q5. Whole-assembly buckling | Sections 5 to 8. Rocking on the bearing surfaces, not elastic buckling, is the stability limit for stacks under about 4 ft. |")
 A("| Q6. Cap and top plate bending | Section 3 (cap) and F3 (head plate). |")
-A("| Q7. Weld sizing | A 3/16 in fillet all round the pipe carries more than the wood allows in every variant, with no credit for end bearing. Weld quality is the unknown, not weld size. |")
+A("| Q7. Weld sizing | A 3/16 in fillet all around the pipe carries more than the wood allows in every variant, with no credit for end bearing. Weld quality is the unknown, not weld size. |")
 A("| Q8. Out-of-plumb tolerance | The lean table in section 5 and each design sheet. |")
 A("| Q9. Base bearing | On pine the base plate is checked like the head. On concrete a 4 in plate at 5 kip is 310 psi, far below concrete bearing strength. Pads on soil are sized in `site_kit.md` and section 5 of `mcilhenny.md` against a presumptive soil value. |")
 A("| Q10. Torque | Section 4. |")
 A("| Q11. Safety factor | AISC allowable factors for steel (1.67 and 2.00), NDS values for wood, 2.5 on the mean tip-over load for free-standing stability. A shop-built jack should also be proof-loaded. |")
-A("| Q12. Corrosion allowance | Not analysed. Paint or galvanize anything left under the house; a jack left in place should meet the IRC minimum of 3 in Schedule 40 pipe. |")
+A("| Q12. Corrosion allowance | Not analyzed. Paint or galvanize anything left under the house; a jack left in place should meet the IRC minimum of 3 in Schedule 40 pipe. |")
 A("| Q13. Wood bearing values | Confirmed: 565 psi for Southern Pine No.2 dimension lumber, 375 psi for 5x5 and larger timbers, x 0.67 wet. The bearing-area factor Cb adds 7 to 12 % for plates 3 to 5 in long. |\n")
 
 A("## 10. Proposed changes\n")
@@ -274,7 +274,7 @@ A("**M2 (retrofit of an existing D1 jack).** Weld on a 6 x 6 x 1/2 base and a 4 
 A("**Details that apply to every build.**\n"
   "- Head plate at least 1/2 in thick; never a bare nut against wood.\n"
   "- 3/8 in cap plate on 2 in pipe, 1/2 in on 3 in pipe.\n"
-  "- Fillet welds 3/16 in all round both ends of the pipe; tack opposite sides first and check the plates are square to the pipe before welding out.\n"
+  "- Fillet welds 3/16 in all around both ends of the pipe; tack opposite sides first and check the plates are square to the pipe before welding out.\n"
   "- Telescoping bodies: pin through both pipes with a 5/8 in pin or a Grade 8 bolt, at least 12 in of overlap.\n"
   "- Mark each jack with its allowable load. Proof-load it in a press or against a gauged bottle jack before first use.\n"
   "- Galvanized pipe gives off zinc fume when welded: grind the coating back and ventilate.\n")
@@ -285,7 +285,7 @@ A("- No physical test. Weld quality, real material strength and thread fit are a
   "- The solid cases named in this page's sections 3 and 6 bond every joint. Later cases have contact with lift-off, friction, yielding steel and crushing wood "
   "(cap plate under a loose nut, recessed bases, sloping beams, sideways pushes, cribs, lapped shores: `solid_cases.md`); welds and threads are in no solid model.\n"
   "- Creep of wood under a long hold, outside the tall-post check.\n"
-  "- Out-of-plane and torsional behaviour; the stack model is two-dimensional in the weak direction.\n"
+  "- Out-of-plane and torsional behavior; the stack model is two-dimensional in the weak direction.\n"
   "- Measured soil or pier capacity under the jack, and the beam's own bending and shear at the lift point.\n"
   "- Selected cases were repeated in SolidWorks Simulation (`solidworks/comparison/`); racking, slope and contact cases were not.\n")
 (DOC / "findings.md").write_text(dual("\n".join(S)))

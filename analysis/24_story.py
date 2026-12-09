@@ -18,6 +18,7 @@ from osj.units import dual
 from osj import designs as dz, evidence as evd
 TAB, FIG, DOC = ROOT / "results/tables", ROOT / "results/figs", ROOT / "docs"
 lb = lambda x: f"{float(x):,.0f} lb"
+rng = lambda a, b, unit="": (f"{a}{unit}" if a == b else f"{a} to {b}{unit}")      # a range, or the one value when both ends are the same
 dec = pd.read_csv(TAB / "decision_table.csv").set_index("variant")
 rank = pd.read_csv(TAB / "ranking.csv").set_index("design")
 dem = json.loads((TAB / "mcilhenny_demand.json").read_text())
@@ -108,7 +109,7 @@ def arrow(ax, p, q, txt="", **kw):
 CASES = [
     ("plumb", "1. Plumb and braced", "load straight down the screw: bearing on wood, plates, threads, welds, the screw as a column", ("hand", "wood", "plates_fe")),
     ("lean", "2. Standing free, leaning", "the jack rocks on its base and its head; the lean it tips at falls as load rises", ("freestanding", "push_fe", "sway")),
-    ("ecc", "3. Head off the screw's line", "a beam that bears off centre bends the screw where it leaves the nut", ("screw_fe", "hand")),
+    ("ecc", "3. Head off the screw's line", "a beam that bears off center bends the screw where it leaves the nut", ("screw_fe", "hand")),
     ("buckle", "4. Buckling", "long screw or long body: the whole jack bows before the steel yields", ("buckle_fe", "tall")),
     ("slope", "5. Sloping beam", "a welded head must follow the beam's slope by bending the screw; a loose or rocker head turns instead", ("slope", "rocker")),
     ("push", "6. Pushed sideways", "wind, a bumped beam, uneven lifting: sideways load at the head", ("push_fe", "freestanding")),
@@ -124,7 +125,7 @@ for ax, (cid, title, cap, _) in zip(axs.ravel(), CASES):
         top, _ = jack(ax, lean=7); beam(ax, (top[0], top[1] + 0.02)); arrow(ax, (top[0], 5.2), (top[0], top[1] + 0.75), "P")
         ax.plot([0, 0], [0, 4.2], ls=":", color="0.4", lw=0.8); ax.add_patch(Arc((0, 0), 5.5, 5.5, angle=90, theta1=-7, theta2=0, color="0.3", lw=0.8)); ax.text(-1.5, 3.2, "lean from plumb", fontsize=8, color="0.3")
     elif cid == "ecc":
-        top, _ = jack(ax, bend=0.22); beam(ax, top, off=0.5); arrow(ax, (top[0] + 0.5, 5.2), (top[0] + 0.5, top[1] + 0.75), "P, off centre")
+        top, _ = jack(ax, bend=0.22); beam(ax, top, off=0.5); arrow(ax, (top[0] + 0.5, 5.2), (top[0] + 0.5, top[1] + 0.75), "P, off center")
         ax.annotate("bending here", (0.1, 2.35), xytext=(-2.3, 2.9), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6))
     elif cid == "buckle":
         top, _ = jack(ax, buckle=0.55, ext=1.0); beam(ax, top); arrow(ax, (top[0], 5.2), (top[0], top[1] + 0.75), "P")
@@ -159,11 +160,11 @@ link = lambda ids: ", ".join(f"[{cid_ok[i].get('name', i)}](evidence.md)" for i 
 L = ["# How the designs got here", "",
      "Made by `analysis/24_story.py` from the decision table, the ranking and the evidence record. Calculated, not tested.", "",
      "## From free plans to the builds on these pages", "",
-     f"**1. The plans people already use.** The work began with screw-jack plans that are free to read: {srcs}. Each was modelled as written, "
+     f"**1. The plans people already use.** The work began with screw-jack plans that are free to read: {srcs}. Each was modeled as written, "
      "with every assumption the source leaves open listed on its design sheet "
      f"([decision table](decision_table.md)). Against the three demands of the [worked house](mcilhenny.md) (carry {lb(R_B)} plumb and braced, {lb(R_F)} standing free at 2 deg of lean, "
      f"and turn the screw under {lb(R_T)}), the published pier jacks ({names(pub)}) meet "
-     f"{pub.meets.min()} to {pub.meets.max()} of the three" + ("; none meets all three. " if pub.meets.max() < 3 else ". ")
+     f"{rng(pub.meets.min(), pub.meets.max())} of the three" + ("; none meets all three. " if pub.meets.max() < 3 else ". ")
      + f"Braced, they carry {lb(pub.braced_lb.min())} to {lb(pub.braced_lb.max())}; their screws can be turned under {lb(pub.turn_lb.min())} to {lb(pub.turn_lb.max())}.", "",
      "What goes wrong in them, in the order it showed up:", "",
      "- **The screw is not for turning under load.** A structural bolt in a plain nut wears and galls; these jacks hold a load a bottle jack lifted, they do not lift it.",
@@ -171,13 +172,13 @@ L = ["# How the designs got here", "",
      "- **Nothing stops the head moving sideways.** A swivel or a bare nut under the beam lets the jack rock; standing free it tips at a few degrees of lean.",
      "- **Long screws.** Capacity falls quickly with the length of screw showing above the nut.", "",
      f"**2. First repairs.** The earlier proposals ({names(ear)}) kept the published layouts and fixed one weak point each: a wider, thicker base, a welded head plate along the beam, a guided Acme screw. "
-     f"They meet {ear.meets.min()} to {ear.meets.max()} of the three demands and cost more than the builds that followed, so they stay in the tables as the record of what was tried.", "",
+     f"{'Each meets' if ear.meets.min() == ear.meets.max() else 'They meet'} {rng(ear.meets.min(), ear.meets.max())} of the three demands and cost more than the builds that followed, so they stay in the tables as the record of what was tried.", "",
      f"**3. A search, then the recommended builds.** With the limits known, the parts were chosen by a search over stock sizes ([optimization](optimization.md)): "
-     f"{names(rec)} meet all three demands ({rec.meets.min()} of 3 at the least). C1 and C1A are the cost builds, S1 the strength build. "
+     f"{names(rec)} " + ("meet all three demands. " if rec.meets.min() == 3 else f"meet {rng(rec.meets.min(), rec.meets.max())} of the three demands. ") + "C1 and C1A are the cost builds, S1 the strength build. "
      "The same parts were then rearranged for jobs a pier jack cannot do: X1 and X2 for a 5 in gap, J1 and J1-C for one joist, TC and TS for tall lifts, "
      "rocker and loose heads for sloping wood ([head options](head_options.md)).", "",
      "![the three demands](../results/figs/STORY_demands.png)", "",
-     "Bars: allowable load at first yield from the hand checks. Dashed line: what the worked house needs. Colours: where the build stands.", "",
+     "Bars: allowable load at first yield from the hand checks. Dashed line: what the worked house needs. Colors: where the build stands.", "",
      "| build | standing | from | plumb and braced | standing free at 2 deg | screw turned under load | demands met |", "|---|---|---|---|---|---|---|"]
 for r in pier.sort_values("meets").itertuples():
     L.append(f"| [{r.build}](portfolio/{r.build}.md) | {r.standing_words} | {r.source} | {lb(r.braced_lb)} | {lb(r.free2_lb) if pd.notna(r.free2_lb) else '-'} | {lb(r.turn_lb)} | {r.meets} of 3 |")

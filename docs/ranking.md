@@ -42,7 +42,7 @@ All capacities are calculated, not tested.
 
 ## How the scores are made
 
-**Rated pier load** is the largest lifting-load pier the jack suits: the least of braced allowable / 2 (both neighbours may unload), free-standing allowable at 2 degrees, and turning limit / 1.5 (the leading jack).
+**Rated pier load** is the largest lifting-load pier the jack suits: the least of braced allowable / 2 (both neighbors may unload), free-standing allowable at 2 degrees, and turning limit / 1.5 (the leading jack).
 
 **Safety, 0 to 10:** 40 % braced allowable against 6,080 lb (27.0 kN); 30 % free-standing allowable at 2 degrees against 3,040 lb (13.5 kN); 15 % lean at which it tips under 3,040 lb (13.5 kN), against 10 degrees; 15 % allowable on a single 2x on edge against 3,040 lb (13.5 kN). Each ratio is capped at 1.
 
@@ -50,7 +50,7 @@ All capacities are calculated, not tested.
 
 **Cost, 0 to 10:** cheapest per jack in a batch of 10 scores 10, dearest 0.
 
-**Overall:** 45 % safety, 30 % usability, 25 % cost. Designs that meet all three demands are listed first. The weights are a judgement; change them in the script and rerun.
+**Overall:** 45 % safety, 30 % usability, 25 % cost. Designs that meet all three demands are listed first. The weights are a judgment; change them in the script and rerun.
 
 ## Inputs to the scores
 

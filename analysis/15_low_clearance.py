@@ -12,7 +12,7 @@
 import sys, pathlib, math, json, dataclasses
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
-from osj.units import dual          # metric values in brackets after inch-pound ones
+from osj.units import dual          # metric values in parentheses after inch-pound ones
 import numpy as np, pandas as pd
 from osj import designs as dz, checks as ck, house as hs, cutlist as cl, cost
 from osj.drawings import frac
@@ -256,7 +256,7 @@ Portfolio pages with drawings, cut lists and build steps: [X1](portfolio/X1.md),
 - **Both need a hole in the ground.** The nut and the screw tail pass through the pad: about {frac(dz.pad_hole_d(X[0]))} in across and {math.ceil(X[0].below[1] - PAD + 0.5)} in deep for X1, {frac(dz.pad_hole_d(X[1]))} in and {math.ceil(X[1].below[1] - PAD + 0.5)} in for X2. Without the hole the travel is under 1 in. `docs/coring_press.md` describes a tool that cuts it under a low beam.
 - **From a 5 in gap, one stroke of X1 reaches {S1k[1][1]:.2f} in** (pad, jack, a {frac(p1)} in packer, full travel). A short bottle jack on a pad needs {PAD + BOTTLE[0][1]:.1f} to {PAD + BOTTLE[2][1]:.1f} in, so it fits next; a C1 with its shortest pipe needs {PAD + c1_min_pipe + c1_stack:.1f} in.
 - **X1 meets all three McIlhenny pier demands:** {x1['braced allowable, lb']:,.0f} lb braced, {x1['free-standing at 2 deg, lb']:,.0f} lb free-standing at 2 degrees, screw turned under {x1['turning limit, lb']:,.0f} lb. X2: {x2['braced allowable, lb']:,.0f} / {x2['free-standing at 2 deg, lb']:,.0f} / {x2['turning limit, lb']:,.0f} lb.
-- **The welds round the recessed nut carry the whole load.** One fillet is counted ({lims['X1'][lims['X1']['mode'].str.startswith('weld')].allowable.iloc[0]:,.0f} lb allowable on X1); a second is made on the other face.
+- **The welds around the recessed nut carry the whole load.** One fillet is counted ({lims['X1'][lims['X1']['mode'].str.startswith('weld')].allowable.iloc[0]:,.0f} lb allowable on X1); a second is made on the other face.
 - **Cost each in a batch of 4 / 10 / 16:** X1 ${cx['X1'][4]['retail_each']:.0f} / ${cx['X1'][10]['retail_each']:.0f} / ${cx['X1'][16]['retail_each']:.0f}; X2 ${cx['X2'][4]['retail_each']:.0f} / ${cx['X2'][10]['retail_each']:.0f} / ${cx['X2'][16]['retail_each']:.0f}.
 - **J1 is sized to the joist.** Six inches of a 2x edge takes {j1['allowable under one 2x, lb']:,.0f} lb; J1's weakest steel part is at {j1['weakest steel part, lb']:,.0f} lb and its screw may be turned under {j1['turning limit, lb']:,.0f} lb. J1-C is the same head on C1 stock.
 - **A joist needs far less than a pier:** {jd['to hold level, room nearly empty (20 psf), lb'].min():,.0f} to {J_LEVEL:,.0f} lb to hold it level, and no more than about {J_DEM:,.0f} lb before the joist itself reaches its allowable bending stress.
@@ -286,7 +286,7 @@ X2 uses a {frac(p2)} in packer in step 1. Rules for every step:
 1. Make the hole first, then bed the pad level over it. Under a beam with a 5 in gap there is no room to dig straight down: the coring press (`docs/coring_press.md`) cuts X1's hole using the beam as its reaction. Grain of the pad across the beam.
 2. Put the packer between the head plate and the beam, not under the jack.
 3. Build a crib beside the jack before lifting and follow the beam up with shims, never more than 1/2 in behind. The pad, the packer and the crib are each one defined piece: `docs/site_kit.md` (pad A is the 1-1/2 in pad these heights assume; pad B is the 3 in pad that keeps the soil within its presumptive value).
-4. Lift one pier at most 1/4 in ahead of its neighbours unless the neighbours are free to follow (`docs/mcilhenny.md`).
+4. Lift one pier at most 1/4 in ahead of its neighbors unless the neighbors are free to follow (`docs/mcilhenny.md`).
 5. Let the beam down onto the crib before moving the jack. Nobody reaches under a beam that is held by a jack alone.
 
 If the hole cannot be made (rock, a footing, a pipe), stack two pads with the hole through both: the stack is {2 * PAD + X[0].collapsed:.2f} in, and the screw has about {2 * PAD - X[0].below[0]:.1f} in of travel before its tail reaches the ground. Lift, shim, add a third pad, repeat.
@@ -305,10 +305,10 @@ Demands: {R_B:,.0f} lb braced, {R_F:,.0f} lb free-standing at 2 degrees, {R_T:,.
 
 {md(lims['X2'])}
 
-- **The base plate governs when dry.** Its first yield round the nut sets the allowable; the wood bearing limits are next.
+- **The base plate governs when dry.** Its first yield around the nut sets the allowable; the wood bearing limits are next.
 - **The base plate bears on less wood than it looks:** the pad hole takes {math.pi / 4 * dz.pad_hole_d(X[0])**2:.1f} sq in of X1's 16 and {math.pi / 4 * dz.pad_hole_d(X[1])**2:.1f} of X2's 36. That is counted.
 - **Lean matters little at this height.** At full travel X1 is {X[0].height:.1f} in tall on a 4 in base; under {LIFT:,.0f} lb the closed form tips it at about {x1[f'tips at, deg, under {LIFT:,.0f} lb']:.0f} degrees. The loose head plate is a hinge, so the screw is not bent by a beam that is out of square.
-- **The base plate was checked in a solid model** (`analysis/03_solid_fea.py f6`): the peak stress round the nut is {rec.loc['X1', 'plate_vm_psi_per_kip'] / rec.loc['X1', 'strip_cantilever_psi_per_kip']:.2f} (X1) and {rec.loc['X2', 'plate_vm_psi_per_kip'] / rec.loc['X2', 'strip_cantilever_psi_per_kip']:.2f} (X2) times a simple strip value; first yield at {rec.loc['X1', 'first_yield_lb']:,.0f} and {rec.loc['X2', 'first_yield_lb']:,.0f} lb. The allowable is held at or below that. The welds are checked by hand only.
+- **The base plate was checked in a solid model** (`analysis/03_solid_fea.py f6`): the peak stress around the nut is {rec.loc['X1', 'plate_vm_psi_per_kip'] / rec.loc['X1', 'strip_cantilever_psi_per_kip']:.2f} (X1) and {rec.loc['X2', 'plate_vm_psi_per_kip'] / rec.loc['X2', 'strip_cantilever_psi_per_kip']:.2f} (X2) times a simple strip value; first yield at {rec.loc['X1', 'first_yield_lb']:,.0f} and {rec.loc['X2', 'first_yield_lb']:,.0f} lb. The allowable is held at or below that. The welds are checked by hand only.
 
 ![X1 base plate](../results/figs/L3_recess_X1.png)
 
@@ -349,7 +349,7 @@ Joists span 12 ft from the eave beam to the spine. Lifting at mid-span:
 - **Holding a joist level takes 5/8 of the load on it.** With the room nearly empty that is a few hundred pounds.
 - **Pushing past level bends the joist the other way, and it has little room for that.** The fourth column is the push at which the jack force alone brings a No.2 joist to its allowable bending stress (bending values recalled*, with the 1.15 repetitive-member factor). Deeper joists are stiffer, so they get there sooner.
 - **So a sag that has set over a century stays.** Lift until the joist is carrying nothing or the floor above starts to move, then stop. A sister is scribed or planed to the old joist, or the floor is shimmed off the sister.
-- **The most a joist jack should see is about {J_DEM:,.0f} lb.** Feeling much more than that at the wrench means something else is being lifted: a partition, the subfloor nailed to its neighbours, or the beam.
+- **The most a joist jack should see is about {J_DEM:,.0f} lb.** Feeling much more than that at the wrench means something else is being lifted: a partition, the subfloor nailed to its neighbors, or the beam.
 - **1920 joists may be full-size and denser** than the dressed No.2 sizes used here. Measure them.
 
 ### Capacity
@@ -374,7 +374,7 @@ Drive the lags after the shims are in. For a sister, set the jack 6 to 12 in to 
 ## Not done
 
 - No test of any kind. Proof-load each jack to 1.5 times its working load with cribbing beside it before trusting it.
-- The fillet welds round the recessed nut are not in the solid model.
+- The fillet welds around the recessed nut are not in the solid model.
 - Under a beam whose underside slopes: the screw stress of X1 and X2 with their loose heads is on [`head_options.md`](head_options.md), from a solid model with the base plate held; the same case with the base on its pad was not run.
 - Soil bearing is a presumptive code value, not measured.
 - A wedge-type low jack was not designed; it would need no hole but has about 1 in of lift.

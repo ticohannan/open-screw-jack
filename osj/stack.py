@@ -3,7 +3,7 @@
 """Layer 2: nonlinear 2D stack model in OpenSeesPy.
 
 The jack and whatever is under/over it are a chain of
-  * beam-column elements (pipe, screw, timber post) with yielding fibre sections and
+  * beam-column elements (pipe, screw, timber post) with yielding fiber sections and
     corotational geometry (large displacement, P-delta, plastic hinges), and
   * zero-length "bearing interfaces": a row of compression-only springs across the
     contact width that can lift off at one edge and crush at the other.

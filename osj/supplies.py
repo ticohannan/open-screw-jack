@@ -17,7 +17,7 @@ SRC = [
     (r'^1-1/4" Sch 40 pipe', [dict(seller="Steel Supply, L.P.", item="SKU 183120, 1-1/4 S/40 x 10.5 ft", url="https://steelsupplylp.com/sku/183120", note="black A53; price not read, estimated by weight"),
                              dict(seller="The Home Depot", item="Model 1148PBL, 1-1/4 in x 48 in black pipe", url="https://www.homedepot.com/p/PLUMBFLEX-1-1-4-in-x-48-in-Black-Steel-Pipe-1148PBL/307789987", note="$30.10; threaded ends, cut them off")]),
     (r'^1-1/4" Sch 80 pipe', [dict(seller="Steel Supply, L.P.", item="SKU 100241, 21 ft", url="https://steelsupplylp.com/sku/100241", note="black")]),
-    (r'^1-1/2" Sch 40 pipe', [dict(seller="Steel Supply, L.P.", item="black ERW pipe page", url="https://steelsupplylp.com/structural-steel/steel-supply-store/ss-pipe/black-erw", note="a 1 in offcut is enough")]),
+    (r'^1-1/2" Sch 40 pipe', [dict(seller="Steel Supply, L.P.", item="black ERW pipe page", url="https://steelsupplylp.com/structural-steel/steel-supply-store/ss-pipe/black-erw", note="a 1 in cutoff is enough")]),
     (r'^1"-8 UNC rod', [dict(seller="Bolt Depot", item="product 23615, 1\"-8 x 3 ft, steel PLAIN finish", url="https://boltdepot.com/Product-Details?product=23615", note="plain low-carbon: weldable. Do not buy 23670 (zinc)")]),
     (r'^3/4"-10 UNC rod', [dict(seller="US Cargo Control", item="SKU TRA-3436, 3/4-10 x 3 ft A307, plain", url="https://www.uscargocontrol.com/products/3-4-10-x-36-a307-threaded-rod-plain-finish", note="plain: weldable"),
                           dict(seller="Zoro", item="G400417931 (Huyett TC-0750-36), plain", url="https://www.zoro.com/huyett-threaded-rod-34-10-plain-finish-tc-0750-36/i/G400417931", note="$28.95")]),
@@ -50,7 +50,7 @@ LUBRICANTS = [   # name, price, size, seller/url, tag
     ("Moly-lithium EP grease, NLGI 2 (Super Tech)", 5.32, "14 oz cartridge", "https://www.walmart.com/ip/235342424", "WM-LUBE"),
     ("Moly-fortified lithium-complex EP grease (Valvoline)", 9.10, "14.1 oz cartridge", "https://www.walmart.com/ip/1190977679", "WM-LUBE"),
     ("SAE 30 engine oil (Super Tech)", 4.48, "1 quart", "https://www.walmart.com/ip/16565394", "WM-LUBE"),
-    ("Anti-seize paste (Permatex, aluminium-copper-graphite)", 11.57, "8 oz brush-top", "https://www.walmart.com/ip/Permatex-Anti-Seize-Lubricant-8-00-oz-Brush-Top-Bottle-Each/20056284", "WM-LUBE"),
+    ("Anti-seize paste (Permatex, aluminum-copper-graphite)", 11.57, "8 oz brush-top", "https://www.walmart.com/ip/Permatex-Anti-Seize-Lubricant-8-00-oz-Brush-Top-Bottle-Each/20056284", "WM-LUBE"),
 ]
 
 BOTTLE_JACKS = [  # name, closed, raised, price, url, tag

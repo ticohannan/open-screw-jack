@@ -174,7 +174,7 @@ if want("f3"):
             dict(quantity="bending stress per 100 lb sideways at the head, psi", solid_fe=round(sl), closed_form=round(sl_h))]
     for th in (1, 2, 3, 5):
         P = 5000.0
-        rows.append(dict(quantity=f"extreme-fibre stress at 5 kip, load {th} deg off the screw axis, psi",
+        rows.append(dict(quantity=f"extreme-fiber stress at 5 kip, load {th} deg off the screw axis, psi",
                          solid_fe=round(P / 1000 * sa + P * math.tan(math.radians(th)) / 100 * sl * j.ext / (j.ext - 0.5)),
                          closed_form=round(P / 1000 * sa_h + P * math.tan(math.radians(th)) * j.ext / (math.pi * d**3 / 32))))
     f3 = pd.DataFrame(rows); f3["ratio"] = (f3.solid_fe / f3.closed_form).round(3)
@@ -208,10 +208,10 @@ if want("f4"):
         line = (np.abs(z - 3.25) < 0.13) & (np.abs(y) < 0.25) & (np.abs(x) <= b_ / 2 + 1.5)
         szz = -S[:, 2]
         prof[(b_, t_)] = (x[line], szz[line])
-        centre = float(np.nanmean(szz[under & (np.hypot(x, y) < 1.3)]))
-        rows.append(dict(plate=f"{b_:g} x {b_:g} x {t_:g}", nodes=nn, mean_psi=round(P / b_**2), under_pipe_psi=round(centre),
+        center = float(np.nanmean(szz[under & (np.hypot(x, y) < 1.3)]))
+        rows.append(dict(plate=f"{b_:g} x {b_:g} x {t_:g}", nodes=nn, mean_psi=round(P / b_**2), under_pipe_psi=round(center),
                          p95_psi=round(float(np.nanpercentile(szz[under], 95))), edge_mid_psi=round(float(np.nanmean(szz[under & (np.abs(np.abs(x) - b_ / 2) < 0.3) & (np.abs(y) < 0.5)]))),
-                         ratio_centre_to_mean=round(centre / (P / b_**2), 2), settle_in=round(float(-np.nanmin(U[:, 2])), 4),
+                         ratio_center_to_mean=round(center / (P / b_**2), 2), settle_in=round(float(-np.nanmin(U[:, 2])), 4),
                          layer1_effective_size_in=round(dz.eff_plate(b_, t_, pipe.OD, 565.0), 2)))
         if (b_, t_) in ((6.0, 0.25), (6.0, 0.5)):
             s.plot(FIG / f"L3_pine_bearing_{b_:g}x{t_:g}.png", szz, f"bearing stress in pine, {P / 1000:g} kip", clim=(0, 600), mats=["PINE"], cmap="magma_r")
@@ -259,7 +259,7 @@ if want("f5"):
                          screw_yield_kip=round(j.Fy_s * j.screw.A_root / 1000, 1)))
         b = s.read_frd(job); U = s.field(b[0], 3)
         U = U / np.nanmax(np.linalg.norm(U, axis=1))
-        s.plot(FIG / f"L3_buckle_{key}.png", np.linalg.norm(U, axis=1), f"buckling mode 1 ({bf[0]:.0f} kip)", disp=U, scale=2.0, clip_normal=None, units="normalised")
+        s.plot(FIG / f"L3_buckle_{key}.png", np.linalg.norm(U, axis=1), f"buckling mode 1 ({bf[0]:.0f} kip)", disp=U, scale=2.0, clip_normal=None, units="normalized")
         print(rows[-1])
     f5 = pd.DataFrame(rows)
     if set(F5_KEYS) != set(F5_ALL) and (TAB / "fea_whole_jack_buckling.csv").exists():
@@ -268,9 +268,9 @@ if want("f5"):
     f5.to_csv(TAB / "fea_whole_jack_buckling.csv", index=False); print(f5.to_string(index=False))
 
 # %% [markdown]
-# ## F6. Base plate round a recessed jacking nut (X1, X2)
+# ## F6. Base plate around a recessed jacking nut (X1, X2)
 # The nut is held along its bore (the screw) and the pad pushes up on the whole underside of the plate with a uniform pressure
-# (the narrow ring over the pad hole is loaded too, which moves a little load toward the nut).  Plate and nut are bonded through the plate thickness; the fillet welds themselves are not modelled.
+# (the narrow ring over the pad hole is loaded too, which moves a little load toward the nut).  Plate and nut are bonded through the plate thickness; the fillet welds themselves are not modeled.
 
 # %% [markdown]
 # ## f2c - C1 cap plate: stress measures that can be compared with another solver
@@ -367,7 +367,7 @@ if want("f6"):
         s.box(-b / 2, -b / 2, 0.0, b, b, t, "STEEL", h, hole_r=j.af / 2)
         s.cyl(zn0, j.nut_h, j.af / 2, "STEEL", h, r_in=j.screw.D / 2)
         nn, ne = s.mesh(hmax=0.25)
-        bore = lambda x, y, z, zm=zn0 + j.nut_h / 2: math.hypot(x, y) < 1e-3 and abs(z - zm) < 1e-3      # the bore: the only face centred at the nut's mid-height
+        bore = lambda x, y, z, zm=zn0 + j.nut_h / 2: math.hypot(x, y) < 1e-3 and abs(z - zm) < 1e-3      # the bore: the only face centered at the nut's mid-height
         under = lambda x, y, z: abs(z) < 1e-6
         up, _ = s.traction(under, (0, 0, 1000.0))
         job = s.write([fea.STEEL_EL], bore, [dict(kind="static", loads=up)])
@@ -442,7 +442,7 @@ if want("f6c"):
 # "edge" = a 1/4 in strip at one flat of the nut, with the beam's pressure rising linearly so that its resultant is
 # over the strip (a beam out of square); "point" = a 0.5 in contact (rounded screw end). OSJ_F12_T tries another
 # plate thickness. OSJ_F12_HOLE=1 drills a screw hole through a loose plate (the X heads before 2026-11-29; they are
-# solid now, centred by a pipe-slice collar that is not modelled). The supports are bonded to the plate.
+# solid now, centered by a pipe-slice collar that is not modeled). The supports are bonded to the plate.
 # Designs from OSJ_F12_KEYS; plate mesh sizes from OSJ_F12_H (in) or OSJ_F12_DIV (elements through the thickness). Writes results/tables/fea_head_plate.csv.
 # Meshes above OSJ_ITER_NODES nodes (default 150000, sized for 8 GB of memory) use CalculiX's iterative solver, which
 # runs on one thread; on a machine with more memory raise it so the direct solver (multithreaded) is used.
@@ -501,7 +501,7 @@ if want("f12"):
             s.vols.append((pl, "STEEL", h)); s.vols.append((pa, "STEEL", h))
             nn, ne = s.mesh(hmax=2 * h)
             down, area = s.traction(lambda x, y, z: abs(z - ht - PAD) < 1e-6, (0, 0, -1000.0))
-            if ecc:                                                      # pressure rising linearly towards the bearing edge: resultant over it
+            if ecc:                                                      # pressure rising linearly toward the bearing edge: resultant over it
                 for n in down:
                     down[n] = down[n] * (1 + 12 * ecc * s.xyz[s.idx[n]][1] / pd_**2)
                 tot = sum(v[2] for v in down.values())
@@ -618,8 +618,8 @@ if want("f8"):
 # %% [markdown]
 # ## f9 - clamped circular plate under pressure (plate plasticity benchmark)
 # Solid disc 3.75 in radius, 3/8 in thick (radius / thickness 10), edge clamped (its rim fixed through the thickness),
-# uniform pressure on the top face. Elastic: centre deflection against thin-plate theory p a^4 / (64 D). Plastic:
-# A36 bilinear (STEEL_PL), centre deflection followed, limit where it is 3 times the elastic line (interpolated).
+# uniform pressure on the top face. Elastic: center deflection against thin-plate theory p a^4 / (64 D). Plastic:
+# A36 bilinear (STEEL_PL), center deflection followed, limit where it is 3 times the elastic line (interpolated).
 # Theory for a perfectly plastic plate: Tresca, clamped, 11.26 M0 / a^2 with M0 = fy t^2 / 4 (Hopkins and Prager 1953,
 # recalled). Mesh from OSJ_F9_H (in), default 0.12. Writes results/tables/fea_plate_benchmark.csv.
 
@@ -633,7 +633,7 @@ if want("f9"):
         s = fea.Solid(f"f9_plate_{tag}", FEA / f"f9_plate_{tag}")
         s.cyl(0, t, a, "STEEL", h)
         nn, ne = s.mesh(hmax=0.3)
-        rim = lambda x, y, z: abs(z - t / 2) < 1e-4 and math.hypot(x, y) < 1e-4    # the side face: its centre of mass is on the axis at mid-thickness
+        rim = lambda x, y, z: abs(z - t / 2) < 1e-4 and math.hypot(x, y) < 1e-4    # the side face: its center of mass is on the axis at mid-thickness
         p_el = 100.0
         top = lambda x, y, z: abs(z - t) < 1e-6
         A = math.pi * a**2
@@ -662,9 +662,9 @@ if want("f9"):
         if len(i):
             i = i[0]; g0 = u[i - 1] - 3 * k0 * f[i - 1]; g1 = u[i] - 3 * k0 * f[i]
             lim = (f[i - 1] + (f[i] - f[i - 1]) * (-g0) / (g1 - g0)) * pmax
-        rows.append(dict(case="f9 clamped plate", mesh_h_in=h, nodes=nn, centre_defl_per_100psi_in=w_fe, thin_plate_theory_in=w_th,
+        rows.append(dict(case="f9 clamped plate", mesh_h_in=h, nodes=nn, center_defl_per_100psi_in=w_fe, thin_plate_theory_in=w_th,
                          limit_pressure_psi=None if lim is None else round(lim, 1), tresca_limit_psi=round(p_tr, 1), finished=rc == 0))
-        pd.DataFrame(dict(mesh_h_in=h, pressure_psi=f * pmax, centre_defl_in=u)).to_csv(TAB / f"plate_plastic_curve_{tag}.csv", index=False)
+        pd.DataFrame(dict(mesh_h_in=h, pressure_psi=f * pmax, center_defl_in=u)).to_csv(TAB / f"plate_plastic_curve_{tag}.csv", index=False)
         print(rows[-1], flush=True)
     pd.DataFrame(rows).to_csv(TAB / "fea_plate_benchmark.csv", index=False)
 
@@ -803,7 +803,7 @@ if want("f10"):
 # The inner pipe hangs its load on a 5/8 in pin through both pipes. Model: a quarter (two symmetry planes through the
 # pin's axis and the pipes' axis) of a 4.5 in stub of each pipe and the pin, all elastic-plastic (36 ksi; the pin is
 # A307, which has no specified yield, so this is on the low side for it). The pin fits its holes with no clearance and
-# is in contact with them (friction 0.2); the pipes do not touch each other (their 0.047 in annular gap is modelled).
+# is in contact with them (friction 0.2); the pipes do not touch each other (their 0.047 in annular gap is modeled).
 # Outer stub fixed below, load on top of the inner stub, raised to 24,000 lb in steps of 1,200 lb. Read: the elastic stiffness, and the
 # load where the inner pipe's drop reaches 3 times the elastic line (margin only). The closed-form checks (pin double
 # shear, bearing in the holes) stay the rating. Mesh from OSJ_F13_H. Writes results/tables/fea_ts_pin.csv.
@@ -853,7 +853,7 @@ if want("f13"):
 # %% [markdown]
 # ## f11 - rocking of the screw between the nut seat and the beam (free-standing check)
 # The closed-form free-standing rating (`designs.sway_tip_angle`) says the stack tips by the screw rocking on two
-# no-tension seats: the nut on the cap plate and the head plate under the beam. Here that link is modelled: pipe stub
+# no-tension seats: the nut on the cap plate and the head plate under the beam. Here that link is modeled: pipe stub
 # and cap plate (fixed below), the nut, screw (root diameter, elastic-plastic) and head plate as a second body, and a
 # rigid level platen for the beam. Contact nut / cap plate: steel, friction 0.3. Contact head / platen: the wood's
 # bearing stiffness (linear, no tension), friction 0.3. The formula caps the wood pressure at its crushing value; this
@@ -867,7 +867,7 @@ if want("f13"):
 # The screw is bonded into its nut and its head, so those two corners are sharp and the largest stress near them
 # grows as the mesh is refined. A nominal reading beside it (`*_nominal_*`) fits the axial stress and the bending
 # gradient over seven thin slices of the free screw, at least a radius from either corner, and carries the
-# extreme-fibre stress along the screw (linear, as the moment is) to the nut's top face and to the head; this is the
+# extreme-fiber stress along the screw (linear, as the moment is) to the nut's top face and to the head; this is the
 # stress of beam theory, the one the hand checks use. OSJ_F11_REREAD=1 reads results already on disk again.
 # Where the beam turns sets how far its underside slides over the head, and so the side push: OSJ_F11_PIVOT=<height>
 # turns it about a line that height (in) above its underside (0: the underside, no slide; 2.75: a 4x6's axis); the
@@ -924,7 +924,7 @@ if want("f11"):
             rk = j.rocker; rec = bool(j.recess)
             loose = rec or j.head_nut > 0 or os.environ.get("OSJ_F11_HEAD", "") == "loose"   # the head plate sits on a nut with contact; welded otherwise
             haf = j.head_af if (rec or j.head_nut > 0) else j.af          # the nut under a loose head: the build's own, or (option on a welded build) as wide as its jacking nut
-            BTN = float(os.environ.get("OSJ_F11_BUTTON", "0")) if loose else 0.0   # option: a round button of this diameter on the nut, so the plate bears near the centre
+            BTN = float(os.environ.get("OSJ_F11_BUTTON", "0")) if loose else 0.0   # option: a round button of this diameter on the nut, so the plate bears near the center
             BTN_H = 0.125
             if rec:     # low-gap build: the nut is welded through the base plate and the screw stands up out of it; the base plate's
                         # underside is held (stiffer than a pad, so the screw's bending is not understated). A wrench nut is welded
@@ -963,12 +963,12 @@ if want("f11"):
             if rk:      # rocker head: welded head plate, half pipe on it, bar under a loose top plate; rocking line along x (across the beam)
                 occ = s.occ; hr = min(h, max(0.06, h / 5)); st_t, Lr = rk["seat_t"], rk["len"]
                 Ro_, Ri_, Rb_ = rk["pipe"].OD / 2, rk["pipe"].ID / 2, rk["bar_d"] / 2
-                zp = zh + st_t + Ro_ - 0.01                           # pipe centre: the pipe set 0.01 in into the head plate
+                zp = zh + st_t + Ro_ - 0.01                           # pipe center: the pipe set 0.01 in into the head plate
                 ring = occ.cut([(3, occ.addCylinder(-Lr / 2, 0, zp, Lr, 0, 0, Ro_))], [(3, occ.addCylinder(-Lr, 0, zp, 2 * Lr, 0, 0, Ri_))])[0][0][1]
                 ring = occ.intersect([(3, ring)], [(3, occ.addBox(-Lr, -2, zp - 2, 2 * Lr, 4, 2))])[0][0][1]
                 sw_ = BY_KEY_SEAT_W(j)
                 seat = occ.cut([(3, occ.addBox(-sw_ / 2, -rk["seat_len"] / 2, zh, sw_, rk["seat_len"], st_t))], [(3, ring)], removeTool=False)[0][0][1]
-                zb_ = zp - (Ri_ - Rb_) + 5e-5                         # bar centre, resting in the bottom of the pipe
+                zb_ = zp - (Ri_ - Rb_) + 5e-5                         # bar center, resting in the bottom of the pipe
                 bar = occ.addCylinder(-Lr / 2, 0, zb_, Lr, 0, 0, Rb_)
                 ztp = zb_ + Rb_ - 0.05                                # underside of the top plate: the bar set 0.05 in into it (its welds)
                 top_ = occ.cut([(3, occ.addBox(-hw / 2, -hl / 2, ztp, hw, hl, ht))], [(3, bar)], removeTool=False)[0][0][1]
@@ -1111,7 +1111,7 @@ if want("f11"):
                 smax = lambda b: float(np.nanmax(s.mises(s.field(b, 6))[scr]))
                 b1 = [b for b in bl if b["time"] <= 1 + 1e-9]; b2 = [b for b in bl if b["time"] > 1 + 1e-9]      # frd times run on from step 1
                 # nominal reading: axial stress and bending gradient fitted over thin slices across the free screw, the
-                # extreme-fibre stress taken as linear along it and carried to the nut's top face and to the head
+                # extreme-fiber stress taken as linear along it and carried to the nut's top face and to the head
                 rs = j.screw.d_minor / 2; za, zb = za_f, zb_f
                 st_z = np.linspace(za + rs, zb - rs, 7); dz_ = max(0.6 * min(h, 0.15), 0.03)
                 sl_ = [(np.hypot(x_, y_) <= rs + 1e-6) & (np.abs(z_ - zi) < dz_) for zi in st_z]
@@ -1140,7 +1140,7 @@ if want("f11"):
                 if rk and b2:
                     ud = [b_ for b_ in s.read_frd(job) if b_["name"] == "DISP"]
                     if ud:
-                        U = s.field(ud[-1], 3); ib, ip = s.idx[s.nearest(-Lr / 2, 0.0, zb_)], s.idx[s.nearest(0.0, 0.0, zh + st_t)]     # bar end centre; head plate top
+                        U = s.field(ud[-1], 3); ib, ip = s.idx[s.nearest(-Lr / 2, 0.0, zb_)], s.idx[s.nearest(0.0, 0.0, zh + st_t)]     # bar end center; head plate top
                         shift = (round(float(U[ib, 1] - U[ip, 1]), 4), round(float(U[ib, 2] - U[ip, 2]), 4))
                 wd = {}; wv = []
                 if hc and "WOOD" in s.elems:                              # wood just above the head: peak pressure against its crushing value
@@ -1213,12 +1213,12 @@ if want("f11"):
 # ## f14 - two loose steel plates of the shoring tools: rocker top plate and toe plate
 # Elastic steel, 1,000 lb, stress read as in f12 (largest von Mises stress on the plate's faces, 3 mm clear of the
 # support's edge). Both are compared with a strip (cantilever) formula.
-# - `rocker`: the loose top plate of a one-axis rocker head. A 1 in round bar is welded under the plate's centre line,
+# - `rocker`: the loose top plate of a one-axis rocker head. A 1 in round bar is welded under the plate's center line,
 #   across the beam; the bar with its two welds is taken as a bonded strip 1 in wide and 3-1/2 in long, fixed below.
 #   The beam (3-1/2 in wide) presses evenly on the top. Strip: each half is a cantilever from the bar's edge, times the
 #   1.15 used for welded heads (`designs.HEAD_SCF_WELDED`).
 # - `toe`: a flat bar standing 3 in out of a heel that holds 1-1/2 in of it on both faces, with the load
-#   on a 1 in long patch centred 1-1/2 in from the heel. Strip: 6 P a / (w t^2).
+#   on a 1 in long patch centered 1-1/2 in from the heel. Strip: 6 P a / (w t^2).
 # Plates from OSJ_F14_KEYS (default all six); elements through the plate from OSJ_F14_DIV (default 3).
 # Writes results/tables/fea_tool_plates.csv.
 
@@ -1282,7 +1282,7 @@ if want("f14"):
 # The load rises to 2.5 times the allowable of the hand check (bearing area x Fc_perp), 4 times for the jack on a
 # crib (3 times with the plate, which stops converging soon after the plate yields): there the load is on part of the wood's face, and an isotropic plastic material holds up such a punch with
 # about three times its crushing stress, which wood across the grain is not known to do. Those rows show the model's
-# behaviour, not a capacity. Read: the squeeze under the
+# behavior, not a capacity. Read: the squeeze under the
 # load per 1,000 lb, the load where the squeeze is 1.25 times the elastic line (the bend of the curve) and 3 times it
 # (margin only), and the load where the steel plate first reaches 36 ksi 3 mm clear of the edge of what stands on it.
 # Keys from OSJ_F15_KEYS, wood mesh sizes from OSJ_F15_H. Writes results/tables/fea_wood_bearing.csv and
@@ -1323,7 +1323,7 @@ if want("f15"):
                 area, label, foot = W4 * (7.5 if plate else W4 + 0.375), "4x4 post on a 4x6 header" + (", 3-1/2 x 7-1/2 x 3/8 plate" if plate else ""), (W4 / 2, W4 / 2)
             else:
                 b, tb = c1.base; ro, ri = c1.body.OD / 2, c1.body.ID / 2
-                s.box(0.005, 0, -W4, W4 - 0.01, 6.0, W4, "WOODX", h)                        # a closed layer of 4x4s, a joint under the centre,
+                s.box(0.005, 0, -W4, W4 - 0.01, 6.0, W4, "WOODX", h)                        # a closed layer of 4x4s, a joint under the center,
                 s.box(W4 + 0.005, 0, -W4, 6.0 - W4 - 0.005, 6.0, W4, "WOODX", h)            # the pieces 0.01 in apart so they do not hold each other
                 if plate: s.box(0, 0, 0, 3.0, 3.0, TP, "STEEL", hs)
                 s.box(0, 0, zt, b / 2, b / 2, tb, "STEEL", min(h, tb / 2))
@@ -1378,7 +1378,7 @@ if want("f15"):
 # Read: the load on a 3-1/2 in pin at which the largest von Mises stress within 0.2 in of the contact reaches 36 ksi,
 # the contact pressure there and the depth of that stress below the pipe's inside surface. The edge of the bonded strip
 # is a sharp notch whose stress grows without end as the mesh is refined; in the jack that notch is filled by the
-# flare-bevel welds, which are checked by hand. It is left out of the reading (3 mm round it) and reported beside it. Comparison: Hertz line contact of a cylinder in a cylindrical seat with yield taken
+# flare-bevel welds, which are checked by hand. It is left out of the reading (3 mm around it) and reported beside it. Comparison: Hertz line contact of a cylinder in a cylindrical seat with yield taken
 # where the peak pressure is 1.67 Fy. Mesh sizes from OSJ_F16_H. Writes results/tables/fea_pin_seat.csv.
 
 # %%
@@ -1391,7 +1391,7 @@ if want("f16"):
         hertz = q_y * LPIN
         for h in [float(x) for x in os.environ.get("OSJ_F16_H", "0.03").split(",")]:
             tag = f"f16_pin_{int(round(idp * 1000))}_{int(round(h * 10000))}"
-            s = fea.Solid(tag, FEA / tag); occ = s.occ; th = 2 * h; zc = -(RI - RP) + 5e-5      # bar centre; 0.00005 in clear at the start, inside the contact law's reach
+            s = fea.Solid(tag, FEA / tag); occ = s.occ; th = 2 * h; zc = -(RI - RP) + 5e-5      # bar center; 0.00005 in clear at the start, inside the contact law's reach
             half = lambda v: occ.intersect([(3, v)], [(3, occ.addBox(0, -1, -5, 5, 2 + th, 10))])[0][0][1]
             pin = occ.intersect([(3, half(occ.addCylinder(0, 0, zc, 0, th, 0, RP)))], [(3, occ.addBox(-1, -1, -5, 5, 2 + th, 5 + zc + 0.45))])[0][0][1]
             pipe = occ.cut([(3, occ.addCylinder(0, 0, 0, 0, th, 0, RO))], [(3, occ.addCylinder(0, -1, 0, 0, 2 + th, 0, RI))])[0][0][1]
@@ -1459,7 +1459,7 @@ if want("f16"):
 # ratio (fc/Fc*)^2 + fb/Fb in a post is 1.0. Axial stress and bending are fitted across slices of each post every 2 in;
 # slices within half a post's depth of a clamp carry the clamp's local shear transfer and are reported apart
 # (`clamp_zone_peak_ratio`), as the notch readings of the other cases are.
-# The clamp blocks are centred 4.5 in from the ends of the lap unless OSJ_F18_CLAMP_C says otherwise (3.0 is where the
+# The clamp blocks are centered 4.5 in from the ends of the lap unless OSJ_F18_CLAMP_C says otherwise (3.0 is where the
 # frame model has them: a lap of 18 in then gives the maker's 12 in between clamps).
 # Cases from OSJ_F18_CASES as height_in x lap_in (default 120x36,120x24,96x36), mesh from OSJ_F18_H.
 # Writes results/tables/fea_lapped_shore.csv and lapped_shore_sections_<case>_<mesh>.csv.
@@ -1474,7 +1474,7 @@ if want("f18"):
         Fc_, Fb_, E_ = shr._post_limits(H)
         P = shr.shore(H, lap, with_slip=False)["allowable"]
         d = shr.POST["d"]; b = shr.POST["b"]; g = 0.02; ck_h = 3.0
-        cc_ = float(os.environ.get("OSJ_F18_CLAMP_C", "4.5"))                        # in from an end of the lap to a clamp's centre; 3.0 puts them where the frame model has them
+        cc_ = float(os.environ.get("OSJ_F18_CLAMP_C", "4.5"))                        # in from an end of the lap to a clamp's center; 3.0 puts them where the frame model has them
         kz = (up_bot_ := (H - lap) / 2) + cc_ - ck_h / 2, (H + lap) / 2 - cc_ - ck_h / 2   # bottoms of the two clamp blocks
         y0, y1 = -b / 2, b / 2
         lo_top, up_bot = (H + lap) / 2, (H - lap) / 2
@@ -1540,7 +1540,7 @@ if want("f18"):
 # ## f17 - a crib of 4x4s, two to a layer, standing out of level with a side load (`osj/kit.py` cribs)
 # Each piece is its own body; the layers rest on each other through contact pairs at the crossings (no tension,
 # friction 0.4*), so a crossing can lift. Weak springs hold each piece until its contacts close. The bottom layer is
-# fixed to the floor. A 6 x 6 x 3/8 steel seat (`kit` crib seat) is bonded on top, centred, and carries the load P with a
+# fixed to the floor. A 6 x 6 x 3/8 steel seat (`kit` crib seat) is bonded on top, centered, and carries the load P with a
 # side load of (tan 2 deg + 0.02) P along the top pieces: the crib 2 deg out of level with a 2 % side load, as in the
 # hand check (hardest crossing P/4 x (1 + offset / half the crossing spacing)). Wood isotropic at its across-grain
 # modulus, wet, elastic (the crossings' share of load, not their crushing); geometric nonlinearity on. Read: the force
@@ -1562,7 +1562,7 @@ if want("f17"):
     tilt = math.tan(math.radians(2.0)) + 0.02
     for cs in os.environ.get("OSJ_F17_CASES", "shortx4,shortx8,shortx12,longx12").split(","):
         cname, nl = cs.split("x"); nl = int(nl); cr = kit.CRIBS[cname]
-        Lp = cr.length; cc = (cr.usable_width - W4) / 2                              # crossing centres at +/- cc
+        Lp = cr.length; cc = (cr.usable_width - W4) / 2                              # crossing centers at +/- cc
         cap = cc - W4 / 2 > 3.0 - 0.5                                                # the 6 x 6 seat would not reach the top pieces:
         nlay = nl + (1 if cap else 0); Hc = nl * W4; Htop = nlay * W4                # a solid top layer of three 4x4s carries it
         allow_x = fcp * W4 * W4; PUSH = float(os.environ.get("OSJ_F17_PUSH", "0"))   # in, sideways travel of the seat (push mode)
@@ -1603,7 +1603,7 @@ if want("f17"):
             for i, (k, sg) in enumerate(pieces):
                 if k == 0:
                     continue
-                cx, cy = (0.0, sg * cc) if k % 2 == 0 else (sg * cc, 0.0)                # (the cap layer: one body, at its centre)
+                cx, cy = (0.0, sg * cc) if k % 2 == 0 else (sg * cc, 0.0)                # (the cap layer: one body, at its center)
                 n_ = s.nearest(cx, cy, k * W4 + W4 / 2)
                 for dof in (1, 2, 3):
                     e0 += 1; sp.append(f"*ELEMENT, TYPE=SPRING1, ELSET=WS{e0}\n{e0}, {n_}\n*SPRING, ELSET=WS{e0}\n{dof}\n{float(SPR if PUSH else 5.0)!r}")   # repr keeps the decimal point: CalculiX reads a bare "5" here as no stiffness

@@ -45,12 +45,12 @@ CAD: [`J1-C.step`](../../cad/step/J1-C.step) with pad and beam, [`J1-C_jack_only
 |---|---|---|---|---|---|---|
 | base plate | 1 | flat bar 3/8 x 4 | 4 (102) |  | 4 x 4 x 0.375 plate | 1.7 (0.771) |
 | body pipe | 1 | 2" Sch 40 pipe | 12 (305) |  | 2" Sch 40 pipe, square ends | 3.66 (1.66) |
-| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.062 hole, centred | 4 x 4 x 0.375 plate | 1.7 (0.771) |
+| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.062 hole, centered | 4 x 4 x 0.375 plate | 1.7 (0.771) |
 | jacking nut | 1 | coupling nut 1"-8 UNC | 0 (0) |  | 1"-8 UNC coupling nut, 2.75 long | 0.9 (0.408) |
 | jack screw | 1 | 1"-8 UNC rod | 10.1 (257) |  | 1"-8 UNC rod | 1.99 (0.903) |
 | stop nut | 1 | hex nut 1"-8 UNC | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.0907) |
 | head plate | 1 | flat bar 3/8 x 4 | 6 (152) |  | 4 x 6 x 0.375 head plate | 2.55 (1.16) |
-| saddle lug | 2 | flat bar 1/4 x 2 | 6 (152) | 1 x 5/16 hole each, centred | 0.25 x 2 flat on edge, 2.125 in (54 mm) clear between the pair | 1.7 (0.771) |
+| saddle lug | 2 | flat bar 1/4 x 2 | 6 (152) | 1 x 5/16 hole each, 1 in (25.4 mm) from the middle of its length; turn one lug end for end so the two lags miss each other | 0.25 x 2 flat on edge, 2.125 in (54 mm) clear between the pair | 1.7 (0.771) |
 | joist lags | 2 | lag 1/4 x 1-1/2 | 0 (0) |  | 1/4 x 1-1/2 hex lag screws, one through each lug into the joist | 0.04 (0.0181) |
 | side shims | 1 | shim set | 0 (0) |  | strips 2 x 6: two each of 1/16, 1/8 and 1/4 (sheet metal, hardboard, plywood) | 0.2 (0.0907) |
 
@@ -58,20 +58,20 @@ CAD: [`J1-C.step`](../../cad/step/J1-C.step) with pad and beam, [`J1-C_jack_only
 
 | joint | size | length, in (mm) |
 |---|---|---|
-| body pipe to base plate, all round | 5/32 in (4 mm) fillet | 7.5 (190) |
-| cap plate to pipe, all round | 5/32 in (4 mm) fillet | 7.5 (190) |
+| body pipe to base plate, all around | 5/32 in (4 mm) fillet | 7.5 (190) |
+| cap plate to pipe, all around | 5/32 in (4 mm) fillet | 7.5 (190) |
 | stop nut or collar to the screw end | 1/8 in (3.2 mm) fillet | 3.1 (78.7) |
-| head plate to the screw end, all round | 1/4 in (6.3 mm) fillet | 3.1 (78.7) |
+| head plate to the screw end, all around | 1/4 in (6.3 mm) fillet | 3.1 (78.7) |
 | saddle lugs to the head plate, both sides | 3/16 in (4.8 mm) fillet | 24 (610) |
 
 ### Steps
 
 1. **Cut** every piece in the cut list. Square the pipe ends: a 1/16 in (1.6 mm) gap under a square is the limit. Break all sharp edges.
-2. **Drill** (do not torch): one 5/16 in (7.9 mm) hole in the centre of each lug; one 1-1/16 in (27 mm) hole in the centre of the cap plate.
-3. **Base:** stand the pipe on the centre of the base plate, tack at four points, check it is square both ways, then weld all round.
+2. **Drill** (do not torch): one 5/16 in (7.9 mm) hole in the center of each lug; one 1-1/16 in (27 mm) hole in the center of the cap plate.
+3. **Base:** stand the pipe on the center of the base plate, tack at four points, check it is square both ways, then weld all around.
 4. **Screw:** weld the stop nut or collar on the bottom end of the screw, pass the screw up through the cap plate from below, then thread the jacking nut on from the top.
-5. **Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round. Weld the two lugs on edge along the plate, 2-1/8 in (54 mm) clear between them and square to it: a 2x offcut with a shim each side makes the spacer. Keep spatter off the threads with a wet rag or anti-spatter.
-6. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
+5. **Head:** center the head plate on the screw end, long side along the beam, tack, check square, weld all around. Weld the two lugs on edge along the plate, 2-1/8 in (54 mm) clear between them and square to it: a 2x cutoff with a shim each side makes the spacer. Keep spatter off the threads with a wet rag or anti-spatter.
+6. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all around.
 7. **Welds:** E7018 1/8 in (3.2 mm) stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in (25.4 mm) back from the joint and weld outdoors.
 8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
 9. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in (1.6 mm) across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
@@ -91,7 +91,7 @@ Closed height = pipe length + 3.88 in (98.6 mm) of plates and nut. Cut the pipe 
 | coupling nut 1"-8 UNC | 10 each | 113.90 | excerpt | ZORO-CN |
 | hex nut 1"-8 UNC | 10 each | 13.9 | excerpt | USCC |
 | lag 1/4 x 1-1/2 | 20 each | 1.8 | excerpt | ZORO-CN |
-| shim set | 10 each | 5 | estimate | offcuts of sheet metal, hardboard and plywood |
+| shim set | 10 each | 5 | estimate | cutoffs of sheet metal, hardboard and plywood |
 | electrodes, cut-off wheels, paint, one large drill bit |  | 78.7 | estimate | see osj/cost.py |
 
 Total $609 for 10, or $61 each; 19 % of that is estimated prices. Sources: [`docs/cost.md`](../cost.md); sellers, item numbers, wrench sizes and lubricant: [`docs/supplies.md`](../supplies.md).
@@ -174,9 +174,9 @@ No solid model was run for this design. The cap-plate and whole-jack models were
 
 ## Against joist loads (estimated)
 
-- 2x6 at 24 in (610 mm) centres spanning 12 ft (3.66 m): 750 lb (3.34 kN) holds it level under 50 psf (2.39 kPa); the joist reaches its own allowable bending stress 0.52 in (13.2 mm) past level, at 992 lb (4.41 kN) on the jack. Turning limit 6,230 lb (27.7 kN) and allowable 5,085 lb (22.6 kN) both cover that.
-- 2x8 at 24 in (610 mm) centres spanning 12 ft (3.66 m): 750 lb (3.34 kN) holds it level under 50 psf (2.39 kPa); the joist reaches its own allowable bending stress 0.36 in (9.1 mm) past level, at 1,138 lb (5.06 kN) on the jack. Turning limit 6,230 lb (27.7 kN) and allowable 5,085 lb (22.6 kN) both cover that.
-- 2x10 at 24 in (610 mm) centres spanning 12 ft (3.66 m): 750 lb (3.34 kN) holds it level under 50 psf (2.39 kPa); the joist reaches its own allowable bending stress 0.25 in (6.3 mm) past level, at 1,297 lb (5.77 kN) on the jack. Turning limit 6,230 lb (27.7 kN) and allowable 5,085 lb (22.6 kN) both cover that.
+- 2x6 at 24 in (610 mm) centers spanning 12 ft (3.66 m): 750 lb (3.34 kN) holds it level under 50 psf (2.39 kPa); the joist reaches its own allowable bending stress 0.52 in (13.2 mm) past level, at 992 lb (4.41 kN) on the jack. Turning limit 6,230 lb (27.7 kN) and allowable 5,085 lb (22.6 kN) both cover that.
+- 2x8 at 24 in (610 mm) centers spanning 12 ft (3.66 m): 750 lb (3.34 kN) holds it level under 50 psf (2.39 kPa); the joist reaches its own allowable bending stress 0.36 in (9.1 mm) past level, at 1,138 lb (5.06 kN) on the jack. Turning limit 6,230 lb (27.7 kN) and allowable 5,085 lb (22.6 kN) both cover that.
+- 2x10 at 24 in (610 mm) centers spanning 12 ft (3.66 m): 750 lb (3.34 kN) holds it level under 50 psf (2.39 kPa); the joist reaches its own allowable bending stress 0.25 in (6.3 mm) past level, at 1,297 lb (5.77 kN) on the jack. Turning limit 6,230 lb (27.7 kN) and allowable 5,085 lb (22.6 kN) both cover that.
 
 Worked through in [`docs/low_clearance.md`](../low_clearance.md).
 

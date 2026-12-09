@@ -1,6 +1,6 @@
 # Solid-model results as they stand
 
-Written by `analysis/20_solid_cases.py` from the tables in `results/tables/`. Each figure is from the finest finished mesh; the series beside it runs coarse to fine. What each case models is in [`docs/methods.md`](methods.md), section 5. **Ratings are first yield; collapse loads are shown only as margin.** Loads are in lb with kN in brackets; stresses are per 1,000 lb of load.
+Written by `analysis/20_solid_cases.py` from the tables in `results/tables/`. Each figure is from the finest finished mesh; the series beside it runs coarse to fine. What each case models is in [`docs/methods.md`](methods.md), section 5. **Ratings are first yield; collapse loads are shown only as margin.** Loads are in lb with kN in parentheses; stresses are per 1,000 lb of load.
 
 ## Head plate in bending (case f12)
 
@@ -50,7 +50,7 @@ Welded heads sit on the screw end; the loose heads of X1 and X2 sit on their wre
 | C1A | seat, nut loose, seat yields | none up to the largest load run | 34,810 lb (154.8 kN) | 0.14 / 0.085 in |
 | S1 | seat, nut loose, seat yields | none up to the largest load run | 34,810 lb (154.8 kN) | 0.14 / 0.085 in |
 
-## X1 and X2 base plates round the recessed nut (cases f6c, f6e)
+## X1 and X2 base plates around the recessed nut (cases f6c, f6e)
 
 | design | stress on the top face, 3 mm keep-out | first yield | plastic collapse (margin only) | collapse over the meshes, lb |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ Elastic buckling of a bonded model is an upper bound; the ratings use the column
 
 | pin double shear, allowable (the check) | pin double shear, nominal | load where the joint's drop is 3 times the elastic line (margin only) | over the meshes, lb | elastic drop |
 |---|---|---|---|---|
-| 8,283 lb (36.8 kN) | 16,567 lb (73.7 kN) | 10,580 lb (47.1 kN) | 10,730 / 10,640 / 10,600 / 10,580 at mesh 0.1 / 0.08 / 0.06 / 0.045 in | 0.57 thousandths of an inch per kip (14 micrometres) |
+| 8,283 lb (36.8 kN) | 16,567 lb (73.7 kN) | 10,580 lb (47.1 kN) | 10,730 / 10,640 / 10,600 / 10,580 at mesh 0.1 / 0.08 / 0.06 / 0.045 in | 0.57 thousandths of an inch per kip (14 micrometers) |
 
 TS is rated by its inner pipe as a column (2,322 lb (10.3 kN)), far below the pin joint. The joint softens by local yielding at the holes and bending of the pin before the pin shears.
 
@@ -161,9 +161,6 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1AR pin 0.74 pivot 2.75 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 17.8 ksi (123 MPa) | 19.8 ksi (137 MPa) | 20.1 ksi (138 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 25.3 ksi (174 MPa) | 34.7 ksi (239 MPa) | 38.5 ksi (266 MPa) | 0.57 deg | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 18.2 ksi (126 MPa) | 19.9 ksi (137 MPa) | 20.1 ksi (138 MPa) | not reached | 0.2 in (5.1 mm) |
-| C1AR pin 0.74 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 26.8 ksi (185 MPa) | 35.5 ksi (245 MPa) | 38.6 ksi (266 MPa) | 0.53 deg | 0.2 in (5.1 mm) |
-| C1AR pin 0.74 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 18.4 ksi (127 MPa) | 19.9 ksi (137 MPa) | 20.1 ksi (138 MPa) | not reached | 0.2 in (5.1 mm) |
-| C1AR pin 0.74 pivot 2.75 bed4 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 27.5 ksi (189 MPa) | 35.9 ksi (247 MPa) | 38.7 ksi (267 MPa) | 0.51 deg | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 5.5 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 20.0 ksi (138 MPa) | 20.4 ksi (141 MPa) | 20.2 ksi (139 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 5.5 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 33.1 ksi (229 MPa) | 38.9 ksi (268 MPa) | 39.6 ksi (273 MPa) | 0.32 deg | 0.2 in (5.1 mm) |
 | C1R pin 0.16 | 3,040 lb (13.5 kN) | 7.9 ksi (54 MPa) | 12.0 ksi (83 MPa) | 16.6 ksi (114 MPa) | 20.4 ksi (141 MPa) | not reached | 0.15 in (3.8 mm) |
@@ -183,8 +180,6 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1R pin 0.74 pivot 0 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.5 ksi (121 MPa) | 18.3 ksi (126 MPa) | 20.9 ksi (144 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 15.0 ksi (104 MPa) | 18.0 ksi (124 MPa) | 18.5 ksi (127 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 20.6 ksi (142 MPa) | 28.6 ksi (197 MPa) | 34.1 ksi (235 MPa) | not reached | 0.2 in (5.1 mm) |
-| C1R pin 0.74 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 15.3 ksi (105 MPa) | 18.0 ksi (124 MPa) | 18.5 ksi (127 MPa) | not reached | 0.2 in (5.1 mm) |
-| C1R pin 0.74 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 15.4 ksi (106 MPa) | 18.1 ksi (125 MPa) | 18.5 ksi (127 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 fine | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 15.0 ksi (104 MPa) | 18.0 ksi (124 MPa) | 18.6 ksi (128 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 fine | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 20.6 ksi (142 MPa) | 28.6 ksi (197 MPa) | 34.2 ksi (236 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 5.5 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 18.0 ksi (124 MPa) | 19.1 ksi (132 MPa) | 18.6 ksi (128 MPa) | not reached | 0.2 in (5.1 mm) |
@@ -295,7 +290,7 @@ A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel i
 | C1 base on a layer of 4x4s | wet | 6,057 lb (26.9 kN) | 15,180 lb (67.5 kN) | 2.51 | 17,990 lb (80.0 kN) |  | 24,230 lb (107.8 kN) | 0.15 in (3.8 mm) |
 | C1 base on a layer of 4x4s, 6 x 6 x 3/8 in (152 x 152 x 9.5 mm) plate | wet | 13,628 lb (60.6 kN) | 30,340 lb (135.0 kN) | 2.23 | 33,170 lb (147.5 kN) | 36,260 lb (161.3 kN) | 40,880 lb (181.8 kN) | 0.15 in (3.8 mm) |
 
-The hand allowable is the design value; the wood's mean crushing stress is 1.67 times it, so a bend near that multiple is what the hand check expects. The wood is taken isotropic at its across-grain values (`docs/methods.md`, section 5); the layer under the jack is a closed layer of loose pieces with a joint under the jack's centre (cribs: [`docs/site_kit.md`](site_kit.md)). In the jack-on-a-crib rows the load is on part of the wood's face; an isotropic plastic material carries such a load at about three times its crushing stress, which wood across the grain is not known to do, so those rows do not raise the hand allowable.
+The hand allowable is the design value; the wood's mean crushing stress is 1.67 times it, so a bend near that multiple is what the hand check expects. The wood is taken isotropic at its across-grain values (`docs/methods.md`, section 5); the layer under the jack is a closed layer of loose pieces with a joint under the jack's center (cribs: [`docs/site_kit.md`](site_kit.md)). In the jack-on-a-crib rows the load is on part of the wood's face; an isotropic plastic material carries such a load at about three times its crushing stress, which wood across the grain is not known to do, so those rows do not raise the hand allowable.
 
 ## A crib of 4x4s out of level with a side load (case f17)
 

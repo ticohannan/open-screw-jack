@@ -48,35 +48,35 @@ CAD: [`TS.step`](../../cad/step/TS.step) with pad and beam, [`TS_jack_only.step`
 | body pipe | 1 | 2-1/2" Sch 40 pipe | 60 (1,524) |  | 2-1/2" Sch 40 pipe, square ends | 29 (13.2) |
 | inner pipe | 1 | 2" Sch 40 pipe | 58 (1,473) | 19 x 0.688 cross holes at 3 in (76.2 mm) | 2" Sch 40 pipe, 0.688 cross holes at 3 in (76.2 mm) | 17.7 (8.03) |
 | pin | 1 | bolt 5/8 x 5 Gr 5 | 6 (152) |  | 0.625 in (15.9 mm) bolt used as the pin | 0.4 (0.181) |
-| cap plate | 1 | flat bar 1/2 x 4 | 4 (102) | 1 x 1.312 hole, centred | 4 x 4 x 0.5 plate | 2.27 (1.03) |
+| cap plate | 1 | flat bar 1/2 x 4 | 4 (102) | 1 x 1.312 hole, centered | 4 x 4 x 0.5 plate | 2.27 (1.03) |
 | guide sleeve | 1 | 1-1/4" Sch 80 pipe | 5 (127) |  | 1-1/4" Sch 80 pipe (ID 1.278) | 1.25 (0.567) |
 | jacking nut | 2 | heavy hex nut 1-1/4"-5 Acme | 0 (0) |  | two 1-1/4"-5 Acme heavy hex nuts, tack-welded together on the screw | 1.52 (0.689) |
 | jack screw | 1 | 1-1/4"-5 Acme rod | 13 (330) |  | 1-1/4"-5 Acme rod | 4 (1.81) |
 | stop nut | 1 | stop collar | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.0907) |
-| head plate | 1 | flat bar 1/2 x 4 | 8 (203) | 2 x 7/16 holes on the long centre line, 3/4 in (19 mm) from each end | 4 x 8 x 0.5 head plate | 4.54 (2.06) |
+| head plate | 1 | flat bar 1/2 x 4 | 8 (203) | 2 x 7/16 holes on the long center line, 3/4 in (19 mm) from each end | 4 x 8 x 0.5 head plate | 4.54 (2.06) |
 | lag screws | 6 | lag 3/8 x 4 | 0 (0) |  | 3/8 x 4 hex lag screws with washers (used when the jack is fastened down) | 0.72 (0.327) |
 
 ### Weld schedule
 
 | joint | size | length, in (mm) |
 |---|---|---|
-| body pipe to base plate, all round | 3/16 in (4.8 mm) fillet | 9 (229) |
-| cap plate to pipe, all round | 5/32 in (4 mm) fillet | 7.5 (190) |
-| guide sleeve to the underside of the cap plate, all round | 3/16 in (4.8 mm) fillet | 5.2 (132) |
+| body pipe to base plate, all around | 3/16 in (4.8 mm) fillet | 9 (229) |
+| cap plate to pipe, all around | 5/32 in (4 mm) fillet | 7.5 (190) |
+| guide sleeve to the underside of the cap plate, all around | 3/16 in (4.8 mm) fillet | 5.2 (132) |
 | stop nut or collar to the screw end | 1/8 in (3.2 mm) fillet | 3.9 (99.1) |
 | two jacking nuts to each other, 3 tacks | 1/8 in (3.2 mm) fillet | 1.5 (38.1) |
-| head plate to the screw end, all round | 1/4 in (6.3 mm) fillet | 3.9 (99.1) |
+| head plate to the screw end, all around | 1/4 in (6.3 mm) fillet | 3.9 (99.1) |
 
 ### Steps
 
 1. **Cut** every piece in the cut list. Square the pipe ends: a 1/16 in (1.6 mm) gap under a square is the limit. Break all sharp edges.
-2. **Drill** (do not torch): one 1-5/16 in (33.3 mm) hole in the centre of the cap plate; four 7/16 in (11.1 mm) holes in the base plate, 3/4 in (19 mm) in from each edge; two 7/16 in (11.1 mm) holes in the head or cap plate on its long centre line, 3/4 in (19 mm) from each end; 11/16 in (17.5 mm) cross holes through the inner pipe every 3 in (76.2 mm), and one through the outer pipe 2 in (50.8 mm) below its top.
-3. **Base:** stand the pipe on the centre of the base plate, tack at four points, check it is square both ways, then weld all round.
-4. **Guide:** centre the 1-1/4" Sch 80 sleeve on the underside of the cap plate around the hole (use the screw as an arbor) and weld all round.
+2. **Drill** (do not torch): one 1-5/16 in (33.3 mm) hole in the center of the cap plate; four 7/16 in (11.1 mm) holes in the base plate, 3/4 in (19 mm) in from each edge; two 7/16 in (11.1 mm) holes in the head or cap plate on its long center line, 3/4 in (19 mm) from each end; 11/16 in (17.5 mm) cross holes through the inner pipe every 3 in (76.2 mm), and one through the outer pipe 2 in (50.8 mm) below its top.
+3. **Base:** stand the pipe on the center of the base plate, tack at four points, check it is square both ways, then weld all around.
+4. **Guide:** center the 1-1/4" Sch 80 sleeve on the underside of the cap plate around the hole (use the screw as an arbor) and weld all around.
 5. **Screw:** weld the stop nut or collar on the bottom end of the screw, pass the screw up through the cap plate from below and the guide, then thread the jacking nut on from the top (two nuts run together and tack-welded to each other in three places).
 6. **Telescope:** slide the inner pipe into the outer, pin it, and fit the cap plate to the inner pipe.
-7. **Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round. Keep spatter off the threads with a wet rag or anti-spatter.
-8. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
+7. **Head:** center the head plate on the screw end, long side along the beam, tack, check square, weld all around. Keep spatter off the threads with a wet rag or anti-spatter.
+8. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all around.
 9. **Welds:** E7018 1/8 in (3.2 mm) stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in (25.4 mm) back from the joint and weld outdoors.
 10. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
 11. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in (1.6 mm) across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
@@ -108,7 +108,7 @@ Total $2,006 for 10, or $201 each; 6 % of that is estimated prices. Sources: [`d
 | failure mode | expected onset, lb (kN) | safety factor | allowable, lb (kN) |
 |---|---|---|---|
 | threads: turning under load | 6,548 (29.1) | 1 | 6,548 (29.1) |
-| column: with bow, off-centre load and the soft screw | 29,851 (133) | - | 7,100 (31.6) |
+| column: with bow, off-center load and the soft screw | 29,851 (133) | - | 7,100 (31.6) |
 | telescope: pin double shear | 16,567 (73.7) | 2 | 8,283 (36.8) |
 | top: bearing on wood | 17,726 (78.8) | - | 11,356 (50.5) |
 | head plate: first yield in bending | 11,739 (52.2) | 1 | 11,739 (52.2) |
@@ -153,7 +153,7 @@ Total $2,006 for 10, or $201 each; 6 % of that is estimated prices. Sources: [`d
 
 **Reading.** Lags keep the jack from being kicked out and tie it to the house. They are minimal bracing: they hold the jack, not the house.
 
-### 4. Column with bow, off-centre load and the soft screw (AISC 360 H1 for pipe, NDS 15.4 for the post)
+### 4. Column with bow, off-center load and the soft screw (AISC 360 H1 for pipe, NDS 15.4 for the post)
 
 | height, ft (m) | allowable, lb (kN) | governed by | elastic buckling load, lb (kN) | bow at allowable, in (mm) | bow at 1,500 lb (6.67 kN), in (mm) | bow at 1,500 lb (6.67 kN) left on (creep 1.5), in (mm) |
 |---|---|---|---|---|---|---|

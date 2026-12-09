@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright (c) 2026, Tico Hannan
-"""Add metric values in brackets to hand-written pages:  python tools/dual_units.py README.md docs/methods.md
+"""Add metric values in parentheses to hand-written pages:  python tools/dual_units.py README.md docs/methods.md
 Safe to run again: values that already have their bracket are left alone (osj/units.py)."""
 import sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]

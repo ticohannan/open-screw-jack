@@ -47,31 +47,31 @@ CAD: [`C1A.step`](../../cad/step/C1A.step) with pad and beam, [`C1A_jack_only.st
 |---|---|---|---|---|---|---|
 | base plate | 1 | flat bar 3/8 x 4 | 4 (102) |  | 4 x 4 x 0.375 plate | 1.7 (0.771) |
 | body pipe | 1 | 2" Sch 40 pipe | 12 (305) |  | 2" Sch 40 pipe, square ends | 3.66 (1.66) |
-| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.312 hole, centred | 4 x 4 x 0.375 plate | 1.7 (0.771) |
+| cap plate | 1 | flat bar 3/8 x 4 | 4 (102) | 1 x 1.312 hole, centered | 4 x 4 x 0.375 plate | 1.7 (0.771) |
 | jacking nut | 2 | heavy hex nut 1-1/4"-5 Acme | 0 (0) |  | two 1-1/4"-5 Acme heavy hex nuts, tack-welded together on the screw | 1.52 (0.689) |
 | jack screw | 1 | 1-1/4"-5 Acme rod | 9.88 (251) |  | 1-1/4"-5 Acme rod | 3.04 (1.38) |
 | stop nut | 1 | stop collar | 0 (0) |  | nut or collar welded on the bottom of the screw (over-travel stop) | 0.2 (0.0907) |
-| head plate | 1 | flat bar 3/8 x 4 | 6 (152) | 2 x 7/16 holes on the long centre line, 3/4 in (19 mm) from each end | 4 x 6 x 0.375 head plate | 2.55 (1.16) |
+| head plate | 1 | flat bar 3/8 x 4 | 6 (152) | 2 x 7/16 holes on the long center line, 3/4 in (19 mm) from each end | 4 x 6 x 0.375 head plate | 2.55 (1.16) |
 | lag screws | 2 | lag 3/8 x 4 | 0 (0) |  | 3/8 x 4 hex lag screws with washers (used when the jack is fastened down) | 0.24 (0.109) |
 
 ### Weld schedule
 
 | joint | size | length, in (mm) |
 |---|---|---|
-| body pipe to base plate, all round | 5/32 in (4 mm) fillet | 7.5 (190) |
-| cap plate to pipe, all round | 5/32 in (4 mm) fillet | 7.5 (190) |
+| body pipe to base plate, all around | 5/32 in (4 mm) fillet | 7.5 (190) |
+| cap plate to pipe, all around | 5/32 in (4 mm) fillet | 7.5 (190) |
 | stop nut or collar to the screw end | 1/8 in (3.2 mm) fillet | 3.9 (99.1) |
 | two jacking nuts to each other, 3 tacks | 1/8 in (3.2 mm) fillet | 1.5 (38.1) |
-| head plate to the screw end, all round | 1/4 in (6.3 mm) fillet | 3.9 (99.1) |
+| head plate to the screw end, all around | 1/4 in (6.3 mm) fillet | 3.9 (99.1) |
 
 ### Steps
 
 1. **Cut** every piece in the cut list. Square the pipe ends: a 1/16 in (1.6 mm) gap under a square is the limit. Break all sharp edges.
-2. **Drill** (do not torch): one 1-5/16 in (33.3 mm) hole in the centre of the cap plate; two 7/16 in (11.1 mm) holes in the head or cap plate on its long centre line, 3/4 in (19 mm) from each end.
-3. **Base:** stand the pipe on the centre of the base plate, tack at four points, check it is square both ways, then weld all round.
+2. **Drill** (do not torch): one 1-5/16 in (33.3 mm) hole in the center of the cap plate; two 7/16 in (11.1 mm) holes in the head or cap plate on its long center line, 3/4 in (19 mm) from each end.
+3. **Base:** stand the pipe on the center of the base plate, tack at four points, check it is square both ways, then weld all around.
 4. **Screw:** weld the stop nut or collar on the bottom end of the screw, pass the screw up through the cap plate from below, then thread the jacking nut on from the top (two nuts run together and tack-welded to each other in three places).
-5. **Head:** centre the head plate on the screw end, long side along the beam, tack, check square, weld all round. Keep spatter off the threads with a wet rag or anti-spatter.
-6. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all round.
+5. **Head:** center the head plate on the screw end, long side along the beam, tack, check square, weld all around. Keep spatter off the threads with a wet rag or anti-spatter.
+6. **Cap:** lower the screw into the pipe, seat the cap plate square on the pipe and weld all around.
 7. **Welds:** E7018 1/8 in (3.2 mm) stick in one pass, or E71T-11 flux core in two passes, to the sizes in the weld schedule. Clean mill scale to bright metal at every joint. Buy the rod and every welded nut in plain (black) finish. Do not weld galvanized or zinc-plated parts: if a plated part must be used, grind the plating off 1 in (25.4 mm) back from the joint and weld outdoors.
 8. **Finish:** wire-brush, paint everything except the threads and the nut seat, and grease those with a moly EP grease (`docs/supplies.md`).
 9. **Check before first use:** the screw turns freely through its travel; the head is square to the screw within 1/16 in (1.6 mm) across the plate; no weld has undercut or cracks. Then proof-load it once to 1.5 times the load it will carry, with cribbing beside it, and look again.
@@ -182,7 +182,7 @@ Sideways force the leaning jack returns to the house (positive) or needs from it
 
 ## Against the McIlhenny house demands
 
-- Braced allowable 9,197 lb (40.9 kN) against 6,080 lb (a pier with both neighbours unloaded): meets it.
+- Braced allowable 9,197 lb (40.9 kN) against 6,080 lb (a pier with both neighbors unloaded): meets it.
 - Free-standing allowable at 2 degrees 4,830 lb (21.5 kN) against 3,040 lb (one pier while lifting): meets it.
 - Turning limit 6,548 lb (29.1 kN) against 4,560 lb (leading the lift): meets it.
 
@@ -209,7 +209,7 @@ Method levels: hand (closed-form), model (beam, frame or stack model), solid FE 
 | [Threads: holding, and turning under load](../evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 10 rows |
 | [Welds](../evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 10 rows |
 | [Lean, racking and tipping when the jack stands free](../evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row<br>solid FE: `results/tables/fea_rocking.csv`: 12 rows, finest mesh 0.2 in (5.1 mm), up to 110,885 nodes, 0 of 12 ran to the end of the load step |
-| [A beam whose underside is not level](../evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 34 rows, finest mesh 0.1 in (2.5 mm), up to 186,776 nodes, all ran to the end<br>solid FE (generic case, not this build): `results/tables/fea_tall_head_bed.csv`: 14 rows, finest mesh 0.25 in (6.3 mm), up to 230,263 nodes, all ran to the end |
+| [A beam whose underside is not level](../evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 35 rows, finest mesh 0.1 in (2.5 mm), up to 186,776 nodes, all ran to the end<br>solid FE (generic case, not this build): `results/tables/fea_tall_head_bed.csv`: 14 rows, finest mesh 0.25 in (6.3 mm), up to 230,263 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 10 rows<br>solid FE: `results/tables/fea_whole_jack_buckling.csv`: 1 row, up to 36,385 nodes |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](../evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |

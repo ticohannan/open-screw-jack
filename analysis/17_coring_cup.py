@@ -25,7 +25,7 @@ X1 = dz.BY_KEY["X1"]
 HOLE_MIN = dz.pad_hole_d(X1)   # the hanging nut's corners plus clearance, in
 DEPTH = X1.below[1] - PAD + 0.5      # the nut and screw end plus 1/2 in for loose soil
 
-# cup: 1-1/2 in Sch 40 pipe, outside edge bevelled sharp at the bottom, 1/4 in disc welded on top
+# cup: 1-1/2 in Sch 40 pipe, outside edge beveled sharp at the bottom, 1/4 in disc welded on top
 CUP_OD, CUP_ID, CUP_L, DISC_T = 1.900, 1.610, 1.5, 0.25
 PLATE_T, NUT_H = 0.375, 0.859  # 4 x 4 x 3/8 reaction plate; 1"-8 hex nut (55/64 in high, ASME B18.2.2 nominal)
 PUCK = 1.5                     # 2x scrap, 4 x 4, drilled 1-1/8 in through the middle
@@ -87,9 +87,9 @@ fz = pd.DataFrame(rows); fz.to_csv(TAB / "coring_force.csv", index=False)
 print(st.to_string(index=False)); print(fz.to_string(index=False))
 
 # %%
-BUY = [("1-1/2\" Sch 40 black pipe offcut, 2 in", 2.00, "estimate", "shop scrap or a nipple; cut the threads off"),
-       ("1/4 x 2 in disc and 3/8 x 4 x 4 plate", 3.00, "estimate", "flat-bar offcuts [SSLP]"),
-       ("1\"-8 plain rod, 3-1/4 in", 3.40, "excerpt", "offcut of the X1 stick, Bolt Depot 23615 [BOLTDEPOT]"),
+BUY = [("1-1/2\" Sch 40 black pipe cutoff, 2 in", 2.00, "estimate", "shop scrap or a nipple; cut the threads off"),
+       ("1/4 x 2 in disc and 3/8 x 4 x 4 plate", 3.00, "estimate", "flat-bar cutoffs [SSLP]"),
+       ("1\"-8 plain rod, 3-1/4 in", 3.40, "excerpt", "cutoff of the X1 stick, Bolt Depot 23615 [BOLTDEPOT]"),
        ("1\"-8 plain hex nut", 1.39, "excerpt", "US Cargo Control HNG2-100 [USCC]"),
        ("three 2x4 x 4 in pucks, 1-1/8 hole", 0.0, "estimate", "scrap"),
        ("3/8 steel bar, 12 in (turning bar)", 2.00, "estimate", "any 3/8 rod or a long bolt")]
@@ -119,7 +119,7 @@ zp = GAP - P0 - PLATE_T
 ax.add_patch(Rectangle((-2, zp), 4, PLATE_T, fc="#6f7b85", ec="k")); ax.add_patch(Rectangle((-0.75, zp - NUT_H), 1.5, NUT_H, fc="#555", ec="k"))
 ax.add_patch(Rectangle((-2, zp + PLATE_T), 4, P0, fc="#d9b38c", ec="k"))
 for txt, z in (("pucks", zp + PLATE_T + P0 / 2), ("reaction plate", zp + PLATE_T / 2), ("nut welded under the plate", zp - NUT_H / 2),
-               ("screw", zc + CUP_L + DISC_T + 0.5), ("disc", zc + CUP_L + DISC_T / 2), ("cup, bevelled edge down", zc + CUP_L / 2)):
+               ("screw", zc + CUP_L + DISC_T + 0.5), ("disc", zc + CUP_L + DISC_T / 2), ("cup, beveled edge down", zc + CUP_L / 2)):
     ax.annotate(txt, (2.1 if "pl" in txt or "puck" in txt else 1.1, z), (3.0, z), fontsize=8, va="center", arrowprops=dict(arrowstyle="-", lw=0.5))
 ax.plot([-6, 6], [0, 0], "k", lw=1); ax.set_xlim(-6, 6.5); ax.set_ylim(-5.5, GAP + 1.6); ax.set_aspect("equal")
 ax.set_ylabel("in above the ground"); ax.set_xlabel("in"); ax.set_title(f"Coring press under a {GAP:g} in gap, stage 1", fontsize=9)
@@ -128,7 +128,7 @@ fig.tight_layout(); fig.savefig(FIG / "CP_press.png", dpi=130); plt.close(fig)
 # %% [markdown]
 # ## CAD: the two weldments as STEP
 # `cad/step/coring_press.step`: the cup with its disc and screw, and the reaction plate with its nut, placed as at the
-# start of stage 1. Plain cylinders for the threads; the bevel on the cup is modelled.
+# start of stage 1. Plain cylinders for the threads; the bevel on the cup is modeled.
 
 # %%
 import cadquery as cq
@@ -158,7 +158,7 @@ A, B = kit.PAD_A, kit.PAD_B
 def mm(x): return f"{x * 25.4:.0f} mm"
 L = ["# Coring press for the X1 hole", "",
      f"X1's nut hangs below its base plate, so the pad needs a {inch(HP)} hole and the ground under it a hole {HG:g} in ({mm(HG)}) across and "
-     f"{frac(DEPTH)} in ({mm(DEPTH)}) deep; other pages round the depth to 5 in. Under a beam with a {inch(GAP)} gap there is no room to drive a tool straight down, so the beam is the reaction: "
+     f"{frac(DEPTH)} in ({mm(DEPTH)}) deep; other pages around the depth to 5 in. Under a beam with a {inch(GAP)} gap there is no room to drive a tool straight down, so the beam is the reaction: "
      "a cup on a short screw is turned down into the clay, then backed out with the core in it. "
      "Pads, packers and cribs named here are defined in [`docs/site_kit.md`](site_kit.md); the jack is in [`docs/low_clearance.md`](low_clearance.md).", "",
      "![press](../results/figs/CP_press.png)", "",
@@ -168,15 +168,15 @@ L = ["# Coring press for the X1 hole", "",
      f"| cup | 1-1/2 in Sch 40 black pipe ({CUP_OD:.3f} in OD, {CUP_ID:.3f} in ID; {mm(CUP_OD)} / {mm(CUP_ID)}) | {inch(CUP_L)} long, ends square | grind the outside of one end to a sharp edge, about 30 degrees, leaving the bore untouched; "
      "drill two 3/8 in (10 mm) holes through both walls, 1/2 in (13 mm) below the other end, for the turning bar |",
      f"| disc | 1/4 in flat bar | 2 x 2 in ({mm(2)}), corners knocked off | none |",
-     f"| screw | 1\"-8 plain all-thread (an X1 offcut) | {inch(SCREW_L, 0)} long | chamfer both ends so the nut starts |",
+     f"| screw | 1\"-8 plain all-thread (an X1 cutoff) | {inch(SCREW_L, 0)} long | chamfer both ends so the nut starts |",
      "| reaction plate | 3/8 in flat bar | 4 x 4 in (102 x 102 mm) | drill 1-1/8 in (29 mm) in the middle |",
      "| nut | 1\"-8 plain hex nut | | none |",
-     f"| pucks | treated 2x4 or 2x6 offcut | three, 4 x 4 in ({mm(4)}) by {inch(PUCK)} | drill 1-1/8 in (29 mm) through the middle of each |",
+     f"| pucks | treated 2x4 or 2x6 cutoff | three, 4 x 4 in ({mm(4)}) by {inch(PUCK)} | drill 1-1/8 in (29 mm) through the middle of each |",
      f"| shims | 1/4 in plywood | two, 4 x 4 in | drill 1-1/8 in (29 mm) |",
      "| turning bar | 3/8 in steel rod or a long 3/8 bolt | 12 in (305 mm) | none |", "",
      "## Build", "",
-     "1. Tack the disc on the square end of the cup, centred. Weld all round with a 1/8 in (3 mm) fillet.",
-     "2. Stand the screw upright in the middle of the disc. Check it square to the disc from two sides, tack, check again, then weld all round with a 3/16 in (5 mm) fillet. "
+     "1. Tack the disc on the square end of the cup, centered. Weld all around with a 1/8 in (3 mm) fillet.",
+     "2. Stand the screw upright in the middle of the disc. Check it square to the disc from two sides, tack, check again, then weld all around with a 3/16 in (5 mm) fillet. "
      "The cup must run true when the screw turns: spin it in the nut and look for wobble before the final weld.",
      "3. Thread the nut onto a spare piece of rod, pass the rod through the plate's hole, and hold the nut against the plate so the two are in line. Weld the nut to the plate on three flats. Remove the rod.",
      "4. Clean spatter off the thread; run the nut over the full length of the screw. Grease the thread.",
@@ -188,7 +188,7 @@ L = ["# Coring press for the X1 hole", "",
      f"2. **Clear and level** the ground for the pad: {inch(A.layers[0].length)} across the beam and {inch(A.layers[0].width, 0)} along it for pad A. "
      f"For pad B under this gap, scrape a recess {inch(B.layers[1].width, 0)} across by {inch(B.layers[1].length)} along the beam and {inch(B.layers[1].t)} deep with a flat spade or a hoe worked from the side, "
      "and lay the two lower boards in it with their notches together; core through the notch.",
-     "3. **Mark the centre** under the beam's centre line.",
+     "3. **Mark the center** under the beam's center line.",
      f"4. **Set the press:** stand the cup on the mark, bevel down, with the plate screwed down close to the disc. Slide the first pucks in on top of the plate and turn the plate up by hand until the top puck is tight against the beam. Use shims to take up the last {inch(0.25, 0)}.",
      "5. **Core:** put the bar through the cup and turn it clockwise seen from above. The plate cannot turn (it is pinned between the pucks and the beam by the push), so the screw winds the cup down, 1/8 in (3 mm) a turn. "
      "Count turns and stop at the number in the stage table, or sooner if it stalls.",
@@ -217,7 +217,7 @@ L += ["", f"The push is a few hundred pounds at most, well under the dead load o
 for _, r in by.iterrows():
     L.append(f"| {r['item']} | {r['cost, $']:.2f} | {r.status} | {r.source} |")
 X2_ = dz.BY_KEY["X2"]
-L += ["", f"About ${tot:.0f} for offcuts and one nut.", "",
+L += ["", f"About ${tot:.0f} for cutoffs and one nut.", "",
       "## X2", "",
       f"X2 needs a {dz.ground_hole_d(X2_):g} in ({mm(dz.ground_hole_d(X2_))}) hole in the ground and a {inch(dz.pad_hole_d(X2_))} hole in the pad. "
       f"The cup is 2-1/2 in Sch 40 pipe (2.875 in OD), which clears the nut's corners ({X2_.af / math.cos(math.radians(30)):.2f} in) by about 1/8 in on the diameter. "

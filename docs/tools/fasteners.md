@@ -2,6 +2,10 @@
 
 Calculated, not tested. Reference design values for normal load duration, Southern Pine (specific gravity 0.55). Written by `analysis/tools/T01_fasteners.py`; formulas in `osj/tools/fasteners.py`; tables in `results/tools/`. Sources are tagged as in [`docs/bibliography.md`](../bibliography.md); a `*` marks a value recalled and not yet confirmed.
 
+![what is checked](../../results/figs/T01_checks.png)
+
+All four are hand calculations (NDS yield-limit equations and the elastic method for groups); none is a solid model and none was tested.
+
 ## One nail through a 2x into Southern Pine
 
 | nail | size | lateral value Z | yield mode | wet in service (x 0.7*) | toe-nailed | load/slip modulus* |
@@ -25,7 +29,7 @@ The same function against a published table of toe-nailed values [AWC-DA2]:
 
 A 2x4 cleat 30 in (762 mm) long nailed to the wall plate with 16d common nails in two rows 1-1/2 in (38 mm) apart [DHS-BIPS08]; the raker pushes along it.
 
-| nails | raker angle | push off the rows' centre line | worst nail / even share | allowable along the plate | same, wet | horizontal load held |
+| nails | raker angle | push off the rows' center line | worst nail / even share | allowable along the plate | same, wet | horizontal load held |
 |---|---|---|---|---|---|---|
 | 20 | 60 deg | 0.0 in (0.0 mm) | 1.00 | 3,072 lb (13.7 kN) | 2,150 lb (9.6 kN) | 1,774 lb (7.9 kN) |
 | 20 | 60 deg | 0.5 in (12.7 mm) | 1.01 | 3,044 lb (13.5 kN) | 2,131 lb (9.5 kN) | 1,758 lb (7.8 kN) |
@@ -55,7 +59,7 @@ Load hung from the ledger 260 lb/ft (387 kg/m), 24 ft (7.3 m) of wall taken as o
 
 3/8 x 3 in lags through a 1/4 in (6.4 mm) plate, six per end in two rows of three, 3 in (76 mm) apart along the brace and rows 1-1/2 in (38 mm) apart. One lag: 288 lb (1,282 N) loaded along the grain, 192 lb (855 N) across it (`osj.checks.lag_lateral_steel_plate`).
 
-| pull off the group's centre line | brace tension | worst lag | within the value along the grain | within the value across the grain | group allowable along the grain |
+| pull off the group's center line | brace tension | worst lag | within the value along the grain | within the value across the grain | group allowable along the grain |
 |---|---|---|---|---|---|
 | 0.0 in (0.0 mm) | 1,464 lb (6.5 kN) | 244 lb (1,085 N) | yes | no | 1,730 lb (7.7 kN) |
 | 0.5 in (12.7 mm) | 1,464 lb (6.5 kN) | 264 lb (1,174 N) | yes | no | 1,599 lb (7.1 kN) |

@@ -69,7 +69,7 @@ def cutlist(j: Jack):
     bb, bt = j.base
     if j.recess:
         from .designs import plate_hole_d
-        lagh = f"1 x {plate_hole_d(j):g} hole, centred (the jacking nut passes through it)"
+        lagh = f"1 x {plate_hole_d(j):g} hole, centered (the jacking nut passes through it)"
     add("base plate", _flat(bt, bb), bb, f"{bb:g} x {bb:g} x {bt:g} plate", holes=lagh, weight=_wt_flat(bt, bb, bb))
     if j.recess:
         Lr = rod_length(j)
@@ -91,12 +91,12 @@ def cutlist(j: Jack):
             add("pin", ("hardware", "bolt 1/2 x 6 A307" if pd_ <= 0.5 else "bolt 5/8 x 5 Gr 5"), 6, f'{pd_:g} in bolt used as the pin', weight=0.4)
         cb, ct = j.cap
         hole = D + j.hole_clear
-        add("cap plate", _flat(ct, cb), cb, f"{cb:g} x {cb:g} x {ct:g} plate", holes=f"1 x {hole:.3f} hole, centred",
+        add("cap plate", _flat(ct, cb), cb, f"{cb:g} x {cb:g} x {ct:g} plate", holes=f"1 x {hole:.3f} hole, centered",
             weight=_wt_flat(ct, cb, cb))
         if j.guide_plate:
             gs, gt = j.guide_plate
             add("guide plate", _flat(gt, 3.0), gs, f"{gs:g} x {gs:g} x {gt:g} plate (corners clipped to fit the bore)",
-                holes=f"1 x {hole:.3f} hole, centred", weight=_wt_flat(gt, gs, gs))
+                holes=f"1 x {hole:.3f} hole, centered", weight=_wt_flat(gt, gs, gs))
         elif j.guide_len:
             gp = j.guide_pipe or Pipe("1-1/4", 80)
             add("guide sleeve", _pipe(gp), j.guide_len, f"{gp.label} pipe (ID {gp.ID:.3f})", weight=_wt_pipe(gp, j.guide_len))
@@ -130,7 +130,7 @@ def cutlist(j: Jack):
             weight=_wt_flat(.25, 4, 6))
         if j.lag:
             add("top cap plate", _flat(0.375, 4.0), 8.0, "4 x 8 x 3/8 plate on top of the post, long side along the beam",
-                holes="2 x 7/16 holes on the long centre line, 3/4 in from each end", weight=_wt_flat(.375, 4, 8))
+                holes="2 x 7/16 holes on the long center line, 3/4 in from each end", weight=_wt_flat(.375, 4, 8))
             add("top cap straps", _flat(0.25, 4.0), 4.0, "four 1/4 x 4 flats, 4 long, welded square under the cap plate around the post", qty=4,
                 holes="1 x 5/16 hole each (screw into the post)", weight=_wt_flat(.25, 4, 4))
         add("post", ("lumber", "4x4" if p_["d"] < 5 else ("4x6" if p_["b"] < 5 else "6x6")), p_["length"],
@@ -142,23 +142,23 @@ def cutlist(j: Jack):
                 weight=STEEL_LB_IN3 * 0.866 * j.af**2 * j.nut_h * 0.62)
         else:
             if j.head_nut:
-                add("head nut", ("hardware", f"hex nut {lab}"), 0, f"{lab} hex nut, plain finish, welded round the screw's top flush with its end; the loose head sits on it",
+                add("head nut", ("hardware", f"hex nut {lab}"), 0, f"{lab} hex nut, plain finish, welded around the screw's top flush with its end; the loose head sits on it",
                     weight=STEEL_LB_IN3 * (0.866 * j.head_af**2 - math.pi / 4 * D**2) * j.head_nut)
             if kind == "swivel" and not j.loose_head:
                 add("head cup", _pipe(Pipe("1-1/2")), 1.0, '1-1/2" Sch 40 pipe cup under the head plate', weight=_wt_pipe(Pipe("1-1/2"), 1))
             w, L = (4.0, tb) if j.key == "M1-H" else (tb, j.head_len or tb)
-            hh = f'{lag["head_n"]} x 7/16 holes on the long centre line, 3/4 in from each end' if lag.get("head_n") else ""
+            hh = f'{lag["head_n"]} x 7/16 holes on the long center line, 3/4 in from each end' if lag.get("head_n") else ""
             if j.loose_head:
                 hh = "none (solid plate)"
             add("head plate", _flat(tt, w), L, f"{w:g} x {L:g} x {tt:g} head plate", holes=hh, weight=_wt_flat(tt, w, L))
             if j.loose_head:
                 from .designs import head_collar, COLLAR_H
                 cp = head_collar(j)
-                add("head collar", _pipe(cp), COLLAR_H, f'{cp.label} pipe, {COLLAR_H:g} in slice, tack-welded centred under the head plate', weight=_wt_pipe(cp, COLLAR_H))
+                add("head collar", _pipe(cp), COLLAR_H, f'{cp.label} pipe, {COLLAR_H:g} in slice, tack-welded centered under the head plate', weight=_wt_pipe(cp, COLLAR_H))
             if j.lugs:
                 lh, lt, gap = j.lugs
                 add("saddle lug", _flat(lt, lh), L, f"{lt:g} x {lh:g} flat on edge, {gap:g} in clear between the pair", qty=2,
-                    holes="1 x 5/16 hole each, centred", weight=_wt_flat(lt, lh, L))
+                    holes="1 x 5/16 hole each, 1 in from the middle of its length; turn one lug end for end so the two lags miss each other", weight=_wt_flat(lt, lh, L))
                 add("joist lags", ("hardware", "lag 1/4 x 1-1/2"), 0, "1/4 x 1-1/2 hex lag screws, one through each lug into the joist", qty=2, weight=0.02)
                 add("side shims", ("hardware", "shim set"), 0, "strips 2 x 6: two each of 1/16, 1/8 and 1/4 (sheet metal, hardboard, plywood)", weight=0.2)
     if lag:
@@ -175,43 +175,43 @@ def welds(j: Jack):
         return W
     if j.recess:
         per = 6 * j.af / math.sqrt(3)
-        W.append(("jacking nut to base plate, all round, top face", j.weld[0], per))
-        W.append(("jacking nut to base plate, all round, underside", j.weld[0], per))
+        W.append(("jacking nut to base plate, all around, top face", j.weld[0], per))
+        W.append(("jacking nut to base plate, all around, underside", j.weld[0], per))
         if nut_kind(j) == "double":
-            W.append(("lower jacking nut to upper, all round", 0.1875, per))
-        W.append(("wrench nut to the screw, all round, top and bottom", 0.1875, 2 * math.pi * j.screw.D))
+            W.append(("lower jacking nut to upper, all around", 0.1875, per))
+        W.append(("wrench nut to the screw, all around, top and bottom", 0.1875, 2 * math.pi * j.screw.D))
         W.append(("stop: a weld bead across the bottom end of the screw, after assembly", 0.125, 1.0))
     elif j.body:
-        W.append(("body pipe to base plate, all round", w, math.pi * j.body.OD))
+        W.append(("body pipe to base plate, all around", w, math.pi * j.body.OD))
         capon = j.tele["inner"] if j.tele else j.body
-        W.append(("cap plate to pipe, all round", min(w, capon.t_nom), math.pi * capon.OD))
+        W.append(("cap plate to pipe, all around", min(w, capon.t_nom), math.pi * capon.OD))
         if j.guide_plate:
             W.append(("guide plate to the pipe bore, 4 tacks of 1 in", 0.1875, 4.0))
         elif j.guide_len:
             gp = j.guide_pipe or Pipe("1-1/4", 80)
-            W.append(("guide sleeve to the underside of the cap plate, all round", 0.1875, math.pi * gp.OD))
+            W.append(("guide sleeve to the underside of the cap plate, all around", 0.1875, math.pi * gp.OD))
         W.append(("stop nut or collar to the screw end", 0.125, math.pi * j.screw.D))
         if nut_kind(j) == "double":
             W.append(("two jacking nuts to each other, 3 tacks", 0.125, 1.5))
     elif j.post:
-        W.append(("screw to base plate, all round", 0.25, math.pi * j.screw.D))
+        W.append(("screw to base plate, all around", 0.25, math.pi * j.screw.D))
         W.append(("socket box corners and box to socket plate", 0.1875, 4 * 6.0 + 16.0))
         if j.lag:
             W.append(("top cap straps: corners and straps to cap plate", 0.1875, 4 * 4.0 + 16.0))
     kind = j.top[0]
     if not j.post:
         if kind == "nut":
-            W.append(("head nut to the screw end, all round", 0.1875, math.pi * j.screw.D))
+            W.append(("head nut to the screw end, all around", 0.1875, math.pi * j.screw.D))
         elif j.loose_head:
             from .designs import COLLAR_TACK
             leg, Lt, n = COLLAR_TACK
             W.append((f"head collar to the underside of the head plate, {n} tacks equally spaced", leg, n * Lt))
             if j.head_nut:
-                W.append(("head nut to the screw, all round on its underside", 0.1875, math.pi * j.screw.D))
+                W.append(("head nut to the screw, all around on its underside", 0.1875, math.pi * j.screw.D))
         elif kind == "swivel":
-            W.append(("cup to the underside of the head plate, all round", 0.1875, math.pi * 1.9))
+            W.append(("cup to the underside of the head plate, all around", 0.1875, math.pi * 1.9))
         else:
-            W.append(("head plate to the screw end, all round", 0.25, math.pi * j.screw.D))
+            W.append(("head plate to the screw end, all around", 0.25, math.pi * j.screw.D))
         if j.lugs:
             W.append(("saddle lugs to the head plate, both sides", 0.1875, 4 * (j.head_len or j.top[1])))
     return W
