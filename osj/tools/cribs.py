@@ -111,12 +111,15 @@ def push_readings(tables_dir, push_table, checks_table=None):
         if f is not None:
             d = pd.read_csv(f); kn = push_knee(d.travel_in, d.side_force_lb)
         tip_h = r.hand_tip_share * r.height_to_load_in                 # half-width the hand check tips about, in
-        rows.append(dict(crib=c, layers=int(n), run=("along the base pieces" if dof == 1 else "across the base pieces") + ("" if spr == 5.0 else f", springs {spr:g} lb/in") + ("" if float(r.load_lb) == 6080.0 else f", load {float(r.load_lb):,.0f} lb"), mesh_h_in=r.mesh_h_in, load_lb=r.load_lb, push_in=r.push_in, travel_end_in=r.travel_end_in, solver_rung=r.solver_rung,
+        rows.append(dict(spring_lb_in=spr, crib=c, layers=int(n), run=("along the base pieces" if dof == 1 else "across the base pieces") + ("" if spr == 5.0 else f", springs {spr:g} lb/in") + ("" if float(r.load_lb) == 6080.0 else f", load {float(r.load_lb):,.0f} lb"), mesh_h_in=r.mesh_h_in, load_lb=r.load_lb, push_in=r.push_in, travel_end_in=r.travel_end_in, solver_rung=r.solver_rung,
                          hand_slide_share=r.hand_slide_share, hand_tip_share=r.hand_tip_share,
                          knee_travel_in=None if kn is None else round(kn[0], 3), knee_share=None if kn is None else round(kn[1] / r.load_lb, 3),
                          hand_tip_at_knee_travel=None if kn is None else round((tip_h - kn[0]) / r.height_to_load_in, 3),
                          end_share=r.side_share_end, ran_to_end=bool(abs(r.travel_end_in - r.push_in) < 1e-6)))
     return pd.DataFrame(rows)
+
+
+HOLD_SPRING = 5.0               # lb/in, the standard stiffness of the springs that hold loose pieces in the push model (case f17)
 
 
 def side_ratio(readings, crib, layers):
@@ -129,6 +132,10 @@ def side_ratio(readings, crib, layers):
     r = readings.dropna(subset=["knee_share"]).copy()
     if not len(r):
         return 1.0, "no solid reading"
+    if "spring_lb_in" in r:                                     # a push held by stiffer springs than the standard ones is not rated on: the springs' own force grows with the push
+        r = r[r.spring_lb_in <= HOLD_SPRING]
+        if not len(r):
+            return 1.0, "no solid reading"
     r["ratio"] = (r.knee_share / r[["hand_tip_share", "hand_slide_share"]].min(axis=1)).clip(upper=1.0)
     own = r[(r.crib == crib) & (r.layers == layers)]
     if len(own):
