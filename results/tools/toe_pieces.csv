@@ -1,0 +1,15 @@
+build,item,part,stock,cut_in,qty,weight_lb,what
+TJ4,1,base plate,flat bar 3/4 x 6,13.5,1,17.23,6 x 0.75 flat bar
+TJ4,2,mast,"2-1/2"" Sch 40 pipe",15.875,1,7.67,"2-1/2"" Sch 40 pipe, both ends square"
+TJ4,3,sleeve,"3"" Sch 40 pipe",8.0,1,5.06,"3"" Sch 40 pipe, both ends square, bore deburred"
+TJ4,4,arm,flat bar 3/8 x 4,7.625,2,6.49,"4 x 0.375 flat bar, on edge"
+TJ4,5,apron,flat bar 3/4 x 6,10.75,1,13.72,"6 x 0.75 flat bar, hanging in front of the jack"
+TJ4,6,toe plate,flat bar 3/4 x 6,3.25,1,4.15,"6 x 0.75 flat bar, under the apron's foot"
+TJ4,7,seat plate,flat bar 3/8 x 4,4.25,1,1.81,4 x 3/8 flat bar across the underside of the arms; the ram bears on it
+TJ12,1,base plate,flat bar 3/4 x 6,16.0,1,20.42,6 x 0.75 flat bar
+TJ12,2,mast,"3"" Sch 40 pipe",16.5,1,10.43,"3"" Sch 40 pipe, both ends square"
+TJ12,3,sleeve,"3-1/2"" Sch 40 pipe",8.0,1,6.08,"3-1/2"" Sch 40 pipe, both ends square, bore deburred"
+TJ12,4,arm,flat bar 3/8 x 4,9.5,2,8.08,"4 x 0.375 flat bar, on edge"
+TJ12,5,apron,flat bar 3/4 x 6,11.125,1,14.2,"6 x 0.75 flat bar, hanging in front of the jack"
+TJ12,6,toe plate,flat bar 3/4 x 6,3.75,1,4.79,"6 x 0.75 flat bar, under the apron's foot"
+TJ12,7,seat plate,flat bar 3/8 x 4,4.75,1,2.02,4 x 3/8 flat bar across the underside of the arms; the ram bears on it

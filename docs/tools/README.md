@@ -8,3 +8,4 @@ Checks for the tools that go with the jacks when a pier-and-beam house is repair
 | [`fasteners.md`](fasteners.md) | Nails and lags of the shoring tools |
 | [`shores.md`](shores.md) | Timber shores: one 4x4 post, and two 4x4s lapped and clamped |
 | [`sliding.md`](sliding.md) | What holds by friction: wedges, post feet, a beam on its pier |
+| [`toe_carriage.md`](toe_carriage.md) | Toe-jack carriage for a bottle jack |

@@ -137,6 +137,13 @@ TOOLS = [
               "pushed across the base pieces it is the same or a little lower, and the lower is used.",
          missing="The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The 12-layer long crib's push "
                  "stops early in both directions and at half the load, while every piece is still in place and the crib still stiff; the cause is not known and it is rated with the short crib's ratio. Rough-sawn or mixed lumber. No test."),
+    dict(id="toe_carriage", title="Toe-jack carriage for a bottle jack", page="tools/toe_carriage.md",
+         done="Two builds sized by a search over stock sizes for two bought bottle jacks. Hand: toe plate, apron, arms, mast, the mast's and the arms' welds, wood bearing under the toe and under the base plate, "
+              "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on one coarse mesh (the carriage held where the sleeve bears on "
+              "the mast; the mast on its base plate on a wood pad), compared with the hand stresses; the rating is the lower of the two.",
+         missing="Screening only: one coarse mesh, linear, welds as full-strength joints. The solid model reads 2.5 times the hand stress where the arms meet the sleeve and 1.5 to 1.8 times the pad's pressure under the jack; "
+                 "TJ12 does not meet the load it was sized for. Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
+                 "the jacks' real dimensions (ram position and stroke are assumed). No bolted version. Not built, no test."),
     dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh).",
@@ -182,6 +189,12 @@ HISTORY = [
          was="Slope limit read with the base plate held: first yield at 1.15 deg at the doubled pier load.",
          now="Rated at the lower of two bases, held and on its wood pad: 0.24 deg at the doubled load, on the pad. Unchanged at the holding load and for X2.",
          why="A held base was assumed to be the harder case for the screw. Run on the pad, with contact that can open, it was not.", page="head_options.md"),
+    dict(date="2026-12-09", item="toe-jack carriage (TJ4, TJ12)", kind="design",
+         was="No tool for a beam sunk below the 5-1/2 in the low-gap jacks need.",
+         now="A welded carriage for a bought bottle jack with a toe 7/8 in above the ground, in two sizes, as a screening design with hand checks and coarse solid models.",
+         why="First sizing by hand put the limits in the wood (bearing under a 3 in lip), the toe-to-apron joint (plain fillets carry a third of the apron) and the mast's weld. The first solid models then read "
+             "above the hand checks at the arms' joint to the sleeve and at the pad under the jack, and took TJ12 below its target.",
+         page="tools/toe_carriage.md"),
     dict(date="2026-12-09", item="C1, C1A, S1, J1, J1-C, X1", kind="rating",
          was="Slope limits of the welded heads and of X1 rated from one run each, the beam's wood under the head a bed of springs.",
          now="Rated at the lowest of three runs: the bed as modelled and 2 and 4 times stiffer. The limits fall by 9 to 31 % (J1-C at its full rating most).",

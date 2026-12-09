@@ -67,6 +67,7 @@ Each recommended build was taken through the same list of questions. The picture
 | Nails and lags of the shoring tools | [`tools/fasteners.md`](tools/fasteners.md) |
 | Timber shores: one 4x4 post, and two 4x4s lapped and clamped | [`tools/shores.md`](tools/shores.md) |
 | What holds by friction: wedges, post feet, a beam on its pier | [`tools/sliding.md`](tools/sliding.md) |
+| Toe-jack carriage for a bottle jack | [`tools/toe_carriage.md`](tools/toe_carriage.md) |
 | Pads, packers and cribs: sizes and cut lists | [`site_kit.md`](site_kit.md) |
 | Welded, rocker and loose heads | [`head_options.md`](head_options.md) |
 | Coring press for the hole under an X1 pad | [`coring_press.md`](coring_press.md) |

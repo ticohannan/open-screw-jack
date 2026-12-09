@@ -1,0 +1,218 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026, Tico Hannan
+"""Toe-jack carriage: a welded frame that lets a bought bottle jack lift from a toe near the ground.
+
+Side view, x toward the beam, z up, origin on the ram's axis at the top of the base plate:
+
+    mast (pipe welded to the base plate, behind the jack)  -  bottle jack  -  apron  -  toe under the beam
+
+The carriage is a sleeve (the next pipe size) sliding on the mast, two arms (flat bar on edge) from the sleeve over
+the ram to the apron (a flat bar hanging down in front of the jack), a seat plate under the arms that sits on the ram,
+and the toe plate under the apron's foot. The ram pushes straight up on the seat; the toe's load is `e` in front of
+the ram, and that moment goes into the mast as a pair of side forces through the sleeve, not into the ram.
+Hand checks at first yield; calculated, not tested."""
+import math, dataclasses, itertools
+from osj import cost, designs as dz
+from osj.data import Pipe, STEEL, WOOD, CM_WET
+
+FY = 36e3                      # psi, A36 flat bar and plate; A53-B pipe is 35 ksi, taken as its own value below
+FY_PIPE = 35e3
+WELD_PSI = 0.30 * 70e3         # allowable on the throat of an E70 fillet (AISC J2.4, 0.60 FEXX / 2.0)
+GAP = 0.25                     # in, clear between the jack's base and the apron, and between the base and the sleeve
+CLEAR = 0.125                  # in, the toe plate's underside above the base plate when the jack is down
+SEAT_T = 0.375                 # in, seat plate under the arms
+TOE_SCF = 1.25                 # solid model / strip formula for a toe plate out of a heel (results/tables/fea_tool_plates.csv, toe rows)
+PAD_EDGE = 1.25                # allowance on the pad's pressure for the plate not being rigid; the solid model (case f20) gives more under the jack, and the page rates at the lower of the two
+SLEEVE_END = 0.5               # in, the sleeve bears on the mast over about this length at each end
+MU = dz.ROCKER_MU              # steel on steel, greased and dry [FRIC-STEEL]
+STEEL_LB_IN3 = 0.2836
+SLEEVE_OF = {"2": "2-1/2", "2-1/2": "3", "3": "3-1/2"}        # mast pipe -> sleeve pipe (Sch 40): the next size slides over it
+
+# Bottle jacks used as examples. Heights and base sizes from the maker's manual [HF-BJ]; the ram is taken on the
+# centre of the base* (measure the jack in hand: on many it sits toward one side).
+JACKS = {
+    "HF4": dict(name="Pittsburgh 4 ton bottle jack, Harbor Freight item 56684", cap_lb=8000, hmin=7.25, hmax=14.0, base_x=3.625, base_y=4.0, lb=7.5,
+                usd=29.99, status="listed", tag="HF-BJ4"),
+    "HF12": dict(name="Pittsburgh 12 ton low-profile bottle jack, Harbor Freight item 56738", cap_lb=24000, hmin=7.625, hmax=15.0, base_x=5.0, base_y=5.0, lb=12.0,
+                 usd=39.99, status="estimate", tag="HF-BJ12"),
+}
+STROKE_SHARE = 0.55            # share of (hmax - hmin) that is hydraulic stroke; the rest is the extension screw*
+
+
+@dataclasses.dataclass(frozen=True)
+class Carriage:
+    key: str
+    jack: str                   # key of JACKS
+    mast: str = "2"             # mast pipe, NPS Sch 40
+    sleeve_len: float = 8.0     # in
+    arm: tuple = (0.375, 3.0)   # flat bar on edge: thickness, height
+    front: tuple = (0.5, 4.0)   # flat bar of the apron, the toe and the seat: thickness, width
+    lip: float = 2.0            # in, toe beyond the apron's front face
+    base: tuple = (0.5, 6.0)    # base plate flat bar: thickness, width
+    base_fwd: float = 3.0       # in, base plate beyond the toe's tip
+    note: str = ""
+
+    # ---- geometry ----
+    @property
+    def J(self): return JACKS[self.jack]
+    @property
+    def mast_pipe(self): return Pipe(self.mast)
+    @property
+    def sleeve_pipe(self): return Pipe(SLEEVE_OF[self.mast])
+    @property
+    def x_apron(self): return self.J["base_x"] / 2 + GAP                      # back face of the apron
+    @property
+    def x_toe(self): return self.x_apron + self.front[0] + self.lip / 2       # where the load is taken on the toe
+    @property
+    def e(self): return self.x_toe                                            # toe load to ram axis
+    @property
+    def x_mast(self): return -(self.J["base_x"] / 2 + GAP + self.sleeve_pipe.OD / 2)
+    @property
+    def arm_len(self): return self.x_apron - self.x_mast + self.sleeve_pipe.OD / 2
+    @property
+    def z_seat(self): return self.J["hmin"]                                   # underside of the seat plate, jack down
+    @property
+    def apron_len(self): return self.z_seat + SEAT_T + self.arm[1] - CLEAR - self.front[0]
+    @property
+    def toe_len(self): return self.front[0] + self.lip                        # the toe plate runs under the apron's foot
+    @property
+    def base_len(self): return (self.x_toe + self.lip / 2 + self.base_fwd) - (self.x_mast - self.mast_pipe.OD / 2 - 1.0)
+    @property
+    def x_base0(self): return self.x_mast - self.mast_pipe.OD / 2 - 1.0
+    @property
+    def stroke(self): return STROKE_SHARE * (self.J["hmax"] - self.J["hmin"])
+    @property
+    def mast_len(self): return self.z_seat + SEAT_T + self.arm[1] + self.stroke + 0.5
+    @property
+    def toe_low(self): return self.base[0] + CLEAR                            # toe's underside above the ground, jack down
+    @property
+    def pickup(self): return self.toe_low + self.front[0]                     # smallest gap the toe goes under
+    @property
+    def height(self): return self.base[0] + self.mast_len
+    @property
+    def slop_deg(self): return math.degrees((self.sleeve_pipe.ID - self.mast_pipe.OD) / (self.sleeve_len - SLEEVE_END))
+    @property
+    def lever(self): return self.sleeve_len - SLEEVE_END
+
+    def ram_force(self, P, mu):
+        """Force the jack must give to lift P on the toe: the sleeve's two side forces drag on the mast."""
+        return P * (1 + 2 * mu * self.e / self.lever)
+
+    # ---- checks: (name, allowable toe load lb, how) ----
+    def checks(self, site_wet=True):
+        ta, ha = self.arm; tf, wf = self.front; tb, wb = self.base; m = self.mast_pipe; s = self.sleeve_pipe; e = self.e
+        out = []
+        add = lambda n, P, how: out.append(dict(mode=n, allowable=P, note=how))
+        arm_toe = self.lip / 2
+        add("toe plate: bending at the apron's face", FY * wf * tf**2 / (6 * arm_toe * TOE_SCF),
+            f"strip formula, arm {arm_toe:g} in, x {TOE_SCF:g} from the solid toe-plate runs")
+        m_ap = arm_toe + tf / 2
+        add("apron: tension and bending through its thickness", FY / (1 / (wf * tf) + 6 * m_ap / (wf * tf**2)),
+            f"P / A + 6 P x {m_ap:g} / (w t^2): the toe's moment goes up the apron to the arms")
+        S_arm = 2 * ta * ha**2 / 6
+        add("arms: bending over the ram", FY * S_arm / e, f"two bars on edge, S = {S_arm:.2f} in3, moment P x {e:.2f} in between the ram and the sleeve")
+        add("mast: bending below the sleeve", FY_PIPE * m.S / e, f"{m.label} pipe, S = {m.S:.3f} in3, moment P x {e:.2f} in; A53-B, 35 ksi")
+        leg = math.ceil(m.t * 16) / 16                       # a fillet as large as the pipe's wall, two passes
+        Sw = math.pi * m.OD**2 / 4 * 0.707 * leg
+        add("mast to base plate: fillet all round", WELD_PSI * Sw / e, f"{leg:g} in fillet on the {m.OD:g} in circle, weld modulus pi d^2 / 4 x throat")
+        lw = 0.25; Sw2 = 4 * ha**2 / 6 * 0.707 * lw
+        add("arms to sleeve: fillets", WELD_PSI * Sw2 / e, f"four {lw:g} in fillets {ha:g} in long, as a line group in bending")
+        fil = WELD_PSI / math.hypot(1 / (2 * wf * 0.707 * lw), m_ap / (wf * (tf + lw)) / (0.707 * lw))
+        self_fillet = fil                                    # what two plain fillets would give: the reason the joint is a groove weld
+        add("toe to apron: full-penetration groove weld", out[1]["allowable"],
+            f"the apron's foot bevelled both sides and welded through to the toe plate, so the joint is as strong as the apron; two {lw:g} in fillets alone would give {fil:,.0f} lb")
+        fc = WOOD["SP No.2 2x6/4x6"]["Fc_perp"] * (CM_WET["Fc_perp"] if site_wet else 1.0)
+        add("toe on the beam's underside: side-grain bearing", fc * wf * self.lip, f"{wf:g} x {self.lip:g} in of the beam's edge at {fc:.0f} psi" + (" (wet)" if site_wet else ""))
+        L = self.base_len; xc = self.x_base0 + L / 2; eb = self.x_toe - xc
+        if abs(eb) <= L / 6:
+            q1 = (1 / (wb * L)) * (1 + 6 * abs(eb) / L); how = "trapezoid of pressure"
+        else:
+            c = 3 * (L / 2 - abs(eb)); q1 = 2 / (wb * c) if c > 0 else float("inf"); how = f"triangle of pressure over {max(c, 0):.1f} in"
+        add("base plate on its wood pad: side-grain bearing at the front edge", fc / q1 / PAD_EDGE,
+            f"the load's line is {eb:.2f} in in front of the plate's centre: {how}, {fc:.0f} psi, x {PAD_EDGE:g} for a plate that is not rigid")
+        xj = self.J["base_x"] / 2; cant = self.x_base0 + L - xj                     # plate in front of the jack's base, loaded from below by the pad
+        if abs(eb) <= L / 6:
+            qf = q1; qj = (1 / (wb * L)) * (1 + 6 * eb / L * (2 * (xj - xc) / L)); mom = wb * cant**2 * (qj / 2 + (qf - qj) / 3)
+        else:
+            c = 3 * (L / 2 - abs(eb)); a = min(cant, c); q_at = q1 * (1 - (c - a) / c) if c > 0 else 0   # pressure at the jack's front edge
+            mom = wb * (q1 * 0 + 0)                                                                      # filled below
+            # triangle rising from zero at distance c behind the front edge to q1 at the front edge
+            x0 = max(cant - c, 0.0); n = 200; mom = 0.0
+            for i in range(n):
+                x = x0 + (cant - x0) * (i + 0.5) / n; q = q1 * (x - (cant - c)) / c
+                mom += wb * q * x * (cant - x0) / n
+        add("base plate: bending in front of the jack", FY * wb * tb**2 / 6 / mom if mom > 0 else float("inf"),
+            f"the plate {cant:.1f} in beyond the jack's base, pushed up by the pad; the jack's own base and the mast are not counted as stiffening")
+        for nm, mu in MU.items():
+            add(f"bottle jack: force to lift, mast {nm}", self.J["cap_lb"] / (1 + 2 * mu * e / self.lever),
+                f"rated {self.J['cap_lb']:,} lb; sleeve drag at friction {mu:g} over a {self.lever:g} in lever")
+        return out
+
+    def rating(self):
+        ev = [c for c in self.checks() if not c["mode"].endswith("mast dry")]
+        g = min(ev, key=lambda c: c["allowable"]); return g["allowable"], g["mode"]
+
+    def binds_dry(self):
+        """True if the dry sleeve would lock on the mast (the side forces' drag reaches the lift)."""
+        return 2 * MU["dry"] * self.e / self.lever >= 1.0
+
+    # ---- pieces ----
+    def pieces(self):
+        ta, ha = self.arm; tf, wf = self.front; tb, wb = self.base; m, s = self.mast_pipe, self.sleeve_pipe
+        W = STEEL_LB_IN3
+        P = [dict(part="base plate", stock=("flat", tb, wb), length=round(self.base_len * 8) / 8, qty=1, desc=f"{wb:g} x {tb:g} flat bar", holes=""),
+             dict(part="mast", stock=("pipe", self.mast, 40), length=round(self.mast_len * 8) / 8, qty=1, desc=f"{m.label} pipe, both ends square", holes=""),
+             dict(part="sleeve", stock=("pipe", SLEEVE_OF[self.mast], 40), length=self.sleeve_len, qty=1, desc=f"{s.label} pipe, both ends square, bore deburred", holes=""),
+             dict(part="arm", stock=("flat", ta, ha), length=round(self.arm_len * 8) / 8, qty=2, desc=f"{ha:g} x {ta:g} flat bar, on edge", holes=""),
+             dict(part="apron", stock=("flat", tf, wf), length=round(self.apron_len * 8) / 8, qty=1, desc=f"{wf:g} x {tf:g} flat bar, hanging in front of the jack", holes=""),
+             dict(part="toe plate", stock=("flat", tf, wf), length=round(self.toe_len * 8) / 8, qty=1, desc=f"{wf:g} x {tf:g} flat bar, under the apron's foot", holes=""),
+             dict(part="seat plate", stock=("flat", SEAT_T, 4.0), length=round((s.OD + 2 * ta) * 8) / 8, qty=1, desc="4 x 3/8 flat bar across the underside of the arms; the ram bears on it", holes="")]
+        for p in P:
+            st = p["stock"]
+            p["weight_lb"] = round(cost._lb_per_in(st) * p["length"] * p["qty"], 2)
+        return P
+
+    def weight(self):
+        return sum(p["weight_lb"] for p in self.pieces())
+
+    def cost(self, n=1):
+        """Material for n carriages: whole sticks bought (`cost.buy`), each jack at its price. Returns (each, lines, share of estimated prices)."""
+        by = {}
+        for p in self.pieces():
+            by.setdefault(p["stock"], []).extend([p["length"]] * p["qty"] * n)
+        lines = []; tot = est = 0.0
+        for st, cuts in by.items():
+            c, what, status, tag, left = cost.buy(st, cuts)
+            lines.append(dict(item=cost.stock_label(st), buy=what, cost=round(c, 2), status=status, source=tag)); tot += c; est += c if status == "estimate" else 0
+        j = self.J
+        lines.append(dict(item=j["name"], buy=f"{n} each", cost=round(j["usd"] * n, 2), status=j["status"], source=j["tag"])); tot += j["usd"] * n; est += j["usd"] * n if j["status"] == "estimate" else 0
+        return tot / n, lines, est / tot
+
+
+def search(jack, target, masts=("2", "2-1/2", "3"), top=1):
+    """Cheapest carriages for a bottle jack that rate at least `target` lb on the toe and do not bind dry.
+    Over stock sizes only: mast pipe, sleeve length, arm bar, front bar, lip, base bar and its reach forward."""
+    out = []
+    J = JACKS[jack]
+    for mast, Ls, arm, front, lip, base, fwd in itertools.product(masts, (6.0, 8.0, 10.0), ((0.375, 3.0), (0.375, 4.0), (0.5, 4.0)), ((0.5, 4.0), (0.5, 6.0), (0.75, 4.0), (0.75, 6.0)),
+                                                                   (1.5, 2.0, 2.5, 3.0), ((0.375, 6.0), (0.5, 6.0), (0.5, 8.0), (0.75, 6.0)), (0.0, 2.0, 4.0, 6.0)):
+        c = Carriage("try", jack, mast, Ls, arm, front, lip, base, fwd)
+        if Ls > c.z_seat + SEAT_T + arm[1] - 0.5 or c.sleeve_pipe.OD + 2 * arm[0] > max(front[1], J["base_y"]) + 1.0 or c.binds_dry():
+            continue
+        r, mode = c.rating()
+        if r < target:
+            continue
+        out.append((c.cost(4)[0], c.weight(), r, mode, c))
+    out.sort(key=lambda t: (round(t[0], 2), t[1]))
+    return out[:top] if top else out
+
+
+# The two builds on the page, fixed here from the search (analysis/tools/T05_toe_carriage.py prints the search again
+# and fails if either is no longer the cheapest that meets its target).
+TARGET = {"TJ4": 4560.0, "TJ12": 6080.0}
+BUILDS = {
+    "TJ4": Carriage("TJ4", "HF4", mast="2-1/2", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=2.5, base=(0.75, 6.0), base_fwd=2.0,
+                    note="for the 4 ton jack: lifts a leading pier of the worked house"),
+    "TJ12": Carriage("TJ12", "HF12", mast="3", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=3.0, base=(0.75, 6.0), base_fwd=2.0,
+                     note="for the 12 ton low-profile jack: carries the braced load of the worked house"),
+}

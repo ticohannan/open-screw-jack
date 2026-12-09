@@ -262,10 +262,11 @@ class Solid:
         for mat in self.elems:
             o = f", ORIENTATION=O_{mat}" if orient and f"O_{mat}" in orient else ""
             L.append(f"*SOLID SECTION, ELSET=E_{mat}, MATERIAL={mat}{o}")
-        fx = self.surf_nodes(fix_pred)
-        L.append("*NSET, NSET=FIX")
-        L += [", ".join(str(n) for n in fx[i:i + 12]) for i in range(0, len(fx), 12)]
-        L.append("*BOUNDARY\nFIX, 1, 3")
+        fx = self.surf_nodes(fix_pred) if fix_pred else []      # fix_pred None: every support comes from `extra`
+        if fx:
+            L.append("*NSET, NSET=FIX")
+            L += [", ".join(str(n) for n in fx[i:i + 12]) for i in range(0, len(fx), 12)]
+            L.append("*BOUNDARY\nFIX, 1, 3")
         if monitor:
             L.append(f"*NSET, NSET=MON\n{monitor}")
         if extra:                                    # contact pairs, springs, extra boundary conditions

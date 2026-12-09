@@ -1765,3 +1765,89 @@ if want("f19"):
                                  K_hand_inlb_per_rad=round(kb * I), K_fe_inlb_per_rad=round(K_fe), K_fe_over_hand=round(K_fe / (kb * I), 3)))
                 print(rows[-1], flush=True)
     print(merge_rows("fea_tall_head_bed.csv", pd.DataFrame(rows), ["lumber", "face_in", "mesh_h_in"]).to_string(index=False))
+
+# %% [markdown]
+# ## f20 - toe-jack carriage for a bottle jack (`osj/tools/toe.py`, `docs/tools/toe_carriage.md`)
+# Two linear models of each build, every weld bonded, 1,000 lb on the toe's lip:
+# - `carriage`: sleeve, arms, seat plate, apron and toe plate. The sleeve's bore is held sideways (x and y) over
+#   `toe.SLEEVE_END` at each end, where it bears on the mast; the seat's underside is held vertically over the ram's
+#   saddle. Nothing else is held, so the ram carries no side load and the frame's moment goes to the sleeve's ends.
+# - `mast`: the mast on the base plate on a 3 in wood pad (isotropic at the across-grain stiffness, bottom held),
+#   loaded by the sleeve's two side forces P e / lever on bands of the mast and by the jack on its footprint.
+# Read 3 mm clear of welded corners: apron (between the toe joint and the arms), toe plate (underside, in front of
+# the apron), arms (between the seat and the sleeve), mast (1/2 to 1-1/2 in above the base plate), base plate (in
+# front of the jack). The hand value beside each is the nominal stress of the check in `toe.Carriage.checks`.
+# Keys from OSJ_F20_KEYS, mesh from OSJ_F20_H (in). Writes results/tables/fea_toe_carriage.csv.
+
+# %%
+if want("f20"):
+    from osj.tools import toe
+    from osj import data as od
+    KO = 3.0 / 25.4
+    for key in os.environ.get("OSJ_F20_KEYS", ",".join(toe.BUILDS)).split(","):
+        c = toe.BUILDS[key]; J = c.J; ta, ha = c.arm; tf, wf = c.front; tb, wb = c.base; m, sl = c.mast_pipe, c.sleeve_pipe
+        zs = c.z_seat + toe.SEAT_T + ha - c.sleeve_len; zt = c.toe_low - tb; za = c.z_seat + toe.SEAT_T
+        chk = {q["mode"]: q["allowable"] for q in c.checks()}
+        hand = lambda mode, fy: fy / next(v for k_, v in chk.items() if k_.startswith(mode)) * 1000.0      # nominal psi per 1,000 lb on the toe
+        for h in [float(x) for x in os.environ.get("OSJ_F20_H", "0.3").split(",")]:
+            rows = []
+            # ---- the carriage ----
+            tag = f"f20_{key}_carriage_{int(round(h * 1000))}"; s = fea.Solid(tag, FEA / tag)
+            s.cyl(zs, c.sleeve_len, sl.OD / 2, "STEEL", h, x=c.x_mast, r_in=sl.ID / 2)
+            for sg in (1, -1):
+                y0 = sl.OD / 2 - 0.08 if sg > 0 else -sl.OD / 2 + 0.08 - ta                                # let into the sleeve's wall: the weld
+                s.box(c.x_mast - sl.OD / 2, y0, za, c.arm_len, ta, ha, "STEEL", h)
+            s.box(-1.6, -(sl.OD / 2 - 0.08 + ta), c.z_seat, 3.2, 2 * (sl.OD / 2 - 0.08 + ta), toe.SEAT_T, "STEEL", h)
+            s.box(c.x_apron, -wf / 2, zt + tf, tf, wf, c.apron_len, "STEEL", h)
+            s.box(c.x_apron, -wf / 2, zt, c.toe_len, wf, tf, "STEEL", h)
+            s.box(c.x_apron + tf + 0.05, -wf / 2 + 0.05, zt + tf, c.lip - 0.1, wf - 0.1, 0.03, "STEEL", h)  # the beam's footprint on the lip
+            nn, ne = s.mesh(hmax=2 * h)
+            x, y, z = s.xyz.T; rr = np.hypot(x - c.x_mast, y)
+            bore = (np.abs(rr - sl.ID / 2) < 2e-3) & ((z < zs + toe.SLEEVE_END) | (z > zs + c.sleeve_len - toe.SLEEVE_END))
+            seat = (np.abs(z - c.z_seat) < 1e-6) & (np.hypot(x, y) < 0.8)
+            nset = lambda nm, mask: f"*NSET, NSET={nm}\n" + "\n".join(", ".join(str(int(t)) for t in s.nid[mask][i:i + 12]) for i in range(0, int(mask.sum()), 12)) + "\n"
+            extra = nset("BORE", bore) + nset("SEAT", seat) + "*BOUNDARY\nBORE, 1, 2\nSEAT, 3, 3\n"
+            down, _ = s.traction(lambda X, Y, Z: abs(Z - (zt + tf + 0.03)) < 1e-6, (0, 0, -1000.0))
+            job = s.write([fea.STEEL_EL], None, [dict(kind="static", loads=down, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))], extra=extra)
+            assert s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000"))) == 0
+            vm = s.mises(s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6)); n_ = len(vm); x, y, z = s.xyz[:n_].T
+            reg = dict(apron=((x >= c.x_apron - 1e-6) & (x <= c.x_apron + tf + 1e-6) & (z > zt + tf + 1.0) & (z < c.z_seat - 0.5), "apron: tension", FY := 36e3),
+                       toe=((np.abs(z - zt) < 1e-6) & (x > c.x_apron + tf + KO) & (np.abs(y) < wf / 2 - KO), "toe plate", 36e3),
+                       arms=((z >= za - 1e-6) & (x > c.x_mast + sl.OD / 2 + KO) & (x < -1.6 - KO) & (np.abs(y) > sl.OD / 2 - 0.09), "arms", 36e3))
+            for nm, (mask, mode, fy) in reg.items():
+                hv = hand(mode, fy) / (toe.TOE_SCF if nm == "toe" else 1.0)
+                if mask.sum() == 0:
+                    continue
+                fv = float(np.nanmax(vm[mask]))
+                rows.append(dict(build=key, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
+            # ---- the mast on its base plate on the pad ----
+            tag = f"f20_{key}_mast_{int(round(h * 1000))}"; s = fea.Solid(tag, FEA / tag)
+            s.box(c.x_base0, -wb / 2, -tb, c.base_len, wb, tb, "STEEL", h)
+            s.cyl(0.0, c.mast_len, m.OD / 2, "STEEL", h, x=c.x_mast, r_in=m.ID / 2)
+            s.box(-J["base_x"] / 2, -J["base_y"] / 2 if J["base_y"] < wb else -wb / 2 + 0.05, 0.0, J["base_x"], min(J["base_y"], wb - 0.1), 0.03, "STEEL", h)       # the jack's footprint
+            s.box(c.x_base0 - 1.5, -wb / 2 - 0.75, -tb - 3.0, c.base_len + 3.0, wb + 1.5, 3.0, "PAD", 2 * h)
+            nn, ne = s.mesh(hmax=3 * h)
+            wd = dz.WOOD["SP No.2 2x6/4x6"]; Ex = od.E_perp(wd["E"] * od.CM_WET["E"])
+            PADM = f"*MATERIAL, NAME=PAD\n*ELASTIC\n{Ex:.6g}, 0.3\n"
+            loads, _ = s.traction(lambda X, Y, Z: abs(Z - 0.03) < 1e-6, (0, 0, -1000.0))
+            x, y, z = s.xyz.T; rr = np.hypot(x - c.x_mast, y); H = 1000.0 * c.e / c.lever
+            for zc, sg in ((zs + toe.SLEEVE_END / 2, -1.0), (zs + c.sleeve_len - toe.SLEEVE_END / 2, 1.0)):
+                band = np.where((np.abs(rr - m.OD / 2) < 2e-3) & (np.abs(z - zc) < toe.SLEEVE_END / 2 + h / 2))[0]
+                for i in band:
+                    t = int(s.nid[i]); loads[t] = loads.get(t, np.zeros(3)) + np.array([sg * H / len(band), 0.0, 0.0])
+            job = s.write([fea.STEEL_EL, PADM], lambda X, Y, Z: abs(Z + tb + 3.0) < 1e-6, [dict(kind="static", loads=loads, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))])
+            assert s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000"))) == 0
+            blk = [b for b in s.read_frd(job) if b["name"] == "STRESS"][-1]; S6 = s.field(blk, 6); vm = s.mises(S6); n_ = len(vm); x, y, z = s.xyz[:n_].T; rr = np.hypot(x - c.x_mast, y)
+            mast = (rr > m.ID / 2 - 1e-3) & (rr < m.OD / 2 + 1e-3) & (z > 0.5) & (z < 1.5)
+            plate = (z <= 1e-6) & (z >= -tb - 1e-6) & (x > J["base_x"] / 2 + KO) & (np.abs(y) < wb / 2 - KO) & (x < c.x_base0 + c.base_len - KO)
+            padt = (np.abs(z + tb) < 1e-6) & (x > c.x_base0 + KO) & (x < c.x_base0 + c.base_len - KO) & (np.abs(y) < wb / 2 - KO)
+            for nm, mask, mode, fy, val in (("mast", mast, "mast: bending", toe.FY_PIPE, vm), ("base plate", plate, "base plate: bending", 36e3, vm), ("pad under the plate", padt, "base plate on its wood pad", None, -S6[:, 2])):
+                if mask.sum() == 0:
+                    continue
+                fy = fy or dz.WOOD["SP No.2 2x6/4x6"]["Fc_perp"] * od.CM_WET["Fc_perp"]
+                fv = float(np.nanmax(val[mask])); hv = hand(mode, fy)
+                rows.append(dict(build=key, model="mast and base", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
+            for r_ in rows:
+                print(r_, flush=True)
+            merge_rows("fea_toe_carriage.csv", pd.DataFrame(rows), ["build", "model", "where", "mesh_h_in"])
+    print(pd.read_csv(TAB / "fea_toe_carriage.csv").to_string(index=False))
