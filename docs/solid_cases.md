@@ -207,15 +207,18 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | J1-CL pivot 3.625 | 1,300 lb (5.8 kN) | 2.7 ksi (18 MPa) | 12.8 ksi (88 MPa) | 13.1 ksi (90 MPa) | 13.2 ksi (91 MPa) | not reached | 0.2 in (5.1 mm) |
 | J1-CL pivot 3.625 | 5,080 lb (22.6 kN) | 10.4 ksi (72 MPa) | 30.2 ksi (208 MPa) | 43.1 ksi (297 MPa) | 49.4 ksi (340 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
 | J1-CL pivot 3.625 bed4 | 1,300 lb (5.8 kN) | 2.7 ksi (18 MPa) | 12.8 ksi (88 MPa) | 13.1 ksi (90 MPa) | 13.2 ksi (91 MPa) | not reached | 0.2 in (5.1 mm) |
+| J1-CL pivot 3.625 bed4 | 5,080 lb (22.6 kN) | 10.4 ksi (72 MPa) | 37.1 ksi (256 MPa) | 46.4 ksi (320 MPa) | 49.3 ksi (340 MPa) | 0.23 deg | 0.2 in (5.1 mm) |
 | J1-CL pivot 3.625 mu74 | 1,300 lb (5.8 kN) | 2.7 ksi (18 MPa) | 12.8 ksi (88 MPa) | 13.1 ksi (90 MPa) | 13.2 ksi (91 MPa) | not reached | 0.2 in (5.1 mm) |
 | J1-CL pivot 3.625 mu74 | 5,080 lb (22.6 kN) | 10.4 ksi (72 MPa) | 30.2 ksi (208 MPa) | 43.2 ksi (298 MPa) | 49.4 ksi (341 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
 | J1-CL pivot 3.625 pad | 1,300 lb (5.8 kN) | 2.7 ksi (19 MPa) | 14.7 ksi (101 MPa) | 15.7 ksi (108 MPa) | 15.8 ksi (109 MPa) | not reached | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 | 1,300 lb (5.8 kN) | 4.7 ksi (32 MPa) | 21.3 ksi (147 MPa) | 23.7 ksi (163 MPa) | 24.4 ksi (168 MPa) | not reached | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 | 5,080 lb (22.6 kN) | 18.3 ksi (126 MPa) | not run | not run | not run | not reached | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 bed4 | 1,300 lb (5.8 kN) | 4.7 ksi (32 MPa) | 22.0 ksi (151 MPa) | 23.7 ksi (164 MPa) | 24.4 ksi (168 MPa) | not reached | 0.2 in (5.1 mm) |
+| J1L pivot 3.625 bed4 | 5,080 lb (22.6 kN) | 18.3 ksi (126 MPa) | 46.0 ksi (317 MPa) | 68.5 ksi (472 MPa) | 86.0 ksi (593 MPa) | 0.16 deg | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 mu74 | 1,300 lb (5.8 kN) | 4.7 ksi (32 MPa) | 21.4 ksi (147 MPa) | 23.7 ksi (163 MPa) | 24.4 ksi (168 MPa) | not reached | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 mu74 | 5,080 lb (22.6 kN) | 18.3 ksi (126 MPa) | 41.0 ksi (282 MPa) | 63.0 ksi (434 MPa) | 84.1 ksi (580 MPa) | 0.20 deg | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 pad | 1,300 lb (5.8 kN) | 4.6 ksi (32 MPa) | 19.5 ksi (134 MPa) | 26.4 ksi (182 MPa) | 28.1 ksi (194 MPa) | not reached | 0.2 in (5.1 mm) |
+| J1L pivot 3.625 ss | 5,080 lb (22.6 kN) | 18.3 ksi (126 MPa) | 41.0 ksi (282 MPa) | 62.9 ksi (434 MPa) | 84.0 ksi (579 MPa) | 0.20 deg | 0.2 in (5.1 mm) |
 | S1 | 3,040 lb (13.5 kN) | 6.2 ksi (43 MPa) | 33.2 ksi (229 MPa) | 49.6 ksi (342 MPa) | 65.9 ksi (455 MPa) | 0.28 deg | 0.1 in (2.5 mm) |
 | S1 | 6,080 lb (27.0 kN) | 12.4 ksi (85 MPa) | 42.2 ksi (291 MPa) | 66.3 ksi (457 MPa) | 97.6 ksi (673 MPa) | 0.20 deg | 0.1 in (2.5 mm) |
 | S1 pivot 0 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 27.7 ksi (191 MPa) | 43.7 ksi (302 MPa) | 58.7 ksi (405 MPa) | 0.37 deg | 0.2 in (5.1 mm) |
