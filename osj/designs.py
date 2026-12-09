@@ -686,6 +686,22 @@ def rocker_contact_yield(j: Jack):
 ROCKER_VARIANTS = [rocker_jack(k) for k in ROCKER_KEYS]
 BY_KEY.update({v.key: v for v in ROCKER_VARIANTS})
 
+# ---- where each build stands (one definition; tables and the site read it) ----
+STANDING = {"recommended": "recommended", "earlier": "earlier proposal, superseded", "published": "published plan, not recommended", "reference": "commercial reference"}
+
+
+def standing(key):
+    """(kind, words) for a build key: `recommended` (the builds of this study that the pages tell a reader to build),
+    `earlier` (this study's first proposals, superseded by the cost and strength builds), `published` (plans as found:
+    analysed as the starting point, none meets all three demands of the ranking) or `reference` (a bought jack)."""
+    j = BY_KEY.get(key) or next((t for t in TALL_VARIANTS if t.key == key), None)
+    if j is None:
+        return None
+    src = j.source.lower()
+    kind = ("earlier" if key.startswith("M") else "recommended") if src.startswith("this study") else ("reference" if "ellis" in src else "published")
+    return kind, STANDING[kind]
+
+
 # ---- loose channel head for the joist jacks (docs/head_options.md) ----
 LOOSE_KEYS = ("J1", "J1-C")
 

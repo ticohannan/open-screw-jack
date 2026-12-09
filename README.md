@@ -48,6 +48,22 @@ Start here:
 | to make the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
 | to repeat it in SolidWorks | [`handoff/solidworks/HANDOVER.md`](handoff/solidworks/HANDOVER.md), the step-by-step runbook; overview in [`handoff/solidworks/`](handoff/solidworks/README.md) |
 
+<!-- TOOLS_START -->
+## Tools that go with the jacks
+
+| tool or fixture | page |
+|---|---|
+| Cribs, the seat under a jack on a crib, and the bearing plate under a post | [`docs/tools/cribs.md`](docs/tools/cribs.md) |
+| Nails and lags of the shoring tools | [`docs/tools/fasteners.md`](docs/tools/fasteners.md) |
+| Timber shores: one 4x4 post, and two 4x4s lapped and clamped | [`docs/tools/shores.md`](docs/tools/shores.md) |
+| What holds by friction: wedges, post feet, a beam on its pier | [`docs/tools/sliding.md`](docs/tools/sliding.md) |
+| Pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
+| Welded, rocker and loose heads | [`docs/head_options.md`](docs/head_options.md) |
+| Coring press for the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
+
+How the designs got from published plans to these builds, with the load cases drawn: [`docs/story.md`](docs/story.md).
+<!-- TOOLS_END -->
+
 ## Which design is safe where
 
 Loads in pounds. "Plumb and braced" means the beam cannot move sideways (the house is still on other piers
@@ -56,30 +72,30 @@ the beam from moving sideways, at the stated lean. "Turn under load" is the load
 in a steel nut should not be turned (lift with a bottle jack and run the nut up instead).
 
 <!-- DECISION_TABLE_START -->
-| variant | height, in (mm) | plumb and braced, lb (kN) | governed by | free-standing 1 deg, lb (kN) | 2 deg, lb (kN) | 3 deg, lb (kN) | 5 deg, lb (kN) | turn under load, lb (kN) |
-|---|---|---|---|---|---|---|---|---|
-| [D1-A](docs/design_sheets/D1-A.md) | 17.6 (447) | 5,110 (22.7) | head plate: first yield in bending | 3,020 (13.4) | 2,680 (11.9) | 2,330 (10.4) | 1,580 (7.03) | 1,980 (8.81) |
-| [D1-B](docs/design_sheets/D1-B.md) | 18.4 (467) | 8,650 (38.5) | top: bearing on wood (side grain) | 4,920 (21.9) | 3,670 (16.3) | 2,700 (12.0) | 1,630 (7.25) | 1,980 (8.81) |
-| [D1-C](docs/design_sheets/D1-C.md) | 18.8 (478) | 1,380 (6.14) | top: bearing on wood (side grain) | 1,380 (6.14) | 1,380 (6.14) | 550 (2.45) | 0 (0) | 1,980 (8.81) |
-| [D1-D](docs/design_sheets/D1-D.md) | 42.4 (1,077) | 8,650 (38.5) | top: bearing on wood (side grain) | 3,310 (14.7) | 1,830 (8.14) | 820 (3.65) | 0 (0) | 1,980 (8.81) |
-| [D2-A](docs/design_sheets/D2-A.md) | 42.4 (1,077) | 5,300 (23.6) | telescope: pin double shear | 2,920 (13.0) | 1,620 (7.21) | 440 (1.96) | 0 (0) | 1,980 (8.81) |
-| [D2-B](docs/design_sheets/D2-B.md) | 42.4 (1,077) | 5,300 (23.6) | telescope: pin double shear | 2,620 (11.7) | 1,450 (6.45) | 0 (0) | 0 (0) | 1,980 (8.81) |
-| [D3-A](docs/design_sheets/D3-A.md) | 23 (584) | 2,320 (10.3) | top: bearing on wood (side grain) | 2,320 (10.3) | 2,320 (10.3) | 1,120 (4.98) | 0 (0) | 3,570 (15.9) |
-| [D3-B](docs/design_sheets/D3-B.md) | 22.4 (569) | 8,650 (38.5) | top: bearing on wood (side grain) | 6,000 (26.7) | 4,630 (20.6) | 3,880 (17.3) | 2,390 (10.6) | 3,570 (15.9) |
-| [D3-M](docs/design_sheets/D3-M.md) | 13.8 (351) | 830 (3.69) | top: bearing on wood (side grain) | 830 (3.69) | 830 (3.69) | 320 (1.42) | 0 (0) | 1,110 (4.94) |
-| [D4](docs/design_sheets/D4.md) | 5.9 (150) | 720 (3.20) | top: bearing on wood (side grain) | - | - | - | - | 270 (1.20) |
-| [D5](docs/design_sheets/D5.md) | 71.8 (1,824) | 6,400 (28.5) | base: bearing on wood block (side grain) | 2,450 (10.9) | 1,020 (4.54) | 0 (0) | 0 (0) | 3,270 (14.5) |
-| [M1](docs/design_sheets/M1.md) | 19.8 (503) | 10,230 (45.5) | head plate: first yield in bending | 4,920 (21.9) | 3,060 (13.6) | 2,170 (9.65) | 1,360 (6.05) | 3,270 (14.5) |
-| [M1-F](docs/design_sheets/M1-F.md) | 19.8 (503) | 10,630 (47.3) | top: bearing on wood (side grain) | 6,440 (28.6) | 5,090 (22.6) | 3,930 (17.5) | 2,580 (11.5) | 3,270 (14.5) |
-| [M1-H](docs/design_sheets/M1-H.md) | 20 (508) | 14,810 (65.9) | screw: yield/buckling (K=2.0) | 7,340 (32.6) | 5,190 (23.1) | 3,900 (17.3) | 2,550 (11.3) | 3,270 (14.5) |
-| [M2](docs/design_sheets/M2.md) | 17.4 (442) | 8,650 (38.5) | top: bearing on wood (side grain) | 5,060 (22.5) | 3,800 (16.9) | 2,820 (12.5) | 1,760 (7.83) | 1,980 (8.81) |
-| [C1](docs/design_sheets/C1.md) | 18.9 (480) | 8,800 (39.1) | top: bearing on wood (side grain) | 4,970 (22.1) | 3,600 (16.0) | 2,650 (11.8) | 1,490 (6.63) | 6,230 (27.7) |
-| [C1A](docs/design_sheets/C1A.md) | 18.6 (472) | 9,200 (40.9) | top: bearing on wood (side grain) | 5,420 (24.1) | 4,830 (21.5) | 4,130 (18.4) | 2,770 (12.3) | 6,550 (29.1) |
-| [S1](docs/design_sheets/S1.md) | 19.5 (495) | 15,330 (68.2) | top: bearing on wood (side grain) | 9,220 (41.0) | 8,250 (36.7) | 6,770 (30.1) | 4,480 (19.9) | 9,400 (41.8) |
-| [X1](docs/design_sheets/X1.md) | 5.5 (140) | 7,110 (31.6) | base plate: first yield round the nut (uniform pad pressure) | 5,460 (24.3) | 4,830 (21.5) | 3,910 (17.4) | 2,700 (12.0) | 6,230 (27.7) |
-| [X2](docs/design_sheets/X2.md) | 6.5 (165) | 14,410 (64.1) | base plate: first yield round the nut (uniform pad pressure) | 9,870 (43.9) | 9,090 (40.4) | 8,320 (37.0) | 6,210 (27.6) | 9,400 (41.8) |
-| [J1](docs/design_sheets/J1.md) | 18 (457) | 5,080 (22.6) | top: bearing on wood (side grain) | 2,550 (11.3) | 1,640 (7.30) | 1,130 (5.03) | 0 (0) | 3,800 (16.9) |
-| [J1-C](docs/design_sheets/J1-C.md) | 18.9 (480) | 5,080 (22.6) | top: bearing on wood (side grain) | 3,720 (16.5) | 2,650 (11.8) | 2,010 (8.94) | 0 (0) | 6,230 (27.7) |
+| variant | standing | height, in | plumb and braced, lb | governed by | free-standing 1 deg, lb | 2 deg, lb | 3 deg, lb | 5 deg, lb | turn under load, lb |
+|---|---|---|---|---|---|---|---|---|---|
+| [D1-A](docs/design_sheets/D1-A.md) | published plan, not recommended | 17.6 | 5,110 | head plate: first yield in bending | 3,020 | 2,680 | 2,330 | 1,580 | 1,980 |
+| [D1-B](docs/design_sheets/D1-B.md) | published plan, not recommended | 18.4 | 8,650 | top: bearing on wood (side grain) | 4,920 | 3,670 | 2,700 | 1,630 | 1,980 |
+| [D1-C](docs/design_sheets/D1-C.md) | published plan, not recommended | 18.8 | 1,380 | top: bearing on wood (side grain) | 1,380 | 1,380 | 550 | 0 | 1,980 |
+| [D1-D](docs/design_sheets/D1-D.md) | published plan, not recommended | 42.4 | 8,650 | top: bearing on wood (side grain) | 3,310 | 1,830 | 820 | 0 | 1,980 |
+| [D2-A](docs/design_sheets/D2-A.md) | published plan, not recommended | 42.4 | 5,300 | telescope: pin double shear | 2,920 | 1,620 | 440 | 0 | 1,980 |
+| [D2-B](docs/design_sheets/D2-B.md) | published plan, not recommended | 42.4 | 5,300 | telescope: pin double shear | 2,620 | 1,450 | 0 | 0 | 1,980 |
+| [D3-A](docs/design_sheets/D3-A.md) | published plan, not recommended | 23 | 2,320 | top: bearing on wood (side grain) | 2,320 | 2,320 | 1,120 | 0 | 3,570 |
+| [D3-B](docs/design_sheets/D3-B.md) | published plan, not recommended | 22.4 | 8,650 | top: bearing on wood (side grain) | 6,000 | 4,630 | 3,880 | 2,390 | 3,570 |
+| [D3-M](docs/design_sheets/D3-M.md) | published plan, not recommended | 13.8 | 830 | top: bearing on wood (side grain) | 830 | 830 | 320 | 0 | 1,110 |
+| [D4](docs/design_sheets/D4.md) | published plan, not recommended | 5.9 | 720 | top: bearing on wood (side grain) | - | - | - | - | 270 |
+| [D5](docs/design_sheets/D5.md) | commercial reference | 71.8 | 6,400 | base: bearing on wood block (side grain) | 2,450 | 1,020 | 0 | 0 | 3,270 |
+| [M1](docs/design_sheets/M1.md) | earlier proposal, superseded | 19.8 | 10,230 | head plate: first yield in bending | 4,920 | 3,060 | 2,170 | 1,360 | 3,270 |
+| [M1-F](docs/design_sheets/M1-F.md) | earlier proposal, superseded | 19.8 | 10,630 | top: bearing on wood (side grain) | 6,440 | 5,090 | 3,930 | 2,580 | 3,270 |
+| [M1-H](docs/design_sheets/M1-H.md) | earlier proposal, superseded | 20 | 14,810 | screw: yield/buckling (K=2.0) | 7,340 | 5,190 | 3,900 | 2,550 | 3,270 |
+| [M2](docs/design_sheets/M2.md) | earlier proposal, superseded | 17.4 | 8,650 | top: bearing on wood (side grain) | 5,060 | 3,800 | 2,820 | 1,760 | 1,980 |
+| [C1](docs/design_sheets/C1.md) | recommended | 18.9 | 8,800 | top: bearing on wood (side grain) | 4,970 | 3,600 | 2,650 | 1,490 | 6,230 |
+| [C1A](docs/design_sheets/C1A.md) | recommended | 18.6 | 9,200 | top: bearing on wood (side grain) | 5,420 | 4,830 | 4,130 | 2,770 | 6,550 |
+| [S1](docs/design_sheets/S1.md) | recommended | 19.5 | 15,330 | top: bearing on wood (side grain) | 9,220 | 8,250 | 6,770 | 4,480 | 9,400 |
+| [X1](docs/design_sheets/X1.md) | recommended | 5.5 | 7,110 | base plate: first yield round the nut (uniform pad pressure) | 5,460 | 4,830 | 3,910 | 2,700 | 6,230 |
+| [X2](docs/design_sheets/X2.md) | recommended | 6.5 | 14,410 | base plate: first yield round the nut (uniform pad pressure) | 9,870 | 9,090 | 8,320 | 6,210 | 9,400 |
+| [J1](docs/design_sheets/J1.md) | recommended | 18 | 5,080 | top: bearing on wood (side grain) | 2,550 | 1,640 | 1,130 | 0 | 3,800 |
+| [J1-C](docs/design_sheets/J1-C.md) | recommended | 18.9 | 5,080 | top: bearing on wood (side grain) | 3,720 | 2,650 | 2,010 | 0 | 6,230 |
 <!-- DECISION_TABLE_END -->
 
 Demand in the worked house: about 3.0 kip (13.3 kN) on a pier while lifting, 4.6 kip (20.5 kN) on the jack leading the lift, and 6.1 kip (27.1 kN)

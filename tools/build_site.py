@@ -9,6 +9,8 @@ repo itself; the output folder is not committed. --check fails if a link between
 """
 import re, sys, shutil, pathlib, html
 import markdown
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from osj import designs as _dz
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / (sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "_site")
@@ -17,7 +19,7 @@ IMG = {".png", ".jpg", ".jpeg", ".svg", ".gif"}
 PAGES = ([ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "LICENSING.md"]
          + sorted((ROOT / "docs").rglob("*.md")) + sorted((ROOT / "solidworks").rglob("*.md")) + sorted((ROOT / "handoff").rglob("*.md")))
 PAGESET = {p.resolve() for p in PAGES}
-NAV = [("Guide", "docs/guide.md"), ("Builds", "docs/portfolio/README.md"), ("Tools", "docs/tools/README.md"), ("What was checked", "docs/evidence.md"),
+NAV = [("Guide", "docs/guide.md"), ("How we got here", "docs/story.md"), ("Builds", "docs/portfolio/README.md"), ("Tools", "docs/tools/README.md"), ("Fabrication", "docs/fabrication.md"), ("What was checked", "docs/evidence.md"),
        ("Findings", "docs/findings.md"), ("Worked house", "docs/mcilhenny.md"), ("Supplies", "docs/supplies.md"), ("Cost", "docs/cost.md"),
        ("Methods", "docs/methods.md"), ("Sources", "docs/bibliography.md"), ("Explorer", "docs/explorer/index.html")]
 CSS = """
@@ -35,6 +37,13 @@ code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
 pre{background:var(--soft);padding:.8rem 1rem;border-radius:6px;overflow:auto}pre code{background:none;padding:0}
 .tw{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;font-size:.9rem}th,td{border:1px solid var(--line);padding:.35rem .6rem;vertical-align:top;text-align:left}
 th{background:var(--soft)}img{max-width:100%;height:auto}
+tr.st-recommended td:first-child{border-left:5px solid #1a7f37;font-weight:600}tr.st-recommended{background:rgba(26,127,55,.07)}
+tr.st-published td:first-child{border-left:5px solid #b35900}tr.st-published{background:rgba(179,89,0,.07);color:var(--muted)}
+tr.st-earlier td:first-child{border-left:5px solid #8c959f}tr.st-earlier{color:var(--muted)}
+tr.st-reference td:first-child{border-left:5px solid #0b5cad}
+.legend{font-size:.85rem;color:var(--muted);margin:-.4rem 0 1rem}.legend span{display:inline-block;border-left:5px solid;padding-left:.35rem;margin-right:1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}.cards a{display:block;border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;text-decoration:none;color:var(--ink);background:var(--soft)}
+.cards a b{display:block;color:var(--link);margin-bottom:.2rem}.cards a:hover{border-color:var(--link)}
 blockquote{margin:1rem 0;padding:.7rem 1rem;background:var(--note);border-left:4px solid var(--noteline);border-radius:0 6px 6px 0}blockquote p{margin:0;max-width:none}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;max-width:1180px;margin:0 auto;padding:1rem}
 """
@@ -92,11 +101,31 @@ def copy(f: pathlib.Path):
                 copy(g)
 
 
+LEGEND = ('<p class="legend"><span style="border-color:#1a7f37">recommended build of this study</span><span style="border-color:#b35900">published plan as found: not recommended</span>'
+          '<span style="border-color:#8c959f">earlier proposal, superseded</span><span style="border-color:#0b5cad">commercial reference</span></p>')
+
+
+def mark_rows(m):
+    """Tint the rows of a table whose first cell is a build key, by where the build stands (`designs.standing`)."""
+    hit = [0]
+
+    def row(r):
+        cells = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", r.group(0), flags=re.S)[:2]]
+        st = next((x for x in (_dz.standing(c) for c in cells if c) if x), None)
+        if not st:
+            return r.group(0)
+        hit[0] += 1
+        return r.group(0).replace("<tr>", f'<tr class="st-{st[0]}" title="{st[1]}">', 1)
+    t = re.sub(r"<tr>.*?</tr>", row, m.group(0), flags=re.S)
+    return t + (LEGEND if hit[0] >= 2 else "")
+
+
 def render(src: pathlib.Path):
     text = src.read_text()
     body = markdown.markdown(text, extensions=["tables", "fenced_code", "toc", "sane_lists"])
     body = re.sub(r'(<(?:a|img)\b[^>]*?\b(href|src)=")([^"]*)(")',
                   lambda m: m.group(1) + html.escape(fix_link(src, html.unescape(m.group(3)), m.group(2) == "src"), quote=True) + m.group(4), body)
+    body = re.sub(r"<table>.*?</table>", mark_rows, body, flags=re.S)
     body = body.replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")
     m = re.search(r"^# (.+)$", text, flags=re.M)
     title = re.sub(r"[`*]", "", m.group(1)) if m else src.stem
@@ -116,6 +145,7 @@ def render(src: pathlib.Path):
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
+NAV = [(n, t) for n, t in NAV if (ROOT / t).exists()]
 for _, t in NAV:
     if t.endswith(".html"):
         copy(ROOT / t)

@@ -1,0 +1,23 @@
+build,source,standing,standing_words,role,braced_lb,free2_lb,turn_lb,governs,meets_braced,meets_free,meets_turn,meets
+D1-A,Mother Earth News,published,"published plan, not recommended",pier,5110.0,2680.0,1980.0,head plate: first yield in bending,False,False,False,0
+D1-B,Mother Earth News,published,"published plan, not recommended",pier,8650.0,3670.0,1980.0,top: bearing on wood (side grain),True,True,False,2
+D1-C,Mother Earth News,published,"published plan, not recommended",pier,1380.0,1380.0,1980.0,top: bearing on wood (side grain),False,False,False,0
+D1-D,Mother Earth News,published,"published plan, not recommended",pier,8650.0,1830.0,1980.0,top: bearing on wood (side grain),True,False,False,1
+D2-A,Mother Earth News,published,"published plan, not recommended",pier,5300.0,1620.0,1980.0,telescope: pin double shear,False,False,False,0
+D2-B,Mother Earth News (editor's variant),published,"published plan, not recommended",pier,5300.0,1450.0,1980.0,telescope: pin double shear,False,False,False,0
+D3-A,Everlast forum,published,"published plan, not recommended",pier,2320.0,2320.0,3570.0,top: bearing on wood (side grain),False,False,False,0
+D3-B,Everlast forum,published,"published plan, not recommended",pier,8650.0,4630.0,3570.0,top: bearing on wood (side grain),True,True,False,2
+D3-M,Everlast forum,published,"published plan, not recommended",pier,830.0,830.0,1110.0,top: bearing on wood (side grain),False,False,False,0
+D4,Fine Homebuilding,published,"published plan, not recommended",pier,720.0,,270.0,top: bearing on wood (side grain),False,False,False,0
+D5,Ellis SJ-4 class,reference,commercial reference,pier,6400.0,1020.0,3270.0,base: bearing on wood block (side grain),True,False,False,1
+M1,this study,earlier,"earlier proposal, superseded",pier,10230.0,3060.0,3270.0,head plate: first yield in bending,True,True,False,2
+M1-F,this study,earlier,"earlier proposal, superseded",pier,10630.0,5090.0,3270.0,top: bearing on wood (side grain),True,True,False,2
+M1-H,this study,earlier,"earlier proposal, superseded",pier,14810.0,5190.0,3270.0,screw: yield/buckling (K=2.0),True,True,False,2
+M2,this study,earlier,"earlier proposal, superseded",pier,8650.0,3800.0,1980.0,top: bearing on wood (side grain),True,True,False,2
+C1,this study (design search),recommended,recommended,pier,8800.0,3600.0,6230.0,top: bearing on wood (side grain),True,True,True,3
+C1A,this study (design search),recommended,recommended,pier,9200.0,4830.0,6550.0,top: bearing on wood (side grain),True,True,True,3
+S1,this study (design search),recommended,recommended,pier,15330.0,8250.0,9400.0,top: bearing on wood (side grain),True,True,True,3
+X1,this study,recommended,recommended,low,7110.0,4830.0,6230.0,base plate: first yield round the nut (uniform pad pressure),True,True,True,3
+X2,this study,recommended,recommended,low,14410.0,9090.0,9400.0,base plate: first yield round the nut (uniform pad pressure),True,True,True,3
+J1,this study,recommended,recommended,joist,5080.0,1640.0,3800.0,top: bearing on wood (side grain),False,False,False,0
+J1-C,this study,recommended,recommended,joist,5080.0,2650.0,6230.0,top: bearing on wood (side grain),False,False,True,1

@@ -17,26 +17,26 @@ All capacities are calculated, not tested.
 
 ![scores](../results/figs/R_scores.png)
 
-| rank | design | meets all three demands | meets the two holding demands | safety | usability | cost score | overall | rated pier load, lb | rated if only holding, lb | 10 jacks: each, $ | $ per kip of rated pier load (10) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | C1A | yes | yes | 9.6 | 7.4 | 5.7 | 8 | 4,370 | 4,600 | 55.9 | 12.8 |
-| 2 | C1 | yes | yes | 9.3 | 7.5 | 5.5 | 7.8 | 3,600 | 3,600 | 57.7 | 16 |
-| 3 | S1 | yes | yes | 9.7 | 6.8 | 0 | 6.4 | 6,270 | 7,660 | 114 | 18.2 |
-| 4 | D1-B | no | yes | 9.4 | 6.6 | 7.1 | 8 | 1,320 | 3,670 | 41 | 31.1 |
-| 5 | M2 | no | yes | 9.4 | 6.3 | 6.6 | 7.8 | 1,320 | 3,800 | 46.4 | 35.2 |
-| 6 | D3-B | no | yes | 9.4 | 7 | 4.1 | 7.4 | 2,380 | 4,320 | 71.9 | 30.2 |
-| 7 | M1-F | no | yes | 9.9 | 6.2 | 2 | 6.8 | 2,180 | 5,090 | 93.7 | 43 |
-| 8 | M1-H | no | yes | 10 | 6.1 | 1.9 | 6.8 | 2,180 | 5,190 | 94.9 | 43.5 |
-| 9 | M1 | no | yes | 9.3 | 6.1 | 1.4 | 6.4 | 2,180 | 3,060 | 99.9 | 45.8 |
-| 10 | D1-A | no | no | 8.2 | 6.6 | 8.6 | 7.8 | 1,320 | 2,560 | 25.8 | 19.5 |
-| 11 | D1-D | no | no | 7.7 | 6.4 | 4.7 | 6.6 | 1,320 | 1,830 | 65.6 | 49.7 |
-| 12 | D5 | no | no | 6.8 | 5.6 | 5.2 | 6 | 1,020 | 1,020 | 60.9 | 59.7 |
-| 13 | D3-A | no | no | 5.1 | 7.3 | 5.2 | 5.8 | 1,160 | 1,160 | 60.7 | 52.3 |
-| 14 | D2-A | no | no | 6.9 | 5.7 | 3.7 | 5.7 | 1,320 | 1,620 | 76.5 | 58 |
-| 15 | D1-C | no | no | 3.3 | 6.7 | 7.9 | 5.5 | 690 | 690 | 32.4 | 47 |
-| 16 | D2-B | no | no | 6.8 | 5.2 | 2.2 | 5.2 | 1,320 | 1,450 | 91.4 | 69.2 |
-| 17 | D3-M | no | no | 2.1 | 5.7 | 9 | 4.9 | 420 | 420 | 21.1 | 50.1 |
-| 18 | D4 | no | no | 0.8 | 5.8 | 10 | 4.6 | 0 | 0 | 11.3 | - |
+| rank | design | standing | meets all three demands | meets the two holding demands | safety | usability | cost score | overall | rated pier load, lb | rated if only holding, lb | 10 jacks: each, $ | $ per kip of rated pier load (10) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | C1A | recommended | yes | yes | 9.6 | 7.4 | 5.7 | 8 | 4,370 | 4,600 | 55.9 | 12.8 |
+| 2 | C1 | recommended | yes | yes | 9.3 | 7.5 | 5.5 | 7.8 | 3,600 | 3,600 | 57.7 | 16 |
+| 3 | S1 | recommended | yes | yes | 9.7 | 6.8 | 0 | 6.4 | 6,270 | 7,660 | 114 | 18.2 |
+| 4 | D1-B | published plan, not recommended | no | yes | 9.4 | 6.6 | 7.1 | 8 | 1,320 | 3,670 | 41 | 31.1 |
+| 5 | M2 | earlier proposal, superseded | no | yes | 9.4 | 6.3 | 6.6 | 7.8 | 1,320 | 3,800 | 46.4 | 35.2 |
+| 6 | D3-B | published plan, not recommended | no | yes | 9.4 | 7 | 4.1 | 7.4 | 2,380 | 4,320 | 71.9 | 30.2 |
+| 7 | M1-F | earlier proposal, superseded | no | yes | 9.9 | 6.2 | 2 | 6.8 | 2,180 | 5,090 | 93.7 | 43 |
+| 8 | M1-H | earlier proposal, superseded | no | yes | 10 | 6.1 | 1.9 | 6.8 | 2,180 | 5,190 | 94.9 | 43.5 |
+| 9 | M1 | earlier proposal, superseded | no | yes | 9.3 | 6.1 | 1.4 | 6.4 | 2,180 | 3,060 | 99.9 | 45.8 |
+| 10 | D1-A | published plan, not recommended | no | no | 8.2 | 6.6 | 8.6 | 7.8 | 1,320 | 2,560 | 25.8 | 19.5 |
+| 11 | D1-D | published plan, not recommended | no | no | 7.7 | 6.4 | 4.7 | 6.6 | 1,320 | 1,830 | 65.6 | 49.7 |
+| 12 | D5 | commercial reference | no | no | 6.8 | 5.6 | 5.2 | 6 | 1,020 | 1,020 | 60.9 | 59.7 |
+| 13 | D3-A | published plan, not recommended | no | no | 5.1 | 7.3 | 5.2 | 5.8 | 1,160 | 1,160 | 60.7 | 52.3 |
+| 14 | D2-A | published plan, not recommended | no | no | 6.9 | 5.7 | 3.7 | 5.7 | 1,320 | 1,620 | 76.5 | 58 |
+| 15 | D1-C | published plan, not recommended | no | no | 3.3 | 6.7 | 7.9 | 5.5 | 690 | 690 | 32.4 | 47 |
+| 16 | D2-B | published plan, not recommended | no | no | 6.8 | 5.2 | 2.2 | 5.2 | 1,320 | 1,450 | 91.4 | 69.2 |
+| 17 | D3-M | published plan, not recommended | no | no | 2.1 | 5.7 | 9 | 4.9 | 420 | 420 | 21.1 | 50.1 |
+| 18 | D4 | published plan, not recommended | no | no | 0.8 | 5.8 | 10 | 4.6 | 0 | 0 | 11.3 | - |
 
 ![cost against capacity](../results/figs/R_cost_vs_capacity.png)
 

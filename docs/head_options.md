@@ -203,7 +203,7 @@ J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to
 Cost as on the portfolio pages ([`docs/cost.md`](cost.md)): whole sticks bought, hardware each, consumables; the loose build adds one hex nut and takes its collar from the body pipe's stick.
 
 
-Method: the hand checks of [`docs/design_sheets.md`](design_sheets.md) for the rating; the free-standing figure is the rocking estimate with a factor of 2.5, the loose head taken as a hinge at the head nut. The rating does not change: it is set below the head in both builds. Free-standing, the loose build carries less or nothing, because the head no longer steadies the jack.
+Method: the hand checks of [`docs/decision_table.md`](decision_table.md) for the rating; the free-standing figure is the rocking estimate with a factor of 2.5, the loose head taken as a hinge at the head nut. The rating does not change: it is set below the head in both builds. Free-standing, the loose build carries less or nothing, because the head no longer steadies the jack.
 
 | build | load | welded, rated: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |
 |---|---|---|---|---|---|---|

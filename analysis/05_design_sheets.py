@@ -114,8 +114,9 @@ for j in dz.VARIANTS:
 dec = pd.DataFrame(dec)
 dec.to_csv(TAB / "decision_table.csv", index=False)
 show = dec.copy()
+show.insert(1, "standing", [dz.standing(k)[1] for k in show.variant])
 show["variant"] = [f"[{k}](docs/design_sheets/{k}.md)" for k in show.variant]
-show.columns = ["variant", "height, in", "plumb and braced, lb", "governed by", "free-standing 1 deg, lb", "2 deg, lb", "3 deg, lb", "5 deg, lb", "turn under load, lb"]
+show.columns = ["variant", "standing", "height, in", "plumb and braced, lb", "governed by", "free-standing 1 deg, lb", "2 deg, lb", "3 deg, lb", "5 deg, lb", "turn under load, lb"]
 table = md(show)
 (DOC / "decision_table.md").write_text(dual(table.replace("docs/design_sheets/", "design_sheets/")) + "\n")
 readme = ROOT / "README.md"

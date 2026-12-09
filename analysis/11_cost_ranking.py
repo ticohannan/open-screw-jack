@@ -246,7 +246,8 @@ Any flat bar or pipe size not in the table is priced by weight at the retail rat
 """
 (DOC / "cost.md").write_text(dual(S))
 
-show = rk[["rank", "design", "meets_all_three", "meets_hold_only", "safety", "usability", "cost score", "overall", "rated_pier_lb", "rated_hold_only_lb",
+rk["standing"] = [dz.standing(k)[1] for k in rk.design]
+show = rk[["rank", "design", "standing", "meets_all_three", "meets_hold_only", "safety", "usability", "cost score", "overall", "rated_pier_lb", "rated_hold_only_lb",
            "10 jacks: each, $", "$ per kip of rated pier load (10)"]].rename(columns={
     "meets_all_three": "meets all three demands", "meets_hold_only": "meets the two holding demands", "rated_pier_lb": "rated pier load, lb",
     "rated_hold_only_lb": "rated if only holding, lb"})

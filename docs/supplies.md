@@ -8,7 +8,7 @@ Sellers are proposals from what was found online; a Houston fastener counter may
 - **Buy threaded rod and every welded nut in plain (black) finish.** The 1 in (25.4 mm) rod priced in the first cost table was zinc-plated; that was wrong for a welded part and is corrected here. Plain 1"-8 x 3 ft (0.914 m) rod is Bolt Depot product 23615, $37.91, or $89.13 for three.
 - **Nothing here is hot-dip galvanized.** Zinc-plated parts appear only where they are not welded: lag screws, and the loose coupling nut on J1.
 - **Lubricant: a moly EP grease, about $5 a cartridge.** SAE 30 engine oil works and is in the sourced friction range; it takes about 1.4 times the torque of grease by this estimate and has to be re-applied, because it runs off a vertical thread.
-- **Wrenches:** 1-3/8 in (34.9 mm) for C1, J1-C and TC; 1-1/2 in (38.1 mm) for X1; 2-3/8 in (60.3 mm) for S1 and X2; 1 in (25.4 mm) or 1-1/8 in (28.6 mm) for J1 (coupling nuts differ).
+- **Wrenches:** 1 in (25.4 mm) for J1, J1L, 1-1/8 in (28.6 mm) for J1L, 1-3/8 in (34.9 mm) for C1, J1-C, TC, J1-CL, 1-1/2 in (38.1 mm) for X1, J1-CL, 2 in (50.8 mm) for C1A, TS, 2-3/8 in (60.3 mm) for S1, X2. Table under [Wrenches](#wrenches).
 - **Acme parts are mail-order** and the maker's page does not state the steel grade or finish. Ask before welding them.
 
 ## Is the all-thread galvanized?
@@ -183,6 +183,26 @@ The loose head plate of X1 and X2 is solid; a 1/4 in (6.3 mm) slice of pipe tack
 Cut with a cut-off wheel, hacksaw or band saw; a pipe cutter leaves a rolled burr inside, which must be filed off so the nut turns freely. Black pipe only: a galvanized nipple must not be welded.
 
 ## Wrenches
+
+Every hex a wrench goes on, for each recommended build, from the build's definition (`results/tables/wrench_kit.csv`). Inch wrenches: the metric figure is the same width, not a metric wrench size.
+
+| build | screw | turned to lift | second hex | lag screws |
+|---|---|---|---|---|
+| C1 | 1"-8 UNC | 1-3/8 in (34.9 mm): the jacking nut | - | 9/16 in (14.3 mm)* for the 3/8 in (9.5 mm) lag screws |
+| C1A | 1-1/4"-5 Acme | 2 in (50.8 mm): the jacking nut, a pair | - | 9/16 in (14.3 mm)* for the 3/8 in (9.5 mm) lag screws |
+| S1 | 1-1/2"-4 Acme | 2-3/8 in (60.3 mm): the jacking nut, a pair | - | 9/16 in (14.3 mm)* for the 3/8 in (9.5 mm) lag screws |
+| X1 | 1"-8 UNC | - | 1-1/2 in (38.1 mm): the nut welded to the screw under the loose head (this is the hex that is turned) | as on the build page, if lagged |
+| X2 | 1-1/2"-4 Acme | - | 2-3/8 in (60.3 mm): the nut welded to the screw under the loose head (this is the hex that is turned) | as on the build page, if lagged |
+| J1 | 3/4"-10 UNC | 1 in (25.4 mm): the jacking nut | - | as on the build page, if lagged |
+| J1-C | 1"-8 UNC | 1-3/8 in (34.9 mm): the jacking nut | - | as on the build page, if lagged |
+| TC | 1"-8 UNC | 1-3/8 in (34.9 mm): the jacking nut | - | 9/16 in (14.3 mm)* for the 3/8 in (9.5 mm) lag screws |
+| TS | 1-1/4"-5 Acme | 2 in (50.8 mm): the jacking nut, a pair | - | 9/16 in (14.3 mm)* for the 3/8 in (9.5 mm) lag screws |
+| J1L | 3/4"-10 UNC | 1 in (25.4 mm): the jacking nut | 1-1/8 in (28.6 mm): the nut welded to the screw under the loose head (hold it if the screw turns) | as on the build page, if lagged |
+| J1-CL | 1"-8 UNC | 1-3/8 in (34.9 mm): the jacking nut | 1-1/2 in (38.1 mm): the nut welded to the screw under the loose head (hold it if the screw turns) | as on the build page, if lagged |
+
+One set for every build: 1 in (25.4 mm) for J1, J1L, 1-1/8 in (28.6 mm) for J1L, 1-3/8 in (34.9 mm) for C1, J1-C, TC, J1-CL, 1-1/2 in (38.1 mm) for X1, J1-CL, 2 in (50.8 mm) for C1A, TS, 2-3/8 in (60.3 mm) for S1, X2.
+
+Where each size comes from:
 
 | design | what you turn | across flats, in (mm) | to lift | size from |
 |---|---|---|---|---|

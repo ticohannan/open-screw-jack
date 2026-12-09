@@ -8,7 +8,7 @@
 # Writes `docs/portfolio/<key>.md`, `docs/portfolio/img/*`, `docs/portfolio/README.md`, `results/tables/portfolio.json`.
 
 # %%
-import sys, pathlib, math, json, os
+import sys, pathlib, math, json, os, re
 ROOT = pathlib.Path(__file__).resolve().parents[1] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
 from osj.units import dual          # metric values in brackets after inch-pound ones
@@ -427,7 +427,8 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
     print(k, "ok")
 
 idx = pd.DataFrame(index)
-idx.columns = ["design", "what it is", "allowable, lb", "free-standing at 2 deg, lb", "turn under, lb", "weight, lb", "each in a batch of 10, $"]
+idx.insert(1, "standing", [dz.standing(re.sub(r"^\[([^\]]+)\].*$", r"\1", str(d)))[1] for d in idx.iloc[:, 0]])
+idx.columns = ["design", "standing", "what it is", "allowable, lb", "free-standing at 2 deg, lb", "turn under, lb", "weight, lb", "each in a batch of 10, $"]
 (OUT / "README.md").write_text("# Design portfolio\n\nOne page per design: views, drawings, cut list, weld schedule, build steps, every analysis that was run on it with a chart and a reading, cost, "
                                "and how it stands against the McIlhenny house demands. Made by `analysis/12_portfolio.py`. Everything is calculated, not tested.\n\n"
                                "Tall designs (TC, TS) are listed at 8 ft and held at both ends.\n\n" + md(idx) + "\n")

@@ -492,7 +492,7 @@ L += ["", "| build | material, each in a batch of 4 | each in a batch of 10 | sh
 for r in lcmp.itertuples():
     L.append(f"| {r.key} | ${r.each_of_4_usd:.2f} | ${r.each_of_10_usd:.2f} | {100 * r.estimated_share_10:.0f} % |")
 L += ["", "Cost as on the portfolio pages ([`docs/cost.md`](cost.md)): whole sticks bought, hardware each, consumables; the loose build adds one hex nut and takes its collar from the body pipe's stick.", ""]
-L += ["", "Method: the hand checks of [`docs/design_sheets.md`](design_sheets.md) for the rating; the free-standing figure is the rocking estimate with a factor of 2.5, the loose head taken as a hinge at the head nut. "
+L += ["", "Method: the hand checks of [`docs/decision_table.md`](decision_table.md) for the rating; the free-standing figure is the rocking estimate with a factor of 2.5, the loose head taken as a hinge at the head nut. "
       "The rating does not change: it is set below the head in both builds. Free-standing, the loose build carries less or nothing, because the head no longer steadies the jack.", ""]
 if len(lv):
     L += ["| build | load | welded, rated: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |", "|---|---|---|---|---|---|---|"]

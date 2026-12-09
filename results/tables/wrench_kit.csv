@@ -1,0 +1,12 @@
+build,screw,turn,hold,lags
+C1,"1""-8 UNC",1-3/8 in (34.9 mm): the jacking nut,-,9/16 in* for the 3/8 in lag screws
+C1A,"1-1/4""-5 Acme","2 in (50.8 mm): the jacking nut, a pair",-,9/16 in* for the 3/8 in lag screws
+S1,"1-1/2""-4 Acme","2-3/8 in (60.3 mm): the jacking nut, a pair",-,9/16 in* for the 3/8 in lag screws
+X1,"1""-8 UNC",-,1-1/2 in (38.1 mm): the nut welded to the screw under the loose head (this is the hex that is turned),"as on the build page, if lagged"
+X2,"1-1/2""-4 Acme",-,2-3/8 in (60.3 mm): the nut welded to the screw under the loose head (this is the hex that is turned),"as on the build page, if lagged"
+J1,"3/4""-10 UNC",1 in (25.4 mm): the jacking nut,-,"as on the build page, if lagged"
+J1-C,"1""-8 UNC",1-3/8 in (34.9 mm): the jacking nut,-,"as on the build page, if lagged"
+TC,"1""-8 UNC",1-3/8 in (34.9 mm): the jacking nut,-,9/16 in* for the 3/8 in lag screws
+TS,"1-1/4""-5 Acme","2 in (50.8 mm): the jacking nut, a pair",-,9/16 in* for the 3/8 in lag screws
+J1L,"3/4""-10 UNC",1 in (25.4 mm): the jacking nut,1-1/8 in (28.6 mm): the nut welded to the screw under the loose head (hold it if the screw turns),"as on the build page, if lagged"
+J1-CL,"1""-8 UNC",1-3/8 in (34.9 mm): the jacking nut,1-1/2 in (38.1 mm): the nut welded to the screw under the loose head (hold it if the screw turns),"as on the build page, if lagged"

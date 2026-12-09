@@ -66,6 +66,19 @@ for k in KEYS:
                     f"Welded bought parts: {WELDED[k]}\n\n{md(df)}\n")
 
 wr = pd.read_csv(TAB / "wrench_sizes.csv")
+# every hex a person puts a wrench on, for each recommended build: from the build's own definition
+LAG_HEX = {0.25: 0.4375, 0.3125: 0.5, 0.375: 0.5625, 0.5: 0.75}      # lag screw diameter -> hex head across flats, in (ASME B18.2.1)*
+WK = []
+for j in [x for x in dz.VARIANTS + dz.TALL_VARIANTS + dz.LOOSE_VARIANTS if dz.standing(x.key)[0] == "recommended"]:
+    hold = (f"{frac(j.head_af)} in ({j.head_af * 25.4:.1f} mm): the nut welded to the screw under the loose head" + (" (this is the hex that is turned)" if j.recess else " (hold it if the screw turns)")) if j.head_af else "-"
+    turn = "-" if j.recess else f"{frac(j.af)} in ({j.af * 25.4:.1f} mm): the jacking nut" + (", a pair" if j.nut_heavy else "")
+    lag = f"{frac(LAG_HEX[j.lag['D']])} in* for the {frac(j.lag['D'])} in lag screws" if j.lag else "as on the build page, if lagged"
+    WK.append(dict(build=j.key, screw=j.screw.label, turn=turn, hold=hold, lags=lag, af=[j.af] if not j.recess else [], haf=[j.head_af] if j.head_af else []))
+wkit = pd.DataFrame(WK)
+sizes = sorted({a for r in WK for a in r["af"] + r["haf"]})
+wkit.drop(columns=["af", "haf"]).to_csv(TAB / "wrench_kit.csv", index=False)
+wk_md = md(wkit.drop(columns=["af", "haf"]).rename(columns=dict(turn="turned to lift", hold="second hex", lags="lag screws")))
+wk_sizes = ", ".join(f"{frac(a)} in ({a * 25.4:.1f} mm) for " + ", ".join(r["build"] for r in WK if a in r["af"] + r["haf"]) for a in sizes)
 tq = pd.read_csv(TAB / "torque_lubricant.csv")
 piv = tq.pivot_table(index=["design", "screw", "load, lb"], columns="lubricant", values="torque, ft-lb", sort=False).reset_index()
 order = ["dry, rusty or dirty", "dry, clean", "SAE 30 engine oil", "moly EP grease or anti-seize"]
@@ -108,7 +121,7 @@ Sellers are proposals from what was found online; a Houston fastener counter may
 - **Buy threaded rod and every welded nut in plain (black) finish.** The 1 in rod priced in the first cost table was zinc-plated; that was wrong for a welded part and is corrected here. Plain 1"-8 x 3 ft rod is Bolt Depot product 23615, $37.91, or $89.13 for three.
 - **Nothing here is hot-dip galvanized.** Zinc-plated parts appear only where they are not welded: lag screws, and the loose coupling nut on J1.
 - **Lubricant: a moly EP grease, about $5 a cartridge.** SAE 30 engine oil works and is in the sourced friction range; it takes about {x1o / x1g:.1f} times the torque of grease by this estimate and has to be re-applied, because it runs off a vertical thread.
-- **Wrenches:** 1-3/8 in for C1, J1-C and TC; 1-1/2 in for X1; 2-3/8 in for S1 and X2; 1 in or 1-1/8 in for J1 (coupling nuts differ).
+- **Wrenches:** {wk_sizes}. Table under [Wrenches](#wrenches).
 - **Acme parts are mail-order** and the maker's page does not state the steel grade or finish. Ask before welding them.
 
 ## Is the all-thread galvanized?
@@ -147,6 +160,14 @@ The loose head plate of X1 and X2 is solid; a 1/4 in slice of pipe tack-welded u
 Cut with a cut-off wheel, hacksaw or band saw; a pipe cutter leaves a rolled burr inside, which must be filed off so the nut turns freely. Black pipe only: a galvanized nipple must not be welded.
 
 ## Wrenches
+
+Every hex a wrench goes on, for each recommended build, from the build's definition (`results/tables/wrench_kit.csv`). Inch wrenches: the metric figure is the same width, not a metric wrench size.
+
+{wk_md}
+
+One set for every build: {wk_sizes}.
+
+Where each size comes from:
 
 {md(wr)}
 
