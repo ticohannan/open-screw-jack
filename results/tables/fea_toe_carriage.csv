@@ -11,15 +11,21 @@ TJ12,mast and base,mast,0.2,147982,3201,3078,10930.0
 TJ12,mast and base,mast,0.3,59966,3202,3078,10930.0
 TJ12,mast and base,pad under the plate,0.2,147982,78,40,4840.0
 TJ12,mast and base,pad under the plate,0.3,59966,73,40,5200.0
+TJ4,carriage,apron,0.15,281846,3235,3111,11130.0
 TJ4,carriage,apron,0.2,137068,3237,3111,11120.0
 TJ4,carriage,apron,0.3,54774,3230,3111,11140.0
+TJ4,carriage,arms,0.15,281846,3550,2031,10140.0
 TJ4,carriage,arms,0.2,137068,3546,2031,10150.0
 TJ4,carriage,arms,0.3,54774,5180,2031,6950.0
+TJ4,carriage,toe,0.15,281846,1812,2222,19870.0
 TJ4,carriage,toe,0.2,137068,1790,2222,20110.0
 TJ4,carriage,toe,0.3,54774,1757,2222,20490.0
+TJ4,mast and base,base plate,0.15,247441,400,4479,89980.0
 TJ4,mast and base,base plate,0.2,122374,377,4479,95490.0
 TJ4,mast and base,base plate,0.3,48679,394,4479,91330.0
+TJ4,mast and base,mast,0.15,247441,4047,4044,8650.0
 TJ4,mast and base,mast,0.2,122374,4045,4044,8650.0
 TJ4,mast and base,mast,0.3,48679,4045,4044,8650.0
+TJ4,mast and base,pad under the plate,0.15,247441,89,43,4230.0
 TJ4,mast and base,pad under the plate,0.2,122374,90,43,4220.0
 TJ4,mast and base,pad under the plate,0.3,48679,64,43,5950.0
