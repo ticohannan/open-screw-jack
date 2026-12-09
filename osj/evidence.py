@@ -126,6 +126,18 @@ C = [
              "with the CadQuery solids, and the parts were rebuilt as native SolidWorks parts from the same definition.",
          assumes="-", missing="No as-built measurement of a welded jack.",
          tables=dict(cad=[("cad_crosscheck", "design")])),
+    dict(id="sudden", title="Load that arrives suddenly",
+         page="step_load.md",
+         question="A jack is already holding its share. How much does it see for a moment when more load comes on quickly: over a rise time, when a neighboring support is lost in an instant, "
+                  "or when the beam drops onto it? What does each build have in hand?",
+         how="The jack as a spring by hand (steel E A / L; wood across the grain, the beam's bed with the solid-model ratio of case f19). Closed forms for one mass on a spring (instant load, ramp, drop) "
+             "beside Newmark time histories of the same, which agree. For a lost support: a time history of a five-span beam of line elements with its own mass on one-way springs, over two beam lines, "
+             "two pier spacings, three positions, three beam stiffnesses, three support stiffnesses and three dampings; the peak load on the neighboring jack is set against each build's first-yield rating.",
+         assumes="Everything elastic. The house is a line load on a beam; a wall on the beam is a stiffness range of 10 to 100 times the bare beam. Damping 2 % of critical for the figures used. "
+                 "The ground under the pad is a range of support stiffness, not a measured value.",
+         missing="Any drop or shock test. Measured damping. Floors and walls sharing a lost support between beam lines. The sideways push that goes with a support being knocked out. "
+                 "Joists: their neighbors share through the floor boards, which the beam model does not describe.",
+         tables=dict(hand=[("step_stiffness", "build")], model=[("step_ratings", "build"), ("step_lost_support", None)])),
 ]
 
 TOOLS = [

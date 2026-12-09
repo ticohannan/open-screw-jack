@@ -120,6 +120,8 @@ beam never has more than one layer to fall. It is no taller than 3 times its usa
 | long crib, 12 layers | 47 in (1,194 mm) | 13,251 lb (58.9 kN) | 13 % of the load | $97.02 plus two 2x12 |
 
 When a jack has to stand on a crib it stands on a 6 x 6 x 3/8 steel seat over the crossings, never between them.
+Keep every jack snug and the crib within a shim of the beam: what a jack sees when load arrives suddenly, and what each build has in hand for it, is in
+[`step_load.md`](step_load.md).
 Cut list, build and use steps, and the solid-model checks: [`tools/cribs.md`](tools/cribs.md).
 
 ## 6. Holding something higher: timber shores

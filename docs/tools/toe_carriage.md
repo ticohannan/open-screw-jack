@@ -101,20 +101,26 @@ Two linear models of each build, one mesh each: the carriage alone, held sideway
 | TJ12 | mast and base | 0.3 in (7.6 mm) | 59,966 | mast | 3,202 | 3,078 | 1.04 | 10,930 lb (48.6 kN) |
 | TJ12 | mast and base | 0.2 in (5.1 mm) | 147,982 | pad under the plate | 78 | 40 | 1.95 | 4,840 lb (21.5 kN) |
 | TJ12 | mast and base | 0.3 in (7.6 mm) | 59,966 | pad under the plate | 73 | 40 | 1.82 | 5,200 lb (23.1 kN) |
+| TJ4 | carriage | 0.15 in (3.8 mm) | 281,846 | apron | 3,235 | 3,111 | 1.04 | 11,130 lb (49.5 kN) |
 | TJ4 | carriage | 0.2 in (5.1 mm) | 137,068 | apron | 3,237 | 3,111 | 1.04 | 11,120 lb (49.5 kN) |
 | TJ4 | carriage | 0.3 in (7.6 mm) | 54,774 | apron | 3,230 | 3,111 | 1.04 | 11,140 lb (49.6 kN) |
+| TJ4 | carriage | 0.15 in (3.8 mm) | 281,846 | arms | 3,550 | 2,031 | 1.75 | 10,140 lb (45.1 kN) |
 | TJ4 | carriage | 0.2 in (5.1 mm) | 137,068 | arms | 3,546 | 2,031 | 1.75 | 10,150 lb (45.1 kN) |
 | TJ4 | carriage | 0.3 in (7.6 mm) | 54,774 | arms | 5,180 | 2,031 | 2.55 | 6,950 lb (30.9 kN) |
+| TJ4 | carriage | 0.15 in (3.8 mm) | 281,846 | toe | 1,812 | 2,222 | 0.82 | 19,870 lb (88.4 kN) |
 | TJ4 | carriage | 0.2 in (5.1 mm) | 137,068 | toe | 1,790 | 2,222 | 0.81 | 20,110 lb (89.5 kN) |
 | TJ4 | carriage | 0.3 in (7.6 mm) | 54,774 | toe | 1,757 | 2,222 | 0.79 | 20,490 lb (91.1 kN) |
+| TJ4 | mast and base | 0.15 in (3.8 mm) | 247,441 | base plate | 400 | 4,479 | 0.09 | 89,980 lb (400.3 kN) |
 | TJ4 | mast and base | 0.2 in (5.1 mm) | 122,374 | base plate | 377 | 4,479 | 0.08 | 95,490 lb (424.8 kN) |
 | TJ4 | mast and base | 0.3 in (7.6 mm) | 48,679 | base plate | 394 | 4,479 | 0.09 | 91,330 lb (406.3 kN) |
+| TJ4 | mast and base | 0.15 in (3.8 mm) | 247,441 | mast | 4,047 | 4,044 | 1.00 | 8,650 lb (38.5 kN) |
 | TJ4 | mast and base | 0.2 in (5.1 mm) | 122,374 | mast | 4,045 | 4,044 | 1.00 | 8,650 lb (38.5 kN) |
 | TJ4 | mast and base | 0.3 in (7.6 mm) | 48,679 | mast | 4,045 | 4,044 | 1.00 | 8,650 lb (38.5 kN) |
+| TJ4 | mast and base | 0.15 in (3.8 mm) | 247,441 | pad under the plate | 89 | 43 | 2.07 | 4,230 lb (18.8 kN) |
 | TJ4 | mast and base | 0.2 in (5.1 mm) | 122,374 | pad under the plate | 90 | 43 | 2.09 | 4,220 lb (18.8 kN) |
 | TJ4 | mast and base | 0.3 in (7.6 mm) | 48,679 | pad under the plate | 64 | 43 | 1.49 | 5,950 lb (26.5 kN) |
 
-Coarse screening meshes, run once. Where the ratio is above 1 the hand check is not conservative and the solid figure sets the rating until finer meshes settle it: TJ12 arms 1.8; TJ12 arms 2.5; TJ12 pad under the plate 1.9; TJ12 pad under the plate 1.8; TJ4 arms 1.7; TJ4 arms 2.6; TJ4 pad under the plate 2.1; TJ4 pad under the plate 1.5. The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where a 3/4 in (19 mm) plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
+Coarse screening meshes, run once. Where the ratio is above 1 the hand check is not conservative and the solid figure sets the rating until finer meshes settle it: TJ12 arms 1.8; TJ12 arms 2.5; TJ12 pad under the plate 1.9; TJ12 pad under the plate 1.8; TJ4 arms 1.7; TJ4 arms 1.7; TJ4 arms 2.6; TJ4 pad under the plate 2.1; TJ4 pad under the plate 2.1; TJ4 pad under the plate 1.5. The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where a 3/4 in (19 mm) plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
 
 **TJ4, TJ12 does not meet the load it was sized for** once the solid model's reading is counted. It stays on the page as the starting point; the open question is the pad under the jack (a steel spreader plate, a dry hardwood pad, or a wider base bar).
 
