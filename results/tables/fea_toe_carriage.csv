@@ -41,9 +41,12 @@ TJ4,mast and base,mast,0.3,48679,4045,4044,8650.0
 TJ4,mast and base,pad under the plate,0.15,247441,89,43,4230.0
 TJ4,mast and base,pad under the plate,0.2,122374,90,43,4220.0
 TJ4,mast and base,pad under the plate,0.3,48679,64,43,5950.0
+TJ4 base 1x8+2,mast and base,base plate,0.15,309709,487,1889,73970.0
 TJ4 base 1x8+2,mast and base,base plate,0.2,149663,459,1889,78410.0
 TJ4 base 1x8+2,mast and base,base plate,0.3,58517,471,1889,76410.0
+TJ4 base 1x8+2,mast and base,mast,0.15,309709,3967,4044,8820.0
 TJ4 base 1x8+2,mast and base,mast,0.2,149663,3962,4044,8830.0
 TJ4 base 1x8+2,mast and base,mast,0.3,58517,3960,4044,8840.0
+TJ4 base 1x8+2,mast and base,pad under the plate,0.15,309709,51,32,7460.0
 TJ4 base 1x8+2,mast and base,pad under the plate,0.2,149663,47,32,8110.0
 TJ4 base 1x8+2,mast and base,pad under the plate,0.3,58517,41,32,9230.0
