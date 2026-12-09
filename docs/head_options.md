@@ -87,20 +87,22 @@ Reading the table:
 
 Solid model of the jack with the rocker head (case f11 with a slope), the bar in its half pipe with contact and friction, the beam turning about its mid-depth as above:
 
-| jack | bar | friction* | load | screw stress, beam level | at 1 deg | largest to the end of the run | slope at first yield | bracket: underside / top | mesh |
-|---|---|---|---|---|---|---|---|---|---|
-| C1R | greased | 0.16 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 21.3 ksi (147 MPa) | 22.0 ksi (151 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
-| C1R | dry | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 17.2 ksi (118 MPa) | 17.8 ksi (123 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
-| C1R | greased | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 37.9 ksi (261 MPa) | 41.3 ksi (285 MPa) | 0.85 deg (0.177 in per ft, 14.8 mm per m) | no yield up to 1.5 deg / 0.49 deg | 0.20 in (5.1 mm) |
-| C1R | dry | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.8 ksi (220 MPa) | 31.9 ksi (220 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
-| C1AR | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 20.1 ksi (139 MPa) | 20.5 ksi (141 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
-| C1AR | dry | 0.74 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 18.4 ksi (127 MPa) | 18.4 ksi (127 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
-| C1AR | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 38.0 ksi (262 MPa) | 39.5 ksi (273 MPa) | 0.73 deg (0.153 in per ft, 12.7 mm per m) | no yield up to 1.5 deg / 0.42 deg | 0.20 in (5.1 mm) |
-| C1AR | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 35.3 ksi (243 MPa) | 35.6 ksi (246 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / 0.61 deg | 0.20 in (5.1 mm) |
-| S1R | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.8 ksi (95 MPa) | 14.0 ksi (97 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
-| S1R | dry | 0.74 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 12.7 ksi (88 MPa) | 12.8 ksi (88 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
-| S1R | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 26.4 ksi (182 MPa) | 27.2 ksi (188 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
-| S1R | dry | 0.74 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.6 ksi (170 MPa) | 24.8 ksi (171 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| jack | bar | friction* | load | screw stress, beam level | at 1 deg | largest to the end of the run | largest with the bed 2x / 4x stiffer | largest on the pad | slope at first yield, lowest run | bracket: underside / top | mesh |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1R | greased | 0.16 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 21.3 ksi (147 MPa) | 22.0 ksi (151 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1R | dry | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 17.2 ksi (118 MPa) | 17.8 ksi (123 MPa) | 17.9 ksi (123 MPa) / 17.9 ksi (123 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1R | greased | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 37.9 ksi (261 MPa) | 41.3 ksi (285 MPa) | not run / not run | not run | 0.85 deg (0.177 in per ft, 14.8 mm per m) | no yield up to 1.5 deg / 0.49 deg | 0.20 in (5.1 mm) |
+| C1R | dry | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.8 ksi (220 MPa) | 31.9 ksi (220 MPa) | 32.0 ksi (220 MPa) / 32.0 ksi (221 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1AR | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 20.1 ksi (139 MPa) | 20.5 ksi (141 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1AR | dry | 0.74 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 18.4 ksi (127 MPa) | 18.4 ksi (127 MPa) | 18.4 ksi (127 MPa) / 18.4 ksi (127 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1AR | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 38.0 ksi (262 MPa) | 39.5 ksi (273 MPa) | not run / not run | not run | 0.73 deg (0.153 in per ft, 12.7 mm per m) | no yield up to 1.5 deg / 0.42 deg | 0.20 in (5.1 mm) |
+| C1AR | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 35.3 ksi (243 MPa) | 35.6 ksi (246 MPa) | 35.7 ksi (246 MPa) / 35.7 ksi (246 MPa) | 15.6 ksi (108 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / 0.61 deg | 0.20 in (5.1 mm) |
+| S1R | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.8 ksi (95 MPa) | 14.0 ksi (97 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| S1R | dry | 0.74 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 12.7 ksi (88 MPa) | 12.8 ksi (88 MPa) | 12.8 ksi (88 MPa) / 12.8 ksi (88 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| S1R | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 26.4 ksi (182 MPa) | 27.2 ksi (188 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| S1R | dry | 0.74 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.6 ksi (170 MPa) | 24.8 ksi (171 MPa) | 24.8 ksi (171 MPa) / 24.8 ksi (171 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+
+A stiffer bed under the beam, which took 9 to 20 % off the welded heads' limits at 4x, moves the rocker's largest screw stress by +0.0 to +0.3 % over 12 runs: the rocker's reading does not rest on the bed's stiffness. Model level: solid FE with contact, 0.2 in mesh, one mesh.
 
 The welded head on the same jack first yields at C1 0.20 deg (0.041 in per ft, 3.5 mm per m), C1A 0.24 deg (0.051 in per ft, 4.2 mm per m), S1 0.21 deg (0.044 in per ft, 3.6 mm per m). With the rocker and the bar dry, no run reaches first yield.
 Under the rocker the beam's edge never reaches the wood's crushing pressure; the highest reading at 1 deg is 824 psi (5.68 MPa).

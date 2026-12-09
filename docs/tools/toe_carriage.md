@@ -15,17 +15,17 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |  | TJ4 | TJ12 |
 |---|---|---|
 | bottle jack (example) | Pittsburgh 4 ton bottle jack, Harbor Freight item 56684, rated 8,000 lb (35.6 kN) | Pittsburgh 12 ton low-profile bottle jack, Harbor Freight item 56738, rated 24,000 lb (106.8 kN) |
-| **rating on the toe (first yield)** | **4,220 lb (18.8 kN)** | **4,590 lb (20.4 kN)** |
+| **rating on the toe (first yield)** | **4,230 lb (18.8 kN)** | **4,590 lb (20.4 kN)** |
 | governed by | solid model: pad under the plate (mast and base) | solid model: pad under the plate (mast and base) |
 | lowest hand check | 5,680 lb (25.3 kN): toe on the beam's underside: side-grain bearing | 6,810 lb (30.3 kN): toe on the beam's underside: side-grain bearing |
-| lowest first yield in the solid models (coarse) | 4,220 lb (18.8 kN) | 4,590 lb (20.4 kN) |
+| lowest first yield in the solid models (coarse) | 4,230 lb (18.8 kN) | 4,590 lb (20.4 kN) |
 | target it was sized for | 4,560 lb (20.3 kN) (**not met**) | 6,080 lb (27.0 kN) (**not met**) |
 | smallest gap the toe goes under | 1-5/8 in (41 mm) | 1-5/8 in (41 mm) |
 | lift in one setting (the jack's hydraulic stroke, estimated*) | 3.7 in (94 mm) | 4.1 in (103 mm) |
 | height overall, jack down | 16.6 in (421 mm) | 17.3 in (440 mm) |
 | toe load to ram axis, e | 4.06 in (103 mm) | 5.00 in (127 mm) |
 | carriage and base, without the jack | 56 lb (25 kg) | 66 lb (30 kg) |
-| force the jack gives at the rating, mast greased / dry | 4,951 lb (22.0 kN) / 7,603 lb (33.8 kN) | 5,569 lb (24.8 kN) / 9,119 lb (40.6 kN) |
+| force the jack gives at the rating, mast greased / dry | 4,963 lb (22.1 kN) / 7,621 lb (33.9 kN) | 5,569 lb (24.8 kN) / 9,119 lb (40.6 kN) |
 | play of the sleeve on the mast | 1.5 deg | 0.4 deg |
 | material, one carriage with its jack | $452.67 | $537.18 |
 | material each, four carriages | $174.65 (32 % at estimated prices) | $224.67 (74 % at estimated prices) |
@@ -40,7 +40,7 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |---|---|---|---|---|---|
 | [X1](../portfolio/X1.md): low-clearance cost build | 5-1/2 in (140 mm) | 6,230 lb (27.7 kN) | lifts by its screw and holds | $70.82 in a batch of 4 | 8 lb (36 N) |
 | [X2](../portfolio/X2.md): low-clearance strength build | 6-1/2 in (165 mm) | 9,400 lb (41.8 kN) | lifts by its screw and holds | $149.77 in a batch of 4 | 19 lb (85 N) |
-| TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 4,220 lb (18.8 kN) | lifts only; the load goes onto a crib or a screw jack | $174.65 in a batch of 4, jack included | 64 lb (285 N) with the jack |
+| TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 4,230 lb (18.8 kN) | lifts only; the load goes onto a crib or a screw jack | $174.65 in a batch of 4, jack included | 64 lb (285 N) with the jack |
 | TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 4,590 lb (20.4 kN) | lifts only; the load goes onto a crib or a screw jack | $224.67 in a batch of 4, jack included | 78 lb (347 N) with the jack |
 
 Reading it: TJ4 gets under 0.30 of the gap X1 needs, at 2.5 times X1's material cost and 8 times its weight. It bears on only the first 3 in (76.2 mm) of the beam's underside, at the beam's edge; X1 and X2 bear on the full width. Use the carriage to raise a sunken beam far enough to get X1, X2 or a crib under it.
@@ -85,7 +85,7 @@ Hand formulas at first yield (36 ksi (248 MPa) plate, 35 ksi (241 MPa) pipe; fil
 
 ### Solid models (case f20)
 
-Two linear models of each build, one mesh each: the carriage alone, held sideways where the sleeve's ends bear on the mast and vertically on the seat; and the mast on its base plate on a wood pad, loaded by the sleeve's two side forces and the jack. Stress read 3 mm clear of welded corners; nominal stress by the hand formula beside it.
+Two linear models of each build: the carriage alone, held sideways where the sleeve's ends bear on the mast and vertically on the seat; and the mast on its base plate on a wood pad, loaded by the sleeve's two side forces and the jack. Stress read 3 mm clear of welded corners; nominal stress by the hand formula beside it.
 
 | build | model | mesh | nodes | where | solid, psi per 1,000 lb (4.45 kN) on the toe | hand, psi per 1,000 lb (4.45 kN) | solid / hand | first yield by the solid |
 |---|---|---|---|---|---|---|---|---|
@@ -156,9 +156,24 @@ Two linear models of each build, one mesh each: the carriage alone, held sideway
 | TJ4 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 149,663 | pad under the plate | 47 | 32 | 1.47 | 8,110 lb (36.1 kN) |
 | TJ4 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 58,517 | pad under the plate | 41 | 32 | 1.28 | 9,230 lb (41.1 kN) |
 
-Coarse screening meshes, run once. Where the ratio is above 1 the hand check is not conservative and the solid figure sets the rating until finer meshes settle it: TJ12 arms 1.9; TJ12 arms 1.8; TJ12 arms 2.5; TJ12 pad under the plate 2.0; TJ12 pad under the plate 1.9; TJ12 pad under the plate 1.8; TJ12 base 0.75x8+2 pad under the plate 1.9; TJ12 base 1x6+2 pad under the plate 1.8; TJ12 base 1x8+2 pad under the plate 2.0; TJ12 base 1x8+2 pad under the plate 1.6; TJ12 base 1x8+2 pad under the plate 1.5; TJ4 arms 1.7; TJ4 arms 1.7; TJ4 arms 2.6; TJ4 pad under the plate 2.1; TJ4 pad under the plate 2.1; TJ4 pad under the plate 1.5; TJ4 base 0.75x8+2 pad under the plate 2.0; TJ4 base 1x6+2 pad under the plate 1.8; TJ4 base 1x8+2 pad under the plate 1.6; TJ4 base 1x8+2 pad under the plate 1.5; TJ4 base 1x8+2 pad under the plate 1.3. The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where a 3/4 in (19 mm) plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
+How the rating reads this table: each reading on its finest mesh. The pad is read at its highest node; that value sits under the plate's edge and may still grow with the mesh. Where the ratio is above 1.15 the hand check is not conservative and the solid figure sets the rating: TJ4 arms 1.7 at 0.15 in (3.8 mm); TJ4 pad under the plate 2.1 at 0.15 in (3.8 mm); TJ12 arms 1.9 at 0.15 in (3.8 mm); TJ12 pad under the plate 2.0 at 0.15 in (3.8 mm). The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where the plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
 
-**TJ4, TJ12 does not meet the load it was sized for** once the solid model's reading is counted. It stays on the page as the starting point; the open question is the pad under the jack (a steel spreader plate, a dry hardwood pad, or a wider base bar).
+**TJ4, TJ12 do not meet the load sized for** once the solid model's reading is counted. They stay on the page as the starting point; the trial base plates below are the way forward.
+
+### Trial base plates
+
+The same mast-and-base model with other base bars (thickness x width + how far the plate runs beyond the toe, inches). Tried, not adopted: nothing else on this page uses them yet.
+
+| build | base bar | finest mesh | pad, psi per 1,000 lb (4.45 kN) on the toe | read as | load at which the wet pad reaches its allowable | load sized for |
+|---|---|---|---|---|---|---|
+| TJ4 | as built, 0.75x6+2 | 0.15 in (3.8 mm) | 89 | highest node | 4,230 lb (18.8 kN) | 4,560 lb (20.3 kN) |
+| TJ12 | as built, 0.75x6+2 | 0.15 in (3.8 mm) | 82 | highest node | 4,590 lb (20.4 kN) | 6,080 lb (27.0 kN) |
+| TJ12 | 0.75x8+2 | 0.2 in (5.1 mm) | 57 | highest node | 6,680 lb (29.7 kN) | 6,080 lb (27.0 kN) |
+| TJ12 | 1x6+2 | 0.2 in (5.1 mm) | 70 | highest node | 5,400 lb (24.0 kN) | 6,080 lb (27.0 kN) |
+| TJ12 | 1x8+2 | 0.15 in (3.8 mm) | 60 | highest node | 6,320 lb (28.1 kN) | 6,080 lb (27.0 kN) |
+| TJ4 | 0.75x8+2 | 0.2 in (5.1 mm) | 64 | highest node | 5,900 lb (26.2 kN) | 4,560 lb (20.3 kN) |
+| TJ4 | 1x6+2 | 0.2 in (5.1 mm) | 79 | highest node | 4,770 lb (21.2 kN) | 4,560 lb (20.3 kN) |
+| TJ4 | 1x8+2 | 0.15 in (3.8 mm) | 51 | highest node | 7,460 lb (33.2 kN) | 4,560 lb (20.3 kN) |
 
 ## Why these sizes
 

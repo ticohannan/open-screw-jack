@@ -1854,6 +1854,17 @@ if want("f20"):
                 fy = fy or dz.WOOD["SP No.2 2x6/4x6"]["Fc_perp"] * od.CM_WET["Fc_perp"]
                 fv = float(np.nanmax(val[mask])); hv = hand(mode, fy)
                 rows.append(dict(build=key, model="mast and base", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
+            # the pad's pressure as a mean over a patch: the peak sits under the plate's edge and grows with the mesh like a corner stress
+            pz = -S6[:, 2]; ip = np.where(padt)[0]; best = 0.0; PT = toe.PAD_PATCH
+            for xc in np.arange(c.x_base0 + KO + PT / 2, c.x_base0 + c.base_len - KO - PT / 2 + 1e-9, PT / 4):
+                for yc in np.arange(-wb / 2 + KO + PT / 2, wb / 2 - KO - PT / 2 + 1e-9, PT / 4):
+                    sel = ip[(np.abs(x[ip] - xc) <= PT / 2 + 1e-9) & (np.abs(y[ip] - yc) <= PT / 2 + 1e-9)]
+                    if len(sel) >= 4:
+                        best = max(best, float(np.nanmean(pz[sel])))
+            if best > 0:
+                fyp = dz.WOOD["SP No.2 2x6/4x6"]["Fc_perp"] * od.CM_WET["Fc_perp"]
+                rows.append(dict(build=key, model="mast and base", where=toe.PAD_PATCH_ROW, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(best, 1),
+                                 hand_psi_per_kip=round(hand("base plate on its wood pad", fyp)), first_yield_lb=round(fyp / best * 1000, -1)))
             for r_ in rows:
                 print(r_, flush=True)
             merge_rows("fea_toe_carriage.csv", pd.DataFrame(rows), ["build", "model", "where", "mesh_h_in"])

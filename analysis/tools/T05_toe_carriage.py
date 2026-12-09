@@ -54,9 +54,19 @@ print(search.drop(columns=["governed_by"]).to_string(index=False))
 # %%
 brow, crow, prow, krow = [], [], [], []
 fe = rd("fea_toe_carriage.csv")
+def rated_rows(g):
+    """The rows a rating is read from: each reading on its finest mesh; the pad by its patch mean where that was read
+    (the peak at a node grows with the mesh), by its peak otherwise."""
+    if not len(g):
+        return g
+    g = g.loc[g.groupby(["model", "where"]).mesh_h_in.idxmin()]
+    pk, pt = g[g["where"] == toe.PAD_PEAK_ROW], g[g["where"] == toe.PAD_PATCH_ROW]
+    if len(pt) and (not len(pk) or pt.mesh_h_in.iloc[0] <= pk.mesh_h_in.iloc[0]):
+        return g[g["where"] != toe.PAD_PEAK_ROW]                # the patch mean was read on the finest mesh there is
+    return g[g["where"] != toe.PAD_PATCH_ROW]
 for key, c in toe.BUILDS.items():
     r_hand, mode_hand = c.rating(); J = c.J; r, mode = r_hand, mode_hand
-    g = fe[fe.build == key] if len(fe) else fe
+    g = rated_rows(fe[fe.build == key]) if len(fe) else fe
     r_fe = float(g.first_yield_lb.min()) if len(g) else float("nan")
     if len(g) and r_fe < r:                                  # the solid model reads lower than the hand checks: rate at it
         w = g.loc[g.first_yield_lb.idxmin()]; r, mode = r_fe, f"solid model: {w['where']} ({w['model']})"
@@ -181,20 +191,39 @@ for key in builds.build:
     L.append("")
 if len(fe):
     L += ["### Solid models (case f20)", "",
-          "Two linear models of each build, one mesh each: the carriage alone, held sideways where the sleeve's ends bear on the mast and vertically on the seat; and the mast on its base plate on a wood pad, "
+          "Two linear models of each build: the carriage alone, held sideways where the sleeve's ends bear on the mast and vertically on the seat; and the mast on its base plate on a wood pad, "
           "loaded by the sleeve's two side forces and the jack. Stress read 3 mm clear of welded corners; nominal stress by the hand formula beside it.", "",
           "| build | model | mesh | nodes | where | solid, psi per 1,000 lb on the toe | hand, psi per 1,000 lb | solid / hand | first yield by the solid |", "|---|---|---|---|---|---|---|---|---|"]
     for r in fe.sort_values(["build", "model", "where", "mesh_h_in"]).itertuples():
         L.append(f"| {r.build} | {r.model} | {r.mesh_h_in:g} in | {r.nodes:,} | {r.where} | {r.fe_psi_per_kip:,.0f} | {r.hand_psi_per_kip:,.0f} | {r.fe_psi_per_kip / r.hand_psi_per_kip:.2f} | {lbf(round(r.first_yield_lb, -1))} |")
-    hi = fe[fe.fe_psi_per_kip > 1.15 * fe.hand_psi_per_kip]
-    L += ["", "Coarse screening meshes, run once. Where the ratio is above 1 the hand check is not conservative and the solid figure sets the rating until finer meshes settle it: "
-          + "; ".join(f"{r.build} {r.where} {r.fe_psi_per_kip / r.hand_psi_per_kip:.1f}" for r in hi.itertuples()) + ". "
-          "The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where a 3/4 in plate does not spread the load as a rigid plate would. "
+    asb = pd.concat([rated_rows(fe[fe.build == k]) for k in toe.BUILDS]) if len(fe) else fe
+    hi = asb[asb.fe_psi_per_kip > 1.15 * asb.hand_psi_per_kip]
+    patch = (asb["where"] == toe.PAD_PATCH_ROW).any()
+    L += ["", "How the rating reads this table: each reading on its finest mesh. "
+          + (f"The pad is rated on its mean pressure over a {toe.PAD_PATCH:g} in square, the highest such square under the plate; the highest value at a single node is printed beside it and is not used, "
+             "because it sits under the plate's edge and grows as the mesh gets finer. " if patch else
+             "The pad is read at its highest node; that value sits under the plate's edge and may still grow with the mesh. ")
+          + ("Where the ratio is above 1.15 the hand check is not conservative and the solid figure sets the rating: "
+             + "; ".join(f"{r.build} {r.where} {r.fe_psi_per_kip / r.hand_psi_per_kip:.1f} at {r.mesh_h_in:g} in" for r in hi.itertuples()) + ". " if len(hi) else "No reading is more than 1.15 times its hand check. ")
+          + "The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where the plate does not spread the load as a rigid plate would. "
           "The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.", ""]
     nm = builds[~builds.meets_target]
     if len(nm):
-        L += ["**" + ", ".join(nm.build) + " does not meet the load it was sized for** once the solid model's reading is counted. It stays on the page as the starting point; the open question is the pad under the jack "
-              "(a steel spreader plate, a dry hardwood pad, or a wider base bar).", ""]
+        L += ["**" + ", ".join(nm.build) + (" does" if len(nm) == 1 else " do") + " not meet the load sized for** once the solid model's reading is counted. "
+              + ("They stay" if len(nm) > 1 else "It stays") + " on the page as the starting point; the trial base plates below are the way forward.", ""]
+    tr = sorted(k for k in fe.build.unique() if k not in toe.BUILDS)
+    if tr:
+        fcw = None
+        L += ["### Trial base plates", "",
+              "The same mast-and-base model with other base bars (thickness x width + how far the plate runs beyond the toe, inches). Tried, not adopted: nothing else on this page uses them yet.", "",
+              "| build | base bar | finest mesh | pad, psi per 1,000 lb on the toe | read as | load at which the wet pad reaches its allowable | load sized for |", "|---|---|---|---|---|---|---|"]
+        for k in [b for b in toe.BUILDS] + tr:
+            g = rated_rows(fe[(fe.build == k) & (fe.model == "mast and base")]); g = g[g["where"].str.startswith("pad")]
+            if not len(g):
+                continue
+            r = g.iloc[0]; base = k.split(" base ")[1] if " base " in k else "as built, " + "x".join(f"{v:g}" for v in toe.BUILDS[k].base) + f"+{toe.BUILDS[k].base_fwd:g}"
+            L.append(f"| {k.split(' ')[0]} | {base} | {r.mesh_h_in:g} in | {r.fe_psi_per_kip:,.0f} | {'mean over a square' if r['where'] == toe.PAD_PATCH_ROW else 'highest node'} | {lbf(round(r.first_yield_lb, -1))} | {lbf(toe.TARGET[k.split(' ')[0]])} |")
+        L += [""]
 L += ["## Why these sizes", "",
       "From a search over stock sizes: mast pipe 2, 2-1/2 or 3 in; sleeve 6, 8 or 10 in; arms 3 x 3/8, 4 x 3/8 or 4 x 1/2; front bar 4 or 6 in wide, 1/2 or 3/4 thick; lip 1-1/2 to 3 in; base bar 6 or 8 in wide, 3/8 to 3/4 thick, "
       "running 0 to 6 in beyond the toe. Kept: every combination that rates at least the target and whose dry sleeve does not lock on the mast. Cheapest first:", "",

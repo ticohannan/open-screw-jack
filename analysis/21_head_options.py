@@ -102,6 +102,12 @@ for k in KEYS:
                               first_yield_pivot_high_deg=None if hi is None else hi.slope_at_36ksi_nominal_deg,
                               max_pivot_low_psi=None if lo is None else lo.screw_nominal_psi_max, max_pivot_high_psi=None if hi is None else hi.screw_nominal_psi_max,
                               wood_peak_1deg_psi=q.wood_peak_1deg_psi, wood_crush_deg=q.wood_crush_slope_deg))
+            rb = {f"bed{f}": pick(f"{k}R pin {mu:g} pivot {pvs(PV)} bed{f}", P) for f in dz.SLOPE_BEDS}; rb["pad"] = pick(f"{k}R pin {mu:g} pivot {pvs(PV)} pad", P)
+            for nm_, q2 in rb.items():                                           # the same run on a stiffer bed, and on the pad
+                rrows[-1][f"max_{nm_}_psi"] = None if q2 is None else q2.screw_nominal_psi_max
+                rrows[-1][f"first_yield_{nm_}_deg"] = None if q2 is None else q2.slope_at_36ksi_nominal_deg
+            alls = [v for v in [q.slope_at_36ksi_nominal_deg] + [rrows[-1][f"first_yield_{n}_deg"] for n in rb] if v is not None and pd.notna(v)]
+            rrows[-1]["slope_at_first_yield_deg"] = min(alls) if alls else q.slope_at_36ksi_nominal_deg      # rated at the lowest run, as the welded heads are
 slope = pd.DataFrame(srows); rock = pd.DataFrame(rrows)
 slope.to_csv(TAB / "head_slope_limits.csv", index=False); rock.to_csv(TAB / "head_rocker_slope.csv", index=False)
 for f in ("head_rocker_friction.csv",):
@@ -455,12 +461,18 @@ L += ["## Rocker head: what still reaches the screw", ""]
 ks = lambda v: f"{v / 1000:.1f} ksi ({v * 0.00689476:.0f} MPa)" if v is not None and pd.notna(v) else "-"
 if len(rock):
     L += [f"Solid model of the jack with the rocker head (case f11 with a slope), the bar in its half pipe with contact and friction, the beam turning about its mid-depth as above:", "",
-          "| jack | bar | friction* | load | screw stress, beam level | at 1 deg | largest to the end of the run | slope at first yield | bracket: underside / top | mesh |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+          "| jack | bar | friction* | load | screw stress, beam level | at 1 deg | largest to the end of the run | largest with the bed " + " / ".join(f"{f}x" for f in dz.SLOPE_BEDS) + " stiffer | largest on the pad | slope at first yield, lowest run | bracket: underside / top | mesh |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rock.sort_values(["jack", "load_lb", "friction"]).itertuples():
         fy = pc(r.slope_at_first_yield_deg) if pd.notna(r.slope_at_first_yield_deg) else f"no yield up to {r.slope_run_deg:g} deg"
         br = " / ".join(dg(v) if pd.notna(v) else f"no yield up to {r.slope_run_deg:g} deg" for v in (r.first_yield_pivot_low_deg, r.first_yield_pivot_high_deg))
-        L.append(f"| {r.jack}R | {r.bar} | {r.friction:g} | {lbf(r.load_lb)} | {ks(r.screw_psi_level)} | {ks(r.screw_psi_1deg)} | {ks(r.screw_psi_max)} | {fy} | {br} | {dec(r.mesh_h_in)} |")
+        L.append(f"| {r.jack}R | {r.bar} | {r.friction:g} | {lbf(r.load_lb)} | {ks(r.screw_psi_level)} | {ks(r.screw_psi_1deg)} | {ks(r.screw_psi_max)} | " + " / ".join(ks(getattr(r, f"max_bed{f}_psi", None)) if pd.notna(getattr(r, f"max_bed{f}_psi", None)) else "not run" for f in dz.SLOPE_BEDS)
+                 + f" | {ks(r.max_pad_psi) if pd.notna(r.max_pad_psi) else 'not run'} | {fy} | {br} | {dec(r.mesh_h_in)} |")
+    bd = [(getattr(r, f"max_bed{f}_psi") / r.screw_psi_max - 1) for r in rock.itertuples() for f in dz.SLOPE_BEDS if pd.notna(getattr(r, f"max_bed{f}_psi", None))]
+    if bd:
+        wd_ = (1 - slope[f"bed{max(dz.SLOPE_BEDS)}_deg"] / slope.spring_bed_deg).dropna()
+        L += ["", f"A stiffer bed under the beam, which took {100 * wd_.min():.0f} to {100 * wd_.max():.0f} % off the welded heads' limits at {max(dz.SLOPE_BEDS)}x, moves the rocker's largest screw stress by {100 * min(bd):+.1f} to {100 * max(bd):+.1f} % over {len(bd)} runs: "
+              "the rocker's reading does not rest on the bed's stiffness. Model level: solid FE with contact, 0.2 in mesh, one mesh."]
     wl = slope.groupby("jack").slope_at_first_yield_deg.min()
     rk_fy = rock[rock.bar == dz.ROCKER_BAR].slope_at_first_yield_deg
     L += ["", "The welded head on the same jack first yields at " + ", ".join(f"{k} {pc(v)}" for k, v in wl.items()) + ". "
