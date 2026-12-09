@@ -15,17 +15,17 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |  | TJ4 | TJ12 |
 |---|---|---|
 | bottle jack (example) | Pittsburgh 4 ton bottle jack, Harbor Freight item 56684, rated 8,000 lb (35.6 kN) | Pittsburgh 12 ton low-profile bottle jack, Harbor Freight item 56738, rated 24,000 lb (106.8 kN) |
-| **rating on the toe (first yield)** | **4,220 lb (18.8 kN)** | **4,840 lb (21.5 kN)** |
+| **rating on the toe (first yield)** | **4,220 lb (18.8 kN)** | **4,590 lb (20.4 kN)** |
 | governed by | solid model: pad under the plate (mast and base) | solid model: pad under the plate (mast and base) |
 | lowest hand check | 5,680 lb (25.3 kN): toe on the beam's underside: side-grain bearing | 6,810 lb (30.3 kN): toe on the beam's underside: side-grain bearing |
-| lowest first yield in the solid models (coarse) | 4,220 lb (18.8 kN) | 4,840 lb (21.5 kN) |
+| lowest first yield in the solid models (coarse) | 4,220 lb (18.8 kN) | 4,590 lb (20.4 kN) |
 | target it was sized for | 4,560 lb (20.3 kN) (**not met**) | 6,080 lb (27.0 kN) (**not met**) |
 | smallest gap the toe goes under | 1-5/8 in (41 mm) | 1-5/8 in (41 mm) |
 | lift in one setting (the jack's hydraulic stroke, estimated*) | 3.7 in (94 mm) | 4.1 in (103 mm) |
 | height overall, jack down | 16.6 in (421 mm) | 17.3 in (440 mm) |
 | toe load to ram axis, e | 4.06 in (103 mm) | 5.00 in (127 mm) |
 | carriage and base, without the jack | 56 lb (25 kg) | 66 lb (30 kg) |
-| force the jack gives at the rating, mast greased / dry | 4,951 lb (22.0 kN) / 7,603 lb (33.8 kN) | 5,873 lb (26.1 kN) / 9,615 lb (42.8 kN) |
+| force the jack gives at the rating, mast greased / dry | 4,951 lb (22.0 kN) / 7,603 lb (33.8 kN) | 5,569 lb (24.8 kN) / 9,119 lb (40.6 kN) |
 | play of the sleeve on the mast | 1.5 deg | 0.4 deg |
 | material, one carriage with its jack | $452.67 | $537.18 |
 | material each, four carriages | $174.65 (32 % at estimated prices) | $224.67 (74 % at estimated prices) |
@@ -41,7 +41,7 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 | [X1](../portfolio/X1.md): low-clearance cost build | 5-1/2 in (140 mm) | 6,230 lb (27.7 kN) | lifts by its screw and holds | $70.82 in a batch of 4 | 8 lb (36 N) |
 | [X2](../portfolio/X2.md): low-clearance strength build | 6-1/2 in (165 mm) | 9,400 lb (41.8 kN) | lifts by its screw and holds | $149.77 in a batch of 4 | 19 lb (85 N) |
 | TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 4,220 lb (18.8 kN) | lifts only; the load goes onto a crib or a screw jack | $174.65 in a batch of 4, jack included | 64 lb (285 N) with the jack |
-| TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 4,840 lb (21.5 kN) | lifts only; the load goes onto a crib or a screw jack | $224.67 in a batch of 4, jack included | 78 lb (347 N) with the jack |
+| TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 4,590 lb (20.4 kN) | lifts only; the load goes onto a crib or a screw jack | $224.67 in a batch of 4, jack included | 78 lb (347 N) with the jack |
 
 Reading it: TJ4 gets under 0.30 of the gap X1 needs, at 2.5 times X1's material cost and 8 times its weight. It bears on only the first 3 in (76.2 mm) of the beam's underside, at the beam's edge; X1 and X2 bear on the full width. Use the carriage to raise a sunken beam far enough to get X1, X2 or a crib under it.
 
@@ -89,16 +89,22 @@ Two linear models of each build, one mesh each: the carriage alone, held sideway
 
 | build | model | mesh | nodes | where | solid, psi per 1,000 lb (4.45 kN) on the toe | hand, psi per 1,000 lb (4.45 kN) | solid / hand | first yield by the solid |
 |---|---|---|---|---|---|---|---|---|
+| TJ12 | carriage | 0.15 in (3.8 mm) | 315,704 | apron | 3,770 | 3,556 | 1.06 | 9,550 lb (42.5 kN) |
 | TJ12 | carriage | 0.2 in (5.1 mm) | 154,333 | apron | 3,766 | 3,556 | 1.06 | 9,560 lb (42.5 kN) |
 | TJ12 | carriage | 0.3 in (7.6 mm) | 61,769 | apron | 3,764 | 3,556 | 1.06 | 9,560 lb (42.5 kN) |
+| TJ12 | carriage | 0.15 in (3.8 mm) | 315,704 | arms | 4,728 | 2,500 | 1.89 | 7,610 lb (33.9 kN) |
 | TJ12 | carriage | 0.2 in (5.1 mm) | 154,333 | arms | 4,380 | 2,500 | 1.75 | 8,220 lb (36.6 kN) |
 | TJ12 | carriage | 0.3 in (7.6 mm) | 61,769 | arms | 6,174 | 2,500 | 2.47 | 5,830 lb (25.9 kN) |
+| TJ12 | carriage | 0.15 in (3.8 mm) | 315,704 | toe | 2,215 | 2,667 | 0.83 | 16,260 lb (72.3 kN) |
 | TJ12 | carriage | 0.2 in (5.1 mm) | 154,333 | toe | 2,145 | 2,667 | 0.80 | 16,780 lb (74.6 kN) |
 | TJ12 | carriage | 0.3 in (7.6 mm) | 61,769 | toe | 2,097 | 2,667 | 0.79 | 17,170 lb (76.4 kN) |
+| TJ12 | mast and base | 0.15 in (3.8 mm) | 299,894 | base plate | 321 | 4,934 | 0.07 | 112,090 lb (498.6 kN) |
 | TJ12 | mast and base | 0.2 in (5.1 mm) | 147,982 | base plate | 321 | 4,934 | 0.07 | 112,030 lb (498.3 kN) |
 | TJ12 | mast and base | 0.3 in (7.6 mm) | 59,966 | base plate | 322 | 4,934 | 0.07 | 111,690 lb (496.8 kN) |
+| TJ12 | mast and base | 0.15 in (3.8 mm) | 299,894 | mast | 3,215 | 3,078 | 1.04 | 10,890 lb (48.4 kN) |
 | TJ12 | mast and base | 0.2 in (5.1 mm) | 147,982 | mast | 3,201 | 3,078 | 1.04 | 10,930 lb (48.6 kN) |
 | TJ12 | mast and base | 0.3 in (7.6 mm) | 59,966 | mast | 3,202 | 3,078 | 1.04 | 10,930 lb (48.6 kN) |
+| TJ12 | mast and base | 0.15 in (3.8 mm) | 299,894 | pad under the plate | 82 | 40 | 2.05 | 4,590 lb (20.4 kN) |
 | TJ12 | mast and base | 0.2 in (5.1 mm) | 147,982 | pad under the plate | 78 | 40 | 1.95 | 4,840 lb (21.5 kN) |
 | TJ12 | mast and base | 0.3 in (7.6 mm) | 59,966 | pad under the plate | 73 | 40 | 1.82 | 5,200 lb (23.1 kN) |
 | TJ4 | carriage | 0.15 in (3.8 mm) | 281,846 | apron | 3,235 | 3,111 | 1.04 | 11,130 lb (49.5 kN) |
@@ -120,7 +126,7 @@ Two linear models of each build, one mesh each: the carriage alone, held sideway
 | TJ4 | mast and base | 0.2 in (5.1 mm) | 122,374 | pad under the plate | 90 | 43 | 2.09 | 4,220 lb (18.8 kN) |
 | TJ4 | mast and base | 0.3 in (7.6 mm) | 48,679 | pad under the plate | 64 | 43 | 1.49 | 5,950 lb (26.5 kN) |
 
-Coarse screening meshes, run once. Where the ratio is above 1 the hand check is not conservative and the solid figure sets the rating until finer meshes settle it: TJ12 arms 1.8; TJ12 arms 2.5; TJ12 pad under the plate 1.9; TJ12 pad under the plate 1.8; TJ4 arms 1.7; TJ4 arms 1.7; TJ4 arms 2.6; TJ4 pad under the plate 2.1; TJ4 pad under the plate 2.1; TJ4 pad under the plate 1.5. The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where a 3/4 in (19 mm) plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
+Coarse screening meshes, run once. Where the ratio is above 1 the hand check is not conservative and the solid figure sets the rating until finer meshes settle it: TJ12 arms 1.9; TJ12 arms 1.8; TJ12 arms 2.5; TJ12 pad under the plate 2.0; TJ12 pad under the plate 1.9; TJ12 pad under the plate 1.8; TJ4 arms 1.7; TJ4 arms 1.7; TJ4 arms 2.6; TJ4 pad under the plate 2.1; TJ4 pad under the plate 2.1; TJ4 pad under the plate 1.5. The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where a 3/4 in (19 mm) plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
 
 **TJ4, TJ12 does not meet the load it was sized for** once the solid model's reading is counted. It stays on the page as the starting point; the open question is the pad under the jack (a steel spreader plate, a dry hardwood pad, or a wider base bar).
 
