@@ -79,8 +79,14 @@ for k in KEYS:
         if r is None:
             continue
         lo, hi = (pick(f"{k} pivot {pvs(x)}", P) for x in BR)
-        srows.append(dict(jack=k, load_lb=P, pivot_in=PV, mesh_h_in=r.mesh_h_in, slope_at_first_yield_deg=r.slope_at_36ksi_nominal_deg,
-                          slope_in_per_ft=round(deg_in_ft(r.slope_at_36ksi_nominal_deg), 3) if pd.notna(r.slope_at_36ksi_nominal_deg) else None,
+        beds = {f: pick(f"{k} pivot {pvs(PV)} bed{f}", P) for f in dz.SLOPE_BEDS}; pad_ = pick(f"{k} pivot {pvs(PV)} pad", P)
+        b_ = {f: (None if x is None else x.slope_at_36ksi_nominal_deg) for f, x in beds.items()}
+        cand_ = [v for v in [r.slope_at_36ksi_nominal_deg] + list(b_.values()) if v is not None and pd.notna(v)]
+        rated_ = min(cand_) if cand_ else None
+        srows.append(dict(jack=k, load_lb=P, pivot_in=PV, mesh_h_in=r.mesh_h_in, slope_at_first_yield_deg=rated_, spring_bed_deg=r.slope_at_36ksi_nominal_deg,
+                          **{f"bed{f}_deg": v for f, v in b_.items()}, beds_run=sum(x is not None for x in beds.values()),
+                          pad_deg=None if pad_ is None else pad_.slope_at_36ksi_nominal_deg, pad_run_deg=None if pad_ is None else pad_.slope_run_deg,
+                          slope_in_per_ft=round(deg_in_ft(rated_), 3) if rated_ is not None else None,
                           first_yield_pivot_low_deg=None if lo is None else lo.slope_at_36ksi_nominal_deg,
                           first_yield_pivot_high_deg=None if hi is None else hi.slope_at_36ksi_nominal_deg,
                           wood_crush_deg=r.wood_crush_slope_deg, finished=bool(r.finished), slope_run_deg=r.slope_run_deg))
@@ -273,17 +279,22 @@ L += ["", f"The free-standing figures are for a jack standing alone, leaning 2 d
       f"The screw first yields when the beam slopes by the figures below. They are rated with the beam turning about its mid-depth, {dec(PV)} above its underside "
       "(a beam that bends turns about its middle, so its underside slides over the head by the slope times half its depth); "
       f"the bracket gives the same with the beam turning about its underside and about its top ({dec(BR[1])} up).", "",
-      "| jack | load | slope at first yield of the screw | bracket: underside / top | beam edge crushes at | mesh |", "|---|---|---|---|---|---|"]
+      "| jack | load | **rated: slope at first yield of the screw** | wood bed as modelled | bed 2 times stiffer | bed 4 times stiffer | body on its pad (bed as modelled) | bracket: underside / top | beam edge crushes at | mesh |",
+      "|---|---|---|---|---|---|---|---|---|---|"]
 dg = lambda v: "-" if v is None or pd.isna(v) else f"{v:.2f} deg"
 wr = (slope.wood_crush_deg / slope.slope_at_first_yield_deg).dropna()
 for r in slope.itertuples():
     fy = pc(r.slope_at_first_yield_deg) if pd.notna(r.slope_at_first_yield_deg) else f"not reached by {r.slope_run_deg:g} deg"
-    L.append(f"| {r.jack} | {lbf(r.load_lb)} | {fy} | {dg(r.first_yield_pivot_low_deg)} / {dg(r.first_yield_pivot_high_deg)} | "
+    L.append(f"| {r.jack} | {lbf(r.load_lb)} | **{fy}** | {dg(r.spring_bed_deg)} | {dg(r.bed2_deg)} | {dg(r.bed4_deg)} | {dg(r.pad_deg) if pd.notna(r.pad_run_deg) else 'not run'} | {dg(r.first_yield_pivot_low_deg)} / {dg(r.first_yield_pivot_high_deg)} | "
              f"{dg(r.wood_crush_deg) if pd.notna(r.wood_crush_deg) else 'not reached'} | {dec(r.mesh_h_in)} |")
 L += ["", "Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head "
       "(the largest stress at the screw's bonded corners grows with the mesh and is not used). "
       "From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, "
       "[`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. "
+      "**The rated slope is the lowest of three runs of the wood bed.** The beam's wood under the head is modelled as a bed of springs; a solid beam spreads the load along its grain and is "
+      "2 to 3.5 times stiffer in turning than those springs (case f19), and a stiffer bed bends the screw sooner. Each rated row was therefore run again with the bed 2 and 4 times stiffer, "
+      f"and the rating takes the lowest: {100 * (1 - (slope.slope_at_first_yield_deg / slope.spring_bed_deg).max()):.0f} to {100 * (1 - (slope.slope_at_first_yield_deg / slope.spring_bed_deg).min()):.0f} % below the spring-bed figure. "
+      "With the body standing on its pad in place of a held base the limit is higher, so the held base is the rated one. The bracket and the beam-edge column are from the spring-bed run. "
       f"The beam's edge over the head reaches the wood's crushing pressure (column 5) at {wr.min():.1f} to {wr.max():.1f} times the slope at which the screw yields, "
       "so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.", "",
       "## The low-gap and joist jacks under sloping wood", "",
@@ -295,7 +306,9 @@ L += ["", "Screw stress by beam theory: axial stress and bending fitted across t
 ks = lambda v: f"{v / 1000:.1f} ksi ({v * 0.00689476:.0f} MPa)" if v is not None and pd.notna(v) else "-"
 nr = lambda v, run: (f"{v:.2f} deg" if pd.notna(v) else (f"none to {run:g} deg" if run is not None and pd.notna(run) else "-"))
 VARIANTS = {"pad2": "base on two 2x", "pad_btn75": "3/4 in button on the wrench nut, base on its pad", "pad_btn50": "1/2 in button on the wrench nut, base on its pad",
-            "btn75": "3/4 in button on the wrench nut, base held", "loose": "channel head loose on a 1/2 in high nut welded to the screw's top"}
+            "btn75": "3/4 in button on the wrench nut, base held",
+            "pad_btn75_g16": "3/4 in button, seat greased (friction 0.16), base on its pad", "btn75_g16": "3/4 in button, seat greased (friction 0.16), base held",
+            "pad_btn75_g": "3/4 in button, seat friction 0.05, base on its pad", "pad_g": "plain nut, seat friction 0.05, base on its pad", "loose": "channel head loose on a 1/2 in high nut welded to the screw's top"}
 
 
 def srow(key, pv, load, label=""):
@@ -311,13 +324,16 @@ for key in ("X1", "X2", "J1", "J1-C"):
     loads = sorted(sl[sl.variant == f"{key} pivot {pv:g}"].load_lb.unique())
     for load in loads:
         r = srow(key, pv, load); rp = srow(key, pv, load, "pad")
-        cand = [(x.slope_at_36ksi_nominal_deg if pd.notna(x.slope_at_36ksi_nominal_deg) else float("inf"), nm, x) for x, nm in ((r, "held"), (rp, "pad")) if x is not None]
+        bedr = [(srow(key, pv, load, f"bed{f}"), f"held, bed {f}x") for f in dz.SLOPE_BEDS] + [(srow(key, pv, load, f"pad_bed{f}"), f"pad, bed {f}x") for f in dz.SLOPE_BEDS]
+        stiff = [fy(x) for x, _ in bedr if x is not None and pd.notna(fy(x))]
+        cand = [(x.slope_at_36ksi_nominal_deg if pd.notna(x.slope_at_36ksi_nominal_deg) else float("inf"), nm, x) for x, nm in [(r, "held"), (rp, "pad")] + bedr if x is not None]
         rated, rbase, rr = min(cand, key=lambda c: c[0])
-        lab = "pad" if rbase == "pad" else ""
+        lab = "pad" if rbase.startswith("pad") else ""
         br = [srow(key, q, load, lab) for q in (0.0, 2 * pv)]
         oth.append(dict(jack=key, head_type="loose plate on a wrench nut" if j.recess else "channel, welded", under="4x beam" if j.recess else "one 2x8 on edge", pivot_in=pv,
                         load_lb=load, level_psi=r.screw_nominal_psi_level, held_first_yield_deg=fy(r), held_run_deg=r.slope_run_deg,
-                        pad_first_yield_deg=fy(rp), pad_run_deg=None if rp is None else rp.slope_run_deg,
+                        pad_first_yield_deg=fy(rp), pad_run_deg=None if rp is None else rp.slope_run_deg, stiff_bed_lowest_deg=min(stiff) if stiff else None,
+                        stiff_bed_runs=sum(x is not None for x, _ in bedr),
                         rated_first_yield_deg=None if rated == float("inf") else rated, rated_base=rbase, slope_run_deg=rr.slope_run_deg,
                         low_deg=fy(br[0]), high_deg=fy(br[1]), low_run_deg=None if br[0] is None else br[0].slope_run_deg, high_run_deg=None if br[1] is None else br[1].slope_run_deg,
                         max_psi=rr.screw_nominal_psi_max, max_at_deg=rr.slope_at_nominal_max_deg, wood_crush_deg=rr.wood_crush_slope_deg, mesh_h_in=rr.mesh_h_in, finished=rr.finished))
@@ -328,17 +344,19 @@ for key in ("X1", "X2", "J1", "J1-C"):
                                 as_built_run_deg=rr.slope_run_deg, max_psi=v.screw_nominal_psi_max, max_at_deg=v.slope_at_nominal_max_deg, wood_crush_deg=v.wood_crush_slope_deg, mesh_h_in=v.mesh_h_in))
 oth = pd.DataFrame(oth); oth.to_csv(TAB / "head_slope_low_gap_joist.csv", index=False)
 var = pd.DataFrame(var); var.to_csv(TAB / "head_slope_variants.csv", index=False)
-L[-2] = "| jack | head | under | load | screw when level | first yield: base held | first yield: base on its pad | rated at | bracket for the rated case: underside / top | largest screw stress, rated case | wood edge crushes at | mesh |"
-L[-1] = "|---|---|---|---|---|---|---|---|---|---|---|---|"
+L[-2] = "| jack | head | under | load | screw when level | first yield: base held | first yield: base on its pad | lowest with the bed 2 or 4 times stiffer | rated at | bracket for the rated case: underside / top | largest screw stress, rated case | wood edge crushes at | mesh |"
+L[-1] = "|---|---|---|---|---|---|---|---|---|---|---|---|---|"
 for r in oth.itertuples():
     L.append(f"| {r.jack} | {r.head_type} | {r.under} | {lbf(r.load_lb)} | {ks(r.level_psi)} | {nr(r.held_first_yield_deg, r.held_run_deg)} | "
              f"{nr(r.pad_first_yield_deg, r.pad_run_deg) if pd.notna(r.pad_run_deg) else ('not run' if r.head_type.startswith('loose') else 'n/a')} | "
-             f"**{nr(r.rated_first_yield_deg, r.slope_run_deg)}** | {nr(r.low_deg, r.low_run_deg)} / {nr(r.high_deg, r.high_run_deg)} | "
+             f"{(dg(r.stiff_bed_lowest_deg) if pd.notna(r.stiff_bed_lowest_deg) else 'no yield') if r.stiff_bed_runs else 'not run'} | "
+             f"**{nr(r.rated_first_yield_deg, r.slope_run_deg)}** ({r.rated_base}) | {nr(r.low_deg, r.low_run_deg)} / {nr(r.high_deg, r.high_run_deg)} | "
              f"{ks(r.max_psi)} at {r.max_at_deg:g} deg | {dg(r.wood_crush_deg) if pd.notna(r.wood_crush_deg) else 'not reached'} | {dec(r.mesh_h_in)} |")
 if len(oth):
     xj = oth[oth.head_type.str.startswith("loose")]; cj = oth[~oth.head_type.str.startswith("loose")]
     x1 = xj[xj.jack == "X1"].sort_values("load_lb"); x2 = xj[xj.jack == "X2"]
-    L += ["", "First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. The rated slope is the lower of the two bases. Reading the table:", "",
+    L += ["", "First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. The rated slope is the lowest of every run of the build at that load: both bases, and the wood bed 2 and 4 times stiffer "
+          "where that was run (the reason is under the welded-head table above). Reading the table:", "",
           "- **Loose head (X1, X2).** The plate rocks on the wrench nut, so the screw's stress rises, then falls or levels off as the bearing moves, and may climb again late in the run. "
           "For the low-gap base two cases were run: the base plate held, and the base plate on its wood pad with contact that can open. Neither is always the harder one, so both are shown. "
           + ("X2 does not reach yield on either base at either load. " if x2.rated_first_yield_deg.isna().all() else "")
@@ -362,8 +380,11 @@ if len(var):
     if len(b75) >= 2:
         f_ = lambda r_: ("no yield" if pd.isna(r_.first_yield_deg) else f"{r_.first_yield_deg:.2f} deg"); g_ = lambda r_: ("no yield" if pd.isna(r_.as_built_deg) else f"{r_.as_built_deg:.2f} deg")
         L.append(f"- **A button on X1's wrench nut** keeps the bearing near the centre. At {lbf(b75.load_lb.iloc[-1])} it moves first yield from {g_(b75.iloc[-1])} to {f_(b75.iloc[-1])}; "
-                 f"at {lbf(b75.load_lb.iloc[0])} it goes the other way, from {g_(b75.iloc[0])} to {f_(b75.iloc[0])}. Why the lighter load is worse off has not been worked out. "
-                 "It evens the two loads out; it does not remove the limit.")
+                 f"at {lbf(b75.load_lb.iloc[0])} it goes the other way, from {g_(b75.iloc[0])} to {f_(b75.iloc[0])}. "
+                 "The cause is friction on the button, not the head's moment: with the bearing held near the centre the plate drags the screw's top sideways as the beam's underside slides. "
+                 + (lambda g5, g16: (f"With the seat's friction at 0.05 the screw does not yield at either load ({ks(g5.max_psi.max())} at most); at 0.16, this project's figure for greased steel, "
+                                     f"it yields at {' and '.join(f_(r_) for r_ in g16.itertuples())}, about where the dry button does. Grease does not get the friction low enough, so the button is not adopted.")
+                    if len(g5) and len(g16) else "")(var[var.label == "pad_btn75_g"], var[var.label == "pad_btn75_g16"].sort_values("load_lb")))
     p2 = var[var.label == "pad2"]
     if len(p2):
         L.append(f"- **Two 2x under X1's base** change nothing that matters ({p2.first_yield_deg.iloc[0]:.2f} deg against {p2.as_built_deg.iloc[0]:.2f}).")
@@ -444,12 +465,19 @@ lrun = []                                    # slope runs of the loose builds: t
 for k in LKEYS:
     jw, jl = dz.BY_KEY[k], dz.BY_KEY[k + "L"]; pv = dz.design_site(jw).beam["t"] / 2
     for load in sorted(sl[sl.variant == f"{k} pivot {pv:g}"].load_lb.unique()):
-        w = srow(k, pv, load); own = srow(k + "L", pv, load); trial = srow(k, pv, load, "loose"); r = own if own is not None else trial
+        w = srow(k, pv, load); own = srow(k + "L", pv, load); own74 = srow(k + "L", pv, load, "mu74"); trial = srow(k, pv, load, "loose")
+        stopped = own is not None and own.slope_run_deg < 0.05 and own74 is not None
+        if stopped:
+            own = own74
+        r = own if own is not None else trial
+        wb = [fyd(srow(k, pv, load, f"bed{f}")) for f in dz.SLOPE_BEDS]; wb = [v for v in [fyd(w)] + wb if v is not None and pd.notna(v)]
+        extra = {lb_: srow(k + "L", pv, load, lb_) for lb_ in ("mu74", "pad", "bed4")}
         if r is None:
             continue
-        lrun.append(dict(build=jl.key, load_lb=load, welded_deg=fyd(w), welded_run_deg=w.slope_run_deg, first_yield_deg=fyd(r), slope_run_deg=r.slope_run_deg, max_psi=r.screw_nominal_psi_max,
+        lrun.append(dict(build=jl.key, load_lb=load, welded_deg=min(wb) if wb else None, welded_run_deg=w.slope_run_deg,
+                         **{f"{lb_}_deg": fyd(x) for lb_, x in extra.items()}, **{f"{lb_}_psi": None if x is None else x.screw_nominal_psi_max for lb_, x in extra.items()}, first_yield_deg=fyd(r), slope_run_deg=r.slope_run_deg, max_psi=r.screw_nominal_psi_max,
                          max_at_deg=r.slope_at_nominal_max_deg, mesh_h_in=r.mesh_h_in, as_built=own is not None,
-                         nut=f"{frac(jl.head_af)} hex nut, {frac(jl.head_nut)} high (as built)" if own is not None else f"trial: {frac(jw.af)} across flats, 1/2 high (narrower than the build's {frac(jl.head_af)} nut)"))
+                         nut=(f"{frac(jl.head_af)} hex nut (as built)" + (", seat friction 0.74; the run at 0.3 stopped at the first tilt step" if stopped else ", seat friction 0.3")) if own is not None else f"trial: {frac(jw.af)} across flats, 1/2 high (narrower than the build's {frac(jl.head_af)} nut)"))
 lv = pd.DataFrame(lrun); lv.to_csv(TAB / "head_loose_slope.csv", index=False)
 L += ["## Loose channel head for the joist jacks (J1L, J1-CL)", "",
       "J1L and J1-CL are J1 and J1-C with one change: the channel head is not welded to the screw. A standard hex nut of the screw's thread is welded round the screw's top, flush with its end, "
@@ -467,12 +495,15 @@ L += ["", "Cost as on the portfolio pages ([`docs/cost.md`](cost.md)): whole sti
 L += ["", "Method: the hand checks of [`docs/design_sheets.md`](design_sheets.md) for the rating; the free-standing figure is the rocking estimate with a factor of 2.5, the loose head taken as a hinge at the head nut. "
       "The rating does not change: it is set below the head in both builds. Free-standing, the loose build carries less or nothing, because the head no longer steadies the jack.", ""]
 if len(lv):
-    L += ["| build | load | welded: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |", "|---|---|---|---|---|---|---|"]
+    L += ["| build | load | welded, rated: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |", "|---|---|---|---|---|---|---|"]
     for r in lv.sort_values(["build", "load_lb"]).itertuples():
         L.append(f"| {r.build} | {lbf(r.load_lb)} | {nr(r.welded_deg, r.welded_run_deg)} | {nr(r.first_yield_deg, r.slope_run_deg)} | {ks(r.max_psi)} at {r.max_at_deg:g} deg | {r.nut} | {dec(r.mesh_h_in)} |")
     low_l = lv[lv.load_lb == lv.load_lb.min()]; hi_l = lv[lv.load_lb == lv.load_lb.max()]
     L += ["", "Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3; "
-          "one mesh each, not repeated on a second mesh. Base held; the body on its pad was not run for these builds."
+          "one mesh each, not repeated on a second mesh, base held. Each build was also run with the seat at dry-steel friction 0.74 (the nut's top is left dry), with the body on its pad and with the wood bed 4 times stiffer: "
+          + "; ".join(f"{r.build} at {lbf(r.load_lb)}: " + ", ".join(f"{nm} {'no yield' if pd.isna(getattr(r, lb_ + '_deg')) else dg(getattr(r, lb_ + '_deg'))}"
+                                                                     for lb_, nm in (("mu74", "friction 0.74"), ("pad", "on pad"), ("bed4", "bed 4x")) if pd.notna(getattr(r, lb_ + "_psi")))
+                      for r in lv.sort_values(["build", "load_lb"]).itertuples() if any(pd.notna(getattr(r, lb_ + "_psi")) for lb_ in ("mu74", "pad", "bed4"))) + "."
           + ("" if lv.as_built.all() else " **Rows marked trial were run before the build was fixed, on a nut narrower than the hex nut the build uses. A wider nut lets the bearing move farther off the screw's centre, "
              "so the as-built limits may be lower; those rows are an indication until the as-built runs replace them.**"), "",
           "- **At " + lbf(low_l.load_lb.iloc[0]) + ", about what one joist puts on a jack,** the loose head "

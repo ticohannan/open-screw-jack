@@ -21,36 +21,36 @@ Use the welded head where the beam is level along its length within the limit be
 
 Measure the slope of the beam's underside along its length over 2 ft (610 mm) with a digital level before setting a welded-head jack. The screw first yields when the beam slopes by the figures below. They are rated with the beam turning about its mid-depth, 2.75 in (69.8 mm) above its underside (a beam that bends turns about its middle, so its underside slides over the head by the slope times half its depth); the bracket gives the same with the beam turning about its underside and about its top (5.50 in (139.7 mm) up).
 
-| jack | load | slope at first yield of the screw | bracket: underside / top | beam edge crushes at | mesh |
-|---|---|---|---|---|---|
-| C1 | 3,040 lb (13.5 kN) | 0.30 deg (0.063 in per ft, 5.2 mm per m) | 0.42 deg / 0.24 deg | 0.95 deg | 0.20 in (5.1 mm) |
-| C1 | 6,080 lb (27.0 kN) | 0.23 deg (0.048 in per ft, 4.0 mm per m) | 0.34 deg / 0.17 deg | 0.50 deg | 0.20 in (5.1 mm) |
-| C1A | 3,040 lb (13.5 kN) | 0.43 deg (0.091 in per ft, 7.6 mm per m) | 0.53 deg / 0.42 deg | 0.50 deg | 0.20 in (5.1 mm) |
-| C1A | 6,080 lb (27.0 kN) | 0.30 deg (0.063 in per ft, 5.3 mm per m) | 0.42 deg / 0.24 deg | 0.30 deg | 0.20 in (5.1 mm) |
-| S1 | 3,040 lb (13.5 kN) | 0.41 deg (0.085 in per ft, 7.1 mm per m) | 0.43 deg / 0.41 deg | 0.63 deg | 0.20 in (5.1 mm) |
-| S1 | 6,080 lb (27.0 kN) | 0.26 deg (0.055 in per ft, 4.6 mm per m) | 0.33 deg / 0.22 deg | 0.37 deg | 0.20 in (5.1 mm) |
+| jack | load | **rated: slope at first yield of the screw** | wood bed as modelled | bed 2 times stiffer | bed 4 times stiffer | body on its pad (bed as modelled) | bracket: underside / top | beam edge crushes at | mesh |
+|---|---|---|---|---|---|---|---|---|---|
+| C1 | 3,040 lb (13.5 kN) | **0.26 deg (0.055 in per ft, 4.6 mm per m)** | 0.30 deg | 0.28 deg | 0.26 deg | not run | 0.42 deg / 0.24 deg | 0.95 deg | 0.20 in (5.1 mm) |
+| C1 | 6,080 lb (27.0 kN) | **0.20 deg (0.041 in per ft, 3.4 mm per m)** | 0.23 deg | 0.21 deg | 0.20 deg | 0.38 deg | 0.34 deg / 0.17 deg | 0.50 deg | 0.20 in (5.1 mm) |
+| C1A | 3,040 lb (13.5 kN) | **0.39 deg (0.081 in per ft, 6.8 mm per m)** | 0.43 deg | 0.40 deg | 0.39 deg | 0.51 deg | 0.53 deg / 0.42 deg | 0.50 deg | 0.20 in (5.1 mm) |
+| C1A | 6,080 lb (27.0 kN) | **0.24 deg (0.050 in per ft, 4.2 mm per m)** | 0.30 deg | 0.26 deg | 0.24 deg | 0.42 deg | 0.42 deg / 0.24 deg | 0.30 deg | 0.20 in (5.1 mm) |
+| S1 | 3,040 lb (13.5 kN) | **0.37 deg (0.078 in per ft, 6.5 mm per m)** | 0.41 deg | 0.38 deg | 0.37 deg | 0.42 deg | 0.43 deg / 0.41 deg | 0.63 deg | 0.20 in (5.1 mm) |
+| S1 | 6,080 lb (27.0 kN) | **0.21 deg (0.044 in per ft, 3.6 mm per m)** | 0.26 deg | 0.23 deg | 0.21 deg | not run | 0.33 deg / 0.22 deg | 0.37 deg | 0.20 in (5.1 mm) |
 
-Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. The beam's edge over the head reaches the wood's crushing pressure (column 5) at 1.0 to 3.2 times the slope at which the screw yields, so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
+Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. **The rated slope is the lowest of three runs of the wood bed.** The beam's wood under the head is modelled as a bed of springs; a solid beam spreads the load along its grain and is 2 to 3.5 times stiffer in turning than those springs (case f19), and a stiffer bed bends the screw sooner. Each rated row was therefore run again with the bed 2 and 4 times stiffer, and the rating takes the lowest: 9 to 20 % below the spring-bed figure. With the body standing on its pad in place of a held base the limit is higher, so the held base is the rated one. The bracket and the beam-edge column are from the spring-bed run. The beam's edge over the head reaches the wood's crushing pressure (column 5) at 1.2 to 3.6 times the slope at which the screw yields, so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
 
 ## The low-gap and joist jacks under sloping wood
 
 The same model with their own parts. X1 and X2: the nut through the base plate, the base plate held at its underside or set on its wood pad, a wrench nut on the screw and the head plate loose on it (steel on steel, friction 0.3). J1 and J1-C: the channel head with its lugs, welded to the screw, under one 2x8 on edge. The wood turns about its mid-depth; the bracket is the underside and the top.
 
-| jack | head | under | load | screw when level | first yield: base held | first yield: base on its pad | rated at | bracket for the rated case: underside / top | largest screw stress, rated case | wood edge crushes at | mesh |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| X1 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 1.44 deg | none to 1.5 deg | **1.44 deg** | none to 1.5 deg / 1.35 deg | 36.9 ksi (254 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
-| X1 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 10.8 ksi (74 MPa) | 1.15 deg | 0.24 deg | **0.24 deg** | 0.30 deg / 0.24 deg | 46.7 ksi (322 MPa) at 0.6 deg | 1.13 deg | 0.15 in (3.8 mm) |
-| X2 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | none to 1.5 deg | none to 1.5 deg | **none to 1.5 deg** | - / - | 13.7 ksi (95 MPa) at 0.2 deg | not reached | 0.15 in (3.8 mm) |
-| X2 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 5.4 ksi (37 MPa) | none to 1.5 deg | none to 1.5 deg | **none to 1.5 deg** | - / - | 27.2 ksi (188 MPa) at 0.4 deg | 0.68 deg | 0.15 in (3.8 mm) |
-| J1 | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 4.2 ksi (29 MPa) | 0.33 deg | n/a | **0.33 deg** | 0.52 deg / 0.24 deg | 85.9 ksi (592 MPa) at 1.5 deg | 1.50 deg | 0.15 in (3.8 mm) |
-| J1 | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 16.5 ksi (114 MPa) | 0.18 deg | n/a | **0.18 deg** | - / - | 151.6 ksi (1045 MPa) at 1.5 deg | 0.18 deg | 0.12 in (3.2 mm) |
-| J1-C | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 2.3 ksi (16 MPa) | 0.58 deg | n/a | **0.58 deg** | - / - | 48.7 ksi (336 MPa) at 1.5 deg | 0.41 deg | 0.15 in (3.8 mm) |
-| J1-C | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 9.1 ksi (63 MPa) | 0.29 deg | n/a | **0.29 deg** | - / - | 79.2 ksi (546 MPa) at 1.5 deg | 0.07 deg | 0.12 in (3.2 mm) |
+| jack | head | under | load | screw when level | first yield: base held | first yield: base on its pad | lowest with the bed 2 or 4 times stiffer | rated at | bracket for the rated case: underside / top | largest screw stress, rated case | wood edge crushes at | mesh |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| X1 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 1.44 deg | none to 1.5 deg | not run | **1.44 deg** (held) | none to 1.5 deg / 1.35 deg | 36.9 ksi (254 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
+| X1 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 10.8 ksi (74 MPa) | 1.15 deg | 0.24 deg | 0.21 deg | **0.21 deg** (pad, bed 4x) | 0.30 deg / 0.24 deg | 45.1 ksi (311 MPa) at 0.5 deg | 0.30 deg | 0.20 in (5.1 mm) |
+| X2 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | none to 1.5 deg | none to 1.5 deg | not run | **none to 1.5 deg** (held) | - / - | 13.7 ksi (95 MPa) at 0.2 deg | not reached | 0.15 in (3.8 mm) |
+| X2 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 5.4 ksi (37 MPa) | none to 1.5 deg | none to 1.5 deg | no yield | **none to 1.5 deg** (held) | - / - | 27.2 ksi (188 MPa) at 0.4 deg | 0.68 deg | 0.15 in (3.8 mm) |
+| J1 | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 4.2 ksi (29 MPa) | 0.33 deg | n/a | 0.28 deg | **0.28 deg** (held, bed 4x) | 0.52 deg / 0.24 deg | 89.7 ksi (618 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
+| J1 | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 16.5 ksi (114 MPa) | 0.18 deg | n/a | 0.15 deg | **0.15 deg** (held, bed 4x) | - / - | 171.9 ksi (1185 MPa) at 1.5 deg | 0.00 deg | 0.20 in (5.1 mm) |
+| J1-C | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 2.3 ksi (16 MPa) | 0.58 deg | n/a | 0.46 deg | **0.46 deg** (held, bed 4x) | - / - | 52.3 ksi (360 MPa) at 1.5 deg | 0.55 deg | 0.20 in (5.1 mm) |
+| J1-C | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 9.1 ksi (63 MPa) | 0.29 deg | n/a | 0.20 deg | **0.20 deg** (held, bed 4x) | - / - | 84.9 ksi (585 MPa) at 1.5 deg | 0.13 deg | 0.20 in (5.1 mm) |
 
-First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. The rated slope is the lower of the two bases. Reading the table:
+First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. The rated slope is the lowest of every run of the build at that load: both bases, and the wood bed 2 and 4 times stiffer where that was run (the reason is under the welded-head table above). Reading the table:
 
-- **Loose head (X1, X2).** The plate rocks on the wrench nut, so the screw's stress rises, then falls or levels off as the bearing moves, and may climb again late in the run. For the low-gap base two cases were run: the base plate held, and the base plate on its wood pad with contact that can open. Neither is always the harder one, so both are shown. X2 does not reach yield on either base at either load. X1 at 3,040 lb (13.5 kN) is good to 1.44 deg; at 6,080 lb (27.0 kN) its screw yields at 0.24 deg on the pad. On a sloping beam X1 is for the holding load only; where one pier may take a doubled load use X2, or a tapered packer that makes the bearing level.
-- **Channel head (J1, J1-C).** Welded to the screw like the pier jacks' plate, and it behaves the same: the screw yields at 0.18 to 0.58 deg, the thinner screw (J1) first. A joist that sags slopes at its ends; set a joist jack near mid-span, where the joist is level, pack the head, or use the loose-head builds J1L and J1-CL ([below](#loose-channel-head-for-the-joist-jacks-j1l-j1-cl)).
+- **Loose head (X1, X2).** The plate rocks on the wrench nut, so the screw's stress rises, then falls or levels off as the bearing moves, and may climb again late in the run. For the low-gap base two cases were run: the base plate held, and the base plate on its wood pad with contact that can open. Neither is always the harder one, so both are shown. X2 does not reach yield on either base at either load. X1 at 3,040 lb (13.5 kN) is good to 1.44 deg; at 6,080 lb (27.0 kN) its screw yields at 0.21 deg on the pad, bed 4x. On a sloping beam X1 is for the holding load only; where one pier may take a doubled load use X2, or a tapered packer that makes the bearing level.
+- **Channel head (J1, J1-C).** Welded to the screw like the pier jacks' plate, and it behaves the same: the screw yields at 0.15 to 0.46 deg, the thinner screw (J1) first. A joist that sags slopes at its ends; set a joist jack near mid-span, where the joist is level, pack the head, or use the loose-head builds J1L and J1-CL ([below](#loose-channel-head-for-the-joist-jacks-j1l-j1-cl)).
 - The steel is elastic in this model, so a stress above yield in the column of largest stresses is only a measure of how far past the limit the slope goes. Where the wood's edge crushes at a smaller slope than the screw yields, the wood is dented first.
 
 ### Variants tried, not adopted
@@ -59,16 +59,23 @@ Changes to these four builds that were run to see what they do to the slope limi
 
 | jack | variant | load | slope at first yield of the screw | as built | largest screw stress in the run | wood edge crushes at | mesh |
 |---|---|---|---|---|---|---|---|
-| X1 | 3/4 in button on the wrench nut, base held | 6,080 lb (27.0 kN) | 0.47 deg | 0.24 deg | 78.4 ksi (541 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
-| X1 | base on two 2x | 6,080 lb (27.0 kN) | 0.23 deg | 0.24 deg | 49.3 ksi (340 MPa) at 0.6 deg | 1.37 deg | 0.20 in (5.1 mm) |
-| X1 | 1/2 in button on the wrench nut, base on its pad | 6,080 lb (27.0 kN) | 0.65 deg | 0.24 deg | 64.2 ksi (443 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
+| X1 | 3/4 in button on the wrench nut, base held | 6,080 lb (27.0 kN) | 0.47 deg | 0.21 deg | 78.4 ksi (541 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
+| X1 | 3/4 in button, seat greased (friction 0.16), base held | 6,080 lb (27.0 kN) | 0.49 deg | 0.21 deg | 70.2 ksi (484 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
+| X1 | base on two 2x | 6,080 lb (27.0 kN) | 0.23 deg | 0.21 deg | 49.3 ksi (340 MPa) at 0.6 deg | 1.37 deg | 0.20 in (5.1 mm) |
+| X1 | 1/2 in button on the wrench nut, base on its pad | 6,080 lb (27.0 kN) | 0.65 deg | 0.21 deg | 64.2 ksi (443 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
 | X1 | 3/4 in button on the wrench nut, base on its pad | 3,040 lb (13.5 kN) | 1.02 deg | 1.44 deg | 45.9 ksi (317 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
-| X1 | 3/4 in button on the wrench nut, base on its pad | 6,080 lb (27.0 kN) | 0.76 deg | 0.24 deg | 62.1 ksi (428 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
+| X1 | 3/4 in button on the wrench nut, base on its pad | 6,080 lb (27.0 kN) | 0.76 deg | 0.21 deg | 62.1 ksi (428 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
+| X1 | 3/4 in button, seat friction 0.05, base on its pad | 3,040 lb (13.5 kN) | none to 1.5 deg | 1.44 deg | 10.6 ksi (73 MPa) at 0.65 deg | not reached | 0.20 in (5.1 mm) |
+| X1 | 3/4 in button, seat friction 0.05, base on its pad | 6,080 lb (27.0 kN) | none to 1.5 deg | 0.21 deg | 23.6 ksi (163 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
+| X1 | 3/4 in button, seat greased (friction 0.16), base on its pad | 3,040 lb (13.5 kN) | 1.35 deg | 1.44 deg | 37.2 ksi (257 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
+| X1 | 3/4 in button, seat greased (friction 0.16), base on its pad | 6,080 lb (27.0 kN) | 0.79 deg | 0.21 deg | 59.0 ksi (407 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
+| X1 | plain nut, seat friction 0.05, base on its pad | 3,040 lb (13.5 kN) | none to 1.5 deg | 1.44 deg | 32.7 ksi (226 MPa) at 1.1 deg | not reached | 0.20 in (5.1 mm) |
+| X1 | plain nut, seat friction 0.05, base on its pad | 6,080 lb (27.0 kN) | 0.39 deg | 0.21 deg | 59.3 ksi (409 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
 
 Reading the table:
 
-- **A button on X1's wrench nut** keeps the bearing near the centre. At 6,080 lb (27.0 kN) it moves first yield from 0.24 deg to 0.76 deg; at 3,040 lb (13.5 kN) it goes the other way, from 1.44 deg to 1.02 deg. Why the lighter load is worse off has not been worked out. It evens the two loads out; it does not remove the limit.
-- **Two 2x under X1's base** change nothing that matters (0.23 deg against 0.24).
+- **A button on X1's wrench nut** keeps the bearing near the centre. At 6,080 lb (27.0 kN) it moves first yield from 0.21 deg to 0.76 deg; at 3,040 lb (13.5 kN) it goes the other way, from 1.44 deg to 1.02 deg. The cause is friction on the button, not the head's moment: with the bearing held near the centre the plate drags the screw's top sideways as the beam's underside slides. With the seat's friction at 0.05 the screw does not yield at either load (23.6 ksi (163 MPa) at most); at 0.16, this project's figure for greased steel, it yields at 1.35 deg and 0.79 deg, about where the dry button does. Grease does not get the friction low enough, so the button is not adopted.
+- **Two 2x under X1's base** change nothing that matters (0.23 deg against 0.21).
 
 ## Rocker head: what still reaches the screw
 
@@ -89,7 +96,7 @@ Solid model of the jack with the rocker head (case f11 with a slope), the bar in
 | S1R | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 26.4 ksi (182 MPa) | 27.2 ksi (188 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
 | S1R | dry | 0.74 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.6 ksi (170 MPa) | 24.8 ksi (171 MPa) | not reached by 1.5 deg | not by 1.5 deg / not by 1.5 deg | 0.20 in (5.1 mm) |
 
-The welded head on the same jack first yields at C1 0.23 deg (0.048 in per ft, 4.0 mm per m), C1A 0.30 deg (0.063 in per ft, 5.3 mm per m), S1 0.26 deg (0.055 in per ft, 4.6 mm per m). With the rocker and the bar dry, no run reaches first yield.
+The welded head on the same jack first yields at C1 0.20 deg (0.041 in per ft, 3.4 mm per m), C1A 0.24 deg (0.050 in per ft, 4.2 mm per m), S1 0.21 deg (0.044 in per ft, 3.6 mm per m). With the rocker and the bar dry, no run reaches first yield.
 Under the rocker the beam's edge never reaches the wood's crushing pressure; the highest reading at 1 deg is 824 psi (5.68 MPa).
 
 **The bar is left dry.** Dry, the screw stress is the same as greased where the beam turns about its underside and lower where it turns higher up: the dry bar holds, then slips, and the stress falls back (checked at half the step size). Grease would only gather grit.
@@ -198,17 +205,17 @@ Cost as on the portfolio pages ([`docs/cost.md`](cost.md)): whole sticks bought,
 
 Method: the hand checks of [`docs/design_sheets.md`](design_sheets.md) for the rating; the free-standing figure is the rocking estimate with a factor of 2.5, the loose head taken as a hinge at the head nut. The rating does not change: it is set below the head in both builds. Free-standing, the loose build carries less or nothing, because the head no longer steadies the jack.
 
-| build | load | welded: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |
+| build | load | welded, rated: slope at first yield of the screw | loose: slope at first yield of the screw | loose: largest screw stress in the run | head nut in the run | mesh, loose run |
 |---|---|---|---|---|---|---|
-| J1-CL | 1,300 lb (5.8 kN) | 0.58 deg | none to 1.5 deg | 13.2 ksi (91 MPa) at 1.5 deg | 1-1/2 hex nut, 7/8 high (as built) | 0.20 in (5.1 mm) |
-| J1-CL | 5,080 lb (22.6 kN) | 0.29 deg | 0.34 deg | 49.8 ksi (343 MPa) at 1.464 deg | 1-1/2 hex nut, 7/8 high (as built) | 0.20 in (5.1 mm) |
-| J1L | 1,300 lb (5.8 kN) | 0.33 deg | none to 1.5 deg | 25.5 ksi (176 MPa) at 1.5 deg | 1-1/8 hex nut, 0.656 high (as built) | 0.20 in (5.1 mm) |
-| J1L | 5,080 lb (22.6 kN) | 0.18 deg | none to 0 deg | 16.4 ksi (113 MPa) at 0 deg | 1-1/8 hex nut, 0.656 high (as built) | 0.20 in (5.1 mm) |
+| J1-CL | 1,300 lb (5.8 kN) | 0.46 deg | none to 1.5 deg | 13.2 ksi (91 MPa) at 1.5 deg | 1-1/2 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
+| J1-CL | 5,080 lb (22.6 kN) | 0.20 deg | 0.34 deg | 49.8 ksi (343 MPa) at 1.464 deg | 1-1/2 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
+| J1L | 1,300 lb (5.8 kN) | 0.28 deg | none to 1.5 deg | 25.5 ksi (176 MPa) at 1.5 deg | 1-1/8 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
+| J1L | 5,080 lb (22.6 kN) | 0.15 deg | 0.19 deg | 93.3 ksi (644 MPa) at 1.5 deg | 1-1/8 hex nut (as built), seat friction 0.74; the run at 0.3 stopped at the first tilt step | 0.20 in (5.1 mm) |
 
-Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3; one mesh each, not repeated on a second mesh. Base held; the body on its pad was not run for these builds.
+Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3; one mesh each, not repeated on a second mesh, base held. Each build was also run with the seat at dry-steel friction 0.74 (the nut's top is left dry), with the body on its pad and with the wood bed 4 times stiffer: J1-CL at 1,300 lb (5.8 kN): friction 0.74 no yield, on pad no yield, bed 4x no yield; J1-CL at 5,080 lb (22.6 kN): friction 0.74 0.34 deg; J1L at 1,300 lb (5.8 kN): friction 0.74 no yield, on pad no yield, bed 4x no yield; J1L at 5,080 lb (22.6 kN): friction 0.74 0.19 deg.
 
 - **At 1,300 lb (5.8 kN), about what one joist puts on a jack,** the loose head takes the slope limit away: the screw does not reach yield in the run. The plate rocks on the nut and the screw stays nearly straight.
-- **At the 5,080 lb (22.6 kN) rating** the load holds the plate flat on the nut and the screw has to bend again: J1L none to 0 deg loose against 0.18 deg welded; J1-CL 0.34 deg loose against 0.29 deg welded. At that load neither head is for a sloping joist.
+- **At the 5,080 lb (22.6 kN) rating** the load holds the plate flat on the nut and the screw has to bend again: J1L 0.19 deg loose against 0.15 deg welded; J1-CL 0.34 deg loose against 0.20 deg welded. At that load neither head is for a sloping joist.
 
 ### Which to build
 

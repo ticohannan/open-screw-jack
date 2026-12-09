@@ -100,7 +100,7 @@ C = [
              "turned into an end eccentricity through the stiffness of the wood under the head and put through the column check; that stiffness is a bed of springs "
              "scaled by a solid model of the beam under a turning square face (case f19).",
          assumes="Beam depth 5-1/2 in (a 2x8 for the joist jacks); one slope direction, along the beam; rocker bar left dry.",
-         missing="The wood over the short jacks' heads is a bed of separate columns, which a solid beam is stiffer than in turning; the effect on their slope limits has not been run. The tall builds' bed check is linear with the beam's top held. One friction value at the loose head and at the pad. The button on X1's nut is a variant tried in single runs, with no drawing or build steps. The loose-head joist builds J1L and J1-CL: their slope rows are trial runs on a nut narrower than the hex nut the builds use until the as-built runs are in (the page marks which); base held only (not on the pad), one mesh, the head plate's own stress on the nut not read, the free-standing figures a hand estimate with the head as a hinge and no solid push, and the screw-turning check a friction estimate. The joist builds are run under a 2x8 only. "
+         missing="The wood over the short jacks' heads is a bed of separate columns, which a solid beam is stiffer than in turning; the effect on their slope limits has not been run. The tall builds' bed check is linear with the beam's top held. One friction value at the loose head and at the pad. The button on X1's nut is a variant tried in single runs, with no drawing or build steps. The stiffer-bed runs bracket the wood (2 and 4 times the springs); a solid beam in the slope model itself has not been run, and the rocker builds have no stiffer-bed runs. The loose-head joist builds J1L and J1-CL: one mesh; J1L at its full rating only at seat friction 0.74 (the 0.3 run stopped at the first tilt step); the head plate's own stress on the nut not read, the free-standing figures a hand estimate with the head as a hinge and no solid push, and the screw-turning check a friction estimate. The joist builds are run under a 2x8 only. "
                  "One mesh for the low-gap and joist rows. S1 at the higher load was run to 0.5 deg only.",
          tables=dict(solid=[("fea_slope", "variant"), ("fea_tall_head_bed", None)], hand=[("tall_slope", "build")])),
     dict(id="buckling", title="Buckling of the whole jack and of tall posts",
@@ -182,6 +182,23 @@ HISTORY = [
          was="Slope limit read with the base plate held: first yield at 1.15 deg at the doubled pier load.",
          now="Rated at the lower of two bases, held and on its wood pad: 0.24 deg at the doubled load, on the pad. Unchanged at the holding load and for X2.",
          why="A held base was assumed to be the harder case for the screw. Run on the pad, with contact that can open, it was not.", page="head_options.md"),
+    dict(date="2026-12-09", item="C1, C1A, S1, J1, J1-C, X1", kind="rating",
+         was="Slope limits of the welded heads and of X1 rated from one run each, the beam's wood under the head a bed of springs.",
+         now="Rated at the lowest of three runs: the bed as modelled and 2 and 4 times stiffer. The limits fall by 9 to 31 % (J1-C at its full rating most).",
+         why="A solid beam is 2 to 3.5 times stiffer in turning than the spring bed (case f19), and a stiffer bed bends the screw sooner (first seen on C1A, then on every rated row). "
+             "The earlier figures were on the unsafe side. The loose heads (X2, J1L, J1-CL at a joist's load) do not change with the bed.",
+         page="head_options.md"),
+    dict(date="2026-12-09", item="J1L, J1-CL", kind="result confirmed",
+         was="Slope rows from a trial nut narrower than the hex nut the builds use.",
+         now="Run on the as-built hex nut: no yield to 1.5 deg at a joist's load, also at dry-steel seat friction 0.74, on the pad and with the bed 4 times stiffer; at the full rating above the welded build. "
+             "J1L at the full rating is from the friction 0.74 run; its run at 0.3 stopped at the first tilt step.",
+         why="The wider nut was expected to cost some slope; it did not.",
+         page="head_options.md"),
+    dict(date="2026-12-09", item="X1", kind="design",
+         was="A button on the wrench nut listed as a variant that helps at one load and hurts at the other, cause unknown.",
+         now="Closed, not adopted. The cause is friction on the button: at seat friction 0.05 the screw never yields, at 0.16 (greased steel) it yields about where the dry button does.",
+         why="Grease does not bring the friction low enough, and the button makes the holding load worse than the plain nut.",
+         page="head_options.md"),
     dict(date="2026-12-08", item="J1, J1-C", kind="design",
          was="One head: the channel welded to the screw. The loose channel head was listed as a variant tried, not adopted.",
          now="Two builds each: welded (J1, J1-C) and loose on a standard hex nut welded round the screw's top (J1L, J1-CL), with pieces, build steps, use steps, a drawing and checks.",

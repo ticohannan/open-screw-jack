@@ -1,10 +1,17 @@
 jack,variant,label,load_lb,first_yield_deg,slope_run_deg,as_built_deg,as_built_run_deg,max_psi,max_at_deg,wood_crush_deg,mesh_h_in
 X1,"3/4 in button on the wrench nut, base on its pad",pad_btn75,3040.0,1.019,1.5,1.442,1.5,45922.0,1.5,,0.2
-X1,base on two 2x,pad2,6080.0,0.235,1.5,0.243,1.5,49320.0,0.6,1.37,0.2
-X1,"3/4 in button on the wrench nut, base on its pad",pad_btn75,6080.0,0.759,1.5,0.243,1.5,62069.0,1.5,,0.15
-X1,"1/2 in button on the wrench nut, base on its pad",pad_btn50,6080.0,0.645,1.5,0.243,1.5,64201.0,1.5,,0.2
-X1,"3/4 in button on the wrench nut, base held",btn75,6080.0,0.469,1.5,0.243,1.5,78445.0,1.5,,0.2
-J1,channel head loose on a 1/2 in high nut welded to the screw's top,loose,1300.0,,1.5,0.327,1.5,23836.0,1.5,,0.2
-J1,channel head loose on a 1/2 in high nut welded to the screw's top,loose,5080.0,0.209,1.5,0.185,1.5,85508.0,1.5,0.339,0.2
-J1-C,channel head loose on a 1/2 in high nut welded to the screw's top,loose,1300.0,,1.5,0.577,1.5,13791.0,1.5,,0.2
-J1-C,channel head loose on a 1/2 in high nut welded to the screw's top,loose,5080.0,0.351,1.5,0.295,1.5,50783.0,1.5,0.146,0.2
+X1,"3/4 in button, seat greased (friction 0.16), base on its pad",pad_btn75_g16,3040.0,1.354,1.5,1.442,1.5,37241.0,1.5,,0.2
+X1,"3/4 in button, seat friction 0.05, base on its pad",pad_btn75_g,3040.0,,1.5,1.442,1.5,10621.0,0.65,,0.2
+X1,"plain nut, seat friction 0.05, base on its pad",pad_g,3040.0,,1.5,1.442,1.5,32728.0,1.1,,0.2
+X1,base on two 2x,pad2,6080.0,0.235,1.5,0.211,1.5,49320.0,0.6,1.37,0.2
+X1,"3/4 in button on the wrench nut, base on its pad",pad_btn75,6080.0,0.759,1.5,0.211,1.5,62069.0,1.5,,0.15
+X1,"1/2 in button on the wrench nut, base on its pad",pad_btn50,6080.0,0.645,1.5,0.211,1.5,64201.0,1.5,,0.2
+X1,"3/4 in button on the wrench nut, base held",btn75,6080.0,0.469,1.5,0.211,1.5,78445.0,1.5,,0.2
+X1,"3/4 in button, seat greased (friction 0.16), base on its pad",pad_btn75_g16,6080.0,0.787,1.5,0.211,1.5,59010.0,1.5,,0.2
+X1,"3/4 in button, seat greased (friction 0.16), base held",btn75_g16,6080.0,0.491,1.5,0.211,1.5,70209.0,1.5,,0.2
+X1,"3/4 in button, seat friction 0.05, base on its pad",pad_btn75_g,6080.0,,1.5,0.211,1.5,23599.0,1.5,,0.15
+X1,"plain nut, seat friction 0.05, base on its pad",pad_g,6080.0,0.394,1.5,0.211,1.5,59261.0,1.5,,0.2
+J1,channel head loose on a 1/2 in high nut welded to the screw's top,loose,1300.0,,1.5,0.275,1.5,23836.0,1.5,,0.2
+J1,channel head loose on a 1/2 in high nut welded to the screw's top,loose,5080.0,0.209,1.5,0.146,1.5,85508.0,1.5,0.339,0.2
+J1-C,channel head loose on a 1/2 in high nut welded to the screw's top,loose,1300.0,,1.5,0.461,1.5,13791.0,1.5,,0.2
+J1-C,channel head loose on a 1/2 in high nut welded to the screw's top,loose,5080.0,0.351,1.5,0.201,1.5,50783.0,1.5,0.146,0.2

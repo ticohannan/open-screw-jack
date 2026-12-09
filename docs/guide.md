@@ -75,17 +75,17 @@ An old beam is rarely level. A head plate welded to the screw has to follow the 
 
 | head | slope it follows before the screw first yields | at |
 |---|---|---|
-| welded, C1 / C1A / S1 | 0.23 to 0.30 deg | 6,080 lb (27.0 kN) |
-| welded, C1 / C1A / S1 | 0.30 to 0.43 deg | 3,040 lb (13.5 kN) |
+| welded, C1 / C1A / S1 | 0.20 to 0.24 deg | 6,080 lb (27.0 kN) |
+| welded, C1 / C1A / S1 | 0.26 to 0.39 deg | 3,040 lb (13.5 kN) |
 | rocker, bar left dry | no yield up to 1.5 deg, the end of the runs | both loads |
 | loose head, [X1](portfolio/X1.md) | 1.44 deg | 3,040 lb (13.5 kN) |
-| loose head, [X1](portfolio/X1.md) | 0.24 deg | 6,080 lb (27.0 kN) |
+| loose head, [X1](portfolio/X1.md) | 0.21 deg | 6,080 lb (27.0 kN) |
 | loose head, [X2](portfolio/X2.md) | no yield up to 1.5 deg | 3,040 lb (13.5 kN) |
 | loose head, [X2](portfolio/X2.md) | no yield up to 1.5 deg | 6,080 lb (27.0 kN) |
-| channel head, [J1](portfolio/J1.md) | 0.33 deg | 1,300 lb (5.78 kN) |
-| channel head, [J1](portfolio/J1.md) | 0.18 deg | 5,080 lb (22.6 kN) |
-| channel head, [J1-C](portfolio/J1-C.md) | 0.58 deg | 1,300 lb (5.78 kN) |
-| channel head, [J1-C](portfolio/J1-C.md) | 0.29 deg | 5,080 lb (22.6 kN) |
+| channel head, [J1](portfolio/J1.md) | 0.28 deg | 1,300 lb (5.78 kN) |
+| channel head, [J1](portfolio/J1.md) | 0.15 deg | 5,080 lb (22.6 kN) |
+| channel head, [J1-C](portfolio/J1-C.md) | 0.46 deg | 1,300 lb (5.78 kN) |
+| channel head, [J1-C](portfolio/J1-C.md) | 0.20 deg | 5,080 lb (22.6 kN) |
 
 A quarter of a degree is 1/16 in (1.6 mm) in 12 in (305 mm) (1.3 mm in 305 mm): a welded head wants a level beam or a tapered packer.
 The low-gap jacks have a loose head plate that rocks on a nut; the joist jacks' channel head is welded and behaves like the welded plate, unless it is built loose (J1L, J1-CL): then the screw

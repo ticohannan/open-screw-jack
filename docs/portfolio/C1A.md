@@ -209,7 +209,7 @@ Method levels: hand (closed-form), model (beam, frame or stack model), solid FE 
 | [Threads: holding, and turning under load](../evidence.md#threads) | hand: `results/tables/limit_states_all.csv`: 10 rows |
 | [Welds](../evidence.md#welds) | hand: `results/tables/limit_states_all.csv`: 10 rows |
 | [Lean, racking and tipping when the jack stands free](../evidence.md#lean) | model: `results/tables/allowable_vs_lean.csv`: 1 row<br>model: `results/tables/decision_table.csv`: 1 row<br>solid FE: `results/tables/fea_rocking.csv`: 12 rows, finest mesh 0.2 in (5.1 mm), up to 110,885 nodes, 0 of 12 ran to the end of the load step |
-| [A beam whose underside is not level](../evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 28 rows, finest mesh 0.1 in (2.5 mm), up to 186,776 nodes, all ran to the end<br>solid FE (generic case, not this build): `results/tables/fea_tall_head_bed.csv`: 8 rows, finest mesh 0.35 in (8.9 mm), up to 85,129 nodes, all ran to the end |
+| [A beam whose underside is not level](../evidence.md#slope) | solid FE: `results/tables/fea_slope.csv`: 34 rows, finest mesh 0.1 in (2.5 mm), up to 186,776 nodes, all ran to the end<br>solid FE (generic case, not this build): `results/tables/fea_tall_head_bed.csv`: 14 rows, finest mesh 0.25 in (6.3 mm), up to 230,263 nodes, all ran to the end |
 | [Buckling of the whole jack and of tall posts](../evidence.md#buckling) | hand: `results/tables/limit_states_all.csv`: 10 rows<br>solid FE: `results/tables/fea_whole_jack_buckling.csv`: 1 row, up to 36,385 nodes |
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](../evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |

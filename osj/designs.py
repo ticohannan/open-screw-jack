@@ -646,6 +646,8 @@ ROCKER_FLARE = 5.0 / 16   # flare-bevel weld effective throat / radius of the ro
 ROCKER_MU = dict(greased=0.16, dry=0.74)   # static friction, mild steel on mild steel [FRIC-STEEL]
 ROCKER_BAR = "dry"                          # the bar is left dry: the solid model (case f11) gives it no more screw stress than greased
 SLOPE_PIVOT_IN = 2.75                       # in above the beam's underside: a 5.5 in deep beam that bends turns about its mid-depth;
+SLOPE_BEDS = (2, 4)                         # slope limits are rated at the lowest of the wood bed as modelled (springs) and this many times stiffer:
+                                            # a solid beam is 2 to 3.5 times stiffer in turning than the springs (case f19), so 4 bounds it
 SLOPE_PIVOT_BRACKET = (0.0, 5.5)            # slope limits are rated there, with the underside and the top shown beside
 ROCKER_TOP = {"C1": (4.0, 6.0, 0.5), "C1A": (4.0, 6.0, 0.5), "S1": (4.0, 8.0, 0.75)}   # loose top plate: across, along the beam, thickness
 
