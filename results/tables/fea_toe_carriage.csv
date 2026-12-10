@@ -17,6 +17,7 @@ TJ12,mast and base,mast,0.3,59966,3202.0,3078,10930.0
 TJ12,mast and base,pad under the plate,0.15,299894,82.0,40,4590.0
 TJ12,mast and base,pad under the plate,0.2,147982,78.0,40,4840.0
 TJ12,mast and base,pad under the plate,0.3,59966,73.0,40,5200.0
+TJ12,mast and base,"pad under the plate, mean over 1 in square",0.2,147982,51.7,40,7320.0
 TJ12,mast and base,"pad under the plate, mean over 1 in square",0.3,59966,52.3,40,7240.0
 TJ12 base 0.75x8+2,mast and base,base plate,0.2,170862,298.0,3701,120760.0
 TJ12 base 0.75x8+2,mast and base,mast,0.2,170862,3074.0,3078,11390.0
