@@ -1870,9 +1870,9 @@ if want("f20"):
                            arms=((z >= za - 1e-6) & (x > c.x_mast + sl.OD / 2 + KO) & (x < -1.6 - KO) & (np.abs(y) > sl.OD / 2 - 0.09), "arms", 36e3))
                 if F20_SLV == "contact":                                      # the walls where the sleeve's ends bear, read on the faces away from the contact line
                     rr_ = np.hypot(x - c.x_mast, y); ri_m = m.ID / 2 - (m.OD / 2 - (sl.ID / 2 - GAPS))
-                    for nm, mask, fy in (("sleeve wall, outside", (np.abs(rr_ - sl.OD / 2) < 2e-3) & (np.abs(y) < sl.OD / 4) & (z > zs + KO) & (z < zs + c.sleeve_len - KO), toe.FY_PIPE),
+                    for nm, mask, fy in ((("sleeve wall, outside", (np.abs(rr_ - sl.OD / 2) < 2e-3) & (np.abs(y) < sl.OD / 4) & (z > zs + KO) & (z < zs + c.sleeve_len - KO), toe.FY_PIPE),
                                          ("mast wall, inside", (np.abs(rr_ - ri_m) < 2e-3) & (z > zs - 0.5) & (z < zs + c.sleeve_len + 0.5), toe.FY_PIPE))
-                                        + ((("sleeve collars, outside", (np.abs(rr_ - (sl.OD / 2 + ct_)) < 2e-3) & (np.abs(y) < sl.OD / 4), toe.FY_PIPE),) if F20_COL else ()):
+                                        + ((("sleeve collars, outside", (np.abs(rr_ - (sl.OD / 2 + ct_)) < 2e-3) & (np.abs(y) < sl.OD / 4), toe.FY_PIPE),) if F20_COL else ())):
                         if mask.sum():
                             fv = float(np.nanmax(vm[mask]))
                             rows.append(dict(build=key, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=float("nan"), first_yield_lb=round(fy / fv * 1000, -1)))
