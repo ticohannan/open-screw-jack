@@ -340,6 +340,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | short crib, 8 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.137 | 0.40 | 0.179 | 0.173 | 0.16 in (4.1 mm) | 1.00 of 1 in (25 mm) | 0.180 | base |
 | short crib, 12 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.090 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 1.00 of 1 in (25 mm) | 0.100 | base |
 | short crib, 12 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.093 | 0.40 | 0.119 | 0.108 | 0.48 in (12.1 mm) | 1.00 of 1 in (25 mm) | 0.102 | small_step |
+| short crib, 12 layers, along the base pieces, springs 15 lb/in | 6,080 lb (27.0 kN) | 0.102 | 0.40 | 0.119 | 0.107 | 0.50 in (12.7 mm) | 1.00 of 1 in (25 mm) | 0.116 | base |
 
 The knee is the first point of the push curve whose slope is under 10% of its starting slope: the crib has started to rock or slide. The low crib holds past its hand tipping figure and gives way near the friction value. The taller cribs rock below the hand tipping figure: the far crossings unload one by one before the crib tips as a block, and by the knee the load has moved sideways with the seat. Past the knee the force in the model creeps up as the push goes on; that is not counted as resistance (elastic wood, so piece edges cannot crush; a 5 lb/in spring holds each loose piece). Rows with softer springs or pushed the other way check that the knee belongs to the crib and not to those helpers; the build table takes the lowest. Friction 0.4* is an assumed value for wood on wood.
 
