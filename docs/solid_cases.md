@@ -144,7 +144,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1A pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 11.3 ksi (78 MPa) | 31.7 ksi (218 MPa) | 45.6 ksi (314 MPa) | 65.5 ksi (451 MPa) | 0.31 deg | 0.2 in (5.1 mm) |
 | C1A pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 22.7 ksi (156 MPa) | 41.6 ksi (287 MPa) | 62.9 ksi (434 MPa) | 90.7 ksi (625 MPa) | 0.20 deg | 0.2 in (5.1 mm) |
 | C1A pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 8.8 ksi (61 MPa) | 37.3 ksi (257 MPa) | 52.4 ksi (361 MPa) | 75.8 ksi (523 MPa) | 0.23 deg | 0.12 in (3.0 mm) |
-| C1A pivot 2.75 bed4 | 6,080 lb (27.0 kN) | 15.4 ksi (106 MPa) | 44.5 ksi (307 MPa) | 66.5 ksi (458 MPa) | 94.8 ksi (654 MPa) | 0.17 deg | 0.15 in (3.8 mm) |
+| C1A pivot 2.75 bed4 | 6,080 lb (27.0 kN) | 17.6 ksi (121 MPa) | 49.7 ksi (343 MPa) | 73.5 ksi (507 MPa) | 104.6 ksi (721 MPa) | 0.14 deg | 0.12 in (3.0 mm) |
 | C1A pivot 2.75 pad | 3,040 lb (13.5 kN) | 12.8 ksi (89 MPa) | 31.0 ksi (214 MPa) | 49.0 ksi (338 MPa) | 74.8 ksi (516 MPa) | 0.32 deg | 0.2 in (5.1 mm) |
 | C1A pivot 2.75 pad | 6,080 lb (27.0 kN) | 25.6 ksi (177 MPa) | 43.5 ksi (300 MPa) | 61.9 ksi (427 MPa) | 97.6 ksi (673 MPa) | 0.15 deg | 0.2 in (5.1 mm) |
 | C1A pivot 5.5 | 3,040 lb (13.5 kN) | 13.0 ksi (90 MPa) | 33.3 ksi (229 MPa) | 44.7 ksi (308 MPa) | 63.9 ksi (440 MPa) | 0.29 deg | 0.2 in (5.1 mm) |
@@ -260,7 +260,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | S1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 20.3 ksi (140 MPa) | 25.4 ksi (175 MPa) | 26.9 ksi (185 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.1 ksi (91 MPa) | 13.8 ksi (95 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 21.1 ksi (146 MPa) | 25.7 ksi (177 MPa) | 26.9 ksi (186 MPa) | not reached | 0.2 in (5.1 mm) |
-| S1R pin 0.74 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.2 ksi (91 MPa) | 13.8 ksi (95 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
+| S1R pin 0.74 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 4.1 ksi (28 MPa) | 13.6 ksi (94 MPa) | 14.4 ksi (99 MPa) | 14.4 ksi (99 MPa) | not reached | 0.15 in (3.8 mm) |
 | S1R pin 0.74 pivot 2.75 bed4 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 21.5 ksi (148 MPa) | 25.8 ksi (178 MPa) | 26.9 ksi (186 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 5.5 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.9 ksi (96 MPa) | 14.1 ksi (97 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 5.5 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 24.7 ksi (170 MPa) | 27.1 ksi (187 MPa) | 27.4 ksi (189 MPa) | not reached | 0.2 in (5.1 mm) |
@@ -290,7 +290,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | X2 pivot 2.75 | 6,080 lb (27.0 kN) | 7.0 ksi (48 MPa) | 29.1 ksi (201 MPa) | 31.4 ksi (217 MPa) | 30.1 ksi (208 MPa) | not reached | 0.15 in (3.8 mm) |
 | X2 pivot 2.75 pad | 3,040 lb (13.5 kN) | 4.8 ksi (33 MPa) | 16.3 ksi (112 MPa) | 15.8 ksi (109 MPa) | 15.4 ksi (106 MPa) | not reached | 0.2 in (5.1 mm) |
 | X2 pivot 2.75 pad | 6,080 lb (27.0 kN) | 9.7 ksi (67 MPa) | 29.6 ksi (204 MPa) | 32.3 ksi (223 MPa) | 30.9 ksi (213 MPa) | not reached | 0.2 in (5.1 mm) |
-| X2 pivot 2.75 pad_bed4 | 6,080 lb (27.0 kN) | 10.6 ksi (73 MPa) | 31.0 ksi (214 MPa) | 32.3 ksi (223 MPa) | 30.9 ksi (213 MPa) | not reached | 0.15 in (3.8 mm) |
+| X2 pivot 2.75 pad_bed4 | 6,080 lb (27.0 kN) | 9.2 ksi (63 MPa) | 30.3 ksi (209 MPa) | 31.6 ksi (218 MPa) | 30.2 ksi (208 MPa) | not reached | 0.12 in (3.0 mm) |
 
 A slope of 1/8 in per foot is 0.6 deg. The stack is held upright and the steel is kept elastic, so stresses over 36 ksi (248 MPa) only show how fast the stress climbs.
 
