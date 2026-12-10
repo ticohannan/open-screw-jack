@@ -3,7 +3,7 @@
  "attempts": [
   {
    "exit": 201,
-   "minutes": 46.2,
+   "minutes": 64.9,
    "errors": [
     "*ERROR: too many cutbacks",
     "best solution and residuals are in the frd file"
@@ -16,7 +16,7 @@
   },
   {
    "exit": 201,
-   "minutes": 64.2,
+   "minutes": 80.9,
    "errors": [
     "*ERROR: too many cutbacks",
     "best solution and residuals are in the frd file"
