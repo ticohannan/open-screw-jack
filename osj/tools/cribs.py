@@ -119,6 +119,7 @@ def push_readings(tables_dir, push_table, checks_table=None):
     return pd.DataFrame(rows)
 
 
+WOOD_PCF = 36.0                 # lb/ft3, treated Southern Pine in service, for the pieces' own weight in the push model (a round figure*)
 HOLD_SPRING = 5.0               # lb/in, the standard stiffness of the springs that hold loose pieces in the push model (case f17)
 
 

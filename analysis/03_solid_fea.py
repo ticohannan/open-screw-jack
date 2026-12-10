@@ -1571,7 +1571,8 @@ if want("f17"):
         for h in [float(x) for x in os.environ.get("OSJ_F17_H", "1.0").split(",")]:
             SPR, PDOF = float(os.environ.get("OSJ_F17_SPRING", "5")), int(os.environ.get("OSJ_F17_PUSH_DOF", "1"))   # lb/in holding each loose piece; 1 pushes along the base layer's pieces, 2 across them
             P0_ = float(os.environ.get("OSJ_F17_LB", "6080"))
-            var = "" if (SPR == 5.0 and PDOF == 1 and P0_ == 6080.0) else f"_k{SPR:g}_d{PDOF}".replace(".", "p") + ("" if P0_ == 6080.0 else f"_lb{int(P0_)}")   # a check run: its own folder, curve file and table
+            GRAV = os.environ.get("OSJ_F17_GRAV", "") == "1"                           # the pieces' own weight: a piece the load has left still sits on the one below
+            var = "" if (SPR == 5.0 and PDOF == 1 and P0_ == 6080.0 and not GRAV) else f"_k{SPR:g}_d{PDOF}".replace(".", "p") + ("" if P0_ == 6080.0 else f"_lb{int(P0_)}") + ("_g" if GRAV else "")   # a check run: its own folder, curve file and table
             tag = f"f17_crib_{cname}_{nl}_{int(round(h * 1000))}" + (f"_push{PUSH:g}".replace(".", "p") + var if PUSH else "")
             s = fea.Solid(tag, FEA / tag)
             pieces = []
@@ -1610,8 +1611,11 @@ if want("f17"):
             top = lambda x, y, z: abs(z - Htop - 0.375) < 1e-6
             av, _ = s.traction(top, (0, 0, -1.0)); hv, _ = s.traction(top, (1.0, 0, 0))
             P = float(os.environ.get("OSJ_F17_LB", "6080"))
-            mats = [f"*MATERIAL, NAME=L{k}\n*ELASTIC\n{Ex:.6g}, 0.3\n" for k in range(nlay)] + [fea.STEEL_EL]
-            st1 = ("*STEP, NLGEOM, INC=100\n*STATIC\n0.1, 1.0, 1e-5, 0.25\n*CLOAD\n" +
+            from osj.tools import cribs as _cribs
+            rho = _cribs.WOOD_PCF / 1728.0 / 386.09
+            mats = [f"*MATERIAL, NAME=L{k}\n*ELASTIC\n{Ex:.6g}, 0.3\n" + (f"*DENSITY\n{rho:.6e}\n" if GRAV else "") for k in range(nlay)] + [fea.STEEL_EL]
+            grav = ("*DLOAD\n" + "\n".join(f"E_L{k}, GRAV, 386.09, 0., 0., -1." for k in range(nlay)) + "\n") if GRAV else ""
+            st1 = ("*STEP, NLGEOM, INC=100\n*STATIC\n0.1, 1.0, 1e-5, 0.25\n" + grav + "*CLOAD\n" +
                    "\n".join(f"{n}, 3, {P * v[2]:.8g}" for n, v in av.items()) + "\n" +
                    ("" if PUSH else "\n".join(f"{n}, 1, {tilt * P * v[0]:.8g}" for n, v in hv.items())) +
                    "\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
@@ -1668,8 +1672,8 @@ if want("f17"):
                         ml.to_csv(TAB / (f"crib_push_layers_{cname}_{nl}_{int(round(h * 1000))}_{PUSH:g}".replace("_0.", "_0p") + var + ".csv"), index=False)
                         print(ml.to_string(index=False), flush=True)
                 if var:
-                    prow.update(spring_lb_in=SPR, push_dof=PDOF)
-                    merge_rows("fea_crib_push_checks.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in", "spring_lb_in", "push_dof", "load_lb"])
+                    prow.update(spring_lb_in=SPR, push_dof=PDOF, own_weight=int(GRAV))
+                    merge_rows("fea_crib_push_checks.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in", "spring_lb_in", "push_dof", "load_lb"] + (["own_weight"] if GRAV else []))
                 else:
                     merge_rows("fea_crib_push.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in"])
                 continue
