@@ -51,6 +51,10 @@ TJ12 base 1x8+2,mast and base,pad under the plate,0.3,71896,44.0,30.0,8620.0
 TJ12 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.15,373061,32.5,30.0,11650.0
 TJ12 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.2,179299,32.6,30.0,11610.0
 TJ12 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.3,71896,32.8,30.0,11560.0
+TJ12 pad contact,mast and base,base plate,0.3,59966,4369.0,4934.0,8240.0
+TJ12 pad contact,mast and base,mast,0.3,59966,5633.0,3078.0,6210.0
+TJ12 pad contact,mast and base,pad under the plate,0.3,59966,110.0,40.0,3440.0
+TJ12 pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,59966,48.9,40.0,7750.0
 TJ12 sleeve contact,carriage,apron,0.2,191721,3758.0,3556.0,9580.0
 TJ12 sleeve contact,carriage,apron,0.3,79035,3758.0,3556.0,9580.0
 TJ12 sleeve contact,carriage,arms,0.2,191721,2345.0,2500.0,15350.0
