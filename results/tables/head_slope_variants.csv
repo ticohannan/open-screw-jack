@@ -12,6 +12,6 @@ X1,"3/4 in button, seat greased (friction 0.16), base held",btn75_g16,6080.0,0.4
 X1,"3/4 in button, seat friction 0.05, base on its pad",pad_btn75_g,6080.0,,1.5,0.213,1.5,23599.0,1.5,,0.15
 X1,"plain nut, seat friction 0.05, base on its pad",pad_g,6080.0,0.394,1.5,0.213,1.5,59261.0,1.5,,0.2
 J1,channel head loose on a 1/2 in high nut welded to the screw's top,loose,1300.0,,1.5,0.275,1.5,23836.0,1.5,,0.2
-J1,channel head loose on a 1/2 in high nut welded to the screw's top,loose,5080.0,0.209,1.5,0.153,1.5,85508.0,1.5,0.339,0.2
+J1,channel head loose on a 1/2 in high nut welded to the screw's top,loose,5080.0,0.209,1.5,0.155,1.5,85508.0,1.5,0.339,0.2
 J1-C,channel head loose on a 1/2 in high nut welded to the screw's top,loose,1300.0,,1.5,0.461,1.5,13791.0,1.5,,0.2
 J1-C,channel head loose on a 1/2 in high nut welded to the screw's top,loose,5080.0,0.351,1.5,0.203,1.5,50783.0,1.5,0.146,0.2

@@ -49,7 +49,7 @@ The same model with their own parts. X1 and X2: the nut through the base plate, 
 | X2 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg | not run | **no yield up to 1.5 deg** (held) | - / - | 13.7 ksi (95 MPa) at 0.2 deg | not reached | 0.15 in (3.8 mm) |
 | X2 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 5.4 ksi (37 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg | no yield | **no yield up to 1.5 deg** (held) | - / - | 27.2 ksi (188 MPa) at 0.4 deg | 0.68 deg | 0.15 in (3.8 mm) |
 | J1 | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 4.2 ksi (29 MPa) | 0.33 deg | n/a | 0.28 deg | **0.28 deg** (held, bed 4x) | 0.52 deg / 0.24 deg | 89.7 ksi (618 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
-| J1 | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 16.5 ksi (114 MPa) | 0.18 deg | n/a | 0.15 deg | **0.15 deg** (held, bed 4x) | - / - | 168.7 ksi (1163 MPa) at 1.5 deg | 0.00 deg | 0.15 in (3.8 mm) |
+| J1 | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 16.5 ksi (114 MPa) | 0.18 deg | n/a | 0.15 deg | **0.15 deg** (held, bed 4x) | - / - | 167.5 ksi (1155 MPa) at 1.5 deg | 0.00 deg | 0.12 in (3.0 mm) |
 | J1-C | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 2.3 ksi (16 MPa) | 0.58 deg | n/a | 0.46 deg | **0.46 deg** (held, bed 4x) | - / - | 52.3 ksi (360 MPa) at 1.5 deg | 0.55 deg | 0.20 in (5.1 mm) |
 | J1-C | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 9.1 ksi (63 MPa) | 0.29 deg | n/a | 0.20 deg | **0.20 deg** (held, bed 4x) | - / - | 83.6 ksi (576 MPa) at 1.5 deg | 0.12 deg | 0.15 in (3.8 mm) |
 
