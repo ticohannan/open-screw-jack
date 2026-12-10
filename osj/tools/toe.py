@@ -24,6 +24,15 @@ SEAT_T = 0.375                 # in, seat plate under the arms
 TOE_SCF = 1.25                 # solid model / strip formula for a toe plate out of a heel (results/tables/fea_tool_plates.csv, toe rows)
 PAD_MU = 0.3                    # steel base plate on a wood pad, friction used where the solid model lets the pad part from the plate (a low figure*)
 SLEEVE_MU_MODEL = 0.1           # friction between sleeve and mast in the solid contact model: low, so the sleeve's ends carry the moment and not friction
+RATED_CASES = {                 # solid cases that describe the build more truly than the first models; the rating is the lowest reading over these and the build as modeled
+    "sleeve contact": "the sleeve bearing on the mast through contact",
+    "pad contact": "the pad free to part from the base plate",
+    "weld fillet": "the mast joined to the base plate only by its fillet weld",
+}
+DERATE_CASES = {                # the beam badly seated on the lip: not the rating, a lower figure printed beside it
+    "toe tip": "beam on the outer third of the lip",
+    "toe edge": "beam on one side third of the lip's width",
+}
 PAD_PATCH = 1.0                # in, side of the square the solid model's pad pressure is averaged over for the rating (the peak at a node is printed beside it)
 PAD_PATCH_ROW = "pad under the plate, mean over 1 in square"
 PAD_PEAK_ROW = "pad under the plate"
@@ -98,6 +107,21 @@ class Carriage:
     def slop_deg(self): return math.degrees((self.sleeve_pipe.ID - self.mast_pipe.OD) / (self.sleeve_len - SLEEVE_END))
     @property
     def lever(self): return self.sleeve_len - SLEEVE_END
+
+    def stability(self):
+        """Side force on the toe, as a share of the lifted load, at which the carriage tips about an edge of its base
+        plate, with the toe down and at full lift, the beam seated and badly seated. The carriage's own weight is left
+        out (it helps). Returns rows: case, toe height, direction, lever, share, lean (the slope of ground or beam that
+        gives that share), and what happens first (tip, or the toe or base sliding at PAD_MU)."""
+        tf, wf = self.front; tb, wb = self.base; rows = []
+        for hn, h in (("toe down", self.toe_low + tf), ("full lift", self.toe_low + tf + self.stroke)):
+            for seat, yo, xo in (("fully seated", 0.0, 0.0), ("on the outer third of the lip", 0.0, self.lip / 3), ("on one side third of the lip", wf / 3, 0.0)):
+                for dn, lever in (("sideways", wb / 2 - yo), ("forward, away from the mast", self.base_fwd + self.lip / 2 - xo)):
+                    sh = lever / h
+                    rows.append(dict(build=self.key, toe=hn, toe_height_in=round(h, 2), beam=seat, direction=dn, lever_in=round(lever, 2), tip_share=round(sh, 3),
+                                     tip_lean_deg=round(math.degrees(math.atan(sh)), 1), slides_first=sh > PAD_MU,
+                                     limit_share=round(min(sh, PAD_MU), 3), limit_lean_deg=round(math.degrees(math.atan(min(sh, PAD_MU))), 1)))
+        return rows
 
     def ram_force(self, P, mu):
         """Force the jack must give to lift P on the toe: the sleeve's two side forces drag on the mast."""

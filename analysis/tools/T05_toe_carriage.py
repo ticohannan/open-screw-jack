@@ -66,12 +66,18 @@ def rated_rows(g):
     return g[g["where"] != toe.PAD_PATCH_ROW]
 for key, c in toe.BUILDS.items():
     r_hand, mode_hand = c.rating(); J = c.J; r, mode = r_hand, mode_hand
-    g = rated_rows(fe[fe.build == key]) if len(fe) else fe
+    # rated on: the build as modeled and the same models made truer to the build (toe.RATED_CASES); each reading on its finest mesh
+    g = pd.concat([rated_rows(fe[fe.build == k_]).assign(case=cn_) for k_, cn_ in [(key, "as modeled")] + [(f"{key} {cs_}", nm_) for cs_, nm_ in toe.RATED_CASES.items()]
+                   if len(fe) and (fe.build == k_).any()] or [fe.assign(case="")]) if len(fe) else fe
     r_fe = float(g.first_yield_lb.min()) if len(g) else float("nan")
     if len(g) and r_fe < r:                                  # the solid model reads lower than the hand checks: rate at it
-        w = g.loc[g.first_yield_lb.idxmin()]; r, mode = r_fe, f"solid model: {w['where']} ({w['model']})"
+        w = g.loc[g.first_yield_lb.idxmin()]; r, mode = r_fe, f"solid model: {w['where']}" + ("" if w["case"] == "as modeled" else f", {w['case']}")
+    derate = {}
+    for cs_, nm_ in toe.DERATE_CASES.items():                # where the beam sits badly on the lip: a lower figure beside the rating
+        gd = rated_rows(fe[fe.build == f"{key} {cs_}"]) if len(fe) else fe
+        derate[cs_] = min(r, float(gd.first_yield_lb.min())) if len(gd) else float("nan")
     each1, lines1, est1 = c.cost(1); each4, lines4, est4 = c.cost(4)
-    brow.append(dict(build=key, jack=J["name"], jack_capacity_lb=J["cap_lb"], rating_lb=round(r, -1), governed_by=mode, hand_rating_lb=round(r_hand, -1), hand_governed_by=mode_hand, solid_lowest_lb=r_fe, meets_target=r >= toe.TARGET[key], target_lb=toe.TARGET[key], pickup_in=round(c.pickup, 3), toe_low_in=round(c.toe_low, 3),
+    brow.append(dict(build=key, jack=J["name"], jack_capacity_lb=J["cap_lb"], rating_lb=round(r, -1), governed_by=mode, hand_rating_lb=round(r_hand, -1), hand_governed_by=mode_hand, solid_lowest_lb=r_fe, **{"rating_" + cs_.replace(" ", "_") + "_lb": (round(v, -1) if v == v else v) for cs_, v in derate.items()}, meets_target=r >= toe.TARGET[key], target_lb=toe.TARGET[key], pickup_in=round(c.pickup, 3), toe_low_in=round(c.toe_low, 3),
                      lift_in=round(c.stroke, 2), height_in=round(c.height, 2), e_in=round(c.e, 3), weight_lb=round(c.weight(), 1), jack_lb=J["lb"], slop_deg=round(c.slop_deg, 2),
                      ram_force_greased_lb=round(c.ram_force(r, toe.MU["greased"])), ram_force_dry_lb=round(c.ram_force(r, toe.MU["dry"])), base_len_in=round(c.base_len, 2),
                      each_of_1_usd=round(each1, 2), each_of_4_usd=round(each4, 2), estimated_share_4=round(est4, 2)))
@@ -151,8 +157,11 @@ row = lambda name, f: L.append(f"| {name} | " + " | ".join(f(r) for r in builds.
 row("bottle jack (example)", lambda r: r.jack + f", rated {lbf(r.jack_capacity_lb)}")
 row("**rating on the toe (first yield)**", lambda r: f"**{lbf(r.rating_lb)}**")
 row("governed by", lambda r: r.governed_by)
+for cs_, nm_ in toe.DERATE_CASES.items():
+    col_ = "rating_" + cs_.replace(" ", "_") + "_lb"
+    row(f"de-rated: {nm_}", lambda r, col_=col_: (lbf(getattr(r, col_)) + ("" if getattr(r, col_) >= r.target_lb else " (below the load sized for)")) if getattr(r, col_) == getattr(r, col_) else "not run")
 row("lowest hand check", lambda r: f"{lbf(r.hand_rating_lb)}: {r.hand_governed_by}")
-row("lowest first yield in the solid models (coarse)", lambda r: lbf(r.solid_lowest_lb) if r.solid_lowest_lb == r.solid_lowest_lb else "not run")
+row("lowest first yield in the solid models rated on", lambda r: lbf(r.solid_lowest_lb) if r.solid_lowest_lb == r.solid_lowest_lb else "not run")
 row("target it was sized for", lambda r: lbf(r.target_lb) + ("" if r.meets_target else " (**not met**)"))
 row("smallest gap the toe goes under", lambda r: fr(r.pickup_in))
 row("lift in one setting (the jack's hydraulic stroke, estimated*)", lambda r: inmm(r.lift_in, 1))
@@ -210,14 +219,16 @@ if len(fe):
     nm = builds[~builds.meets_target]
     if len(nm):
         L += ["**" + ", ".join(nm.build) + (" does" if len(nm) == 1 else " do") + " not meet the load sized for** once the solid model's reading is counted. "
-              + ("They stay" if len(nm) > 1 else "It stays") + " on the page as the starting point; the trial base plates below are the way forward.", ""]
+              + ("They stay" if len(nm) > 1 else "It stays") + " on the page with what governs, until the part that governs is changed and run again.", ""]
     tr = sorted(k for k in fe.build.unique() if " base " in k)
     ot = sorted(k for k in fe.build.unique() if k not in toe.BUILDS and " base " not in k)
     if ot:
         names = {"toe tip": "the beam on the outer third of the lip", "toe edge": "the beam on one side third of the lip's width", "weld fillet": "the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat)", "sleeve contact": "the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends", "pad contact": "the pad free to part from the base plate (pushes only, friction " + f"{toe.PAD_MU:g}*)"}
         L += ["### Harder cases", "",
-              "The same models with the load or the support made less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. "
-              "These are shown and not yet rated on: " + "; ".join(f"*{k}*: {v}" for k, v in names.items() if any(o.endswith(k) for o in ot)) + ".", "",
+              "The same models with the load, the supports or the joints made truer to the build or less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. "
+              "Rated on (the rating is the lowest reading over these and the build as modeled): " + "; ".join(f"*{k}*" for k in toe.RATED_CASES) + ". "
+              "Printed beside the rating as de-rated figures, for a beam that is not fully seated on the lip: " + "; ".join(f"*{k}*" for k in toe.DERATE_CASES) + ". Anything else in the table is a trial. "
+              + "; ".join(f"*{k}*: {v}" for k, v in names.items() if any(o.endswith(k) for o in ot)) + ".", "",
               "| build | case | reading | mesh | psi per 1,000 lb on the toe | as built | ratio | first yield at |", "|---|---|---|---|---|---|---|---|"]
         for k in ot:
             b0 = k.split(" ")[0]; g = rated_rows(fe[fe.build == k]); a0 = fe[fe.build == b0]
@@ -238,6 +249,19 @@ if len(fe):
             r = g.iloc[0]; base = k.split(" base ")[1] if " base " in k else "as built, " + "x".join(f"{v:g}" for v in toe.BUILDS[k].base) + f"+{toe.BUILDS[k].base_fwd:g}"
             L.append(f"| {k.split(' ')[0]} | {base} | {r.mesh_h_in:g} in | {r.fe_psi_per_kip:,.0f} | {'mean over a square' if r['where'] == toe.PAD_PATCH_ROW else 'highest node'} | {lbf(round(r.first_yield_lb, -1))} | {lbf(toe.TARGET[k.split(' ')[0]])} |")
         L += [""]
+stab = pd.DataFrame([r for c in toe.BUILDS.values() for r in c.stability()]); stab.to_csv(TAB / "toe_stability.csv", index=False)
+fl = stab[stab.toe == "full lift"]; lowest = stab.loc[stab.limit_share.idxmin()]
+L += ["## Tipping and sliding", "",
+      "Hand check, the carriage as a rigid body on its base plate: the side force on the toe, as a share of the lifted load, at which the load's line of action leaves the base plate. "
+      "The lever is the distance from the load to the base plate's edge; the height is the toe's top above the ground. The same share is the slope of the ground or of the beam's underside that produces it. "
+      f"Steel on wood is taken at a friction of {toe.PAD_MU:g}*, so where tipping needs more than that share the toe or the base slides first. The carriage's own weight is left out.", "",
+      "| build | toe | beam on the lip | direction | lever | toe's height | tips at this share of the load | first to go | limit as a slope |", "|---|---|---|---|---|---|---|---|---|"]
+for r in stab.itertuples():
+    L.append(f"| {r.build} | {r.toe} | {r.beam} | {r.direction} | {r.lever_in:g} in | {r.toe_height_in:g} in | {r.tip_share:.2f} | {'slides at ' + format(toe.PAD_MU, 'g') if r.slides_first else 'tips'} | {r.limit_lean_deg:g} deg |")
+L += ["", f"Lowest: {lowest.build}, {lowest.toe}, the beam {lowest.beam}, {lowest.direction}: {lowest.limit_share:.2f} of the load, a slope of {lowest.limit_lean_deg:g} deg. "
+      f"Fully seated, the carriage slides before it tips in every case, at {toe.PAD_MU:g} of the load ({stab[stab.beam == 'fully seated'].limit_lean_deg.max():g} deg). "
+      "Seat the beam across the full width of the lip, keep the base plate level on its pad, and stop if the beam starts to walk sideways. "
+      "Not in this check: the pad and the ground giving way under one edge, the carriage tilting in the sleeve's play, and the base plate bending; no solid model has pushed the carriage sideways yet.", ""]
 L += ["## Why these sizes", "",
       "From a search over stock sizes: mast pipe 2, 2-1/2 or 3 in; sleeve 6, 8 or 10 in; arms 3 x 3/8, 4 x 3/8 or 4 x 1/2; front bar 4 or 6 in wide, 1/2 or 3/4 thick; lip 1-1/2 to 3 in; base bar 6 or 8 in wide, 3/8 to 3/4 thick, "
       "running 0 to 6 in beyond the toe. Kept: every combination that rates at least the target and whose dry sleeve does not lock on the mast. Cheapest first:", "",

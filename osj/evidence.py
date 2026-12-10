@@ -152,9 +152,10 @@ TOOLS = [
     dict(id="toe_carriage", title="Toe-jack carriage for a bottle jack", page="tools/toe_carriage.md",
          done="Two builds sized by a search over stock sizes for two bought bottle jacks. Hand: toe plate, apron, arms, mast, the mast's and the arms' welds, wood bearing under the toe and under the base plate, "
               "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on three meshes (the carriage held where the sleeve bears on "
-              "the mast; the mast on its base plate on a wood pad), compared with the hand stresses; the rating is the lower of the two, the pad read as a mean over a 1 in square. Other base bars tried and listed.",
+              "the mast; the mast on its base plate on a wood pad), compared with the hand stresses; the rating is the lower of the two, the pad read as a mean over a 1 in square. Other base bars tried and listed. Truer cases run and rated on: the sleeve bearing on the mast through contact, the pad free to part from the base plate, "
+              "the mast's fillet weld as a ring with an unfused root. A beam on the lip's tip or edge run and printed as de-rated figures. Hand check of tipping and sliding.",
          missing="Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
-                 "The pad is bonded to the plate in the model and can pull. Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
+                 "The arms' welds to the sleeve are a fused strip, not beads. Tipping and sliding are a hand check of a rigid body; no solid model has pushed the carriage sideways. Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
                  "the jacks' real dimensions (ram position and stroke are assumed). No bolted version. Not built, no test."),
     dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
@@ -228,6 +229,24 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-10", item="toe-jack carriage (TJ12)", kind="rating",
+         was="TJ12 rated 6,810 lb on its hand checks, with solid models that held the sleeve on ideal supports, fused the mast to the base plate and bonded the pad to it.",
+         now="TJ12 rated 5,060 lb, below the 6,080 lb sized for: with the sleeve bearing on the mast through contact, the sleeve's wall reaches first yield there (6,917 psi per 1,000 lb on two meshes). "
+             "The other truer cases also read below the hand rating (mast above its modeled weld 6,640 lb, mast with the pad free to part 6,340 lb). TJ4 keeps 5,680 lb in every case. "
+             "The rating is now the lowest reading over the build as modeled and these cases; a beam on the lip's tip or edge is printed beside it as a de-rated figure.",
+         why="The first models' supports and joints were kinder than the build. The weld's own throat reads 0.95 of its hand check, so the hand weld check stands.",
+         page="tools/toe_carriage.md"),
+    dict(date="2026-12-10", item="C1, C1A, S1, J1-C, J1-CL, X1; C1R, C1AR, S1R", kind="result confirmed",
+         was="Rated slope limits on two meshes (0.2 and 0.15 in); rocker heads on one (0.2 in).",
+         now="Slope limits at 0.12 in are within 1 % of 0.15 in. Rocker heads at 0.15 in are within 1.6 % of 0.2 in; C1AR at 6,080 lb stays just under first yield (35.6 ksi).",
+         why="A rating rests on three meshes; the rocker rows had one.",
+         page="head_options.md"),
+    dict(date="2026-12-10", item="long crib, 12 layers", kind="result confirmed",
+         was="The push along the base pieces stopped near 0.25 in with the standard holding springs; one run with springs ten times stiffer was recorded both as stopping at 0.278 in and as running the full 1 in.",
+         now="Run again: with springs at 50 lb/in the push runs the full 1 in both times; with 5 lb/in it stops near 0.22 in again. The early stop is pieces the model holds too weakly, not the crib tipping. "
+             "The stiff-spring run is shown and not rated on.",
+         why="The two records disagreed; the solver's own status file settled it.",
+         page="tools/cribs.md"),
     dict(date="2026-12-09", item="toe-jack carriage (TJ4, TJ12)", kind="rating",
          was="Both builds below the load sized for (4,230 and 4,590 lb), governed by the pad's pressure under the base plate read at its highest node.",
          now="Both meet the load sized for, at their hand ratings (5,680 and 6,810 lb, bearing under the toe). The pad's mean over a 1 in square is 52 to 53 psi per 1,000 lb on all three meshes, "

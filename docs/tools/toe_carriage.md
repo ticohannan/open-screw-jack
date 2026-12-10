@@ -15,17 +15,19 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |  | TJ4 | TJ12 |
 |---|---|---|
 | bottle jack (example) | Pittsburgh 4 ton bottle jack, Harbor Freight item 56684, rated 8,000 lb (35.6 kN) | Pittsburgh 12 ton low-profile bottle jack, Harbor Freight item 56738, rated 24,000 lb (106.8 kN) |
-| **rating on the toe (first yield)** | **5,680 lb (25.3 kN)** | **6,810 lb (30.3 kN)** |
-| governed by | toe on the beam's underside: side-grain bearing | toe on the beam's underside: side-grain bearing |
+| **rating on the toe (first yield)** | **5,680 lb (25.3 kN)** | **5,060 lb (22.5 kN)** |
+| governed by | toe on the beam's underside: side-grain bearing | solid model: sleeve wall, outside, the sleeve bearing on the mast through contact |
+| de-rated: beam on the outer third of the lip | 5,680 lb (25.3 kN) | 5,060 lb (22.5 kN) (below the load sized for) |
+| de-rated: beam on one side third of the lip's width | 5,680 lb (25.3 kN) | 5,060 lb (22.5 kN) (below the load sized for) |
 | lowest hand check | 5,680 lb (25.3 kN): toe on the beam's underside: side-grain bearing | 6,810 lb (30.3 kN): toe on the beam's underside: side-grain bearing |
-| lowest first yield in the solid models (coarse) | 7,130 lb (31.7 kN) | 7,300 lb (32.5 kN) |
-| target it was sized for | 4,560 lb (20.3 kN) | 6,080 lb (27.0 kN) |
+| lowest first yield in the solid models rated on | 5,870 lb (26.1 kN) | 5,060 lb (22.5 kN) |
+| target it was sized for | 4,560 lb (20.3 kN) | 6,080 lb (27.0 kN) (**not met**) |
 | smallest gap the toe goes under | 1-5/8 in (41 mm) | 1-5/8 in (41 mm) |
 | lift in one setting (the jack's hydraulic stroke, estimated*) | 3.7 in (94 mm) | 4.1 in (103 mm) |
 | height overall, jack down | 16.6 in (421 mm) | 17.3 in (440 mm) |
 | toe load to ram axis, e | 4.06 in (103 mm) | 5.00 in (127 mm) |
 | carriage and base, without the jack | 56 lb (25 kg) | 66 lb (30 kg) |
-| force the jack gives at the rating, mast greased / dry | 6,662 lb (29.6 kN) / 10,230 lb (45.5 kN) | 8,268 lb (36.8 kN) / 13,537 lb (60.2 kN) |
+| force the jack gives at the rating, mast greased / dry | 6,662 lb (29.6 kN) / 10,230 lb (45.5 kN) | 6,139 lb (27.3 kN) / 10,053 lb (44.7 kN) |
 | play of the sleeve on the mast | 1.5 deg | 0.4 deg |
 | material, one carriage with its jack | $452.67 | $537.18 |
 | material each, four carriages | $174.65 (32 % at estimated prices) | $224.67 (74 % at estimated prices) |
@@ -41,7 +43,7 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 | [X1](../portfolio/X1.md): low-clearance cost build | 5-1/2 in (140 mm) | 6,230 lb (27.7 kN) | lifts by its screw and holds | $70.82 in a batch of 4 | 8 lb (36 N) |
 | [X2](../portfolio/X2.md): low-clearance strength build | 6-1/2 in (165 mm) | 9,400 lb (41.8 kN) | lifts by its screw and holds | $149.77 in a batch of 4 | 19 lb (85 N) |
 | TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 5,680 lb (25.3 kN) | lifts only; the load goes onto a crib or a screw jack | $174.65 in a batch of 4, jack included | 64 lb (285 N) with the jack |
-| TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 6,810 lb (30.3 kN) | lifts only; the load goes onto a crib or a screw jack | $224.67 in a batch of 4, jack included | 78 lb (347 N) with the jack |
+| TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 5,060 lb (22.5 kN) | lifts only; the load goes onto a crib or a screw jack | $224.67 in a batch of 4, jack included | 78 lb (347 N) with the jack |
 
 Reading it: TJ4 gets under 0.30 of the gap X1 needs, at 2.5 times X1's material cost and 8 times its weight. It bears on only the first 3 in (76.2 mm) of the beam's underside, at the beam's edge; X1 and X2 bear on the full width. Use the carriage to raise a sunken beam far enough to get X1, X2 or a crib under it.
 
@@ -291,9 +293,11 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 
 How the rating reads this table: each reading on its finest mesh. The pad is rated on its mean pressure over a 1 in (25.4 mm) square, the highest such square under the plate; the highest value at a single node is printed beside it and is not used, because it sits under the plate's edge and grows as the mesh gets finer. Where the ratio is above 1.15 the hand check is not conservative and the solid figure sets the rating: TJ4 arms 1.7 at 0.15 in (3.8 mm); TJ4 pad under the plate, mean over 1 in (25.4 mm) square 1.2 at 0.15 in (3.8 mm); TJ12 arms 1.9 at 0.12 in (3 mm); TJ12 pad under the plate, mean over 1 in (25.4 mm) square 1.3 at 0.15 in (3.8 mm). The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where the plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
 
+**TJ12 does not meet the load sized for** once the solid model's reading is counted. It stays on the page with what governs, until the part that governs is changed and run again.
+
 ### Harder cases
 
-The same models with the load or the support made less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. These are shown and not yet rated on: *toe tip*: the beam on the outer third of the lip; *toe edge*: the beam on one side third of the lip's width; *weld fillet*: the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat); *sleeve contact*: the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends; *pad contact*: the pad free to part from the base plate (pushes only, friction 0.3*).
+The same models with the load, the supports or the joints made truer to the build or less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. Rated on (the rating is the lowest reading over these and the build as modeled): *sleeve contact*; *pad contact*; *weld fillet*. Printed beside the rating as de-rated figures, for a beam that is not fully seated on the lip: *toe tip*; *toe edge*. Anything else in the table is a trial. *toe tip*: the beam on the outer third of the lip; *toe edge*: the beam on one side third of the lip's width; *weld fillet*: the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat); *sleeve contact*: the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends; *pad contact*: the pad free to part from the base plate (pushes only, friction 0.3*).
 
 | build | case | reading | mesh | psi per 1,000 lb (4.45 kN) on the toe | as built | ratio | first yield at |
 |---|---|---|---|---|---|---|---|
@@ -348,6 +352,39 @@ The same mast-and-base model with other base bars (thickness x width + how far t
 | TJ4 | 0.75x8+2 | 0.15 in (3.8 mm) | 48 | mean over a square | 7,970 lb (35.5 kN) | 4,560 lb (20.3 kN) |
 | TJ4 | 1x6+2 | 0.2 in (5.1 mm) | 40 | mean over a square | 9,360 lb (41.6 kN) | 4,560 lb (20.3 kN) |
 | TJ4 | 1x8+2 | 0.15 in (3.8 mm) | 32 | mean over a square | 11,820 lb (52.6 kN) | 4,560 lb (20.3 kN) |
+
+## Tipping and sliding
+
+Hand check, the carriage as a rigid body on its base plate: the side force on the toe, as a share of the lifted load, at which the load's line of action leaves the base plate. The lever is the distance from the load to the base plate's edge; the height is the toe's top above the ground. The same share is the slope of the ground or of the beam's underside that produces it. Steel on wood is taken at a friction of 0.3*, so where tipping needs more than that share the toe or the base slides first. The carriage's own weight is left out.
+
+| build | toe | beam on the lip | direction | lever | toe's height | tips at this share of the load | first to go | limit as a slope |
+|---|---|---|---|---|---|---|---|---|
+| TJ4 | toe down | fully seated | sideways | 3 in (76.2 mm) | 1.62 in (41.1 mm) | 1.85 | slides at 0.3 | 16.7 deg |
+| TJ4 | toe down | fully seated | forward, away from the mast | 3.25 in (82.5 mm) | 1.62 in (41.1 mm) | 2.00 | slides at 0.3 | 16.7 deg |
+| TJ4 | toe down | on the outer third of the lip | sideways | 3 in (76.2 mm) | 1.62 in (41.1 mm) | 1.85 | slides at 0.3 | 16.7 deg |
+| TJ4 | toe down | on the outer third of the lip | forward, away from the mast | 2.42 in (61.5 mm) | 1.62 in (41.1 mm) | 1.49 | slides at 0.3 | 16.7 deg |
+| TJ4 | toe down | on one side third of the lip | sideways | 1 in (25.4 mm) | 1.62 in (41.1 mm) | 0.61 | slides at 0.3 | 16.7 deg |
+| TJ4 | toe down | on one side third of the lip | forward, away from the mast | 3.25 in (82.5 mm) | 1.62 in (41.1 mm) | 2.00 | slides at 0.3 | 16.7 deg |
+| TJ4 | full lift | fully seated | sideways | 3 in (76.2 mm) | 5.34 in (136 mm) | 0.56 | slides at 0.3 | 16.7 deg |
+| TJ4 | full lift | fully seated | forward, away from the mast | 3.25 in (82.5 mm) | 5.34 in (136 mm) | 0.61 | slides at 0.3 | 16.7 deg |
+| TJ4 | full lift | on the outer third of the lip | sideways | 3 in (76.2 mm) | 5.34 in (136 mm) | 0.56 | slides at 0.3 | 16.7 deg |
+| TJ4 | full lift | on the outer third of the lip | forward, away from the mast | 2.42 in (61.5 mm) | 5.34 in (136 mm) | 0.45 | slides at 0.3 | 16.7 deg |
+| TJ4 | full lift | on one side third of the lip | sideways | 1 in (25.4 mm) | 5.34 in (136 mm) | 0.19 | tips | 10.6 deg |
+| TJ4 | full lift | on one side third of the lip | forward, away from the mast | 3.25 in (82.5 mm) | 5.34 in (136 mm) | 0.61 | slides at 0.3 | 16.7 deg |
+| TJ12 | toe down | fully seated | sideways | 3 in (76.2 mm) | 1.62 in (41.1 mm) | 1.85 | slides at 0.3 | 16.7 deg |
+| TJ12 | toe down | fully seated | forward, away from the mast | 3.5 in (88.9 mm) | 1.62 in (41.1 mm) | 2.15 | slides at 0.3 | 16.7 deg |
+| TJ12 | toe down | on the outer third of the lip | sideways | 3 in (76.2 mm) | 1.62 in (41.1 mm) | 1.85 | slides at 0.3 | 16.7 deg |
+| TJ12 | toe down | on the outer third of the lip | forward, away from the mast | 2.5 in (63.5 mm) | 1.62 in (41.1 mm) | 1.54 | slides at 0.3 | 16.7 deg |
+| TJ12 | toe down | on one side third of the lip | sideways | 1 in (25.4 mm) | 1.62 in (41.1 mm) | 0.61 | slides at 0.3 | 16.7 deg |
+| TJ12 | toe down | on one side third of the lip | forward, away from the mast | 3.5 in (88.9 mm) | 1.62 in (41.1 mm) | 2.15 | slides at 0.3 | 16.7 deg |
+| TJ12 | full lift | fully seated | sideways | 3 in (76.2 mm) | 5.68 in (144 mm) | 0.53 | slides at 0.3 | 16.7 deg |
+| TJ12 | full lift | fully seated | forward, away from the mast | 3.5 in (88.9 mm) | 5.68 in (144 mm) | 0.62 | slides at 0.3 | 16.7 deg |
+| TJ12 | full lift | on the outer third of the lip | sideways | 3 in (76.2 mm) | 5.68 in (144 mm) | 0.53 | slides at 0.3 | 16.7 deg |
+| TJ12 | full lift | on the outer third of the lip | forward, away from the mast | 2.5 in (63.5 mm) | 5.68 in (144 mm) | 0.44 | slides at 0.3 | 16.7 deg |
+| TJ12 | full lift | on one side third of the lip | sideways | 1 in (25.4 mm) | 5.68 in (144 mm) | 0.18 | tips | 10 deg |
+| TJ12 | full lift | on one side third of the lip | forward, away from the mast | 3.5 in (88.9 mm) | 5.68 in (144 mm) | 0.62 | slides at 0.3 | 16.7 deg |
+
+Lowest: TJ12, full lift, the beam on one side third of the lip, sideways: 0.18 of the load, a slope of 10 deg. Fully seated, the carriage slides before it tips in every case, at 0.3 of the load (16.7 deg). Seat the beam across the full width of the lip, keep the base plate level on its pad, and stop if the beam starts to walk sideways. Not in this check: the pad and the ground giving way under one edge, the carriage tilting in the sleeve's play, and the base plate bending; no solid model has pushed the carriage sideways yet.
 
 ## Why these sizes
 

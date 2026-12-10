@@ -1793,6 +1793,12 @@ if want("f20"):
         F20_ONLY = os.environ.get("OSJ_F20_ONLY", "")             # "mast" or "carriage": one of the two models
         F20_TOE = os.environ.get("OSJ_F20_TOE", "")               # where the beam sits on the lip: "" all of it, "tip" the outer third, "edge" one side third of the width
         F20_PAD = os.environ.get("OSJ_F20_PAD", "")               # "contact": the pad is not bonded to the base plate, it pushes only (friction toe.PAD_MU)
+        if os.environ.get("OSJ_F20_SLEEVE_LEN"):                  # a trial sleeve length, in
+            import dataclasses
+            c = dataclasses.replace(c, sleeve_len=float(os.environ["OSJ_F20_SLEEVE_LEN"])); key = f"{key} sleeve {c.sleeve_len:g} in"
+        F20_COL = os.environ.get("OSJ_F20_COLLAR", "")            # trial end collars on the sleeve: "length,wall" in inches, a ring around each end
+        if F20_COL:
+            key = f"{key} collars {F20_COL.replace(',', 'x')}"
         F20_SLV = os.environ.get("OSJ_F20_SLEEVE", "")            # "contact": the sleeve bears on a length of mast through contact, not on ideal supports
         if F20_SLV:
             key = f"{key} sleeve {F20_SLV}"
@@ -1826,6 +1832,10 @@ if want("f20"):
                     s.box(c.x_apron + tf + 0.05, wf / 2 - 0.05 - (wf - 0.1) / 3, zt + tf, c.lip - 0.1, (wf - 0.1) / 3, 0.03, "STEEL", h)
                 else:
                     s.box(c.x_apron + tf + 0.05, -wf / 2 + 0.05, zt + tf, c.lip - 0.1, wf - 0.1, 0.03, "STEEL", h)  # the beam's footprint on the lip
+                if F20_COL:
+                    cl_, ct_ = (float(v) for v in F20_COL.split(","))
+                    for z0_ in (zs, zs + c.sleeve_len - cl_):
+                        s.cyl(z0_, cl_, sl.OD / 2 + ct_, "STEEL", h, x=c.x_mast, r_in=sl.OD / 2)
                 GAPS = 0.005                                                    # in, radial gap in the contact model (the real play only tilts the carriage: toe.py slop)
                 if F20_SLV == "contact":                                        # a length of mast inside the sleeve, held at both ends
                     s.cyl(zs - 1.0, c.sleeve_len + 2.0, sl.ID / 2 - GAPS, "MAST", h, x=c.x_mast, r_in=m.ID / 2 - (m.OD / 2 - (sl.ID / 2 - GAPS)))

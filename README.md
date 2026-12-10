@@ -45,6 +45,7 @@ Start here:
 | pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
 | welded head or rocker head for C1, C1A and S1: slope limits, pieces, build and use steps | [`docs/head_options.md`](docs/head_options.md) |
 | what a jack sees when load arrives suddenly (a neighboring support lost, a beam that drops), and what each build has in hand | [`docs/step_load.md`](docs/step_load.md) |
+| a reader for any CalculiX contact run that names the body that is not held, moving as a block, or resting on its holding springs | [`docs/diagnose.md`](docs/diagnose.md) |
 | shoring and repair tools that go with the jacks (nails, lags, ledgers, wedges, sliding, timber shores, cribs and bearing plates) | [`docs/tools/README.md`](docs/tools/README.md) |
 | to make the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
 | to repeat it in SolidWorks | [`handoff/solidworks/HANDOVER.md`](handoff/solidworks/HANDOVER.md), the step-by-step runbook; overview in [`handoff/solidworks/`](handoff/solidworks/README.md) |
@@ -209,6 +210,7 @@ python analysis/23_evidence.py
 python analysis/24_story.py
 python analysis/25_fabrication.py
 python analysis/26_step_load.py
+python analysis/27_diagnose.py
 python analysis/tools/T99_index.py
 ```
 
