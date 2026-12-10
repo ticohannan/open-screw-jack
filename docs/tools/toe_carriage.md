@@ -15,17 +15,17 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |  | TJ4 | TJ12 |
 |---|---|---|
 | bottle jack (example) | Pittsburgh 4 ton bottle jack, Harbor Freight item 56684, rated 8,000 lb (35.6 kN) | Pittsburgh 12 ton low-profile bottle jack, Harbor Freight item 56738, rated 24,000 lb (106.8 kN) |
-| **rating on the toe (first yield)** | **4,230 lb (18.8 kN)** | **4,590 lb (20.4 kN)** |
-| governed by | solid model: pad under the plate (mast and base) | solid model: pad under the plate (mast and base) |
+| **rating on the toe (first yield)** | **5,680 lb (25.3 kN)** | **6,810 lb (30.3 kN)** |
+| governed by | toe on the beam's underside: side-grain bearing | toe on the beam's underside: side-grain bearing |
 | lowest hand check | 5,680 lb (25.3 kN): toe on the beam's underside: side-grain bearing | 6,810 lb (30.3 kN): toe on the beam's underside: side-grain bearing |
-| lowest first yield in the solid models (coarse) | 4,230 lb (18.8 kN) | 4,590 lb (20.4 kN) |
-| target it was sized for | 4,560 lb (20.3 kN) (**not met**) | 6,080 lb (27.0 kN) (**not met**) |
+| lowest first yield in the solid models (coarse) | 7,130 lb (31.7 kN) | 7,300 lb (32.5 kN) |
+| target it was sized for | 4,560 lb (20.3 kN) | 6,080 lb (27.0 kN) |
 | smallest gap the toe goes under | 1-5/8 in (41 mm) | 1-5/8 in (41 mm) |
 | lift in one setting (the jack's hydraulic stroke, estimated*) | 3.7 in (94 mm) | 4.1 in (103 mm) |
 | height overall, jack down | 16.6 in (421 mm) | 17.3 in (440 mm) |
 | toe load to ram axis, e | 4.06 in (103 mm) | 5.00 in (127 mm) |
 | carriage and base, without the jack | 56 lb (25 kg) | 66 lb (30 kg) |
-| force the jack gives at the rating, mast greased / dry | 4,963 lb (22.1 kN) / 7,621 lb (33.9 kN) | 5,569 lb (24.8 kN) / 9,119 lb (40.6 kN) |
+| force the jack gives at the rating, mast greased / dry | 6,662 lb (29.6 kN) / 10,230 lb (45.5 kN) | 8,268 lb (36.8 kN) / 13,537 lb (60.2 kN) |
 | play of the sleeve on the mast | 1.5 deg | 0.4 deg |
 | material, one carriage with its jack | $452.67 | $537.18 |
 | material each, four carriages | $174.65 (32 % at estimated prices) | $224.67 (74 % at estimated prices) |
@@ -40,8 +40,8 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |---|---|---|---|---|---|
 | [X1](../portfolio/X1.md): low-clearance cost build | 5-1/2 in (140 mm) | 6,230 lb (27.7 kN) | lifts by its screw and holds | $70.82 in a batch of 4 | 8 lb (36 N) |
 | [X2](../portfolio/X2.md): low-clearance strength build | 6-1/2 in (165 mm) | 9,400 lb (41.8 kN) | lifts by its screw and holds | $149.77 in a batch of 4 | 19 lb (85 N) |
-| TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 4,230 lb (18.8 kN) | lifts only; the load goes onto a crib or a screw jack | $174.65 in a batch of 4, jack included | 64 lb (285 N) with the jack |
-| TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 4,590 lb (20.4 kN) | lifts only; the load goes onto a crib or a screw jack | $224.67 in a batch of 4, jack included | 78 lb (347 N) with the jack |
+| TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 5,680 lb (25.3 kN) | lifts only; the load goes onto a crib or a screw jack | $174.65 in a batch of 4, jack included | 64 lb (285 N) with the jack |
+| TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 6,810 lb (30.3 kN) | lifts only; the load goes onto a crib or a screw jack | $224.67 in a batch of 4, jack included | 78 lb (347 N) with the jack |
 
 Reading it: TJ4 gets under 0.30 of the gap X1 needs, at 2.5 times X1's material cost and 8 times its weight. It bears on only the first 3 in (76.2 mm) of the beam's underside, at the beam's edge; X1 and X2 bear on the full width. Use the carriage to raise a sunken beam far enough to get X1, X2 or a crib under it.
 
@@ -107,12 +107,25 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 | mast and base | 0.15 in (3.8 mm) | 299,894 | pad under the plate | 82 | 40 | 2.05 | 4,590 lb (20.4 kN) |
 | TJ12 | mast and base | 0.2 in (5.1 mm) | 147,982 | pad under the plate | 78 | 40 | 1.95 | 4,840 lb (21.5 kN) |
 | TJ12 | mast and base | 0.3 in (7.6 mm) | 59,966 | pad under the plate | 73 | 40 | 1.82 | 5,200 lb (23.1 kN) |
+| TJ12 | mast and base | 0.15 in (3.8 mm) | 299,894 | pad under the plate, mean over 1 in (25.4 mm) square | 52 | 40 | 1.30 | 7,300 lb (32.5 kN) |
+| TJ12 | mast and base | 0.2 in (5.1 mm) | 147,982 | pad under the plate, mean over 1 in (25.4 mm) square | 52 | 40 | 1.29 | 7,320 lb (32.6 kN) |
+| TJ12 | mast and base | 0.3 in (7.6 mm) | 59,966 | pad under the plate, mean over 1 in (25.4 mm) square | 52 | 40 | 1.31 | 7,240 lb (32.2 kN) |
+| TJ12 base 0.75x8+2 | mast and base | 0.15 in (3.8 mm) | 353,600 | base plate | 298 | 3,701 | 0.08 | 120,640 lb (536.6 kN) |
 | TJ12 base 0.75x8+2 | mast and base | 0.2 in (5.1 mm) | 170,862 | base plate | 298 | 3,701 | 0.08 | 120,760 lb (537.2 kN) |
+| TJ12 base 0.75x8+2 | mast and base | 0.3 in (7.6 mm) | 68,602 | base plate | 299 | 3,701 | 0.08 | 120,310 lb (535.2 kN) |
+| TJ12 base 0.75x8+2 | mast and base | 0.15 in (3.8 mm) | 353,600 | mast | 3,085 | 3,078 | 1.00 | 11,350 lb (50.5 kN) |
 | TJ12 base 0.75x8+2 | mast and base | 0.2 in (5.1 mm) | 170,862 | mast | 3,074 | 3,078 | 1.00 | 11,390 lb (50.7 kN) |
+| TJ12 base 0.75x8+2 | mast and base | 0.3 in (7.6 mm) | 68,602 | mast | 3,081 | 3,078 | 1.00 | 11,360 lb (50.5 kN) |
+| TJ12 base 0.75x8+2 | mast and base | 0.15 in (3.8 mm) | 353,600 | pad under the plate | 58 | 30 | 1.93 | 6,520 lb (29.0 kN) |
 | TJ12 base 0.75x8+2 | mast and base | 0.2 in (5.1 mm) | 170,862 | pad under the plate | 57 | 30 | 1.90 | 6,680 lb (29.7 kN) |
+| TJ12 base 0.75x8+2 | mast and base | 0.3 in (7.6 mm) | 68,602 | pad under the plate | 75 | 30 | 2.50 | 5,060 lb (22.5 kN) |
+| TJ12 base 0.75x8+2 | mast and base | 0.15 in (3.8 mm) | 353,600 | pad under the plate, mean over 1 in (25.4 mm) square | 47 | 30 | 1.56 | 8,070 lb (35.9 kN) |
+| TJ12 base 0.75x8+2 | mast and base | 0.2 in (5.1 mm) | 170,862 | pad under the plate, mean over 1 in (25.4 mm) square | 46 | 30 | 1.52 | 8,280 lb (36.8 kN) |
+| TJ12 base 0.75x8+2 | mast and base | 0.3 in (7.6 mm) | 68,602 | pad under the plate, mean over 1 in (25.4 mm) square | 49 | 30 | 1.63 | 7,720 lb (34.3 kN) |
 | TJ12 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 155,267 | base plate | 160 | 2,776 | 0.06 | 225,450 lb (1002.9 kN) |
 | TJ12 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 155,267 | mast | 3,145 | 3,078 | 1.02 | 11,130 lb (49.5 kN) |
 | TJ12 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 155,267 | pad under the plate | 70 | 40 | 1.75 | 5,400 lb (24.0 kN) |
+| TJ12 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 155,267 | pad under the plate, mean over 1 in (25.4 mm) square | 40 | 40 | 1.01 | 9,380 lb (41.7 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.15 in (3.8 mm) | 373,061 | base plate | 209 | 2,082 | 0.10 | 172,210 lb (766.0 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 179,299 | base plate | 198 | 2,082 | 0.10 | 181,910 lb (809.2 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 71,896 | base plate | 208 | 2,082 | 0.10 | 173,400 lb (771.3 kN) |
@@ -122,6 +135,9 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 base 1x8+2 | mast and base | 0.15 in (3.8 mm) | 373,061 | pad under the plate | 60 | 30 | 2.00 | 6,320 lb (28.1 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 179,299 | pad under the plate | 49 | 30 | 1.63 | 7,700 lb (34.3 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 71,896 | pad under the plate | 44 | 30 | 1.47 | 8,620 lb (38.3 kN) |
+| TJ12 base 1x8+2 | mast and base | 0.15 in (3.8 mm) | 373,061 | pad under the plate, mean over 1 in (25.4 mm) square | 32 | 30 | 1.08 | 11,650 lb (51.8 kN) |
+| TJ12 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 179,299 | pad under the plate, mean over 1 in (25.4 mm) square | 33 | 30 | 1.09 | 11,610 lb (51.6 kN) |
+| TJ12 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 71,896 | pad under the plate, mean over 1 in (25.4 mm) square | 33 | 30 | 1.09 | 11,560 lb (51.4 kN) |
 | TJ4 | carriage | 0.15 in (3.8 mm) | 281,846 | apron | 3,235 | 3,111 | 1.04 | 11,130 lb (49.5 kN) |
 | TJ4 | carriage | 0.2 in (5.1 mm) | 137,068 | apron | 3,237 | 3,111 | 1.04 | 11,120 lb (49.5 kN) |
 | TJ4 | carriage | 0.3 in (7.6 mm) | 54,774 | apron | 3,230 | 3,111 | 1.04 | 11,140 lb (49.6 kN) |
@@ -140,12 +156,25 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 | mast and base | 0.15 in (3.8 mm) | 247,441 | pad under the plate | 89 | 43 | 2.07 | 4,230 lb (18.8 kN) |
 | TJ4 | mast and base | 0.2 in (5.1 mm) | 122,374 | pad under the plate | 90 | 43 | 2.09 | 4,220 lb (18.8 kN) |
 | TJ4 | mast and base | 0.3 in (7.6 mm) | 48,679 | pad under the plate | 64 | 43 | 1.49 | 5,950 lb (26.5 kN) |
+| TJ4 | mast and base | 0.15 in (3.8 mm) | 247,441 | pad under the plate, mean over 1 in (25.4 mm) square | 53 | 43 | 1.23 | 7,130 lb (31.7 kN) |
+| TJ4 | mast and base | 0.2 in (5.1 mm) | 122,374 | pad under the plate, mean over 1 in (25.4 mm) square | 52 | 43 | 1.20 | 7,360 lb (32.7 kN) |
+| TJ4 | mast and base | 0.3 in (7.6 mm) | 48,679 | pad under the plate, mean over 1 in (25.4 mm) square | 52 | 43 | 1.22 | 7,240 lb (32.2 kN) |
+| TJ4 base 0.75x8+2 | mast and base | 0.15 in (3.8 mm) | 293,209 | base plate | 486 | 3,359 | 0.14 | 74,040 lb (329.3 kN) |
 | TJ4 base 0.75x8+2 | mast and base | 0.2 in (5.1 mm) | 142,233 | base plate | 470 | 3,359 | 0.14 | 76,530 lb (340.4 kN) |
+| TJ4 base 0.75x8+2 | mast and base | 0.3 in (7.6 mm) | 55,953 | base plate | 485 | 3,359 | 0.14 | 74,170 lb (329.9 kN) |
+| TJ4 base 0.75x8+2 | mast and base | 0.15 in (3.8 mm) | 293,209 | mast | 3,982 | 4,044 | 0.98 | 8,790 lb (39.1 kN) |
 | TJ4 base 0.75x8+2 | mast and base | 0.2 in (5.1 mm) | 142,233 | mast | 3,982 | 4,044 | 0.98 | 8,790 lb (39.1 kN) |
+| TJ4 base 0.75x8+2 | mast and base | 0.3 in (7.6 mm) | 55,953 | mast | 3,983 | 4,044 | 0.98 | 8,790 lb (39.1 kN) |
+| TJ4 base 0.75x8+2 | mast and base | 0.15 in (3.8 mm) | 293,209 | pad under the plate | 57 | 32 | 1.78 | 6,650 lb (29.6 kN) |
 | TJ4 base 0.75x8+2 | mast and base | 0.2 in (5.1 mm) | 142,233 | pad under the plate | 64 | 32 | 2.00 | 5,900 lb (26.2 kN) |
+| TJ4 base 0.75x8+2 | mast and base | 0.3 in (7.6 mm) | 55,953 | pad under the plate | 62 | 32 | 1.94 | 6,110 lb (27.2 kN) |
+| TJ4 base 0.75x8+2 | mast and base | 0.15 in (3.8 mm) | 293,209 | pad under the plate, mean over 1 in (25.4 mm) square | 48 | 32 | 1.48 | 7,970 lb (35.5 kN) |
+| TJ4 base 0.75x8+2 | mast and base | 0.2 in (5.1 mm) | 142,233 | pad under the plate, mean over 1 in (25.4 mm) square | 46 | 32 | 1.42 | 8,320 lb (37.0 kN) |
+| TJ4 base 0.75x8+2 | mast and base | 0.3 in (7.6 mm) | 55,953 | pad under the plate, mean over 1 in (25.4 mm) square | 47 | 32 | 1.47 | 8,070 lb (35.9 kN) |
 | TJ4 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 127,487 | base plate | 488 | 2,519 | 0.19 | 73,700 lb (327.8 kN) |
 | TJ4 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 127,487 | mast | 4,014 | 4,044 | 0.99 | 8,720 lb (38.8 kN) |
 | TJ4 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 127,487 | pad under the plate | 79 | 43 | 1.84 | 4,770 lb (21.2 kN) |
+| TJ4 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 127,487 | pad under the plate, mean over 1 in (25.4 mm) square | 40 | 43 | 0.94 | 9,360 lb (41.6 kN) |
 | TJ4 base 1x8+2 | mast and base | 0.15 in (3.8 mm) | 309,709 | base plate | 487 | 1,889 | 0.26 | 73,970 lb (329.0 kN) |
 | TJ4 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 149,663 | base plate | 459 | 1,889 | 0.24 | 78,410 lb (348.8 kN) |
 | TJ4 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 58,517 | base plate | 471 | 1,889 | 0.25 | 76,410 lb (339.9 kN) |
@@ -155,10 +184,11 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 base 1x8+2 | mast and base | 0.15 in (3.8 mm) | 309,709 | pad under the plate | 51 | 32 | 1.59 | 7,460 lb (33.2 kN) |
 | TJ4 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 149,663 | pad under the plate | 47 | 32 | 1.47 | 8,110 lb (36.1 kN) |
 | TJ4 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 58,517 | pad under the plate | 41 | 32 | 1.28 | 9,230 lb (41.1 kN) |
+| TJ4 base 1x8+2 | mast and base | 0.15 in (3.8 mm) | 309,709 | pad under the plate, mean over 1 in (25.4 mm) square | 32 | 32 | 1.00 | 11,820 lb (52.6 kN) |
+| TJ4 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 149,663 | pad under the plate, mean over 1 in (25.4 mm) square | 32 | 32 | 0.99 | 11,890 lb (52.9 kN) |
+| TJ4 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 58,517 | pad under the plate, mean over 1 in (25.4 mm) square | 31 | 32 | 0.98 | 12,060 lb (53.6 kN) |
 
-How the rating reads this table: each reading on its finest mesh. The pad is read at its highest node; that value sits under the plate's edge and may still grow with the mesh. Where the ratio is above 1.15 the hand check is not conservative and the solid figure sets the rating: TJ4 arms 1.7 at 0.15 in (3.8 mm); TJ4 pad under the plate 2.1 at 0.15 in (3.8 mm); TJ12 arms 1.9 at 0.15 in (3.8 mm); TJ12 pad under the plate 2.0 at 0.15 in (3.8 mm). The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where the plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
-
-**TJ4, TJ12 do not meet the load sized for** once the solid model's reading is counted. They stay on the page as the starting point; the trial base plates below are the way forward.
+How the rating reads this table: each reading on its finest mesh. The pad is rated on its mean pressure over a 1 in (25.4 mm) square, the highest such square under the plate; the highest value at a single node is printed beside it and is not used, because it sits under the plate's edge and grows as the mesh gets finer. Where the ratio is above 1.15 the hand check is not conservative and the solid figure sets the rating: TJ4 arms 1.7 at 0.15 in (3.8 mm); TJ4 pad under the plate, mean over 1 in (25.4 mm) square 1.2 at 0.15 in (3.8 mm); TJ12 arms 1.9 at 0.15 in (3.8 mm); TJ12 pad under the plate, mean over 1 in (25.4 mm) square 1.3 at 0.15 in (3.8 mm). The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where the plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
 
 ### Trial base plates
 
@@ -166,14 +196,14 @@ The same mast-and-base model with other base bars (thickness x width + how far t
 
 | build | base bar | finest mesh | pad, psi per 1,000 lb (4.45 kN) on the toe | read as | load at which the wet pad reaches its allowable | load sized for |
 |---|---|---|---|---|---|---|
-| TJ4 | as built, 0.75x6+2 | 0.15 in (3.8 mm) | 89 | highest node | 4,230 lb (18.8 kN) | 4,560 lb (20.3 kN) |
-| TJ12 | as built, 0.75x6+2 | 0.15 in (3.8 mm) | 82 | highest node | 4,590 lb (20.4 kN) | 6,080 lb (27.0 kN) |
-| TJ12 | 0.75x8+2 | 0.2 in (5.1 mm) | 57 | highest node | 6,680 lb (29.7 kN) | 6,080 lb (27.0 kN) |
-| TJ12 | 1x6+2 | 0.2 in (5.1 mm) | 70 | highest node | 5,400 lb (24.0 kN) | 6,080 lb (27.0 kN) |
-| TJ12 | 1x8+2 | 0.15 in (3.8 mm) | 60 | highest node | 6,320 lb (28.1 kN) | 6,080 lb (27.0 kN) |
-| TJ4 | 0.75x8+2 | 0.2 in (5.1 mm) | 64 | highest node | 5,900 lb (26.2 kN) | 4,560 lb (20.3 kN) |
-| TJ4 | 1x6+2 | 0.2 in (5.1 mm) | 79 | highest node | 4,770 lb (21.2 kN) | 4,560 lb (20.3 kN) |
-| TJ4 | 1x8+2 | 0.15 in (3.8 mm) | 51 | highest node | 7,460 lb (33.2 kN) | 4,560 lb (20.3 kN) |
+| TJ4 | as built, 0.75x6+2 | 0.15 in (3.8 mm) | 53 | mean over a square | 7,130 lb (31.7 kN) | 4,560 lb (20.3 kN) |
+| TJ12 | as built, 0.75x6+2 | 0.15 in (3.8 mm) | 52 | mean over a square | 7,300 lb (32.5 kN) | 6,080 lb (27.0 kN) |
+| TJ12 | 0.75x8+2 | 0.15 in (3.8 mm) | 47 | mean over a square | 8,070 lb (35.9 kN) | 6,080 lb (27.0 kN) |
+| TJ12 | 1x6+2 | 0.2 in (5.1 mm) | 40 | mean over a square | 9,380 lb (41.7 kN) | 6,080 lb (27.0 kN) |
+| TJ12 | 1x8+2 | 0.15 in (3.8 mm) | 32 | mean over a square | 11,650 lb (51.8 kN) | 6,080 lb (27.0 kN) |
+| TJ4 | 0.75x8+2 | 0.15 in (3.8 mm) | 48 | mean over a square | 7,970 lb (35.5 kN) | 4,560 lb (20.3 kN) |
+| TJ4 | 1x6+2 | 0.2 in (5.1 mm) | 40 | mean over a square | 9,360 lb (41.6 kN) | 4,560 lb (20.3 kN) |
+| TJ4 | 1x8+2 | 0.15 in (3.8 mm) | 32 | mean over a square | 11,820 lb (52.6 kN) | 4,560 lb (20.3 kN) |
 
 ## Why these sizes
 

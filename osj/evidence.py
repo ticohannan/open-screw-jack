@@ -151,10 +151,10 @@ TOOLS = [
                  "stops early in both directions and at half the load, while every piece is still in place and the crib still stiff; the cause is not known and it is rated with the short crib's ratio. Rough-sawn or mixed lumber. No test."),
     dict(id="toe_carriage", title="Toe-jack carriage for a bottle jack", page="tools/toe_carriage.md",
          done="Two builds sized by a search over stock sizes for two bought bottle jacks. Hand: toe plate, apron, arms, mast, the mast's and the arms' welds, wood bearing under the toe and under the base plate, "
-              "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on one coarse mesh (the carriage held where the sleeve bears on "
-              "the mast; the mast on its base plate on a wood pad), compared with the hand stresses; the rating is the lower of the two.",
-         missing="Screening only: one coarse mesh, linear, welds as full-strength joints. The solid model reads 2.5 times the hand stress where the arms meet the sleeve and 1.5 to 1.8 times the pad's pressure under the jack; "
-                 "TJ12 does not meet the load it was sized for. Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
+              "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on three meshes (the carriage held where the sleeve bears on "
+              "the mast; the mast on its base plate on a wood pad), compared with the hand stresses; the rating is the lower of the two, the pad read as a mean over a 1 in square. Other base bars tried and listed.",
+         missing="Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
+                 "The pad is bonded to the plate in the model and can pull. Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
                  "the jacks' real dimensions (ram position and stroke are assumed). No bolted version. Not built, no test."),
     dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
@@ -228,6 +228,17 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-09", item="toe-jack carriage (TJ4, TJ12)", kind="rating",
+         was="Both builds below the load sized for (4,230 and 4,590 lb), governed by the pad's pressure under the base plate read at its highest node.",
+         now="Both meet the load sized for, at their hand ratings (5,680 and 6,810 lb, bearing under the toe). The pad's mean over a 1 in square is 52 to 53 psi per 1,000 lb on all three meshes, "
+             "1.2 to 1.3 times the hand figure; the highest node (82 to 89) is printed beside it and not used. The wider and thicker base bars lower the pad's pressure further and are not needed.",
+         why="The highest node sits under the plate's edge and grew with the mesh on the wider plates; wood bearing across the grain is a limit on an area, not on a point. The saved runs were read again without solving.",
+         page="tools/toe_carriage.md"),
+    dict(date="2026-12-09", item="J1, J1L", kind="result confirmed",
+         was="Welded J1 at 5,080 lb rose 5 % from the 0.2 to the 0.15 in mesh; the loose J1L was 5 % above it.",
+         now="At 0.12 in: J1 0.155 deg, J1L 0.159 deg. Both have settled within 2 %; the loose head is ahead by 3 %, which is no more than the mesh moves either.",
+         why="The one rated limit that moved more than 2 % was run on a finer mesh.",
+         page="head_options.md"),
     dict(date="2026-12-09", item="toe-jack carriage (TJ4, TJ12)", kind="design",
          was="No tool for a beam sunk below the 5-1/2 in the low-gap jacks need.",
          now="A welded carriage for a bought bottle jack with a toe 7/8 in above the ground, in two sizes, as a screening design with hand checks and coarse solid models.",
