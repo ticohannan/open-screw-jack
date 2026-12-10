@@ -1793,6 +1793,9 @@ if want("f20"):
         F20_ONLY = os.environ.get("OSJ_F20_ONLY", "")             # "mast" or "carriage": one of the two models
         F20_TOE = os.environ.get("OSJ_F20_TOE", "")               # where the beam sits on the lip: "" all of it, "tip" the outer third, "edge" one side third of the width
         F20_PAD = os.environ.get("OSJ_F20_PAD", "")               # "contact": the pad is not bonded to the base plate, it pushes only (friction toe.PAD_MU)
+        F20_SLV = os.environ.get("OSJ_F20_SLEEVE", "")            # "contact": the sleeve bears on a length of mast through contact, not on ideal supports
+        if F20_SLV:
+            key = f"{key} sleeve {F20_SLV}"
         if F20_TOE:
             key = f"{key} toe {F20_TOE}"
         if F20_PAD:
@@ -1820,19 +1823,45 @@ if want("f20"):
                     s.box(c.x_apron + tf + 0.05, wf / 2 - 0.05 - (wf - 0.1) / 3, zt + tf, c.lip - 0.1, (wf - 0.1) / 3, 0.03, "STEEL", h)
                 else:
                     s.box(c.x_apron + tf + 0.05, -wf / 2 + 0.05, zt + tf, c.lip - 0.1, wf - 0.1, 0.03, "STEEL", h)  # the beam's footprint on the lip
+                GAPS = 0.005                                                    # in, radial gap in the contact model (the real play only tilts the carriage: toe.py slop)
+                if F20_SLV == "contact":                                        # a length of mast inside the sleeve, held at both ends
+                    s.cyl(zs - 1.0, c.sleeve_len + 2.0, sl.ID / 2 - GAPS, "MAST", h, x=c.x_mast, r_in=m.ID / 2 - (m.OD / 2 - (sl.ID / 2 - GAPS)))
                 nn, ne = s.mesh(hmax=2 * h)
                 x, y, z = s.xyz.T; rr = np.hypot(x - c.x_mast, y)
                 bore = (np.abs(rr - sl.ID / 2) < 2e-3) & ((z < zs + toe.SLEEVE_END) | (z > zs + c.sleeve_len - toe.SLEEVE_END))
                 seat = (np.abs(z - c.z_seat) < 1e-6) & (np.hypot(x, y) < 0.8)
                 nset = lambda nm, mask: f"*NSET, NSET={nm}\n" + "\n".join(", ".join(str(int(t)) for t in s.nid[mask][i:i + 12]) for i in range(0, int(mask.sum()), 12)) + "\n"
-                extra = nset("BORE", bore) + nset("SEAT", seat) + "*BOUNDARY\nBORE, 1, 2\nSEAT, 3, 3\n"
                 down, _ = s.traction(lambda X, Y, Z: abs(Z - (zt + tf + 0.03)) < 1e-6, (0, 0, -1000.0))
-                job = s.write([fea.STEEL_EL], None, [dict(kind="static", loads=down, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))], extra=extra)
+                if F20_SLV == "contact":
+                    import gmsh
+                    bbx = lambda tg: gmsh.model.getBoundingBox(2, tg)
+                    cylf = lambda r_, z0_, z1_: [tg for d_, tg in gmsh.model.getEntities(2) if abs((bbx(tg)[3] - bbx(tg)[0]) / 2 - r_) < 2e-3 and abs((bbx(tg)[4] - bbx(tg)[1]) / 2 - r_) < 2e-3
+                                                 and abs(bbx(tg)[2] - z0_) < 2e-3 and abs(bbx(tg)[5] - z1_) < 2e-3]
+                    f_m = cylf(sl.ID / 2 - GAPS, zs - 1.0, zs + c.sleeve_len + 1.0); f_s = cylf(sl.ID / 2, zs, zs + c.sleeve_len)
+                    assert f_m and f_s, "mast or bore surface not found"
+                    ends = (np.abs(rr) < sl.ID / 2 - GAPS + 1e-3) & ((np.abs(z - (zs - 1.0)) < 1e-6) | (np.abs(z - (zs + c.sleeve_len + 1.0)) < 1e-6))
+                    hold = np.where(seat)[0][:4]; e0 = int(max(int(ids.max()) for ids, _ in s.elems.values())) + 1
+                    spr = "\n".join([f"*ELEMENT, TYPE=SPRING1, ELSET=WKX\n" + "\n".join(f"{e0 + i}, {int(s.nid[t])}" for i, t in enumerate(hold)), "*SPRING, ELSET=WKX\n1\n20.",
+                                     f"*ELEMENT, TYPE=SPRING1, ELSET=WKY\n" + "\n".join(f"{e0 + 10 + i}, {int(s.nid[t])}" for i, t in enumerate(hold)), "*SPRING, ELSET=WKY\n2\n20."]) + "\n"
+                    extra = (nset("MEND", ends) + nset("SEAT", seat) + "*BOUNDARY\nMEND, 1, 3\nSEAT, 3, 3\n" + spr
+                             + fea.Solid.contact_cards(s.faces(f_m), s.faces(f_s), k=1.0e7, mu=toe.SLEEVE_MU_MODEL, name="S"))
+                    job = s.write([fea.STEEL_EL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=MAST")], None,
+                                  [dict(kind="nl", loads=down, head="*STEP, INC=100\n*STATIC\n0.1, 1.0, 1e-5, 0.25")], extra=extra)
+                else:
+                    extra = nset("BORE", bore) + nset("SEAT", seat) + "*BOUNDARY\nBORE, 1, 2\nSEAT, 3, 3\n"
+                    job = s.write([fea.STEEL_EL], None, [dict(kind="static", loads=down, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))], extra=extra)
                 assert s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000"))) == 0
                 vm = s.mises(s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6)); n_ = len(vm); x, y, z = s.xyz[:n_].T
                 reg = dict(apron=((x >= c.x_apron - 1e-6) & (x <= c.x_apron + tf + 1e-6) & (z > zt + tf + 1.0) & (z < c.z_seat - 0.5), "apron: tension", FY := 36e3),
                            toe=((np.abs(z - zt) < 1e-6) & (x > c.x_apron + tf + KO) & (np.abs(y) < wf / 2 - KO), "toe plate", 36e3),
                            arms=((z >= za - 1e-6) & (x > c.x_mast + sl.OD / 2 + KO) & (x < -1.6 - KO) & (np.abs(y) > sl.OD / 2 - 0.09), "arms", 36e3))
+                if F20_SLV == "contact":                                      # the walls where the sleeve's ends bear, read on the faces away from the contact line
+                    rr_ = np.hypot(x - c.x_mast, y); ri_m = m.ID / 2 - (m.OD / 2 - (sl.ID / 2 - GAPS))
+                    for nm, mask, fy in (("sleeve wall, outside", (np.abs(rr_ - sl.OD / 2) < 2e-3) & (np.abs(y) < sl.OD / 4) & (z > zs + KO) & (z < zs + c.sleeve_len - KO), toe.FY_PIPE),
+                                         ("mast wall, inside", (np.abs(rr_ - ri_m) < 2e-3) & (z > zs - 0.5) & (z < zs + c.sleeve_len + 0.5), toe.FY_PIPE)):
+                        if mask.sum():
+                            fv = float(np.nanmax(vm[mask]))
+                            rows.append(dict(build=key, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=float("nan"), first_yield_lb=round(fy / fv * 1000, -1)))
                 for nm, (mask, mode, fy) in reg.items():
                     hv = hand(mode, fy) / (toe.TOE_SCF if nm == "toe" else 1.0)
                     if mask.sum() == 0:

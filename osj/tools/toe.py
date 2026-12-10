@@ -23,6 +23,7 @@ CLEAR = 0.125                  # in, the toe plate's underside above the base pl
 SEAT_T = 0.375                 # in, seat plate under the arms
 TOE_SCF = 1.25                 # solid model / strip formula for a toe plate out of a heel (results/tables/fea_tool_plates.csv, toe rows)
 PAD_MU = 0.3                    # steel base plate on a wood pad, friction used where the solid model lets the pad part from the plate (a low figure*)
+SLEEVE_MU_MODEL = 0.1           # friction between sleeve and mast in the solid contact model: low, so the sleeve's ends carry the moment and not friction
 PAD_PATCH = 1.0                # in, side of the square the solid model's pad pressure is averaged over for the rating (the peak at a node is printed beside it)
 PAD_PATCH_ROW = "pad under the plate, mean over 1 in square"
 PAD_PEAK_ROW = "pad under the plate"

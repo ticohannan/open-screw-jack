@@ -195,7 +195,7 @@ if len(fe):
           "loaded by the sleeve's two side forces and the jack. Stress read 3 mm clear of welded corners; nominal stress by the hand formula beside it.", "",
           "| build | model | mesh | nodes | where | solid, psi per 1,000 lb on the toe | hand, psi per 1,000 lb | solid / hand | first yield by the solid |", "|---|---|---|---|---|---|---|---|---|"]
     for r in fe.sort_values(["build", "model", "where", "mesh_h_in"]).itertuples():
-        L.append(f"| {r.build} | {r.model} | {r.mesh_h_in:g} in | {r.nodes:,} | {r.where} | {r.fe_psi_per_kip:,.0f} | {r.hand_psi_per_kip:,.0f} | {r.fe_psi_per_kip / r.hand_psi_per_kip:.2f} | {lbf(round(r.first_yield_lb, -1))} |")
+        L.append(f"| {r.build} | {r.model} | {r.mesh_h_in:g} in | {r.nodes:,} | {r.where} | {r.fe_psi_per_kip:,.0f} | " + (f"{r.hand_psi_per_kip:,.0f} | {r.fe_psi_per_kip / r.hand_psi_per_kip:.2f}" if pd.notna(r.hand_psi_per_kip) else "no hand check | none") + f" | {lbf(round(r.first_yield_lb, -1))} |")
     asb = pd.concat([rated_rows(fe[fe.build == k]) for k in toe.BUILDS]) if len(fe) else fe
     hi = asb[asb.fe_psi_per_kip > 1.15 * asb.hand_psi_per_kip]
     patch = (asb["where"] == toe.PAD_PATCH_ROW).any()
@@ -214,7 +214,7 @@ if len(fe):
     tr = sorted(k for k in fe.build.unique() if " base " in k)
     ot = sorted(k for k in fe.build.unique() if k not in toe.BUILDS and " base " not in k)
     if ot:
-        names = {"toe tip": "the beam on the outer third of the lip", "toe edge": "the beam on one side third of the lip's width", "pad contact": "the pad free to part from the base plate (pushes only, friction " + f"{toe.PAD_MU:g}*)"}
+        names = {"toe tip": "the beam on the outer third of the lip", "toe edge": "the beam on one side third of the lip's width", "sleeve contact": "the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends", "pad contact": "the pad free to part from the base plate (pushes only, friction " + f"{toe.PAD_MU:g}*)"}
         L += ["### Harder cases", "",
               "The same models with the load or the support made less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. "
               "These are shown and not yet rated on: " + "; ".join(f"*{k}*: {v}" for k, v in names.items() if any(o.endswith(k) for o in ot)) + ".", "",
