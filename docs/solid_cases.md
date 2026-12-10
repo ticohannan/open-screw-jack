@@ -167,7 +167,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1AR pin 0.74 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 26.8 ksi (185 MPa) | 35.5 ksi (245 MPa) | 38.6 ksi (266 MPa) | 0.53 deg | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 6.7 ksi (46 MPa) | 17.0 ksi (117 MPa) | 18.5 ksi (128 MPa) | 18.5 ksi (128 MPa) | not reached | 0.15 in (3.8 mm) |
 | C1AR pin 0.74 pivot 2.75 bed4 | 6,080 lb (27.0 kN) | 13.3 ksi (92 MPa) | 25.3 ksi (174 MPa) | 33.2 ksi (229 MPa) | 35.8 ksi (247 MPa) | not reached | 0.15 in (3.8 mm) |
-| C1AR pin 0.74 pivot 2.75 pad | 6,080 lb (27.0 kN) | 14.1 ksi (97 MPa) | 14.2 ksi (98 MPa) | 15.3 ksi (106 MPa) | 17.3 ksi (119 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1AR pin 0.74 pivot 2.75 pad | 6,080 lb (27.0 kN) | 13.1 ksi (91 MPa) | 14.0 ksi (97 MPa) | 14.9 ksi (103 MPa) | 16.4 ksi (113 MPa) | not reached | 0.15 in (3.8 mm) |
 | C1AR pin 0.74 pivot 5.5 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 20.0 ksi (138 MPa) | 20.4 ksi (141 MPa) | 20.2 ksi (139 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 5.5 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 33.1 ksi (229 MPa) | 38.9 ksi (268 MPa) | 39.6 ksi (273 MPa) | 0.32 deg | 0.2 in (5.1 mm) |
 | C1R pin 0.16 | 3,040 lb (13.5 kN) | 7.9 ksi (54 MPa) | 12.0 ksi (83 MPa) | 16.6 ksi (114 MPa) | 20.4 ksi (141 MPa) | not reached | 0.15 in (3.8 mm) |
