@@ -141,9 +141,13 @@ TJ4 base 1x8+2,mast and base,pad under the plate,0.3,58517,41.0,32.0,9230.0
 TJ4 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.15,309709,32.0,32.0,11820.0
 TJ4 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.2,149663,31.8,32.0,11890.0
 TJ4 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.3,58517,31.4,32.0,12060.0
+TJ4 pad contact,mast and base,base plate,0.2,122374,3831.0,4479.0,9400.0
 TJ4 pad contact,mast and base,base plate,0.3,48679,3884.0,4479.0,9270.0
+TJ4 pad contact,mast and base,mast,0.2,122374,5382.0,4044.0,6500.0
 TJ4 pad contact,mast and base,mast,0.3,48679,5398.0,4044.0,6480.0
+TJ4 pad contact,mast and base,pad under the plate,0.2,122374,111.0,43.0,3410.0
 TJ4 pad contact,mast and base,pad under the plate,0.3,48679,105.0,43.0,3610.0
+TJ4 pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,122374,49.2,43.0,7690.0
 TJ4 pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,48679,45.7,43.0,8280.0
 TJ4 sleeve contact,carriage,apron,0.2,169057,3244.0,3111.0,11100.0
 TJ4 sleeve contact,carriage,apron,0.3,69715,3228.0,3111.0,11150.0
