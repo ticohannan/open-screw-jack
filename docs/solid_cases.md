@@ -240,7 +240,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | S1 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 31.5 ksi (217 MPa) | 46.1 ksi (318 MPa) | 59.8 ksi (412 MPa) | 0.32 deg | 0.2 in (5.1 mm) |
 | S1 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 12.9 ksi (89 MPa) | 43.0 ksi (297 MPa) | 62.9 ksi (434 MPa) | 91.4 ksi (630 MPa) | 0.19 deg | 0.2 in (5.1 mm) |
 | S1 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 5.3 ksi (36 MPa) | 36.2 ksi (250 MPa) | 53.1 ksi (366 MPa) | 68.0 ksi (469 MPa) | 0.25 deg | 0.12 in (3.0 mm) |
-| S1 pivot 2.75 bed4 | 6,080 lb (27.0 kN) | 9.5 ksi (66 MPa) | 45.4 ksi (313 MPa) | not run | not run | 0.17 deg | 0.15 in (3.8 mm) |
+| S1 pivot 2.75 bed4 | 6,080 lb (27.0 kN) | 10.5 ksi (72 MPa) | 51.0 ksi (351 MPa) | 72.3 ksi (498 MPa) | 105.5 ksi (728 MPa) | 0.14 deg | 0.12 in (3.0 mm) |
 | S1 pivot 2.75 pad | 3,040 lb (13.5 kN) | 7.2 ksi (50 MPa) | 31.8 ksi (219 MPa) | 48.9 ksi (337 MPa) | 59.2 ksi (408 MPa) | 0.30 deg | 0.2 in (5.1 mm) |
 | S1 pivot 5.5 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 30.6 ksi (211 MPa) | 44.3 ksi (306 MPa) | 58.9 ksi (406 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
 | S1 pivot 5.5 | 6,080 lb (27.0 kN) | 14.0 ksi (97 MPa) | 43.8 ksi (302 MPa) | 60.9 ksi (420 MPa) | 86.6 ksi (597 MPa) | 0.18 deg | 0.2 in (5.1 mm) |
@@ -261,7 +261,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | S1R pin 0.74 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.1 ksi (91 MPa) | 13.8 ksi (95 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 21.1 ksi (146 MPa) | 25.7 ksi (177 MPa) | 26.9 ksi (186 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 4.1 ksi (28 MPa) | 13.6 ksi (94 MPa) | 14.4 ksi (99 MPa) | 14.4 ksi (99 MPa) | not reached | 0.15 in (3.8 mm) |
-| S1R pin 0.74 pivot 2.75 bed4 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 21.5 ksi (148 MPa) | 25.8 ksi (178 MPa) | 26.9 ksi (186 MPa) | not reached | 0.2 in (5.1 mm) |
+| S1R pin 0.74 pivot 2.75 bed4 | 6,080 lb (27.0 kN) | 8.1 ksi (56 MPa) | 22.2 ksi (153 MPa) | 26.7 ksi (184 MPa) | 27.9 ksi (193 MPa) | not reached | 0.15 in (3.8 mm) |
 | S1R pin 0.74 pivot 5.5 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.9 ksi (96 MPa) | 14.1 ksi (97 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 5.5 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 24.7 ksi (170 MPa) | 27.1 ksi (187 MPa) | 27.4 ksi (189 MPa) | not reached | 0.2 in (5.1 mm) |
 | X1 pivot 0 | 3,040 lb (13.5 kN) | 6.5 ksi (45 MPa) | 25.9 ksi (178 MPa) | 31.6 ksi (218 MPa) | 34.0 ksi (235 MPa) | not reached | 0.15 in (3.8 mm) |
