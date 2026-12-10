@@ -332,15 +332,24 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | short crib, 4 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.389 | 0.40 | 0.357 | 0.345 | 0.17 in (4.2 mm) | 1.00 of 1 in (25 mm) | 0.366 | base |
 | short crib, 8 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 3.00 of 3 in (76 mm) | 0.283 | base |
 | short crib, 12 layers, along the base pieces | 6,080 lb (27.0 kN) | 0.091 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 3.00 of 3 in (76 mm) | 0.163 | base |
+| long crib, 8 layers, along the base pieces, springs 15 lb/in | 6,080 lb (27.0 kN) | 0.251 | 0.40 | 0.254 | 0.244 | 0.31 in (7.9 mm) | 1.00 of 1 in (25 mm) | 0.263 | base |
 | long crib, 10 layers, across the base pieces | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.208 | - | - | 0.27 of 1 in (7 mm) | 0.186 | none |
+| long crib, 10 layers, along the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.208 | - | - | 0.20 of 1 in (5 mm) | 0.174 | time limit |
+| long crib, 12 layers, along the base pieces, springs 1.5 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.26 of 1 in (6 mm) | 0.146 | none |
 | long crib, 12 layers, along the base pieces, load 3,040 lb | 3,040 lb (13.5 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.13 of 1 in (3 mm) | 0.149 | none |
 | long crib, 12 layers, across the base pieces | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.28 of 1 in (7 mm) | 0.152 | none |
+| long crib, 12 layers, along the base pieces, springs 15 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.24 of 1 in (6 mm) | 0.145 | time limit |
 | long crib, 12 layers, along the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | 0.177 | 0.40 | 0.176 | 0.168 | 0.34 in (8.8 mm) | 1.00 of 1 in (25 mm) | 0.218 | base |
+| long crib, 12 layers, across the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.28 of 1 in (7 mm) | 0.166 | none |
 | short crib, 8 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.172 | 0.18 in (4.7 mm) | 0.24 of 1 in (6 mm) | 0.155 | none |
 | short crib, 8 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.137 | 0.40 | 0.179 | 0.173 | 0.16 in (4.1 mm) | 1.00 of 1 in (25 mm) | 0.180 | base |
+| short crib, 8 layers, along the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | 0.163 | 0.40 | 0.179 | 0.171 | 0.24 in (6.0 mm) | 0.44 of 1 in (11 mm) | 0.179 | none |
+| short crib, 8 layers, along the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | 0.179 | 0.40 | 0.179 | 0.171 | 0.24 in (6.0 mm) | 0.34 of 1 in (9 mm) | 0.195 | none |
 | short crib, 12 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.090 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 1.00 of 1 in (25 mm) | 0.100 | base |
 | short crib, 12 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.093 | 0.40 | 0.119 | 0.108 | 0.48 in (12.1 mm) | 1.00 of 1 in (25 mm) | 0.102 | small_step |
 | short crib, 12 layers, along the base pieces, springs 15 lb/in | 6,080 lb (27.0 kN) | 0.102 | 0.40 | 0.119 | 0.107 | 0.50 in (12.7 mm) | 1.00 of 1 in (25 mm) | 0.116 | base |
+| short crib, 12 layers, along the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.119 | - | - | 1.00 of 1 in (25 mm) | 0.155 | base |
+| short crib, 12 layers, along the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.119 | - | - | 1.00 of 1 in (25 mm) | 0.258 | small_step |
 
 The knee is the first point of the push curve whose slope is under 10% of its starting slope: the crib has started to rock or slide. The low crib holds past its hand tipping figure and gives way near the friction value. The taller cribs rock below the hand tipping figure: the far crossings unload one by one before the crib tips as a block, and by the knee the load has moved sideways with the seat. Past the knee the force in the model creeps up as the push goes on; that is not counted as resistance (elastic wood, so piece edges cannot crush; a 5 lb/in spring holds each loose piece). Rows with softer springs or pushed the other way check that the knee belongs to the crib and not to those helpers; the build table takes the lowest. Friction 0.4* is an assumed value for wood on wood.
 
