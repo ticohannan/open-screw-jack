@@ -1,10 +1,13 @@
 build,model,where,mesh_h_in,nodes,fe_psi_per_kip,hand_psi_per_kip,first_yield_lb
+TJ12,carriage,apron,0.12,607921,3765.0,3556.0,9560.0
 TJ12,carriage,apron,0.15,315704,3770.0,3556.0,9550.0
 TJ12,carriage,apron,0.2,154333,3766.0,3556.0,9560.0
 TJ12,carriage,apron,0.3,61769,3764.0,3556.0,9560.0
+TJ12,carriage,arms,0.12,607921,4712.0,2500.0,7640.0
 TJ12,carriage,arms,0.15,315704,4728.0,2500.0,7610.0
 TJ12,carriage,arms,0.2,154333,4380.0,2500.0,8220.0
 TJ12,carriage,arms,0.3,61769,6174.0,2500.0,5830.0
+TJ12,carriage,toe,0.12,607921,2230.0,2667.0,16150.0
 TJ12,carriage,toe,0.15,315704,2215.0,2667.0,16260.0
 TJ12,carriage,toe,0.2,154333,2145.0,2667.0,16780.0
 TJ12,carriage,toe,0.3,61769,2097.0,2667.0,17170.0
