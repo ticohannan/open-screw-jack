@@ -214,7 +214,7 @@ if len(fe):
     tr = sorted(k for k in fe.build.unique() if " base " in k)
     ot = sorted(k for k in fe.build.unique() if k not in toe.BUILDS and " base " not in k)
     if ot:
-        names = {"toe tip": "the beam on the outer third of the lip", "toe edge": "the beam on one side third of the lip's width", "sleeve contact": "the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends", "pad contact": "the pad free to part from the base plate (pushes only, friction " + f"{toe.PAD_MU:g}*)"}
+        names = {"toe tip": "the beam on the outer third of the lip", "toe edge": "the beam on one side third of the lip's width", "weld fillet": "the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat)", "sleeve contact": "the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends", "pad contact": "the pad free to part from the base plate (pushes only, friction " + f"{toe.PAD_MU:g}*)"}
         L += ["### Harder cases", "",
               "The same models with the load or the support made less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. "
               "These are shown and not yet rated on: " + "; ".join(f"*{k}*: {v}" for k, v in names.items() if any(o.endswith(k) for o in ot)) + ".", "",

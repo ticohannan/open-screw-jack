@@ -1796,6 +1796,9 @@ if want("f20"):
         F20_SLV = os.environ.get("OSJ_F20_SLEEVE", "")            # "contact": the sleeve bears on a length of mast through contact, not on ideal supports
         if F20_SLV:
             key = f"{key} sleeve {F20_SLV}"
+        F20_WELD = os.environ.get("OSJ_F20_WELD", "")             # "fillet": the mast stands on the base plate unfused and is joined only by its fillet weld, modeled as a ring
+        if F20_WELD:
+            key = f"{key} weld {F20_WELD}"
         if F20_TOE:
             key = f"{key} toe {F20_TOE}"
         if F20_PAD:
@@ -1876,7 +1879,14 @@ if want("f20"):
             # ---- the mast on its base plate on the pad ----
             tag = f"f20_{ktag}_mast_{int(round(h * 1000))}"; s = fea.Solid(tag, FEA / tag)
             s.box(c.x_base0, -wb / 2, -tb, c.base_len, wb, tb, "STEEL", h)
-            s.cyl(0.0, c.mast_len, m.OD / 2, "STEEL", h, x=c.x_mast, r_in=m.ID / 2)
+            wleg = math.ceil(m.t * 16) / 16                                   # the hand check's fillet (toe.Carriage.checks)
+            if F20_WELD == "fillet":
+                s.cyl(0.02, c.mast_len - 0.02, m.OD / 2, "STEEL", h, x=c.x_mast, r_in=m.ID / 2)        # root gap: the pipe's end does not touch the plate
+                ring = s.occ.addCone(c.x_mast, 0.0, 0.0, 0, 0, wleg, m.OD / 2 + wleg, m.OD / 2 + 0.25 * wleg)                 # the upper toe blunted so the elements there are sound
+                core = s.occ.addCylinder(c.x_mast, 0.0, -1.0, 0, 0, wleg + 2.0, m.OD / 2)
+                s.vols.append((s.occ.cut([(3, ring)], [(3, core)])[0][0][1], "STEEL", min(h, wleg / 2)))
+            else:
+                s.cyl(0.0, c.mast_len, m.OD / 2, "STEEL", h, x=c.x_mast, r_in=m.ID / 2)
             s.box(-J["base_x"] / 2, -J["base_y"] / 2 if J["base_y"] < wb else -wb / 2 + 0.05, 0.0, J["base_x"], min(J["base_y"], wb - 0.1), 0.03, "STEEL", h)       # the jack's footprint
             s.box(c.x_base0 - 1.5, -wb / 2 - 0.75, -tb - 3.0, c.base_len + 3.0, wb + 1.5, 3.0, "PAD", 2 * h)
             nn, ne = s.mesh(hmax=3 * h)
@@ -1908,6 +1918,11 @@ if want("f20"):
                 fy = fy or dz.WOOD["SP No.2 2x6/4x6"]["Fc_perp"] * od.CM_WET["Fc_perp"]
                 fv = float(np.nanmax(val[mask])); hv = hand(mode, fy)
                 rows.append(dict(build=key, model="mast and base", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
+            if F20_WELD == "fillet":                                           # the weld's line force from the plate's face under it, on the throat, by 15 deg sectors
+                ang = np.degrees(np.arctan2(y, x - c.x_mast)); under = (np.abs(z) < 1e-6) & (rr > m.OD / 2 - 1e-3) & (rr < m.OD / 2 + wleg + 1e-3)
+                sec = [float(np.nanmean(S6[under & (ang >= a0) & (ang < a0 + 15), 2])) for a0 in range(-180, 180, 15) if (under & (ang >= a0) & (ang < a0 + 15)).sum() >= 3]
+                fv = max(abs(v) for v in sec) / 0.707; hv = hand("mast to base plate", toe.WELD_PSI)
+                rows.append(dict(build=key, model="mast and base", where="mast weld, on the throat", mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(toe.WELD_PSI / fv * 1000, -1)))
             # the pad's pressure as a mean over a patch: the peak sits under the plate's edge and grows with the mesh like a corner stress
             pz = -S6[:, 2]; ip = np.where(padt)[0]; best = 0.0; PT = toe.PAD_PATCH
             for xc in np.arange(c.x_base0 + KO + PT / 2, c.x_base0 + c.base_len - KO - PT / 2 + 1e-9, PT / 4):
