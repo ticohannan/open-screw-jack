@@ -1,9 +1,9 @@
 jack,head_type,under,pivot_in,load_lb,level_psi,held_first_yield_deg,held_run_deg,pad_first_yield_deg,pad_run_deg,stiff_bed_lowest_deg,stiff_bed_runs,rated_first_yield_deg,rated_base,slope_run_deg,low_deg,high_deg,low_run_deg,high_run_deg,max_psi,max_at_deg,wood_crush_deg,mesh_h_in,finished
 X1,loose plate on a wrench nut,4x beam,2.75,3040.0,5391.0,1.442,1.5,,1.5,,0,1.442,held,1.5,,1.355,1.5,1.5,36907.0,1.5,,0.15,True
-X1,loose plate on a wrench nut,4x beam,2.75,6080.0,10790.0,1.148,1.5,0.243,1.5,0.213,1,0.213,"pad, bed 4x",1.5,0.301,0.239,1.5,1.5,44933.0,0.5,0.298,0.15,True
+X1,loose plate on a wrench nut,4x beam,2.75,6080.0,10790.0,1.148,1.5,0.243,1.5,0.212,1,0.212,"pad, bed 4x",1.5,0.301,0.239,1.5,1.5,45093.0,0.5,0.299,0.12,True
 X2,loose plate on a wrench nut,4x beam,2.75,3040.0,2705.0,,1.5,,1.5,,0,,held,1.5,,,,,13741.0,0.2,,0.15,True
 X2,loose plate on a wrench nut,4x beam,2.75,6080.0,5409.0,,1.5,,1.5,,1,,held,1.5,,,,,27233.0,0.4,0.684,0.15,True
 J1,"channel, welded",one 2x8 on edge,3.625,1300.0,4229.0,0.327,1.5,,,0.275,2,0.275,"held, bed 4x",1.5,0.519,0.241,1.5,1.5,89684.0,1.5,,0.2,True
 J1,"channel, welded",one 2x8 on edge,3.625,5080.0,16493.0,0.185,1.5,,,0.155,2,0.155,"held, bed 4x",1.5,,,,,167482.0,1.5,0.0,0.12,True
 J1-C,"channel, welded",one 2x8 on edge,3.625,1300.0,2324.0,0.577,1.5,,,0.461,2,0.461,"held, bed 4x",1.5,,,,,52256.0,1.5,0.545,0.2,True
-J1-C,"channel, welded",one 2x8 on edge,3.625,5080.0,9072.0,0.295,1.5,,,0.203,2,0.203,"held, bed 4x",1.5,,,,,83614.0,1.5,0.125,0.15,True
+J1-C,"channel, welded",one 2x8 on edge,3.625,5080.0,9072.0,0.295,1.5,,,0.204,2,0.204,"held, bed 4x",1.5,,,,,83645.0,1.5,0.122,0.12,True

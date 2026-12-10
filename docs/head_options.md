@@ -29,8 +29,8 @@ Measure the slope of the beam's underside along its length over 2 ft (610 mm) wi
 
 | jack | load | **rated: slope at first yield of the screw** | wood bed as modeled | bed 2 times stiffer | bed 4 times stiffer | body on its pad (bed as modeled) | bracket: underside / top | beam edge crushes at | mesh |
 |---|---|---|---|---|---|---|---|---|---|
-| C1 | 3,040 lb (13.5 kN) | **0.27 deg (0.056 in per ft, 4.6 mm per m)** | 0.30 deg | 0.28 deg | 0.27 deg | not run | 0.42 deg / 0.24 deg | 0.95 deg | 0.20 in (5.1 mm) |
-| C1 | 6,080 lb (27.0 kN) | **0.20 deg (0.041 in per ft, 3.5 mm per m)** | 0.23 deg | 0.21 deg | 0.20 deg | 0.38 deg | 0.34 deg / 0.17 deg | 0.50 deg | 0.20 in (5.1 mm) |
+| C1 | 3,040 lb (13.5 kN) | **0.27 deg (0.056 in per ft, 4.7 mm per m)** | 0.30 deg | 0.28 deg | 0.27 deg | not run | 0.42 deg / 0.24 deg | 0.95 deg | 0.20 in (5.1 mm) |
+| C1 | 6,080 lb (27.0 kN) | **0.20 deg (0.042 in per ft, 3.5 mm per m)** | 0.23 deg | 0.21 deg | 0.20 deg | 0.38 deg | 0.34 deg / 0.17 deg | 0.50 deg | 0.20 in (5.1 mm) |
 | C1A | 3,040 lb (13.5 kN) | **0.39 deg (0.082 in per ft, 6.8 mm per m)** | 0.43 deg | 0.40 deg | 0.39 deg | 0.51 deg | 0.53 deg / 0.42 deg | 0.50 deg | 0.20 in (5.1 mm) |
 | C1A | 6,080 lb (27.0 kN) | **0.24 deg (0.051 in per ft, 4.2 mm per m)** | 0.30 deg | 0.26 deg | 0.24 deg | 0.42 deg | 0.42 deg / 0.24 deg | 0.30 deg | 0.20 in (5.1 mm) |
 | S1 | 3,040 lb (13.5 kN) | **0.37 deg (0.078 in per ft, 6.5 mm per m)** | 0.41 deg | 0.38 deg | 0.37 deg | 0.42 deg | 0.43 deg / 0.41 deg | 0.63 deg | 0.20 in (5.1 mm) |
@@ -45,13 +45,13 @@ The same model with their own parts. X1 and X2: the nut through the base plate, 
 | jack | head | under | load | screw when level | first yield: base held | first yield: base on its pad | lowest with the bed 2 or 4 times stiffer | rated at | bracket for the rated case: underside / top | largest screw stress, rated case | wood edge crushes at | mesh |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | X1 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 1.44 deg | no yield up to 1.5 deg | not run | **1.44 deg** (held) | no yield up to 1.5 deg / 1.35 deg | 36.9 ksi (254 MPa) at 1.5 deg | not reached | 0.15 in (3.8 mm) |
-| X1 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 10.8 ksi (74 MPa) | 1.15 deg | 0.24 deg | 0.21 deg | **0.21 deg** (pad, bed 4x) | 0.30 deg / 0.24 deg | 44.9 ksi (310 MPa) at 0.5 deg | 0.30 deg | 0.15 in (3.8 mm) |
+| X1 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 10.8 ksi (74 MPa) | 1.15 deg | 0.24 deg | 0.21 deg | **0.21 deg** (pad, bed 4x) | 0.30 deg / 0.24 deg | 45.1 ksi (311 MPa) at 0.5 deg | 0.30 deg | 0.12 in (3.0 mm) |
 | X2 | loose plate on a wrench nut | 4x beam | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg | not run | **no yield up to 1.5 deg** (held) | - / - | 13.7 ksi (95 MPa) at 0.2 deg | not reached | 0.15 in (3.8 mm) |
 | X2 | loose plate on a wrench nut | 4x beam | 6,080 lb (27.0 kN) | 5.4 ksi (37 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg | no yield | **no yield up to 1.5 deg** (held) | - / - | 27.2 ksi (188 MPa) at 0.4 deg | 0.68 deg | 0.15 in (3.8 mm) |
 | J1 | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 4.2 ksi (29 MPa) | 0.33 deg | n/a | 0.28 deg | **0.28 deg** (held, bed 4x) | 0.52 deg / 0.24 deg | 89.7 ksi (618 MPa) at 1.5 deg | not reached | 0.20 in (5.1 mm) |
 | J1 | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 16.5 ksi (114 MPa) | 0.18 deg | n/a | 0.15 deg | **0.15 deg** (held, bed 4x) | - / - | 167.5 ksi (1155 MPa) at 1.5 deg | 0.00 deg | 0.12 in (3.0 mm) |
 | J1-C | channel, welded | one 2x8 on edge | 1,300 lb (5.8 kN) | 2.3 ksi (16 MPa) | 0.58 deg | n/a | 0.46 deg | **0.46 deg** (held, bed 4x) | - / - | 52.3 ksi (360 MPa) at 1.5 deg | 0.55 deg | 0.20 in (5.1 mm) |
-| J1-C | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 9.1 ksi (63 MPa) | 0.29 deg | n/a | 0.20 deg | **0.20 deg** (held, bed 4x) | - / - | 83.6 ksi (576 MPa) at 1.5 deg | 0.12 deg | 0.15 in (3.8 mm) |
+| J1-C | channel, welded | one 2x8 on edge | 5,080 lb (22.6 kN) | 9.1 ksi (63 MPa) | 0.29 deg | n/a | 0.20 deg | **0.20 deg** (held, bed 4x) | - / - | 83.6 ksi (577 MPa) at 1.5 deg | 0.12 deg | 0.12 in (3.0 mm) |
 
 First yield is at 36 ksi (248 MPa) in the screw by beam theory, as above. The rated slope is the lowest of every run of the build at that load: both bases, and the wood bed 2 and 4 times stiffer where that was run (the reason is under the welded-head table above). Reading the table:
 
@@ -90,21 +90,21 @@ Solid model of the jack with the rocker head (case f11 with a slope), the bar in
 | jack | bar | friction* | load | screw stress, beam level | at 1 deg | largest to the end of the run | largest with the bed 2x / 4x stiffer | largest on the pad | slope at first yield, lowest run | bracket: underside / top | mesh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | C1R | greased | 0.16 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 21.3 ksi (147 MPa) | 22.0 ksi (151 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
-| C1R | dry | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 17.2 ksi (118 MPa) | 17.8 ksi (123 MPa) | 17.9 ksi (123 MPa) / 17.9 ksi (123 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
+| C1R | dry | 0.74 | 3,040 lb (13.5 kN) | 5.4 ksi (37 MPa) | 17.2 ksi (118 MPa) | 17.8 ksi (123 MPa) | 17.9 ksi (123 MPa) / 18.2 ksi (125 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | C1R | greased | 0.16 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 37.9 ksi (261 MPa) | 41.3 ksi (285 MPa) | not run / not run | not run | 0.85 deg (0.177 in per ft, 14.8 mm per m) | no yield up to 1.5 deg / 0.49 deg | 0.20 in (5.1 mm) |
 | C1R | dry | 0.74 | 6,080 lb (27.0 kN) | 10.9 ksi (75 MPa) | 31.8 ksi (220 MPa) | 31.9 ksi (220 MPa) | 32.0 ksi (220 MPa) / 32.0 ksi (221 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | C1AR | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 20.1 ksi (139 MPa) | 20.5 ksi (141 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | C1AR | dry | 0.74 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 18.4 ksi (127 MPa) | 18.4 ksi (127 MPa) | 18.4 ksi (127 MPa) / 18.4 ksi (127 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | C1AR | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 38.0 ksi (262 MPa) | 39.5 ksi (273 MPa) | not run / not run | not run | 0.73 deg (0.153 in per ft, 12.7 mm per m) | no yield up to 1.5 deg / 0.42 deg | 0.20 in (5.1 mm) |
-| C1AR | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 35.3 ksi (243 MPa) | 35.6 ksi (246 MPa) | 35.7 ksi (246 MPa) / 35.7 ksi (246 MPa) | 15.6 ksi (108 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / 0.61 deg | 0.20 in (5.1 mm) |
+| C1AR | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 35.3 ksi (243 MPa) | 35.6 ksi (246 MPa) | 35.7 ksi (246 MPa) / 35.6 ksi (245 MPa) | 15.6 ksi (108 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / 0.61 deg | 0.20 in (5.1 mm) |
 | S1R | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.8 ksi (95 MPa) | 14.0 ksi (97 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | S1R | dry | 0.74 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 12.7 ksi (88 MPa) | 12.8 ksi (88 MPa) | 12.8 ksi (88 MPa) / 12.8 ksi (88 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | S1R | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 26.4 ksi (182 MPa) | 27.2 ksi (188 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | S1R | dry | 0.74 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.6 ksi (170 MPa) | 24.8 ksi (171 MPa) | 24.8 ksi (171 MPa) / 24.8 ksi (171 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 
-A stiffer bed under the beam, which took 9 to 20 % off the welded heads' limits at 4x, moves the rocker's largest screw stress by +0.0 to +0.3 % over 12 runs: the rocker's reading does not rest on the bed's stiffness. Model level: solid FE with contact, 0.2 in mesh, one mesh.
+A stiffer bed under the beam, which took 9 to 20 % off the welded heads' limits at 4x, moves the rocker's largest screw stress by -0.2 to +1.9 % over 12 runs: the rocker's reading does not rest on the bed's stiffness. Model level: solid FE with contact, 0.2 in mesh, one mesh.
 
-The welded head on the same jack first yields at C1 0.20 deg (0.041 in per ft, 3.5 mm per m), C1A 0.24 deg (0.051 in per ft, 4.2 mm per m), S1 0.21 deg (0.044 in per ft, 3.6 mm per m). With the rocker and the bar dry, no run reaches first yield.
+The welded head on the same jack first yields at C1 0.20 deg (0.042 in per ft, 3.5 mm per m), C1A 0.24 deg (0.051 in per ft, 4.2 mm per m), S1 0.21 deg (0.044 in per ft, 3.6 mm per m). With the rocker and the bar dry, no run reaches first yield.
 Under the rocker the beam's edge never reaches the wood's crushing pressure; the highest reading at 1 deg is 824 psi (5.68 MPa).
 
 **The bar is left dry.** Dry, the screw stress is the same as greased where the beam turns about its underside and lower where it turns higher up: the dry bar holds, then slips, and the stress falls back (checked at half the step size). Grease would only gather grit.
