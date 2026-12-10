@@ -176,10 +176,13 @@ TJ4 sleeve contact,carriage,toe,0.2,169057,1777.0,2222.0,20260.0
 TJ4 sleeve contact,carriage,toe,0.3,69715,1743.0,2222.0,20660.0
 TJ4 toe edge,carriage,apron,0.15,277156,4152.0,3111.0,8670.0
 TJ4 toe edge,carriage,apron,0.2,134548,4135.0,3111.0,8710.0
+TJ4 toe edge,carriage,apron,0.3,53539,4127.0,3111.0,8720.0
 TJ4 toe edge,carriage,arms,0.15,277156,4680.0,2031.0,7690.0
 TJ4 toe edge,carriage,arms,0.2,134548,4618.0,2031.0,7800.0
+TJ4 toe edge,carriage,arms,0.3,53539,5981.0,2031.0,6020.0
 TJ4 toe edge,carriage,toe,0.15,277156,2720.0,2222.0,13240.0
 TJ4 toe edge,carriage,toe,0.2,134548,2627.0,2222.0,13700.0
+TJ4 toe edge,carriage,toe,0.3,53539,2598.0,2222.0,13850.0
 TJ4 toe tip,carriage,apron,0.15,277693,4725.0,3111.0,7620.0
 TJ4 toe tip,carriage,apron,0.2,134758,4733.0,3111.0,7610.0
 TJ4 toe tip,carriage,apron,0.3,53633,4719.0,3111.0,7630.0
