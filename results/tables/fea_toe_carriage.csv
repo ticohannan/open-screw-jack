@@ -39,6 +39,7 @@ TJ12 base 1x8+2,mast and base,mast,0.3,71896,3060.0,3078,11440.0
 TJ12 base 1x8+2,mast and base,pad under the plate,0.15,373061,60.0,30,6320.0
 TJ12 base 1x8+2,mast and base,pad under the plate,0.2,179299,49.0,30,7700.0
 TJ12 base 1x8+2,mast and base,pad under the plate,0.3,71896,44.0,30,8620.0
+TJ12 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.2,179299,32.6,30,11610.0
 TJ12 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.3,71896,32.8,30,11560.0
 TJ4,carriage,apron,0.15,281846,3235.0,3111,11130.0
 TJ4,carriage,apron,0.2,137068,3237.0,3111,11120.0
