@@ -211,7 +211,21 @@ if len(fe):
     if len(nm):
         L += ["**" + ", ".join(nm.build) + (" does" if len(nm) == 1 else " do") + " not meet the load sized for** once the solid model's reading is counted. "
               + ("They stay" if len(nm) > 1 else "It stays") + " on the page as the starting point; the trial base plates below are the way forward.", ""]
-    tr = sorted(k for k in fe.build.unique() if k not in toe.BUILDS)
+    tr = sorted(k for k in fe.build.unique() if " base " in k)
+    ot = sorted(k for k in fe.build.unique() if k not in toe.BUILDS and " base " not in k)
+    if ot:
+        names = {"toe tip": "the beam on the outer third of the lip", "toe edge": "the beam on one side third of the lip's width", "pad contact": "the pad free to part from the base plate (pushes only, friction " + f"{toe.PAD_MU:g}*)"}
+        L += ["### Harder cases", "",
+              "The same models with the load or the support made less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. "
+              "These are shown and not yet rated on: " + "; ".join(f"*{k}*: {v}" for k, v in names.items() if any(o.endswith(k) for o in ot)) + ".", "",
+              "| build | case | reading | mesh | psi per 1,000 lb on the toe | as built | ratio | first yield at |", "|---|---|---|---|---|---|---|---|"]
+        for k in ot:
+            b0 = k.split(" ")[0]; g = rated_rows(fe[fe.build == k]); a0 = fe[fe.build == b0]
+            for r in g.itertuples():
+                m0 = a0[(a0["where"] == r.where) & (a0.mesh_h_in == r.mesh_h_in)]
+                base = f"{m0.fe_psi_per_kip.iloc[0]:,.0f} | {r.fe_psi_per_kip / m0.fe_psi_per_kip.iloc[0]:.2f}" if len(m0) else "not run | -"
+                L.append(f"| {b0} | {k[len(b0) + 1:]} | {r.where} | {r.mesh_h_in:g} in | {r.fe_psi_per_kip:,.0f} | {base} | {lbf(round(r.first_yield_lb, -1))} |")
+        L += [""]
     if tr:
         fcw = None
         L += ["### Trial base plates", "",

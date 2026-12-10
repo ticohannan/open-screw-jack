@@ -1790,6 +1790,13 @@ if want("f20"):
             import dataclasses
             _t, _w, _f = (float(v) for v in os.environ["OSJ_F20_BASE"].split(","))
             c = dataclasses.replace(c, base=(_t, _w), base_fwd=_f); key = f"{key} base {_t:g}x{_w:g}+{_f:g}"
+        F20_ONLY = os.environ.get("OSJ_F20_ONLY", "")             # "mast" or "carriage": one of the two models
+        F20_TOE = os.environ.get("OSJ_F20_TOE", "")               # where the beam sits on the lip: "" all of it, "tip" the outer third, "edge" one side third of the width
+        F20_PAD = os.environ.get("OSJ_F20_PAD", "")               # "contact": the pad is not bonded to the base plate, it pushes only (friction toe.PAD_MU)
+        if F20_TOE:
+            key = f"{key} toe {F20_TOE}"
+        if F20_PAD:
+            key = f"{key} pad {F20_PAD}"
         J = c.J; ta, ha = c.arm; tf, wf = c.front; tb, wb = c.base; m, sl = c.mast_pipe, c.sleeve_pipe
         zs = c.z_seat + toe.SEAT_T + ha - c.sleeve_len; zt = c.toe_low - tb; za = c.z_seat + toe.SEAT_T
         chk = {q["mode"]: q["allowable"] for q in c.checks()}
@@ -1797,7 +1804,7 @@ if want("f20"):
         for h in [float(x) for x in os.environ.get("OSJ_F20_H", "0.3").split(",")]:
             rows = []
             ktag = key.replace(" ", "_").replace("+", "f").replace(".", "p")
-            if os.environ.get("OSJ_F20_ONLY", "") != "mast":
+            if F20_ONLY != "mast":
                 # ---- the carriage ----
                 tag = f"f20_{ktag}_carriage_{int(round(h * 1000))}"; s = fea.Solid(tag, FEA / tag)
                 s.cyl(zs, c.sleeve_len, sl.OD / 2, "STEEL", h, x=c.x_mast, r_in=sl.ID / 2)
@@ -1807,7 +1814,12 @@ if want("f20"):
                 s.box(-1.6, -(sl.OD / 2 - 0.08 + ta), c.z_seat, 3.2, 2 * (sl.OD / 2 - 0.08 + ta), toe.SEAT_T, "STEEL", h)
                 s.box(c.x_apron, -wf / 2, zt + tf, tf, wf, c.apron_len, "STEEL", h)
                 s.box(c.x_apron, -wf / 2, zt, c.toe_len, wf, tf, "STEEL", h)
-                s.box(c.x_apron + tf + 0.05, -wf / 2 + 0.05, zt + tf, c.lip - 0.1, wf - 0.1, 0.03, "STEEL", h)  # the beam's footprint on the lip
+                if F20_TOE == "tip":
+                    s.box(c.x_apron + tf + 0.05 + 2 * (c.lip - 0.1) / 3, -wf / 2 + 0.05, zt + tf, (c.lip - 0.1) / 3, wf - 0.1, 0.03, "STEEL", h)
+                elif F20_TOE == "edge":
+                    s.box(c.x_apron + tf + 0.05, wf / 2 - 0.05 - (wf - 0.1) / 3, zt + tf, c.lip - 0.1, (wf - 0.1) / 3, 0.03, "STEEL", h)
+                else:
+                    s.box(c.x_apron + tf + 0.05, -wf / 2 + 0.05, zt + tf, c.lip - 0.1, wf - 0.1, 0.03, "STEEL", h)  # the beam's footprint on the lip
                 nn, ne = s.mesh(hmax=2 * h)
                 x, y, z = s.xyz.T; rr = np.hypot(x - c.x_mast, y)
                 bore = (np.abs(rr - sl.ID / 2) < 2e-3) & ((z < zs + toe.SLEEVE_END) | (z > zs + c.sleeve_len - toe.SLEEVE_END))
@@ -1827,6 +1839,11 @@ if want("f20"):
                         continue
                     fv = float(np.nanmax(vm[mask]))
                     rows.append(dict(build=key, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
+            if F20_ONLY == "carriage":
+                for r_ in rows:
+                    print(r_, flush=True)
+                merge_rows("fea_toe_carriage.csv", pd.DataFrame(rows), ["build", "model", "where", "mesh_h_in"])
+                continue
             # ---- the mast on its base plate on the pad ----
             tag = f"f20_{ktag}_mast_{int(round(h * 1000))}"; s = fea.Solid(tag, FEA / tag)
             s.box(c.x_base0, -wb / 2, -tb, c.base_len, wb, tb, "STEEL", h)
@@ -1842,7 +1859,15 @@ if want("f20"):
                 band = np.where((np.abs(rr - m.OD / 2) < 2e-3) & (np.abs(z - zc) < toe.SLEEVE_END / 2 + h / 2))[0]
                 for i in band:
                     t = int(s.nid[i]); loads[t] = loads.get(t, np.zeros(3)) + np.array([sg * H / len(band), 0.0, 0.0])
-            job = s.write([fea.STEEL_EL, PADM], lambda X, Y, Z: abs(Z + tb + 3.0) < 1e-6, [dict(kind="static", loads=loads, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))])
+            if F20_PAD == "contact":
+                i5 = s.surfaces(lambda X, Y, Z: abs(Z + tb) < 1e-6 and c.x_base0 - 1e-6 < X < c.x_base0 + c.base_len + 1e-6 and abs(Y) < wb / 2 + 1e-6)
+                assert i5, "no face between the base plate and the pad"
+                m5, s5 = s.split(i5, {"PAD"})                                 # m5: base plate underside; s5: pad top
+                cards = fea.Solid.contact_cards(m5, s5, k=1.0e6, mu=toe.PAD_MU, name="P")
+                job = s.write([fea.STEEL_EL, PADM], lambda X, Y, Z: abs(Z + tb + 3.0) < 1e-6,
+                              [dict(kind="nl", loads=loads, head="*STEP, INC=100\n*STATIC\n0.25, 1.0, 1e-5, 0.5")], extra=cards)
+            else:
+                job = s.write([fea.STEEL_EL, PADM], lambda X, Y, Z: abs(Z + tb + 3.0) < 1e-6, [dict(kind="static", loads=loads, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))])
             assert s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000"))) == 0
             blk = [b for b in s.read_frd(job) if b["name"] == "STRESS"][-1]; S6 = s.field(blk, 6); vm = s.mises(S6); n_ = len(vm); x, y, z = s.xyz[:n_].T; rr = np.hypot(x - c.x_mast, y)
             mast = (rr > m.ID / 2 - 1e-3) & (rr < m.OD / 2 + 1e-3) & (z > 0.5) & (z < 1.5)
