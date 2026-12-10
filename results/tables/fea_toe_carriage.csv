@@ -173,14 +173,19 @@ TJ4 pad contact,mast and base,pad under the plate,0.3,48679,105.0,43.0,3610.0
 TJ4 pad contact,mast and base,"pad under the plate, mean over 1 in square",0.15,247441,48.0,43.0,7890.0
 TJ4 pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,122374,49.2,43.0,7690.0
 TJ4 pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,48679,45.7,43.0,8280.0
+TJ4 sleeve contact,carriage,apron,0.15,339190,3236.0,3111.0,11120.0
 TJ4 sleeve contact,carriage,apron,0.2,169057,3244.0,3111.0,11100.0
 TJ4 sleeve contact,carriage,apron,0.3,69715,3228.0,3111.0,11150.0
+TJ4 sleeve contact,carriage,arms,0.15,339190,1902.0,2031.0,18930.0
 TJ4 sleeve contact,carriage,arms,0.2,169057,1566.0,2031.0,22980.0
 TJ4 sleeve contact,carriage,arms,0.3,69715,2752.0,2031.0,13080.0
+TJ4 sleeve contact,carriage,"mast wall, inside",0.15,339190,2078.0,,16840.0
 TJ4 sleeve contact,carriage,"mast wall, inside",0.2,169057,1968.0,,17780.0
 TJ4 sleeve contact,carriage,"mast wall, inside",0.3,69715,1841.0,,19010.0
+TJ4 sleeve contact,carriage,"sleeve wall, outside",0.15,339190,6113.0,,5730.0
 TJ4 sleeve contact,carriage,"sleeve wall, outside",0.2,169057,5965.0,,5870.0
 TJ4 sleeve contact,carriage,"sleeve wall, outside",0.3,69715,5991.0,,5840.0
+TJ4 sleeve contact,carriage,toe,0.15,339190,1813.0,2222.0,19850.0
 TJ4 sleeve contact,carriage,toe,0.2,169057,1777.0,2222.0,20260.0
 TJ4 sleeve contact,carriage,toe,0.3,69715,1743.0,2222.0,20660.0
 TJ4 toe edge,carriage,apron,0.15,277156,4152.0,3111.0,8670.0
