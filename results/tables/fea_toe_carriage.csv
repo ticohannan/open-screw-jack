@@ -122,13 +122,18 @@ TJ4 toe tip,carriage,arms,0.15,277693,4062.0,2031,8860.0
 TJ4 toe tip,carriage,arms,0.2,134758,4159.0,2031,8660.0
 TJ4 toe tip,carriage,toe,0.15,277693,3241.0,2222,11110.0
 TJ4 toe tip,carriage,toe,0.2,134758,3188.0,2222,11290.0
+TJ4 weld fillet,mast and base,base plate,0.15,264676,407.0,4479,88370.0
 TJ4 weld fillet,mast and base,base plate,0.2,148003,379.0,4479,95070.0
 TJ4 weld fillet,mast and base,base plate,0.3,75565,398.0,4479,90350.0
+TJ4 weld fillet,mast and base,mast,0.15,264676,5753.0,4044,6080.0
 TJ4 weld fillet,mast and base,mast,0.2,148003,5931.0,4044,5900.0
 TJ4 weld fillet,mast and base,mast,0.3,75565,5989.0,4044,5840.0
+TJ4 weld fillet,mast and base,"mast weld, on the throat",0.15,264676,3365.0,3541,6240.0
 TJ4 weld fillet,mast and base,"mast weld, on the throat",0.2,148003,3329.0,3541,6310.0
 TJ4 weld fillet,mast and base,"mast weld, on the throat",0.3,75565,3265.0,3541,6430.0
+TJ4 weld fillet,mast and base,pad under the plate,0.15,264676,96.0,43,3930.0
 TJ4 weld fillet,mast and base,pad under the plate,0.2,148003,89.0,43,4250.0
 TJ4 weld fillet,mast and base,pad under the plate,0.3,75565,65.0,43,5780.0
+TJ4 weld fillet,mast and base,"pad under the plate, mean over 1 in square",0.15,264676,51.5,43,7350.0
 TJ4 weld fillet,mast and base,"pad under the plate, mean over 1 in square",0.2,148003,50.6,43,7480.0
 TJ4 weld fillet,mast and base,"pad under the plate, mean over 1 in square",0.3,75565,51.8,43,7310.0
