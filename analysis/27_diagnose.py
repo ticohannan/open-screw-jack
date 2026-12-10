@@ -60,7 +60,9 @@ def keep(folders):
     runs, bods = [], []
     for f in folders:
         f = pathlib.Path(f); r = dg.diagnose(f); c = r["convergence"]; s = r["springs"]
-        runs.append(dict(job=r["job"], bodies=len(r["census"]), increments=c["increments"], last_step=c["last_step"], step_time=c["step_time"], cutbacks=c["cutbacks"],
+        fd = s["force_by_dof"]
+        runs.append(dict(finished=c["finished"], steps=c["steps"], spring_fx=fd.get(1, 0.0), spring_fy=fd.get(2, 0.0), spring_fz=fd.get(3, 0.0), riding=sum(1 for m in r["motion"] if m.get("rides")),
+                         job=r["job"], bodies=len(r["census"]), increments=c["increments"], last_step=c["last_step"], step_time=c["step_time"], cutbacks=c["cutbacks"],
                          first_inc=c["first_inc"], last_inc=c["last_inc"], unfinished_iterations=c["unfinished_iterations"], contact_swing=c["contact_swing"],
                          residual_last_max=c["residual_last_max"], spring_force=s["total"], applied=s["applied"], spring_share=s["share"], verdict=" | ".join(r["verdict"])))
         mot = {m["body"]: m for m in r["motion"]}
@@ -69,7 +71,7 @@ def keep(folders):
             bods.append(dict(job=r["job"], body=b["body"], elset=b["elset"], nodes=b["nodes"], center=" ".join(f"{v:g}" for v in b["center"]), fixed_dofs=b["fixed_dofs"], contact_with=b["contact_with"],
                              springs=b["springs"], spring_k=b["spring_k"], held=b["held"], shift=m.get("shift"), turn_deg=m.get("turn_deg"), deformation=m.get("deformation"),
                              block_ratio=m.get("block_ratio"), share_of_largest=m.get("share_of_largest"),
-                             rides=bool(m) and m["block_ratio"] >= dg.BLOCK_SHIFT and m["share_of_largest"] >= dg.BLOCK_SHARE and m["shift"] + m["turn_travel"] >= dg.BLOCK_SIZE * m["size"]))
+                             least_travel=m.get("least_travel"), most_travel=m.get("most_travel"), rides=bool(m.get("rides", False))))
         print("==", r["job"]); [print("  >", v) for v in r["verdict"]]
     for nm, rows, key in (("diagnose_runs.csv", runs, ["job"]), ("diagnose_bodies.csv", bods, ["job", "body"])):
         new = pd.DataFrame(rows); old = pd.read_csv(TAB / nm) if (TAB / nm).exists() else new.iloc[:0]
@@ -93,9 +95,10 @@ L = ["# Finding the body that is not held", "",
      "| census | `.inp` | the bodies (connected pieces of mesh) and what holds each: fixed nodes, ties, contact pairs, springs | a body held by nothing; a body held by springs alone; a body that only friction stops from sliding |",
      "| convergence | `.sta`, `.cvg` | increments, cutbacks, first and last increment size, the contact count and residual over the last iterations | no increment at all (a failure at the start); "
      f"a contact count swinging by more than {100 * dg.SWING:.0f} % as it dies; residuals above 1,000 % |",
-     "| motion | `.frd` | for each body, the rigid shift and turn fitted to its displacements by least squares, and the deformation left over | a body whose rigid motion is at least "
-     f"{dg.BLOCK_SHIFT:g} times its own deformation, at least {100 * dg.BLOCK_SHARE:.0f} % of the largest displacement in the model and at least {dg.BLOCK_SIZE:g} of its own size: it is riding, not straining. "
-     f"Displacements beyond {dg.WILD:g} times the model's size are called what they are: not an answer |",
+     "| motion | `.frd`, `.sta` | at the last converged state: for each body, the rigid shift and turn fitted to its displacements by least squares and the deformation left over; "
+     "for every two bodies that touch, how far one has traveled against the other | a body that has traveled against everything it touches by at least "
+     f"{dg.BLOCK_SHIFT:g} times its own deformation and at least {dg.BLOCK_SIZE:g} of its own size: it is riding, not straining. "
+     "What the solver wrote after its last converged increment is left out: it is an iteration that failed, not a state |",
      f"| springs | `.inp`, `.frd` | the force in the holding springs against the applied load | springs carrying more than {100 * dg.SPRING_SHARE:g} % of the load: the helper is doing structural work |", "",
      "The census can be run before solving: it needs only the input file. The other three need a run, and work on one that stopped, read at its last saved state.", "",
      "## Three small models with a known answer", "",
@@ -104,27 +107,27 @@ L = ["# Finding the body that is not held", "",
      "| run | increments | ended at step, step time | cutbacks | springs' share of the load | what the tool says |", "|---|---|---|---|---|---|"]
 for r in runs[runs.job.str.startswith("diag_")].itertuples():
     L.append(f"| `{r.job}` | {r.increments} | {r.last_step}, {r.step_time:.3g} | {r.cutbacks} | {'none' if pd.isna(r.spring_share) else format(100 * r.spring_share, '.1f') + ' %'} | {r.verdict.replace(' | ', ' ')} |")
-L += ["", "| run | body | held by | shift | turn | deformation | rigid motion / deformation |", "|---|---|---|---|---|---|---|"]
+L += ["", "| run | body | held by | shift | turn | deformation | travel against what it touches | riding |", "|---|---|---|---|---|---|---|---|"]
 for r in bods[bods.job.str.startswith("diag_")].itertuples():
-    L.append(f"| `{r.job}` | {r.body} ({r.elset}) | {r.held} | {g3(r.shift)} | {g3(r.turn_deg)} deg | {g3(r.deformation)} | {g3(r.block_ratio)} |")
+    L.append(f"| `{r.job}` | {r.body} ({r.elset}) | {r.held} | {g3(r.shift)} | {g3(r.turn_deg)} deg | {g3(r.deformation)} | {g3(r.least_travel)} | {'yes' if r.rides else 'no'} |")
 L += ["", "Read together: the held block strains and does not ride. The sprung block rides on its springs, which carry a large share of the side load: the run finishes, and a reading taken from it would be a reading of the springs. "
-      "The loose block has no answer and the solve dies; the census had already said that only friction holds it.", ""]
+      "The loose block has no answer: the solve cuts its increment back until it stops, the residuals run to thousands of per cent, and the census had already said that only friction holds it.", ""]
 oth = runs[~runs.job.str.startswith("diag_")]
 if len(oth):
     L += ["## Runs of this project read with it", "",
           "| run | bodies | increments | ended at step, step time | cutbacks | springs' share of the load | what the tool says |", "|---|---|---|---|---|---|---|"]
     for r in oth.itertuples():
         L.append(f"| `{r.job}` | {r.bodies} | {r.increments} | {r.last_step}, {r.step_time:.3g} | {r.cutbacks} | {'none' if pd.isna(r.spring_share) else format(100 * r.spring_share, '.1f') + ' %'} | {r.verdict.replace(' | ', ' ')} |")
-    fl = bods[~bods.job.str.startswith("diag_") & (bods.block_ratio >= dg.BLOCK_SHIFT) & (bods.share_of_largest >= dg.BLOCK_SHARE) & (bods.rides == True)]
+    fl = bods[~bods.job.str.startswith("diag_") & (bods.rides == True)]
     if len(fl):
-        L += ["", "Bodies moving as a block in those runs:", "", "| run | body | center | held by | shift | turn | deformation | rigid motion / deformation |", "|---|---|---|---|---|---|---|---|"]
-        for r in fl.sort_values(["job", "block_ratio"], ascending=[True, False]).itertuples():
-            L.append(f"| `{r.job}` | {r.body} ({r.elset}) | {r.center} | {r.held} | {g3(r.shift)} | {g3(r.turn_deg)} deg | {g3(r.deformation)} | {g3(r.block_ratio)} |")
+        L += ["", "Bodies riding in those runs:", "", "| run | body | center | held by | shift | turn | deformation | least travel against what it touches |", "|---|---|---|---|---|---|---|---|"]
+        for r in fl.sort_values(["job", "least_travel"], ascending=[True, False]).itertuples():
+            L.append(f"| `{r.job}` | {r.body} ({r.elset}) | {r.center} | {r.held} | {g3(r.shift)} | {g3(r.turn_deg)} deg | {g3(r.deformation)} | {g3(r.least_travel)} |")
     L += [""]
 L += ["## How to use it on a model that stops", "",
       "1. Run the census on the input file. Fix anything held by nothing or by springs alone before solving.",
       "2. If the solve stops at once, the cause is in the census or the contact is open everywhere at the start. If it stops later, read where and how: a swinging contact count and a shrinking increment point at a body that is rocking or sliding.",
-      "3. Read the motion at the last saved state. The body that rides is the one to look at; its row says what holds it.",
+      "3. Read the motion at the last converged state. The body that rides, or the one that had traveled furthest against its neighbors when the solve stopped, is the one to look at; its row says what holds it.",
       "4. If holding springs were needed to get an answer, read their share. Above a few per cent, the answer belongs to the springs: rerun with them ten times softer and ten times stiffer, and rate on neither unless the two agree.",
       "5. Keep the run folder of a stopped run until it has been read; the reading costs seconds and no solve.", "",
       "What it does not do: it does not say why a held body is overloaded, and it reads only the last saved state unless the run saved more. Tables: `results/tables/diagnose_runs.csv`, `diagnose_bodies.csv`.", ""]

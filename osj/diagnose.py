@@ -11,7 +11,8 @@ Four readings:
                (fixed nodes, ties, contact pairs, springs). A body held by nothing, or only by friction and springs, is named.
   convergence  where the solve stopped and how: increments, cutbacks, the swing in the contact count, the residual.
   motion       per body, the rigid motion (shift and turn) fitted to its displacements, beside what is left over
-               (its deformation). A body whose shift dwarfs its deformation is riding on its supports, not straining.
+               (its deformation); and for every two bodies that touch, how far one has traveled against the other.
+               A body that has traveled against everything it touches by far more than it has deformed is riding.
   springs      the force in the holding springs as a share of the applied load. A helper that carries load is not a helper.
 `verdict` puts them together in words. Lengths and forces are in the model's own units."""
 import pathlib, re, math
@@ -107,6 +108,9 @@ def parse_inp(path):
                 d["cload"].append((n, int(v[1]), float(v[2])))
         elif key == "*FRICTION":
             d["mu"] = float(ln.split(",")[0])
+        elif key in ("*STATIC", "*DYNAMIC", "*VISCO") and not par.get("_seen"):
+            par["_seen"] = "1"; v = [t.strip() for t in ln.split(",")]
+            d.setdefault("step_end", []).append(float(v[1]) if len(v) > 1 and v[1] else 1.0)
     return d
 
 
@@ -230,8 +234,10 @@ def convergence(folder, job=None, tail=12):
     return r
 
 
-def read_disp(path, last_only=False):
-    """Displacement blocks of a .frd: list of (time, {node: (ux, uy, uz)}). Only the blocks named DISP."""
+def read_disp(path, last_only=False, upto=None):
+    """Displacement blocks of a .frd: list of (time, {node: (ux, uy, uz)}). Only the blocks named DISP.
+    upto: the total time of the last converged increment; blocks after it are what the solver wrote as it died
+    (an iteration that did not converge) and are left out."""
     out, cur, tm, on = [], None, None, False
     with open(path, errors="ignore") as f:
         for ln in f:
@@ -239,7 +245,7 @@ def read_disp(path, last_only=False):
                 try: tm = float(ln[12:24])
                 except ValueError: tm = None
             elif ln.startswith(" -4"):
-                on = ln.split()[1].upper().startswith("DISP")
+                on = ln.split()[1].upper().startswith("DISP") and not (upto is not None and tm is not None and tm > upto * (1 + 1e-6) + 1e-9)
                 if on:
                     cur = {}; out.append((tm, cur))
                     if last_only and len(out) > 1:
@@ -286,6 +292,41 @@ def motion(deck, disp):
     return rows
 
 
+def interfaces(deck, disp):
+    """For each two bodies that meet in a contact pair: how far one has moved against the other at their interface, from the
+    two rigid fits. Rows: a, b, travel, travel over the smaller body's deformation."""
+    body_of, info = bodies(deck); eb = deck["_el_body"]; fit = {}
+    by = {}
+    for n, b in body_of.items():
+        if n in disp:
+            by.setdefault(b, []).append(n)
+    for b, nn in by.items():
+        if len(nn) >= 4:
+            X = np.array([deck["xyz"][n] for n in nn]); t, w, res, um = rigid_fit(X, np.array([disp[n] for n in nn])); fit[b] = (X.mean(0), t, w, res)
+    el_nodes = {eid: nn for els in deck["solids"].values() for eid, nn in els}
+    rows = {}
+    for sname, mname in deck["pairs"]:
+        cen = {}
+        for nm in (sname, mname):
+            for e, f in deck["surfaces"].get(nm, []):
+                if e in eb:
+                    cen.setdefault(eb[e], []).append(np.mean([deck["xyz"][n] for n in el_nodes[e][:4]], axis=0))
+        bs = sorted(cen)
+        for i, a_ in enumerate(bs):
+            for b_ in bs[i + 1:]:
+                if a_ not in fit or b_ not in fit:
+                    continue
+                pa, pb = np.mean(cen[a_], 0), np.mean(cen[b_], 0)
+                if np.linalg.norm(pa - pb) > 0.6 * min(np.linalg.norm(np.ptp(np.array(cen[a_]), 0)) + 1e-9, np.linalg.norm(np.ptp(np.array(cen[b_]), 0)) + 1e-9) + 2.0:
+                    continue                                    # the two do not face each other in this pair
+                p = (pa + pb) / 2
+                ua = fit[a_][1] + np.cross(fit[a_][2], p - fit[a_][0]); ub = fit[b_][1] + np.cross(fit[b_][2], p - fit[b_][0])
+                tr = float(np.linalg.norm(ua - ub)); df = max(min(fit[a_][3], fit[b_][3]), 1e-12)
+                if (a_, b_) not in rows or tr > rows[(a_, b_)]["travel"]:
+                    rows[(a_, b_)] = dict(a=a_, b=b_, travel=tr, travel_over_deformation=tr / df)
+    return list(rows.values())
+
+
 def springs(deck, disp):
     """Force in the holding springs (SPRING1: stiffness x displacement in its direction) against the applied point loads.
     Returns dict(force_by_dof, total, applied, share, worst_node_force)."""
@@ -310,8 +351,14 @@ def diagnose(folder, job=None):
     folder = pathlib.Path(folder); job = job or folder.name
     deck = parse_inp(folder / f"{job}.inp")
     cen = census(deck); conv = convergence(folder, job)
-    frd = folder / f"{job}.frd"                                 # a very large result file is read for its last state only
-    blocks = read_disp(frd, last_only=frd.stat().st_size > 400e6) if frd.exists() and frd.stat().st_size > 0 else []
+    frd = folder / f"{job}.frd"                                 # a very large result file is read for its last converged state only
+    sta = read_sta(folder / f"{job}.sta") if (folder / f"{job}.sta").exists() else []
+    upto = sta[-1]["total"] if sta else None
+    blocks = read_disp(frd, last_only=frd.stat().st_size > 400e6, upto=upto) if frd.exists() and frd.stat().st_size > 0 else []
+    ends = deck.get("step_end", []); nstep = max(1, len(ends))
+    conv["steps"] = nstep
+    conv["finished"] = bool(sta) and conv["last_step"] >= nstep and conv["step_time"] >= (ends[conv["last_step"] - 1] if 0 < conv["last_step"] <= len(ends) else 1.0) * (1 - 1e-6)
+    ifc = interfaces(deck, blocks[-1][1]) if blocks else []
     mot = motion(deck, blocks[-1][1]) if blocks else []
     hist = [dict(time=t, **{k: r[k] for k in ("body", "shift", "turn_deg", "deformation", "block_ratio")}) for t, dsp in blocks for r in motion(deck, dsp)] if len(blocks) > 1 else []
     spr = springs(deck, blocks[-1][1]) if blocks else dict(force_by_dof={}, total=float("nan"), applied=float("nan"), share=float("nan"), worst_node_force=float("nan"))
@@ -323,7 +370,7 @@ def diagnose(folder, job=None):
             V.append(f"Body {r['body']} ({r['elset']}) is held by springs alone: it touches nothing.")
     if conv["increments"] == 0:
         V.append("No increment converged: the failure is at the start, which is the sign of a body that is not held (see the census) or of contact that is open everywhere.")
-    elif conv["unfinished_iterations"] > 0:
+    elif not conv["finished"]:
         V.append(f"Stopped after increment {conv['increments']} at step time {conv['step_time']:.4g} (step {conv['last_step']}), with {conv['cutbacks']} cutbacks; "
                  f"the last increment was {conv['last_inc']:.3g} against {conv['first_inc']:.3g} at the start.")
         if conv["contact_swing"] == conv["contact_swing"] and conv["contact_swing"] > SWING:
@@ -338,13 +385,34 @@ def diagnose(folder, job=None):
         V = [v for v in V if not v.startswith("Ran to the end")]
         V.append(f"Displacements reach {max(r['largest'] for r in wild):.2g}, {max(r['largest'] for r in wild) / span:.1g} times the model's size: this is not an answer. "
                  "Body " + ", ".join(f"{r['body']} ({r['elset']})" for r in wild if next(k for k in cen if k["body"] == r["body"])["held"] != "fixed") + " had nothing to stop it; the census says what holds it.")
-    blk = [r for r in mot if r["block_ratio"] >= BLOCK_SHIFT and r["share_of_largest"] >= BLOCK_SHARE and r["shift"] + r["turn_travel"] >= BLOCK_SIZE * r["size"] and r not in wild]
-    for r in sorted(blk, key=lambda r: -r["share_of_largest"])[:6]:
+    # a body rides when it has moved against every body it touches (and against the ground, if it is fixed nowhere) by much more than it has deformed
+    tr = {}
+    for r in ifc:
+        tr.setdefault(r["a"], []).append(r["travel"]); tr.setdefault(r["b"], []).append(r["travel"])
+    for r in mot:
         c = next(k for k in cen if k["body"] == r["body"])
-        V.append(f"Body {r['body']} ({r['elset']}, held by: {c['held']}) is moving as a block: shift {r['shift']:.3g} and turn {r['turn_deg']:.3g} deg against a deformation of {r['deformation']:.2g} "
-                 f"({r['block_ratio']:.0f} times).")
+        r["least_travel"] = min(tr[r["body"]]) if r["body"] in tr else (r["shift"] + r["turn_travel"] if not c["fixed_dofs"] else 0.0)
+        r["most_travel"] = max(tr[r["body"]]) if r["body"] in tr else r["least_travel"]
+        r["rides"] = bool(r["least_travel"] >= BLOCK_SHIFT * r["deformation"] and r["least_travel"] >= BLOCK_SIZE * r["size"] and c["held"] != "fixed")
+    blk = [r for r in mot if r["rides"] and r not in wild]
+    for r in sorted(blk, key=lambda r: -r["least_travel"])[:6]:
+        c = next(k for k in cen if k["body"] == r["body"])
+        V.append(f"Body {r['body']} ({r['elset']}, held by: {c['held']}) is riding: it has moved {r['least_travel']:.3g} to {r['most_travel']:.3g} against the bodies it touches, "
+                 f"with a deformation of {r['deformation']:.2g}.")
+    if len(blk) > 6:
+        V.append(f"{len(blk)} bodies are riding in all.")
+    if not conv["finished"] and conv["increments"] > 0:
+        fo = [k for k in cen if k["held"].startswith("contact only") or k["held"].startswith("contact and holding springs")]
+        if fo:
+            mv = {r["body"]: r.get("most_travel", 0.0) for r in mot}
+            fo = sorted(fo, key=lambda k: -mv.get(k["body"], 0.0))
+            V.append(f"{len(fo)} bodies are held only through contact" + (" and springs" if any("springs" in k["held"] for k in fo) else "") + "; the ones that had traveled furthest when it stopped: "
+                     + ", ".join(f"{k['body']} ({k['elset']}, {mv.get(k['body'], 0.0):.3g})" for k in fo[:4]) + ".")
+    slip = sorted(ifc, key=lambda r: -r["travel"])[:3]
+    if slip and slip[0]["travel"] > 0:
+        V.append("Largest travel between touching bodies: " + "; ".join(f"{r['a']} on {r['b']} {r['travel']:.3g}" for r in slip) + ".")
     if spr["share"] == spr["share"] and spr["share"] > SPRING_SHARE:
         V.append(f"The holding springs carry {100 * spr['share']:.1f} % of the applied load ({spr['total']:.3g} against {spr['applied']:.3g}): they are doing structural work, and a reading taken from this run includes them.")
     elif spr["total"] == spr["total"] and deck["springs"]:
         V.append(f"The holding springs carry {100 * spr['share']:.2f} % of the applied load: negligible." if spr["share"] == spr["share"] else f"The holding springs carry {spr['total']:.3g} in all.")
-    return dict(job=job, census=cen, convergence=conv, motion=mot, history=hist, springs=spr, verdict=V)
+    return dict(job=job, census=cen, convergence=conv, motion=mot, interfaces=ifc, history=hist, springs=spr, verdict=V)

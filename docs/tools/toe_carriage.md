@@ -143,6 +143,12 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 base 1x8+2 | mast and base | 0.15 in (3.8 mm) | 373,061 | pad under the plate, mean over 1 in (25.4 mm) square | 32 | 30 | 1.08 | 11,650 lb (51.8 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 179,299 | pad under the plate, mean over 1 in (25.4 mm) square | 33 | 30 | 1.09 | 11,610 lb (51.6 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 71,896 | pad under the plate, mean over 1 in (25.4 mm) square | 33 | 30 | 1.09 | 11,560 lb (51.4 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | apron | 3,760 | 3,556 | 1.06 | 9,580 lb (42.6 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | arms | 3,154 | 2,500 | 1.26 | 11,410 lb (50.8 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | mast wall, inside | 3,230 | no hand check | none | 10,830 lb (48.2 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | sleeve collars, outside | 3,661 | no hand check | none | 9,560 lb (42.5 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | sleeve wall, outside | 1,808 | no hand check | none | 19,360 lb (86.1 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | toe | 2,117 | 2,667 | 0.79 | 17,010 lb (75.7 kN) |
 | TJ12 pad contact | mast and base | 0.15 in (3.8 mm) | 299,894 | base plate | 4,516 | 4,934 | 0.92 | 7,970 lb (35.5 kN) |
 | TJ12 pad contact | mast and base | 0.2 in (5.1 mm) | 147,982 | base plate | 4,431 | 4,934 | 0.90 | 8,130 lb (36.2 kN) |
 | TJ12 pad contact | mast and base | 0.3 in (7.6 mm) | 59,966 | base plate | 4,369 | 4,934 | 0.89 | 8,240 lb (36.7 kN) |
@@ -167,16 +173,22 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 sleeve contact | carriage | 0.3 in (7.6 mm) | 79,035 | toe | 2,136 | 2,667 | 0.80 | 16,860 lb (75.0 kN) |
 | TJ12 toe edge | carriage | 0.15 in (3.8 mm) | 310,451 | apron | 4,590 | 3,556 | 1.29 | 7,840 lb (34.9 kN) |
 | TJ12 toe edge | carriage | 0.2 in (5.1 mm) | 150,705 | apron | 4,565 | 3,556 | 1.28 | 7,890 lb (35.1 kN) |
+| TJ12 toe edge | carriage | 0.3 in (7.6 mm) | 60,203 | apron | 4,574 | 3,556 | 1.29 | 7,870 lb (35.0 kN) |
 | TJ12 toe edge | carriage | 0.15 in (3.8 mm) | 310,451 | arms | 5,557 | 2,500 | 2.22 | 6,480 lb (28.8 kN) |
 | TJ12 toe edge | carriage | 0.2 in (5.1 mm) | 150,705 | arms | 5,794 | 2,500 | 2.32 | 6,210 lb (27.6 kN) |
+| TJ12 toe edge | carriage | 0.3 in (7.6 mm) | 60,203 | arms | 6,341 | 2,500 | 2.54 | 5,680 lb (25.3 kN) |
 | TJ12 toe edge | carriage | 0.15 in (3.8 mm) | 310,451 | toe | 3,245 | 2,667 | 1.22 | 11,090 lb (49.3 kN) |
 | TJ12 toe edge | carriage | 0.2 in (5.1 mm) | 150,705 | toe | 3,147 | 2,667 | 1.18 | 11,440 lb (50.9 kN) |
+| TJ12 toe edge | carriage | 0.3 in (7.6 mm) | 60,203 | toe | 3,138 | 2,667 | 1.18 | 11,470 lb (51.0 kN) |
 | TJ12 toe tip | carriage | 0.15 in (3.8 mm) | 310,094 | apron | 5,603 | 3,556 | 1.58 | 6,430 lb (28.6 kN) |
 | TJ12 toe tip | carriage | 0.2 in (5.1 mm) | 151,099 | apron | 5,595 | 3,556 | 1.57 | 6,430 lb (28.6 kN) |
+| TJ12 toe tip | carriage | 0.3 in (7.6 mm) | 60,360 | apron | 5,595 | 3,556 | 1.57 | 6,430 lb (28.6 kN) |
 | TJ12 toe tip | carriage | 0.15 in (3.8 mm) | 310,094 | arms | 5,487 | 2,500 | 2.19 | 6,560 lb (29.2 kN) |
 | TJ12 toe tip | carriage | 0.2 in (5.1 mm) | 151,099 | arms | 5,077 | 2,500 | 2.03 | 7,090 lb (31.5 kN) |
+| TJ12 toe tip | carriage | 0.3 in (7.6 mm) | 60,360 | arms | 7,048 | 2,500 | 2.82 | 5,110 lb (22.7 kN) |
 | TJ12 toe tip | carriage | 0.15 in (3.8 mm) | 310,094 | toe | 3,936 | 2,667 | 1.48 | 9,150 lb (40.7 kN) |
 | TJ12 toe tip | carriage | 0.2 in (5.1 mm) | 151,099 | toe | 3,890 | 2,667 | 1.46 | 9,260 lb (41.2 kN) |
+| TJ12 toe tip | carriage | 0.3 in (7.6 mm) | 60,360 | toe | 3,820 | 2,667 | 1.43 | 9,420 lb (41.9 kN) |
 | TJ12 weld fillet | mast and base | 0.15 in (3.8 mm) | 321,127 | base plate | 320 | 4,934 | 0.06 | 112,560 lb (500.7 kN) |
 | TJ12 weld fillet | mast and base | 0.2 in (5.1 mm) | 181,374 | base plate | 321 | 4,934 | 0.07 | 112,290 lb (499.5 kN) |
 | TJ12 weld fillet | mast and base | 0.3 in (7.6 mm) | 93,156 | base plate | 320 | 4,934 | 0.06 | 112,440 lb (500.2 kN) |
@@ -265,16 +277,22 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 sleeve contact | carriage | 0.3 in (7.6 mm) | 69,715 | toe | 1,743 | 2,222 | 0.78 | 20,660 lb (91.9 kN) |
 | TJ4 toe edge | carriage | 0.15 in (3.8 mm) | 277,156 | apron | 4,152 | 3,111 | 1.33 | 8,670 lb (38.6 kN) |
 | TJ4 toe edge | carriage | 0.2 in (5.1 mm) | 134,548 | apron | 4,135 | 3,111 | 1.33 | 8,710 lb (38.7 kN) |
+| TJ4 toe edge | carriage | 0.3 in (7.6 mm) | 53,539 | apron | 4,127 | 3,111 | 1.33 | 8,720 lb (38.8 kN) |
 | TJ4 toe edge | carriage | 0.15 in (3.8 mm) | 277,156 | arms | 4,680 | 2,031 | 2.30 | 7,690 lb (34.2 kN) |
 | TJ4 toe edge | carriage | 0.2 in (5.1 mm) | 134,548 | arms | 4,618 | 2,031 | 2.27 | 7,800 lb (34.7 kN) |
+| TJ4 toe edge | carriage | 0.3 in (7.6 mm) | 53,539 | arms | 5,981 | 2,031 | 2.94 | 6,020 lb (26.8 kN) |
 | TJ4 toe edge | carriage | 0.15 in (3.8 mm) | 277,156 | toe | 2,720 | 2,222 | 1.22 | 13,240 lb (58.9 kN) |
 | TJ4 toe edge | carriage | 0.2 in (5.1 mm) | 134,548 | toe | 2,627 | 2,222 | 1.18 | 13,700 lb (60.9 kN) |
+| TJ4 toe edge | carriage | 0.3 in (7.6 mm) | 53,539 | toe | 2,598 | 2,222 | 1.17 | 13,850 lb (61.6 kN) |
 | TJ4 toe tip | carriage | 0.15 in (3.8 mm) | 277,693 | apron | 4,725 | 3,111 | 1.52 | 7,620 lb (33.9 kN) |
 | TJ4 toe tip | carriage | 0.2 in (5.1 mm) | 134,758 | apron | 4,733 | 3,111 | 1.52 | 7,610 lb (33.9 kN) |
+| TJ4 toe tip | carriage | 0.3 in (7.6 mm) | 53,633 | apron | 4,719 | 3,111 | 1.52 | 7,630 lb (33.9 kN) |
 | TJ4 toe tip | carriage | 0.15 in (3.8 mm) | 277,693 | arms | 4,062 | 2,031 | 2.00 | 8,860 lb (39.4 kN) |
 | TJ4 toe tip | carriage | 0.2 in (5.1 mm) | 134,758 | arms | 4,159 | 2,031 | 2.05 | 8,660 lb (38.5 kN) |
+| TJ4 toe tip | carriage | 0.3 in (7.6 mm) | 53,633 | arms | 5,868 | 2,031 | 2.89 | 6,130 lb (27.3 kN) |
 | TJ4 toe tip | carriage | 0.15 in (3.8 mm) | 277,693 | toe | 3,241 | 2,222 | 1.46 | 11,110 lb (49.4 kN) |
 | TJ4 toe tip | carriage | 0.2 in (5.1 mm) | 134,758 | toe | 3,188 | 2,222 | 1.43 | 11,290 lb (50.2 kN) |
+| TJ4 toe tip | carriage | 0.3 in (7.6 mm) | 53,633 | toe | 3,166 | 2,222 | 1.42 | 11,370 lb (50.6 kN) |
 | TJ4 weld fillet | mast and base | 0.15 in (3.8 mm) | 264,676 | base plate | 407 | 4,479 | 0.09 | 88,370 lb (393.1 kN) |
 | TJ4 weld fillet | mast and base | 0.2 in (5.1 mm) | 148,003 | base plate | 379 | 4,479 | 0.08 | 95,070 lb (422.9 kN) |
 | TJ4 weld fillet | mast and base | 0.3 in (7.6 mm) | 75,565 | base plate | 398 | 4,479 | 0.09 | 90,350 lb (401.9 kN) |
@@ -301,6 +319,12 @@ The same models with the load, the supports or the joints made truer to the buil
 
 | build | case | reading | mesh | psi per 1,000 lb (4.45 kN) on the toe | as built | ratio | first yield at |
 |---|---|---|---|---|---|---|---|
+| TJ12 | collars 1.5x0.237 sleeve contact | apron | 0.3 in (7.6 mm) | 3,760 | 3,764 | 1.00 | 9,580 lb (42.6 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | arms | 0.3 in (7.6 mm) | 3,154 | 6,174 | 0.51 | 11,410 lb (50.8 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | mast wall, inside | 0.3 in (7.6 mm) | 3,230 | not run | - | 10,830 lb (48.2 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | sleeve collars, outside | 0.3 in (7.6 mm) | 3,661 | not run | - | 9,560 lb (42.5 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | sleeve wall, outside | 0.3 in (7.6 mm) | 1,808 | not run | - | 19,360 lb (86.1 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | toe | 0.3 in (7.6 mm) | 2,117 | 2,097 | 1.01 | 17,010 lb (75.7 kN) |
 | TJ12 | pad contact | base plate | 0.15 in (3.8 mm) | 4,516 | 321 | 14.07 | 7,970 lb (35.5 kN) |
 | TJ12 | pad contact | mast | 0.15 in (3.8 mm) | 5,524 | 3,215 | 1.72 | 6,340 lb (28.2 kN) |
 | TJ12 | pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 47 | 52 | 0.90 | 8,090 lb (36.0 kN) |
