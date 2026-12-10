@@ -54,10 +54,15 @@ TJ12 toe edge,carriage,toe,0.2,150705,3147.0,2667,11440.0
 TJ12 toe tip,carriage,apron,0.2,151099,5595.0,3556,6430.0
 TJ12 toe tip,carriage,arms,0.2,151099,5077.0,2500,7090.0
 TJ12 toe tip,carriage,toe,0.2,151099,3890.0,2667,9260.0
+TJ12 weld fillet,mast and base,base plate,0.2,181374,321.0,4934,112290.0
 TJ12 weld fillet,mast and base,base plate,0.3,93156,320.0,4934,112440.0
+TJ12 weld fillet,mast and base,mast,0.2,181374,5062.0,3078,6910.0
 TJ12 weld fillet,mast and base,mast,0.3,93156,5318.0,3078,6580.0
+TJ12 weld fillet,mast and base,"mast weld, on the throat",0.2,181374,2592.0,2940,8100.0
 TJ12 weld fillet,mast and base,"mast weld, on the throat",0.3,93156,2697.0,2940,7790.0
+TJ12 weld fillet,mast and base,pad under the plate,0.2,181374,80.0,40,4750.0
 TJ12 weld fillet,mast and base,pad under the plate,0.3,93156,72.0,40,5280.0
+TJ12 weld fillet,mast and base,"pad under the plate, mean over 1 in square",0.2,181374,51.9,40,7300.0
 TJ12 weld fillet,mast and base,"pad under the plate, mean over 1 in square",0.3,93156,51.4,40,7370.0
 TJ4,carriage,apron,0.15,281846,3235.0,3111,11130.0
 TJ4,carriage,apron,0.2,137068,3237.0,3111,11120.0
