@@ -73,6 +73,7 @@ TJ4 base 0.75x8+2,mast and base,"pad under the plate, mean over 1 in square",0.3
 TJ4 base 1x6+2,mast and base,base plate,0.2,127487,488.0,2519,73700.0
 TJ4 base 1x6+2,mast and base,mast,0.2,127487,4014.0,4044,8720.0
 TJ4 base 1x6+2,mast and base,pad under the plate,0.2,127487,79.0,43,4770.0
+TJ4 base 1x6+2,mast and base,"pad under the plate, mean over 1 in square",0.2,127487,40.5,43,9360.0
 TJ4 base 1x8+2,mast and base,base plate,0.15,309709,487.0,1889,73970.0
 TJ4 base 1x8+2,mast and base,base plate,0.2,149663,459.0,1889,78410.0
 TJ4 base 1x8+2,mast and base,base plate,0.3,58517,471.0,1889,76410.0
