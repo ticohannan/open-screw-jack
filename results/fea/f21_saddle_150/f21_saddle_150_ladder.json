@@ -3,7 +3,7 @@
  "attempts": [
   {
    "exit": 3221225477,
-   "minutes": 0.8,
+   "minutes": 1.9,
    "errors": [],
    "last_step": 0,
    "last_inc": 0,
