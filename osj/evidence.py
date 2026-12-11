@@ -173,7 +173,7 @@ TOOLS = [
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh). "
               "Shop-built joints that put the posts in line (a welded saddle with three or four bolts, wood scabs): bolts, seat plate and welds by hand, the column with the bolt holes' slack "
               "as a kink at the joint by a second-order frame model; cut lists, build and use steps, a drawing.",
-         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: the solid model of the saddle on its bolts (case f21 of `analysis/03_solid_fea.py`) has one coarse mesh, recorded in the history and not yet on the page; row tear-out, splitting of the scabs and creep "
+         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: the saddle's solid check (case f21) is on two meshes for the three-bolt saddle and two for the four-bolt one, one tight-hole run; the scabs have no solid model; row tear-out, splitting of the scabs and creep "
                  "of the bolted wood not checked; nut and washer prices not read; no fabrication sheet or drill template."),
     dict(id="fasteners", title="Nails and lags", page="tools/fasteners.md",
          done="Hand only: NDS lateral and withdrawal values for one nail and one lag, a cleat as a nail group, a nailed ledger lifted by posts, a lag group at a brace end.",
@@ -253,14 +253,14 @@ HISTORY = [
     dict(date="2026-12-11", item="slope limits of the welded heads", kind="result confirmed",
          was="Rated slope limits came from a bed of wood columns under the head, at one and at four times the hand bearing stiffness, rated at the lower.",
          now="With one solid orthotropic piece of the beam in place of the column bed the limits are 0.214 deg (C1, 6,080 lb, 0.2 and 0.15 in meshes agree), 0.267 deg (C1A), 0.239 deg (S1) and 0.173 deg (J1, 5,080 lb): "
-             "each lies between the two column-bed readings, 7 to 14 % above the rated one. The ratings stand; the comparison is a table on the head options page.",
+             "each 4 to 14 % above the rated one; J1, J1L, X1 and C1 at 3,040 lb the same, and the rocker C1AR reaches 1.5 deg without first yield. The ratings stand; the comparison is a table on the head options page.",
          why="The column bed was the one part of the slope model that was not a solid; the check says the stiffer bed is the safe side of it.",
          page="head_options.md"),
     dict(date="2026-12-11", item="timber shores, welded saddle", kind="result confirmed",
          was="The saddle's bolts, seat and stiffness were hand figures only.",
          now="Solid model of the saddle carried on its bolts through contact, at the joint's hand limit, 0.3 in mesh only: it slips 0.009 in; the wood's mean bearing on the worst hole is 838 psi (three bolts) and 868 psi (four) "
              "against 781 and 742 psi by hand and a dowel bearing strength of 6,160 psi; bolts 19 and 21 ksi against 45; the seat plate 9 and 8 ksi where the hand strip formula gives 32 and 23. "
-             "Stiffness is 0.75 and 0.67 of the hand slip modulus. Rows in `results/tables/fea_shore_joint.csv`, not yet on the page; finer meshes and tight holes are still running.",
+             "Stiffness is 0.75 and 0.67 of the hand slip modulus. Confirmed at 0.2 in for both saddles (readings within 6 %, wood mean 790 and 870 psi); with tight holes the wood mean rises to 934 psi. On the shores page.",
          why="First solid check of the shop-built joint; nothing in it is near first yield at the hand limit.",
          page="tools/shores.md"),
     dict(date="2026-12-11", item="toe-jack carriage (TJ4, TJ12)", kind="rating",

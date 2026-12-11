@@ -45,12 +45,12 @@ The same runs with one solid orthotropic piece of the beam (grain along the beam
 | C1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.214 deg | 0.200 deg | 1.07 |
 | C1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.213 deg | 0.200 deg | 1.06 |
 | C1A | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.267 deg | 0.243 deg | 1.10 |
-| C1AR pin 0.74 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | nan deg | in the joist table below |  |
-| J1 | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.15 in (3.8 mm) | 0.173 deg | in the joist table below |  |
-| J1 | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.2 in (5.1 mm) | 0.162 deg | in the joist table below |  |
-| J1L | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.2 in (5.1 mm) | 0.181 deg | in the joist table below |  |
+| C1AR pin 0.74 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | no first yield up to 1.5 deg | none |  |
+| J1 | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.15 in (3.8 mm) | 0.173 deg | 0.155 deg | 1.12 |
+| J1 | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.2 in (5.1 mm) | 0.162 deg | 0.155 deg | 1.05 |
+| J1L | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.2 in (5.1 mm) | 0.181 deg | 0.159 deg | 1.14 |
 | S1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.239 deg | 0.209 deg | 1.14 |
-| X1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.238 deg | in the joist table below |  |
+| X1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.238 deg | 0.212 deg | 1.12 |
 
 The solid beam gives 1.04 to 1.14 of the rated slope: the rating, taken from the stiffer column bed, is on the safe side of it in every case run.
 

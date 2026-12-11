@@ -170,6 +170,10 @@ L += ["",
       "The allowable column is the frame model above at the maker's clamp spacing. " + _solid_note() +
       "Nothing here has been load-tested; the maker's own ratings are for dry Douglas fir and are higher [ELLIS-CAT].", ""]
 # %% [markdown]
+_sj = ROOT / "results/tables/fea_shore_joint.csv"
+SJ = pd.read_csv(_sj) if _sj.exists() else pd.DataFrame()
+SJ = SJ[SJ.finished == True] if len(SJ) else SJ
+
 # ## Shop-built joints: the two posts in line
 # Hand checks of the bolts, seat and welds (`sh.joint_parts`) and the frame model of the kinked column (`sh.inline`).
 
@@ -287,9 +291,26 @@ L += [f"| {jp['name']} | 2 scabs | 2x4 x {jp['scab_len']:g} in, pressure-treated
       "4. Toe-nail or cleat head and foot as for the lapped shore. Load: no more than the allowable in the table for its height.",
       "5. To take it down: carry the load on something else first, knock the wedges out, then unbolt.", "",
       "### Check behind it, and what is not checked", "",
-      "The table is hand checks and a frame model; there is no solid model of either joint yet and nothing has been load-tested. Not checked: the bolts tearing out a row along the post's center line, "
+      ("The table is hand checks and a frame model, with the solid check of the saddle below; there is no solid model of the scabs and nothing has been load-tested. " if len(SJ) else
+       "The table is hand checks and a frame model; there is no solid model of either joint yet and nothing has been load-tested. ") + "Not checked: the bolts tearing out a row along the post's center line, "
       "the scabs splitting, creep of the bolted wood under a load left for months, the saddle on a rough or swollen post, and a shop copy of the sliding clamp (its grip cannot be rated without a test). "
       "Table: `results/tools/shore_joints.csv`.", ""]
+if len(SJ):
+    L += ["### Solid check of the welded saddle", "",
+          "The saddle bolted to the lower post with its seat clear of the post's end, so every pound passes through the bolts; straps and seat welded, bolts tight in the straps and loose in the post's holes, "
+          "bearing through contact; the upper post stands on the seat. Loaded to the joint's hand limit. Method: solid FE (case f21 of `analysis/03_solid_fea.py`), Southern Pine taken wet, grain along the post. "
+          "Readings: the wood's bearing on the lower half of the worst hole (mean, and the peak at the hole's edge), the bolts' and plates' von Mises stress, and how far the saddle slips down the post.", "",
+          "| joint | mesh | hole over bolt | load | slip | stiffness, solid / hand | wood on the worst hole, mean (hand) | peak at the hole's edge | bolts (first yield in bending 45 ksi) | straps | seat plate (hand strip) |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in SJ.sort_values(["joint", "slack_in", "mesh_h_in"], ascending=[True, False, False]).itertuples():
+        L.append(f"| {sh.JOINTS[r.joint]['name']} | {r.mesh_h_in:g} in | {r.slack_in:.3f} in | {r.load_lb:,.0f} lb | {r.slip_in:.3f} in | {r.stiffness_lb_in / r.stiffness_hand_lb_in:.2f} | "
+                 f"{r.wood_mean_psi:,.0f} psi ({r.wood_hand_psi:,.0f} psi) | {r.wood_peak_psi:,.0f} psi | {r.bolt_mises_psi / 1000:.1f} ksi | {r.strap_mises_psi / 1000:.1f} ksi | {r.seat_mises_psi / 1000:.1f} ksi ({r.seat_hand_psi / 1000:.1f} ksi) |")
+    w = SJ[SJ.slack_in == SJ.slack_in.max()]
+    L += ["", f"At the hand limit nothing in the joint is near first yield: bolts at {SJ.bolt_mises_psi.max() / 1000:.0f} ksi or less, straps and seat at {max(SJ.strap_mises_psi.max(), SJ.seat_mises_psi.max()) / 1000:.0f} ksi or less. "
+          f"The wood's mean bearing on the worst hole is {(w.wood_mean_psi / w.wood_hand_psi).min():.2f} to {(w.wood_mean_psi / w.wood_hand_psi).max():.2f} of the hand figure (load over bolts, diameter and width) with standard holes, "
+          f"well under the dowel bearing strength of {SJ.wood_dowel_bearing_psi.iloc[0]:,.0f} psi that the bolt values rest on; the peak at the hole's edge is a corner reading and grows with the mesh. "
+          f"The joint is {(SJ.stiffness_lb_in / SJ.stiffness_hand_lb_in).min():.2f} to {(SJ.stiffness_lb_in / SJ.stiffness_hand_lb_in).max():.2f} as stiff as the NDS slip modulus says. "
+          "The seat plate reads a third of the hand strip formula: the formula is on the safe side. So the joint's limit stays the hand bolt value in the table above. Table: `results/tables/fea_shore_joint.csv`.", ""]
 from osj.units import dual
 L[_n0:] = dual("\n".join(L[_n0:])).split("\n")            # metric beside the imperial figures of this section
 (DOC / "shores.md").write_text("\n".join(L) + "\n"); print("wrote docs/tools/shores.md")

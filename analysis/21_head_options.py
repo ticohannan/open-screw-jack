@@ -367,9 +367,16 @@ if len(beam_rows):
         key = r.variant.split(" pivot ")[0]; pv_ = float(r.variant.split(" pivot ")[1].split()[0])
         m = lim_csv[(lim_csv.jack == key) & (lim_csv.load_lb == r.load_lb) & (lim_csv.pivot_in == pv_)] if len(lim_csv) else lim_csv
         rated = float(m.slope_at_first_yield_deg.iloc[0]) if len(m) else float("nan")
+        if rated != rated and (TAB / "head_slope_low_gap_joist.csv").exists():        # the low-gap and joist builds are rated in their own table
+            lg = pd.read_csv(TAB / "head_slope_low_gap_joist.csv"); m = lg[(lg.jack == key) & (lg.load_lb == r.load_lb)]
+            rated = float(m.rated_first_yield_deg.iloc[0]) if len(m) and pd.notna(m.rated_first_yield_deg.iloc[0]) else float("nan")
+        if rated != rated and (TAB / "head_loose_slope.csv").exists():                # the loose-head joist builds
+            ls_ = pd.read_csv(TAB / "head_loose_slope.csv"); m = ls_[(ls_.build == key) & (ls_.load_lb == r.load_lb) & (ls_.as_built == True)]
+            rated = float(m.first_yield_deg.iloc[0]) if len(m) and pd.notna(m.first_yield_deg.iloc[0]) else float("nan")
         brow.append(dict(jack=key, load_lb=r.load_lb, pivot_in=pv_, mesh_h_in=r.mesh_h_in, solid_beam_deg=r.slope_at_36ksi_nominal_deg, rated_deg=rated, ratio=r.slope_at_36ksi_nominal_deg / rated if rated == rated else float("nan")))
-        L.append(f"| {key} | {r.load_lb:,.0f} lb ({r.load_lb * 4.448222e-3:.1f} kN) | {pv_:g} in ({pv_ * 25.4:.0f} mm) | {r.mesh_h_in:g} in ({r.mesh_h_in * 25.4:.1f} mm) | {r.slope_at_36ksi_nominal_deg:.3f} deg | "
-                 f"{(format(rated, '.3f') + ' deg') if rated == rated else 'in the joist table below'} | {(format(brow[-1]['ratio'], '.2f')) if rated == rated else ''} |")
+        sb = f"{r.slope_at_36ksi_nominal_deg:.3f} deg" if pd.notna(r.slope_at_36ksi_nominal_deg) else f"no first yield up to {r.slope_run_deg:g} deg"
+        L.append(f"| {key} | {r.load_lb:,.0f} lb ({r.load_lb * 4.448222e-3:.1f} kN) | {pv_:g} in ({pv_ * 25.4:.0f} mm) | {r.mesh_h_in:g} in ({r.mesh_h_in * 25.4:.1f} mm) | {sb} | "
+                 f"{(format(rated, '.3f') + ' deg') if rated == rated else 'none'} | {(format(brow[-1]['ratio'], '.2f')) if rated == rated and pd.notna(r.slope_at_36ksi_nominal_deg) else ''} |")
     bt = pd.DataFrame(brow); bt.to_csv(TAB / "head_slope_solid_beam.csv", index=False)
     ok = bt.dropna(subset=["ratio"])
     if len(ok):

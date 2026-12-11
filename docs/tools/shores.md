@@ -139,5 +139,19 @@ Reading it: the saddle costs what two clamps cost and carries more at every heig
 
 ### Check behind it, and what is not checked
 
-The table is hand checks and a frame model; there is no solid model of either joint yet and nothing has been load-tested. Not checked: the bolts tearing out a row along the post's center line, the scabs splitting, creep of the bolted wood under a load left for months, the saddle on a rough or swollen post, and a shop copy of the sliding clamp (its grip cannot be rated without a test). Table: `results/tools/shore_joints.csv`.
+The table is hand checks and a frame model, with the solid check of the saddle below; there is no solid model of the scabs and nothing has been load-tested. Not checked: the bolts tearing out a row along the post's center line, the scabs splitting, creep of the bolted wood under a load left for months, the saddle on a rough or swollen post, and a shop copy of the sliding clamp (its grip cannot be rated without a test). Table: `results/tools/shore_joints.csv`.
+
+### Solid check of the welded saddle
+
+The saddle bolted to the lower post with its seat clear of the post's end, so every pound passes through the bolts; straps and seat welded, bolts tight in the straps and loose in the post's holes, bearing through contact; the upper post stands on the seat. Loaded to the joint's hand limit. Method: solid FE (case f21 of `analysis/03_solid_fea.py`), Southern Pine taken wet, grain along the post. Readings: the wood's bearing on the lower half of the worst hole (mean, and the peak at the hole's edge), the bolts' and plates' von Mises stress, and how far the saddle slips down the post.
+
+| joint | mesh | hole over bolt | load | slip | stiffness, solid / hand | wood on the worst hole, mean (hand) | peak at the hole's edge | bolts (first yield in bending 45 ksi (310 MPa)) | straps | seat plate (hand strip) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| welded saddle | 0.3 in (7.6 mm) | 0.062 in (1.6 mm) | 5,128 lb (22.8 kN) | 0.009 in (0.2 mm) | 0.75 | 838 psi (5.78 MPa) (781 psi (5.38 MPa)) | 3,729 psi (25.7 MPa) | 19.0 ksi (131 MPa) | 9.3 ksi (64.1 MPa) | 9.4 ksi (64.8 MPa) (31.9 ksi (220 MPa)) |
+| welded saddle | 0.2 in (5.1 mm) | 0.062 in (1.6 mm) | 5,128 lb (22.8 kN) | 0.009 in (0.2 mm) | 0.74 | 790 psi (5.45 MPa) (781 psi (5.38 MPa)) | 3,805 psi (26.2 MPa) | 19.0 ksi (131 MPa) | 9.5 ksi (65.5 MPa) | 9.7 ksi (66.9 MPa) (31.9 ksi (220 MPa)) |
+| welded saddle | 0.2 in (5.1 mm) | 0.031 in (0.8 mm) | 5,128 lb (22.8 kN) | 0.008 in (0.2 mm) | 0.80 | 934 psi (6.44 MPa) (781 psi (5.38 MPa)) | 3,291 psi (22.7 MPa) | 18.6 ksi (128 MPa) | 9.3 ksi (64.1 MPa) | 9.6 ksi (66.2 MPa) (31.9 ksi (220 MPa)) |
+| welded saddle, four bolts | 0.3 in (7.6 mm) | 0.062 in (1.6 mm) | 6,491 lb (28.9 kN) | 0.009 in (0.2 mm) | 0.67 | 868 psi (5.98 MPa) (742 psi (5.12 MPa)) | 3,962 psi (27.3 MPa) | 21.3 ksi (147 MPa) | 9.0 ksi (62.1 MPa) | 8.0 ksi (55.2 MPa) (22.7 ksi (157 MPa)) |
+| welded saddle, four bolts | 0.2 in (5.1 mm) | 0.062 in (1.6 mm) | 6,491 lb (28.9 kN) | 0.009 in (0.2 mm) | 0.66 | 870 psi (6.00 MPa) (742 psi (5.12 MPa)) | 4,109 psi (28.3 MPa) | 21.3 ksi (147 MPa) | 9.1 ksi (62.7 MPa) | 10.1 ksi (69.6 MPa) (22.7 ksi (157 MPa)) |
+
+At the hand limit nothing in the joint is near first yield: bolts at 21 ksi (145 MPa) or less, straps and seat at 10 ksi (68.9 MPa) or less. The wood's mean bearing on the worst hole is 1.01 to 1.17 of the hand figure (load over bolts, diameter and width) with standard holes, well under the dowel bearing strength of 6,160 psi (42.5 MPa) that the bolt values rest on; the peak at the hole's edge is a corner reading and grows with the mesh. The joint is 0.66 to 0.80 as stiff as the NDS slip modulus says. The seat plate reads a third of the hand strip formula: the formula is on the safe side. So the joint's limit stays the hand bolt value in the table above. Table: `results/tables/fea_shore_joint.csv`.
 
