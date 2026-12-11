@@ -30,13 +30,27 @@ Measure the slope of the beam's underside along its length over 2 ft (610 mm) wi
 | jack | load | **rated: slope at first yield of the screw** | wood bed as modeled | bed 2 times stiffer | bed 4 times stiffer | body on its pad (bed as modeled) | bracket: underside / top | beam edge crushes at | mesh |
 |---|---|---|---|---|---|---|---|---|---|
 | C1 | 3,040 lb (13.5 kN) | **0.27 deg (0.056 in per ft, 4.7 mm per m)** | 0.30 deg | 0.28 deg | 0.27 deg | not run | 0.42 deg / 0.24 deg | 0.95 deg | 0.20 in (5.1 mm) |
-| C1 | 6,080 lb (27.0 kN) | **0.20 deg (0.042 in per ft, 3.5 mm per m)** | 0.21 deg | 0.21 deg | 0.20 deg | 0.38 deg | 0.34 deg / 0.17 deg | 0.94 deg | 0.15 in (3.8 mm) |
+| C1 | 6,080 lb (27.0 kN) | **0.20 deg (0.042 in per ft, 3.5 mm per m)** | 0.23 deg | 0.21 deg | 0.20 deg | 0.38 deg | 0.34 deg / 0.17 deg | 0.50 deg | 0.20 in (5.1 mm) |
 | C1A | 3,040 lb (13.5 kN) | **0.39 deg (0.082 in per ft, 6.8 mm per m)** | 0.43 deg | 0.40 deg | 0.39 deg | 0.51 deg | 0.53 deg / 0.42 deg | 0.50 deg | 0.20 in (5.1 mm) |
-| C1A | 6,080 lb (27.0 kN) | **0.24 deg (0.051 in per ft, 4.2 mm per m)** | 0.27 deg | 0.26 deg | 0.24 deg | 0.42 deg | 0.42 deg / 0.24 deg | 0.98 deg | 0.20 in (5.1 mm) |
+| C1A | 6,080 lb (27.0 kN) | **0.24 deg (0.051 in per ft, 4.2 mm per m)** | 0.30 deg | 0.26 deg | 0.24 deg | 0.42 deg | 0.42 deg / 0.24 deg | 0.30 deg | 0.20 in (5.1 mm) |
 | S1 | 3,040 lb (13.5 kN) | **0.37 deg (0.078 in per ft, 6.5 mm per m)** | 0.41 deg | 0.38 deg | 0.37 deg | 0.42 deg | 0.43 deg / 0.41 deg | 0.63 deg | 0.20 in (5.1 mm) |
-| S1 | 6,080 lb (27.0 kN) | **0.21 deg (0.044 in per ft, 3.6 mm per m)** | 0.24 deg | 0.23 deg | 0.21 deg | not run | 0.33 deg / 0.22 deg | 1.10 deg | 0.20 in (5.1 mm) |
+| S1 | 6,080 lb (27.0 kN) | **0.21 deg (0.044 in per ft, 3.6 mm per m)** | 0.26 deg | 0.23 deg | 0.21 deg | not run | 0.33 deg / 0.22 deg | 0.37 deg | 0.20 in (5.1 mm) |
+### Check with a solid beam
 
-Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. **The rated slope is the lowest of three runs of the wood bed.** The beam's wood under the head is modeled as a bed of springs; a solid beam spreads the load along its grain and is 2 to 3.5 times stiffer in turning than those springs (case f19), and a stiffer bed bends the screw sooner. Each rated row was therefore run again with the bed 2 and 4 times stiffer, and the rating takes the lowest: 7 to 13 % below the spring-bed figure. With the body standing on its pad in place of a held base the limit is higher, so the held base is the rated one. The bracket and the beam-edge column are from the spring-bed run. The beam's edge over the head reaches the wood's crushing pressure (column 5) at 1.3 to 5.3 times the slope at which the screw yields, so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
+The same runs with one solid orthotropic piece of the beam (grain along the beam, elastic, the platen on its top face) in place of the bed of wood columns. Method: solid FE with contact under the head; the slope at which the screw's nominal stress reaches 36 ksi. The wood cannot crush in this model, so only the steel's limit is read.
+
+| jack | load | pivot above the underside | mesh | slope at first yield, solid beam | rated slope (lowest column-bed reading) | solid beam over rated |
+|---|---|---|---|---|---|---|
+| C1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.214 deg | 0.200 deg | 1.07 |
+| C1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.213 deg | 0.200 deg | 1.06 |
+| C1A | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.267 deg | 0.243 deg | 1.10 |
+| J1 | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.15 in (3.8 mm) | 0.173 deg | in the joist table below |  |
+| S1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.239 deg | 0.209 deg | 1.14 |
+
+The solid beam gives 1.06 to 1.14 of the rated slope: the rating, taken from the stiffer column bed, is on the safe side of it in every case run.
+
+
+Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. **The rated slope is the lowest of three runs of the wood bed.** The beam's wood under the head is modeled as a bed of springs; a solid beam spreads the load along its grain and is 2 to 3.5 times stiffer in turning than those springs (case f19), and a stiffer bed bends the screw sooner. Each rated row was therefore run again with the bed 2 and 4 times stiffer, and the rating takes the lowest: 8 to 20 % below the spring-bed figure. With the body standing on its pad in place of a held base the limit is higher, so the held base is the rated one. The bracket and the beam-edge column are from the spring-bed run. The beam's edge over the head reaches the wood's crushing pressure (column 5) at 1.2 to 3.6 times the slope at which the screw yields, so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
 
 ## The low-gap and joist jacks under sloping wood
 
@@ -102,7 +116,7 @@ Solid model of the jack with the rocker head (case f11 with a slope), the bar in
 | S1R | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 26.4 ksi (182 MPa) | 27.2 ksi (188 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | S1R | dry | 0.74 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 24.6 ksi (170 MPa) | 24.8 ksi (171 MPa) | 24.8 ksi (171 MPa) / 24.7 ksi (170 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 
-A stiffer bed under the beam, which took 7 to 13 % off the welded heads' limits at 4x, moves the rocker's largest screw stress by -0.3 to +1.5 % over 12 runs: the rocker's reading does not rest on the bed's stiffness. Model level: solid FE with contact, 0.2 in mesh, one mesh.
+A stiffer bed under the beam, which took 8 to 20 % off the welded heads' limits at 4x, moves the rocker's largest screw stress by -0.3 to +1.5 % over 12 runs: the rocker's reading does not rest on the bed's stiffness. Model level: solid FE with contact, 0.2 in mesh, one mesh.
 
 The welded head on the same jack first yields at C1 0.20 deg (0.042 in per ft, 3.5 mm per m), C1A 0.24 deg (0.051 in per ft, 4.2 mm per m), S1 0.21 deg (0.044 in per ft, 3.6 mm per m). With the rocker and the bar dry, no run reaches first yield.
 Under the rocker the beam's edge never reaches the wood's crushing pressure; the highest reading at 1 deg is 824 psi (5.68 MPa).

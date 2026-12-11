@@ -253,7 +253,7 @@ HISTORY = [
     dict(date="2026-12-11", item="slope limits of the welded heads", kind="result confirmed",
          was="Rated slope limits came from a bed of wood columns under the head, at one and at four times the hand bearing stiffness, rated at the lower.",
          now="With one solid orthotropic piece of the beam in place of the column bed the limits are 0.214 deg (C1, 6,080 lb, 0.2 and 0.15 in meshes agree), 0.267 deg (C1A), 0.239 deg (S1) and 0.173 deg (J1, 5,080 lb): "
-             "each lies between the two column-bed readings, 7 to 14 % above the rated one. The ratings stand. The solid-beam rows are in `results/tables/fea_slope.csv` (wood = beam) and not yet on a page.",
+             "each lies between the two column-bed readings, 7 to 14 % above the rated one. The ratings stand; the comparison is a table on the head options page.",
          why="The column bed was the one part of the slope model that was not a solid; the check says the stiffer bed is the safe side of it.",
          page="head_options.md"),
     dict(date="2026-12-11", item="timber shores, welded saddle", kind="result confirmed",

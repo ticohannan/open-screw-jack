@@ -67,6 +67,8 @@ print(cmp_.drop(columns=["rating_by", "strength_by"]).to_string(index=False))
 
 # %%
 sl = rd("fea_slope.csv")
+beam_rows = sl[sl.wood == "beam"].copy() if len(sl) and "wood" in sl else sl.iloc[0:0]      # runs with one solid piece of the beam in place of the column bed
+sl = sl[sl.wood != "beam"] if len(sl) and "wood" in sl else sl
 PV = dz.SLOPE_PIVOT_IN; BR = dz.SLOPE_PIVOT_BRACKET
 pvs = lambda x: f"{x:g}"
 def pick(variant, load):
@@ -354,6 +356,25 @@ for r in slope.itertuples():
     fy = pc(r.slope_at_first_yield_deg) if pd.notna(r.slope_at_first_yield_deg) else f"no yield up to {r.slope_run_deg:g} deg"
     L.append(f"| {r.jack} | {lbf(r.load_lb)} | **{fy}** | {dg(r.spring_bed_deg)} | {dg(r.bed2_deg)} | {dg(r.bed4_deg)} | {dg(r.pad_deg) if pd.notna(r.pad_run_deg) else 'not run'} | {dg(r.first_yield_pivot_low_deg)} / {dg(r.first_yield_pivot_high_deg)} | "
              f"{dg(r.wood_crush_deg) if pd.notna(r.wood_crush_deg) else 'not reached'} | {dec(r.mesh_h_in)} |")
+if len(beam_rows):
+    lim_csv = pd.read_csv(TAB / "head_slope_limits.csv") if (TAB / "head_slope_limits.csv").exists() else pd.DataFrame()
+    L += ["### Check with a solid beam", "",
+          "The same runs with one solid orthotropic piece of the beam (grain along the beam, elastic, the platen on its top face) in place of the bed of wood columns. "
+          "Method: solid FE with contact under the head; the slope at which the screw's nominal stress reaches 36 ksi. The wood cannot crush in this model, so only the steel's limit is read.", "",
+          "| jack | load | pivot above the underside | mesh | slope at first yield, solid beam | rated slope (lowest column-bed reading) | solid beam over rated |", "|---|---|---|---|---|---|---|"]
+    brow = []
+    for r in beam_rows.sort_values(["variant", "load_lb", "mesh_h_in"]).itertuples():
+        key = r.variant.split(" pivot ")[0]; pv_ = float(r.variant.split(" pivot ")[1].split()[0])
+        m = lim_csv[(lim_csv.jack == key) & (lim_csv.load_lb == r.load_lb) & (lim_csv.pivot_in == pv_)] if len(lim_csv) else lim_csv
+        rated = float(m.slope_at_first_yield_deg.iloc[0]) if len(m) else float("nan")
+        brow.append(dict(jack=key, load_lb=r.load_lb, pivot_in=pv_, mesh_h_in=r.mesh_h_in, solid_beam_deg=r.slope_at_36ksi_nominal_deg, rated_deg=rated, ratio=r.slope_at_36ksi_nominal_deg / rated if rated == rated else float("nan")))
+        L.append(f"| {key} | {r.load_lb:,.0f} lb ({r.load_lb * 4.448222e-3:.1f} kN) | {pv_:g} in ({pv_ * 25.4:.0f} mm) | {r.mesh_h_in:g} in ({r.mesh_h_in * 25.4:.1f} mm) | {r.slope_at_36ksi_nominal_deg:.3f} deg | "
+                 f"{(format(rated, '.3f') + ' deg') if rated == rated else 'in the joist table below'} | {(format(brow[-1]['ratio'], '.2f')) if rated == rated else ''} |")
+    bt = pd.DataFrame(brow); bt.to_csv(TAB / "head_slope_solid_beam.csv", index=False)
+    ok = bt.dropna(subset=["ratio"])
+    if len(ok):
+        L += ["", f"The solid beam gives {ok.ratio.min():.2f} to {ok.ratio.max():.2f} of the rated slope: the rating, taken from the stiffer column bed, is on the safe side of it in every case run.", ""]
+
 L += ["", "Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head "
       "(the largest stress at the screw's bonded corners grows with the mesh and is not used). "
       "From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, "
