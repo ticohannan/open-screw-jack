@@ -1,11 +1,12 @@
 # Shoring and repair tools
 
-Checks for the tools that go with the jacks when a pier-and-beam house is repaired: cribs, timber shores, rakers, ledgers, wedges and their fasteners. Calculated, not tested. Code in `osj/tools/`, scripts in `analysis/tools/`, tables in `results/tools/`. Solid-model cases for these tools (rocker head, toe plate, wood crushing) are on [`docs/solid_cases.md`](../solid_cases.md).
+Checks for the tools that go with the jacks when a pier-and-beam house is repaired: cribs, timber shores, needle beams, rakers, ledgers, wedges and their fasteners. Calculated, not tested. Code in `osj/tools/`, scripts in `analysis/tools/`, tables in `results/tools/`. Solid-model cases for these tools (rocker head, toe plate, wood crushing) are on [`docs/solid_cases.md`](../solid_cases.md).
 
 | page | what it covers |
 |---|---|
 | [`cribs.md`](cribs.md) | Cribs, the seat under a jack on a crib, and the bearing plate under a post |
 | [`fasteners.md`](fasteners.md) | Nails and lags of the shoring tools |
+| [`needles.md`](needles.md) | Needle beams under a wall |
 | [`shores.md`](shores.md) | Timber shores: one 4x4 post, and two 4x4s lapped and clamped |
 | [`sliding.md`](sliding.md) | What holds by friction: wedges, post feet, a beam on its pier |
 | [`toe_carriage.md`](toe_carriage.md) | Toe-jack carriage for a bottle jack |

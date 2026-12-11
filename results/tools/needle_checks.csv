@@ -1,0 +1,31 @@
+needle,name,check,stress_psi_per_kip,allowable_psi,ratio_per_kip,governs
+4x6,one 4x6 on edge,bending under the wall,816.0566706021252,1000.0,0.8160566706021253,True
+4x6,one 4x6 on edge,shear at the outside jack,46.753246753246756,169.75,0.27542413403974525,False
+4x6,one 4x6 on edge,needle crushed under the wall's rim,95.23809523809524,425.86875000000003,0.22363250470501822,False
+4x6,one 4x6 on edge,rim crushed on the needle,95.23809523809524,419.10892857142863,0.2272394805873572,False
+4x6,one 4x6 on edge,needle crushed on the outside jack's head,28.571428571428573,378.55,0.07547597033794366,False
+6x6,one 6x6,bending under the wall,519.3087903831705,850.0,0.6109515180978476,True
+6x6,one 6x6,shear at the outside jack,29.75206611570248,169.75,0.17526990347983787,False
+6x6,one 6x6,needle crushed under the wall's rim,60.60606060606061,282.65625000000006,0.21441613481414473,False
+6x6,one 6x6,rim crushed on the needle,60.60606060606061,404.3602272727273,0.14988135953634202,False
+6x6,one 6x6,needle crushed on the outside jack's head,25.0,251.25000000000003,0.09950248756218905,False
+2x8x2,"two 2x8 on edge, nailed together",bending under the wall,547.9191438763377,925.0,0.5923450204068516,True
+2x8x2,"two 2x8 on edge, nailed together",shear at the outside jack,41.37931034482759,169.75,0.24376618759839522,False
+2x8x2,"two 2x8 on edge, nailed together",needle crushed under the wall's rim,111.11111111111111,425.86875000000003,0.26090458882252127,False
+2x8x2,"two 2x8 on edge, nailed together",rim crushed on the needle,111.11111111111111,425.86875000000003,0.26090458882252127,False
+2x8x2,"two 2x8 on edge, nailed together",needle crushed on the outside jack's head,33.333333333333336,378.55,0.08805529872760094,False
+2x10x2,"two 2x10 on edge, nailed together",bending under the wall,336.5960555149744,800.0,0.42074506939371803,True
+2x10x2,"two 2x10 on edge, nailed together",shear at the outside jack,32.432432432432435,169.75,0.1910599848744179,False
+2x10x2,"two 2x10 on edge, nailed together",needle crushed under the wall's rim,111.11111111111111,425.86875000000003,0.26090458882252127,False
+2x10x2,"two 2x10 on edge, nailed together",rim crushed on the needle,111.11111111111111,425.86875000000003,0.26090458882252127,False
+2x10x2,"two 2x10 on edge, nailed together",needle crushed on the outside jack's head,33.333333333333336,378.55,0.08805529872760094,False
+2x12x2,"two 2x12 on edge, nailed together",bending under the wall,227.55555555555554,750.0,0.3034074074074074,True
+2x12x2,"two 2x12 on edge, nailed together",shear at the outside jack,26.666666666666668,169.75,0.15709376534118802,False
+2x12x2,"two 2x12 on edge, nailed together",needle crushed under the wall's rim,111.11111111111111,425.86875000000003,0.26090458882252127,False
+2x12x2,"two 2x12 on edge, nailed together",rim crushed on the needle,111.11111111111111,425.86875000000003,0.26090458882252127,False
+2x12x2,"two 2x12 on edge, nailed together",needle crushed on the outside jack's head,33.333333333333336,378.55,0.08805529872760094,False
+4x4,one 4x4,bending under the wall,2015.1603498542274,1100.0,1.831963954412934,True
+4x4,one 4x4,shear at the outside jack,73.46938775510205,169.75,0.4328093534910283,False
+4x4,one 4x4,needle crushed under the wall's rim,95.23809523809524,425.86875000000003,0.22363250470501822,False
+4x4,one 4x4,rim crushed on the needle,95.23809523809524,419.10892857142863,0.2272394805873572,False
+4x4,one 4x4,needle crushed on the outside jack's head,28.571428571428573,378.55,0.07547597033794366,False

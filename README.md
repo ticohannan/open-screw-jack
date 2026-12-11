@@ -205,6 +205,7 @@ python analysis/tools/T02_sliding.py
 python analysis/tools/T03_shores.py
 python analysis/tools/T04_cribs.py
 python analysis/tools/T05_toe_carriage.py
+python analysis/tools/T06_needles.py
 python analysis/22_guide.py
 python analysis/23_evidence.py
 python analysis/24_story.py

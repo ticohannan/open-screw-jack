@@ -157,6 +157,12 @@ TOOLS = [
          missing="Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
                  "The arms' welds to the sleeve are a fused strip, not beads. Tipping, sliding and the carriage swinging about its round mast are hand checks; no solid model has pushed the carriage sideways, and nothing but friction stops the swing: the three stops sized by hand are not in the build, have no solid model, no cut list and no drawing.  Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
                  "the jacks' real dimensions (ram position and stroke are assumed). No bolted version. Not built, no test."),
+    dict(id="needles", title="Needle beams under a wall", page="tools/needles.md",
+         done="Hand: a timber needle as a simple beam on two jacks with the wall between them: bending, shear, bearing across the grain under the wall's rim and on the jack's head, sag, "
+              "and the outside jack's share, for six needles and two jack positions; the spacing along the gable and the eave wall of the worked house. Formulas checked against a numerical integration. "
+              "Cut list, build and use steps, a drawing.",
+         missing="Bending strengths of all but the 4x4 are recalled values. The wall bridging between needles, the rim's nails, the jacks standing free under a needle that can move, and the soil in a wet trench "
+                 "are not checked. 2x8, 2x10 and 2x12 prices not read. No steel needle. No solid model. Not built, no test."),
     dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh). "
@@ -232,6 +238,12 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-11", item="needle beams", kind="design",
+         was="No page: needles were on the list of tools to look at.",
+         now="A page with six timber needles checked by hand. Bending of the needle sets nearly every case: a 4x6 with jacks 24 and 36 in from the wall carries 1,230 lb and suits the gable wall only; "
+             "under the eave wall the needle has to be two 2x10 or 2x12 with the jacks close to the wall.",
+         why="The reach from the wall to each jack multiplies the wall load into bending; the usual drawing of a single timber on two far jacks does not carry a roof-bearing wall.",
+         page="tools/needles.md"),
     dict(date="2026-12-11", item="rocker heads (C1R, C1AR, S1R)", kind="design",
          was="The rocker builds had pieces, steps and a figure on the head options page only; their cut list, weld schedule and build steps in the code were those of a swivel cup head, and they had no CAD.",
          now="Cut list, weld schedule and build steps are the rocker's own (welded head plate, half pipe, bar, loose top plate, end stops); the builds have STEP files, renders and fabrication sheets with drill templates. "

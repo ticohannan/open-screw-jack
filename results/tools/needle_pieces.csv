@@ -1,0 +1,22 @@
+needle,part,stock,cut_in,qty,what,sticks,cost,status,source
+4x6,needle,4x6,72.0,1,"one 4x6 on edge, square ends",0.75,14.76,excerpt,LOWES
+4x6,second rim,2x8,32.0,1,"spiked to the inside of the rim joist over the needle, two joist spaces long (cut to the joists' depth if they are not 2x8)",0.3333333333333333,3.1999999999999997,estimate,HD-2X8
+4x6,blocks,2x8,14.5,2,"solid blocks between the doubled rim and the next joist, one each side of the needle",0.3020833333333333,2.9,estimate,HD-2X8
+6x6,needle,6x6,72.0,1,"one 6x6, square ends",0.75,27.36,excerpt,HD
+6x6,second rim,2x8,32.0,1,"spiked to the inside of the rim joist over the needle, two joist spaces long (cut to the joists' depth if they are not 2x8)",0.3333333333333333,3.1999999999999997,estimate,HD-2X8
+6x6,blocks,2x8,14.5,2,"solid blocks between the doubled rim and the next joist, one each side of the needle",0.3020833333333333,2.9,estimate,HD-2X8
+2x8x2,needle,2x8,72.0,2,"two 2x8 on edge, nailed together, square ends",1.5,14.399999999999999,estimate,HD-2X8
+2x8x2,nails,16d common,0.0,14,"two rows at 12 in, staggered, clinched or driven from both sides",0.0,0.0,,
+2x8x2,second rim,2x8,32.0,1,"spiked to the inside of the rim joist over the needle, two joist spaces long (cut to the joists' depth if they are not 2x8)",0.3333333333333333,3.1999999999999997,estimate,HD-2X8
+2x8x2,blocks,2x8,14.5,2,"solid blocks between the doubled rim and the next joist, one each side of the needle",0.3020833333333333,2.9,estimate,HD-2X8
+2x10x2,needle,2x10,72.0,2,"two 2x10 on edge, nailed together, square ends",1.5,18.36,estimate,HD-2X8
+2x10x2,nails,16d common,0.0,14,"two rows at 12 in, staggered, clinched or driven from both sides",0.0,0.0,,
+2x10x2,second rim,2x8,32.0,1,"spiked to the inside of the rim joist over the needle, two joist spaces long (cut to the joists' depth if they are not 2x8)",0.3333333333333333,3.1999999999999997,estimate,HD-2X8
+2x10x2,blocks,2x8,14.5,2,"solid blocks between the doubled rim and the next joist, one each side of the needle",0.3020833333333333,2.9,estimate,HD-2X8
+2x12x2,needle,2x12,72.0,2,"two 2x12 on edge, nailed together, square ends",1.5,22.334999999999997,estimate,HD-2X8
+2x12x2,nails,16d common,0.0,14,"two rows at 12 in, staggered, clinched or driven from both sides",0.0,0.0,,
+2x12x2,second rim,2x8,32.0,1,"spiked to the inside of the rim joist over the needle, two joist spaces long (cut to the joists' depth if they are not 2x8)",0.3333333333333333,3.1999999999999997,estimate,HD-2X8
+2x12x2,blocks,2x8,14.5,2,"solid blocks between the doubled rim and the next joist, one each side of the needle",0.3020833333333333,2.9,estimate,HD-2X8
+4x4,needle,4x4,72.0,1,"one 4x4, square ends",0.75,8.084999999999999,excerpt,HD
+4x4,second rim,2x8,32.0,1,"spiked to the inside of the rim joist over the needle, two joist spaces long (cut to the joists' depth if they are not 2x8)",0.3333333333333333,3.1999999999999997,estimate,HD-2X8
+4x4,blocks,2x8,14.5,2,"solid blocks between the doubled rim and the next joist, one each side of the needle",0.3020833333333333,2.9,estimate,HD-2X8
