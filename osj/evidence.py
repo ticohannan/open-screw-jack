@@ -245,7 +245,7 @@ HISTORY = [
          page="tools/toe_carriage.md"),
     dict(date="2026-12-11", item="toe-jack carriage (TJ4, TJ12)", kind="rating",
          was="TJ4 rated 5,680 lb and TJ12 5,060 lb: each truer model (sleeve as contact, pad free to part, mast joined by its fillet weld) had been run one at a time.",
-         now="With the mast joined only by its fillet weld and the pad free to part from the base plate in the same model, the mast reads first yield at 3,880 lb (TJ12, 0.2 in mesh; 3,670 lb at 0.3 in) "
+         now="With the mast joined only by its fillet weld and the pad free to part from the base plate in the same model, the mast reads first yield at 3,740 lb (TJ12, 0.15 in mesh; 3,880 and 3,670 lb at 0.2 and 0.3 in) "
              "and 4,060 lb (TJ4, 0.2 in mesh; 4,010 lb at 0.3 in). Both builds are rated there, below the loads they were sized for. On a 1 in base plate the same case reads 5,080 lb (TJ4, 1 x 6) and 5,490 lb (1 x 8), "
              "above TJ4's load; TJ12 reads 5,210 and 5,820 lb, still below its 6,080 lb. With collars on the sleeve the carriage itself reads 8,860 lb or more seated. No plate or collar is adopted yet.",
          why="The two idealizations each flattered the mast's foot; together they hid most of the bending the base plate's flexing puts into the pipe wall above the weld.",
