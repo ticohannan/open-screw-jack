@@ -110,7 +110,7 @@ Solid model of the jack with the rocker head (case f11 with a slope), the bar in
 | C1AR | greased | 0.16 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 20.1 ksi (139 MPa) | 20.5 ksi (141 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | C1AR | dry | 0.74 | 3,040 lb (13.5 kN) | 3.9 ksi (27 MPa) | 18.4 ksi (127 MPa) | 18.4 ksi (127 MPa) | 18.4 ksi (127 MPa) / 18.4 ksi (127 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | C1AR | greased | 0.16 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 38.0 ksi (262 MPa) | 39.5 ksi (273 MPa) | not run / not run | not run | 0.73 deg (0.153 in per ft, 12.7 mm per m) | no yield up to 1.5 deg / 0.42 deg | 0.20 in (5.1 mm) |
-| C1AR | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 35.3 ksi (243 MPa) | 35.6 ksi (246 MPa) | 35.7 ksi (246 MPa) / 35.6 ksi (245 MPa) | 15.8 ksi (109 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / 0.61 deg | 0.20 in (5.1 mm) |
+| C1AR | dry | 0.74 | 6,080 lb (27.0 kN) | 7.8 ksi (54 MPa) | 35.5 ksi (245 MPa) | 35.7 ksi (246 MPa) | 35.7 ksi (246 MPa) / 35.6 ksi (245 MPa) | 15.8 ksi (109 MPa) | no yield up to 1.5 deg | no yield up to 1.5 deg / 0.61 deg | 0.20 in (5.1 mm) |
 | S1R | greased | 0.16 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 13.8 ksi (95 MPa) | 14.0 ksi (97 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | S1R | dry | 0.74 | 3,040 lb (13.5 kN) | 2.7 ksi (19 MPa) | 12.7 ksi (88 MPa) | 12.8 ksi (88 MPa) | 12.8 ksi (88 MPa) / 12.8 ksi (88 MPa) | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
 | S1R | greased | 0.16 | 6,080 lb (27.0 kN) | 5.4 ksi (38 MPa) | 26.4 ksi (182 MPa) | 27.2 ksi (188 MPa) | not run / not run | not run | no yield up to 1.5 deg | no yield up to 1.5 deg / no yield up to 1.5 deg | 0.20 in (5.1 mm) |
@@ -119,7 +119,7 @@ Solid model of the jack with the rocker head (case f11 with a slope), the bar in
 A stiffer bed under the beam, which took 8 to 20 % off the welded heads' limits at 4x, moves the rocker's largest screw stress by -0.3 to +1.5 % over 12 runs: the rocker's reading does not rest on the bed's stiffness. Model level: solid FE with contact, 0.2 in mesh, one mesh.
 
 The welded head on the same jack first yields at C1 0.20 deg (0.042 in per ft, 3.5 mm per m), C1A 0.24 deg (0.051 in per ft, 4.2 mm per m), S1 0.21 deg (0.044 in per ft, 3.6 mm per m). With the rocker and the bar dry, no run reaches first yield.
-Under the rocker the beam's edge never reaches the wood's crushing pressure; the highest reading at 1 deg is 824 psi (5.68 MPa).
+Under the rocker the beam's edge never reaches the wood's crushing pressure; the highest reading at 1 deg is 761 psi (5.25 MPa).
 
 **The bar is left dry.** Dry, the screw stress is the same as greased where the beam turns about its underside and lower where it turns higher up: the dry bar holds, then slips, and the stress falls back (checked at half the step size). Grease would only gather grit.
 
@@ -232,12 +232,12 @@ Method: the hand checks of [`docs/decision_table.md`](decision_table.md) for the
 | J1-CL | 1,300 lb (5.8 kN) | 0.46 deg | no yield up to 1.5 deg | 13.2 ksi (91 MPa) at 1.5 deg | 1-1/2 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
 | J1-CL | 5,080 lb (22.6 kN) | 0.20 deg | 0.24 deg | 49.8 ksi (343 MPa) at 1.464 deg | 1-1/2 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
 | J1L | 1,300 lb (5.8 kN) | 0.28 deg | no yield up to 1.5 deg | 25.5 ksi (176 MPa) at 1.5 deg | 1-1/8 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
-| J1L | 5,080 lb (22.6 kN) | 0.15 deg | 0.16 deg | 93.1 ksi (642 MPa) at 1.5 deg | 1-1/8 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
+| J1L | 5,080 lb (22.6 kN) | 0.15 deg | 0.16 deg | 93.2 ksi (643 MPa) at 1.5 deg | 1-1/8 hex nut (as built), seat friction 0.3 | 0.20 in (5.1 mm) |
 
 Method: solid model with contact (case f11, [`docs/solid_cases.md`](solid_cases.md)), one 2x8 on edge turning about its mid-depth, head plate on the nut with steel-on-steel friction 0.3; one mesh each, not repeated on a second mesh, base held. Each build was also run with the seat at dry-steel friction 0.74 (the nut's top is left dry), with the body on its pad and with the wood bed 4 times stiffer: J1-CL at 1,300 lb (5.8 kN): friction 0.74 no yield, on pad no yield, bed 4x no yield; J1-CL at 5,080 lb (22.6 kN): friction 0.74 0.34 deg, bed 4x 0.24 deg; J1L at 1,300 lb (5.8 kN): friction 0.74 no yield, on pad no yield, bed 4x no yield; J1L at 5,080 lb (22.6 kN): friction 0.74 0.19 deg, bed 4x 0.16 deg.
 
 - **At 1,300 lb (5.8 kN), about what one joist puts on a jack,** the loose head takes the slope limit away: the screw does not reach yield in the run. The plate rocks on the nut and the screw stays nearly straight.
-- **At the 5,080 lb (22.6 kN) rating** the load holds the plate flat on the nut and the screw has to bend again: J1L 0.16 deg loose against 0.15 deg welded; J1-CL 0.24 deg loose against 0.20 deg welded. These are the lowest of each build's runs: with the wood bed 4 times stiffer the loose head's limit at this load falls as the welded head's does (J1L 0.19 deg as run, 0.16 deg with the stiffer bed; J1-CL 0.34 deg as run, 0.24 deg with the stiffer bed). At that load neither head is for a sloping joist.
+- **At the 5,080 lb (22.6 kN) rating** the load holds the plate flat on the nut and the screw has to bend again: J1L 0.16 deg loose against 0.15 deg welded; J1-CL 0.24 deg loose against 0.20 deg welded. These are the lowest of each build's runs: with the wood bed 4 times stiffer the loose head's limit at this load falls as the welded head's does (J1L 0.18 deg as run, 0.16 deg with the stiffer bed; J1-CL 0.34 deg as run, 0.24 deg with the stiffer bed). At that load neither head is for a sloping joist.
 
 ### Which to build
 

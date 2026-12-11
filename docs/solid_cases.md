@@ -162,7 +162,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1AR pin 0.74 pivot 0 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 9.8 ksi (68 MPa) | 14.3 ksi (99 MPa) | 17.8 ksi (123 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 0 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 15.6 ksi (107 MPa) | 18.8 ksi (130 MPa) | 27.1 ksi (187 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 2.75 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 17.8 ksi (123 MPa) | 19.8 ksi (137 MPa) | 20.1 ksi (138 MPa) | not reached | 0.2 in (5.1 mm) |
-| C1AR pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 25.3 ksi (174 MPa) | 34.7 ksi (239 MPa) | 38.5 ksi (266 MPa) | 0.57 deg | 0.2 in (5.1 mm) |
+| C1AR pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 15.1 ksi (104 MPa) | 26.1 ksi (180 MPa) | 34.3 ksi (236 MPa) | 37.0 ksi (255 MPa) | 0.67 deg | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 7.7 ksi (53 MPa) | 18.2 ksi (126 MPa) | 19.9 ksi (137 MPa) | 20.1 ksi (138 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 15.3 ksi (105 MPa) | 26.8 ksi (185 MPa) | 35.5 ksi (245 MPa) | 38.6 ksi (266 MPa) | 0.53 deg | 0.2 in (5.1 mm) |
 | C1AR pin 0.74 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 7.4 ksi (51 MPa) | 16.8 ksi (116 MPa) | 18.3 ksi (126 MPa) | 18.3 ksi (126 MPa) | not reached | 0.12 in (3.0 mm) |
@@ -226,7 +226,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | J1-CL pivot 3.625 mu74 | 5,080 lb (22.6 kN) | 10.4 ksi (72 MPa) | 30.2 ksi (208 MPa) | 43.2 ksi (298 MPa) | 49.4 ksi (341 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
 | J1-CL pivot 3.625 pad | 1,300 lb (5.8 kN) | 2.7 ksi (19 MPa) | 14.7 ksi (101 MPa) | 15.7 ksi (108 MPa) | 15.8 ksi (109 MPa) | not reached | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 | 1,300 lb (5.8 kN) | 4.7 ksi (32 MPa) | 21.3 ksi (147 MPa) | 23.7 ksi (163 MPa) | 24.4 ksi (168 MPa) | not reached | 0.2 in (5.1 mm) |
-| J1L pivot 3.625 | 5,080 lb (22.6 kN) | 18.3 ksi (126 MPa) | not run | not run | not run | not reached | 0.2 in (5.1 mm) |
+| J1L pivot 3.625 | 5,080 lb (22.6 kN) | 18.3 ksi (126 MPa) | 42.3 ksi (292 MPa) | 64.5 ksi (444 MPa) | 84.5 ksi (583 MPa) | 0.19 deg | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 bed4 | 1,300 lb (5.8 kN) | 4.7 ksi (32 MPa) | 22.0 ksi (151 MPa) | 23.7 ksi (164 MPa) | 24.4 ksi (168 MPa) | not reached | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 bed4 | 5,080 lb (22.6 kN) | 18.1 ksi (125 MPa) | 46.7 ksi (322 MPa) | 69.7 ksi (481 MPa) | 87.6 ksi (604 MPa) | 0.16 deg | 0.12 in (3.0 mm) |
 | J1L pivot 3.625 mu74 | 1,300 lb (5.8 kN) | 4.7 ksi (32 MPa) | 21.4 ksi (147 MPa) | 23.7 ksi (163 MPa) | 24.4 ksi (168 MPa) | not reached | 0.2 in (5.1 mm) |
