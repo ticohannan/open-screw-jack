@@ -88,16 +88,22 @@ TJ12 collars 1.0x0.237 sleeve contact,carriage,"sleeve wall, outside",0.2,201843
 TJ12 collars 1.0x0.237 sleeve contact,carriage,"sleeve wall, outside",0.3,83066,1890.0,,18520.0
 TJ12 collars 1.0x0.237 sleeve contact,carriage,toe,0.2,201843,2144.0,2667.0,16790.0
 TJ12 collars 1.0x0.237 sleeve contact,carriage,toe,0.3,83066,2134.0,2667.0,16870.0
+TJ12 collars 1.5x0.237 sleeve contact,carriage,apron,0.15,403664,3771.0,3556.0,9550.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,apron,0.2,206436,3757.0,3556.0,9580.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,apron,0.3,85022,3760.0,3556.0,9580.0
+TJ12 collars 1.5x0.237 sleeve contact,carriage,arms,0.15,403664,2365.0,2500.0,15220.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,arms,0.2,206436,2122.0,2500.0,16960.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,arms,0.3,85022,3154.0,2500.0,11410.0
+TJ12 collars 1.5x0.237 sleeve contact,carriage,"mast wall, inside",0.15,403664,3602.0,,9720.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,"mast wall, inside",0.2,206436,3560.0,,9830.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,"mast wall, inside",0.3,85022,3230.0,,10830.0
+TJ12 collars 1.5x0.237 sleeve contact,carriage,"sleeve collars, outside",0.15,403664,3686.0,,9500.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,"sleeve collars, outside",0.2,206436,3702.0,,9450.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,"sleeve collars, outside",0.3,85022,3661.0,,9560.0
+TJ12 collars 1.5x0.237 sleeve contact,carriage,"sleeve wall, outside",0.15,403664,1844.0,,18990.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,"sleeve wall, outside",0.2,206436,1629.0,,21480.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,"sleeve wall, outside",0.3,85022,1808.0,,19360.0
+TJ12 collars 1.5x0.237 sleeve contact,carriage,toe,0.15,403664,2223.0,2667.0,16200.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,toe,0.2,206436,2154.0,2667.0,16710.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,toe,0.3,85022,2117.0,2667.0,17010.0
 TJ12 collars 1.5x0.237 sleeve contact toe edge,carriage,apron,0.2,202937,4579.0,3556.0,7860.0
