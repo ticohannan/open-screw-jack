@@ -179,11 +179,17 @@ TJ4 base 1x8+2,mast and base,pad under the plate,0.3,58517,41.0,32.0,9230.0
 TJ4 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.15,309709,32.0,32.0,11820.0
 TJ4 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.2,149663,31.8,32.0,11890.0
 TJ4 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.3,58517,31.4,32.0,12060.0
+TJ4 collars 1.5x0.237 sleeve contact,carriage,apron,0.2,181916,3241.0,3111.0,11110.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,apron,0.3,75197,3231.0,3111.0,11140.0
+TJ4 collars 1.5x0.237 sleeve contact,carriage,arms,0.2,181916,1590.0,2031.0,22640.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,arms,0.3,75197,2394.0,2031.0,15040.0
+TJ4 collars 1.5x0.237 sleeve contact,carriage,"mast wall, inside",0.2,181916,2673.0,,13090.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,"mast wall, inside",0.3,75197,2495.0,,14030.0
+TJ4 collars 1.5x0.237 sleeve contact,carriage,"sleeve collars, outside",0.2,181916,2490.0,,14060.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,"sleeve collars, outside",0.3,75197,2470.0,,14170.0
+TJ4 collars 1.5x0.237 sleeve contact,carriage,"sleeve wall, outside",0.2,181916,1309.0,,26740.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,"sleeve wall, outside",0.3,75197,1288.0,,27180.0
+TJ4 collars 1.5x0.237 sleeve contact,carriage,toe,0.2,181916,1795.0,2222.0,20050.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,toe,0.3,75197,1746.0,2222.0,20610.0
 TJ4 pad contact,mast and base,base plate,0.15,247441,3997.0,4479.0,9010.0
 TJ4 pad contact,mast and base,base plate,0.2,122374,3831.0,4479.0,9400.0
