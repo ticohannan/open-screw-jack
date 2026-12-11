@@ -28,6 +28,7 @@ RATED_CASES = {                 # solid cases that describe the build more truly
     "sleeve contact": "the sleeve bearing on the mast through contact",
     "pad contact": "the pad free to part from the base plate",
     "weld fillet": "the mast joined to the base plate only by its fillet weld",
+    "weld fillet pad contact": "the mast joined only by its fillet weld, on a pad free to part from the base plate",
 }
 DERATE_CASES = {                # the beam badly seated on the lip: not the rating, a lower figure printed beside it
     "toe tip": "beam on the outer third of the lip",
@@ -121,6 +122,14 @@ class Carriage:
                     rows.append(dict(build=self.key, toe=hn, toe_height_in=round(h, 2), beam=seat, direction=dn, lever_in=round(lever, 2), tip_share=round(sh, 3),
                                      tip_lean_deg=round(math.degrees(math.atan(sh)), 1), slides_first=sh > PAD_MU,
                                      limit_share=round(min(sh, PAD_MU), 3), limit_lean_deg=round(math.degrees(math.atan(min(sh, PAD_MU))), 1)))
+        # the carriage turning about the round mast: a side force on the toe is resisted only by friction on the ram's seat
+        # and where the sleeve bears on the mast (the two band forces H = P e / lever each, at the mast's radius)
+        a_t = abs(self.x_toe - self.x_mast); a_r = abs(self.x_mast); r = self.mast_pipe.OD / 2
+        for nm, mu_ram, mu_sl in (("sleeve greased, ram seat dry", MU["dry"], MU["greased"]), ("sleeve and ram seat greased", MU["greased"], MU["greased"])):
+            sh = (mu_ram * a_r + mu_sl * 2 * self.e / self.lever * r) / a_t
+            rows.append(dict(build=self.key, toe="any height", toe_height_in=float("nan"), beam="anywhere on the lip", direction=f"sideways, the carriage swinging about the mast ({nm})",
+                             lever_in=round(a_t, 2), tip_share=round(sh, 3), tip_lean_deg=round(math.degrees(math.atan(sh)), 1), slides_first=sh > PAD_MU,
+                             limit_share=round(min(sh, PAD_MU), 3), limit_lean_deg=round(math.degrees(math.atan(min(sh, PAD_MU))), 1), first="swings" if sh <= PAD_MU else f"slides at {PAD_MU:g}"))
         return rows
 
     def ram_force(self, P, mu):

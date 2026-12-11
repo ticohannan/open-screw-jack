@@ -20,7 +20,7 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 | de-rated: beam on the outer third of the lip | 5,680 lb (25.3 kN) | 5,060 lb (22.5 kN) (below the load sized for) |
 | de-rated: beam on one side third of the lip's width | 5,680 lb (25.3 kN) | 5,060 lb (22.5 kN) (below the load sized for) |
 | lowest hand check | 5,680 lb (25.3 kN): toe on the beam's underside: side-grain bearing | 6,810 lb (30.3 kN): toe on the beam's underside: side-grain bearing |
-| lowest first yield in the solid models rated on | 5,870 lb (26.1 kN) | 5,060 lb (22.5 kN) |
+| lowest first yield in the solid models rated on | 5,730 lb (25.5 kN) | 5,060 lb (22.5 kN) |
 | target it was sized for | 4,560 lb (20.3 kN) | 6,080 lb (27.0 kN) (**not met**) |
 | smallest gap the toe goes under | 1-5/8 in (41 mm) | 1-5/8 in (41 mm) |
 | lift in one setting (the jack's hydraulic stroke, estimated*) | 3.7 in (94 mm) | 4.1 in (103 mm) |
@@ -143,12 +143,36 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 base 1x8+2 | mast and base | 0.15 in (3.8 mm) | 373,061 | pad under the plate, mean over 1 in (25.4 mm) square | 32 | 30 | 1.08 | 11,650 lb (51.8 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 179,299 | pad under the plate, mean over 1 in (25.4 mm) square | 33 | 30 | 1.09 | 11,610 lb (51.6 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 71,896 | pad under the plate, mean over 1 in (25.4 mm) square | 33 | 30 | 1.09 | 11,560 lb (51.4 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | apron | 3,759 | 3,556 | 1.06 | 9,580 lb (42.6 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | arms | 2,206 | 2,500 | 0.88 | 16,320 lb (72.6 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | mast wall, inside | 3,500 | no hand check | none | 10,000 lb (44.5 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | sleeve collars, outside | 3,950 | no hand check | none | 8,860 lb (39.4 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | sleeve wall, outside | 1,824 | no hand check | none | 19,190 lb (85.4 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | toe | 2,144 | 2,667 | 0.80 | 16,790 lb (74.7 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 206,436 | apron | 3,757 | 3,556 | 1.06 | 9,580 lb (42.6 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | apron | 3,760 | 3,556 | 1.06 | 9,580 lb (42.6 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 206,436 | arms | 2,122 | 2,500 | 0.85 | 16,960 lb (75.4 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | arms | 3,154 | 2,500 | 1.26 | 11,410 lb (50.8 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 206,436 | mast wall, inside | 3,560 | no hand check | none | 9,830 lb (43.7 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | mast wall, inside | 3,230 | no hand check | none | 10,830 lb (48.2 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 206,436 | sleeve collars, outside | 3,702 | no hand check | none | 9,450 lb (42.0 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | sleeve collars, outside | 3,661 | no hand check | none | 9,560 lb (42.5 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 206,436 | sleeve wall, outside | 1,629 | no hand check | none | 21,480 lb (95.5 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | sleeve wall, outside | 1,808 | no hand check | none | 19,360 lb (86.1 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 206,436 | toe | 2,154 | 2,667 | 0.81 | 16,710 lb (74.3 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | toe | 2,117 | 2,667 | 0.79 | 17,010 lb (75.7 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 202,937 | apron | 4,579 | 3,556 | 1.29 | 7,860 lb (35.0 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 202,937 | arms | 3,707 | 2,500 | 1.48 | 9,710 lb (43.2 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 202,937 | mast wall, inside | 3,585 | no hand check | none | 9,760 lb (43.4 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 202,937 | sleeve collars, outside | 3,673 | no hand check | none | 9,530 lb (42.4 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 202,937 | sleeve wall, outside | 1,716 | no hand check | none | 20,400 lb (90.7 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 202,937 | toe | 3,198 | 2,667 | 1.20 | 11,260 lb (50.1 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | apron | 5,590 | 3,556 | 1.57 | 6,440 lb (28.6 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | arms | 2,746 | 2,500 | 1.10 | 13,110 lb (58.3 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | mast wall, inside | 4,178 | no hand check | none | 8,380 lb (37.3 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | sleeve collars, outside | 4,461 | no hand check | none | 7,850 lb (34.9 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | sleeve wall, outside | 1,941 | no hand check | none | 18,030 lb (80.2 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | toe | 3,869 | 2,667 | 1.45 | 9,310 lb (41.4 kN) |
 | TJ12 pad contact | mast and base | 0.15 in (3.8 mm) | 299,894 | base plate | 4,516 | 4,934 | 0.92 | 7,970 lb (35.5 kN) |
 | TJ12 pad contact | mast and base | 0.2 in (5.1 mm) | 147,982 | base plate | 4,431 | 4,934 | 0.90 | 8,130 lb (36.2 kN) |
 | TJ12 pad contact | mast and base | 0.3 in (7.6 mm) | 59,966 | base plate | 4,369 | 4,934 | 0.89 | 8,240 lb (36.7 kN) |
@@ -253,6 +277,18 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 base 1x8+2 | mast and base | 0.15 in (3.8 mm) | 309,709 | pad under the plate, mean over 1 in (25.4 mm) square | 32 | 32 | 1.00 | 11,820 lb (52.6 kN) |
 | TJ4 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 149,663 | pad under the plate, mean over 1 in (25.4 mm) square | 32 | 32 | 0.99 | 11,890 lb (52.9 kN) |
 | TJ4 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 58,517 | pad under the plate, mean over 1 in (25.4 mm) square | 31 | 32 | 0.98 | 12,060 lb (53.6 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | apron | 3,241 | 3,111 | 1.04 | 11,110 lb (49.4 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | apron | 3,231 | 3,111 | 1.04 | 11,140 lb (49.6 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | arms | 1,590 | 2,031 | 0.78 | 22,640 lb (100.7 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | arms | 2,394 | 2,031 | 1.18 | 15,040 lb (66.9 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | mast wall, inside | 2,673 | no hand check | none | 13,090 lb (58.2 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | mast wall, inside | 2,495 | no hand check | none | 14,030 lb (62.4 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | sleeve collars, outside | 2,490 | no hand check | none | 14,060 lb (62.5 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | sleeve collars, outside | 2,470 | no hand check | none | 14,170 lb (63.0 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | sleeve wall, outside | 1,309 | no hand check | none | 26,740 lb (118.9 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | sleeve wall, outside | 1,288 | no hand check | none | 27,180 lb (120.9 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | toe | 1,795 | 2,222 | 0.81 | 20,050 lb (89.2 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | toe | 1,746 | 2,222 | 0.79 | 20,610 lb (91.7 kN) |
 | TJ4 pad contact | mast and base | 0.15 in (3.8 mm) | 247,441 | base plate | 3,997 | 4,479 | 0.89 | 9,010 lb (40.1 kN) |
 | TJ4 pad contact | mast and base | 0.2 in (5.1 mm) | 122,374 | base plate | 3,831 | 4,479 | 0.86 | 9,400 lb (41.8 kN) |
 | TJ4 pad contact | mast and base | 0.3 in (7.6 mm) | 48,679 | base plate | 3,884 | 4,479 | 0.87 | 9,270 lb (41.2 kN) |
@@ -265,14 +301,19 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 pad contact | mast and base | 0.15 in (3.8 mm) | 247,441 | pad under the plate, mean over 1 in (25.4 mm) square | 48 | 43 | 1.12 | 7,890 lb (35.1 kN) |
 | TJ4 pad contact | mast and base | 0.2 in (5.1 mm) | 122,374 | pad under the plate, mean over 1 in (25.4 mm) square | 49 | 43 | 1.14 | 7,690 lb (34.2 kN) |
 | TJ4 pad contact | mast and base | 0.3 in (7.6 mm) | 48,679 | pad under the plate, mean over 1 in (25.4 mm) square | 46 | 43 | 1.06 | 8,280 lb (36.8 kN) |
+| TJ4 sleeve contact | carriage | 0.15 in (3.8 mm) | 339,190 | apron | 3,236 | 3,111 | 1.04 | 11,120 lb (49.5 kN) |
 | TJ4 sleeve contact | carriage | 0.2 in (5.1 mm) | 169,057 | apron | 3,244 | 3,111 | 1.04 | 11,100 lb (49.4 kN) |
 | TJ4 sleeve contact | carriage | 0.3 in (7.6 mm) | 69,715 | apron | 3,228 | 3,111 | 1.04 | 11,150 lb (49.6 kN) |
+| TJ4 sleeve contact | carriage | 0.15 in (3.8 mm) | 339,190 | arms | 1,902 | 2,031 | 0.94 | 18,930 lb (84.2 kN) |
 | TJ4 sleeve contact | carriage | 0.2 in (5.1 mm) | 169,057 | arms | 1,566 | 2,031 | 0.77 | 22,980 lb (102.2 kN) |
 | TJ4 sleeve contact | carriage | 0.3 in (7.6 mm) | 69,715 | arms | 2,752 | 2,031 | 1.35 | 13,080 lb (58.2 kN) |
+| TJ4 sleeve contact | carriage | 0.15 in (3.8 mm) | 339,190 | mast wall, inside | 2,078 | no hand check | none | 16,840 lb (74.9 kN) |
 | TJ4 sleeve contact | carriage | 0.2 in (5.1 mm) | 169,057 | mast wall, inside | 1,968 | no hand check | none | 17,780 lb (79.1 kN) |
 | TJ4 sleeve contact | carriage | 0.3 in (7.6 mm) | 69,715 | mast wall, inside | 1,841 | no hand check | none | 19,010 lb (84.6 kN) |
+| TJ4 sleeve contact | carriage | 0.15 in (3.8 mm) | 339,190 | sleeve wall, outside | 6,113 | no hand check | none | 5,730 lb (25.5 kN) |
 | TJ4 sleeve contact | carriage | 0.2 in (5.1 mm) | 169,057 | sleeve wall, outside | 5,965 | no hand check | none | 5,870 lb (26.1 kN) |
 | TJ4 sleeve contact | carriage | 0.3 in (7.6 mm) | 69,715 | sleeve wall, outside | 5,991 | no hand check | none | 5,840 lb (26.0 kN) |
+| TJ4 sleeve contact | carriage | 0.15 in (3.8 mm) | 339,190 | toe | 1,813 | 2,222 | 0.82 | 19,850 lb (88.3 kN) |
 | TJ4 sleeve contact | carriage | 0.2 in (5.1 mm) | 169,057 | toe | 1,777 | 2,222 | 0.80 | 20,260 lb (90.1 kN) |
 | TJ4 sleeve contact | carriage | 0.3 in (7.6 mm) | 69,715 | toe | 1,743 | 2,222 | 0.78 | 20,660 lb (91.9 kN) |
 | TJ4 toe edge | carriage | 0.15 in (3.8 mm) | 277,156 | apron | 4,152 | 3,111 | 1.33 | 8,670 lb (38.6 kN) |
@@ -315,16 +356,34 @@ How the rating reads this table: each reading on its finest mesh. The pad is rat
 
 ### Harder cases
 
-The same models with the load, the supports or the joints made truer to the build or less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. Rated on (the rating is the lowest reading over these and the build as modeled): *sleeve contact*; *pad contact*; *weld fillet*. Printed beside the rating as de-rated figures, for a beam that is not fully seated on the lip: *toe tip*; *toe edge*. Anything else in the table is a trial. *toe tip*: the beam on the outer third of the lip; *toe edge*: the beam on one side third of the lip's width; *weld fillet*: the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat); *sleeve contact*: the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends; *pad contact*: the pad free to part from the base plate (pushes only, friction 0.3*).
+The same models with the load, the supports or the joints made truer to the build or less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. Rated on (the rating is the lowest reading over these and the build as modeled): *sleeve contact*; *pad contact*; *weld fillet*; *weld fillet pad contact*. Printed beside the rating as de-rated figures, for a beam that is not fully seated on the lip: *toe tip*; *toe edge*. Anything else in the table is a trial. *toe tip*: the beam on the outer third of the lip; *toe edge*: the beam on one side third of the lip's width; *weld fillet*: the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat); *sleeve contact*: the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends; *pad contact*: the pad free to part from the base plate (pushes only, friction 0.3*).
 
 | build | case | reading | mesh | psi per 1,000 lb (4.45 kN) on the toe | as built | ratio | first yield at |
 |---|---|---|---|---|---|---|---|
-| TJ12 | collars 1.5x0.237 sleeve contact | apron | 0.3 in (7.6 mm) | 3,760 | 3,764 | 1.00 | 9,580 lb (42.6 kN) |
-| TJ12 | collars 1.5x0.237 sleeve contact | arms | 0.3 in (7.6 mm) | 3,154 | 6,174 | 0.51 | 11,410 lb (50.8 kN) |
-| TJ12 | collars 1.5x0.237 sleeve contact | mast wall, inside | 0.3 in (7.6 mm) | 3,230 | not run | - | 10,830 lb (48.2 kN) |
-| TJ12 | collars 1.5x0.237 sleeve contact | sleeve collars, outside | 0.3 in (7.6 mm) | 3,661 | not run | - | 9,560 lb (42.5 kN) |
-| TJ12 | collars 1.5x0.237 sleeve contact | sleeve wall, outside | 0.3 in (7.6 mm) | 1,808 | not run | - | 19,360 lb (86.1 kN) |
-| TJ12 | collars 1.5x0.237 sleeve contact | toe | 0.3 in (7.6 mm) | 2,117 | 2,097 | 1.01 | 17,010 lb (75.7 kN) |
+| TJ12 | collars 1.0x0.237 sleeve contact | apron | 0.2 in (5.1 mm) | 3,759 | 3,766 | 1.00 | 9,580 lb (42.6 kN) |
+| TJ12 | collars 1.0x0.237 sleeve contact | arms | 0.2 in (5.1 mm) | 2,206 | 4,380 | 0.50 | 16,320 lb (72.6 kN) |
+| TJ12 | collars 1.0x0.237 sleeve contact | mast wall, inside | 0.2 in (5.1 mm) | 3,500 | not run | - | 10,000 lb (44.5 kN) |
+| TJ12 | collars 1.0x0.237 sleeve contact | sleeve collars, outside | 0.2 in (5.1 mm) | 3,950 | not run | - | 8,860 lb (39.4 kN) |
+| TJ12 | collars 1.0x0.237 sleeve contact | sleeve wall, outside | 0.2 in (5.1 mm) | 1,824 | not run | - | 19,190 lb (85.4 kN) |
+| TJ12 | collars 1.0x0.237 sleeve contact | toe | 0.2 in (5.1 mm) | 2,144 | 2,145 | 1.00 | 16,790 lb (74.7 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | apron | 0.2 in (5.1 mm) | 3,757 | 3,766 | 1.00 | 9,580 lb (42.6 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | arms | 0.2 in (5.1 mm) | 2,122 | 4,380 | 0.48 | 16,960 lb (75.4 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | mast wall, inside | 0.2 in (5.1 mm) | 3,560 | not run | - | 9,830 lb (43.7 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | sleeve collars, outside | 0.2 in (5.1 mm) | 3,702 | not run | - | 9,450 lb (42.0 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | sleeve wall, outside | 0.2 in (5.1 mm) | 1,629 | not run | - | 21,480 lb (95.5 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact | toe | 0.2 in (5.1 mm) | 2,154 | 2,145 | 1.00 | 16,710 lb (74.3 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe edge | apron | 0.2 in (5.1 mm) | 4,579 | 3,766 | 1.22 | 7,860 lb (35.0 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe edge | arms | 0.2 in (5.1 mm) | 3,707 | 4,380 | 0.85 | 9,710 lb (43.2 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe edge | mast wall, inside | 0.2 in (5.1 mm) | 3,585 | not run | - | 9,760 lb (43.4 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe edge | sleeve collars, outside | 0.2 in (5.1 mm) | 3,673 | not run | - | 9,530 lb (42.4 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe edge | sleeve wall, outside | 0.2 in (5.1 mm) | 1,716 | not run | - | 20,400 lb (90.7 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe edge | toe | 0.2 in (5.1 mm) | 3,198 | 2,145 | 1.49 | 11,260 lb (50.1 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe tip | apron | 0.2 in (5.1 mm) | 5,590 | 3,766 | 1.48 | 6,440 lb (28.6 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe tip | arms | 0.2 in (5.1 mm) | 2,746 | 4,380 | 0.63 | 13,110 lb (58.3 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe tip | mast wall, inside | 0.2 in (5.1 mm) | 4,178 | not run | - | 8,380 lb (37.3 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe tip | sleeve collars, outside | 0.2 in (5.1 mm) | 4,461 | not run | - | 7,850 lb (34.9 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe tip | sleeve wall, outside | 0.2 in (5.1 mm) | 1,941 | not run | - | 18,030 lb (80.2 kN) |
+| TJ12 | collars 1.5x0.237 sleeve contact toe tip | toe | 0.2 in (5.1 mm) | 3,869 | 2,145 | 1.80 | 9,310 lb (41.4 kN) |
 | TJ12 | pad contact | base plate | 0.15 in (3.8 mm) | 4,516 | 321 | 14.07 | 7,970 lb (35.5 kN) |
 | TJ12 | pad contact | mast | 0.15 in (3.8 mm) | 5,524 | 3,215 | 1.72 | 6,340 lb (28.2 kN) |
 | TJ12 | pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 47 | 52 | 0.90 | 8,090 lb (36.0 kN) |
@@ -343,14 +402,20 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ12 | weld fillet | mast | 0.15 in (3.8 mm) | 5,275 | 3,215 | 1.64 | 6,640 lb (29.5 kN) |
 | TJ12 | weld fillet | mast weld, on the throat | 0.15 in (3.8 mm) | 2,732 | not run | - | 7,690 lb (34.2 kN) |
 | TJ12 | weld fillet | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 51 | 52 | 0.99 | 7,370 lb (32.8 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | apron | 0.2 in (5.1 mm) | 3,241 | 3,237 | 1.00 | 11,110 lb (49.4 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | arms | 0.2 in (5.1 mm) | 1,590 | 3,546 | 0.45 | 22,640 lb (100.7 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | mast wall, inside | 0.2 in (5.1 mm) | 2,673 | not run | - | 13,090 lb (58.2 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | sleeve collars, outside | 0.2 in (5.1 mm) | 2,490 | not run | - | 14,060 lb (62.5 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | sleeve wall, outside | 0.2 in (5.1 mm) | 1,309 | not run | - | 26,740 lb (118.9 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | toe | 0.2 in (5.1 mm) | 1,795 | 1,790 | 1.00 | 20,050 lb (89.2 kN) |
 | TJ4 | pad contact | base plate | 0.15 in (3.8 mm) | 3,997 | 400 | 9.99 | 9,010 lb (40.1 kN) |
 | TJ4 | pad contact | mast | 0.15 in (3.8 mm) | 5,384 | 4,047 | 1.33 | 6,500 lb (28.9 kN) |
 | TJ4 | pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 48 | 53 | 0.90 | 7,890 lb (35.1 kN) |
-| TJ4 | sleeve contact | apron | 0.2 in (5.1 mm) | 3,244 | 3,237 | 1.00 | 11,100 lb (49.4 kN) |
-| TJ4 | sleeve contact | arms | 0.2 in (5.1 mm) | 1,566 | 3,546 | 0.44 | 22,980 lb (102.2 kN) |
-| TJ4 | sleeve contact | mast wall, inside | 0.2 in (5.1 mm) | 1,968 | not run | - | 17,780 lb (79.1 kN) |
-| TJ4 | sleeve contact | sleeve wall, outside | 0.2 in (5.1 mm) | 5,965 | not run | - | 5,870 lb (26.1 kN) |
-| TJ4 | sleeve contact | toe | 0.2 in (5.1 mm) | 1,777 | 1,790 | 0.99 | 20,260 lb (90.1 kN) |
+| TJ4 | sleeve contact | apron | 0.15 in (3.8 mm) | 3,236 | 3,235 | 1.00 | 11,120 lb (49.5 kN) |
+| TJ4 | sleeve contact | arms | 0.15 in (3.8 mm) | 1,902 | 3,550 | 0.54 | 18,930 lb (84.2 kN) |
+| TJ4 | sleeve contact | mast wall, inside | 0.15 in (3.8 mm) | 2,078 | not run | - | 16,840 lb (74.9 kN) |
+| TJ4 | sleeve contact | sleeve wall, outside | 0.15 in (3.8 mm) | 6,113 | not run | - | 5,730 lb (25.5 kN) |
+| TJ4 | sleeve contact | toe | 0.15 in (3.8 mm) | 1,813 | 1,812 | 1.00 | 19,850 lb (88.3 kN) |
 | TJ4 | toe edge | apron | 0.15 in (3.8 mm) | 4,152 | 3,235 | 1.28 | 8,670 lb (38.6 kN) |
 | TJ4 | toe edge | arms | 0.15 in (3.8 mm) | 4,680 | 3,550 | 1.32 | 7,690 lb (34.2 kN) |
 | TJ4 | toe edge | toe | 0.15 in (3.8 mm) | 2,720 | 1,812 | 1.50 | 13,240 lb (58.9 kN) |
@@ -395,6 +460,8 @@ Hand check, the carriage as a rigid body on its base plate: the side force on th
 | TJ4 | full lift | on the outer third of the lip | forward, away from the mast | 2.42 in (61.5 mm) | 5.34 in (136 mm) | 0.45 | slides at 0.3 | 16.7 deg |
 | TJ4 | full lift | on one side third of the lip | sideways | 1 in (25.4 mm) | 5.34 in (136 mm) | 0.19 | tips | 10.6 deg |
 | TJ4 | full lift | on one side third of the lip | forward, away from the mast | 3.25 in (82.5 mm) | 5.34 in (136 mm) | 0.61 | slides at 0.3 | 16.7 deg |
+| TJ4 | any height | anywhere on the lip | sideways, the carriage swinging about the mast (sleeve greased, ram seat dry) | 7.88 in (200 mm) | any | 0.39 | slides at 0.3 | 16.7 deg |
+| TJ4 | any height | anywhere on the lip | sideways, the carriage swinging about the mast (sleeve and ram seat greased) | 7.88 in (200 mm) | any | 0.11 | swings | 6.2 deg |
 | TJ12 | toe down | fully seated | sideways | 3 in (76.2 mm) | 1.62 in (41.1 mm) | 1.85 | slides at 0.3 | 16.7 deg |
 | TJ12 | toe down | fully seated | forward, away from the mast | 3.5 in (88.9 mm) | 1.62 in (41.1 mm) | 2.15 | slides at 0.3 | 16.7 deg |
 | TJ12 | toe down | on the outer third of the lip | sideways | 3 in (76.2 mm) | 1.62 in (41.1 mm) | 1.85 | slides at 0.3 | 16.7 deg |
@@ -407,8 +474,10 @@ Hand check, the carriage as a rigid body on its base plate: the side force on th
 | TJ12 | full lift | on the outer third of the lip | forward, away from the mast | 2.5 in (63.5 mm) | 5.68 in (144 mm) | 0.44 | slides at 0.3 | 16.7 deg |
 | TJ12 | full lift | on one side third of the lip | sideways | 1 in (25.4 mm) | 5.68 in (144 mm) | 0.18 | tips | 10 deg |
 | TJ12 | full lift | on one side third of the lip | forward, away from the mast | 3.5 in (88.9 mm) | 5.68 in (144 mm) | 0.62 | slides at 0.3 | 16.7 deg |
+| TJ12 | any height | anywhere on the lip | sideways, the carriage swinging about the mast (sleeve greased, ram seat dry) | 9.75 in (248 mm) | any | 0.40 | slides at 0.3 | 16.7 deg |
+| TJ12 | any height | anywhere on the lip | sideways, the carriage swinging about the mast (sleeve and ram seat greased) | 9.75 in (248 mm) | any | 0.12 | swings | 6.6 deg |
 
-Lowest: TJ12, full lift, the beam on one side third of the lip, sideways: 0.18 of the load, a slope of 10 deg. Fully seated, the carriage slides before it tips in every case, at 0.3 of the load (16.7 deg). Seat the beam across the full width of the lip, keep the base plate level on its pad, and stop if the beam starts to walk sideways. Not in this check: the pad and the ground giving way under one edge, the carriage tilting in the sleeve's play, and the base plate bending; no solid model has pushed the carriage sideways yet.
+Lowest: TJ4, any height, the beam anywhere on the lip, sideways, the carriage swinging about the mast (sleeve and ram seat greased): 0.11 of the load, a slope of 6.2 deg. Fully seated, the carriage slides before it tips in every case of tipping, at 0.3 of the load (16.7 deg). Seat the beam across the full width of the lip, keep the base plate level on its pad, and stop if the beam starts to walk sideways. The mast and sleeve are round, so nothing but friction stops the carriage swinging about the mast: with the ram's seat greased as well as the sleeve, a side force of 0.11 of the load turns it. Grease the mast, never the ram's seat; a key between sleeve and mast, or a square mast, would take this case away and has not been designed. Not in this check: the pad and the ground giving way under one edge, the carriage tilting in the sleeve's play, and the base plate bending; no solid model has pushed the carriage sideways yet.
 
 ## Why these sizes
 

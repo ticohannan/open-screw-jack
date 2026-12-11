@@ -223,7 +223,7 @@ if len(fe):
     tr = sorted(k for k in fe.build.unique() if " base " in k)
     ot = sorted(k for k in fe.build.unique() if k not in toe.BUILDS and " base " not in k)
     if ot:
-        names = {"toe tip": "the beam on the outer third of the lip", "toe edge": "the beam on one side third of the lip's width", "weld fillet": "the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat)", "sleeve contact": "the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends", "pad contact": "the pad free to part from the base plate (pushes only, friction " + f"{toe.PAD_MU:g}*)"}
+        names = {"toe tip": "the beam on the outer third of the lip", "toe edge": "the beam on one side third of the lip's width", "weld fillet pad contact": "both of the next two at once", "weld fillet": "the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat)", "sleeve contact": "the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends", "pad contact": "the pad free to part from the base plate (pushes only, friction " + f"{toe.PAD_MU:g}*)"}
         L += ["### Harder cases", "",
               "The same models with the load, the supports or the joints made truer to the build or less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. "
               "Rated on (the rating is the lowest reading over these and the build as modeled): " + "; ".join(f"*{k}*" for k in toe.RATED_CASES) + ". "
@@ -257,10 +257,13 @@ L += ["## Tipping and sliding", "",
       f"Steel on wood is taken at a friction of {toe.PAD_MU:g}*, so where tipping needs more than that share the toe or the base slides first. The carriage's own weight is left out.", "",
       "| build | toe | beam on the lip | direction | lever | toe's height | tips at this share of the load | first to go | limit as a slope |", "|---|---|---|---|---|---|---|---|---|"]
 for r in stab.itertuples():
-    L.append(f"| {r.build} | {r.toe} | {r.beam} | {r.direction} | {r.lever_in:g} in | {r.toe_height_in:g} in | {r.tip_share:.2f} | {'slides at ' + format(toe.PAD_MU, 'g') if r.slides_first else 'tips'} | {r.limit_lean_deg:g} deg |")
+    L.append(f"| {r.build} | {r.toe} | {r.beam} | {r.direction} | {r.lever_in:g} in | {(format(r.toe_height_in, 'g') + ' in') if r.toe_height_in == r.toe_height_in else 'any'} | {r.tip_share:.2f} | {r.first if isinstance(getattr(r, 'first', None), str) else ('slides at ' + format(toe.PAD_MU, 'g') if r.slides_first else 'tips')} | {r.limit_lean_deg:g} deg |")
 L += ["", f"Lowest: {lowest.build}, {lowest.toe}, the beam {lowest.beam}, {lowest.direction}: {lowest.limit_share:.2f} of the load, a slope of {lowest.limit_lean_deg:g} deg. "
-      f"Fully seated, the carriage slides before it tips in every case, at {toe.PAD_MU:g} of the load ({stab[stab.beam == 'fully seated'].limit_lean_deg.max():g} deg). "
+      f"Fully seated, the carriage slides before it tips in every case of tipping, at {toe.PAD_MU:g} of the load ({stab[stab.beam == 'fully seated'].limit_lean_deg.max():g} deg). "
       "Seat the beam across the full width of the lip, keep the base plate level on its pad, and stop if the beam starts to walk sideways. "
+      "The mast and sleeve are round, so nothing but friction stops the carriage swinging about the mast: with the ram's seat greased as well as the sleeve, "
+      f"a side force of {stab[stab.direction.str.contains('ram seat greased')].tip_share.min():.2f} of the load turns it. Grease the mast, never the ram's seat; "
+      "a key between sleeve and mast, or a square mast, would take this case away and has not been designed. "
       "Not in this check: the pad and the ground giving way under one edge, the carriage tilting in the sleeve's play, and the base plate bending; no solid model has pushed the carriage sideways yet.", ""]
 L += ["## Why these sizes", "",
       "From a search over stock sizes: mast pipe 2, 2-1/2 or 3 in; sleeve 6, 8 or 10 in; arms 3 x 3/8, 4 x 3/8 or 4 x 1/2; front bar 4 or 6 in wide, 1/2 or 3/4 thick; lip 1-1/2 to 3 in; base bar 6 or 8 in wide, 3/8 to 3/4 thick, "
