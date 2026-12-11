@@ -238,6 +238,11 @@ TJ4 base 1.25x6+2 weld fillet pad contact,mast and base,mast,0.2,160499,6120.0,4
 TJ4 base 1.25x6+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.2,160499,3330.0,3541.0,6310.0
 TJ4 base 1.25x6+2 weld fillet pad contact,mast and base,pad under the plate,0.2,160499,61.0,43.0,6220.0
 TJ4 base 1.25x6+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,160499,29.8,43.0,12720.0
+TJ4 base 1.25x8+2 weld fillet pad contact,mast and base,base plate,0.2,185625,1080.0,1209.0,33330.0
+TJ4 base 1.25x8+2 weld fillet pad contact,mast and base,mast,0.2,185625,5825.0,4044.0,6010.0
+TJ4 base 1.25x8+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.2,185625,3301.0,3541.0,6360.0
+TJ4 base 1.25x8+2 weld fillet pad contact,mast and base,pad under the plate,0.2,185625,45.0,32.0,8330.0
+TJ4 base 1.25x8+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,185625,22.7,32.0,16690.0
 TJ4 base 1x6+2,mast and base,base plate,0.2,127487,488.0,2519.0,73700.0
 TJ4 base 1x6+2,mast and base,mast,0.2,127487,4014.0,4044.0,8720.0
 TJ4 base 1x6+2,mast and base,pad under the plate,0.2,127487,79.0,43.0,4770.0
