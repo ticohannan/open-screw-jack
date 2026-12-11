@@ -44,7 +44,7 @@ def merge_rows(name, df, keys):
     """Write df into results/tables/<name>, replacing rows with the same keys and keeping the others."""
     old = pd.read_csv(TAB / name) if (TAB / name).exists() else pd.DataFrame()
     if len(old) and all(k in old.columns for k in keys):
-        kk = lambda d: d[keys].astype(str).agg("|".join, axis=1)
+        kk = lambda d: d[keys].astype(object).where(d[keys].notna(), "").astype(str).agg("|".join, axis=1)   # an empty cell must become text too
         old = old[~kk(old).isin(set(kk(df)))]
     out = pd.concat([old, df]) if len(old) else df
     out.sort_values(keys).to_csv(TAB / name, index=False)

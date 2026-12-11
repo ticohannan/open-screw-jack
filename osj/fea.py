@@ -297,7 +297,8 @@ class Solid:
     @_timed("solve")
     def run(self, job, timeout=1500):
         """Run ccx. With the environment variable OSJ_REUSE=1 an existing result is kept and only re-read
-        (Gmsh meshes the same geometry identically, so node numbers match).
+        (Gmsh meshes the same geometry identically, so node numbers match); OSJ_REUSE=sta does the same and returns
+        non-zero when the kept run did not reach the end of its last step.
 
         If the run ends without converging (a non-zero exit that is not the time limit), it is tried again down a
         ladder of changed decks when OSJ_LADDER names one (e.g. "small_step,soft_contact"; unset: no retry, since
@@ -312,6 +313,11 @@ class Solid:
         if os.environ.get("OSJ_REUSE") and (self.dir / f"{job}.dat").exists() and (self.dir / f"{job}.frd").exists():
             lj = self.dir / f"{job}_ladder.json"
             self.ladder = json.loads(lj.read_text()) if lj.exists() else dict(used="base", attempts=[])
+            if os.environ["OSJ_REUSE"] == "sta":            # say whether the kept run reached the end of its last step, from its .sta file
+                sta, inp = self.dir / f"{job}.sta", self.dir / f"{job}.inp"
+                rows = [ln.split() for ln in sta.read_text().splitlines() if ln.split() and ln.split()[0].isdigit()] if sta.exists() else []
+                steps = inp.read_text().upper().count("*STEP") if inp.exists() else 0
+                return 0 if rows and int(rows[-1][0]) == steps and abs(float(rows[-1][5]) - 1.0) < 1e-6 else 1
             return 0
         timeout = int(os.environ.get("OSJ_CCX_TIMEOUT", timeout))                               # seconds; long plastic runs
         t_end = time.time() + timeout
