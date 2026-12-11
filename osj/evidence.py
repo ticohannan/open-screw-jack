@@ -173,7 +173,7 @@ TOOLS = [
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh). "
               "Shop-built joints that put the posts in line (a welded saddle with three or four bolts, wood scabs): bolts, seat plate and welds by hand, the column with the bolt holes' slack "
               "as a kink at the joint by a second-order frame model; cut lists, build and use steps, a drawing.",
-         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: the solid model of the saddle on its bolts (case f21 of `analysis/03_solid_fea.py`) has no fine-mesh result yet; row tear-out, splitting of the scabs and creep "
+         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: the solid model of the saddle on its bolts (case f21 of `analysis/03_solid_fea.py`) has one coarse mesh, recorded in the history and not yet on the page; row tear-out, splitting of the scabs and creep "
                  "of the bolted wood not checked; nut and washer prices not read; no fabrication sheet or drill template."),
     dict(id="fasteners", title="Nails and lags", page="tools/fasteners.md",
          done="Hand only: NDS lateral and withdrawal values for one nail and one lag, a cleat as a nail group, a nailed ledger lifted by posts, a lag group at a brace end.",
@@ -243,11 +243,31 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-11", item="box cribs, sideways push", kind="result corrected",
+         was="The tall long cribs' push runs stopped early, and the entry of 2026-12-10 put it down to pieces the model holds too weakly: with their own weight on, the pieces were expected to stay put and the runs to finish.",
+         now="With every piece's own weight in the model the runs still stop: the long crib of 8 layers at 0.47 in of travel with the side force at 0.254 of the load, which is its hand tipping share; "
+             "the long crib of 12 layers at 0.26 in at 0.149 (hand 0.176); the short crib of 4 layers at 0.18 in at 0.390 (hand 0.357). The short crib of 8 layers finishes at 0.187 (hand 0.179). "
+             "The stop is the crib reaching the side force at which it tips, not loose pieces; the solver cannot follow a crib past that point under a forced travel. No rating changes.",
+         why="The own-weight runs took away the explanation and the hand tipping share fits three of the four within 10 %. The 12-layer long crib stops 15 % short of it and is still unexplained.",
+         page="tools/cribs.md"),
+    dict(date="2026-12-11", item="slope limits of the welded heads", kind="result confirmed",
+         was="Rated slope limits came from a bed of wood columns under the head, at one and at four times the hand bearing stiffness, rated at the lower.",
+         now="With one solid orthotropic piece of the beam in place of the column bed the limits are 0.214 deg (C1, 6,080 lb, 0.2 and 0.15 in meshes agree), 0.267 deg (C1A), 0.239 deg (S1) and 0.173 deg (J1, 5,080 lb): "
+             "each lies between the two column-bed readings, 7 to 14 % above the rated one. The ratings stand. The solid-beam rows are in `results/tables/fea_slope.csv` (wood = beam) and not yet on a page.",
+         why="The column bed was the one part of the slope model that was not a solid; the check says the stiffer bed is the safe side of it.",
+         page="head_options.md"),
+    dict(date="2026-12-11", item="timber shores, welded saddle", kind="result confirmed",
+         was="The saddle's bolts, seat and stiffness were hand figures only.",
+         now="Solid model of the saddle carried on its bolts through contact, at the joint's hand limit, 0.3 in mesh only: it slips 0.009 in; the wood's mean bearing on the worst hole is 838 psi (three bolts) and 868 psi (four) "
+             "against 781 and 742 psi by hand and a dowel bearing strength of 6,160 psi; bolts 19 and 21 ksi against 45; the seat plate 9 and 8 ksi where the hand strip formula gives 32 and 23. "
+             "Stiffness is 0.75 and 0.67 of the hand slip modulus. Rows in `results/tables/fea_shore_joint.csv`, not yet on the page; finer meshes and tight holes are still running.",
+         why="First solid check of the shop-built joint; nothing in it is near first yield at the hand limit.",
+         page="tools/shores.md"),
     dict(date="2026-12-11", item="toe-jack carriage (TJ4, TJ12)", kind="rating",
          was="TJ4 rated 5,680 lb and TJ12 5,060 lb: each truer model (sleeve as contact, pad free to part, mast joined by its fillet weld) had been run one at a time.",
          now="With the mast joined only by its fillet weld and the pad free to part from the base plate in the same model, the mast reads first yield at 3,740 lb (TJ12, 0.15 in mesh; 3,880 and 3,670 lb at 0.2 and 0.3 in) "
-             "and 4,060 lb (TJ4, 0.2 in mesh; 4,010 lb at 0.3 in). Both builds are rated there, below the loads they were sized for. On a 1 in base plate the same case reads 5,080 lb (TJ4, 1 x 6) and 5,490 lb (1 x 8), "
-             "above TJ4's load; TJ12 reads 5,210 and 5,820 lb, still below its 6,080 lb. With collars on the sleeve the carriage itself reads 8,860 lb or more seated. No plate or collar is adopted yet.",
+             "and 4,190 lb (TJ4, 0.15 in mesh; 4,060 and 4,010 lb at 0.2 and 0.3 in). Both builds are rated there, below the loads they were sized for. On a 1 in base plate the same case reads 5,080 lb (TJ4, 1 x 6) and 5,490 lb (1 x 8), "
+             "above TJ4's load; TJ12 reads 5,210 and 5,820 lb on 1 in plates, below its 6,080 lb, and 6,220 lb (1.25 x 6) and 6,710 lb (1.25 x 8) on 1-1/4 in plates, above it; a plate running 3 in forward in place of 2 gains nothing. With collars on the sleeve the carriage itself reads 8,860 lb or more seated. No plate or collar is adopted yet.",
          why="The two idealizations each flattered the mast's foot; together they hid most of the bending the base plate's flexing puts into the pipe wall above the weld.",
          page="tools/toe_carriage.md"),
     dict(date="2026-12-11", item="raker shores", kind="design",
