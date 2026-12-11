@@ -247,6 +247,67 @@ def search(jack, target, masts=("2", "2-1/2", "3"), top=1):
 
 # The two builds on the page, fixed here from the search (analysis/tools/T05_toe_carriage.py prints the search again
 # and fails if either is no longer the cheapest that meets its target).
+# ---- stopping the swing about the round mast: options, by hand ----
+def angle_S(leg, t):
+    """Elastic section modulus of an equal angle (square corners) about an axis parallel to one leg, at the other leg's tip."""
+    A = leg * t + (leg - t) * t; yb = (leg * t * t / 2 + (leg - t) * t * (t + (leg - t) / 2)) / A
+    I = leg * t**3 / 12 + leg * t * (yb - t / 2)**2 + t * (leg - t)**3 / 12 + (leg - t) * t * (t + (leg - t) / 2 - yb)**2
+    return I / (leg - yb)
+
+
+ANGLE_2X2 = dict(label="2 x 2 x 1/4 angle", leg=2.0, t=0.25, S=angle_S(2.0, 0.25), lb_ft=(2.0 * 0.25 + 1.75 * 0.25) * 12 * STEEL_LB_IN3)
+GUIDE_WELD = 0.25              # in, fillet all around each guide's foot, checked as a line group of the angle's outline
+GUIDE_LAP = 1.0                # in, the guides stand this far above the apron's foot at full lift
+KEY_BAR = (0.5, 2.5)           # in, the back key: a flat bar standing behind the mast, its wide face square to the push
+KEY_OUT = 1.0                  # in, the key's centre behind the sleeve's wall
+SQ_MAST = {"TJ4": dict(mast="2-1/2 x 2-1/2 x 1/4 square tube", S=1.54, sleeve="3 x 3 x 3/16 square tube", play=0.125),
+           "TJ12": dict(mast="3 x 3 x 1/4 square tube", S=2.33, sleeve="3-1/2 x 3-1/2 x 3/16 square tube", play=0.125)}   # (b^4 - (b - 2t)^4) / 6b, square corners
+
+
+def angle_weld_S(leg, t):
+    """Section modulus (in^2, per unit throat) of a fillet all around the foot of an equal angle standing on a plate,
+    for a moment that puts the tip of the outstanding leg in tension: four lines, two along each leg."""
+    lines = [(leg, 0.0, 0.0), (leg - t, t, 0.0), (leg, leg / 2, leg), (leg - t, (leg + t) / 2, leg - t)]   # length, centroid y, extent in y
+    Lt = sum(l[0] for l in lines); yb = sum(l[0] * l[1] for l in lines) / Lt
+    I = sum(l[0] * (l[1] - yb)**2 + l[2]**3 / 12 for l in lines)
+    return I / (leg - yb)
+
+
+def swing_stops(c, share=PAD_MU):
+    """Ways to stop the carriage swinging about its round mast, sized by hand for a side force on the toe of `share`
+    of the rating with sleeve and ram seat greased (friction at its lowest). Returns rows: option, what it is, the
+    force on the stop, its stress as a share of first yield, added weight and cost, and what it costs in other ways."""
+    from .. import cost
+    P = c.rating(); P = P[0] if isinstance(P, tuple) else P
+    a_t = abs(c.x_toe - c.x_mast); r = c.mast_pipe.OD / 2
+    fric = (MU["greased"] * abs(c.x_mast) + MU["greased"] * 2 * c.e / c.lever * r) / a_t
+    T = max(share - fric, 0.0) * P * a_t                                  # in-lb the stop has to take
+    rows = []
+    # 1. two angles on the base plate, one each side of the apron's foot
+    a_g = (c.x_apron + c.front[0] / 2) - c.x_mast; F = T / a_g
+    hg = c.toe_low + c.stroke + GUIDE_LAP - c.base[0]; arm = hg - GUIDE_LAP / 2      # height above the plate; the apron bears near the top at full lift
+    lb = 2 * ANGLE_2X2["lb_ft"] * math.ceil(hg * 2) / 2 / 12
+    rows.append(dict(build=c.key, option="guides", what=f"two pieces of {ANGLE_2X2['label']}, {math.ceil(hg * 2) / 2:g} in tall, standing on the base plate one each side of the apron's foot, welded all around",
+                     torque_in_lb=T, stop_force_lb=F, lever_in=a_g, stress_psi=F * arm / ANGLE_2X2["S"], share_of_yield=F * arm / ANGLE_2X2["S"] / FY,
+                     weld_share=math.hypot(F * arm / angle_weld_S(ANGLE_2X2['leg'], ANGLE_2X2['t']), F / (4 * ANGLE_2X2['leg'] - 2 * ANGLE_2X2['t'])) / (0.707 * GUIDE_WELD * WELD_PSI), added_lb=lb, added_usd=lb * cost.RETAIL_LB,
+                     needs=f"a base plate at least {c.front[1] + 2 * ANGLE_2X2['leg'] + 0.25:g} in wide under the apron, or the angles welded to the plate's edges on a {c.base[1]:g} in plate",
+                     costs="nothing in the load path changes; the carriage still lifts off the mast"))
+    # 2. a key bar behind the mast, between the base plate and a cap on the mast's top, with two lugs on the sleeve
+    t, w = KEY_BAR; r_k = c.sleeve_pipe.OD / 2 + KEY_OUT; F = T / r_k; L = c.mast_len; S = t * w**2 / 6
+    lb = STEEL_LB_IN3 * (t * w * L + 2 * 0.375 * 1.5 * 2.0 + 0.375 * w * (r_k + 1.0))
+    rows.append(dict(build=c.key, option="back key", what=f"a {w:g} x {t:g} flat bar standing {KEY_OUT:g} in behind the sleeve from the base plate to a cap plate on the mast's top; two lugs on the sleeve straddle it",
+                     torque_in_lb=T, stop_force_lb=F, lever_in=r_k, stress_psi=F * L / 4 / S, share_of_yield=F * L / 4 / S / FY, weld_share=float("nan"), added_lb=lb, added_usd=lb * cost.RETAIL_LB,
+                     needs="a longer base plate behind the mast (the bar's foot), a cap plate, two lugs",
+                     costs="the cap keeps the carriage on the mast for good; the lugs must clear the bar by less than the sleeve's play or the bar does nothing until the carriage has turned"))
+    # 3. square tube for mast and sleeve
+    q = SQ_MAST[c.key]
+    rows.append(dict(build=c.key, option="square mast", what=f"mast of {q['mast']} in a sleeve of {q['sleeve']}", torque_in_lb=T, stop_force_lb=T / (0.7 * c.mast_pipe.OD), lever_in=0.7 * c.mast_pipe.OD,
+                     stress_psi=float("nan"), share_of_yield=float("nan"), weld_share=float("nan"), added_lb=0.0, added_usd=float("nan"),
+                     needs=f"tube with the weld seam ground flush inside the sleeve; mast section modulus {q['S']:g} in3 against {c.mast_pipe.S:.2f} in3 for the pipe",
+                     costs="every solid model of mast, sleeve and their welds is for round pipe and would be run again; the play between the tubes is about three times the pipes'"))
+    return rows
+
+
 TARGET = {"TJ4": 4560.0, "TJ12": 6080.0}
 BUILDS = {
     "TJ4": Carriage("TJ4", "HF4", mast="2-1/2", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=2.5, base=(0.75, 6.0), base_fwd=2.0,

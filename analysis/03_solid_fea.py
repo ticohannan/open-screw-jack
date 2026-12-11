@@ -1953,3 +1953,91 @@ if want("f20"):
                 print(r_, flush=True)
             merge_rows("fea_toe_carriage.csv", pd.DataFrame(rows), ["build", "model", "where", "mesh_h_in"])
     print(pd.read_csv(TAB / "fea_toe_carriage.csv").to_string(index=False))
+
+# %% [markdown]
+# ## f21: the shop-built shore saddle, bolts carrying the whole load
+# The welded saddle of `osj/tools/shores.py` (JOINTS) bolted to the lower 4x4 with its seat clear of the post's end, so
+# every pound passes through the bolts: straps and seat fused (welded), bolts tight in the straps' holes, loose in the
+# post's holes by the hole slack, bearing through contact; the upper post stands on the seat through contact. Load: the
+# joint's hand limit. Read: how much the saddle slips on the post, the wood's bearing stress on the holes, the bolts',
+# straps' and seat's stress. OSJ_F21_KEYS (saddle,saddle4), OSJ_F21_H (mesh, in), OSJ_F21_SLACK (hole over bolt, in),
+# OSJ_F21_LB (load), OSJ_F21_INC (the step's increment line).
+# Writes results/tables/fea_shore_joint.csv.
+
+# %%
+if want("f21"):
+    import gmsh
+    from osj.tools import shores as shr21, fasteners as fa21
+    from osj.data import WOOD as WOOD21, CM_WET as CM21
+    rows = []
+    for key in os.environ.get("OSJ_F21_KEYS", "saddle").split(","):
+        j = shr21.joint_parts(key); D, nb, pt = j["D"], j["bolts"], j["pitch"]; ts, tst, ws = j["seat_t"], j["side_t"], j["strap_w"]
+        SL = float(os.environ.get("OSJ_F21_SLACK", str(shr21.HOLE_SLACK))); P = float(os.environ.get("OSJ_F21_LB", j["limit_lb"]))
+        b = shr21.POST["d"]; GAP = 0.03; CLR = 1.0                              # strap clear of the post's face; seat clear of the post's end
+        zb = [-CLR - j["end_in"] - i * pt for i in range(nb)]                   # bolt axes; z = 0 is the seat's underside
+        z_foot = zb[-1] - shr21.STRAP_FOOT; z_lo = z_foot - 4.0; Lu = 8.0
+        for h in [float(x) for x in os.environ.get("OSJ_F21_H", "0.25").split(",")]:
+            tag = f"f21_{key}_{int(round(h * 1000))}" + ("" if SL == shr21.HOLE_SLACK else f"_s{int(round(SL * 1000))}")
+            s = fea.Solid(tag, FEA / tag)
+            lo = s.occ.addBox(-b / 2, -b / 2, z_lo, b, b, -CLR - z_lo)
+            for z0 in zb:                                                       # the post's holes, over the bolt by the slack
+                lo = s.occ.cut([(3, lo)], [(3, s.occ.addCylinder(-b, 0, z0, 2 * b, 0, 0, D / 2 + SL / 2))])[0][0][1]
+            s.vols.append((lo, "LO", min(h, D / 2)))                       # the holes are curved: elements no larger than half a bolt there
+            for sg in (-1, 1):                                                  # the straps, drilled at bolt size
+                st = s.occ.addBox(sg * (b / 2 + GAP) - (tst if sg < 0 else 0), -ws / 2, z_foot, tst, ws, ts + 2.0 - z_foot)
+                for z0 in zb:
+                    st = s.occ.cut([(3, st)], [(3, s.occ.addCylinder(-b, 0, z0 - SL / 2 + 0.002, 2 * b, 0, 0, D / 2))])[0][0][1]
+                s.vols.append((st, "STEEL", h))
+            s.box(-b / 2 - GAP, -ws / 2, 0.0, b + 2 * GAP, ws, ts, "STEEL", h)  # the seat, between the straps
+            xb = b / 2 + GAP + tst
+            for z0 in zb:                                                       # the bolts, resting 0.002 in above the bottom of the post's holes
+                s.vols.append((s.occ.addCylinder(-xb, 0, z0 - SL / 2 + 0.002, 2 * xb, 0, 0, D / 2), "BOLT", min(h, D / 4)))
+            s.box(-b / 2, -b / 2, ts, b, b, Lu, "UP", 2 * h)
+            nn, ne = s.mesh(hmax=2 * h)
+            i5 = s.surfaces(lambda X, Y, Z: abs(Z - ts) < 1e-6 and abs(X) < b / 2 and abs(Y) < b / 2)
+            m5, s5 = s.split(i5, {"UP"})                                         # the upper post only stands on the seat
+            cards = fea.Solid.contact_cards(m5, s5, k=1.0e6, mu=0.3, name="S")
+            bbx = lambda tg: gmsh.model.getBoundingBox(2, tg)
+            cyl = lambda r_, zc: [tg for d_, tg in gmsh.model.getEntities(2) if abs((bbx(tg)[5] - bbx(tg)[2]) / 2 - r_) < 2e-3 and abs((bbx(tg)[5] + bbx(tg)[2]) / 2 - zc) < 2e-3
+                                  and bbx(tg)[0] > -b / 2 - GAP - 1e-3 and bbx(tg)[3] < b / 2 + GAP + 1e-3 and bbx(tg)[3] - bbx(tg)[0] > 0.5]
+            for i, z0 in enumerate(zb):
+                fb_, fh_ = cyl(D / 2, z0 - SL / 2 + 0.002), cyl(D / 2 + SL / 2, z0)
+                assert fb_ and fh_, f"bolt {i}: surfaces not found ({len(fb_)}, {len(fh_)})"
+                cards += "\n" + fea.Solid.contact_cards(s.faces(fb_), s.faces(fh_), k=1.0e6, mu=0.3, name=f"B{i}")
+            x, y, z = s.xyz.T
+            top = (np.abs(z - (ts + Lu)) < 1e-6)                                 # the upper post's top: loaded, held sideways
+            nset = lambda nm, mask: f"*NSET, NSET={nm}\n" + "\n".join(", ".join(str(int(t)) for t in s.nid[mask][i:i + 12]) for i in range(0, int(mask.sum()), 12)) + "\n"
+            hold = np.where((np.abs(z - z_foot) < 1e-6) & (np.abs(np.abs(x) - (b / 2 + GAP + tst)) < 1e-6))[0][:4]      # weak springs on the straps' feet until the bolts bear
+            e0 = int(max(int(ids.max()) for ids, _ in s.elems.values())) + 1
+            spr = "".join(f"*ELEMENT, TYPE=SPRING1, ELSET=WK{dof}\n" + "\n".join(f"{e0 + 10 * dof + i}, {int(s.nid[t])}" for i, t in enumerate(hold)) + f"\n*SPRING, ELSET=WK{dof}\n{dof}\n{20.0!r}\n" for dof in (1, 2, 3))
+            extra = cards.rstrip("\n") + "\n" + nset("TOPN", top) + "*BOUNDARY\nTOPN, 1, 2\n" + spr
+            down, _ = s.traction(lambda X, Y, Z: abs(Z - (ts + Lu)) < 1e-6, (0, 0, -P))
+            EL = WOOD21[shr21.POST["grade"]]["E"] * CM21["E"]
+            job = s.write([fea.pine(EL, "LO"), fea.pine(EL, "UP"), fea.STEEL_EL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=BOLT")], lambda X, Y, Z: abs(Z - z_lo) < 1e-6,
+                          [dict(kind="nl", loads=down, head="*STEP, INC=200\n*STATIC\n" + os.environ.get("OSJ_F21_INC", "0.05, 1.0, 1e-6, 0.2"))], orient={"O_LO": (0, 0, 1, 1, 0, 0), "O_UP": (0, 0, 1, 1, 0, 0)}, extra=extra)
+            rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
+            blks = s.read_frd(job); S6 = s.field([b_ for b_ in blks if b_["name"] == "STRESS"][-1], 6); vm = s.mises(S6); n_ = len(vm); x, y, z = s.xyz[:n_].T
+            U = s.field([b_ for b_ in blks if b_["name"] == "DISP"][-1], 3)[:n_]
+            el_of = {}
+            for mat, (ids, conn) in s.elems.items():
+                for c_ in conn:
+                    for nd in c_:
+                        el_of.setdefault(int(nd), mat)
+            matn = np.array([el_of.get(int(t), "") for t in s.nid[:n_]])
+            lo_m, up_m, st_m, bo_m = (matn == "LO"), (matn == "UP"), (matn == "STEEL"), (matn == "BOLT")
+            slip = float(np.mean(U[st_m & (np.abs(z - z_foot) < 1e-6), 2]) - np.mean(U[lo_m & (np.abs(z - (z_foot - 1.0)) < 2 * h), 2]))
+            fe_w = 11200.0 * fa21.G_SP                                           # dowel bearing strength of the wood along the grain
+            per = []
+            for z0 in zb:                                                        # each hole: the wood's bearing stress on its lower half
+                hm = lo_m & (np.abs(np.sqrt((z - z0)**2 + y**2) - (D / 2 + SL / 2)) < 2e-3) & (z < z0 - 0.35 * D)
+                per.append((float(np.nanmax(-S6[hm, 2])) if hm.sum() else float("nan"), float(np.nanmean(np.clip(-S6[hm, 2], 0, None))) if hm.sum() else float("nan")))
+            ks_hand = nb * 2 * fa21.slip_modulus(D, True)                        # the bolts' slip modulus, two shear planes each
+            seat_m = st_m & (z > 1e-6) & (z < ts - 1e-6) & (np.abs(x) < b / 2 - 0.25)
+            strap_m = st_m & (np.abs(x) > b / 2 + GAP + 1e-6) & (np.abs(y) > D)   # the straps away from the holes' edges
+            rows.append(dict(joint=key, mesh_h_in=h, nodes=nn, slack_in=SL, load_lb=P, finished=rc == 0, slip_in=-slip, stiffness_lb_in=P / max(-slip, 1e-9), stiffness_hand_lb_in=ks_hand,
+                             wood_peak_psi=max(p_[0] for p_ in per), wood_mean_psi=max(p_[1] for p_ in per), wood_mean_by_bolt=" ".join(f"{p_[1]:.0f}" for p_ in per),
+                             wood_dowel_bearing_psi=fe_w, wood_hand_psi=P / (nb * D * b), bolt_mises_psi=float(np.nanmax(vm[bo_m])), bolt_fyb_psi=fa21.BOLT_FYB,
+                             strap_mises_psi=float(np.nanmax(vm[strap_m])) if strap_m.sum() else float("nan"), seat_mises_psi=float(np.nanmax(vm[seat_m])) if seat_m.sum() else float("nan"),
+                             seat_hand_psi=shr21.FY_PLATE * P / j["seat_lb"]))
+            print(rows[-1], flush=True)
+            merge_rows("fea_shore_joint.csv", pd.DataFrame(rows[-1:]), ["joint", "mesh_h_in", "slack_in", "load_lb"])
