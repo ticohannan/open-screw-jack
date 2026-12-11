@@ -301,3 +301,80 @@
  forces (fx,fy,fz) for set NREF and time  0.1766666E+01
 
      81870  1.696633E-02  1.824228E+03 -6.080000E+03
+
+                                INCREMENT    24
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1799999E+01
+
+     81871  2.035917E+04 -8.890238E-02  6.604205E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1799999E+01
+
+     81870  1.315328E-02  1.824229E+03 -6.080000E+03
+
+                                INCREMENT    25
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1833333E+01
+
+     81871  2.069198E+04 -5.877090E-02  7.387689E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1833333E+01
+
+     81870  1.196182E-02  1.824183E+03 -6.080000E+03
+
+                                INCREMENT    26
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1866666E+01
+
+     81871  2.100348E+04 -9.566451E-03  7.333131E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1866666E+01
+
+     81870  5.975196E-03  1.824088E+03 -6.080000E+03
+
+                                INCREMENT    27
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1899999E+01
+
+     81871  2.129337E+04 -1.742954E-02  5.133366E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1899999E+01
+
+     81870 -1.452373E-03  1.823966E+03 -6.080000E+03
+
+                                INCREMENT    28
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1933332E+01
+
+     81871  2.156131E+04 -3.743450E-02  2.716434E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1933332E+01
+
+     81870 -7.280253E-03  1.823823E+03 -6.080000E+03
+
+                                INCREMENT    29
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1966666E+01
+
+     81871  2.180653E+04 -1.789117E-02  8.618701E-04
+
+ forces (fx,fy,fz) for set NREF and time  0.1966666E+01
+
+     81870 -1.646889E-02  1.823664E+03 -6.080000E+03
+
+                                INCREMENT    30
+
+
+ forces (fx,fy,fz) for set NROT and time  0.1999999E+01
+
+     81871  2.202709E+04 -3.188693E-02 -1.708725E-02
+
+ forces (fx,fy,fz) for set NREF and time  0.1999999E+01
+
+     81870 -2.016131E-02  1.823495E+03 -6.080000E+03
