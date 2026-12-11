@@ -354,6 +354,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | long crib, 12 layers, along the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 1.00 of 1 in (25 mm) | 0.328 | base |
 | long crib, 12 layers, across the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 1.00 of 1 in (25 mm) | 0.327 | base |
 | short crib, 4 layers, along the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.388 | 0.40 | 0.357 | 0.347 | 0.14 in (3.7 mm) | 0.18 of 1 in (4 mm) | 0.390 | none |
+| short crib, 8 layers, along the base pieces, with the pieces' own weight, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.152 | 0.40 | 0.179 | 0.172 | 0.19 in (4.8 mm) | 1.00 of 1 in (25 mm) | 0.183 | small_step |
 | short crib, 8 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.172 | 0.18 in (4.7 mm) | 0.24 of 1 in (6 mm) | 0.155 | none |
 | short crib, 8 layers, along the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.152 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 1.00 of 1 in (25 mm) | 0.187 | base |
 | short crib, 8 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.137 | 0.40 | 0.179 | 0.173 | 0.16 in (4.1 mm) | 1.00 of 1 in (25 mm) | 0.180 | base |
