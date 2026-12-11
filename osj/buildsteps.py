@@ -24,7 +24,9 @@ def build_steps(j):
         d.append(f"one {dr.frac(hole)} in hole in the center of the cap plate" + (" and of the guide plate" if j.guide_plate else ""))
     if (j.lag or {}).get("base_n"):
         d.append("four 7/16 in holes in the base plate, 3/4 in in from each edge")
-    if (j.lag or {}).get("head_n"):
+    if j.rocker:
+        d.append("two 7/16 in holes in the loose top plate on its long center line, 3/4 in from each end")
+    elif (j.lag or {}).get("head_n"):
         d.append("two 7/16 in holes in the head or cap plate on its long center line, 3/4 in from each end")
     if j.tele:
         d.append(f"{dr.frac(j.tele['pin_d'] + 0.0625)} in cross holes through the inner pipe every {j.tele.get('pitch', 6.0):g} in" +
@@ -74,6 +76,14 @@ def build_steps(j):
                      "keeping the weld clear of the flats. Grind the top flat, nut and screw end together, to bright metal. Do not paint or grease it.")
             S.append(f"**Head:** the head plate has no hole for the screw. Cut a {frac(dz.COLLAR_H)} in slice of {cp.label} pipe, square, scribe its outside circle on the center of the plate's underside "
                      f"and tack it there with {n} tacks {frac(Lt)} in long, {frac(leg)} in fillet, equally spaced. The head sits loose on the nut, the nut inside the collar.")
+        elif j.rocker:
+            r_ = j.rocker
+            S.append("**Head:** center the head plate on the screw end, long side along the beam, tack, check square, weld all around. Keep spatter off the threads.")
+            S.append(f"**Half pipe:** cut the plain middle {frac(r_['len'])} in of a {r_['pipe'].label} x 6 in black nipple and split it lengthwise through its axis (cut-off wheel or band saw). Grind the cut edges flat. "
+                     "Lay one half on the head plate's center line across the beam (the plate's short way), open side up, centered on the screw, and weld it with a flare-bevel weld along both sides.")
+            S.append(f"**Bar:** cut the {frac(r_['bar_d'])} in round bar {frac(r_['len'])} in long, ends square. Lay it on the top plate's center line across its short way, centered, and weld it with a flare-bevel weld along both sides.")
+            S.append(f"**End stops:** set the bar in the half pipe and weld the two tabs under the top plate, one at each end of the bar, each {frac(dz.ROCKER_STOP_GAP)} in clear of the half pipe's end, so the top plate cannot slide off across the beam.")
+            S.append("**Seat:** clean scale and spatter off the bar and the inside of the half pipe so the bar turns freely. Leave them dry: no paint, no grease.")
         elif kind == "swivel":
             S.append("**Head:** weld the pipe cup to the center of the underside of the head plate; round the top of the screw with a grinder; the plate sits loose on it.")
         else:

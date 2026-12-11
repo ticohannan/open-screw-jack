@@ -152,6 +152,8 @@ Any flat bar or pipe size not in the table is priced by weight at the retail rat
 | coupling nut 3/4"-10 UNC | 4.58 | excerpt | ZORO-CN |
 | lag 1/4 x 1-1/2 | 0.09 | excerpt | ZORO-CN |
 | shim set | 0.5 | estimate | cutoffs of sheet metal, hardboard and plywood |
+| nipple 1 x 6 | 3.99 | excerpt | HD-NIP1 |
+| round bar 1 x 3 | 1.13 | estimate | by weight at the flat-bar price, +15 % |
 | hex bolt 1"-8 UNC x 6 | 6 | estimate | typical A307 bolt; no listing read |
 | heavy hex nut 1-1/4"-7 UNC | 4.45 | excerpt | ZORO |
 | heavy hex nut 1-1/4"-5 Acme | 3.19 | excerpt | ZORO |

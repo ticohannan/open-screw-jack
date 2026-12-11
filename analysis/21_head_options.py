@@ -507,7 +507,7 @@ L += ["", f"Material: plate at the cheapest listed stick per inch [SSLP], bar by
       "2. Cut the middle 3 in (76 mm) of a 1 in x 6 in black nipple (clear of the threads) and split it lengthwise through its axis with a cut-off wheel or band saw. Grind the cut edges flat and break the inside corners; each half is one seat.",
       "3. Mark the center line of the welded head plate across the beam (the plate's short way). Lay a half pipe on it, open side up, centered on the screw, and weld it with a flare-bevel weld along both sides.",
       "4. Cut the bar 3 in (76 mm) long and grind the ends square. Mark the top plate's center line across its short way, lay the bar on it centered, and weld it with a flare-bevel weld along both sides. Drill the two lag holes.",
-      f"5. Set the bar in the half pipe and weld the two end stops under the top plate, one at each end of the bar, each {inch(1 / 16)} clear of the half pipe's end, so the top plate cannot slide off across the beam.",
+      f"5. Set the bar in the half pipe and weld the two end stops under the top plate, one at each end of the bar, each {inch(dz.ROCKER_STOP_GAP)} clear of the half pipe's end, so the top plate cannot slide off across the beam.",
       "6. Clean the bar and the inside of the half pipe of scale and spatter so the bar turns freely. Leave them dry.", "",
       "## Rocker head: use steps", "",
       "1. Lag the top plate to the underside of the beam, long side along the beam, centered where the jack will stand.",

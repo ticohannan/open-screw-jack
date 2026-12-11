@@ -144,6 +144,18 @@ def cutlist(j: Jack):
             if j.head_nut:
                 add("head nut", ("hardware", f"hex nut {lab}"), 0, f"{lab} hex nut, plain finish, welded around the screw's top flush with its end; the loose head sits on it",
                     weight=STEEL_LB_IN3 * (0.866 * j.head_af**2 - math.pi / 4 * D**2) * j.head_nut)
+            if j.rocker:
+                from .designs import BY_KEY
+                r_ = j.rocker; pp = r_["pipe"]; sw = BY_KEY[j.key[:-1]].top[1]; st, sl = r_["seat_t"], r_["seat_len"]; tt_, tw_, th_ = r_["end_stop"]
+                add("head plate", _flat(st, sw), sl, f"{sw:g} x {sl:g} x {st:g} head plate, welded to the screw end", holes="none", weight=_wt_flat(st, sw, sl))
+                add("half pipe", ("hardware", "nipple 1 x 6"), r_["len"], f'{pp.label} black nipple, 6 in: the plain middle {r_["len"]:g} in, split lengthwise (one half is the seat)', weight=_wt_pipe(pp, r_["len"]) / 2)
+                add("rocker bar", ("hardware", "round bar 1 x 3"), r_["len"], f'{r_["bar_d"]:g} in A36 round bar, {r_["len"]:g} in long, ends square', weight=STEEL_LB_IN3 * math.pi / 4 * r_["bar_d"]**2 * r_["len"])
+                add("top plate", _flat(tt, tb), j.head_len, f"{tb:g} x {j.head_len:g} x {tt:g} top plate, loose: lagged to the beam, its bar lies in the half pipe",
+                    holes="2 x 7/16 holes on the long center line, 3/4 in from each end", weight=_wt_flat(tt, tb, j.head_len))
+                add("end stop", _flat(tt_, 4.0), tw_, f"{tt_:g} x {tw_:g} x {th_:g} tab cut from a 3/8 x 4 cutoff, welded under the top plate at each end of the bar", qty=2, weight=_wt_flat(tt_, tw_, th_))
+                n = lag.get("base_n", 0) + 2
+                add("lag screws", ("hardware", "lag 3/8 x 4"), 0, "3/8 x 4 hex lag screws with washers: two through the top plate into the beam" + (", the rest through the base plate when the jack is fastened down" if lag.get("base_n") else ""), qty=n, weight=0.12)
+                return R
             if kind == "swivel" and not j.loose_head:
                 add("head cup", _pipe(Pipe("1-1/2")), 1.0, '1-1/2" Sch 40 pipe cup under the head plate', weight=_wt_pipe(Pipe("1-1/2"), 1))
             w, L = (4.0, tb) if j.key == "M1-H" else (tb, j.head_len or tb)
@@ -208,6 +220,12 @@ def welds(j: Jack):
             W.append((f"head collar to the underside of the head plate, {n} tacks equally spaced", leg, n * Lt))
             if j.head_nut:
                 W.append(("head nut to the screw, all around on its underside", 0.1875, math.pi * j.screw.D))
+        elif j.rocker:
+            r_ = j.rocker
+            W.append(("head plate to the screw end, all around", 0.25, math.pi * j.screw.D))
+            W.append(("half pipe to the head plate, flare-bevel along both sides", 0.1875, 2 * r_["len"]))
+            W.append(("bar to the underside of the top plate, flare-bevel along both sides", 0.1875, 2 * r_["len"]))
+            W.append(("end stops to the underside of the top plate, fillet each side", 0.125, 4 * r_["end_stop"][1]))
         elif kind == "swivel":
             W.append(("cup to the underside of the head plate, all around", 0.1875, math.pi * 1.9))
         else:

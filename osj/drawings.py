@@ -222,6 +222,13 @@ def plate_specs(j):
         holes = [(0, L / 2 - 0.75, 0.4375), (0, -(L / 2 - 0.75), 0.4375)] if (lag.get("head_n") and j.head_len) else []
         if j.recess:
             holes = []
+        if j.rocker:
+            from .designs import BY_KEY
+            r_ = j.rocker; sw = BY_KEY[j.key[:-1]].top[1]
+            out.append(dict(name="head plate", w=sw, l=r_["seat_len"], t=r_["seat_t"], holes=[], note="screw end welded on the center of the underside;\nhalf pipe welded on top along the short center line"))
+            out.append(dict(name="top plate", w=w, l=L, t=tt, holes=[(0, L / 2 - 0.75, 0.4375), (0, -(L / 2 - 0.75), 0.4375)],
+                            note="loose; bar welded under it along the short center line;\nlagged to the beam through the two holes"))
+            return out
         out.append(dict(name="head plate", w=w, l=L, t=tt, holes=holes,
                         note="loose and solid: it sits on the wrench nut;\na pipe-slice collar tacked under it keeps it centered" if j.recess else
                         "loose and solid: it sits on the head nut;\na pipe-slice collar tacked under it keeps it centered" if j.head_nut else

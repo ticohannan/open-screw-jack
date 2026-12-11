@@ -9,7 +9,7 @@ under the center of the jack.  Units: inches (STEP is written in inches).
 import math
 import cadquery as cq
 from .data import nut_height, LUMBER, Pipe
-from .designs import Jack, Site
+from .designs import BY_KEY, Jack, Site
 
 STEEL_DENSITY = 0.2836  # lb/in^3
 WOOD_DENSITY = 0.0203   # lb/in^3 (about 35 pcf Southern Pine at 12 % MC)
@@ -188,6 +188,27 @@ def parts(j: Jack, site: Site = None, context=True):
         else:
             if j.head_nut:
                 add("head_nut_loose", hexnut(D, j.head_af, j.head_nut), "nut", "steel", f"{th.label} hex nut welded around the screw's top, flush with its end; the loose head sits on it", zloc=z - j.head_nut)
+            if j.rocker:      # welded head plate, half pipe across it, bar under a loose top plate (the rocking line runs along X, across the beam)
+                r_ = j.rocker; pp = r_["pipe"]; Lr = r_["len"]; Rb = r_["bar_d"] / 2
+                sw = BY_KEY[j.key[:-1]].top[1]
+                add("head_plate", plate(sw, r_["seat_t"], b2=r_["seat_len"]), "plate", "A36", f"{sw:g} x {r_['seat_len']:g} x {r_['seat_t']:g} head plate welded to the screw")
+                z += r_["seat_t"]
+                zp = z + pp.OD / 2                                     # the pipe's axis: the half pipe lies on the head plate, open side up
+                half = cq.Workplane("YZ").circle(pp.OD / 2).circle(pp.ID / 2).extrude(Lr / 2, both=True).cut(
+                    cq.Workplane("XY").box(2 * Lr, 2 * pp.OD, pp.OD, centered=(True, True, False))).val()
+                add("half_pipe", half, "pipe", "A53-B", f"{pp.label} pipe x {Lr:g}, split lengthwise, one half welded across the head plate, open side up", zloc=zp)
+                zb = zp - (pp.ID / 2 - Rb)                             # the bar rests in the bottom of the half pipe
+                add("rocker_bar", cq.Workplane("YZ").circle(Rb).extrude(Lr / 2, both=True).val(), "screw", "A36", f"{r_['bar_d']:g} round bar x {Lr:g}, welded under the top plate along both sides", zloc=zb)
+                z = zb + Rb
+                from .designs import ROCKER_STOP_GAP
+                tt_, tw_, th_ = r_["end_stop"]
+                for sg, nm in ((1, "end_stop_a"), (-1, "end_stop_b")):
+                    add(nm, block(tt_, tw_, th_).translate((sg * (Lr / 2 + ROCKER_STOP_GAP + tt_ / 2), 0, 0)), "plate", "A36",
+                        f"{tt_:g} x {tw_:g} x {th_:g} tab welded under the top plate at the end of the bar (keeps the top plate from sliding off across the beam)", zloc=z - th_)
+                add("top_plate", drilled(plate(tb, tt, b2=j.head_len), [(0, j.head_len / 2 - 0.75), (0, -(j.head_len / 2 - 0.75))], 0.4375), "plate", "A36", f"{tb:g} x {j.head_len:g} x {tt:g} top plate, loose: its bar lies in the half pipe")
+                z += tt
+                kind = "rocker"
+        if not j.post and kind not in ("nut", "rocker"):
             if kind == "swivel" and not j.loose_head:
                 add("head_cup", tube(1.900, 1.610, 1.0), "pipe", "A53-B", '1-1/2" Sch 40 x 1 long cup welded under the head plate', zloc=z - 1.0)
             b2 = 4.0 if j.key == "M1-H" else j.head_len

@@ -144,11 +144,17 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 179,299 | pad under the plate, mean over 1 in (25.4 mm) square | 33 | 30 | 1.09 | 11,610 lb (51.6 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 71,896 | pad under the plate, mean over 1 in (25.4 mm) square | 33 | 30 | 1.09 | 11,560 lb (51.4 kN) |
 | TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | apron | 3,759 | 3,556 | 1.06 | 9,580 lb (42.6 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 83,066 | apron | 3,763 | 3,556 | 1.06 | 9,570 lb (42.6 kN) |
 | TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | arms | 2,206 | 2,500 | 0.88 | 16,320 lb (72.6 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 83,066 | arms | 3,040 | 2,500 | 1.22 | 11,840 lb (52.7 kN) |
 | TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | mast wall, inside | 3,500 | no hand check | none | 10,000 lb (44.5 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 83,066 | mast wall, inside | 3,173 | no hand check | none | 11,030 lb (49.1 kN) |
 | TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | sleeve collars, outside | 3,950 | no hand check | none | 8,860 lb (39.4 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 83,066 | sleeve collars, outside | 3,888 | no hand check | none | 9,000 lb (40.0 kN) |
 | TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | sleeve wall, outside | 1,824 | no hand check | none | 19,190 lb (85.4 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 83,066 | sleeve wall, outside | 1,890 | no hand check | none | 18,520 lb (82.4 kN) |
 | TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | toe | 2,144 | 2,667 | 0.80 | 16,790 lb (74.7 kN) |
+| TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 83,066 | toe | 2,134 | 2,667 | 0.80 | 16,870 lb (75.0 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 206,436 | apron | 3,757 | 3,556 | 1.06 | 9,580 lb (42.6 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | apron | 3,760 | 3,556 | 1.06 | 9,580 lb (42.6 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 206,436 | arms | 2,122 | 2,500 | 0.85 | 16,960 lb (75.4 kN) |

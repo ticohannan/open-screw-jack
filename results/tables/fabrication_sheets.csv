@@ -8,5 +8,8 @@ J1,"Joist jack, sized to the joist: 1-1/4"" pipe, 3/4""-10 all-thread, coupling 
 J1-C,"Joist jack from C1 stock: 2"" pipe, 1""-8 all-thread, coupling nut, channel head for one 2x, lag hole each side","1""-8 UNC",7,76,7,76,"base plate, cap plate, saddle lug (2 off)",2
 J1L,"Joist jack, sized to the joist: 1-1/4"" pipe, 3/4""-10 all-thread, coupling nut, loose channel head for one 2x, lag hole each side","3/4""-10 UNC",8,82,8,82,"base plate, cap plate, head plate, saddle lug (2 off)",2
 J1-CL,"Joist jack from C1 stock: 2"" pipe, 1""-8 all-thread, coupling nut, loose channel head for one 2x, lag hole each side","1""-8 UNC",8,82,8,82,"base plate, cap plate, head plate, saddle lug (2 off)",2
+C1R,"Cost build: 2"" pipe, 1""-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head, with a rocker head","1""-8 UNC",7,78,7,79,"base plate, cap plate, top plate",3
+C1AR,"Cost build, Acme: as C1 with a 1-1/4""-5 Acme screw in two heavy hex nuts, with a rocker head","1-1/4""-5 Acme",7,79,7,79,"base plate, cap plate, top plate",3
+S1R,"Strength build: 2"" pipe, 1-1/2""-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head, with a rocker head","1-1/2""-4 Acme",8,86,8,86,"base plate, cap plate, top plate",7
 TC,"Tall cost build: 4x4 treated post on a 1""-8 screw foot, 6 x 3/8 base, lagged cap","1""-8 UNC",9,96,9,96,"base plate, socket plate, top cap plate, top cap strap (4 off)",8
 TS,"Tall strength build: 2"" pipe telescoping in 2-1/2"" pipe, 5/8 pin, 1-1/4""-5 Acme, 8 x 1/2 base","1-1/4""-5 Acme",9,89,9,89,"base plate, cap plate, head plate",7

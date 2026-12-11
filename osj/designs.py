@@ -683,6 +683,7 @@ def rocker_contact_yield(j: Jack):
     return 2 * math.pi * Rrel * (1.67 * 36e3)**2 / (2 * Est) * r_["len"]
 
 
+ROCKER_STOP_GAP = 1 / 16.0        # in, each end stop clear of the half pipe's end
 ROCKER_VARIANTS = [rocker_jack(k) for k in ROCKER_KEYS]
 BY_KEY.update({v.key: v for v in ROCKER_VARIANTS})
 

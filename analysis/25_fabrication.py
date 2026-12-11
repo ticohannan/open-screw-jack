@@ -23,10 +23,10 @@ OUT = DOC / "fab"; OUT.mkdir(exist_ok=True)
 
 # %% [markdown]
 # ## The sheets
-# Every build that `designs.standing` marks as recommended, including the loose-head joist builds.
+# Every build that `designs.standing` marks as recommended, including the loose-head joist builds and the rocker heads.
 
 # %%
-BUILDS = [j for j in dz.VARIANTS + dz.LOOSE_VARIANTS + dz.TALL_VARIANTS if dz.standing(j.key)[0] == "recommended"]
+BUILDS = [j for j in dz.VARIANTS + dz.LOOSE_VARIANTS + dz.ROCKER_VARIANTS + dz.TALL_VARIANTS if dz.standing(j.key)[0] == "recommended"]
 rows = []
 for j in BUILDS:
     r = dict(build=j.key, title=j.title, screw=j.screw.label)
@@ -79,7 +79,7 @@ L = ["# Fabrication sheets, thread profiles and drill templates", "",
      "5. **Drill templates, full size:** one page per plate that has holes or a circle to scribe. Print at 100 %, check the two scale bars with a ruler, cut on the outline, tape it to the plate, center-punch the crosses.", "",
      "| build | what it is | US Letter | A4 | pages | plates with a full-size template |", "|---|---|---|---|---|---|"]
 for r in sheets.itertuples():
-    L.append(f"| [{r.build}]({'head_options.md' if r.build.endswith('L') and r.build[:-1] in dz.LOOSE_KEYS else 'portfolio/' + r.build + '.md'}) | {r.title} | [PDF](fab/{r.build}_letter.pdf) | [PDF](fab/{r.build}_a4.pdf) | "
+    L.append(f"| [{r.build}]({'head_options.md' if (r.build.endswith('L') and r.build[:-1] in dz.LOOSE_KEYS) or (r.build.endswith('R') and r.build[:-1] in dz.ROCKER_KEYS) else 'portfolio/' + r.build + '.md'}) | {r.title} | [PDF](fab/{r.build}_letter.pdf) | [PDF](fab/{r.build}_a4.pdf) | "
              f"{r.letter_pages}" + (f" / {r.a4_pages}" if r.a4_pages != r.letter_pages else "") + f" | {r.plates_with_templates} |")
 wide = sheets[sheets.letter_pages != sheets.a4_pages]
 L += ["", "A plate too wide for the paper is split into two half templates with a match line" + (f" ({', '.join(wide.build)}: the page counts of the two paper sizes differ for that reason)." if len(wide) else "."),
@@ -97,7 +97,7 @@ L += ["", "Method: the basic profile of each standard (`osj.data.Thread`, `fab.t
       "so they do not give stress at the thread roots. The SolidWorks models show a cosmetic thread where the kit's thread table has the size and a plain cylinder otherwise ([`solidworks/README.md`](../solidworks/README.md)).", "",
       "## Wrenches", "", "The wrench each build needs is on its assembly-order sheet; the full list is under [Wrenches on the supplies page](supplies.md#wrenches).", "",
       "## Not on these sheets yet", "",
-      "- Rocker heads (C1R, C1AR, S1R): pieces, steps and a drawing are on [`head_options.md`](head_options.md); no PDF sheet.",
+      "- Toe-jack carriage and the shop-built shore joints: cut lists, steps and drawings are on their pages ([`tools/toe_carriage.md`](tools/toe_carriage.md), [`tools/shores.md`](tools/shores.md)); no PDF sheet, no drill template.",
       "- Wood tools (pads, packers, cribs, shores) and the coring press: cut lists and steps are on their own pages ([`site_kit.md`](site_kit.md), [`tools/`](tools/README.md), [`coring_press.md`](coring_press.md)); no PDF sheet.",
       "- Tolerances beyond those in the build steps (pipe ends square within 1/16 in, head square to the screw within 1/16 in across the plate)."]
 (DOC / "fabrication.md").write_text(dual("\n".join(L) + "\n")); print("wrote docs/fabrication.md")

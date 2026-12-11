@@ -232,6 +232,12 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-11", item="rocker heads (C1R, C1AR, S1R)", kind="design",
+         was="The rocker builds had pieces, steps and a figure on the head options page only; their cut list, weld schedule and build steps in the code were those of a swivel cup head, and they had no CAD.",
+         now="Cut list, weld schedule and build steps are the rocker's own (welded head plate, half pipe, bar, loose top plate, end stops); the builds have STEP files, renders and fabrication sheets with drill templates. "
+             "The loose-head joist builds J1L and J1-CL have STEP files too.",
+         why="The sheets are what a welder works from; the head options page stays the place for the reasons.",
+         page="fabrication.md"),
     dict(date="2026-12-11", item="toe-jack carriage", kind="result corrected",
          was="Sliding of the toe or the base judged at a steel-on-wood friction of 0.3, a recalled figure: fully seated, the carriage slid at 0.3 of the load (16.7 deg).",
          now="Sliding judged at 0.2, the low end and wet value of a published range of 0.2 to 0.6: fully seated, it slides at 0.2 of the load (11.3 deg). The solid model's pad friction stays 0.3.",

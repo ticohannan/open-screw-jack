@@ -52,6 +52,8 @@ HARDWARE = {   # each
     'coupling nut 3/4"-10 UNC': (4.58, "excerpt", "ZORO-CN"),                # zinc, 2-1/4 long, Zoro G2643155 (2 for $9.15); it is not welded
     "lag 1/4 x 1-1/2": (0.09, "excerpt", "ZORO-CN"),                         # 100 for $8.89, Zoro G0584385
     "shim set": (0.50, "estimate", "cutoffs of sheet metal, hardboard and plywood"),
+    "nipple 1 x 6": (3.99, "excerpt", "HD-NIP1"),                            # 1 in x 6 in black steel nipple: one makes two half-pipe seats
+    "round bar 1 x 3": (round(STEEL_LB_IN3 * 3.14159265 / 4 * 3.0 * RETAIL_LB * 1.15, 2), "estimate", "by weight at the flat-bar price, +15 %"),
     'hex bolt 1"-8 UNC x 6': (6.00, "estimate", "typical A307 bolt; no listing read"),
     'heavy hex nut 1-1/4"-7 UNC': (4.45, "excerpt", "ZORO"),
     'heavy hex nut 1-1/4"-5 Acme': (3.19, "excerpt", "ZORO"),               # sold in 12s ($38.28); Roton single $20.30

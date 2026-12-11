@@ -178,3 +178,63 @@ TS,jacking_nut_2,1,steel,"1-1/4""-5 Acme heavy hex nut, upper of two, tack-welde
 TS,jack_screw,1,ACME-LC,"1-1/4""-5 Acme rod x 13.0 long",4.52
 TS,stop_nut,1,steel,1.75 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
 TS,head_plate,1,A36,4 x 8 x 0.5 head plate welded to the screw,4.49
+J1L,base_plate,1,A36,4 x 4 x 0.25 plate,1.13
+J1L,body_pipe,1,A53-B,"1-1/4"" Sch 40 x 12 long",2.28
+J1L,cap_plate,1,A36,"3 x 3 x 0.25 plate, 0.812 hole",0.6
+J1L,jacking_nut,1,steel,"3/4""-10 UNC coupling nut, 2.25 tall",0.27
+J1L,jack_screw,1,LCROD,"3/4""-10 UNC rod x 9.5 long",1.19
+J1L,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.05
+J1L,head_nut_loose,1,steel,"3/4""-10 UNC hex nut welded around the screw's top, flush with its end; the loose head sits on it",0.12
+J1L,head_collar,1,A53-B,"1-1/4"" Sch 40 x 0.25 slice, tack-welded under the head plate around the head nut",0.05
+J1L,head_plate,1,A36,"4 x 6 x 0.25 head plate (loose and solid: sits on the head nut, centered by its collar)",1.7
+J1L,saddle_lug_a,1,A36,"0.25 x 2 flat on edge, 6 long",0.85
+J1L,saddle_lug_b,1,A36,"0.25 x 2 flat on edge, 6 long",0.85
+J1-CL,base_plate,1,A36,4 x 4 x 0.375 plate,1.7
+J1-CL,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
+J1-CL,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.062 hole",1.61
+J1-CL,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 tall",0.66
+J1-CL,jack_screw,1,LCROD,"1""-8 UNC rod x 10.1 long",2.26
+J1-CL,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.12
+J1-CL,head_nut_loose,1,steel,"1""-8 UNC hex nut welded around the screw's top, flush with its end; the loose head sits on it",0.29
+J1-CL,head_collar,1,A53-B,"2"" Sch 40 x 0.25 slice, tack-welded under the head plate around the head nut",0.08
+J1-CL,head_plate,1,A36,"4 x 6 x 0.375 head plate (loose and solid: sits on the head nut, centered by its collar)",2.55
+J1-CL,saddle_lug_a,1,A36,"0.25 x 2 flat on edge, 6 long",0.85
+J1-CL,saddle_lug_b,1,A36,"0.25 x 2 flat on edge, 6 long",0.85
+C1R,base_plate,1,A36,4 x 4 x 0.375 plate,1.7
+C1R,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
+C1R,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.062 hole",1.61
+C1R,jacking_nut,1,steel,"1""-8 UNC coupling nut, 2.75 tall",0.66
+C1R,jack_screw,1,LCROD,"1""-8 UNC rod x 10.1 long",2.26
+C1R,stop_nut,1,steel,stop nut welded to the bottom of the screw (over-travel stop),0.12
+C1R,head_plate,1,A36,4 x 6 x 0.375 head plate welded to the screw,2.55
+C1R,half_pipe,1,A53-B,"1"" Sch 40 pipe x 3, split lengthwise, one half welded across the head plate, open side up",0.21
+C1R,rocker_bar,1,A36,"1 round bar x 3, welded under the top plate along both sides",0.67
+C1R,end_stop_a,1,A36,0.375 x 1.25 x 0.875 tab welded under the top plate at the end of the bar (keeps the top plate from sliding off across the beam),0.12
+C1R,end_stop_b,1,A36,0.375 x 1.25 x 0.875 tab welded under the top plate at the end of the bar (keeps the top plate from sliding off across the beam),0.12
+C1R,top_plate,1,A36,"4 x 6 x 0.5 top plate, loose: its bar lies in the half pipe",3.36
+C1AR,base_plate,1,A36,4 x 4 x 0.375 plate,1.7
+C1AR,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
+C1AR,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.312 hole",1.56
+C1AR,jacking_nut,1,steel,"1-1/4""-5 Acme heavy hex nut, lower of two",0.79
+C1AR,jacking_nut_2,1,steel,"1-1/4""-5 Acme heavy hex nut, upper of two, tack-welded to the lower",0.79
+C1AR,jack_screw,1,ACME-LC,"1-1/4""-5 Acme rod x 9.9 long",3.44
+C1AR,stop_nut,1,steel,1.75 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
+C1AR,head_plate,1,A36,4 x 6 x 0.375 head plate welded to the screw,2.55
+C1AR,half_pipe,1,A53-B,"1"" Sch 40 pipe x 3, split lengthwise, one half welded across the head plate, open side up",0.21
+C1AR,rocker_bar,1,A36,"1 round bar x 3, welded under the top plate along both sides",0.67
+C1AR,end_stop_a,1,A36,0.375 x 1.25 x 0.875 tab welded under the top plate at the end of the bar (keeps the top plate from sliding off across the beam),0.12
+C1AR,end_stop_b,1,A36,0.375 x 1.25 x 0.875 tab welded under the top plate at the end of the bar (keeps the top plate from sliding off across the beam),0.12
+C1AR,top_plate,1,A36,"4 x 6 x 0.5 top plate, loose: its bar lies in the half pipe",3.36
+S1R,base_plate,1,A36,"6 x 6 x 0.375 plate, four 7/16 holes",3.76
+S1R,body_pipe,1,A53-B,"2"" Sch 40 x 12 long",3.66
+S1R,cap_plate,1,A36,"4 x 4 x 0.375 plate, 1.562 hole",1.5
+S1R,jacking_nut,1,steel,"1-1/2""-4 Acme heavy hex nut, lower of two",1.33
+S1R,jacking_nut_2,1,steel,"1-1/2""-4 Acme heavy hex nut, upper of two, tack-welded to the lower",1.33
+S1R,jack_screw,1,ACME-LC,"1-1/2""-4 Acme rod x 10.4 long",5.2
+S1R,stop_nut,1,steel,1.92 od x 1/4 round collar welded to the bottom of the screw (over-travel stop),0.08
+S1R,head_plate,1,A36,4 x 8 x 0.75 head plate welded to the screw,6.81
+S1R,half_pipe,1,A53-B,"1"" Sch 40 pipe x 3, split lengthwise, one half welded across the head plate, open side up",0.21
+S1R,rocker_bar,1,A36,"1 round bar x 3, welded under the top plate along both sides",0.67
+S1R,end_stop_a,1,A36,0.375 x 1.25 x 0.875 tab welded under the top plate at the end of the bar (keeps the top plate from sliding off across the beam),0.12
+S1R,end_stop_b,1,A36,0.375 x 1.25 x 0.875 tab welded under the top plate at the end of the bar (keeps the top plate from sliding off across the beam),0.12
+S1R,top_plate,1,A36,"4 x 8 x 0.75 top plate, loose: its bar lies in the half pipe",6.74
