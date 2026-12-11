@@ -56,6 +56,11 @@ TJ12 base 1x8+2,mast and base,pad under the plate,0.3,71896,44.0,30.0,8620.0
 TJ12 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.15,373061,32.5,30.0,11650.0
 TJ12 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.2,179299,32.6,30.0,11610.0
 TJ12 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.3,71896,32.8,30.0,11560.0
+TJ12 base 1x8+2 weld fillet pad contact,mast and base,base plate,0.2,214298,1821.0,2082.0,19770.0
+TJ12 base 1x8+2 weld fillet pad contact,mast and base,mast,0.2,214298,6019.0,3078.0,5820.0
+TJ12 base 1x8+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.2,214298,3254.0,2940.0,6450.0
+TJ12 base 1x8+2 weld fillet pad contact,mast and base,pad under the plate,0.2,214298,55.0,30.0,6870.0
+TJ12 base 1x8+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,214298,28.0,30.0,13500.0
 TJ12 collars 1.0x0.237 sleeve contact,carriage,apron,0.2,201843,3759.0,3556.0,9580.0
 TJ12 collars 1.0x0.237 sleeve contact,carriage,apron,0.3,83066,3763.0,3556.0,9570.0
 TJ12 collars 1.0x0.237 sleeve contact,carriage,arms,0.2,201843,2206.0,2500.0,16320.0
