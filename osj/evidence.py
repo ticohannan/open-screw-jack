@@ -243,6 +243,12 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-11", item="toe-jack carriage (TJ4, TJ12)", kind="rating",
+         was="TJ4 rated 5,680 lb and TJ12 5,060 lb: each truer model (sleeve as contact, pad free to part, mast joined by its fillet weld) had been run one at a time.",
+         now="With the mast joined only by its fillet weld and the pad free to part from the base plate in the same model, the mast reads first yield at 3,880 lb (TJ12, 0.2 in mesh; 3,670 lb at 0.3 in) "
+             "and 4,010 lb (TJ4, 0.3 in mesh only so far). Both builds are rated there, below the loads they were sized for. A 1 x 6 base plate running 2 in farther forward raises TJ12's mast to 5,210 lb.",
+         why="The two idealizations each flattered the mast's foot; together they hid most of the bending the base plate's flexing puts into the pipe wall above the weld.",
+         page="tools/toe_carriage.md"),
     dict(date="2026-12-11", item="raker shores", kind="design",
          was="No page: a raker's top cleat was on the fasteners page as a nail group, its foot on the sliding page.",
          now="A page for the whole raker. With ordinary nail values in wet wood a 4x4 raker at 60 degrees holds about half its published emergency rating, set by the top cleat's nails; "

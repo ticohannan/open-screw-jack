@@ -15,19 +15,19 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |  | TJ4 | TJ12 |
 |---|---|---|
 | bottle jack (example) | Pittsburgh 4 ton bottle jack, Harbor Freight item 56684, rated 8,000 lb (35.6 kN) | Pittsburgh 12 ton low-profile bottle jack, Harbor Freight item 56738, rated 24,000 lb (106.8 kN) |
-| **rating on the toe (first yield)** | **5,680 lb (25.3 kN)** | **5,060 lb (22.5 kN)** |
-| governed by | toe on the beam's underside: side-grain bearing | solid model: sleeve wall, outside, the sleeve bearing on the mast through contact |
-| de-rated: beam on the outer third of the lip | 5,680 lb (25.3 kN) | 5,060 lb (22.5 kN) (below the load sized for) |
-| de-rated: beam on one side third of the lip's width | 5,680 lb (25.3 kN) | 5,060 lb (22.5 kN) (below the load sized for) |
+| **rating on the toe (first yield)** | **4,010 lb (17.8 kN)** | **3,880 lb (17.3 kN)** |
+| governed by | solid model: mast, the mast joined only by its fillet weld, on a pad free to part from the base plate | solid model: mast, the mast joined only by its fillet weld, on a pad free to part from the base plate |
+| de-rated: beam on the outer third of the lip | 4,010 lb (17.8 kN) (below the load sized for) | 3,880 lb (17.3 kN) (below the load sized for) |
+| de-rated: beam on one side third of the lip's width | 4,010 lb (17.8 kN) (below the load sized for) | 3,880 lb (17.3 kN) (below the load sized for) |
 | lowest hand check | 5,680 lb (25.3 kN): toe on the beam's underside: side-grain bearing | 6,810 lb (30.3 kN): toe on the beam's underside: side-grain bearing |
-| lowest first yield in the solid models rated on | 5,730 lb (25.5 kN) | 5,060 lb (22.5 kN) |
-| target it was sized for | 4,560 lb (20.3 kN) | 6,080 lb (27.0 kN) (**not met**) |
+| lowest first yield in the solid models rated on | 4,010 lb (17.8 kN) | 3,880 lb (17.3 kN) |
+| target it was sized for | 4,560 lb (20.3 kN) (**not met**) | 6,080 lb (27.0 kN) (**not met**) |
 | smallest gap the toe goes under | 1-5/8 in (41 mm) | 1-5/8 in (41 mm) |
 | lift in one setting (the jack's hydraulic stroke, estimated*) | 3.7 in (94 mm) | 4.1 in (103 mm) |
 | height overall, jack down | 16.6 in (421 mm) | 17.3 in (440 mm) |
 | toe load to ram axis, e | 4.06 in (103 mm) | 5.00 in (127 mm) |
 | carriage and base, without the jack | 56 lb (25 kg) | 66 lb (30 kg) |
-| force the jack gives at the rating, mast greased / dry | 6,662 lb (29.6 kN) / 10,230 lb (45.5 kN) | 6,139 lb (27.3 kN) / 10,053 lb (44.7 kN) |
+| force the jack gives at the rating, mast greased / dry | 4,705 lb (20.9 kN) / 7,225 lb (32.1 kN) | 4,708 lb (20.9 kN) / 7,708 lb (34.3 kN) |
 | play of the sleeve on the mast | 1.5 deg | 0.4 deg |
 | material, one carriage with its jack | $452.67 | $537.18 |
 | material each, four carriages | $174.65 (32 % at estimated prices) | $224.67 (74 % at estimated prices) |
@@ -42,8 +42,8 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |---|---|---|---|---|---|
 | [X1](../portfolio/X1.md): low-clearance cost build | 5-1/2 in (140 mm) | 6,230 lb (27.7 kN) | lifts by its screw and holds | $70.82 in a batch of 4 | 8 lb (36 N) |
 | [X2](../portfolio/X2.md): low-clearance strength build | 6-1/2 in (165 mm) | 9,400 lb (41.8 kN) | lifts by its screw and holds | $149.77 in a batch of 4 | 19 lb (85 N) |
-| TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 5,680 lb (25.3 kN) | lifts only; the load goes onto a crib or a screw jack | $174.65 in a batch of 4, jack included | 64 lb (285 N) with the jack |
-| TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 5,060 lb (22.5 kN) | lifts only; the load goes onto a crib or a screw jack | $224.67 in a batch of 4, jack included | 78 lb (347 N) with the jack |
+| TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 4,010 lb (17.8 kN) | lifts only; the load goes onto a crib or a screw jack | $174.65 in a batch of 4, jack included | 64 lb (285 N) with the jack |
+| TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 3,880 lb (17.3 kN) | lifts only; the load goes onto a crib or a screw jack | $224.67 in a batch of 4, jack included | 78 lb (347 N) with the jack |
 
 Reading it: TJ4 gets under 0.30 of the gap X1 needs, at 2.5 times X1's material cost and 8 times its weight. It bears on only the first 3 in (76.2 mm) of the beam's underside, at the beam's edge; X1 and X2 bear on the full width. Use the carriage to raise a sunken beam far enough to get X1, X2 or a crib under it.
 
@@ -131,6 +131,11 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 155,267 | mast | 3,145 | 3,078 | 1.02 | 11,130 lb (49.5 kN) |
 | TJ12 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 155,267 | pad under the plate | 70 | 40 | 1.75 | 5,400 lb (24.0 kN) |
 | TJ12 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 155,267 | pad under the plate, mean over 1 in (25.4 mm) square | 40 | 40 | 1.01 | 9,380 lb (41.7 kN) |
+| TJ12 base 1x6+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 188,901 | base plate | 2,555 | 2,776 | 0.92 | 14,090 lb (62.7 kN) |
+| TJ12 base 1x6+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 188,901 | mast | 6,711 | 3,078 | 2.18 | 5,210 lb (23.2 kN) |
+| TJ12 base 1x6+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 188,901 | mast weld, on the throat | 3,591 | 2,940 | 1.22 | 5,850 lb (26.0 kN) |
+| TJ12 base 1x6+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 188,901 | pad under the plate | 76 | 40 | 1.90 | 4,980 lb (22.2 kN) |
+| TJ12 base 1x6+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 188,901 | pad under the plate, mean over 1 in (25.4 mm) square | 37 | 40 | 0.92 | 10,290 lb (45.8 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.15 in (3.8 mm) | 373,061 | base plate | 209 | 2,082 | 0.10 | 172,210 lb (766.0 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.2 in (5.1 mm) | 179,299 | base plate | 198 | 2,082 | 0.10 | 181,910 lb (809.2 kN) |
 | TJ12 base 1x8+2 | mast and base | 0.3 in (7.6 mm) | 71,896 | base plate | 208 | 2,082 | 0.10 | 173,400 lb (771.3 kN) |
@@ -174,11 +179,17 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 202,937 | sleeve wall, outside | 1,716 | no hand check | none | 20,400 lb (90.7 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 202,937 | toe | 3,198 | 2,667 | 1.20 | 11,260 lb (50.1 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | apron | 5,590 | 3,556 | 1.57 | 6,440 lb (28.6 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | apron | 5,585 | 3,556 | 1.57 | 6,450 lb (28.7 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | arms | 2,746 | 2,500 | 1.10 | 13,110 lb (58.3 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | arms | 3,990 | 2,500 | 1.60 | 9,020 lb (40.1 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | mast wall, inside | 4,178 | no hand check | none | 8,380 lb (37.3 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | mast wall, inside | 3,796 | no hand check | none | 9,220 lb (41.0 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | sleeve collars, outside | 4,461 | no hand check | none | 7,850 lb (34.9 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | sleeve collars, outside | 4,425 | no hand check | none | 7,910 lb (35.2 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | sleeve wall, outside | 1,941 | no hand check | none | 18,030 lb (80.2 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | sleeve wall, outside | 2,186 | no hand check | none | 16,010 lb (71.2 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | toe | 3,869 | 2,667 | 1.45 | 9,310 lb (41.4 kN) |
+| TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | toe | 3,820 | 2,667 | 1.43 | 9,430 lb (41.9 kN) |
 | TJ12 pad contact | mast and base | 0.15 in (3.8 mm) | 299,894 | base plate | 4,516 | 4,934 | 0.92 | 7,970 lb (35.5 kN) |
 | TJ12 pad contact | mast and base | 0.2 in (5.1 mm) | 147,982 | base plate | 4,431 | 4,934 | 0.90 | 8,130 lb (36.2 kN) |
 | TJ12 pad contact | mast and base | 0.3 in (7.6 mm) | 59,966 | base plate | 4,369 | 4,934 | 0.89 | 8,240 lb (36.7 kN) |
@@ -234,6 +245,16 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 weld fillet | mast and base | 0.15 in (3.8 mm) | 321,127 | pad under the plate, mean over 1 in (25.4 mm) square | 51 | 40 | 1.28 | 7,370 lb (32.8 kN) |
 | TJ12 weld fillet | mast and base | 0.2 in (5.1 mm) | 181,374 | pad under the plate, mean over 1 in (25.4 mm) square | 52 | 40 | 1.30 | 7,300 lb (32.5 kN) |
 | TJ12 weld fillet | mast and base | 0.3 in (7.6 mm) | 93,156 | pad under the plate, mean over 1 in (25.4 mm) square | 51 | 40 | 1.28 | 7,370 lb (32.8 kN) |
+| TJ12 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 181,374 | base plate | 4,459 | 4,934 | 0.90 | 8,070 lb (35.9 kN) |
+| TJ12 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 93,156 | base plate | 4,420 | 4,934 | 0.90 | 8,140 lb (36.2 kN) |
+| TJ12 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 181,374 | mast | 9,010 | 3,078 | 2.93 | 3,880 lb (17.3 kN) |
+| TJ12 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 93,156 | mast | 9,537 | 3,078 | 3.10 | 3,670 lb (16.3 kN) |
+| TJ12 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 181,374 | mast weld, on the throat | 4,584 | 2,940 | 1.56 | 4,580 lb (20.4 kN) |
+| TJ12 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 93,156 | mast weld, on the throat | 4,724 | 2,940 | 1.61 | 4,450 lb (19.8 kN) |
+| TJ12 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 181,374 | pad under the plate | 113 | 40 | 2.83 | 3,350 lb (14.9 kN) |
+| TJ12 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 93,156 | pad under the plate | 110 | 40 | 2.75 | 3,430 lb (15.3 kN) |
+| TJ12 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 181,374 | pad under the plate, mean over 1 in (25.4 mm) square | 49 | 40 | 1.23 | 7,680 lb (34.2 kN) |
+| TJ12 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 93,156 | pad under the plate, mean over 1 in (25.4 mm) square | 49 | 40 | 1.22 | 7,750 lb (34.5 kN) |
 | TJ4 | carriage | 0.15 in (3.8 mm) | 281,846 | apron | 3,235 | 3,111 | 1.04 | 11,130 lb (49.5 kN) |
 | TJ4 | carriage | 0.2 in (5.1 mm) | 137,068 | apron | 3,237 | 3,111 | 1.04 | 11,120 lb (49.5 kN) |
 | TJ4 | carriage | 0.3 in (7.6 mm) | 54,774 | apron | 3,230 | 3,111 | 1.04 | 11,140 lb (49.6 kN) |
@@ -295,6 +316,12 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | sleeve wall, outside | 1,288 | no hand check | none | 27,180 lb (120.9 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | toe | 1,795 | 2,222 | 0.81 | 20,050 lb (89.2 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | toe | 1,746 | 2,222 | 0.79 | 20,610 lb (91.7 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 179,410 | apron | 4,739 | 3,111 | 1.52 | 7,600 lb (33.8 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 179,410 | arms | 1,804 | 2,031 | 0.89 | 19,960 lb (88.8 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 179,410 | mast wall, inside | 3,344 | no hand check | none | 10,470 lb (46.6 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 179,410 | sleeve collars, outside | 3,269 | no hand check | none | 10,710 lb (47.6 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 179,410 | sleeve wall, outside | 1,669 | no hand check | none | 20,970 lb (93.3 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 179,410 | toe | 3,201 | 2,222 | 1.44 | 11,240 lb (50.0 kN) |
 | TJ4 pad contact | mast and base | 0.15 in (3.8 mm) | 247,441 | base plate | 3,997 | 4,479 | 0.89 | 9,010 lb (40.1 kN) |
 | TJ4 pad contact | mast and base | 0.2 in (5.1 mm) | 122,374 | base plate | 3,831 | 4,479 | 0.86 | 9,400 lb (41.8 kN) |
 | TJ4 pad contact | mast and base | 0.3 in (7.6 mm) | 48,679 | base plate | 3,884 | 4,479 | 0.87 | 9,270 lb (41.2 kN) |
@@ -355,14 +382,19 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 weld fillet | mast and base | 0.15 in (3.8 mm) | 264,676 | pad under the plate, mean over 1 in (25.4 mm) square | 52 | 43 | 1.20 | 7,350 lb (32.7 kN) |
 | TJ4 weld fillet | mast and base | 0.2 in (5.1 mm) | 148,003 | pad under the plate, mean over 1 in (25.4 mm) square | 51 | 43 | 1.18 | 7,480 lb (33.3 kN) |
 | TJ4 weld fillet | mast and base | 0.3 in (7.6 mm) | 75,565 | pad under the plate, mean over 1 in (25.4 mm) square | 52 | 43 | 1.20 | 7,310 lb (32.5 kN) |
+| TJ4 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 75,565 | base plate | 3,902 | 4,479 | 0.87 | 9,230 lb (41.1 kN) |
+| TJ4 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 75,565 | mast | 8,730 | 4,044 | 2.16 | 4,010 lb (17.8 kN) |
+| TJ4 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 75,565 | mast weld, on the throat | 4,704 | 3,541 | 1.33 | 4,460 lb (19.8 kN) |
+| TJ4 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 75,565 | pad under the plate | 82 | 43 | 1.91 | 4,620 lb (20.6 kN) |
+| TJ4 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 75,565 | pad under the plate, mean over 1 in (25.4 mm) square | 45 | 43 | 1.04 | 8,480 lb (37.7 kN) |
 
 How the rating reads this table: each reading on its finest mesh. The pad is rated on its mean pressure over a 1 in (25.4 mm) square, the highest such square under the plate; the highest value at a single node is printed beside it and is not used, because it sits under the plate's edge and grows as the mesh gets finer. Where the ratio is above 1.15 the hand check is not conservative and the solid figure sets the rating: TJ4 arms 1.7 at 0.15 in (3.8 mm); TJ4 pad under the plate, mean over 1 in (25.4 mm) square 1.2 at 0.15 in (3.8 mm); TJ12 arms 1.9 at 0.12 in (3 mm); TJ12 pad under the plate, mean over 1 in (25.4 mm) square 1.3 at 0.15 in (3.8 mm). The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where the plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
 
-**TJ12 does not meet the load sized for** once the solid model's reading is counted. It stays on the page with what governs, until the part that governs is changed and run again.
+**TJ4, TJ12 do not meet the load sized for** once the solid model's reading is counted. They stay on the page with what governs, until the part that governs is changed and run again.
 
 ### Harder cases
 
-The same models with the load, the supports or the joints made truer to the build or less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. Rated on (the rating is the lowest reading over these and the build as modeled): *sleeve contact*; *pad contact*; *weld fillet*; *weld fillet pad contact*. Printed beside the rating as de-rated figures, for a beam that is not fully seated on the lip: *toe tip*; *toe edge*. Anything else in the table is a trial. *toe tip*: the beam on the outer third of the lip; *toe edge*: the beam on one side third of the lip's width; *weld fillet*: the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat); *sleeve contact*: the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends; *pad contact*: the pad free to part from the base plate (pushes only, friction 0.3*).
+The same models with the load, the supports or the joints made truer to the build or less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. Rated on (the rating is the lowest reading over these and the build as modeled): *sleeve contact*; *pad contact*; *weld fillet*; *weld fillet pad contact*. Printed beside the rating as de-rated figures, for a beam that is not fully seated on the lip: *toe tip*; *toe edge*. Anything else in the table is a trial. *toe tip*: the beam on the outer third of the lip; *toe edge*: the beam on one side third of the lip's width; *weld fillet pad contact*: both of the next two at once; *weld fillet*: the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat); *sleeve contact*: the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends; *pad contact*: the pad free to part from the base plate (pushes only, friction 0.3*).
 
 | build | case | reading | mesh | psi per 1,000 lb (4.45 kN) on the toe | as built | ratio | first yield at |
 |---|---|---|---|---|---|---|---|
@@ -408,12 +440,22 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ12 | weld fillet | mast | 0.15 in (3.8 mm) | 5,275 | 3,215 | 1.64 | 6,640 lb (29.5 kN) |
 | TJ12 | weld fillet | mast weld, on the throat | 0.15 in (3.8 mm) | 2,732 | not run | - | 7,690 lb (34.2 kN) |
 | TJ12 | weld fillet | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 51 | 52 | 0.99 | 7,370 lb (32.8 kN) |
+| TJ12 | weld fillet pad contact | base plate | 0.2 in (5.1 mm) | 4,459 | 321 | 13.89 | 8,070 lb (35.9 kN) |
+| TJ12 | weld fillet pad contact | mast | 0.2 in (5.1 mm) | 9,010 | 3,201 | 2.81 | 3,880 lb (17.3 kN) |
+| TJ12 | weld fillet pad contact | mast weld, on the throat | 0.2 in (5.1 mm) | 4,584 | not run | - | 4,580 lb (20.4 kN) |
+| TJ12 | weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.2 in (5.1 mm) | 49 | 52 | 0.95 | 7,680 lb (34.2 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | apron | 0.2 in (5.1 mm) | 3,241 | 3,237 | 1.00 | 11,110 lb (49.4 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | arms | 0.2 in (5.1 mm) | 1,590 | 3,546 | 0.45 | 22,640 lb (100.7 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | mast wall, inside | 0.2 in (5.1 mm) | 2,673 | not run | - | 13,090 lb (58.2 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | sleeve collars, outside | 0.2 in (5.1 mm) | 2,490 | not run | - | 14,060 lb (62.5 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | sleeve wall, outside | 0.2 in (5.1 mm) | 1,309 | not run | - | 26,740 lb (118.9 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | toe | 0.2 in (5.1 mm) | 1,795 | 1,790 | 1.00 | 20,050 lb (89.2 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe tip | apron | 0.2 in (5.1 mm) | 4,739 | 3,237 | 1.46 | 7,600 lb (33.8 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe tip | arms | 0.2 in (5.1 mm) | 1,804 | 3,546 | 0.51 | 19,960 lb (88.8 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe tip | mast wall, inside | 0.2 in (5.1 mm) | 3,344 | not run | - | 10,470 lb (46.6 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe tip | sleeve collars, outside | 0.2 in (5.1 mm) | 3,269 | not run | - | 10,710 lb (47.6 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe tip | sleeve wall, outside | 0.2 in (5.1 mm) | 1,669 | not run | - | 20,970 lb (93.3 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe tip | toe | 0.2 in (5.1 mm) | 3,201 | 1,790 | 1.79 | 11,240 lb (50.0 kN) |
 | TJ4 | pad contact | base plate | 0.15 in (3.8 mm) | 3,997 | 400 | 9.99 | 9,010 lb (40.1 kN) |
 | TJ4 | pad contact | mast | 0.15 in (3.8 mm) | 5,384 | 4,047 | 1.33 | 6,500 lb (28.9 kN) |
 | TJ4 | pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 48 | 53 | 0.90 | 7,890 lb (35.1 kN) |
@@ -432,6 +474,10 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ4 | weld fillet | mast | 0.15 in (3.8 mm) | 5,753 | 4,047 | 1.42 | 6,080 lb (27.0 kN) |
 | TJ4 | weld fillet | mast weld, on the throat | 0.15 in (3.8 mm) | 3,365 | not run | - | 6,240 lb (27.8 kN) |
 | TJ4 | weld fillet | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 52 | 53 | 0.97 | 7,350 lb (32.7 kN) |
+| TJ4 | weld fillet pad contact | base plate | 0.3 in (7.6 mm) | 3,902 | 394 | 9.90 | 9,230 lb (41.1 kN) |
+| TJ4 | weld fillet pad contact | mast | 0.3 in (7.6 mm) | 8,730 | 4,045 | 2.16 | 4,010 lb (17.8 kN) |
+| TJ4 | weld fillet pad contact | mast weld, on the throat | 0.3 in (7.6 mm) | 4,704 | not run | - | 4,460 lb (19.8 kN) |
+| TJ4 | weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.3 in (7.6 mm) | 45 | 52 | 0.85 | 8,480 lb (37.7 kN) |
 
 ### Trial base plates
 
@@ -443,6 +489,7 @@ The same mast-and-base model with other base bars (thickness x width + how far t
 | TJ12 | as built, 0.75x6+2 | 0.15 in (3.8 mm) | 52 | mean over a square | 7,300 lb (32.5 kN) | 6,080 lb (27.0 kN) |
 | TJ12 | 0.75x8+2 | 0.15 in (3.8 mm) | 47 | mean over a square | 8,070 lb (35.9 kN) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x6+2 | 0.2 in (5.1 mm) | 40 | mean over a square | 9,380 lb (41.7 kN) | 6,080 lb (27.0 kN) |
+| TJ12 | 1x6+2 weld fillet pad contact | 0.2 in (5.1 mm) | 37 | mean over a square | 10,290 lb (45.8 kN) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x8+2 | 0.15 in (3.8 mm) | 32 | mean over a square | 11,650 lb (51.8 kN) | 6,080 lb (27.0 kN) |
 | TJ4 | 0.75x8+2 | 0.15 in (3.8 mm) | 48 | mean over a square | 7,970 lb (35.5 kN) | 4,560 lb (20.3 kN) |
 | TJ4 | 1x6+2 | 0.2 in (5.1 mm) | 40 | mean over a square | 9,360 lb (41.6 kN) | 4,560 lb (20.3 kN) |
