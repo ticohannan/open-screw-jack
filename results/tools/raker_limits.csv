@@ -1,0 +1,31 @@
+height_ft,angle_deg,part,holds_lb,governs
+4.0,60,raker as a column,5488.434788328578,False
+4.0,60,top cleat's nails,1241.4324757432053,False
+4.0,60,bottom cleat's nails,1505.156885507274,False
+4.0,60,wall plate's nails to the stud,993.1459805945642,True
+4.0,60,wall plate crushed by the raker's end,9274.474999999999,False
+4.0,45,raker as a column,6418.308146784146,False
+4.0,45,top cleat's nails,1505.1568855072742,False
+4.0,45,bottom cleat's nails,1505.156885507274,True
+4.0,45,wall plate's nails to the stud,1720.1792977225991,False
+4.0,45,wall plate crushed by the raker's end,6558.044164445105,False
+6.0,60,raker as a column,3446.367566119448,False
+6.0,60,top cleat's nails,1241.4324757432053,True
+6.0,60,bottom cleat's nails,1505.156885507274,False
+6.0,60,wall plate's nails to the stud,1489.7189708918463,False
+6.0,60,wall plate crushed by the raker's end,9274.474999999999,False
+6.0,45,raker as a column,3489.967257086126,False
+6.0,45,top cleat's nails,1505.1568855072742,False
+6.0,45,bottom cleat's nails,1505.156885507274,True
+6.0,45,wall plate's nails to the stud,2580.268946583899,False
+6.0,45,wall plate crushed by the raker's end,6558.044164445105,False
+8.0,60,raker as a column,2122.8899743922702,False
+8.0,60,top cleat's nails,1241.4324757432053,True
+8.0,60,bottom cleat's nails,1505.156885507274,False
+8.0,60,wall plate's nails to the stud,1986.2919611891284,False
+8.0,60,wall plate crushed by the raker's end,9274.474999999999,False
+8.0,45,raker as a column,2065.191786172356,False
+8.0,45,top cleat's nails,1505.1568855072742,False
+8.0,45,bottom cleat's nails,1505.156885507274,True
+8.0,45,wall plate's nails to the stud,3440.3585954451983,False
+8.0,45,wall plate crushed by the raker's end,6558.044164445105,False

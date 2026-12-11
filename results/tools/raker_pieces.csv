@@ -1,0 +1,8 @@
+part,stock,cut_in,qty,what
+wall plate,2x6,108.0,1,"flat against the wall over a stud, from the sole to above the top cleat"
+raker,4x4,84.0,1,"both ends cut to bear flat: 60 deg at the foot, 30 deg at the top"
+sole,4x4,78.0,1,on the ground from the wall plate's foot to 3 ft behind the raker's foot
+top cleat,2x4,30.0,1,"on the wall plate above the raker's end, 20 nails in two rows"
+bottom cleat,2x4,24.0,1,"on the sole behind the raker's foot, 14 nails in two rows"
+wedges,2x4,12.0,2,a pair of 2x4 wedges 12 in long between the raker's foot and the bottom cleat
+nails,16d common,0.0,58,"cleats, and the wall plate to its stud every 3 in"

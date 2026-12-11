@@ -7,6 +7,7 @@ Checks for the tools that go with the jacks when a pier-and-beam house is repair
 | [`cribs.md`](cribs.md) | Cribs, the seat under a jack on a crib, and the bearing plate under a post |
 | [`fasteners.md`](fasteners.md) | Nails and lags of the shoring tools |
 | [`needles.md`](needles.md) | Needle beams under a wall |
+| [`rakers.md`](rakers.md) | Raker shores against a wall |
 | [`shores.md`](shores.md) | Timber shores: one 4x4 post, and two 4x4s lapped and clamped |
 | [`sliding.md`](sliding.md) | What holds by friction: wedges, post feet, a beam on its pier |
 | [`toe_carriage.md`](toe_carriage.md) | Toe-jack carriage for a bottle jack |

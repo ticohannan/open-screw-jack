@@ -60,6 +60,8 @@ Start here:
 | Timber shores: one 4x4 post, and two 4x4s lapped and clamped | [`docs/tools/shores.md`](docs/tools/shores.md) |
 | What holds by friction: wedges, post feet, a beam on its pier | [`docs/tools/sliding.md`](docs/tools/sliding.md) |
 | Toe-jack carriage for a bottle jack | [`docs/tools/toe_carriage.md`](docs/tools/toe_carriage.md) |
+| Needle beams under a wall | [`docs/tools/needles.md`](docs/tools/needles.md) |
+| Raker shores against a wall | [`docs/tools/rakers.md`](docs/tools/rakers.md) |
 | Pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
 | Welded, rocker and loose heads | [`docs/head_options.md`](docs/head_options.md) |
 | Coring press for the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
@@ -206,6 +208,7 @@ python analysis/tools/T03_shores.py
 python analysis/tools/T04_cribs.py
 python analysis/tools/T05_toe_carriage.py
 python analysis/tools/T06_needles.py
+python analysis/tools/T07_rakers.py
 python analysis/22_guide.py
 python analysis/23_evidence.py
 python analysis/24_story.py

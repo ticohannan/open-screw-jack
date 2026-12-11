@@ -163,6 +163,11 @@ TOOLS = [
               "Cut list, build and use steps, a drawing.",
          missing="Bending strengths of all but the 4x4 are recalled values. The wall bridging between needles, the rim's nails, the jacks standing free under a needle that can move, and the soil in a wet trench "
                  "are not checked. 2x8, 2x10 and 2x12 prices not read. No steel needle. No solid model. Not built, no test."),
+    dict(id="rakers", title="Raker shores against a wall", page="tools/rakers.md",
+         done="Hand: the three forces at the insertion point, and what each part of a solid-sole 4x4 raker takes with ordinary nail values in wet wood: the raker as a column, the top and bottom cleats' nails, "
+              "the wall plate's nails to its stud, bearing of the raker's end; three heights, 45 and 60 degrees, against the published rating. Statics checked by a direct solution. Cut list, build and use steps, a drawing.",
+         missing="The push a leaning wall puts on a raker is not worked out. Stakes in the ground, the studs and sheathing behind the wall plate, the siding as a gap under the plate's nails and the raker kicking out sideways "
+                 "are not checked. The bottom cleat's nail count and the soil friction are recalled values; the 10 ft 2x6 price is an estimate. No frame model, no solid model. Not built, no test."),
     dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh). "
@@ -238,6 +243,12 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-11", item="raker shores", kind="design",
+         was="No page: a raker's top cleat was on the fasteners page as a nail group, its foot on the sliding page.",
+         now="A page for the whole raker. With ordinary nail values in wet wood a 4x4 raker at 60 degrees holds about half its published emergency rating, set by the top cleat's nails; "
+             "the uplift on the wall plate is 1.7 times the push, so the plate's fastening to its stud matters as much as the cleat.",
+         why="The published rating is on a 2:1 basis with nail values raised 60 % for emergency work; a repair keeps a raker up for weeks.",
+         page="tools/rakers.md"),
     dict(date="2026-12-11", item="needle beams", kind="design",
          was="No page: needles were on the list of tools to look at.",
          now="A page with six timber needles checked by hand. Bending of the needle sets nearly every case: a 4x6 with jacks 24 and 36 in from the wall carries 1,230 lb and suits the gable wall only; "
