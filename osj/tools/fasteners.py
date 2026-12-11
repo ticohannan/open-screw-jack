@@ -39,9 +39,19 @@ def dowel_Z(D, ls, lm, G_side=G_SP, G_main=G_SP, Fyb=None):
     return modes[m], m
 
 
-BOLT_FYB = 45000.0              # psi, bending yield of a common steel bolt [NDS-12]*
-STEEL_FES = 87000.0             # psi, dowel bearing of an A36 side plate (1.5 Fu) [NDS-12]*
-CM_DOWEL = 0.7                  # wet-service factor on Z for dowels in lumber used wet [NDS-12]*
+BOLT_FYB = 45000.0              # psi, bending yield of a common steel bolt [TR12] [CALTRANS-D12]
+STEEL_FES = 87000.0             # psi, dowel bearing of an A36 side plate (1.5 Fu) [TR12]
+CM_DOWEL = 0.7                  # wet-service factor on Z for dowels in lumber used wet [AWC-CONN]
+
+
+def group_action(n, s, D, EA_main, EA_side, steel_side=False):
+    """Group action factor Cg for n dowels in a row at spacing s (NDS equation 11.3-1 [CALTRANS-D12]): the end
+    dowels of a row carry more than the middle ones because the members stretch between them."""
+    if n < 2:
+        return 1.0
+    g = slip_modulus(D, steel_side); u = 1 + g * s / 2 * (1 / EA_main + 1 / EA_side); m = u - math.sqrt(u * u - 1)
+    R = min(EA_side / EA_main, EA_main / EA_side)
+    return m * (1 - m**(2 * n)) / (n * ((1 + R * m**n) * (1 + m) - 1 + m**(2 * n))) * (1 + R) / (1 - m)
 
 
 def bolt_Z(D, t_side, t_main, steel_side=False, double=True, G=G_SP, Fyb=BOLT_FYB):

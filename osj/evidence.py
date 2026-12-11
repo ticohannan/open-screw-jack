@@ -232,10 +232,15 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-11", item="toe-jack carriage", kind="result corrected",
+         was="Sliding of the toe or the base judged at a steel-on-wood friction of 0.3, a recalled figure: fully seated, the carriage slid at 0.3 of the load (16.7 deg).",
+         now="Sliding judged at 0.2, the low end and wet value of a published range of 0.2 to 0.6: fully seated, it slides at 0.2 of the load (11.3 deg). The solid model's pad friction stays 0.3.",
+         why="The value was looked up; one measurement of smooth steel on wood is lower still (0.1).",
+         page="tools/toe_carriage.md"),
     dict(date="2026-12-11", item="timber shores", kind="design",
          was="The two-piece shore was the lapped pair with two bought clamps: 4,000 / 3,169 / 2,505 lb at 6 / 8 / 10 ft.",
-         now="Three shop-built joints that put the posts in line are on the page beside it: a welded saddle (three bolts, the cost of two clamps, 15 to 33 % more load), "
-             "the same with four bolts (25 to 76 % more) and wood scabs with no welding (9 to 31 % more, dearer). Tried and listed, not yet the recommended build: no solid model.",
+         now="Three shop-built joints that put the posts in line are on the page beside it: a welded saddle (three bolts, the cost of two clamps), "
+             "the same with four bolts, and wood scabs with no welding (dearer); each carries more than the lapped pair at every height (table on the page). Tried and listed, not yet the recommended build: no solid model.",
          why="The clamps do not limit the lapped shore; the step in the load path does. Slack in the bolt holes costs the in-line shore 13 to 26 % of a continuous post.",
          page="tools/shores.md"),
     dict(date="2026-12-10", item="toe-jack carriage (TJ12)", kind="rating",

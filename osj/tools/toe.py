@@ -22,7 +22,9 @@ GAP = 0.25                     # in, clear between the jack's base and the apron
 CLEAR = 0.125                  # in, the toe plate's underside above the base plate when the jack is down
 SEAT_T = 0.375                 # in, seat plate under the arms
 TOE_SCF = 1.25                 # solid model / strip formula for a toe plate out of a heel (results/tables/fea_tool_plates.csv, toe rows)
-PAD_MU = 0.3                    # steel base plate on a wood pad, friction used where the solid model lets the pad part from the plate (a low figure*)
+PAD_MU = 0.3                    # friction between base plate and pad in the solid model where the pad may part from the plate (inside the table's range)
+MU_WOOD = dict(low=0.2, high=0.6)   # wood on metal, static: clean 0.2 to 0.6, wet 0.2 [FRIC-WOOD-METAL]; sliding is judged at the low end
+STOP_SHARE = 0.3                # side force on the toe, as a share of the rating, that a swing stop is sized for
 SLEEVE_MU_MODEL = 0.1           # friction between sleeve and mast in the solid contact model: low, so the sleeve's ends carry the moment and not friction
 RATED_CASES = {                 # solid cases that describe the build more truly than the first models; the rating is the lowest reading over these and the build as modeled
     "sleeve contact": "the sleeve bearing on the mast through contact",
@@ -113,23 +115,23 @@ class Carriage:
         """Side force on the toe, as a share of the lifted load, at which the carriage tips about an edge of its base
         plate, with the toe down and at full lift, the beam seated and badly seated. The carriage's own weight is left
         out (it helps). Returns rows: case, toe height, direction, lever, share, lean (the slope of ground or beam that
-        gives that share), and what happens first (tip, or the toe or base sliding at PAD_MU)."""
-        tf, wf = self.front; tb, wb = self.base; rows = []
+        gives that share), and what happens first (tip, or the toe or base sliding at the low end of MU_WOOD)."""
+        tf, wf = self.front; tb, wb = self.base; rows = []; SL = MU_WOOD["low"]
         for hn, h in (("toe down", self.toe_low + tf), ("full lift", self.toe_low + tf + self.stroke)):
             for seat, yo, xo in (("fully seated", 0.0, 0.0), ("on the outer third of the lip", 0.0, self.lip / 3), ("on one side third of the lip", wf / 3, 0.0)):
                 for dn, lever in (("sideways", wb / 2 - yo), ("forward, away from the mast", self.base_fwd + self.lip / 2 - xo)):
                     sh = lever / h
                     rows.append(dict(build=self.key, toe=hn, toe_height_in=round(h, 2), beam=seat, direction=dn, lever_in=round(lever, 2), tip_share=round(sh, 3),
-                                     tip_lean_deg=round(math.degrees(math.atan(sh)), 1), slides_first=sh > PAD_MU,
-                                     limit_share=round(min(sh, PAD_MU), 3), limit_lean_deg=round(math.degrees(math.atan(min(sh, PAD_MU))), 1)))
+                                     tip_lean_deg=round(math.degrees(math.atan(sh)), 1), slides_first=sh > SL,
+                                     limit_share=round(min(sh, SL), 3), limit_lean_deg=round(math.degrees(math.atan(min(sh, SL))), 1)))
         # the carriage turning about the round mast: a side force on the toe is resisted only by friction on the ram's seat
         # and where the sleeve bears on the mast (the two band forces H = P e / lever each, at the mast's radius)
         a_t = abs(self.x_toe - self.x_mast); a_r = abs(self.x_mast); r = self.mast_pipe.OD / 2
         for nm, mu_ram, mu_sl in (("sleeve greased, ram seat dry", MU["dry"], MU["greased"]), ("sleeve and ram seat greased", MU["greased"], MU["greased"])):
             sh = (mu_ram * a_r + mu_sl * 2 * self.e / self.lever * r) / a_t
             rows.append(dict(build=self.key, toe="any height", toe_height_in=float("nan"), beam="anywhere on the lip", direction=f"sideways, the carriage swinging about the mast ({nm})",
-                             lever_in=round(a_t, 2), tip_share=round(sh, 3), tip_lean_deg=round(math.degrees(math.atan(sh)), 1), slides_first=sh > PAD_MU,
-                             limit_share=round(min(sh, PAD_MU), 3), limit_lean_deg=round(math.degrees(math.atan(min(sh, PAD_MU))), 1), first="swings" if sh <= PAD_MU else f"slides at {PAD_MU:g}"))
+                             lever_in=round(a_t, 2), tip_share=round(sh, 3), tip_lean_deg=round(math.degrees(math.atan(sh)), 1), slides_first=sh > SL,
+                             limit_share=round(min(sh, SL), 3), limit_lean_deg=round(math.degrees(math.atan(min(sh, SL))), 1), first="swings" if sh <= SL else f"slides at {SL:g}"))
         return rows
 
     def ram_force(self, P, mu):
@@ -273,7 +275,7 @@ def angle_weld_S(leg, t):
     return I / (leg - yb)
 
 
-def swing_stops(c, share=PAD_MU):
+def swing_stops(c, share=STOP_SHARE):
     """Ways to stop the carriage swinging about its round mast, sized by hand for a side force on the toe of `share`
     of the rating with sleeve and ram seat greased (friction at its lowest). Returns rows: option, what it is, the
     force on the stop, its stress as a share of first yield, added weight and cost, and what it costs in other ways."""
@@ -305,6 +307,9 @@ def swing_stops(c, share=PAD_MU):
                      stress_psi=float("nan"), share_of_yield=float("nan"), weld_share=float("nan"), added_lb=0.0, added_usd=float("nan"),
                      needs=f"tube with the weld seam ground flush inside the sleeve; mast section modulus {q['S']:g} in3 against {c.mast_pipe.S:.2f} in3 for the pipe",
                      costs="every solid model of mast, sleeve and their welds is for round pipe and would be run again; the play between the tubes is about three times the pipes'"))
+    for r in rows:
+        r["friction_share"] = fric; r["sized_for_share"] = share
+        r["yields_at_share"] = fric + (share - fric) / r["share_of_yield"] if r["share_of_yield"] == r["share_of_yield"] else float("nan")
     return rows
 
 

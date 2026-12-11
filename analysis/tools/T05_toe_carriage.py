@@ -254,12 +254,13 @@ fl = stab[stab.toe == "full lift"]; lowest = stab.loc[stab.limit_share.idxmin()]
 L += ["## Tipping and sliding", "",
       "Hand check, the carriage as a rigid body on its base plate: the side force on the toe, as a share of the lifted load, at which the load's line of action leaves the base plate. "
       "The lever is the distance from the load to the base plate's edge; the height is the toe's top above the ground. The same share is the slope of the ground or of the beam's underside that produces it. "
-      f"Steel on wood is taken at a friction of {toe.PAD_MU:g}*, so where tipping needs more than that share the toe or the base slides first. The carriage's own weight is left out.", "",
+      f"Wood on steel is taken at a friction of {toe.MU_WOOD['low']:g}, the low end of the published range of {toe.MU_WOOD['low']:g} to {toe.MU_WOOD['high']:g} and its value for wet wood [FRIC-WOOD-METAL], "
+      "so where tipping needs more than that share the toe or the base slides first. The carriage's own weight is left out.", "",
       "| build | toe | beam on the lip | direction | lever | toe's height | tips at this share of the load | first to go | limit as a slope |", "|---|---|---|---|---|---|---|---|---|"]
 for r in stab.itertuples():
     L.append(f"| {r.build} | {r.toe} | {r.beam} | {r.direction} | {r.lever_in:g} in | {(format(r.toe_height_in, 'g') + ' in') if r.toe_height_in == r.toe_height_in else 'any'} | {r.tip_share:.2f} | {r.first if isinstance(getattr(r, 'first', None), str) else ('slides at ' + format(toe.PAD_MU, 'g') if r.slides_first else 'tips')} | {r.limit_lean_deg:g} deg |")
 L += ["", f"Lowest: {lowest.build}, {lowest.toe}, the beam {lowest.beam}, {lowest.direction}: {lowest.limit_share:.2f} of the load, a slope of {lowest.limit_lean_deg:g} deg. "
-      f"Fully seated, the carriage slides before it tips in every case of tipping, at {toe.PAD_MU:g} of the load ({stab[stab.beam == 'fully seated'].limit_lean_deg.max():g} deg). "
+      f"Fully seated, the carriage slides before it tips in every case of tipping, at {toe.MU_WOOD['low']:g} of the load ({stab[stab.beam == 'fully seated'].limit_lean_deg.max():g} deg). "
       "Seat the beam across the full width of the lip, keep the base plate level on its pad, and stop if the beam starts to walk sideways. "
       "The mast and sleeve are round, so nothing but friction stops the carriage swinging about the mast: with the ram's seat greased as well as the sleeve, "
       f"a side force of {stab[stab.direction.str.contains('ram seat greased')].tip_share.min():.2f} of the load turns it. Grease the mast, never the ram's seat; "
@@ -267,17 +268,18 @@ L += ["", f"Lowest: {lowest.build}, {lowest.toe}, the beam {lowest.beam}, {lowes
       "Not in this check: the pad and the ground giving way under one edge, the carriage tilting in the sleeve's play, and the base plate bending; no solid model has pushed the carriage sideways yet.", ""]
 sw = pd.DataFrame([r for c in toe.BUILDS.values() for r in toe.swing_stops(c)]); sw.to_csv(TAB / "toe_swing_stops.csv", index=False)
 L += ["## Stopping the swing", "",
-      f"Hand sizing of three stops, for a side force on the toe of {toe.PAD_MU:g} of the rating (beyond that the beam slides on the lip) with sleeve and ram seat both greased, "
+      f"Hand sizing of three stops, for a side force on the toe of {toe.STOP_SHARE:g} of the rating with sleeve and ram seat both greased, "
       "so friction helps least. The stop takes the turning moment left after friction, as a force at its distance from the mast's axis. "
       "Guides: each angle is a cantilever off the base plate, pushed by the apron's edge near its top at full lift; its stress is that moment over the angle's section modulus, "
       f"and its {fr(toe.GUIDE_WELD)} fillet is checked as a line group around the angle's foot against the allowable of [AISC360] J2.4. "
       "Back key: the bar as a beam between the base plate and the cap, pushed at mid-height. Square mast: the force is the moment over the tube's half-diagonal reach; no stress is worked out. "
-      "No solid model has been run on any of them.", "",
-      "| build | stop | what it is | moment to take | force on the stop | at | stress, share of first yield | weld, share of allowable | added steel | it needs | it costs |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+      f"Wet wood slides on the lip at {toe.MU_WOOD['low']:g} of the load, below what the stops are sized for; dry wood can hold up to {toe.MU_WOOD['high']:g}, and the last column is the side force at which each stop itself reaches first yield. "
+      "No other part of the carriage has been checked for side force. No solid model has been run on any of them.", "",
+      "| build | stop | what it is | moment to take | force on the stop | at | stress, share of first yield | weld, share of allowable | added steel | it needs | it costs | stop yields at this side share |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for r in sw.itertuples():
     sy = f"{r.share_of_yield:.2f}" if r.share_of_yield == r.share_of_yield else "not worked out"; wd = f"{r.weld_share:.2f}" if r.weld_share == r.weld_share else "not worked out"
     add = f"{r.added_lb:.1f} lb, {usd(r.added_usd)}" if r.added_usd == r.added_usd else "tube in place of pipe, not priced"
-    L.append(f"| {r.build} | {r.option} | {r.what} | {r.torque_in_lb:,.0f} in-lb ({r.torque_in_lb * 0.112985:,.0f} N m) | {lbf(r.stop_force_lb)} | {inmm(r.lever_in)} from the mast's axis | {sy} | {wd} | {add} | {r.needs} | {r.costs} |")
+    L.append(f"| {r.build} | {r.option} | {r.what} | {r.torque_in_lb:,.0f} in-lb ({r.torque_in_lb * 0.112985:,.0f} N m) | {lbf(r.stop_force_lb)} | {inmm(r.lever_in)} from the mast's axis | {sy} | {wd} | {add} | {r.needs} | {r.costs} | {(format(r.yields_at_share, '.2f')) if r.yields_at_share == r.yields_at_share else 'not worked out'} |")
 g = sw[sw.option == "guides"]
 L += ["", f"The guides are the lightest and leave every checked part as it is: {g.added_lb.max():.1f} lb of angle, stress at most {g.share_of_yield.max():.2f} of first yield and the weld at most {g.weld_share.max():.2f} of its allowable. "
       "They need room on the base plate beside the apron, so they go with the wider base plate if that is adopted. "

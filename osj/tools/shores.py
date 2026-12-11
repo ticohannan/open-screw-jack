@@ -4,7 +4,7 @@
 (P-delta) forces. Units: in, lb, psi."""
 import math
 import numpy as np
-from osj.data import WOOD, CM_WET
+from osj.data import WOOD, CM_WET, E_STEEL
 from osj import checks as ck
 
 POST = dict(b=3.5, d=3.5, grade="SP No.2 2x4/4x4", Fb=1100.0)
@@ -122,7 +122,7 @@ JOINTS = {
     "saddle4": dict(name="welded saddle, four bolts", kind="saddle", D=0.625, bolts=4, pitch=4.0, side_t=0.25, strap_w=3.0, seat_t=0.5, bolt_len=5.0, weld=True,
                     what="two 1/4 x 3 in straps with a 1/2 in seat plate welded between them, four 5/8 in bolts at 4 in through the lower post"),
 }
-END_D, PITCH_D, EDGE_D = 7.0, 4.0, 1.5      # bolt distances in diameters: from the post's end, between bolts in a row, from the edge [NDS-12]*
+END_D, PITCH_D, EDGE_D = 7.0, 4.0, 1.5      # bolt distances in diameters: from the post's end, between bolts in a row, from the edge [CALTRANS-D12]
 STRAP_FOOT = 2.0                # in, the lowest bolt above the foot of the saddle's straps
 KEEP_UP = 4.0                   # in, the saddle's straps above the seat, to hold the upper post (one keeper bolt, not counted)
 
@@ -135,7 +135,10 @@ def joint_parts(key):
     end = math.ceil(END_D * D * 8) / 8; grp = (n - 1) * p
     steel = j["kind"] == "saddle"
     Z, mode = fa.bolt_Z(D, j["side_t"], POST["d"], steel_side=steel, double=True)
-    j.update(end_in=end, group_in=grp, Z_ref=Z, Z_mode=mode, Z_wet=Z * fa.CM_DOWEL, bolts_lb=n * Z * fa.CM_DOWEL,
+    EAm = WOOD[POST["grade"]]["E"] * CM_WET["E"] * POST["b"] * POST["d"]
+    EAs = (E_STEEL * 2 * j["side_t"] * j["strap_w"]) if steel else (WOOD[POST["grade"]]["E"] * CM_WET["E"] * 2 * j["side_t"] * POST["d"])
+    Cg = fa.group_action(n, p, D, EAm, EAs, steel)
+    j.update(end_in=end, group_in=grp, Z_ref=Z, Z_mode=mode, Z_wet=Z * fa.CM_DOWEL, Cg=Cg, bolts_lb=n * Z * fa.CM_DOWEL * Cg,
              pitch_ok=p >= PITCH_D * D, edge_ok=POST["b"] / 2 >= EDGE_D * D, groups=1 if steel else 2,
              k_rot=2 * fa.slip_modulus(D, steel) * sum(((i - (n - 1) / 2) * p)**2 for i in range(n)) / (1 if steel else 2))
     if steel:

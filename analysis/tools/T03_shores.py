@@ -242,9 +242,11 @@ for key in sh.JOINTS:
     L.append(f"| {jp['name']} | {jp['what']} | {'yes' if jp['weld'] else 'no'} | {usd(jp['cost_usd'])} | " + " / ".join(g1(d.loc[h].allowable_lb) for h in JH) + " | "
              + " / ".join(pct(d.loc[h].over_bought_clamps) for h in JH) + " | " + " / ".join(d.loc[h].governs.replace("the ", "") for h in JH) + " | " + " / ".join(g1(d.loc[h].tight_allowable_lb) for h in JH) + " |")
 L += ["", "How each figure was obtained:", "",
-      f"- *Bolts*: hand, the yield-limit equations for a 5/8 in bolt in double shear along the grain [NDS-12], Southern Pine, wet-service factor {fa.CM_DOWEL:g}*, no increase for a short load. "
+      f"- *Bolts*: hand, the yield-limit equations for a 5/8 in bolt in double shear along the grain [NDS-12], Southern Pine, wet-service factor {fa.CM_DOWEL:g} [AWC-CONN], no increase for a short load, times the group action factor for bolts in one row "
+      f"({JP['scab']['Cg']:.2f} scabs, {JP['saddle']['Cg']:.2f} saddle, {JP['saddle4']['Cg']:.2f} four-bolt saddle; the function gives {fa.group_action(3, 2.5, 0.625, 1.6e6 * 144, 1.6e6 * 10.88):.2f} for the worked example of [CALTRANS-D12], which prints 0.98). "
+      f"Bolt bending yield {fa.BOLT_FYB / 1000:g} ksi and steel bearing {fa.STEEL_FES / 1000:g} ksi are from [TR12]. "
       f"One bolt carries {g1(JP['scab']['Z_wet'])} between 2x4 scabs and {g1(JP['saddle']['Z_wet'])} between 1/4 in steel straps (mode {JP['saddle']['Z_mode']} in both). "
-      f"Bolts are {sh.END_D:g} diameters from the post's end, at least {sh.PITCH_D:g} apart and on the post's center line [NDS-12]*.",
+      f"Bolts are {sh.END_D:g} diameters from the post's end, at least {sh.PITCH_D:g} apart and on the post's center line [CALTRANS-D12].",
       "- *The kinked column*: frame model, second-order, the same wood interaction check as the shore above. A hole drilled 1/16 in over the bolt lets a post turn in the joint by 1/16 in over the length of its bolt group; "
       "that kink is put in at the joint (once for a saddle, twice for a splice), with the bolts' slip as a rotational spring [NDS-SLIP]. The joint is at mid-height, the worst place. "
       f"The kinked column carries {jt.column_over_one_post.min():.2f} to {jt.column_over_one_post.max():.2f} of one continuous post.",
