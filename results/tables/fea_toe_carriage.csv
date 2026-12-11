@@ -228,6 +228,11 @@ TJ4 base 1x8+2,mast and base,pad under the plate,0.3,58517,41.0,32.0,9230.0
 TJ4 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.15,309709,32.0,32.0,11820.0
 TJ4 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.2,149663,31.8,32.0,11890.0
 TJ4 base 1x8+2,mast and base,"pad under the plate, mean over 1 in square",0.3,58517,31.4,32.0,12060.0
+TJ4 base 1x8+2 weld fillet pad contact,mast and base,base plate,0.2,177305,1640.0,1889.0,21950.0
+TJ4 base 1x8+2 weld fillet pad contact,mast and base,mast,0.2,177305,6376.0,4044.0,5490.0
+TJ4 base 1x8+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.2,177305,3508.0,3541.0,5990.0
+TJ4 base 1x8+2 weld fillet pad contact,mast and base,pad under the plate,0.2,177305,50.0,32.0,7640.0
+TJ4 base 1x8+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,177305,26.7,32.0,14180.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,apron,0.2,181916,3241.0,3111.0,11110.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,apron,0.3,75197,3231.0,3111.0,11140.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,arms,0.2,181916,1590.0,2031.0,22640.0
