@@ -12,7 +12,9 @@ spring_lb_in,crib,layers,run,mesh_h_in,load_lb,push_in,travel_end_in,solver_rung
 5.0,long crib,10,across the base pieces,1.0,6080.0,1.0,0.2718,none,0.4,0.208,,,,0.186,False
 15.0,long crib,10,"along the base pieces, springs 15 lb/in",1.0,6080.0,1.0,0.1966,none,0.4,0.208,,,,0.167,False
 50.0,long crib,10,"along the base pieces, springs 50 lb/in",1.0,6080.0,1.0,0.198,time limit,0.4,0.208,,,,0.174,False
+50.0,long crib,10,"across the base pieces, springs 50 lb/in",1.0,6080.0,1.0,0.238,none,0.4,0.208,,,,0.192,False
 150.0,long crib,10,"along the base pieces, springs 150 lb/in",1.0,6080.0,1.0,1.0,base,0.4,0.208,,,,0.342,True
+0.5,long crib,12,"along the base pieces, springs 0.5 lb/in",1.0,6080.0,1.0,1.0,small_step,0.4,0.176,0.237,0.14,0.171,0.16,True
 1.5,long crib,12,"along the base pieces, springs 1.5 lb/in",1.0,6080.0,1.0,0.2555,none,0.4,0.176,,,,0.146,False
 5.0,long crib,12,"along the base pieces, load 3,040 lb",1.0,3040.0,1.0,0.1266,none,0.4,0.176,,,,0.149,False
 5.0,long crib,12,across the base pieces,1.0,6080.0,1.0,0.278,none,0.4,0.176,,,,0.152,False

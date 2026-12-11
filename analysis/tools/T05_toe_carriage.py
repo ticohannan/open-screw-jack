@@ -249,6 +249,25 @@ if len(fe):
             r = g.iloc[0]; base = k.split(" base ")[1] if " base " in k else "as built, " + "x".join(f"{v:g}" for v in toe.BUILDS[k].base) + f"+{toe.BUILDS[k].base_fwd:g}"
             L.append(f"| {k.split(' ')[0]} | {base} | {r.mesh_h_in:g} in | {r.fe_psi_per_kip:,.0f} | {'mean over a square' if r['where'] == toe.PAD_PATCH_ROW else 'highest node'} | {lbf(round(r.first_yield_lb, -1))} | {lbf(toe.TARGET[k.split(' ')[0]])} |")
         L += [""]
+        hard = " weld fillet pad contact"
+        hk = sorted({b for b in fe.build.unique() if b.endswith(hard) and fe[(fe.build == b) & (fe.model == "mast and base")].shape[0]})
+        if hk:
+            L += ["### The same plates under the harder case", "",
+                  "Mast joined only by its fillet weld and pad free to part from the plate, the case the builds are rated on. First yield of each reading on the finest mesh run; the pad is read as its mean over a square. "
+                  "Method: solid FE, contact under the plate, one mesh each for the trial plates.", "",
+                  "| build | base bar | finest mesh | mast | mast weld, on the throat | base plate | pad | lowest | load sized for |", "|---|---|---|---|---|---|---|---|---|"]
+            hrow = []
+            for k in hk:
+                key = k.split(" ")[0]; g = fe[(fe.build == k) & (fe.model == "mast and base")]; g = g[g.mesh_h_in == g.mesh_h_in.min()].set_index("where").first_yield_lb
+                base = k.replace(hard, "").split(" base ")[1] if " base " in k else "as built, " + "x".join(f"{v:g}" for v in toe.BUILDS[key].base) + f"+{toe.BUILDS[key].base_fwd:g}"
+                vals = [g.get("mast"), g.get("mast weld, on the throat"), g.get("base plate"), g.get("pad under the plate, mean over 1 in square")]
+                low = min(v for v in vals if v == v and v is not None)
+                hrow.append(dict(build=key, base=base, mesh_h_in=fe[(fe.build == k) & (fe.model == "mast and base")].mesh_h_in.min(), mast_lb=vals[0], weld_lb=vals[1], plate_lb=vals[2], pad_lb=vals[3], lowest_lb=low, target_lb=toe.TARGET[key], meets=low >= toe.TARGET[key]))
+                L.append(f"| {key} | {base} | {inmm(hrow[-1]['mesh_h_in'])} | " + " | ".join(lbf(v) for v in vals) + f" | **{lbf(low)}**{'' if low >= toe.TARGET[key] else ' (below)'} | {lbf(toe.TARGET[key])} |")
+            pd.DataFrame(hrow).to_csv(TAB / "toe_trial_bases.csv", index=False)
+            ok = [r for r in hrow if r["meets"]]
+            L += ["", ("Plates that reach the load sized for: " + "; ".join(f"{r['build']} on {r['base']} ({lbf(r['lowest_lb'])})" for r in ok) + ". ") if ok else "No trial plate reaches the load sized for. ",
+                  "None is adopted: the builds, their cut lists and drawings are still the as-built plates.", ""]
 stab = pd.DataFrame([r for c in toe.BUILDS.values() for r in c.stability()]); stab.to_csv(TAB / "toe_stability.csv", index=False)
 fl = stab[stab.toe == "full lift"]; lowest = stab.loc[stab.limit_share.idxmin()]
 L += ["## Tipping and sliding", "",
