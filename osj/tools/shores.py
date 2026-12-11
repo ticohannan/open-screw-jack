@@ -105,3 +105,95 @@ MAKER_LAP_IN = CLAMP_SPACING_IN + 2 * CLAMP_END_IN      # the lap that puts the 
 CLAMP_PRICE = (14.32, "OCM-CLAMP")                      # $ each, 4x4 shore clamp, online
 BUILDS = {  # shore height ft -> (lower post ft, upper post ft): the lower lengths of the maker's table, the upper to reach with 18 in of lap to spare
     6: (4, 4), 8: (6, 4), 10: (8, 4)}
+
+
+# ---- shop-built joints that put the two posts in line (docs/tools/shores.md, "Shop-built joints") -------------------
+HOLE_SLACK = 1 / 16.0           # in, bolt hole over the bolt: the ordinary drilled hole
+TIGHT_SLACK = 1 / 64.0          # in, a hole drilled at bolt size through the steel as a jig, the bolt driven in
+BOLT_PRICE = {5.0: (2.89, "HD-BOLT58"), 8.0: (4.90, "HD-BOLT58")}       # $ each, 5/8 in hex bolt by length in inches
+NUT_WASHERS = (1.50, "estimate")                                          # $ a bolt: one 5/8 in nut and two flat washers
+WELD_PSI = 0.3 * 70000.0        # allowable on a fillet's throat, E70 electrode [AISC360]*
+FY_PLATE = 36000.0              # psi, A36 flat bar
+JOINTS = {
+    "scab": dict(name="wood scabs", kind="scab", D=0.625, bolts=4, pitch=3.0, side_t=1.5, bolt_len=8.0, weld=False,
+                 what="two 2x4 scabs, one each side, four 5/8 in bolts through each post"),
+    "saddle": dict(name="welded saddle", kind="saddle", D=0.625, bolts=3, pitch=3.0, side_t=0.25, strap_w=3.0, seat_t=0.375, bolt_len=5.0, weld=True,
+                   what="two 1/4 x 3 in straps with a 3/8 in seat plate welded between them, three 5/8 in bolts through the lower post"),
+    "saddle4": dict(name="welded saddle, four bolts", kind="saddle", D=0.625, bolts=4, pitch=4.0, side_t=0.25, strap_w=3.0, seat_t=0.5, bolt_len=5.0, weld=True,
+                    what="two 1/4 x 3 in straps with a 1/2 in seat plate welded between them, four 5/8 in bolts at 4 in through the lower post"),
+}
+END_D, PITCH_D, EDGE_D = 7.0, 4.0, 1.5      # bolt distances in diameters: from the post's end, between bolts in a row, from the edge [NDS-12]*
+STRAP_FOOT = 2.0                # in, the lowest bolt above the foot of the saddle's straps
+KEEP_UP = 4.0                   # in, the saddle's straps above the seat, to hold the upper post (one keeper bolt, not counted)
+
+
+def joint_parts(key):
+    """Sizes and checks of one joint: bolt group, lengths, bolt value, seat and weld, cost. Returns a dict."""
+    from . import fasteners as fa
+    from .. import cost
+    j = dict(JOINTS[key]); D, n, p = j["D"], j["bolts"], j["pitch"]
+    end = math.ceil(END_D * D * 8) / 8; grp = (n - 1) * p
+    steel = j["kind"] == "saddle"
+    Z, mode = fa.bolt_Z(D, j["side_t"], POST["d"], steel_side=steel, double=True)
+    j.update(end_in=end, group_in=grp, Z_ref=Z, Z_mode=mode, Z_wet=Z * fa.CM_DOWEL, bolts_lb=n * Z * fa.CM_DOWEL,
+             pitch_ok=p >= PITCH_D * D, edge_ok=POST["b"] / 2 >= EDGE_D * D, groups=1 if steel else 2,
+             k_rot=2 * fa.slip_modulus(D, steel) * sum(((i - (n - 1) / 2) * p)**2 for i in range(n)) / (1 if steel else 2))
+    if steel:
+        t = j["seat_t"]; w = j["strap_w"]
+        j["strap_len"] = math.ceil(end + grp + STRAP_FOOT + t + KEEP_UP)
+        j["seat_lb"] = FY_PLATE * (w * t**2 / 6) * 8 / POST["d"]                 # the seat as a plate spanning between the straps, first yield
+        j["weld_leg"] = 0.1875; j["weld_in"] = 4 * w                             # a fillet along both faces of each end of the seat
+        j["weld_lb"] = 0.707 * j["weld_leg"] * WELD_PSI * j["weld_in"]
+        lb = 0.2836 * (2 * j["side_t"] * w * j["strap_len"] + t * w * POST["d"])
+        j["steel_lb"] = lb; j["steel_usd"] = lb * cost.RETAIL_LB; nb = n + 1    # one keeper bolt through the upper post
+        j["limit_lb"] = min(j["bolts_lb"], j["seat_lb"], j["weld_lb"])
+    else:
+        j["scab_len"] = math.ceil(2 * (end + grp + end) + 1.0)                  # both posts' groups and a 1 in gap between the posts' ends
+        j["lumber_usd"] = cost.LUMBER["2x4"][0][1] * math.ceil(2 * j["scab_len"] / 96); nb = 2 * n
+        j["limit_lb"] = j["bolts_lb"]
+    j["n_bolts"] = nb; j["bolts_usd"] = nb * (BOLT_PRICE[j["bolt_len"]][0] + NUT_WASHERS[0])
+    j["cost_usd"] = j["bolts_usd"] + j.get("steel_usd", 0.0) + j.get("lumber_usd", 0.0)
+    return j
+
+
+def inline(H, key, slack=HOLE_SLACK, wet=True, at=None, nseg=40):
+    """Two 4x4s in line, H tall, joined at height `at` (mid-height if not given, the worst place) by joint `key`.
+    The bolt holes' slack is taken up as a kink at the joint (slack over the bolt group's length, once for a saddle,
+    twice for a splice) and the bolts' slip is a rotational spring there. Second-order frame, the same interaction
+    check as `shore`. Returns dict(column (the kinked column's allowable), bolts, allowable, kink_deg, governs)."""
+    import openseespy.opensees as ops
+    j = joint_parts(key); a = at or H / 2
+    theta = j["groups"] * slack / j["group_in"]; e0 = theta * a * (H - a) / H
+    Fc_, Fb, E = _post_limits(H, wet); b = d = POST["d"]; A = b * d; I = b * d**3 / 12; S = b * d**2 / 6
+    def run(P):
+        ops.wipe(); ops.model("basic", "-ndm", 2, "-ndf", 3); ops.geomTransf("PDelta", 1)
+        n1 = max(4, int(nseg * a / H)); n2 = max(4, nseg - n1); nid = 0; lo = []; up = []
+        for y in np.linspace(0, a, n1 + 1):
+            nid += 1; ops.node(nid, e0 * y / a, float(y)); lo.append(nid)
+        for y in np.linspace(a, H, n2 + 1):
+            nid += 1; ops.node(nid, e0 * (H - y) / (H - a), float(y)); up.append(nid)
+        eid = 0
+        for tg in (lo, up):
+            for p_, q_ in zip(tg[:-1], tg[1:]):
+                eid += 1; ops.element("elasticBeamColumn", eid, p_, q_, A, E, I, 1)
+        nb = eid
+        ops.uniaxialMaterial("Elastic", 1, 1e9); ops.uniaxialMaterial("Elastic", 2, j["k_rot"])
+        ops.element("zeroLength", eid + 1, lo[-1], up[0], "-mat", 1, 1, 2, "-dir", 1, 2, 3)
+        ops.fix(lo[0], 1, 1, 0); ops.fix(up[-1], 1, 0, 0)
+        ops.timeSeries("Linear", 1); ops.pattern("Plain", 1, 1); ops.load(up[-1], 0.0, -P, 0.0)
+        ops.system("BandGeneral"); ops.numberer("RCM"); ops.constraints("Plain")
+        ops.test("NormDispIncr", 1e-9, 50); ops.algorithm("Newton"); ops.integrator("LoadControl", 0.05); ops.analysis("Static")
+        if ops.analyze(20) != 0:
+            return None
+        w = 0.0
+        for e in range(1, nb + 1):
+            f = ops.eleResponse(e, "localForce"); N = abs(f[0]); M = max(abs(f[2]), abs(f[5])); w = max(w, (N / A / Fc_)**2 + (M / S) / Fb)
+        return w
+    lo_, hi = 0.0, 20000.0
+    for _ in range(30):
+        mid = (lo_ + hi) / 2; r = run(mid); lo_, hi = (mid, hi) if (r is not None and r <= 1) else (lo_, mid)
+    lims = {"the kinked column": lo_, "the bolts": j["bolts_lb"]}
+    if j["kind"] == "saddle":
+        lims["the seat plate"] = j["seat_lb"]; lims["the seat's welds"] = j["weld_lb"]
+    g = min(lims, key=lims.get)
+    return dict(column=lo_, bolts=j["bolts_lb"], allowable=lims[g], governs=g, kink_deg=math.degrees(theta), e0=e0)

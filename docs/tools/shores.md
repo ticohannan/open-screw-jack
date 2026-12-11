@@ -79,3 +79,65 @@ Two 4x4s side by side and two shore clamps, fixed the maker's way [ELLIS-CAT]: b
 
 The allowable column is the frame model above at the maker's clamp spacing. A solid model of both posts with contact at the lap (case f18, [`docs/solid_cases.md`](../solid_cases.md)) was loaded to the frame model's allowable; its largest combined stress ratio in a post, away from the clamps, is 0.80 to 1.01 over 27 runs where the frame model has 1.00, and 0.80 to 0.99 for the 11 runs at the maker's spacing (4 ft (1.22 m), 6 ft (1.83 m), 8 ft (2.44 m), 10 ft (3.05 m) tall). The frame model is on the safe side, or within 1 %, in every run; the shortest shores differ most, and the ratios do not move with the mesh (two or three meshes a row). Nothing here has been load-tested; the maker's own ratings are for dry Douglas fir and are higher [ELLIS-CAT].
 
+## Shop-built joints: the two posts in line
+
+The bought clamps are not what limits the lapped shore: the frame model gives the same allowable with the clamps' slip switched off. The limit is the step in the load path where the posts stand side by side. A copy of the clamp, a clamp that pinches, or bolts through the lap all keep that step and gain nothing. The joints below put the two posts in line, one on top of the other, and can be made with a saw, a drill and (for the saddle) a welder.
+
+![shop-built joints](../../results/figs/T03_joints.png)
+
+| joint | made of | weld | cost of the joint | allowable at 6 ft / 8 ft / 10 ft | against two bought clamps | governed by | with tight holes |
+|---|---|---|---|---|---|---|---|
+| two bought clamps, posts lapped | the shore above | no | $28.64 [OCM-CLAMP] | 4,000 lb / 3,169 lb / 2,505 lb | | the step in the load path | |
+| wood scabs | two 2x4 scabs, one each side, four 5/8 in bolts through each post | no | $55.18 | 5,244 lb / 4,015 lb / 2,742 lb | +31 % / +27 % / +9 % | bolts / kinked column / kinked column | 5,244 lb / 4,808 lb / 3,229 lb |
+| welded saddle | two 1/4 x 3 in straps with a 3/8 in seat plate welded between them, three 5/8 in bolts through the lower post | yes | $29.83 | 5,282 lb / 4,231 lb / 2,874 lb | +32 % / +33 % / +15 % | bolts / kinked column / kinked column | 5,282 lb / 4,925 lb / 3,302 lb |
+| welded saddle, four bolts | two 1/4 x 3 in straps with a 1/2 in seat plate welded between them, four 5/8 in bolts at 4 in through the lower post | yes | $38.52 | 7,042 lb / 4,668 lb / 3,143 lb | +76 % / +47 % / +25 % | bolts / kinked column / kinked column | 7,042 lb / 5,153 lb / 3,449 lb |
+
+How each figure was obtained:
+
+- *Bolts*: hand, the yield-limit equations for a 5/8 in (15.9 mm) bolt in double shear along the grain [NDS-12], Southern Pine, wet-service factor 0.7*, no increase for a short load. One bolt carries 1,311 lb (5.83 kN) between 2x4 scabs and 1,761 lb (7.83 kN) between 1/4 in (6.3 mm) steel straps (mode IIIs in both). Bolts are 7 diameters from the post's end, at least 4 apart and on the post's center line [NDS-12]*.
+- *The kinked column*: frame model, second-order, the same wood interaction check as the shore above. A hole drilled 1/16 in (1.6 mm) over the bolt lets a post turn in the joint by 1/16 in (1.6 mm) over the length of its bolt group; that kink is put in at the joint (once for a saddle, twice for a splice), with the bolts' slip as a rotational spring [NDS-SLIP]. The joint is at mid-height, the worst place. The kinked column carries 0.74 to 0.87 of one continuous post.
+- *Seat plate*: hand, a plate spanning between the straps under the post's end, first yield: 5,786 lb (25.7 kN) for 3/8 in (9.5 mm), 10,286 lb (45.8 kN) for 1/2 in (12.7 mm). *Welds*: hand, 3/16 in (4.8 mm) fillets along both faces of each end of the seat, 33,406 lb (149 kN).
+- *Tight holes*: the same with 1/64 in (0.4 mm) of slack, which is a hole drilled at bolt size through the steel straps used as a jig and the bolt driven in.
+- *Cost*: steel by weight at the Houston counter price [SSLP]; 5/8 in (15.9 mm) hex bolts 5 in (127 mm) $2.89, 8 in (203 mm) $4.90 [HD-BOLT58]; a nut and two washers $1.50 a bolt (an estimate*); 2x4 from the lumber list. Posts are not counted: they are the same two 4x4s.
+
+Reading it: the saddle costs what two clamps cost and carries more at every height; the fourth bolt and a longer bolt group buy most of what tight holes would. The scabs need no welder and no steel, and cost more because they take eight long bolts. The gain shrinks with height, because a slender post is hurt more by the kink.
+
+### Cut lists
+
+| joint | piece | size | from |
+|---|---|---|---|
+| welded saddle | 2 straps | 1/4 x 3 x 17 in (6.3 x 76.2 x 432 mm) flat bar, A36 | steel counter [SSLP] |
+|  | 1 seat plate | 3/8 x 3 x 3-1/2 in (9.5 x 76.2 x 88.9 mm) flat bar, A36 | steel counter [SSLP] |
+|  | 4 bolts | 5/8 in-11 x 5 in hex bolt, zinc, with nut and two flat washers (3 carry load, 1 keeps the upper post) | The Home Depot [HD-BOLT58] |
+| welded saddle, four bolts | 2 straps | 1/4 x 3 x 23 in (6.3 x 76.2 x 584 mm) flat bar, A36 | steel counter [SSLP] |
+|  | 1 seat plate | 1/2 x 3 x 3-1/2 in (12.7 x 76.2 x 88.9 mm) flat bar, A36 | steel counter [SSLP] |
+|  | 5 bolts | 5/8 in-11 x 5 in hex bolt, zinc, with nut and two flat washers (4 carry load, 1 keeps the upper post) | The Home Depot [HD-BOLT58] |
+| wood scabs | 2 scabs | 2x4 x 37 in, pressure-treated Southern Pine No.2 | The Home Depot, one 8 ft (2.44 m) 2x4 |
+|  | 8 bolts | 5/8 in-11 x 8 in hex bolt, zinc, with nut and two flat washers | The Home Depot [HD-BOLT58] |
+
+### Build: welded saddle
+
+1. Cut the two straps and the seat plate. Clamp the straps together and drill them as a pair: 3 holes of 5/8 in (15.9 mm) on the center line, the first 2 in (50.8 mm) from the foot of the strap and the rest at 3 in (76.2 mm) (four holes at 4 in (102 mm) for the four-bolt saddle), and one more 2 in (50.8 mm) above where the seat's top will be, for the keeper bolt.
+2. Stand the straps 3-1/2 in (88.9 mm) apart on a 4x4 cutoff. Tack the seat plate between them, its underside 12-3/8 in (314 mm) above the foot of the straps (18-3/8 in (467 mm) for four bolts), square to both. Weld a 3/16 in (4.8 mm) fillet along both faces of each end of the seat.
+3. Slide the saddle over the top of the lower post until the seat sits on the post's end. Drill the post through the straps' holes with a 5/8 in (15.9 mm) bit, from both sides to the middle, and drive the bolts. Washers under head and nut; tighten until the washers bite, no more.
+4. Check: the saddle does not rock on the post by hand, and the upper post drops between the straps onto the seat.
+
+### Build: wood scabs
+
+1. Cut two scabs 37 in (940 mm) long. Mark each post 4-3/8 in (111 mm) from the end that will meet the other, then every 3 in (76.2 mm), 4 marks on the center line.
+2. Clamp one scab to the lower post with half its length standing above the post's end. Drill through scab and post at the marks with a 5/8 in (15.9 mm) bit, square to the face. Fit the second scab on the far side and drill it through the post's holes.
+3. Bolt the scabs to the lower post. Stand the upper post between them with a 1 in (25.4 mm) gap between the two posts' ends, clamp, drill and bolt the same way.
+4. Check: sight along the shore. The two posts are in one line within 1/4 in (6.3 mm) over the length of the scabs; if not, take it apart and drill again.
+
+### Use
+
+1. Set the height by where the joint is bolted: these joints do not slide. Cut the upper post, or place the joint, so the shore is 1 to 2 in (50.8 mm) short of the header.
+2. Stand it on its sole (pad A of the site kit), plumb both ways, and take up the last inch with a pair of the kit's wedges under the foot or over the head ([`site_kit.md`](../site_kit.md)), driven evenly.
+3. Saddle only: put the keeper bolt through the upper post.
+4. Toe-nail or cleat head and foot as for the lapped shore. Load: no more than the allowable in the table for its height.
+5. To take it down: carry the load on something else first, knock the wedges out, then unbolt.
+
+### Check behind it, and what is not checked
+
+The table is hand checks and a frame model; there is no solid model of either joint yet and nothing has been load-tested. Not checked: the bolts tearing out a row along the post's center line, the scabs splitting, creep of the bolted wood under a load left for months, the saddle on a rough or swollen post, and a shop copy of the sliding clamp (its grip cannot be rated without a test). Table: `results/tools/shore_joints.csv`.
+

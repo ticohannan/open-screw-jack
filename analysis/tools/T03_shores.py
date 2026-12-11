@@ -169,4 +169,125 @@ L += ["",
       "### Check behind it", "",
       "The allowable column is the frame model above at the maker's clamp spacing. " + _solid_note() +
       "Nothing here has been load-tested; the maker's own ratings are for dry Douglas fir and are higher [ELLIS-CAT].", ""]
+# %% [markdown]
+# ## Shop-built joints: the two posts in line
+# Hand checks of the bolts, seat and welds (`sh.joint_parts`) and the frame model of the kinked column (`sh.inline`).
+
+# %%
+import math
+from osj.tools import fasteners as fa
+JH = (6, 8, 10)
+jrows = []
+for key in sh.JOINTS:
+    jp = sh.joint_parts(key)
+    for Hft in JH:
+        r = sh.inline(Hft * 12.0, key); t = sh.inline(Hft * 12.0, key, slack=sh.TIGHT_SLACK)
+        one = sh.shore(Hft * 12.0)["allowable"]; lap = sh.shore(Hft * 12.0, lap=sh.MAKER_LAP_IN)["allowable"]
+        jrows.append(dict(joint=key, name=jp["name"], height_ft=Hft, one_post_lb=one, bought_clamps_lb=lap, column_lb=r["column"], bolts_lb=jp["bolts_lb"],
+                          seat_lb=jp.get("seat_lb"), weld_lb=jp.get("weld_lb"), allowable_lb=r["allowable"], governs=r["governs"], kink_deg=r["kink_deg"],
+                          column_over_one_post=r["column"] / one, over_bought_clamps=r["allowable"] / lap, tight_allowable_lb=t["allowable"], tight_governs=t["governs"],
+                          cost_usd=jp["cost_usd"]))
+jt = pd.DataFrame(jrows); jt.to_csv(TAB / "shore_joints.csv", index=False)
+print(jt[["joint", "height_ft", "allowable_lb", "governs", "over_bought_clamps", "tight_allowable_lb", "cost_usd"]].round(2).to_string(index=False))
+JP = {k: sh.joint_parts(k) for k in sh.JOINTS}
+
+def fr(v):
+    """Inches as a builder reads them: whole and sixteenths."""
+    w = int(v); n = round((v - w) * 16)
+    if n == 16: w, n = w + 1, 0
+    if n == 0: return f"{w}"
+    g_ = math.gcd(n, 16); return (f"{w}-" if w else "") + f"{n // g_}/{16 // g_}"
+fig, axs = plt.subplots(1, 2, figsize=(9.5, 7.2))
+def post(a, x, y0, y1, **kw): a.add_patch(plt.Rectangle((x - 1.75, y0), 3.5, y1 - y0, fc="#f3e6c8", ec="0.35", **kw))
+def note(a, txt, xy, xt): a.annotate(txt, xy, xt, fontsize=8, va="center", arrowprops=dict(arrowstyle="-", lw=0.6, color="0.3"))
+a = axs[0]; j = JP["saddle"]; Ls = j["strap_len"]; ys = j["end_in"] + j["group_in"] + sh.STRAP_FOOT       # the seat's underside above the strap's foot
+post(a, 0, -10, ys); post(a, 0, ys + j["seat_t"], Ls + 9)
+for sx in (-1.75 - j["side_t"], 1.75):
+    a.add_patch(plt.Rectangle((sx, 0), j["side_t"], Ls, fc="0.45", ec="k", lw=0.6))
+a.add_patch(plt.Rectangle((-1.75, ys), 3.5, j["seat_t"], fc="0.25", ec="k", lw=0.6))
+for i in range(j["bolts"]):
+    yb = ys - j["end_in"] - i * j["pitch"]; a.plot([-2.6, 2.6], [yb, yb], color="k", lw=2.2); a.plot([-2.6, 2.6], [yb, yb], "s", color="k", ms=4)
+yk = ys + j["seat_t"] + 2.0; a.plot([-2.6, 2.6], [yk, yk], color="0.4", lw=1.6)
+note(a, "upper 4x4 stands on the seat", (0.5, ys + 6), (4.5, ys + 7)); note(a, f"seat plate {fr(j['seat_t'])} x {j['strap_w']:g} x 3-1/2 in,\nfillet welds to both straps", (1.0, ys + j["seat_t"] / 2), (4.5, ys + 1.2))
+note(a, "keeper bolt (carries no load)", (2.6, yk), (4.5, yk + 2.2)); note(a, f"{j['bolts']} bolts 5/8 in at {j['pitch']:g} in,\nfirst {fr(j['end_in'])} in below the post's top", (2.6, ys - j["end_in"] - j["pitch"]), (4.5, ys - j["end_in"] - j["pitch"]))
+note(a, f"2 straps 1/4 x {j['strap_w']:g} x {Ls:g} in", (1.9, 1.5), (4.5, 1.0)); note(a, "lower 4x4", (0.5, -6), (4.5, -6))
+a.set_title("Welded saddle", fontsize=10)
+a = axs[1]; j = JP["scab"]; Lc = j["scab_len"]; mid = Lc / 2
+post(a, 0, -10, mid - 0.5); post(a, 0, mid + 0.5, Lc + 9)
+for sx in (-1.75 - 1.5, 1.75):
+    a.add_patch(plt.Rectangle((sx, 0), 1.5, Lc, fc="#e2cf9f", ec="0.35", lw=0.8))
+for sgn in (-1, 1):
+    for i in range(j["bolts"]):
+        yb = mid + sgn * (0.5 + j["end_in"] + i * j["pitch"]); a.plot([-3.7, 3.7], [yb, yb], color="k", lw=2.2); a.plot([-3.7, 3.7], [yb, yb], "s", color="k", ms=4)
+note(a, f"2 scabs, 2x4 x {Lc:g} in", (3.0, 2.0), (5.2, 1.0)); note(a, "1 in gap between the posts' ends", (0.5, mid), (5.2, mid))
+note(a, f"{j['bolts']} bolts 5/8 in at {j['pitch']:g} in in each post,\nfirst {fr(j['end_in'])} in from the post's end", (3.7, mid + 0.5 + j["end_in"] + j["pitch"]), (5.2, mid + 9))
+a.set_title("Wood scabs", fontsize=10)
+for a in axs:
+    a.set_xlim(-6, 17); a.set_ylim(-11, 48); a.set_aspect("equal"); a.axis("off")
+fig.tight_layout(); fig.savefig(FIG / "T03_joints.png", dpi=130); plt.close(fig)
+
+g1 = lambda v: f"{v:,.0f} lb"
+pct = lambda v: f"{100 * (v - 1):+.0f} %"
+lap_row = jt.drop_duplicates("height_ft").set_index("height_ft")
+_n0 = len(L)
+L += ["## Shop-built joints: the two posts in line", "",
+      "The bought clamps are not what limits the lapped shore: the frame model gives the same allowable with the clamps' slip switched off. The limit is the step in the load path where the posts stand side by side. "
+      "A copy of the clamp, a clamp that pinches, or bolts through the lap all keep that step and gain nothing. The joints below put the two posts in line, one on top of the other, "
+      "and can be made with a saw, a drill and (for the saddle) a welder.", "",
+      "![shop-built joints](../../results/figs/T03_joints.png)", "",
+      "| joint | made of | weld | cost of the joint | allowable at " + " / ".join(f"{h} ft" for h in JH) + " | against two bought clamps | governed by | with tight holes |", "|---|---|---|---|---|---|---|---|",
+      f"| two bought clamps, posts lapped | the shore above | no | {usd(2 * sh.CLAMP_PRICE[0])} [{sh.CLAMP_PRICE[1]}] | " + " / ".join(g1(lap_row.loc[h].bought_clamps_lb) for h in JH) + " | | the step in the load path | |"]
+for key in sh.JOINTS:
+    d = jt[jt.joint == key].set_index("height_ft"); jp = JP[key]
+    L.append(f"| {jp['name']} | {jp['what']} | {'yes' if jp['weld'] else 'no'} | {usd(jp['cost_usd'])} | " + " / ".join(g1(d.loc[h].allowable_lb) for h in JH) + " | "
+             + " / ".join(pct(d.loc[h].over_bought_clamps) for h in JH) + " | " + " / ".join(d.loc[h].governs.replace("the ", "") for h in JH) + " | " + " / ".join(g1(d.loc[h].tight_allowable_lb) for h in JH) + " |")
+L += ["", "How each figure was obtained:", "",
+      f"- *Bolts*: hand, the yield-limit equations for a 5/8 in bolt in double shear along the grain [NDS-12], Southern Pine, wet-service factor {fa.CM_DOWEL:g}*, no increase for a short load. "
+      f"One bolt carries {g1(JP['scab']['Z_wet'])} between 2x4 scabs and {g1(JP['saddle']['Z_wet'])} between 1/4 in steel straps (mode {JP['saddle']['Z_mode']} in both). "
+      f"Bolts are {sh.END_D:g} diameters from the post's end, at least {sh.PITCH_D:g} apart and on the post's center line [NDS-12]*.",
+      "- *The kinked column*: frame model, second-order, the same wood interaction check as the shore above. A hole drilled 1/16 in over the bolt lets a post turn in the joint by 1/16 in over the length of its bolt group; "
+      "that kink is put in at the joint (once for a saddle, twice for a splice), with the bolts' slip as a rotational spring [NDS-SLIP]. The joint is at mid-height, the worst place. "
+      f"The kinked column carries {jt.column_over_one_post.min():.2f} to {jt.column_over_one_post.max():.2f} of one continuous post.",
+      f"- *Seat plate*: hand, a plate spanning between the straps under the post's end, first yield: {g1(JP['saddle']['seat_lb'])} for 3/8 in, {g1(JP['saddle4']['seat_lb'])} for 1/2 in. "
+      f"*Welds*: hand, 3/16 in fillets along both faces of each end of the seat, {g1(JP['saddle']['weld_lb'])}.",
+      "- *Tight holes*: the same with 1/64 in of slack, which is a hole drilled at bolt size through the steel straps used as a jig and the bolt driven in.",
+      "- *Cost*: steel by weight at the Houston counter price [SSLP]; 5/8 in hex bolts " + ", ".join(f"{l:g} in {usd(v[0])}" for l, v in sh.BOLT_PRICE.items()) + f" [{sh.BOLT_PRICE[5.0][1]}]; "
+      f"a nut and two washers {usd(sh.NUT_WASHERS[0])} a bolt (an estimate*); 2x4 from the lumber list. Posts are not counted: they are the same two 4x4s.", "",
+      "Reading it: the saddle costs what two clamps cost and carries more at every height; the fourth bolt and a longer bolt group buy most of what tight holes would. "
+      "The scabs need no welder and no steel, and cost more because they take eight long bolts. The gain shrinks with height, because a slender post is hurt more by the kink.", "",
+      "### Cut lists", "",
+      "| joint | piece | size | from |", "|---|---|---|---|"]
+for key in ("saddle", "saddle4"):
+    jp = JP[key]
+    L += [f"| {jp['name']} | 2 straps | 1/4 x {jp['strap_w']:g} x {jp['strap_len']:g} in flat bar, A36 | steel counter [SSLP] |",
+          f"| | 1 seat plate | {fr(jp['seat_t'])} x {jp['strap_w']:g} x 3-1/2 in flat bar, A36 | steel counter [SSLP] |",
+          f"| | {jp['n_bolts']} bolts | 5/8 in-11 x {jp['bolt_len']:g} in hex bolt, zinc, with nut and two flat washers ({jp['bolts']} carry load, 1 keeps the upper post) | The Home Depot [{sh.BOLT_PRICE[jp['bolt_len']][1]}] |"]
+jp = JP["scab"]
+L += [f"| {jp['name']} | 2 scabs | 2x4 x {jp['scab_len']:g} in, pressure-treated Southern Pine No.2 | The Home Depot, one 8 ft 2x4 |",
+      f"| | {jp['n_bolts']} bolts | 5/8 in-11 x {jp['bolt_len']:g} in hex bolt, zinc, with nut and two flat washers | The Home Depot [{sh.BOLT_PRICE[jp['bolt_len']][1]}] |", "",
+      "### Build: welded saddle", "",
+      f"1. Cut the two straps and the seat plate. Clamp the straps together and drill them as a pair: {JP['saddle']['bolts']} holes of 5/8 in on the center line, the first "
+      f"{sh.STRAP_FOOT:g} in from the foot of the strap and the rest at {JP['saddle']['pitch']:g} in (four holes at {JP['saddle4']['pitch']:g} in for the four-bolt saddle), "
+      "and one more 2 in above where the seat's top will be, for the keeper bolt.",
+      f"2. Stand the straps 3-1/2 in apart on a 4x4 cutoff. Tack the seat plate between them, its underside {fr(JP['saddle']['end_in'] + JP['saddle']['group_in'] + sh.STRAP_FOOT)} in above the foot of the straps "
+      f"({fr(JP['saddle4']['end_in'] + JP['saddle4']['group_in'] + sh.STRAP_FOOT)} in for four bolts), square to both. Weld a 3/16 in fillet along both faces of each end of the seat.",
+      "3. Slide the saddle over the top of the lower post until the seat sits on the post's end. Drill the post through the straps' holes with a 5/8 in bit, from both sides to the middle, and drive the bolts. Washers under head and nut; tighten until the washers bite, no more.",
+      "4. Check: the saddle does not rock on the post by hand, and the upper post drops between the straps onto the seat.", "",
+      "### Build: wood scabs", "",
+      f"1. Cut two scabs {JP['scab']['scab_len']:g} in long. Mark each post {fr(JP['scab']['end_in'])} in from the end that will meet the other, then every {JP['scab']['pitch']:g} in, {JP['scab']['bolts']} marks on the center line.",
+      "2. Clamp one scab to the lower post with half its length standing above the post's end. Drill through scab and post at the marks with a 5/8 in bit, square to the face. Fit the second scab on the far side and drill it through the post's holes.",
+      "3. Bolt the scabs to the lower post. Stand the upper post between them with a 1 in gap between the two posts' ends, clamp, drill and bolt the same way.",
+      "4. Check: sight along the shore. The two posts are in one line within 1/4 in over the length of the scabs; if not, take it apart and drill again.", "",
+      "### Use", "",
+      "1. Set the height by where the joint is bolted: these joints do not slide. Cut the upper post, or place the joint, so the shore is 1 to 2 in short of the header.",
+      "2. Stand it on its sole (pad A of the site kit), plumb both ways, and take up the last inch with a pair of the kit's wedges under the foot or over the head ([`site_kit.md`](../site_kit.md)), driven evenly.",
+      "3. Saddle only: put the keeper bolt through the upper post.",
+      "4. Toe-nail or cleat head and foot as for the lapped shore. Load: no more than the allowable in the table for its height.",
+      "5. To take it down: carry the load on something else first, knock the wedges out, then unbolt.", "",
+      "### Check behind it, and what is not checked", "",
+      "The table is hand checks and a frame model; there is no solid model of either joint yet and nothing has been load-tested. Not checked: the bolts tearing out a row along the post's center line, "
+      "the scabs splitting, creep of the bolted wood under a load left for months, the saddle on a rough or swollen post, and a shop copy of the sliding clamp (its grip cannot be rated without a test). "
+      "Table: `results/tools/shore_joints.csv`.", ""]
+from osj.units import dual
+L[_n0:] = dual("\n".join(L[_n0:])).split("\n")            # metric beside the imperial figures of this section
 (DOC / "shores.md").write_text("\n".join(L) + "\n"); print("wrote docs/tools/shores.md")

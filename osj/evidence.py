@@ -159,8 +159,11 @@ TOOLS = [
                  "the jacks' real dimensions (ram position and stroke are assumed). No bolted version. Not built, no test."),
     dict(id="shores", title="Timber shores, single and lapped", page="tools/shores.md",
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
-              "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh).",
-         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test."),
+              "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh). "
+              "Shop-built joints that put the posts in line (a welded saddle with three or four bolts, wood scabs): bolts, seat plate and welds by hand, the column with the bolt holes' slack "
+              "as a kink at the joint by a second-order frame model; cut lists, build and use steps, a drawing.",
+         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: no solid model; row tear-out, splitting of the scabs and creep "
+                 "of the bolted wood not checked; nut and washer prices not read; no fabrication sheet or drill template."),
     dict(id="fasteners", title="Nails and lags", page="tools/fasteners.md",
          done="Hand only: NDS lateral and withdrawal values for one nail and one lag, a cleat as a nail group, a nailed ledger lifted by posts, a lag group at a brace end.",
          missing="No model and no test. Old, dense or split framing lumber is not covered."),
@@ -229,6 +232,12 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-11", item="timber shores", kind="design",
+         was="The two-piece shore was the lapped pair with two bought clamps: 4,000 / 3,169 / 2,505 lb at 6 / 8 / 10 ft.",
+         now="Three shop-built joints that put the posts in line are on the page beside it: a welded saddle (three bolts, the cost of two clamps, 15 to 33 % more load), "
+             "the same with four bolts (25 to 76 % more) and wood scabs with no welding (9 to 31 % more, dearer). Tried and listed, not yet the recommended build: no solid model.",
+         why="The clamps do not limit the lapped shore; the step in the load path does. Slack in the bolt holes costs the in-line shore 13 to 26 % of a continuous post.",
+         page="tools/shores.md"),
     dict(date="2026-12-10", item="toe-jack carriage (TJ12)", kind="rating",
          was="TJ12 rated 6,810 lb on its hand checks, with solid models that held the sleeve on ideal supports, fused the mast to the base plate and bonded the pad to it.",
          now="TJ12 rated 5,060 lb, below the 6,080 lb sized for: with the sleeve bearing on the mast through contact, the sleeve's wall reaches first yield there (6,917 psi per 1,000 lb on two meshes). "

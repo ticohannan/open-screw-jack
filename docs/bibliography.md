@@ -194,3 +194,9 @@ The crib rules (capacity per crossing, 4 in overhang, height no more than three 
 |---|---|---|---|
 | UFC-PC | U.S. Department of Defense, UFC 4-023-03, Design of Buildings to Resist Progressive Collapse (2005), section B-4.2.2, https://ufgscriteria.tpub.com/4_023_03/4_023_030110.htm | Loads over a support removed in an instant are doubled in a static analysis to stand for inertia; the same factor of 2.0 is in the GSA 2003 guidelines. Used as the reference for `docs/step_load.md`; the page's own figures come from its time histories. | confirmed from excerpt |
 | NASA-JACKS | NASA Goddard, "All about Jacks" (highlights of NASA-STD-8719.9 and ASME B30.1), https://recert.gsfc.nasa.gov/sites/recert/files/inline-files/All%20about%20Jacks.pdf ; the same clause quoted at https://hoistmagazine.com/?p=5517 | Jacks get a proof load test at 120 % of rated load before first use, and periodic load tests; these are slow loads. No shock or drop test is listed. | confirmed from excerpt |
+
+## 15. Added for the shop-built shore joints (read 2026-12-11)
+
+| Tag | Source | What was taken | Status |
+|---|---|---|---|
+| HD-BOLT58 | The Home Depot, Everbilt 5/8 in-11 zinc plated hex bolts: 5 in, model 801156, https://homedepot.com/p/Everbilt-5-8-in-11-x-5-in-Zinc-Plated-Hex-Bolt-801156/204645585 ; 8 in, model 801186, https://homedepot.com/p/Everbilt-5-8-in-11-x-8-in-Zinc-Plated-Hex-Bolt-801186/204645588 ; 6 in 15-pack, model 801160, https://www.homedepot.com/p/Everbilt-5-8-in-11-x-6-in-Zinc-Plated-Hex-Bolt-15-Pack-801160/204273622 | $2.89 each (5 in); $4.90 each (8 in, from the category listing, the 8 in page showed none in stock at the store read); $40.64 for fifteen 6 in. Nuts and washers were not read. `osj/tools/shores.py` `BOLT_PRICE`. | excerpt (web prices, the day read) |

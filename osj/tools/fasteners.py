@@ -39,6 +39,29 @@ def dowel_Z(D, ls, lm, G_side=G_SP, G_main=G_SP, Fyb=None):
     return modes[m], m
 
 
+BOLT_FYB = 45000.0              # psi, bending yield of a common steel bolt [NDS-12]*
+STEEL_FES = 87000.0             # psi, dowel bearing of an A36 side plate (1.5 Fu) [NDS-12]*
+CM_DOWEL = 0.7                  # wet-service factor on Z for dowels in lumber used wet [NDS-12]*
+
+
+def bolt_Z(D, t_side, t_main, steel_side=False, double=True, G=G_SP, Fyb=BOLT_FYB):
+    """Reference lateral design value Z, lb, and the governing yield mode, of one bolt (1/4 in or more) loaded along the
+    grain: a main member t_main thick between two side members t_side thick (double shear) or against one (single shear).
+    Side members wood of the same species, or steel plate [NDS-12]. Dowel bearing of wood along the grain: 11,200 G*."""
+    Fem = 11200.0 * G; Fes = STEEL_FES if steel_side else Fem; Re = Fem / Fes; Rt = t_main / t_side; ls, lm = t_side, t_main
+    k1 = (math.sqrt(Re + 2 * Re**2 * (1 + Rt + Rt**2) + Rt**2 * Re**3) - Re * (1 + Rt)) / (1 + Re)
+    k2 = -1 + math.sqrt(2 * (1 + Re) + 2 * Fyb * (1 + 2 * Re) * D**2 / (3 * Fem * lm**2))
+    k3 = -1 + math.sqrt(2 * (1 + Re) / Re + 2 * Fyb * (2 + Re) * D**2 / (3 * Fem * ls**2))
+    if double:
+        modes = {"Im": D * lm * Fem / 4.0, "Is": 2 * D * ls * Fes / 4.0, "IIIs": 2 * k3 * D * ls * Fem / ((2 + Re) * 3.2),
+                 "IV": 2 * D**2 / 3.2 * math.sqrt(2 * Fem * Fyb / (3 * (1 + Re)))}
+    else:
+        modes = {"Im": D * lm * Fem / 4.0, "Is": D * ls * Fes / 4.0, "II": k1 * D * ls * Fes / 3.6, "IIIm": k2 * D * lm * Fem / ((1 + 2 * Re) * 3.2),
+                 "IIIs": k3 * D * ls * Fem / ((2 + Re) * 3.2), "IV": D**2 / 3.2 * math.sqrt(2 * Fem * Fyb / (3 * (1 + Re)))}
+    m = min(modes, key=modes.get)
+    return modes[m], m
+
+
 def nail_Z(name, side_t, G=G_SP):
     """Z of a named common nail driven through a side member of thickness side_t into the same species."""
     D, L = NAILS[name]
