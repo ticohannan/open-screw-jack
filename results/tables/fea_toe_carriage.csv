@@ -131,12 +131,15 @@ TJ12 sleeve contact,carriage,"sleeve wall, outside",0.2,191721,6917.0,,5060.0
 TJ12 sleeve contact,carriage,"sleeve wall, outside",0.3,79035,6919.0,,5060.0
 TJ12 sleeve contact,carriage,toe,0.2,191721,2153.0,2667.0,16720.0
 TJ12 sleeve contact,carriage,toe,0.3,79035,2136.0,2667.0,16860.0
+TJ12 toe edge,carriage,apron,0.12,599729,4591.0,3556.0,7840.0
 TJ12 toe edge,carriage,apron,0.15,310451,4590.0,3556.0,7840.0
 TJ12 toe edge,carriage,apron,0.2,150705,4565.0,3556.0,7890.0
 TJ12 toe edge,carriage,apron,0.3,60203,4574.0,3556.0,7870.0
+TJ12 toe edge,carriage,arms,0.12,599729,5937.0,2500.0,6060.0
 TJ12 toe edge,carriage,arms,0.15,310451,5557.0,2500.0,6480.0
 TJ12 toe edge,carriage,arms,0.2,150705,5794.0,2500.0,6210.0
 TJ12 toe edge,carriage,arms,0.3,60203,6341.0,2500.0,5680.0
+TJ12 toe edge,carriage,toe,0.12,599729,3207.0,2667.0,11220.0
 TJ12 toe edge,carriage,toe,0.15,310451,3245.0,2667.0,11090.0
 TJ12 toe edge,carriage,toe,0.2,150705,3147.0,2667.0,11440.0
 TJ12 toe edge,carriage,toe,0.3,60203,3138.0,2667.0,11470.0
