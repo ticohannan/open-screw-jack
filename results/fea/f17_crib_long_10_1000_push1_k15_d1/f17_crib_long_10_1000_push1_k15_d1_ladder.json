@@ -1,0 +1,30 @@
+{
+ "used": "none",
+ "attempts": [
+  {
+   "exit": 16,
+   "minutes": 62.5,
+   "errors": [
+    "*ERROR in u_calloc: error allocating memory"
+   ],
+   "last_step": 2,
+   "last_inc": 11,
+   "last_step_time": 0.18052,
+   "progress": 1.18052,
+   "rung": "base"
+  },
+  {
+   "exit": 201,
+   "minutes": 83.9,
+   "errors": [
+    "*ERROR: too many cutbacks",
+    "best solution and residuals are in the frd file"
+   ],
+   "last_step": 2,
+   "last_inc": 17,
+   "last_step_time": 0.19657,
+   "progress": 1.19657,
+   "rung": "small_step"
+  }
+ ]
+}

@@ -5,76 +5,118 @@
                                 INCREMENT     1
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1002000E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1000200E+01
 
-        1.212678E+01 -5.716459E-10 -6.080000E+03
+        1.218024E+00 -1.408506E-07 -6.080000E+03
 
                                 INCREMENT     2
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1004000E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1000400E+01
 
-        2.418029E+01  4.314482E-11 -6.080000E+03
+        2.430261E+00 -4.614453E-10 -6.080000E+03
 
                                 INCREMENT     3
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1007000E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1000700E+01
 
-        4.227719E+01  2.461824E-10 -6.080000E+03
+        4.248896E+00  6.843786E-10 -6.080000E+03
 
                                 INCREMENT     4
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1011500E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1001150E+01
 
-        6.941339E+01  2.353114E-10 -6.080000E+03
+        6.971257E+00 -2.576332E-10 -6.080000E+03
 
                                 INCREMENT     5
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1018250E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1001825E+01
 
-        1.100909E+02  4.308157E-10 -6.080000E+03
+        1.104931E+01 -4.205645E-10 -6.080000E+03
 
                                 INCREMENT     6
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1028375E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1002838E+01
 
-        1.710554E+02  2.292147E-09 -6.080000E+03
+        1.716028E+01  3.025618E-10 -6.080000E+03
 
                                 INCREMENT     7
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1043562E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1004356E+01
 
-        2.623900E+02  3.539840E-10 -6.080000E+03
+        2.632343E+01  7.629450E-11 -6.080000E+03
 
                                 INCREMENT     8
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1066344E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1006634E+01
 
-        3.991372E+02  3.758471E-10 -6.080000E+03
+        4.006579E+01  2.781273E-10 -6.080000E+03
 
                                 INCREMENT     9
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1100516E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1010052E+01
 
-        6.020622E+02 -1.361674E-10 -6.080000E+03
+        6.067448E+01  3.116458E-10 -6.080000E+03
 
                                 INCREMENT    10
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1140516E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1015177E+01
 
-        8.109931E+02  9.582556E-10 -6.080000E+03
+        9.157091E+01  2.622426E-10 -6.080000E+03
 
                                 INCREMENT    11
 
 
- total force (fx,fy,fz) for set TOPN and time  0.1180516E+01
+ total force (fx,fy,fz) for set TOPN and time  0.1022866E+01
 
-        9.681182E+02 -6.314512E-10 -6.080000E+03
+        1.378861E+02  4.826335E-10 -6.080000E+03
+
+                                INCREMENT    12
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1034399E+01
+
+        2.072936E+02  5.070190E-09 -6.080000E+03
+
+                                INCREMENT    13
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1051699E+01
+
+        3.112597E+02 -2.478192E-10 -6.080000E+03
+
+                                INCREMENT    14
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1077648E+01
+
+        4.668240E+02 -3.814259E-10 -6.080000E+03
+
+                                INCREMENT    15
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1116572E+01
+
+        6.913213E+02 -1.025795E-09 -6.080000E+03
+
+                                INCREMENT    16
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1156572E+01
+
+        8.814107E+02 -9.660584E-11 -6.080000E+03
+
+                                INCREMENT    17
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1196572E+01
+
+        1.016463E+03  3.229379E-10 -6.080000E+03
