@@ -7,81 +7,270 @@
 
  total force (fx,fy,fz) for set TOPN and time  0.1002000E+01
 
-        1.005815E+01  1.006477E-09 -6.080000E+03
+        1.005815E+01  2.322990E-10 -6.080000E+03
 
                                 INCREMENT     2
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1004000E+01
 
-        2.006282E+01 -3.371875E-10 -6.080000E+03
+        2.006282E+01 -1.656142E-10 -6.080000E+03
 
                                 INCREMENT     3
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1007000E+01
 
-        3.508249E+01 -2.555433E-10 -6.080000E+03
+        3.508249E+01  1.708793E-10 -6.080000E+03
 
                                 INCREMENT     4
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1011500E+01
 
-        5.760744E+01 -6.811329E-11 -6.080000E+03
+        5.760744E+01  4.098469E-11 -6.080000E+03
 
                                 INCREMENT     5
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1018250E+01
 
-        9.138048E+01 -2.378027E-10 -6.080000E+03
+        9.138048E+01 -2.692110E-11 -6.080000E+03
 
                                 INCREMENT     6
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1028375E+01
 
-        1.420134E+02 -8.137902E-10 -6.080000E+03
+        1.420134E+02 -2.867265E-10 -6.080000E+03
 
                                 INCREMENT     7
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1043562E+01
 
-        2.179073E+02 -7.243106E-10 -6.080000E+03
+        2.179073E+02 -1.638785E-10 -6.080000E+03
 
                                 INCREMENT     8
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1066344E+01
 
-        3.316276E+02  7.532723E-10 -6.080000E+03
+        3.316276E+02 -1.431216E-10 -6.080000E+03
 
                                 INCREMENT     9
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1100516E+01
 
-        5.019195E+02  1.920623E-10 -6.080000E+03
+        5.019194E+02 -3.160964E-10 -6.080000E+03
 
                                 INCREMENT    10
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1140516E+01
 
-        6.983552E+02 -1.237677E-10 -6.080000E+03
+        6.983551E+02  4.087396E-10 -6.080000E+03
 
                                 INCREMENT    11
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1180516E+01
 
-        8.754886E+02  1.766419E-11 -6.080000E+03
+        8.754885E+02  3.593062E-10 -6.080000E+03
 
                                 INCREMENT    12
 
 
  total force (fx,fy,fz) for set TOPN and time  0.1220516E+01
 
-        1.023442E+03 -5.710897E-11 -6.080000E+03
+        1.023441E+03  2.945211E-10 -6.080000E+03
+
+                                INCREMENT    13
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1230516E+01
+
+        1.056455E+03  1.322451E-08 -6.080000E+03
+
+                                INCREMENT    14
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1240516E+01
+
+        1.086159E+03 -1.010198E-09 -6.080000E+03
+
+                                INCREMENT    15
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1244266E+01
+
+        1.097483E+03 -3.955684E-09 -6.080000E+03
+
+                                INCREMENT    16
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1248016E+01
+
+        1.108018E+03 -3.465349E-08 -6.080000E+03
+
+                                INCREMENT    17
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1251766E+01
+
+        1.118835E+03  4.470746E-10 -6.080000E+03
+
+                                INCREMENT    18
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1257391E+01
+
+        1.134949E+03  1.179184E-10 -6.080000E+03
+
+                                INCREMENT    19
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1265828E+01
+
+        1.158712E+03  3.935710E-10 -6.080000E+03
+
+                                INCREMENT    20
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1278484E+01
+
+        1.193320E+03 -8.092073E-11 -6.080000E+03
+
+                                INCREMENT    21
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1297469E+01
+
+        1.236956E+03  1.988657E-10 -6.080000E+03
+
+                                INCREMENT    22
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1325945E+01
+
+        1.268210E+03  2.428123E-09 -6.080000E+03
+
+                                INCREMENT    23
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1365945E+01
+
+        1.312422E+03 -2.428588E-10 -6.080000E+03
+
+                                INCREMENT    24
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1405945E+01
+
+        1.356464E+03 -2.748255E-09 -6.080000E+03
+
+                                INCREMENT    25
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1445945E+01
+
+        1.400348E+03  2.454026E-10 -6.080000E+03
+
+                                INCREMENT    26
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1485945E+01
+
+        1.444055E+03  1.055694E-10 -6.080000E+03
+
+                                INCREMENT    27
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1525945E+01
+
+        1.487638E+03  1.985029E-10 -6.080000E+03
+
+                                INCREMENT    28
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1565945E+01
+
+        1.531141E+03  1.285399E-10 -6.080000E+03
+
+                                INCREMENT    29
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1605945E+01
+
+        1.574563E+03 -6.618632E-10 -6.080000E+03
+
+                                INCREMENT    30
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1645945E+01
+
+        1.617902E+03  4.841207E-09 -6.080000E+03
+
+                                INCREMENT    31
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1685945E+01
+
+        1.661151E+03  8.405967E-10 -6.080000E+03
+
+                                INCREMENT    32
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1725945E+01
+
+        1.704321E+03 -2.112686E-10 -6.080000E+03
+
+                                INCREMENT    33
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1765945E+01
+
+        1.747418E+03 -9.454088E-10 -6.080000E+03
+
+                                INCREMENT    34
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1805945E+01
+
+        1.790394E+03 -3.326277E-10 -6.080000E+03
+
+                                INCREMENT    35
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1845945E+01
+
+        1.833224E+03 -1.482577E-10 -6.080000E+03
+
+                                INCREMENT    36
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1885945E+01
+
+        1.875919E+03  1.005633E-09 -6.080000E+03
+
+                                INCREMENT    37
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1925945E+01
+
+        1.918134E+03  9.010774E-12 -6.080000E+03
+
+                                INCREMENT    38
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.1965945E+01
+
+        1.960182E+03  2.049401E-10 -6.080000E+03
+
+                                INCREMENT    39
+
+
+ total force (fx,fy,fz) for set TOPN and time  0.2000000E+01
+
+        1.995046E+03 -9.109665E-09 -6.080000E+03
