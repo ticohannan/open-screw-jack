@@ -1,5 +1,6 @@
 crib,layers,height_to_load_in,mesh_h_in,nodes,load_lb,push_in,solver_rung,hand_slide_share,hand_tip_share,increments,spring_lb_in,push_dof,peaked,peak_side_share,travel_at_peak_in,travel_end_in,side_share_end,own_weight
 long crib,8,31.5,1.0,110124,6080.0,1.0,none,0.4,0.254,16,0.5,1,False,0.194,0.1566,0.1566,0.194,0.0
+long crib,8,31.5,1.0,110124,6080.0,1.0,none,0.4,0.254,21,5.0,1,False,0.254,0.4718,0.4718,0.254,1.0
 long crib,8,31.5,1.0,110124,6080.0,1.0,base,0.4,0.254,35,15.0,1,False,0.263,1.0,1.0,0.263,
 long crib,8,31.5,1.0,110124,6080.0,1.0,none,0.4,0.254,14,50.0,1,False,0.224,0.198,0.198,0.224,
 long crib,8,31.5,1.0,110124,6080.0,1.0,base,0.4,0.254,35,150.0,1,False,0.371,1.0,1.0,0.371,
