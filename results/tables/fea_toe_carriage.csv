@@ -337,12 +337,15 @@ TJ4 toe edge,carriage,toe,0.12,530771,2770.0,2222.0,13000.0
 TJ4 toe edge,carriage,toe,0.15,277156,2720.0,2222.0,13240.0
 TJ4 toe edge,carriage,toe,0.2,134548,2627.0,2222.0,13700.0
 TJ4 toe edge,carriage,toe,0.3,53539,2598.0,2222.0,13850.0
+TJ4 toe tip,carriage,apron,0.12,531345,4730.0,3111.0,7610.0
 TJ4 toe tip,carriage,apron,0.15,277693,4725.0,3111.0,7620.0
 TJ4 toe tip,carriage,apron,0.2,134758,4733.0,3111.0,7610.0
 TJ4 toe tip,carriage,apron,0.3,53633,4719.0,3111.0,7630.0
+TJ4 toe tip,carriage,arms,0.12,531345,4541.0,2031.0,7930.0
 TJ4 toe tip,carriage,arms,0.15,277693,4062.0,2031.0,8860.0
 TJ4 toe tip,carriage,arms,0.2,134758,4159.0,2031.0,8660.0
 TJ4 toe tip,carriage,arms,0.3,53633,5868.0,2031.0,6130.0
+TJ4 toe tip,carriage,toe,0.12,531345,3251.0,2222.0,11070.0
 TJ4 toe tip,carriage,toe,0.15,277693,3241.0,2222.0,11110.0
 TJ4 toe tip,carriage,toe,0.2,134758,3188.0,2222.0,11290.0
 TJ4 toe tip,carriage,toe,0.3,53633,3166.0,2222.0,11370.0
