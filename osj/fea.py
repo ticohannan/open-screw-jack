@@ -106,6 +106,10 @@ class Solid:
                 self.mat_vols.setdefault(mat, []).append(c)
                 pts = gmsh.model.getBoundary([(3, c)], recursive=True)
                 gmsh.model.mesh.setSize(pts, h)
+        for pred, hs in getattr(self, "refine", []):                     # smaller elements at points that pass a test (e.g. around holes), after the volumes' own sizes
+            pts = [(0, t) for d, t in gmsh.model.getEntities(0) if pred(*gmsh.model.getValue(0, t, []))]
+            if pts:
+                gmsh.model.mesh.setSize(pts, hs)
         gmsh.option.setNumber("Mesh.MeshSizeMax", hmax)
         gmsh.option.setNumber("Mesh.ElementOrder", order)
         gmsh.option.setNumber("Mesh.HighOrderOptimize", 0)

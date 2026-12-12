@@ -1973,19 +1973,117 @@ if want("f20"):
 # post's holes by the hole slack, bearing through contact; the upper post stands on the seat through contact. Load: the
 # joint's hand limit. Read: how much the saddle slips on the post, the wood's bearing stress on the holes, the bolts',
 # straps' and seat's stress. OSJ_F21_KEYS (saddle,saddle4), OSJ_F21_H (mesh, in), OSJ_F21_SLACK (hole over bolt, in),
-# OSJ_F21_LB (load), OSJ_F21_INC (the step's increment line).
+# OSJ_F21_LB (load), OSJ_F21_INC (the step's increment line). The key `scab` runs the wood-scab joint (`f21_scab`): two posts
+# end to end with a 1 in gap, two 2x4 scabs, bolts through both posts.
 # Writes results/tables/fea_shore_joint.csv.
 
 # %%
+def f21_scab(key, j, D, nb, pt, SL, P, b, GAP):
+    """The wood-scab joint: two posts end to end with a gap between their ends, so every pound passes from the upper post's
+    bolts through the two scabs to the lower post's bolts. Scabs are 2x4 laid flat on two opposite faces, grain along the
+    posts, drilled at bolt size (taken tight: bolts fused to the scabs); the posts' holes are over the bolt by the slack and
+    bear through contact. Lower bolts rest on the bottom of their holes, upper bolts against the top of theirs."""
+    import gmsh
+    from osj.tools import shores as shr21, fasteners as fa21
+    from osj.data import WOOD as WOOD21, CM_WET as CM21
+    out = []
+    G = 1.0; ts_, ws = j["side_t"], b                                         # gap between the posts' ends; the scab's thickness and width (2x4 flat)
+    e, grp = j["end_in"], (nb - 1) * pt
+    zlo = [-G / 2 - e - i * pt for i in range(nb)]; zup = [G / 2 + e + i * pt for i in range(nb)]
+    blo = [z0 - SL / 2 + 0.002 for z0 in zlo]; bup = [z0 + SL / 2 - 0.002 for z0 in zup]          # bolt axes
+    Ls = j["scab_len"]; z_lo, z_top = -G / 2 - e - grp - 4.0, G / 2 + e + grp + 4.0
+    for h in [float(x) for x in os.environ.get("OSJ_F21_H", "0.25").split(",")]:
+        tag = f"f21_{key}_{int(round(h * 1000))}" + ("" if SL == shr21.HOLE_SLACK else f"_s{int(round(SL * 1000))}")
+        s = fea.Solid(tag, FEA / tag)
+        lo = s.occ.addBox(-b / 2, -b / 2, z_lo, b, b, -G / 2 - z_lo); up = s.occ.addBox(-b / 2, -b / 2, G / 2, b, b, z_top - G / 2)
+        for z0 in zlo:
+            lo = s.occ.cut([(3, lo)], [(3, s.occ.addCylinder(-b, 0, z0, 2 * b, 0, 0, D / 2 + SL / 2))])[0][0][1]
+        for z0 in zup:
+            up = s.occ.cut([(3, up)], [(3, s.occ.addCylinder(-b, 0, z0, 2 * b, 0, 0, D / 2 + SL / 2))])[0][0][1]
+        s.vols.append((lo, "LO", 2 * h)); s.vols.append((up, "UP", 2 * h))
+        axes = zlo + zup + blo + bup
+        s.refine = [(lambda X, Y, Z: any(math.hypot(Y, Z - z0) < D / 2 + SL / 2 + 0.01 for z0 in axes), min(h, D / 2))]   # the holes are curved: elements no larger than half a bolt there
+        for sg in (-1, 1):
+            sc = s.occ.addBox(sg * (b / 2 + GAP) - (ts_ if sg < 0 else 0), -ws / 2, -Ls / 2, ts_, ws, Ls)
+            for z0 in blo + bup:
+                sc = s.occ.cut([(3, sc)], [(3, s.occ.addCylinder(-b, 0, z0, 2 * b, 0, 0, D / 2))])[0][0][1]
+            s.vols.append((sc, "SCAB", 2 * h))
+        xb = b / 2 + GAP + ts_
+        for z0 in blo + bup:
+            s.vols.append((s.occ.addCylinder(-xb, 0, z0, 2 * xb, 0, 0, D / 2), "BOLT", min(h, D / 4)))
+        nn, ne = s.mesh(hmax=2 * h)
+        bbx = lambda tg: gmsh.model.getBoundingBox(2, tg)
+        cyl = lambda r_, zc: [tg for d_, tg in gmsh.model.getEntities(2) if abs((bbx(tg)[5] - bbx(tg)[2]) / 2 - r_) < 2e-3 and abs((bbx(tg)[5] + bbx(tg)[2]) / 2 - zc) < 2e-3
+                              and bbx(tg)[0] > -b / 2 - GAP - 1e-3 and bbx(tg)[3] < b / 2 + GAP + 1e-3 and bbx(tg)[3] - bbx(tg)[0] > 0.5]
+        cards = ""
+        for i, (z0, zb_) in enumerate(list(zip(zlo, blo)) + list(zip(zup, bup))):
+            fb_, fh_ = cyl(D / 2, zb_), cyl(D / 2 + SL / 2, z0)
+            assert fb_ and fh_, f"bolt {i}: surfaces not found ({len(fb_)}, {len(fh_)})"
+            cards += ("\n" if cards else "") + fea.Solid.contact_cards(s.faces(fb_), s.faces(fh_), k=1.0e6, mu=0.3, name=f"B{i}")
+        x, y, z = s.xyz.T
+        top = (np.abs(z - z_top) < 1e-6)
+        nset = lambda nm, mask: f"*NSET, NSET={nm}\n" + "\n".join(", ".join(str(int(t)) for t in s.nid[mask][i:i + 12]) for i in range(0, int(mask.sum()), 12)) + "\n"
+        hold = np.where((np.abs(z + Ls / 2) < 1e-6) & (np.abs(np.abs(x) - (b / 2 + GAP + ts_)) < 1e-6))[0][:4]          # weak springs on the scabs' lower ends until the bolts bear
+        hold = np.concatenate([hold, np.where((np.abs(z - G / 2) < 1e-6) & (np.abs(np.abs(x) - b / 2) < 1e-6) & (np.abs(np.abs(y) - b / 2) < 1e-6))[0][:2]])   # and the upper post's foot
+        e0 = int(max(int(ids.max()) for ids, _ in s.elems.values())) + 1
+        spr = "".join(f"*ELEMENT, TYPE=SPRING1, ELSET=WK{dof}\n" + "\n".join(f"{e0 + 10 * dof + i}, {int(s.nid[t])}" for i, t in enumerate(hold)) + f"\n*SPRING, ELSET=WK{dof}\n{dof}\n{20.0!r}\n" for dof in (1, 2, 3))
+        extra = cards.rstrip("\n") + "\n" + nset("TOPN", top) + "*BOUNDARY\nTOPN, 1, 2\n" + spr
+        down, _ = s.traction(lambda X, Y, Z: abs(Z - z_top) < 1e-6, (0, 0, -P))
+        EL = WOOD21[shr21.POST["grade"]]["E"] * CM21["E"]; ES = WOOD21["SP No.2 2x4/4x4"]["E"] * CM21["E"]
+        job = s.write([fea.pine(EL, "LO"), fea.pine(EL, "UP"), fea.pine(ES, "SCAB"), fea.STEEL_EL.replace("NAME=STEEL", "NAME=BOLT")], lambda X, Y, Z: abs(Z - z_lo) < 1e-6,
+                      [dict(kind="nl", loads=down, head="*STEP, INC=200\n*STATIC\n" + os.environ.get("OSJ_F21_INC", "0.05, 1.0, 1e-6, 0.2"))],
+                      orient={"O_LO": (0, 0, 1, 1, 0, 0), "O_UP": (0, 0, 1, 1, 0, 0), "O_SCAB": (0, 0, 1, 1, 0, 0)}, extra=extra)
+        rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
+        blks = s.read_frd(job)
+        if not any(b_["name"] == "STRESS" for b_ in blks):
+            print(f"{tag}: the solver wrote no results (exit {rc}); a crash at setup is usually memory", flush=True)
+            out.append(dict(joint=key, mesh_h_in=h, nodes=nn, slack_in=SL, load_lb=P, finished=False))
+            merge_rows("fea_shore_joint.csv", pd.DataFrame(out[-1:]), ["joint", "mesh_h_in", "slack_in", "load_lb"])
+            continue
+        S6 = s.field([b_ for b_ in blks if b_["name"] == "STRESS"][-1], 6); vm = s.mises(S6); n_ = len(vm); x, y, z = s.xyz[:n_].T
+        U = s.field([b_ for b_ in blks if b_["name"] == "DISP"][-1], 3)[:n_]
+        el_of = {}
+        for mat, (ids, conn) in s.elems.items():
+            for c_ in conn:
+                for nd in c_:
+                    el_of.setdefault(int(nd), mat)
+        matn = np.array([el_of.get(int(t), "") for t in s.nid[:n_]])
+        lo_m, up_m, sc_m, bo_m = (matn == "LO"), (matn == "UP"), (matn == "SCAB"), (matn == "BOLT")
+        slip = float(np.mean(U[up_m & (np.abs(z - (G / 2 + 0.25)) < 0.3), 2]) - np.mean(U[lo_m & (np.abs(z - (-G / 2 - 0.25)) < 0.3), 2]))   # the posts' ends close up by this
+        fe_w = 11200.0 * fa21.G_SP
+        per = []
+        for z0 in zlo:                                                       # lower post: bolts bear on the bottom of its holes
+            hm = lo_m & (np.abs(np.sqrt((z - z0)**2 + y**2) - (D / 2 + SL / 2)) < 2e-3) & (z < z0 - 0.35 * D)
+            per.append((float(np.nanmax(-S6[hm, 2])) if hm.sum() else float("nan"), float(np.nanmean(np.clip(-S6[hm, 2], 0, None))) if hm.sum() else float("nan")))
+        for z0 in zup:                                                       # upper post: it bears down on the top of its bolts
+            hm = up_m & (np.abs(np.sqrt((z - z0)**2 + y**2) - (D / 2 + SL / 2)) < 2e-3) & (z > z0 + 0.35 * D)
+            per.append((float(np.nanmax(-S6[hm, 2])) if hm.sum() else float("nan"), float(np.nanmean(np.clip(-S6[hm, 2], 0, None))) if hm.sum() else float("nan")))
+        psc = []
+        for zb_, side in [(v, 1) for v in blo] + [(v, -1) for v in bup]:     # scabs: on the lower bolts they bear down on the top of the hole; on the upper ones the bolts push down on the bottom
+            hm = sc_m & (np.abs(np.sqrt((z - zb_)**2 + y**2) - D / 2) < 2e-3) & (side * (z - zb_) > 0.35 * D)
+            psc.append(float(np.nanmean(np.clip(-S6[hm, 2], 0, None))) if hm.sum() else float("nan"))
+        ks_hand = nb * 2 * fa21.slip_modulus(D, False) / 2                   # two shear planes a bolt, two groups in series
+        out.append(dict(joint=key, mesh_h_in=h, nodes=nn, slack_in=SL, load_lb=P, finished=rc == 0, slip_in=-slip, stiffness_lb_in=P / max(-slip, 1e-9), stiffness_hand_lb_in=ks_hand,
+                        wood_peak_psi=max(p_[0] for p_ in per), wood_mean_psi=max(p_[1] for p_ in per), wood_mean_by_bolt=" ".join(f"{p_[1]:.0f}" for p_ in per),
+                        wood_dowel_bearing_psi=fe_w, wood_hand_psi=P / (nb * D * b), bolt_mises_psi=float(np.nanmax(vm[bo_m])), bolt_fyb_psi=fa21.BOLT_FYB,
+                        scab_mean_psi=max(psc), scab_hand_psi=P / (nb * D * 2 * ts_), scab_mises_psi=float(np.nanmax(vm[sc_m & (np.abs(y) > D)]))))
+        print(out[-1], flush=True)
+        merge_rows("fea_shore_joint.csv", pd.DataFrame(out[-1:]), ["joint", "mesh_h_in", "slack_in", "load_lb"])
+    return out
+
+
 if want("f21"):
     import gmsh
     from osj.tools import shores as shr21, fasteners as fa21
     from osj.data import WOOD as WOOD21, CM_WET as CM21
     rows = []
     for key in os.environ.get("OSJ_F21_KEYS", "saddle").split(","):
-        j = shr21.joint_parts(key); D, nb, pt = j["D"], j["bolts"], j["pitch"]; ts, tst, ws = j["seat_t"], j["side_t"], j["strap_w"]
+        j = shr21.joint_parts(key); D, nb, pt = j["D"], j["bolts"], j["pitch"]; ts, tst, ws = j.get("seat_t"), j["side_t"], j.get("strap_w")
         SL = float(os.environ.get("OSJ_F21_SLACK", str(shr21.HOLE_SLACK))); P = float(os.environ.get("OSJ_F21_LB", j["limit_lb"]))
         b = shr21.POST["d"]; GAP = 0.03; CLR = 1.0                              # strap clear of the post's face; seat clear of the post's end
+        if j["kind"] == "scab":
+            rows += f21_scab(key, j, D, nb, pt, SL, P, b, GAP)
+            continue
         zb = [-CLR - j["end_in"] - i * pt for i in range(nb)]                   # bolt axes; z = 0 is the seat's underside
         z_foot = zb[-1] - shr21.STRAP_FOOT; z_lo = z_foot - 4.0; Lu = 8.0
         for h in [float(x) for x in os.environ.get("OSJ_F21_H", "0.25").split(",")]:
