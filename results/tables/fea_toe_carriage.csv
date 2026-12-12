@@ -36,10 +36,15 @@ TJ12 base 0.75x8+2,mast and base,"pad under the plate, mean over 1 in square",0.
 TJ12 base 0.75x8+2,mast and base,"pad under the plate, mean over 1 in square",0.2,170862,45.7,30.0,8280.0
 TJ12 base 0.75x8+2,mast and base,"pad under the plate, mean over 1 in square",0.3,68602,49.0,30.0,7720.0
 TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,base plate,0.2,196755,1674.0,1776.0,21500.0
+TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,base plate,0.3,98803,1667.0,1776.0,21600.0
 TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,mast,0.2,196755,5628.0,3078.0,6220.0
+TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,mast,0.3,98803,5901.0,3078.0,5930.0
 TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.2,196755,3091.0,2940.0,6790.0
+TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.3,98803,3127.0,2940.0,6720.0
 TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,pad under the plate,0.2,196755,60.0,40.0,6360.0
+TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,pad under the plate,0.3,98803,60.0,40.0,6270.0
 TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,196755,30.3,40.0,12500.0
+TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,98803,30.8,40.0,12300.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,base plate,0.2,223946,1199.0,1332.0,30030.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,mast,0.2,223946,5215.0,3078.0,6710.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.2,223946,2748.0,2940.0,7640.0
