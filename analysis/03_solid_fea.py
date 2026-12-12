@@ -2028,7 +2028,13 @@ if want("f21"):
             job = s.write([fea.pine(EL, "LO"), fea.pine(EL, "UP"), fea.STEEL_EL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=BOLT")], lambda X, Y, Z: abs(Z - z_lo) < 1e-6,
                           [dict(kind="nl", loads=down, head="*STEP, INC=200\n*STATIC\n" + os.environ.get("OSJ_F21_INC", "0.05, 1.0, 1e-6, 0.2"))], orient={"O_LO": (0, 0, 1, 1, 0, 0), "O_UP": (0, 0, 1, 1, 0, 0)}, extra=extra)
             rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
-            blks = s.read_frd(job); S6 = s.field([b_ for b_ in blks if b_["name"] == "STRESS"][-1], 6); vm = s.mises(S6); n_ = len(vm); x, y, z = s.xyz[:n_].T
+            blks = s.read_frd(job)
+            if not any(b_["name"] == "STRESS" for b_ in blks):               # the solver wrote no results: say so and keep the row as unfinished
+                print(f"{tag}: the solver wrote no results (exit {rc}); a crash at setup is usually memory", flush=True)
+                rows.append(dict(joint=key, mesh_h_in=h, nodes=nn, slack_in=SL, load_lb=P, finished=False))
+                merge_rows("fea_shore_joint.csv", pd.DataFrame(rows[-1:]), ["joint", "mesh_h_in", "slack_in", "load_lb"])
+                continue
+            S6 = s.field([b_ for b_ in blks if b_["name"] == "STRESS"][-1], 6); vm = s.mises(S6); n_ = len(vm); x, y, z = s.xyz[:n_].T
             U = s.field([b_ for b_ in blks if b_["name"] == "DISP"][-1], 3)[:n_]
             el_of = {}
             for mat, (ids, conn) in s.elems.items():
