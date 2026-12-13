@@ -41,6 +41,7 @@ The same runs with one solid orthotropic piece of the beam (grain along the beam
 
 | jack | load | pivot above the underside | mesh | slope at first yield, solid beam | rated slope (lowest column-bed reading) | solid beam over rated |
 |---|---|---|---|---|---|---|
+| C1 | 3,040 lb (13.5 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.280 deg | 0.267 deg | 1.05 |
 | C1 | 3,040 lb (13.5 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.277 deg | 0.267 deg | 1.04 |
 | C1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.214 deg | 0.200 deg | 1.07 |
 | C1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.213 deg | 0.200 deg | 1.06 |
