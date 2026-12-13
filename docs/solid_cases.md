@@ -140,7 +140,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1A pivot 0 | 3,040 lb (13.5 kN) | 13.0 ksi (90 MPa) | 25.4 ksi (175 MPa) | 40.8 ksi (281 MPa) | 63.0 ksi (434 MPa) | 0.42 deg | 0.2 in (5.1 mm) |
 | C1A pivot 0 | 6,080 lb (27.0 kN) | 26.0 ksi (179 MPa) | 33.4 ksi (230 MPa) | 50.7 ksi (350 MPa) | 81.6 ksi (563 MPa) | 0.29 deg | 0.2 in (5.1 mm) |
 | C1A pivot 2.75 | 3,040 lb (13.5 kN) | 13.0 ksi (90 MPa) | 30.2 ksi (208 MPa) | 44.7 ksi (308 MPa) | 63.8 ksi (440 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
-| C1A pivot 2.75 | 6,080 lb (27.0 kN) | 24.5 ksi (169 MPa) | 41.9 ksi (289 MPa) | 64.6 ksi (445 MPa) | 90.7 ksi (625 MPa) | 0.19 deg | 0.2 in (5.1 mm) |
+| C1A pivot 2.75 | 6,080 lb (27.0 kN) | 18.4 ksi (127 MPa) | 44.1 ksi (304 MPa) | 66.6 ksi (459 MPa) | 92.2 ksi (636 MPa) | 0.17 deg | 0.15 in (3.8 mm) |
 | C1A pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 11.3 ksi (78 MPa) | 31.7 ksi (218 MPa) | 45.6 ksi (314 MPa) | 65.5 ksi (451 MPa) | 0.31 deg | 0.2 in (5.1 mm) |
 | C1A pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 22.7 ksi (156 MPa) | 41.6 ksi (287 MPa) | 62.9 ksi (434 MPa) | 90.7 ksi (625 MPa) | 0.20 deg | 0.2 in (5.1 mm) |
 | C1A pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 8.8 ksi (61 MPa) | 37.3 ksi (257 MPa) | 52.4 ksi (361 MPa) | 75.8 ksi (523 MPa) | 0.23 deg | 0.12 in (3.0 mm) |
@@ -226,7 +226,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | J1-CL pivot 3.625 mu74 | 5,080 lb (22.6 kN) | 10.4 ksi (72 MPa) | 30.2 ksi (208 MPa) | 43.2 ksi (298 MPa) | 49.4 ksi (341 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
 | J1-CL pivot 3.625 pad | 1,300 lb (5.8 kN) | 2.7 ksi (19 MPa) | 14.7 ksi (101 MPa) | 15.7 ksi (108 MPa) | 15.8 ksi (109 MPa) | not reached | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 | 1,300 lb (5.8 kN) | 4.7 ksi (32 MPa) | 21.3 ksi (147 MPa) | 23.7 ksi (163 MPa) | 24.4 ksi (168 MPa) | not reached | 0.2 in (5.1 mm) |
-| J1L pivot 3.625 | 5,080 lb (22.6 kN) | 18.3 ksi (126 MPa) | 42.3 ksi (292 MPa) | 64.5 ksi (444 MPa) | 84.5 ksi (583 MPa) | 0.19 deg | 0.2 in (5.1 mm) |
+| J1L pivot 3.625 | 5,080 lb (22.6 kN) | 19.1 ksi (132 MPa) | 44.9 ksi (310 MPa) | 68.3 ksi (471 MPa) | 90.0 ksi (620 MPa) | 0.17 deg | 0.15 in (3.8 mm) |
 | J1L pivot 3.625 bed4 | 1,300 lb (5.8 kN) | 4.7 ksi (32 MPa) | 22.0 ksi (151 MPa) | 23.7 ksi (164 MPa) | 24.4 ksi (168 MPa) | not reached | 0.2 in (5.1 mm) |
 | J1L pivot 3.625 bed4 | 5,080 lb (22.6 kN) | 18.1 ksi (125 MPa) | 46.7 ksi (322 MPa) | 69.7 ksi (481 MPa) | 87.6 ksi (604 MPa) | 0.16 deg | 0.12 in (3.0 mm) |
 | J1L pivot 3.625 mu74 | 1,300 lb (5.8 kN) | 4.7 ksi (32 MPa) | 21.4 ksi (147 MPa) | 23.7 ksi (163 MPa) | 24.4 ksi (168 MPa) | not reached | 0.2 in (5.1 mm) |
@@ -238,7 +238,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | S1 pivot 0 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 27.7 ksi (191 MPa) | 43.7 ksi (302 MPa) | 58.7 ksi (405 MPa) | 0.37 deg | 0.2 in (5.1 mm) |
 | S1 pivot 0 | 6,080 lb (27.0 kN) | 14.0 ksi (97 MPa) | 33.7 ksi (233 MPa) | 55.3 ksi (381 MPa) | 87.0 ksi (600 MPa) | 0.28 deg | 0.2 in (5.1 mm) |
 | S1 pivot 2.75 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 30.6 ksi (211 MPa) | 44.4 ksi (306 MPa) | 59.2 ksi (408 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
-| S1 pivot 2.75 | 6,080 lb (27.0 kN) | 13.5 ksi (93 MPa) | 42.2 ksi (291 MPa) | 60.7 ksi (419 MPa) | 90.1 ksi (621 MPa) | 0.20 deg | 0.2 in (5.1 mm) |
+| S1 pivot 2.75 | 6,080 lb (27.0 kN) | 10.7 ksi (74 MPa) | 43.3 ksi (298 MPa) | 62.4 ksi (430 MPa) | 92.6 ksi (639 MPa) | 0.19 deg | 0.15 in (3.8 mm) |
 | S1 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 31.5 ksi (217 MPa) | 46.1 ksi (318 MPa) | 59.8 ksi (412 MPa) | 0.32 deg | 0.2 in (5.1 mm) |
 | S1 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 12.9 ksi (89 MPa) | 43.0 ksi (297 MPa) | 62.9 ksi (434 MPa) | 91.4 ksi (630 MPa) | 0.19 deg | 0.2 in (5.1 mm) |
 | S1 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 5.3 ksi (36 MPa) | 36.2 ksi (250 MPa) | 53.1 ksi (366 MPa) | 68.0 ksi (469 MPa) | 0.25 deg | 0.12 in (3.0 mm) |
@@ -344,6 +344,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | long crib, 10 layers, across the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.208 | - | - | 0.24 of 1 in (6 mm) | 0.192 | none |
 | long crib, 10 layers, along the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.208 | - | - | 1.00 of 1 in (25 mm) | 0.342 | base |
 | long crib, 12 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.140 | 0.40 | 0.176 | 0.171 | 0.24 in (6.0 mm) | 1.00 of 1 in (25 mm) | 0.160 | small_step |
+| long crib, 12 layers, along the base pieces, with the pieces' own weight, springs 0.5 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.24 of 1 in (6 mm) | 0.143 | time limit |
 | long crib, 12 layers, along the base pieces, springs 1.5 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.26 of 1 in (6 mm) | 0.146 | none |
 | long crib, 12 layers, along the base pieces, load 3,040 lb | 3,040 lb (13.5 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.13 of 1 in (3 mm) | 0.149 | none |
 | long crib, 12 layers, along the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.26 of 1 in (6 mm) | 0.149 | none |

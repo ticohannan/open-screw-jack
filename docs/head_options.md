@@ -44,15 +44,19 @@ The same runs with one solid orthotropic piece of the beam (grain along the beam
 | C1 | 3,040 lb (13.5 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.277 deg | 0.267 deg | 1.04 |
 | C1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.214 deg | 0.200 deg | 1.07 |
 | C1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.213 deg | 0.200 deg | 1.06 |
+| C1A | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.269 deg | 0.243 deg | 1.11 |
 | C1A | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.267 deg | 0.243 deg | 1.10 |
 | C1AR pin 0.74 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | no first yield up to 1.5 deg | none |  |
 | J1 | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.15 in (3.8 mm) | 0.173 deg | 0.155 deg | 1.12 |
 | J1 | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.2 in (5.1 mm) | 0.162 deg | 0.155 deg | 1.05 |
+| J1L | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.15 in (3.8 mm) | 0.183 deg | 0.159 deg | 1.15 |
 | J1L | 5,080 lb (22.6 kN) | 3.625 in (92 mm) | 0.2 in (5.1 mm) | 0.181 deg | 0.159 deg | 1.14 |
+| S1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.239 deg | 0.209 deg | 1.14 |
 | S1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.239 deg | 0.209 deg | 1.14 |
+| X1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.241 deg | 0.212 deg | 1.14 |
 | X1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.238 deg | 0.212 deg | 1.12 |
 
-The solid beam gives 1.04 to 1.14 of the rated slope: the rating, taken from the stiffer column bed, is on the safe side of it in every case run.
+The solid beam gives 1.04 to 1.15 of the rated slope: the rating, taken from the stiffer column bed, is on the safe side of it in every case run.
 
 
 Screw stress by beam theory: axial stress and bending fitted across the free screw and carried to the nut's top face and the head (the largest stress at the screw's bonded corners grows with the mesh and is not used). From the solid model of the jack between its base and a beam tilted along its length, the stack held upright and the steel elastic (case f11 with a slope, [`docs/solid_cases.md`](solid_cases.md)). Between the two loads, take the lower slope. **The rated slope is the lowest of three runs of the wood bed.** The beam's wood under the head is modeled as a bed of springs; a solid beam spreads the load along its grain and is 2 to 3.5 times stiffer in turning than those springs (case f19), and a stiffer bed bends the screw sooner. Each rated row was therefore run again with the bed 2 and 4 times stiffer, and the rating takes the lowest: 8 to 20 % below the spring-bed figure. With the body standing on its pad in place of a held base the limit is higher, so the held base is the rated one. The bracket and the beam-edge column are from the spring-bed run. The beam's edge over the head reaches the wood's crushing pressure (column 5) at 1.2 to 3.6 times the slope at which the screw yields, so close to the limit the beam is dented as well. The stress comes from bending the screw to follow the beam: past it the screw takes a set and binds, it does not fail at once; ratings still stop at first yield.
