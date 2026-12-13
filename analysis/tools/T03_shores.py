@@ -291,10 +291,12 @@ L += [f"| {jp['name']} | 2 scabs | 2x4 x {jp['scab_len']:g} in, pressure-treated
       "4. Toe-nail or cleat head and foot as for the lapped shore. Load: no more than the allowable in the table for its height.",
       "5. To take it down: carry the load on something else first, knock the wedges out, then unbolt.", "",
       "### Check behind it, and what is not checked", "",
-      ("The table is hand checks and a frame model, with the solid check of the saddle below; there is no solid model of the scabs and nothing has been load-tested. " if len(SJ) else
+      ("The table is hand checks and a frame model, with solid checks of both kinds of joint below, and nothing has been load-tested. " if len(SJ) else
        "The table is hand checks and a frame model; there is no solid model of either joint yet and nothing has been load-tested. ") + "Not checked: the bolts tearing out a row along the post's center line, "
       "the scabs splitting, creep of the bolted wood under a load left for months, the saddle on a rough or swollen post, and a shop copy of the sliding clamp (its grip cannot be rated without a test). "
       "Table: `results/tools/shore_joints.csv`.", ""]
+SC = SJ[SJ.joint == "scab"] if len(SJ) else SJ
+SJ = SJ[SJ.joint != "scab"] if len(SJ) else SJ
 if len(SJ):
     L += ["### Solid check of the welded saddle", "",
           "The saddle bolted to the lower post with its seat clear of the post's end, so every pound passes through the bolts; straps and seat welded, bolts tight in the straps and loose in the post's holes, "
@@ -311,6 +313,22 @@ if len(SJ):
           f"well under the dowel bearing strength of {SJ.wood_dowel_bearing_psi.iloc[0]:,.0f} psi that the bolt values rest on; the peak at the hole's edge is a corner reading and grows with the mesh. "
           f"The joint is {(SJ.stiffness_lb_in / SJ.stiffness_hand_lb_in).min():.2f} to {(SJ.stiffness_lb_in / SJ.stiffness_hand_lb_in).max():.2f} as stiff as the NDS slip modulus says. "
           "The seat plate reads a third of the hand strip formula: the formula is on the safe side. So the joint's limit stays the hand bolt value in the table above. Table: `results/tables/fea_shore_joint.csv`.", ""]
+if len(SC):
+    L += ["### Solid check of the wood scabs", "",
+          "The two posts end to end with a 1 in (25 mm) gap between their ends, so every pound passes from the upper post's bolts through the two scabs to the lower post's bolts. "
+          "Scabs are 2x4 laid flat on two opposite faces, grain along the posts, drilled at bolt size and taken as tight on the bolts; the posts' holes are over the bolt by the slack and bear through contact. "
+          "Loaded to the joint's hand limit. Method: solid FE (case f21, key scab), Southern Pine taken wet, the mesh refined around the holes. Readings as for the saddle, and the scabs' own bearing on their holes.", "",
+          "| mesh | hole over bolt | load | ends close up by | stiffness, solid / hand | posts on the worst hole, mean (hand) | peak at the hole's edge | scabs on the worst hole, mean (hand) | bolts (first yield in bending 45 ksi) |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for r in SC.sort_values(["slack_in", "mesh_h_in"], ascending=[False, False]).itertuples():
+        L.append(f"| {r.mesh_h_in:g} in | {r.slack_in:.3f} in | {r.load_lb:,.0f} lb | {r.slip_in:.3f} in | {r.stiffness_lb_in / r.stiffness_hand_lb_in:.2f} | {r.wood_mean_psi:,.0f} psi ({r.wood_hand_psi:,.0f} psi) | "
+                 f"{r.wood_peak_psi:,.0f} psi | {r.scab_mean_psi:,.0f} psi ({r.scab_hand_psi:,.0f} psi) | {r.bolt_mises_psi / 1000:.1f} ksi |")
+    w = SC[SC.slack_in == SC.slack_in.max()]
+    L += ["", f"Settled on three meshes. The posts bear at {(w.wood_mean_psi / w.wood_hand_psi).min():.2f} to {(w.wood_mean_psi / w.wood_hand_psi).max():.2f} of the hand figure and the scabs at "
+          f"{(SC.scab_mean_psi / SC.scab_hand_psi).min():.2f} to {(SC.scab_mean_psi / SC.scab_hand_psi).max():.2f} (two 1-1/2 in scabs, 3 in in all against the post's 3-1/2 in, so they carry the most per inch of bolt), "
+          f"all far under the {SC.wood_dowel_bearing_psi.iloc[0]:,.0f} psi the bolt values rest on. Bolts at {SC.bolt_mises_psi.max() / 1000:.0f} ksi or less. "
+          f"The ends close up by {SC.slip_in.min():.3f} to {SC.slip_in.max():.3f} in, twice the saddle's, and the joint is {(SC.stiffness_lb_in / SC.stiffness_hand_lb_in).min():.2f} to "
+          f"{(SC.stiffness_lb_in / SC.stiffness_hand_lb_in).max():.2f} as stiff as the slip modulus of two bolt groups in series. The scabs' limit stays the hand bolt value.", ""]
 from osj.units import dual
 L[_n0:] = dual("\n".join(L[_n0:])).split("\n")            # metric beside the imperial figures of this section
 (DOC / "shores.md").write_text("\n".join(L) + "\n"); print("wrote docs/tools/shores.md")

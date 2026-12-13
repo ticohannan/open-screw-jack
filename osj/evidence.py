@@ -173,7 +173,7 @@ TOOLS = [
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh). "
               "Shop-built joints that put the posts in line (a welded saddle with three or four bolts, wood scabs): bolts, seat plate and welds by hand, the column with the bolt holes' slack "
               "as a kink at the joint by a second-order frame model; cut lists, build and use steps, a drawing.",
-         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: the saddle's solid check (case f21) is on two meshes (0.3 and 0.2 in, readings within 6 %) for each saddle and one tight-hole run; the 0.15 in mesh (1.5 million equations) crashed the solver for lack of memory three times on a 64 GB machine and is not needed for a joint that reads under half of first yield; the scabs' solid case (f21, key scab) is written and proven on a coarse mesh only; row tear-out, splitting of the scabs and creep "
+         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: the saddle's solid check (case f21) is on two meshes (0.3 and 0.2 in, readings within 6 %) for each saddle and one tight-hole run; the 0.15 in mesh (1.5 million equations) crashed the solver for lack of memory three times on a 64 GB machine and is not needed for a joint that reads under half of first yield; the scabs' solid check is on three meshes and one tight-hole run; row tear-out, splitting of the scabs and creep "
                  "of the bolted wood not checked; nut and washer prices not read; no fabrication sheet or drill template."),
     dict(id="fasteners", title="Nails and lags", page="tools/fasteners.md",
          done="Hand only: NDS lateral and withdrawal values for one nail and one lag, a cleat as a nail group, a nailed ledger lifted by posts, a lag group at a brace end.",
@@ -243,6 +243,23 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-13", item="toe-jack carriage, 1-1/4 x 6 base plate", kind="result confirmed",
+         was="On a 1-1/4 x 6 plate running 2 in forward the rated case (mast on its fillet weld, pad free) read 6,220 lb (TJ12) and 5,720 lb (TJ4) at 0.2 in only.",
+         now="Three meshes: TJ12 5,930 / 6,220 / 6,050 lb and TJ4 5,650 / 5,720 / 5,900 lb at 0.3 / 0.2 / 0.15 in, the mast governing. TJ4 clears its 4,560 lb by 29 %; "
+             "TJ12 is 0.5 % under its 6,080 lb on the finest mesh. The 1-1/4 x 8 plate (TJ12 6,710 lb at 0.2 in) has one mesh. No plate is adopted yet.",
+         why="The plate is the cheapest change that brings both builds back to their loads; TJ12 needs the longer plate or a load 30 lb lower.",
+         page="tools/toe_carriage.md"),
+    dict(date="2026-12-13", item="slope limits under a solid beam", kind="result confirmed",
+         was="The solid-beam check of the slope limits was on 0.2 in meshes, J1 and C1 also on 0.15 in.",
+         now="All eight builds on 0.15 in: within 2 % of 0.2 in (J1 7 %); C1AR again reaches 1.5 deg without first yield. Every build reads 1.04 to 1.14 of its rated slope.",
+         why="Mesh check of the comparison; the ratings stand.",
+         page="head_options.md"),
+    dict(date="2026-12-13", item="timber shores, wood scabs", kind="result confirmed",
+         was="The scab joint's bolts and stiffness were hand figures only.",
+         now="Solid model of two posts end to end with a gap, all load through the bolts and the two 2x4 scabs, three meshes and tight holes: posts bear at 1.01 to 1.12 of the hand figure, scabs at 1.21 to 1.23, "
+             "bolts 18 ksi against 45, joint 0.70 to 0.74 as stiff as by hand. The four-bolt saddle with tight holes reads 952 psi in the wood. Nothing near first yield at the hand limit.",
+         why="First solid check of the wood-only joint; the hand bolt value stays the limit.",
+         page="tools/shores.md"),
     dict(date="2026-12-11", item="box cribs, sideways push", kind="result corrected",
          was="The tall long cribs' push runs stopped early, and the entry of 2026-12-10 put it down to pieces the model holds too weakly: with their own weight on, the pieces were expected to stay put and the runs to finish.",
          now="With every piece's own weight in the model the runs still stop: the long crib of 8 layers at 0.47 in of travel with the side force at 0.254 of the load, which is its hand tipping share; "

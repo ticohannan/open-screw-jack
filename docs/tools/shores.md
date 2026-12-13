@@ -139,7 +139,7 @@ Reading it: the saddle costs what two clamps cost and carries more at every heig
 
 ### Check behind it, and what is not checked
 
-The table is hand checks and a frame model, with the solid check of the saddle below; there is no solid model of the scabs and nothing has been load-tested. Not checked: the bolts tearing out a row along the post's center line, the scabs splitting, creep of the bolted wood under a load left for months, the saddle on a rough or swollen post, and a shop copy of the sliding clamp (its grip cannot be rated without a test). Table: `results/tools/shore_joints.csv`.
+The table is hand checks and a frame model, with solid checks of both kinds of joint below, and nothing has been load-tested. Not checked: the bolts tearing out a row along the post's center line, the scabs splitting, creep of the bolted wood under a load left for months, the saddle on a rough or swollen post, and a shop copy of the sliding clamp (its grip cannot be rated without a test). Table: `results/tools/shore_joints.csv`.
 
 ### Solid check of the welded saddle
 
@@ -153,10 +153,19 @@ The saddle bolted to the lower post with its seat clear of the post's end, so ev
 | welded saddle, four bolts | 0.3 in (7.6 mm) | 0.062 in (1.6 mm) | 6,491 lb (28.9 kN) | 0.009 in (0.2 mm) | 0.67 | 868 psi (5.98 MPa) (742 psi (5.12 MPa)) | 3,962 psi (27.3 MPa) | 21.3 ksi (147 MPa) | 9.0 ksi (62.1 MPa) | 8.0 ksi (55.2 MPa) (22.7 ksi (157 MPa)) |
 | welded saddle, four bolts | 0.2 in (5.1 mm) | 0.062 in (1.6 mm) | 6,491 lb (28.9 kN) | 0.009 in (0.2 mm) | 0.66 | 870 psi (6.00 MPa) (742 psi (5.12 MPa)) | 4,109 psi (28.3 MPa) | 21.3 ksi (147 MPa) | 9.1 ksi (62.7 MPa) | 10.1 ksi (69.6 MPa) (22.7 ksi (157 MPa)) |
 | welded saddle, four bolts | 0.2 in (5.1 mm) | 0.031 in (0.8 mm) | 6,491 lb (28.9 kN) | 0.009 in (0.2 mm) | 0.71 | 952 psi (6.56 MPa) (742 psi (5.12 MPa)) | 3,577 psi (24.7 MPa) | 20.9 ksi (144 MPa) | 8.9 ksi (61.4 MPa) | 10.1 ksi (69.6 MPa) (22.7 ksi (157 MPa)) |
-| wood scabs | 0.4 in (10.2 mm) | 0.062 in (1.6 mm) | 5,109 lb (22.7 kN) | 0.020 in (0.5 mm) | 0.70 | 589 psi (4.06 MPa) (584 psi (4.03 MPa)) | 3,393 psi (23.4 MPa) | 17.9 ksi (123 MPa) | nan ksi | nan ksi (nan ksi) |
-| wood scabs | 0.3 in (7.6 mm) | 0.062 in (1.6 mm) | 5,109 lb (22.7 kN) | 0.021 in (0.5 mm) | 0.70 | 620 psi (4.27 MPa) (584 psi (4.03 MPa)) | 3,376 psi (23.3 MPa) | 18.2 ksi (125 MPa) | nan ksi | nan ksi (nan ksi) |
-| wood scabs | 0.25 in (6.3 mm) | 0.062 in (1.6 mm) | 5,109 lb (22.7 kN) | 0.021 in (0.5 mm) | 0.70 | 656 psi (4.52 MPa) (584 psi (4.03 MPa)) | 3,420 psi (23.6 MPa) | 17.8 ksi (123 MPa) | nan ksi | nan ksi (nan ksi) |
-| wood scabs | 0.3 in (7.6 mm) | 0.031 in (0.8 mm) | 5,109 lb (22.7 kN) | 0.019 in (0.5 mm) | 0.74 | 591 psi (4.07 MPa) (584 psi (4.03 MPa)) | 2,921 psi (20.1 MPa) | 17.6 ksi (121 MPa) | nan ksi | nan ksi (nan ksi) |
 
 At the hand limit nothing in the joint is near first yield: bolts at 21 ksi (145 MPa) or less, straps and seat at 10 ksi (68.9 MPa) or less. The wood's mean bearing on the worst hole is 1.01 to 1.17 of the hand figure (load over bolts, diameter and width) with standard holes, well under the dowel bearing strength of 6,160 psi (42.5 MPa) that the bolt values rest on; the peak at the hole's edge is a corner reading and grows with the mesh. The joint is 0.66 to 0.80 as stiff as the NDS slip modulus says. The seat plate reads a third of the hand strip formula: the formula is on the safe side. So the joint's limit stays the hand bolt value in the table above. Table: `results/tables/fea_shore_joint.csv`.
+
+### Solid check of the wood scabs
+
+The two posts end to end with a 1 in (25 mm) gap between their ends, so every pound passes from the upper post's bolts through the two scabs to the lower post's bolts. Scabs are 2x4 laid flat on two opposite faces, grain along the posts, drilled at bolt size and taken as tight on the bolts; the posts' holes are over the bolt by the slack and bear through contact. Loaded to the joint's hand limit. Method: solid FE (case f21, key scab), Southern Pine taken wet, the mesh refined around the holes. Readings as for the saddle, and the scabs' own bearing on their holes.
+
+| mesh | hole over bolt | load | ends close up by | stiffness, solid / hand | posts on the worst hole, mean (hand) | peak at the hole's edge | scabs on the worst hole, mean (hand) | bolts (first yield in bending 45 ksi (310 MPa)) |
+|---|---|---|---|---|---|---|---|---|
+| 0.4 in (10.2 mm) | 0.062 in (1.6 mm) | 5,109 lb (22.7 kN) | 0.020 in (0.5 mm) | 0.70 | 589 psi (4.06 MPa) (584 psi (4.03 MPa)) | 3,393 psi (23.4 MPa) | 840 psi (5.79 MPa) (681 psi (4.70 MPa)) | 17.9 ksi (123 MPa) |
+| 0.3 in (7.6 mm) | 0.062 in (1.6 mm) | 5,109 lb (22.7 kN) | 0.021 in (0.5 mm) | 0.70 | 620 psi (4.27 MPa) (584 psi (4.03 MPa)) | 3,376 psi (23.3 MPa) | 839 psi (5.78 MPa) (681 psi (4.70 MPa)) | 18.2 ksi (125 MPa) |
+| 0.25 in (6.3 mm) | 0.062 in (1.6 mm) | 5,109 lb (22.7 kN) | 0.021 in (0.5 mm) | 0.70 | 656 psi (4.52 MPa) (584 psi (4.03 MPa)) | 3,420 psi (23.6 MPa) | 825 psi (5.69 MPa) (681 psi (4.70 MPa)) | 17.8 ksi (123 MPa) |
+| 0.3 in (7.6 mm) | 0.031 in (0.8 mm) | 5,109 lb (22.7 kN) | 0.019 in (0.5 mm) | 0.74 | 591 psi (4.07 MPa) (584 psi (4.03 MPa)) | 2,921 psi (20.1 MPa) | 822 psi (5.67 MPa) (681 psi (4.70 MPa)) | 17.6 ksi (121 MPa) |
+
+Settled on three meshes. The posts bear at 1.01 to 1.12 of the hand figure and the scabs at 1.21 to 1.23 (two 1-1/2 in (38.1 mm) scabs, 3 in (76.2 mm) in all against the post's 3-1/2 in (88.9 mm), so they carry the most per inch of bolt), all far under the 6,160 psi (42.5 MPa) the bolt values rest on. Bolts at 18 ksi (124 MPa) or less. The ends close up by 0.019 to 0.021 in (0.5 mm), twice the saddle's, and the joint is 0.70 to 0.74 as stiff as the slip modulus of two bolt groups in series. The scabs' limit stays the hand bolt value.
 
