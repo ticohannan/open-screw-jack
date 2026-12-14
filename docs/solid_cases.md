@@ -237,7 +237,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | S1 | 6,080 lb (27.0 kN) | 12.4 ksi (85 MPa) | 42.2 ksi (291 MPa) | 66.3 ksi (457 MPa) | 97.6 ksi (673 MPa) | 0.20 deg | 0.1 in (2.5 mm) |
 | S1 pivot 0 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 27.7 ksi (191 MPa) | 43.7 ksi (302 MPa) | 58.7 ksi (405 MPa) | 0.37 deg | 0.2 in (5.1 mm) |
 | S1 pivot 0 | 6,080 lb (27.0 kN) | 14.0 ksi (97 MPa) | 33.7 ksi (233 MPa) | 55.3 ksi (381 MPa) | 87.0 ksi (600 MPa) | 0.28 deg | 0.2 in (5.1 mm) |
-| S1 pivot 2.75 | 3,040 lb (13.5 kN) | 7.0 ksi (48 MPa) | 30.6 ksi (211 MPa) | 44.4 ksi (306 MPa) | 59.2 ksi (408 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
+| S1 pivot 2.75 | 3,040 lb (13.5 kN) | 6.7 ksi (46 MPa) | 30.4 ksi (210 MPa) | 45.1 ksi (311 MPa) | 59.9 ksi (413 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
 | S1 pivot 2.75 | 6,080 lb (27.0 kN) | 10.7 ksi (74 MPa) | 43.3 ksi (298 MPa) | 62.4 ksi (430 MPa) | 92.6 ksi (639 MPa) | 0.19 deg | 0.15 in (3.8 mm) |
 | S1 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 6.4 ksi (44 MPa) | 31.5 ksi (217 MPa) | 46.1 ksi (318 MPa) | 59.8 ksi (412 MPa) | 0.32 deg | 0.2 in (5.1 mm) |
 | S1 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 12.9 ksi (89 MPa) | 43.0 ksi (297 MPa) | 62.9 ksi (434 MPa) | 91.4 ksi (630 MPa) | 0.19 deg | 0.2 in (5.1 mm) |
@@ -360,6 +360,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | long crib, 12 layers, along the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 1.00 of 1 in (25 mm) | 0.328 | base |
 | long crib, 12 layers, across the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 1.00 of 1 in (25 mm) | 0.327 | base |
 | short crib, 4 layers, along the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.388 | 0.40 | 0.357 | 0.347 | 0.14 in (3.7 mm) | 0.18 of 1 in (4 mm) | 0.390 | none |
+| short crib, 4 layers, across the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.350 | 0.40 | 0.357 | 0.347 | 0.14 in (3.6 mm) | 1.00 of 1 in (25 mm) | 0.363 | base |
 | short crib, 8 layers, along the base pieces, with the pieces' own weight, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.152 | 0.40 | 0.179 | 0.172 | 0.19 in (4.8 mm) | 1.00 of 1 in (25 mm) | 0.183 | small_step |
 | short crib, 8 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.172 | 0.18 in (4.7 mm) | 0.24 of 1 in (6 mm) | 0.155 | none |
 | short crib, 8 layers, along the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.152 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 1.00 of 1 in (25 mm) | 0.187 | base |
@@ -367,6 +368,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | short crib, 8 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.137 | 0.40 | 0.179 | 0.173 | 0.16 in (4.1 mm) | 1.00 of 1 in (25 mm) | 0.180 | base |
 | short crib, 8 layers, along the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | 0.163 | 0.40 | 0.179 | 0.171 | 0.24 in (6.0 mm) | 0.44 of 1 in (11 mm) | 0.179 | none |
 | short crib, 8 layers, along the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | 0.179 | 0.40 | 0.179 | 0.171 | 0.24 in (6.0 mm) | 0.34 of 1 in (9 mm) | 0.195 | none |
+| short crib, 12 layers, along the base pieces, with the pieces' own weight, dynamic solve | 6,080 lb (27.0 kN) | 9.086 | 0.40 | 0.119 | 0.119 | 0.00 in (0.0 mm) | 0.00 of 0.8 in (0 mm) | 0.518 | time limit |
 | short crib, 12 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.090 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 1.00 of 1 in (25 mm) | 0.100 | base |
 | short crib, 12 layers, along the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.093 | 0.40 | 0.119 | 0.111 | 0.36 in (9.1 mm) | 1.00 of 1 in (25 mm) | 0.106 | small_step |
 | short crib, 12 layers, across the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.095 | 0.40 | 0.119 | 0.108 | 0.48 in (12.1 mm) | 0.56 of 1 in (14 mm) | 0.097 | none |

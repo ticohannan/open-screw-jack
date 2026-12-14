@@ -1,0 +1,15 @@
+{
+ "used": "time limit",
+ "attempts": [
+  {
+   "exit": -9,
+   "minutes": 120.0,
+   "errors": [],
+   "last_step": 2,
+   "last_inc": 132,
+   "last_step_time": 0.0001,
+   "progress": 1.0001,
+   "rung": "base"
+  }
+ ]
+}

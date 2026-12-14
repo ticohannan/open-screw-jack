@@ -1,0 +1,1496 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ total internal energy for set E_L0 and time  0.1000000E+00
+
+        7.527061E-02
+
+                                INCREMENT     2
+
+
+ total internal energy for set E_L0 and time  0.2000000E+00
+
+        3.022618E-01
+
+                                INCREMENT     3
+
+
+ total internal energy for set E_L0 and time  0.3500000E+00
+
+        9.270522E-01
+
+                                INCREMENT     4
+
+
+ total internal energy for set E_L0 and time  0.5750000E+00
+
+        2.501891E+00
+
+                                INCREMENT     5
+
+
+ total internal energy for set E_L0 and time  0.8250000E+00
+
+        5.145263E+00
+
+                                INCREMENT     6
+
+
+ total internal energy for set E_L0 and time  0.1000000E+01
+
+        7.537719E+00
+
+                        S T E P       2
+
+
+                                INCREMENT     1
+
+
+ total internal energy for set E_L0 and time  0.1000000E+01
+
+        1.507539E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000000E+01
+
+        6.065226E+04  3.449618E+02  4.359574E+04
+
+                                INCREMENT     2
+
+
+ total internal energy for set E_L0 and time  0.1000000E+01
+
+        1.507528E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000000E+01
+
+        5.876123E+04 -1.368757E+02  1.356136E+04
+
+                                INCREMENT     3
+
+
+ total internal energy for set E_L0 and time  0.1000000E+01
+
+        1.507511E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000000E+01
+
+        5.524555E+04 -2.401075E+02 -1.878001E+04
+
+                                INCREMENT     4
+
+
+ total internal energy for set E_L0 and time  0.1000000E+01
+
+        1.507495E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000000E+01
+
+        5.016550E+04 -1.081304E+02 -2.788932E+04
+
+                                INCREMENT     5
+
+
+ total internal energy for set E_L0 and time  0.1000001E+01
+
+        1.507477E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000001E+01
+
+        4.297860E+04 -8.365408E+01 -1.946762E+04
+
+                                INCREMENT     6
+
+
+ total internal energy for set E_L0 and time  0.1000001E+01
+
+        1.507460E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000001E+01
+
+        3.432489E+04  6.029118E+01 -7.235464E+03
+
+                                INCREMENT     7
+
+
+ total internal energy for set E_L0 and time  0.1000001E+01
+
+        1.507442E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000001E+01
+
+        2.465877E+04  1.961762E+02  3.964698E+03
+
+                                INCREMENT     8
+
+
+ total internal energy for set E_L0 and time  0.1000001E+01
+
+        1.507425E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000001E+01
+
+        1.508149E+04  1.413283E+02  1.185763E+04
+
+                                INCREMENT     9
+
+
+ total internal energy for set E_L0 and time  0.1000001E+01
+
+        1.507410E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000001E+01
+
+        7.568809E+03 -1.811483E+02  3.352494E+03
+
+                                INCREMENT    10
+
+
+ total internal energy for set E_L0 and time  0.1000001E+01
+
+        1.507398E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000001E+01
+
+        2.561634E+03 -3.844152E+02 -1.928398E+04
+
+                                INCREMENT    11
+
+
+ total internal energy for set E_L0 and time  0.1000002E+01
+
+        1.507390E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000002E+01
+
+        5.954008E+02  2.248618E+02 -1.764437E+04
+
+                                INCREMENT    12
+
+
+ total internal energy for set E_L0 and time  0.1000002E+01
+
+        1.507387E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000002E+01
+
+        2.008850E+03  3.848887E+02  1.118770E+04
+
+                                INCREMENT    13
+
+
+ total internal energy for set E_L0 and time  0.1000002E+01
+
+        1.507389E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000002E+01
+
+        2.582151E+03 -3.255635E+02  9.065581E+03
+
+                                INCREMENT    14
+
+
+ total internal energy for set E_L0 and time  0.1000002E+01
+
+        1.507397E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000002E+01
+
+       -2.114497E+03 -8.097727E+01 -2.191062E+04
+
+                                INCREMENT    15
+
+
+ total internal energy for set E_L0 and time  0.1000003E+01
+
+        1.507408E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000003E+01
+
+       -8.543633E+03  4.883347E+02 -2.146235E+04
+
+                                INCREMENT    16
+
+
+ total internal energy for set E_L0 and time  0.1000003E+01
+
+        1.507421E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000003E+01
+
+       -7.968259E+03  1.834969E+02 -1.183579E+04
+
+                                INCREMENT    17
+
+
+ total internal energy for set E_L0 and time  0.1000003E+01
+
+        1.507434E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000003E+01
+
+        4.303322E+02 -5.910654E+02 -2.955725E+04
+
+                                INCREMENT    18
+
+
+ total internal energy for set E_L0 and time  0.1000004E+01
+
+        1.507446E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000004E+01
+
+        8.992594E+03 -7.348624E+02 -1.276938E+04
+
+                                INCREMENT    19
+
+
+ total internal energy for set E_L0 and time  0.1000004E+01
+
+        1.507457E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000004E+01
+
+        1.071102E+04  7.209386E+02  3.119203E+04
+
+                                INCREMENT    20
+
+
+ total internal energy for set E_L0 and time  0.1000005E+01
+
+        1.507469E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000005E+01
+
+       -5.450707E+03  6.646725E+02  1.094623E+04
+
+                                INCREMENT    21
+
+
+ total internal energy for set E_L0 and time  0.1000006E+01
+
+        1.507488E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000006E+01
+
+       -4.459508E+04 -5.963542E+02 -1.764478E+04
+
+                                INCREMENT    22
+
+
+ total internal energy for set E_L0 and time  0.1000007E+01
+
+        1.507506E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000007E+01
+
+       -4.118777E+04  1.131619E+02 -1.724468E+04
+
+                                INCREMENT    23
+
+
+ total internal energy for set E_L0 and time  0.1000007E+01
+
+        1.507506E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000007E+01
+
+       -3.537138E+04 -1.639764E+01 -2.413561E+04
+
+                                INCREMENT    24
+
+
+ total internal energy for set E_L0 and time  0.1000007E+01
+
+        1.507506E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000007E+01
+
+       -2.675668E+04 -2.906591E+02 -3.434823E+04
+
+                                INCREMENT    25
+
+
+ total internal energy for set E_L0 and time  0.1000007E+01
+
+        1.507506E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000007E+01
+
+       -1.644545E+04 -9.578189E+01 -3.213404E+04
+
+                                INCREMENT    26
+
+
+ total internal energy for set E_L0 and time  0.1000008E+01
+
+        1.507503E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000008E+01
+
+       -7.500518E+03  7.436888E+02 -5.014421E+03
+
+                                INCREMENT    27
+
+
+ total internal energy for set E_L0 and time  0.1000008E+01
+
+        1.507498E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000008E+01
+
+        1.011436E+03 -1.277783E+01  1.835750E+04
+
+                                INCREMENT    28
+
+
+ total internal energy for set E_L0 and time  0.1000009E+01
+
+        1.507493E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000009E+01
+
+        9.672354E+03 -6.369130E+02  1.645262E+04
+
+                                INCREMENT    29
+
+
+ total internal energy for set E_L0 and time  0.1000010E+01
+
+        1.507492E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000010E+01
+
+        4.710624E+03  7.908673E+02 -3.228904E+04
+
+                                INCREMENT    30
+
+
+ total internal energy for set E_L0 and time  0.1000011E+01
+
+        1.507491E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000011E+01
+
+       -8.148378E+01 -4.032537E+02 -3.974929E+04
+
+                                INCREMENT    31
+
+
+ total internal energy for set E_L0 and time  0.1000011E+01
+
+        1.507490E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000011E+01
+
+       -1.251118E+03 -7.895111E+02 -2.662581E+04
+
+                                INCREMENT    32
+
+
+ total internal energy for set E_L0 and time  0.1000011E+01
+
+        1.507489E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000011E+01
+
+       -2.097339E+03 -1.798126E+02  1.361730E+03
+
+                                INCREMENT    33
+
+
+ total internal energy for set E_L0 and time  0.1000011E+01
+
+        1.507488E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000011E+01
+
+        3.928667E+03  8.710510E+02  1.212969E+04
+
+                                INCREMENT    34
+
+
+ total internal energy for set E_L0 and time  0.1000012E+01
+
+        1.507488E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000012E+01
+
+        9.629588E+03  7.664276E+02  3.322613E+03
+
+                                INCREMENT    35
+
+
+ total internal energy for set E_L0 and time  0.1000012E+01
+
+        1.507489E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000012E+01
+
+        2.105036E+04  7.244123E+00 -6.014212E+03
+
+                                INCREMENT    36
+
+
+ total internal energy for set E_L0 and time  0.1000012E+01
+
+        1.507490E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000012E+01
+
+        3.726727E+04 -1.013539E+03  4.474212E+03
+
+                                INCREMENT    37
+
+
+ total internal energy for set E_L0 and time  0.1000013E+01
+
+        1.507496E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000013E+01
+
+        4.588195E+04 -3.916199E+02  2.129983E+04
+
+                                INCREMENT    38
+
+
+ total internal energy for set E_L0 and time  0.1000013E+01
+
+        1.507498E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000013E+01
+
+        4.352998E+04  2.647521E+02  1.611027E+04
+
+                                INCREMENT    39
+
+
+ total internal energy for set E_L0 and time  0.1000013E+01
+
+        1.507502E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000013E+01
+
+        3.695322E+04  6.981084E+02  4.867515E+03
+
+                                INCREMENT    40
+
+
+ total internal energy for set E_L0 and time  0.1000013E+01
+
+        1.507507E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000013E+01
+
+        2.392709E+04  3.558930E+02 -1.613098E+04
+
+                                INCREMENT    41
+
+
+ total internal energy for set E_L0 and time  0.1000014E+01
+
+        1.507511E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000014E+01
+
+        3.965659E+03 -1.037261E+02 -4.607219E+04
+
+                                INCREMENT    42
+
+
+ total internal energy for set E_L0 and time  0.1000014E+01
+
+        1.507511E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000014E+01
+
+       -2.040180E+03 -6.274569E+01 -4.154711E+04
+
+                                INCREMENT    43
+
+
+ total internal energy for set E_L0 and time  0.1000015E+01
+
+        1.507510E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000015E+01
+
+       -8.127173E+03 -6.853110E+00 -6.416474E+03
+
+                                INCREMENT    44
+
+
+ total internal energy for set E_L0 and time  0.1000015E+01
+
+        1.507510E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000015E+01
+
+       -1.395643E+04 -1.503356E+02  2.368156E+04
+
+                                INCREMENT    45
+
+
+ total internal energy for set E_L0 and time  0.1000016E+01
+
+        1.507511E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000016E+01
+
+       -1.174391E+04 -2.424791E+02  7.235219E+03
+
+                                INCREMENT    46
+
+
+ total internal energy for set E_L0 and time  0.1000017E+01
+
+        1.507514E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000017E+01
+
+        2.361495E+03  2.288801E+02 -1.222837E+04
+
+                                INCREMENT    47
+
+
+ total internal energy for set E_L0 and time  0.1000017E+01
+
+        1.507514E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000017E+01
+
+       -4.786379E+02  2.627809E+02 -2.397337E+04
+
+                                INCREMENT    48
+
+
+ total internal energy for set E_L0 and time  0.1000018E+01
+
+        1.507514E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000018E+01
+
+       -5.171651E+03  2.321988E+02 -3.146096E+04
+
+                                INCREMENT    49
+
+
+ total internal energy for set E_L0 and time  0.1000018E+01
+
+        1.507513E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000018E+01
+
+       -1.475079E+04  1.532970E+02 -3.672790E+04
+
+                                INCREMENT    50
+
+
+ total internal energy for set E_L0 and time  0.1000018E+01
+
+        1.507512E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000018E+01
+
+       -2.890704E+04 -1.399934E+02 -2.930871E+04
+
+                                INCREMENT    51
+
+
+ total internal energy for set E_L0 and time  0.1000019E+01
+
+        1.507511E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000019E+01
+
+       -3.960910E+04 -3.678913E+02  3.383245E+03
+
+                                INCREMENT    52
+
+
+ total internal energy for set E_L0 and time  0.1000020E+01
+
+        1.507515E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000020E+01
+
+       -2.808408E+04  2.774231E+02  3.067463E+04
+
+                                INCREMENT    53
+
+
+ total internal energy for set E_L0 and time  0.1000020E+01
+
+        1.507518E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000020E+01
+
+       -1.660593E+04  4.526015E+02  1.760798E+04
+
+                                INCREMENT    54
+
+
+ total internal energy for set E_L0 and time  0.1000020E+01
+
+        1.507522E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000020E+01
+
+        8.364365E+02 -1.427506E+02 -1.839620E+04
+
+                                INCREMENT    55
+
+
+ total internal energy for set E_L0 and time  0.1000021E+01
+
+        1.507524E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000021E+01
+
+        5.956542E+03 -5.348374E+02 -2.760434E+04
+
+                                INCREMENT    56
+
+
+ total internal energy for set E_L0 and time  0.1000021E+01
+
+        1.507526E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000021E+01
+
+        1.086405E+04 -7.418098E+02 -2.841029E+04
+
+                                INCREMENT    57
+
+
+ total internal energy for set E_L0 and time  0.1000021E+01
+
+        1.507528E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000021E+01
+
+        1.444762E+04 -3.786968E+01 -2.377008E+04
+
+                                INCREMENT    58
+
+
+ total internal energy for set E_L0 and time  0.1000022E+01
+
+        1.507530E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000022E+01
+
+        1.548983E+04  6.914654E+02 -2.201522E+04
+
+                                INCREMENT    59
+
+
+ total internal energy for set E_L0 and time  0.1000022E+01
+
+        1.507531E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000022E+01
+
+        1.422006E+04  4.593989E+02 -1.760863E+04
+
+                                INCREMENT    60
+
+
+ total internal energy for set E_L0 and time  0.1000022E+01
+
+        1.507532E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000022E+01
+
+        9.308049E+03  1.571098E+02 -1.624299E+03
+
+                                INCREMENT    61
+
+
+ total internal energy for set E_L0 and time  0.1000023E+01
+
+        1.507535E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000023E+01
+
+        6.514294E+02 -1.156115E+02  2.373225E+04
+
+                                INCREMENT    62
+
+
+ total internal energy for set E_L0 and time  0.1000024E+01
+
+        1.507540E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000024E+01
+
+        2.181380E+03 -3.867471E+02  2.052987E+04
+
+                                INCREMENT    63
+
+
+ total internal energy for set E_L0 and time  0.1000025E+01
+
+        1.507538E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000025E+01
+
+        2.706349E+04  2.635223E+02 -3.842764E+04
+
+                                INCREMENT    64
+
+
+ total internal energy for set E_L0 and time  0.1000026E+01
+
+        1.507526E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000026E+01
+
+        2.283824E+04  1.232942E+01 -6.535981E+03
+
+                                INCREMENT    65
+
+
+ total internal energy for set E_L0 and time  0.1000027E+01
+
+        1.507525E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000027E+01
+
+        1.753954E+04 -1.563683E+02  7.109504E+03
+
+                                INCREMENT    66
+
+
+ total internal energy for set E_L0 and time  0.1000027E+01
+
+        1.507525E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000027E+01
+
+        8.410300E+03 -1.445162E+02  2.139337E+04
+
+                                INCREMENT    67
+
+
+ total internal energy for set E_L0 and time  0.1000027E+01
+
+        1.507525E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000027E+01
+
+       -4.974340E+03  3.813979E+00  2.230609E+04
+
+                                INCREMENT    68
+
+
+ total internal energy for set E_L0 and time  0.1000028E+01
+
+        1.507526E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000028E+01
+
+       -1.742270E+04 -4.661151E+02  6.859004E+03
+
+                                INCREMENT    69
+
+
+ total internal energy for set E_L0 and time  0.1000029E+01
+
+        1.507530E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000029E+01
+
+       -1.984171E+04 -1.601004E+02 -1.587723E+04
+
+                                INCREMENT    70
+
+
+ total internal energy for set E_L0 and time  0.1000029E+01
+
+        1.507530E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000029E+01
+
+       -1.772643E+04  6.024463E+02 -2.572614E+04
+
+                                INCREMENT    71
+
+
+ total internal energy for set E_L0 and time  0.1000029E+01
+
+        1.507530E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000029E+01
+
+       -1.282860E+04  7.567541E+02 -3.367010E+04
+
+                                INCREMENT    72
+
+
+ total internal energy for set E_L0 and time  0.1000030E+01
+
+        1.507528E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000030E+01
+
+       -5.094793E+03 -2.524032E+02 -1.430286E+04
+
+                                INCREMENT    73
+
+
+ total internal energy for set E_L0 and time  0.1000030E+01
+
+        1.507527E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000030E+01
+
+       -3.895790E+03 -2.992241E+02  2.440059E+02
+
+                                INCREMENT    74
+
+
+ total internal energy for set E_L0 and time  0.1000031E+01
+
+        1.507526E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000031E+01
+
+       -6.494700E+03 -1.367690E+02  1.968066E+04
+
+                                INCREMENT    75
+
+
+ total internal energy for set E_L0 and time  0.1000031E+01
+
+        1.507525E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000031E+01
+
+       -1.707499E+04 -3.897329E+02  2.080739E+04
+
+                                INCREMENT    76
+
+
+ total internal energy for set E_L0 and time  0.1000031E+01
+
+        1.507525E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000031E+01
+
+       -2.190775E+04 -4.647885E+02  9.472857E+03
+
+                                INCREMENT    77
+
+
+ total internal energy for set E_L0 and time  0.1000032E+01
+
+        1.507526E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000032E+01
+
+       -2.781326E+04 -1.569026E+02 -9.887262E+03
+
+                                INCREMENT    78
+
+
+ total internal energy for set E_L0 and time  0.1000032E+01
+
+        1.507526E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000032E+01
+
+       -2.963110E+04  3.693167E+02 -2.447964E+04
+
+                                INCREMENT    79
+
+
+ total internal energy for set E_L0 and time  0.1000033E+01
+
+        1.507527E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000033E+01
+
+       -1.392211E+04  4.185939E+02 -2.643661E+04
+
+                                INCREMENT    80
+
+
+ total internal energy for set E_L0 and time  0.1000033E+01
+
+        1.507527E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000033E+01
+
+       -3.732705E+03  3.496719E+02 -2.376782E+04
+
+                                INCREMENT    81
+
+
+ total internal energy for set E_L0 and time  0.1000034E+01
+
+        1.507527E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000034E+01
+
+        1.036210E+04  1.288576E+02 -9.456663E+03
+
+                                INCREMENT    82
+
+
+ total internal energy for set E_L0 and time  0.1000034E+01
+
+        1.507526E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000034E+01
+
+        2.206374E+04 -4.542131E+02  1.972545E+04
+
+                                INCREMENT    83
+
+
+ total internal energy for set E_L0 and time  0.1000035E+01
+
+        1.507524E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000035E+01
+
+        1.927038E+04 -2.895462E+02  1.462527E+04
+
+                                INCREMENT    84
+
+
+ total internal energy for set E_L0 and time  0.1000037E+01
+
+        1.507522E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000037E+01
+
+        6.562919E+03  4.035203E+02 -3.604379E+04
+
+                                INCREMENT    85
+
+
+ total internal energy for set E_L0 and time  0.1000037E+01
+
+        1.507523E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000037E+01
+
+        7.015077E+03  1.506142E+02 -3.109506E+04
+
+                                INCREMENT    86
+
+
+ total internal energy for set E_L0 and time  0.1000038E+01
+
+        1.507525E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000038E+01
+
+        1.470657E+04 -1.505423E+02  5.861433E+03
+
+                                INCREMENT    87
+
+
+ total internal energy for set E_L0 and time  0.1000039E+01
+
+        1.507528E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000039E+01
+
+        2.007729E+04 -1.200598E+02  1.785960E+04
+
+                                INCREMENT    88
+
+
+ total internal energy for set E_L0 and time  0.1000041E+01
+
+        1.507527E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000041E+01
+
+       -1.054021E+04  1.755901E+02 -2.667236E+04
+
+                                INCREMENT    89
+
+
+ total internal energy for set E_L0 and time  0.1000041E+01
+
+        1.507526E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000041E+01
+
+       -2.682677E+04  2.018129E+02 -2.788947E+04
+
+                                INCREMENT    90
+
+
+ total internal energy for set E_L0 and time  0.1000042E+01
+
+        1.507527E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000042E+01
+
+       -2.780965E+04 -1.373198E+02 -1.517858E+03
+
+                                INCREMENT    91
+
+
+ total internal energy for set E_L0 and time  0.1000043E+01
+
+        1.507528E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000043E+01
+
+       -2.010930E+04 -3.132195E+02  1.226028E+04
+
+                                INCREMENT    92
+
+
+ total internal energy for set E_L0 and time  0.1000043E+01
+
+        1.507530E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000043E+01
+
+       -8.042653E+03 -3.087321E+02  1.946925E+04
+
+                                INCREMENT    93
+
+
+ total internal energy for set E_L0 and time  0.1000044E+01
+
+        1.507532E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000044E+01
+
+       -1.648904E+03  8.922191E+01 -8.715443E+03
+
+                                INCREMENT    94
+
+
+ total internal energy for set E_L0 and time  0.1000044E+01
+
+        1.507533E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000044E+01
+
+       -3.687056E+03  1.722883E+02 -2.421243E+04
+
+                                INCREMENT    95
+
+
+ total internal energy for set E_L0 and time  0.1000045E+01
+
+        1.507533E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000045E+01
+
+       -8.717659E+03  9.698507E+01 -3.312776E+04
+
+                                INCREMENT    96
+
+
+ total internal energy for set E_L0 and time  0.1000045E+01
+
+        1.507534E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000045E+01
+
+       -1.335356E+04  3.867874E+01 -1.665828E+04
+
+                                INCREMENT    97
+
+
+ total internal energy for set E_L0 and time  0.1000047E+01
+
+        1.507535E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000047E+01
+
+       -2.505533E+03  1.735197E+02  1.593562E+04
+
+                                INCREMENT    98
+
+
+ total internal energy for set E_L0 and time  0.1000048E+01
+
+        1.507534E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000048E+01
+
+        2.747992E+04  5.919213E+01 -2.569354E+03
+
+                                INCREMENT    99
+
+
+ total internal energy for set E_L0 and time  0.1000050E+01
+
+        1.507531E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000050E+01
+
+        1.658933E+04 -2.916837E+02 -2.404694E+04
+
+                                INCREMENT   100
+
+
+ total internal energy for set E_L0 and time  0.1000054E+01
+
+        1.507539E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000054E+01
+
+       -1.911852E+04  1.932556E+02  1.193549E+04
+
+                                INCREMENT   101
+
+
+ total internal energy for set E_L0 and time  0.1000054E+01
+
+        1.507540E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000054E+01
+
+       -1.628666E+04  2.541719E+02  7.981652E+03
+
+                                INCREMENT   102
+
+
+ total internal energy for set E_L0 and time  0.1000055E+01
+
+        1.507541E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000055E+01
+
+       -9.977903E+03  1.675694E+02 -5.877081E+03
+
+                                INCREMENT   103
+
+
+ total internal energy for set E_L0 and time  0.1000056E+01
+
+        1.507541E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000056E+01
+
+       -5.812609E+03 -6.246954E+01 -2.599000E+04
+
+                                INCREMENT   104
+
+
+ total internal energy for set E_L0 and time  0.1000057E+01
+
+        1.507540E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000057E+01
+
+       -1.636728E+04 -1.656215E+01 -1.159514E+04
+
+                                INCREMENT   105
+
+
+ total internal energy for set E_L0 and time  0.1000057E+01
+
+        1.507539E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000057E+01
+
+       -2.233708E+04  1.230036E+02  5.989694E+03
+
+                                INCREMENT   106
+
+
+ total internal energy for set E_L0 and time  0.1000058E+01
+
+        1.507538E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000058E+01
+
+       -2.443649E+04  2.055544E+02  1.632140E+04
+
+                                INCREMENT   107
+
+
+ total internal energy for set E_L0 and time  0.1000059E+01
+
+        1.507533E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000059E+01
+
+       -1.003005E+04 -2.128305E+02 -3.261726E+03
+
+                                INCREMENT   108
+
+
+ total internal energy for set E_L0 and time  0.1000060E+01
+
+        1.507526E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000060E+01
+
+        1.919678E+04 -1.795674E+02 -2.389779E+04
+
+                                INCREMENT   109
+
+
+ total internal energy for set E_L0 and time  0.1000062E+01
+
+        1.507519E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000062E+01
+
+        2.039190E+04  3.518897E+02  3.548335E+03
+
+                                INCREMENT   110
+
+
+ total internal energy for set E_L0 and time  0.1000063E+01
+
+        1.507517E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000063E+01
+
+        1.030311E+04 -8.901128E+01  6.704871E+03
+
+                                INCREMENT   111
+
+
+ total internal energy for set E_L0 and time  0.1000064E+01
+
+        1.507512E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000064E+01
+
+        7.243172E+03 -2.234140E+02 -1.731273E+04
+
+                                INCREMENT   112
+
+
+ total internal energy for set E_L0 and time  0.1000066E+01
+
+        1.507506E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000066E+01
+
+        5.853836E+03  2.318143E+02 -1.407847E+04
+
+                                INCREMENT   113
+
+
+ total internal energy for set E_L0 and time  0.1000069E+01
+
+        1.507501E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000069E+01
+
+       -2.413816E+04 -1.583171E+02  1.048588E+04
+
+                                INCREMENT   114
+
+
+ total internal energy for set E_L0 and time  0.1000070E+01
+
+        1.507499E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000070E+01
+
+       -2.842583E+04 -9.639231E+01 -9.954680E+03
+
+                                INCREMENT   115
+
+
+ total internal energy for set E_L0 and time  0.1000071E+01
+
+        1.507497E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000071E+01
+
+       -5.785094E+03  1.607542E+02 -1.769580E+04
+
+                                INCREMENT   116
+
+
+ total internal energy for set E_L0 and time  0.1000073E+01
+
+        1.507500E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000073E+01
+
+        1.623870E+04 -6.815984E+01  7.858874E+03
+
+                                INCREMENT   117
+
+
+ total internal energy for set E_L0 and time  0.1000077E+01
+
+        1.507504E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000077E+01
+
+        9.718674E+03 -4.331969E+00 -1.575901E+04
+
+                                INCREMENT   118
+
+
+ total internal energy for set E_L0 and time  0.1000078E+01
+
+        1.507504E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000078E+01
+
+        1.152274E+04  1.162985E+02 -1.711045E+04
+
+                                INCREMENT   119
+
+
+ total internal energy for set E_L0 and time  0.1000078E+01
+
+        1.507504E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000078E+01
+
+        1.157491E+04  8.241834E+01 -6.014032E+03
+
+                                INCREMENT   120
+
+
+ total internal energy for set E_L0 and time  0.1000079E+01
+
+        1.507506E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000079E+01
+
+        5.155647E+03 -2.352711E+00  5.525757E+03
+
+                                INCREMENT   121
+
+
+ total internal energy for set E_L0 and time  0.1000080E+01
+
+        1.507508E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000080E+01
+
+       -1.320644E+04 -1.348003E+02 -1.607359E+03
+
+                                INCREMENT   122
+
+
+ total internal energy for set E_L0 and time  0.1000082E+01
+
+        1.507513E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000082E+01
+
+       -2.583494E+04 -7.668817E+01 -1.559997E+04
+
+                                INCREMENT   123
+
+
+ total internal energy for set E_L0 and time  0.1000082E+01
+
+        1.507515E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000082E+01
+
+       -2.067201E+04  6.961618E+01 -8.962852E+03
+
+                                INCREMENT   124
+
+
+ total internal energy for set E_L0 and time  0.1000083E+01
+
+        1.507518E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000083E+01
+
+       -8.395624E+03  1.813836E+02  4.198238E+03
+
+                                INCREMENT   125
+
+
+ total internal energy for set E_L0 and time  0.1000085E+01
+
+        1.507520E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000085E+01
+
+        1.134306E+02  1.182625E+01 -3.330988E+03
+
+                                INCREMENT   126
+
+
+ total internal energy for set E_L0 and time  0.1000087E+01
+
+        1.507518E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000087E+01
+
+        4.385265E+03 -2.889312E+01 -1.533472E+04
+
+                                INCREMENT   127
+
+
+ total internal energy for set E_L0 and time  0.1000090E+01
+
+        1.507520E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000090E+01
+
+        1.878579E+04 -5.464542E+01  1.545160E+02
+
+                                INCREMENT   128
+
+
+ total internal energy for set E_L0 and time  0.1000091E+01
+
+        1.507520E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000091E+01
+
+        1.370455E+04 -8.635075E+01 -5.619928E+03
+
+                                INCREMENT   129
+
+
+ total internal energy for set E_L0 and time  0.1000093E+01
+
+        1.507517E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000093E+01
+
+       -1.000364E+04  1.398946E+02 -1.250445E+04
+
+                                INCREMENT   130
+
+
+ total internal energy for set E_L0 and time  0.1000095E+01
+
+        1.507511E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000095E+01
+
+       -1.631458E+04 -6.159998E+01  1.459397E+03
+
+                                INCREMENT   131
+
+
+ total internal energy for set E_L0 and time  0.1000099E+01
+
+        1.507500E+01
+
+ total force (fx,fy,fz) for set TOPN and time  0.1000099E+01
+
+        3.147543E+03 -1.367229E+00 -8.992700E+03
+
+                                INCREMENT   132
+
+
+ total internal energy for set E_L0 and time  0.1000100E+01
+
+        1.507497E+01
