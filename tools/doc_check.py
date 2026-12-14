@@ -16,7 +16,7 @@ Warnings:
 import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOCS = sorted((ROOT / "docs").glob("*.md")) + sorted((ROOT / "docs/portfolio").glob("*.md")) + sorted((ROOT / "docs/tools").glob("*.md")) + [ROOT / "README.md"]
-DUAL = {"docs/site_kit.md", "docs/coring_press.md"}                 # pages already converted; add a page here when it is done
+DUAL = {"docs/site_kit.md", "docs/coring_press.md", "docs/geotech.md"}                 # pages already converted; add a page here when it is done
 DEFINED = {"docs/site_kit.md": r"\b(pad A|pad B|packer|crib)\b", "docs/coring_press.md": r"\bcoring (press|cup)\b"}
 IMP = re.compile(r"\d\s?(in|ft|lb|psf|psi|kip|ft-lb|in-lb)\b(?!-)")
 MET = re.compile(r"\d\s?(mm|cm|m|kN|N|kPa|MPa|N-m|kg)\b")

@@ -1,0 +1,30 @@
+tag,boring,crs,x,y,ground_elev_ft,depth_ft,fill_ft,water_ft,water_note,setting,note
+TXDOT-086,AB-1,2278,3117924.58,13826922.48,35.58,42,0,27.25,"5/9/2008 and 7/31/2008 (piezometer)",upland,RW Ramp A at North MacGregor
+TXDOT-086,AB-2,2278,3119331.14,13822573.43,43.45,42,3,,not determined,upland,RW Ramp B at Holcombe
+TXDOT-086,AB-3,2278,3119282.92,13823425.05,43.42,52,0,,not determined,bayou bank,riprap slope (Brays Bayou)
+TXDOT-086,AB-4,2278,3119117.72,13824254.52,28.66,42,0,,not determined,bayou bank,riprap slope; lower bank
+TXDOT-086,AB-5,2278,3118636.09,13824862.84,35.00,42,0,,not determined,bayou bank,riprap slope; survey not available (placed at AB-8's station)
+TXDOT-086,AB-6,2278,3119281.05,13823436.67,43.26,32,0,,not determined,bayou bank,riprap slope
+TXDOT-086,AB-7,2278,3119322.60,13822994.60,43.44,32,0,,not determined,bayou bank,riprap slope
+TXDOT-086,AB-8,2278,3118636.09,13824862.84,43.49,32,0,,not determined,bayou bank,riprap slope; concrete and gravel 0-2 ft
+TXDOT-085,R2-1,2278,3117585.88,13813574.79,51.41,32,12,,not determined,fill,Ramp 2 IH 610 EB to SH 288 SB; clay fill 0-12 ft
+TXDOT-085,R2-2,2278,3117425.70,13813588.11,44.09,22,5.5,11.83,GW elev 32.26 ft on the log (12/20/2007),fill,Ramp 2; clay fill 0-5.5 ft
+TXDOT-027,AP-1,4326,-95.3870,29.6437,46.1,31,0,,not recorded (water elev. printed equal to ground),upland,station 107+84; located by cross street only
+TXDOT-027,AP-2,4326,-95.3872,29.6433,47.3,31,0,,not recorded (water elev. printed equal to ground),upland,station 106+43; located by cross street only
+TXDOT-027,OREM-1,4326,-95.3880,29.6276,49.8,31,0,,not recorded (water elev. printed equal to ground),upland,station 163+94; located by cross street only
+TXDOT-046,BG-1,,,,51.1,45,0,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)",upland,station 120+70.07; not located
+MCC-1977,AH-1,32040,3144245,685576,54.2,100,2,9,report average in clay (piezometer 9 ft on 9/2/1977; 18 ft in sand),upland,coordinates read by OCR
+MCC-1977,AH-3,32040,3143853,684660,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-4,32040,3143960,685482,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-5,32040,3144354,686194,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-6,32040,3145385,689009,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-10,32040,3144674,687504,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-11,32040,3144527,687032,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-13,32040,3144188,686234,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-15,32040,3144051,685638,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-19,32040,3143664,686281,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-20,32040,3143754,686349,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-23,32040,3143222,686452,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-27,32040,3144614,685134,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-28,32040,3144958,684807,,,,9,report average,upland,coordinates read by OCR
+MCC-1977,AH-29,32040,3145408,684600,,,,9,report average,upland,coordinates read by OCR

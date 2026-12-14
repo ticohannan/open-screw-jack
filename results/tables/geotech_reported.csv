@@ -1,0 +1,31 @@
+tag,where,item,low,high,unit,note
+TXDOT-SH35,"SH 35 SB frontage road north of University Dr, beside the UH East Parking Garage (B-51 to B-56)",PI of the top 10 ft (3.0 m),49.0,62.0,%,fat clay (CH); very high expansive potential
+TXDOT-SH35,same,moisture content of the top 10 ft (3.0 m),29.0,39.0,%,"wet of the plastic limit, a swelled state"
+TXDOT-SH35,same,"PVR, top 10 ft (3.0 m), in-situ moisture (Tex-124-E)",2.8,4.8,in,frontage road pavement heaved and cracked
+TXDOT-SH35,same,excavate and replace to bring PVR to 2.0 in (51 mm),2.5,5.0,ft,select fill or lime-stabilized clay
+TXDOT-SH35,Greater Houston (the report's statement),seasonal moisture active zone,10.0,10.0,ft,deeper next to trees with deep roots
+TXDOT-SH35,all 54 borings,liquid limit,20.0,90.0,%,
+TXDOT-SH35,all 54 borings,plasticity index,4.0,63.0,%,
+TXDOT-SH35,10 consolidation tests 7-30 ft (2.1-9.1 m),overconsolidation ratio,3.4,11.4,-,overconsolidated by desiccation
+TXDOT-SH35,10 consolidation tests 7-30 ft (2.1-9.1 m),preconsolidation pressure,2.0,5.8,tsf,
+TXDOT-SH35,12 CU triaxial tests 7-20 ft (2.1-6.1 m),effective cohesion c',70.0,630.0,psf,
+TXDOT-SH35,12 CU triaxial tests 7-20 ft (2.1-6.1 m),effective friction angle,10.9,34.6,deg,fat clays 10.9 to 23.7
+TXDOT-SH35,"B-48 at 4-6 ft (1.2-1.8 m), fat clay",double hydrometer dispersion,51.82,51.82,%,dispersive (over 50)
+TXDOT-SH35,"B-10, B-47, B-49, B-50",double hydrometer dispersion,37.95,47.31,%,intermediately dispersive
+TXDOT-SH35,PZ-1 (B-7) and PZ-3 (B-24),piezometer water depth,23.4,24.7,ft,4/2020 and 1/2022; both dry on 4/4/2022
+TXDOT-SH35,PZ-2 (B-50),piezometer water depth,17.0,18.6,ft,2/2022 and 3/2022
+TXDOT-086,AB-1 piezometer,water depth,27.25,27.25,ft,5/9/2008 and 7/31/2008
+MCC-1977,Almeda-Holmes,liquid limit,48.0,95.0,%,"stiff to very stiff, randomly slickensided clays"
+MCC-1977,Almeda-Holmes,plastic limit,15.0,36.0,%,moisture contents generally near the plastic limit
+MCC-1977,Almeda-Holmes,cohesive shear strength (lower bound),1000.0,1000.0,psf,"""in excess of 1000 psf"""
+MCC-1977,Almeda-Holmes,groundwater in the upper clays,9.0,9.0,ft,average of open boreholes; piezometer 1 on 9/2/1977
+MCC-1977,Almeda-Holmes,groundwater in the buried sand,18.0,18.0,ft,piezometer 2 on 9/2/1977
+MCC-1977,Almeda-Holmes,allowable net bearing of footings and underreams,2500.0,6300.0,psf,underreams over 8 ft (2.4 m) may slough and cave in the slickensided clay
+MAHAR-1980,UH main campus test site,stabilized water depth,7.0,7.0,ft,February 1979 (rainy season)
+MAHAR-1980,"UH main campus, 0-8 ft (0-2.4 m)",plasticity index,20.0,44.0,%,"stiff to hard clay, roots to 3-6 ft"
+MAHAR-1980,"UH main campus, 12-26 ft (3.7-7.9 m)",plasticity index,40.0,55.0,%,slickensided red and gray clay
+MAHAR-1980,"UH main campus, 0-8 ft (0-2.4 m)",lab cohesion,0.8,1.4,tsf,
+TAND-2012,4 Houston sites,active zone depth before and after the 2011 drought,8.0,12.0,ft,about 2 ft deeper after the drought
+TAND-2012,"SW Houston, worst of 4 sites",volumetric swell in the top 10 ft (3.0 m),10.0,15.0,%,"LL 51-95, PI 36-74"
+TAND-2008,two Houston sites (one on Loop 610 South near the Astrodome),ground settlement under shallow foundations from tree moisture demand,7.0,8.0,in,reached 25 to 40 ft beyond the drip line
+TAND-2008,Houston,depth of moisture change near large trees,15.0,20.0,ft,water table 15-25 ft (was 5-15 ft in the late 1970s)

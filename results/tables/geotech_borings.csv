@@ -1,0 +1,84 @@
+tag,boring,lat,lon,ground_elev_ft,depth_ft,fill_ft,water_ft,water_note,note,setting,dist_mi
+TXDOT-SH35,B-1,29.7242,-95.33712,36.51,25.0,2.0,,dry to 25 ft,,upland,1.0029
+TXDOT-SH35,B-2,29.72173,-95.33645,36.32,45.0,2.0,20.8,15 min after drilling,,upland,1.17064
+TXDOT-SH35,B-3,29.72189,-95.33577,37.88,45.0,2.0,21.1,15 min after drilling,,upland,1.18108
+TXDOT-SH35,B-56,29.72033,-95.33616,36.65,10.0,0.0,,dry to 10 ft,,upland,1.26353
+TXDOT-SH35,B-55,29.71987,-95.33585,36.9,10.0,0.0,,dry to 10 ft,,upland,1.30019
+TXDOT-SH35,B-54,29.71941,-95.33575,37.55,10.0,0.0,,dry to 10 ft,,upland,1.33148
+TXDOT-SH35,B-4,29.71925,-95.33559,42.53,45.0,27.0,32.0,15 min after drilling,,fill,1.34546
+TXDOT-SH35,B-53,29.71881,-95.33562,37.7,10.0,0.0,,dry to 10 ft,,upland,1.37208
+TXDOT-SH35,B-5,29.71881,-95.33499,46.19,45.0,8.0,33.5,15 min after drilling,,fill,1.38926
+TXDOT-SH35,B-52,29.71831,-95.33549,36.55,10.0,0.0,,dry to 10 ft,,upland,1.40613
+TXDOT-SH35,B-51,29.71787,-95.33537,36.72,10.0,0.0,,dry to 10 ft,,upland,1.43627
+TXDOT-SH35,B-6,29.71801,-95.33502,59.42,100.0,27.0,49.5,15 min after drilling,,fill,1.43767
+TXDOT-SH35,B-7,29.71737,-95.33447,36.16,100.0,2.0,21.2,15 min after drilling,,upland,1.49179
+TXDOT-SH35,B-8,29.71643,-95.33499,31.6,100.0,0.0,19.1,15 min after drilling,,bayou low ground,1.53585
+TXDOT-SH35,B-9,29.7158,-95.33409,22.91,100.0,0.0,11.7,15 min after drilling,,bayou low ground,1.59908
+TXDOT-SH35,B-10,29.71504,-95.33447,30.04,100.0,7.0,23.0,15 min after drilling,,fill,1.63619
+TXDOT-SH35,B-11,29.71438,-95.33378,34.02,120.0,7.0,22.5,15 min after drilling,,fill,1.69497
+TXDOT-SH35,B-12,29.71354,-95.33415,5.69,120.0,5.0,4.0,15 min after drilling,,fill,1.73845
+TXDOT-SH35,B-13,29.7128,-95.33325,37.02,130.0,5.0,,wet rotary from the start; not read,,fill,1.80747
+TXDOT-SH35,B-14,29.71212,-95.33365,36.78,100.0,5.0,33.4,15 min after drilling,,fill,1.84061
+TXDOT-SH35,B-15,29.71154,-95.33308,40.92,45.0,7.0,,dry to 45 ft,,fill,1.89079
+TXDOT-SH35,B-16,29.71082,-95.33306,40.99,45.0,11.0,,dry to 45 ft,,fill,1.9369
+TXDOT-SH35,B-17,29.71026,-95.33265,41.6,100.0,7.0,32.8,15 min after drilling,,fill,1.98191
+TXDOT-SH35,B-18,29.70943,-95.33264,36.42,100.0,5.0,18.1,15 min after drilling,,fill,2.03477
+TXDOT-SH35,B-19,29.70899,-95.33195,36.69,45.0,2.0,15.9,15 min after drilling,,upland,2.07943
+TXDOT-SH35,B-20,29.70822,-95.33237,36.28,45.0,2.0,23.5,15 min after drilling,,upland,2.1181
+TXDOT-SH35,B-21,29.70783,-95.33165,35.68,45.0,2.0,15.2,15 min after drilling,,upland,2.15992
+TXDOT-SH35,B-22,29.70724,-95.33211,35.81,45.0,10.0,30.0,during drilling,,fill,2.18695
+TXDOT-SH35,B-34,29.70654,-95.33191,36.56,45.0,2.0,27.4,15 min after drilling,,upland,2.23583
+TXDOT-086,AB-1,29.71941,-95.37811,35.58,42.0,0.0,27.25,5/9/2008 and 7/31/2008 (piezometer),RW Ramp A at North MacGregor,upland,2.25962
+TXDOT-SH35,B-23,29.70644,-95.33115,36.22,45.0,2.0,24.5,15 min after drilling,,upland,2.26025
+TXDOT-SH35,B-35,29.70586,-95.33169,36.44,45.0,2.0,24.7,15 min after drilling,,upland,2.28454
+TXDOT-SH35,B-36,29.70511,-95.33159,36.09,45.0,5.0,25.8,15 min after drilling,,fill,2.33461
+TXDOT-SH35,B-37,29.70429,-95.33122,36.55,45.0,2.0,25.4,15 min after drilling,,upland,2.39556
+TXDOT-086,AB-5,29.71369,-95.37607,35.0,42.0,0.0,,not determined,riprap slope; survey not available (placed at AB-8's station),bayou bank,2.39567
+TXDOT-086,AB-8,29.71369,-95.37607,43.49,32.0,0.0,,not determined,riprap slope; concrete and gravel 0-2 ft,bayou bank,2.39567
+TXDOT-086,AB-4,29.71198,-95.37462,28.66,42.0,0.0,,not determined,riprap slope; lower bank,bayou bank,2.41215
+TXDOT-SH35,B-38,29.70369,-95.33119,36.43,45.0,0.0,28.0,15 min after drilling,,upland,2.4346
+TXDOT-SH35,B-24,29.70395,-95.3303,36.4,45.0,0.0,25.0,15 min after drilling,,upland,2.43812
+TXDOT-SH35,B-39,29.70305,-95.33061,36.28,45.0,2.0,27.0,15 min after drilling,,upland,2.48863
+TXDOT-086,AB-6,29.70972,-95.37418,43.26,32.0,0.0,,not determined,riprap slope,bayou bank,2.50673
+TXDOT-086,AB-3,29.70969,-95.37418,43.42,52.0,0.0,,not determined,riprap slope (Brays Bayou),bayou bank,2.50817
+TXDOT-SH35,B-40,29.70233,-95.33052,36.51,45.0,0.0,12.5,15 min after drilling,,upland,2.53701
+TXDOT-086,AB-7,29.7085,-95.37409,43.44,32.0,0.0,,not determined,riprap slope,bayou bank,2.56606
+TXDOT-SH35,B-25,29.70173,-95.33032,36.25,45.0,0.0,22.0,15 min after drilling,,upland,2.58017
+TXDOT-SH35,B-26,29.70171,-95.32954,35.65,45.0,0.0,,wet rotary from the start; not read,,upland,2.59896
+TXDOT-086,AB-2,29.70734,-95.37411,43.45,42.0,3.0,,not determined,RW Ramp B at Holcombe,upland,2.62749
+TXDOT-SH35,B-41,29.70105,-95.3301,36.59,45.0,2.0,13.0,15 min after drilling,,upland,2.62832
+TXDOT-SH35,B-42,29.70029,-95.32993,35.98,45.0,0.0,14.0,15 min after drilling,,upland,2.68139
+TXDOT-SH35,B-43,29.69971,-95.32968,36.11,45.0,2.0,14.5,15 min after drilling,,upland,2.72436
+TXDOT-SH35,B-27,29.6993,-95.32879,38.72,45.0,5.0,14.1,15 min after drilling,,fill,2.76988
+TXDOT-SH35,B-28,29.69899,-95.32938,35.67,45.0,0.0,,wet rotary from the start; not read,,upland,2.77712
+TXDOT-SH35,B-48,29.69817,-95.32889,32.66,110.0,0.0,18.5,15 min after drilling,,bayou low ground,2.84046
+TXDOT-SH35,B-50,29.69801,-95.32821,35.19,110.0,6.0,17.6,15 min after drilling,,fill,2.8655
+TXDOT-SH35,B-47,29.69775,-95.32878,35.02,112.0,0.0,23.5,15 min after drilling,,upland,2.86984
+TXDOT-SH35,B-44,29.69733,-95.32912,36.89,45.0,2.0,16.8,15 min after drilling,,upland,2.88999
+TXDOT-SH35,B-30,29.69753,-95.32789,34.4,60.0,2.0,16.5,15 min after drilling,,upland,2.90359
+TXDOT-SH35,B-49,29.6974,-95.32806,35.21,112.0,0.0,25.2,15 min after drilling,,upland,2.90835
+TXDOT-SH35,B-45,29.69656,-95.32928,36.5,45.0,5.0,16.0,15 min after drilling,,fill,2.93637
+TXDOT-SH35,B-46,29.69582,-95.32943,36.37,45.0,0.0,18.8,15 min after drilling,,upland,2.98133
+TXDOT-SH35,B-33,29.69597,-95.32708,34.4,30.0,0.0,20.0,during drilling,,upland,3.02136
+TXDOT-SH35,B-32,29.69549,-95.32813,34.21,50.0,2.0,16.8,15 min after drilling,,upland,3.0293
+TXDOT-085,R2-1,29.68275,-95.38048,51.41,32.0,12.0,,not determined,Ramp 2 IH 610 EB to SH 288 SB; clay fill 0-12 ft,fill,4.25107
+TXDOT-085,R2-2,29.6828,-95.38098,44.09,22.0,5.5,11.83,GW elev 32.26 ft on the log (12/20/2007),Ramp 2; clay fill 0-5.5 ft,fill,4.26282
+MCC-1977,AH-6,29.67998,-95.39256,,,,9.0,report average,coordinates read by OCR,upland,4.80148
+MCC-1977,AH-10,29.67591,-95.39494,,,,9.0,report average,coordinates read by OCR,upland,5.11407
+MCC-1977,AH-11,29.67462,-95.39545,,,,9.0,report average,coordinates read by OCR,upland,5.20435
+MCC-1977,AH-5,29.67233,-95.39607,,,,9.0,report average,coordinates read by OCR,upland,5.35603
+MCC-1977,AH-13,29.67246,-95.39659,,,,9.0,report average,coordinates read by OCR,upland,5.36648
+MCC-1977,AH-20,29.67281,-95.39795,,,,9.0,report average,coordinates read by OCR,upland,5.39299
+MCC-1977,AH-19,29.67263,-95.39824,,,,9.0,report average,coordinates read by OCR,upland,5.41316
+MCC-1977,AH-23,29.67314,-95.39961,,,,9.0,report average,coordinates read by OCR,upland,5.43306
+MCC-1977,AH-1,29.67064,-95.39648,54.2,100.0,2.0,9.0,report average in clay (piezometer 9 ft on 9/2/1977; 18 ft in sand),coordinates read by OCR,upland,5.46643
+MCC-1977,AH-15,29.67083,-95.39708,,,,9.0,report average,coordinates read by OCR,upland,5.47592
+MCC-1977,AH-27,29.6694,-95.39536,,,,9.0,report average,coordinates read by OCR,upland,5.50189
+MCC-1977,AH-4,29.67041,-95.39738,,,,9.0,report average,coordinates read by OCR,upland,5.51016
+MCC-1977,AH-29,29.66786,-95.39291,,,,9.0,report average,coordinates read by OCR,upland,5.51517
+MCC-1977,AH-28,29.66847,-95.39431,,,,9.0,report average,coordinates read by OCR,upland,5.52266
+MCC-1977,AH-3,29.66816,-95.3978,,,,9.0,report average,coordinates read by OCR,upland,5.65342
+TXDOT-027,AP-1,29.6437,-95.387,46.1,31.0,0.0,,not recorded (water elev. printed equal to ground),station 107+84; located by cross street only,upland,6.86791
+TXDOT-027,AP-2,29.6433,-95.3872,47.3,31.0,0.0,,not recorded (water elev. printed equal to ground),station 106+43; located by cross street only,upland,6.89802
+TXDOT-027,OREM-1,29.6276,-95.388,49.8,31.0,0.0,,not recorded (water elev. printed equal to ground),station 163+94; located by cross street only,upland,7.93542
+TXDOT-046,BG-1,,,51.1,45.0,0.0,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)",station 120+70.07; not located,upland,

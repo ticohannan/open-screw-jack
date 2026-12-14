@@ -189,7 +189,7 @@ NOT_DONE = [
     ("Repeated use", "No fatigue, thread wear or corrosion allowance. The jacks are treated as temporary tools used a few times."),
     ("Long holds", "Creep of wood is in the tall-post check only. A short jack left in place for months is not assessed; the IRC minimum for a permanent steel column is 3 in pipe."),
     ("The house itself", "The beam's own bending and shear at the lift point, the old piers, and the framing above are outside the scope."),
-    ("Ground", "Soil bearing is the presumptive 1,500 psf of the IRC table for clay; no soil was measured."),
+    ("Ground", "Soil bearing is the presumptive 1,500 psf of the IRC table for clay; no soil was measured at the house. Public TxDOT borings 1 to 3 mi away put the worst-case allowable for a pad below that value ([geotech.md](geotech.md)); the pads have not been resized for it."),
     ("Direction", "Lean, slope and racking are analyzed in each jack's weak direction only; twist and combined directions are not."),
     ("Dynamics", "No impact, dropped load, wind on a lifted frame or seismic case."),
 ]

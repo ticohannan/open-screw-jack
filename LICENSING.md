@@ -6,6 +6,7 @@ The folder a file is in decides its license.
 |---|---|---|
 | everything outside `solidworks/` | BSD-3-Clause, copyright Tico Hannan ([`LICENSE`](LICENSE)) | code, CAD written by Open CASCADE, solver inputs and results, tables, figures, documents, and the specs in `handoff/solidworks/` |
 | `solidworks/` | CC BY-NC 4.0, copyright Tico Hannan ([`solidworks/LICENSE`](solidworks/LICENSE)) | files SOLIDWORKS saved, exported, rendered or computed, and tables that hold its numbers |
+| `data/geotech/txdot/` | not licensed by this repo | copies of public reports posted by the Texas Department of Transportation; rights stay with their authors (TxDOT, Aviles Engineering, McClelland Engineers). Source links in [`data/geotech/README.md`](data/geotech/README.md). The values transcribed from them into `data/geotech/*.csv` are facts from those reports; the tables and code around them are BSD-3-Clause. |
 
 The SOLIDWORKS files were made on an education seat, which is licensed for non-commercial use;
 that is why they are under a non-commercial license and why they keep that seat's marks.

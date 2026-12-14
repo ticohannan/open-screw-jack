@@ -1,0 +1,96 @@
+boring,depth_ft,MC,LL,PI,wet_den,lat_press,deviator,p200,note
+AB-1,0.7,21,56,,128,0,37,,CH soft-stiff; roots 1-2 ft
+AB-1,3.7,23,63,,127,0,18,,CH; gravel and calcareous nodules 4-5 ft
+AB-1,4.6,25,,,131,0,21,,CH
+AB-1,9.6,20,49,33,132,0,45,,CL sandy
+AB-1,13.7,19,,,132,0,36,85,CL sandy
+AB-1,14.7,16,43,27,,,,,CL sandy; sand seams
+AB-1,17.6,16,,,132,0,66,,CL sandy
+AB-1,18.6,16,,,134,0,75,,CL sandy
+AB-1,19.6,16,,,133,0,58,,CL sandy
+AB-1,23.6,17,35,20,133,0,68,,CL sandy
+AB-1,24.6,17,,,132,0,70,,CL sandy
+AB-1,30,22,,,,,,48,SM loose-slightly compact; water at 27.25 ft (5/9/2008 and 7/31/2008)
+AB-1,35,21,,,,,,15,SM
+AB-1,40,22,,,,,,,SM
+AB-2,0.7,20,36,,,,,,fill clay with gravel
+AB-2,4.6,40,,,113,0,20,,CL sandy soft-stiff dark gray
+AB-2,8.6,34,,,120,8.1,26,,CH slickensided
+AB-2,9.7,36,73,42,120,0,21,,CH slickensided
+AB-2,13.7,27,,,124,0,21,,CH
+AB-2,14.6,29,70,,126,0,31,,CH
+AB-2,18.7,31,79,,118,0,11,,CH
+AB-2,19.7,30,,,121,0,20,,CH
+AB-2,23.7,14,39,23,133,0,48,,CL sandy
+AB-2,24.7,15,,,132,0,52,,CL sandy
+AB-2,30,14,,,,,,22,SM dense
+AB-2,35,21,,,,,,,SM wet
+AB-2,40,21,,,,,,,SM wet
+AB-3,0.7,38,,,118,0,7,,CH very soft-soft; gravel shells sand 0-3 ft (bayou bank)
+AB-3,1.7,34,56,35,131,0,18,,CH
+AB-3,4.7,,96,,119,0,17,,CH
+AB-3,8.7,48,92,58,113,0,8,,CH; calcareous and ferrous nodules 7-12 ft
+AB-3,9.6,41,,,121,0,9,,CH
+AB-3,13.6,52,,,112,0,2,,CH very soft
+AB-3,14.6,31,74,,112,0,2,,CH very soft
+AB-3,19.5,35,,,121,0,3,,CH very soft
+AB-3,24.4,29,56,,,,,,CH soft
+AB-3,30,35,,,,,,,CH soft
+AB-3,34.9,21,49,33,130,0,31,,CL sandy
+AB-3,39.9,32,69,,,,,,CH soft
+AB-3,44.8,21,26,,,,,65,CL sandy soft
+AB-3,47.8,26,61,40,,,,,CH
+AB-3,48.8,27,,,122,0,24,,CH
+AB-3,49.7,26,,,,,,,CH
+AB-4,0.7,39,64,44,,,,,CH stiff-very stiff; gravel 0-2 ft (bayou bank toe)
+AB-4,3.7,19,,,127,0,42,,CH
+AB-4,4.6,16,54,,,,,,CH
+AB-4,9.6,14,,,,,,58,CL sandy
+AB-4,13.7,14,33,21,,,,,CL sandy
+AB-4,14.6,15,,,132,0,22,,CL sandy
+AB-4,18.7,24,69,,,,,,CH stiff
+AB-4,19.7,24,,,,,,,CH
+AB-4,24.6,22,37,19,,,,,CL sandy very stiff
+AB-4,30,21,24,,,,,67,ML sandy
+AB-4,35,24,,,,,,,SP wet
+AB-4,40,32,24,11,,,,62,CL sandy wet
+AB-5,0.7,40,,,,,,,CH very soft; gravel 0-7 ft (location approximate)
+AB-5,4.7,45,79,60,,,,,CH very soft
+AB-5,8.7,36,64,44,,,,,CH
+AB-5,9.7,22,,,130,0,40,,CH very stiff at 10 ft
+AB-5,13.7,17,,,,,,,CL sandy soft
+AB-5,14.6,19,39,,,,,,CL sandy
+AB-5,18.6,17,,,,,,,CH soft
+AB-5,19.6,22,51,32,,,,,CH
+AB-5,23.6,17,43,,132,0,52,,CL sandy stiff-hard
+AB-5,24.6,17,,,,,,,CL
+AB-5,28.7,18,38,27,,,,,CL
+AB-5,29.7,23,,,,,,,CL
+AB-5,34.6,27,38,24,,,,,CL
+AB-5,39.6,20,,,,,,,SP compact
+AB-6,0.7,31,76,42,110,0,5,,CH very soft-soft; gravel 0-2 ft; sand seams 2-7 ft (bayou bank)
+AB-6,3.6,39,99,,115,0,10,,CH
+AB-6,4.6,43,99,69,110,0,7,,CH
+AB-6,9.6,34,80,60,,,,,CH; gravel 7-12 ft
+AB-6,14.6,34,78,49,119,13,16,,CH
+AB-6,19.6,31,69,39,121,0,17,,CH; silt pockets 17-27 ft
+AB-6,24.5,32,61,38,122,0,3,,CH
+AB-6,29.7,30,59,36,121,0,4,,CH
+AB-7,0.7,16,,,,,,,SP 0-2 ft (bayou bank)
+AB-7,4.6,40,77,44,119,0,6,,CH very soft-soft
+AB-7,9.6,29,54,29,125,8,14,,CH
+AB-7,14.6,24,33,15,131,0,19,,CL silty
+AB-7,19.6,30,69,42,123,0,14,,CH very soft-stiff
+AB-7,24.5,28,57,37,123,0,11,,CH
+AB-7,29.7,15,29,15,132,0,24,83,CL sandy
+AB-8,0.7,24,53,34,123,0,33,,CH soft-very stiff; concrete and gravel 0-2 ft (bayou bank)
+AB-8,3.6,27,93,67,117,0,47,,CH
+AB-8,4.6,26,,,,,,,CH
+AB-8,8.6,24,74,46,126,7,53,,CH
+AB-8,9.6,25,,,123,0,56,,CH
+AB-8,13.6,17,44,23,128,,,,CL silty
+AB-8,14.6,22,,,,,,,CL
+AB-8,19.5,8,23,6,,,,67,ML sandy compact
+AB-8,24.4,18,56,33,133,0,64,,CH
+AB-8,29.0,17,44,23,,,,89,CL sandy
+AB-8,29.9,16,,,127,0,71,,CL sandy
