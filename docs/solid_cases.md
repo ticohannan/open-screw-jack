@@ -348,6 +348,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | long crib, 10 layers, along the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.208 | - | - | 1.00 of 1 in (25 mm) | 0.342 | base |
 | long crib, 12 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.140 | 0.40 | 0.176 | 0.171 | 0.24 in (6.0 mm) | 1.00 of 1 in (25 mm) | 0.160 | small_step |
 | long crib, 12 layers, along the base pieces, with the pieces' own weight, springs 0.5 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.24 of 1 in (6 mm) | 0.143 | time limit |
+| long crib, 12 layers, along the base pieces, with the pieces' own weight, springs 0.5 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.36 of 1 in (9 mm) | 0.130 | none |
 | long crib, 12 layers, along the base pieces, springs 1.5 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.26 of 1 in (6 mm) | 0.146 | none |
 | long crib, 12 layers, along the base pieces, load 3,040 lb | 3,040 lb (13.5 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.13 of 1 in (3 mm) | 0.149 | none |
 | long crib, 12 layers, along the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.26 of 1 in (6 mm) | 0.149 | none |

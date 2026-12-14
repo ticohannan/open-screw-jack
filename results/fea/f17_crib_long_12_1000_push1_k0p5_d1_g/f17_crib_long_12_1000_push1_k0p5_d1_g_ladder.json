@@ -1,15 +1,44 @@
 {
- "used": "time limit",
+ "used": "none",
  "attempts": [
   {
-   "exit": -9,
-   "minutes": 240.0,
-   "errors": [],
+   "exit": 201,
+   "minutes": 200.5,
+   "errors": [
+    "*ERROR: too many cutbacks",
+    "best solution and residuals are in the frd file"
+   ],
    "last_step": 2,
    "last_inc": 15,
    "last_step_time": 0.25552,
    "progress": 1.25552,
    "rung": "base"
+  },
+  {
+   "exit": 201,
+   "minutes": 158.5,
+   "errors": [
+    "*ERROR: too many cutbacks",
+    "best solution and residuals are in the frd file"
+   ],
+   "last_step": 2,
+   "last_inc": 18,
+   "last_step_time": 0.23657,
+   "progress": 1.23657,
+   "rung": "small_step"
+  },
+  {
+   "exit": 201,
+   "minutes": 150.2,
+   "errors": [
+    "*ERROR: too many cutbacks",
+    "best solution and residuals are in the frd file"
+   ],
+   "last_step": 2,
+   "last_inc": 21,
+   "last_step_time": 0.35657,
+   "progress": 1.35657,
+   "rung": "soft_contact"
   }
  ]
 }
