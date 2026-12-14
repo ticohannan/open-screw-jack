@@ -36,11 +36,13 @@ spring_lb_in,crib,layers,run,mesh_h_in,load_lb,push_in,travel_end_in,solver_rung
 0.5,short crib,8,"along the base pieces, with the pieces' own weight, springs 0.5 lb/in",1.0,6080.0,1.0,1.0,small_step,0.4,0.179,0.116,0.19,0.152,0.172,0.183,True
 0.5,short crib,8,"along the base pieces, springs 0.5 lb/in",1.0,6080.0,1.0,0.2373,none,0.4,0.179,0.116,0.185,0.151,0.172,0.155,False
 5.0,short crib,8,"along the base pieces, with the pieces' own weight",1.0,6080.0,1.0,1.0,base,0.4,0.179,0.116,0.18,0.152,0.173,0.187,True
+5.0,short crib,8,"across the base pieces, with the pieces' own weight",1.0,6080.0,1.0,1.0,base,0.4,0.179,0.116,0.161,0.139,0.173,0.182,True
 5.0,short crib,8,across the base pieces,1.0,6080.0,1.0,1.0,base,0.4,0.179,0.116,0.161,0.137,0.173,0.18,True
 50.0,short crib,8,"along the base pieces, springs 50 lb/in",1.0,6080.0,1.0,0.4366,none,0.4,0.179,0.116,0.237,0.163,0.171,0.179,False
 150.0,short crib,8,"along the base pieces, springs 150 lb/in",1.0,6080.0,1.0,0.3366,none,0.4,0.179,0.116,0.237,0.179,0.171,0.195,False
 0.5,short crib,12,"along the base pieces, springs 0.5 lb/in",1.0,6080.0,1.0,1.0,base,0.4,0.119,0.077,0.341,0.09,0.111,0.1,True
 5.0,short crib,12,"along the base pieces, with the pieces' own weight",1.0,6080.0,1.0,1.0,small_step,0.4,0.119,0.077,0.357,0.093,0.111,0.106,True
+5.0,short crib,12,"across the base pieces, with the pieces' own weight",1.0,6080.0,1.0,0.5566,none,0.4,0.119,0.077,0.477,0.095,0.108,0.097,False
 5.0,short crib,12,across the base pieces,1.0,6080.0,1.0,1.0,small_step,0.4,0.119,0.077,0.477,0.093,0.108,0.102,True
 15.0,short crib,12,"along the base pieces, springs 15 lb/in",1.0,6080.0,1.0,1.0,base,0.4,0.119,0.077,0.5,0.102,0.107,0.116,True
 50.0,short crib,12,"along the base pieces, springs 50 lb/in",1.0,6080.0,1.0,1.0,base,0.4,0.119,0.077,,,,0.155,True

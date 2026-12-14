@@ -142,11 +142,21 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 base 1.25x6+2 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 353,680 | pad under the plate, mean over 1 in (25.4 mm) square | 31 | 40 | 0.77 | 12,380 lb (55.1 kN) |
 | TJ12 base 1.25x6+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 196,755 | pad under the plate, mean over 1 in (25.4 mm) square | 30 | 40 | 0.76 | 12,500 lb (55.6 kN) |
 | TJ12 base 1.25x6+2 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 98,803 | pad under the plate, mean over 1 in (25.4 mm) square | 31 | 40 | 0.77 | 12,300 lb (54.7 kN) |
+| TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 419,711 | base plate | 1,254 | 1,332 | 0.94 | 28,700 lb (127.7 kN) |
 | TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 223,946 | base plate | 1,199 | 1,332 | 0.90 | 30,030 lb (133.6 kN) |
+| TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 109,507 | base plate | 1,216 | 1,332 | 0.91 | 29,610 lb (131.7 kN) |
+| TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 419,711 | mast | 5,414 | 3,078 | 1.76 | 6,460 lb (28.7 kN) |
 | TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 223,946 | mast | 5,215 | 3,078 | 1.69 | 6,710 lb (29.8 kN) |
+| TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 109,507 | mast | 5,461 | 3,078 | 1.77 | 6,410 lb (28.5 kN) |
+| TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 419,711 | mast weld, on the throat | 2,546 | 2,940 | 0.87 | 8,250 lb (36.7 kN) |
 | TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 223,946 | mast weld, on the throat | 2,748 | 2,940 | 0.93 | 7,640 lb (34.0 kN) |
+| TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 109,507 | mast weld, on the throat | 2,843 | 2,940 | 0.97 | 7,390 lb (32.9 kN) |
+| TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 419,711 | pad under the plate | 45 | 30 | 1.50 | 8,470 lb (37.7 kN) |
 | TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 223,946 | pad under the plate | 43 | 30 | 1.43 | 8,880 lb (39.5 kN) |
+| TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 109,507 | pad under the plate | 45 | 30 | 1.50 | 8,420 lb (37.5 kN) |
+| TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 419,711 | pad under the plate, mean over 1 in (25.4 mm) square | 23 | 30 | 0.78 | 16,160 lb (71.9 kN) |
 | TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 223,946 | pad under the plate, mean over 1 in (25.4 mm) square | 23 | 30 | 0.76 | 16,540 lb (73.6 kN) |
+| TJ12 base 1.25x8+2 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 109,507 | pad under the plate, mean over 1 in (25.4 mm) square | 24 | 30 | 0.78 | 16,100 lb (71.6 kN) |
 | TJ12 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 155,267 | base plate | 160 | 2,776 | 0.06 | 225,450 lb (1002.9 kN) |
 | TJ12 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 155,267 | mast | 3,145 | 3,078 | 1.02 | 11,130 lb (49.5 kN) |
 | TJ12 base 1x6+2 | mast and base | 0.2 in (5.1 mm) | 155,267 | pad under the plate | 70 | 40 | 1.75 | 5,400 lb (24.0 kN) |
@@ -610,7 +620,7 @@ The same mast-and-base model with other base bars (thickness x width + how far t
 | TJ12 | as built, 0.75x6+2 | 0.15 in (3.8 mm) | 52 | mean over a square | 7,300 lb (32.5 kN) | 6,080 lb (27.0 kN) |
 | TJ12 | 0.75x8+2 | 0.15 in (3.8 mm) | 47 | mean over a square | 8,070 lb (35.9 kN) | 6,080 lb (27.0 kN) |
 | TJ12 | 1.25x6+2 weld fillet pad contact | 0.15 in (3.8 mm) | 31 | mean over a square | 12,380 lb (55.1 kN) | 6,080 lb (27.0 kN) |
-| TJ12 | 1.25x8+2 weld fillet pad contact | 0.2 in (5.1 mm) | 23 | mean over a square | 16,540 lb (73.6 kN) | 6,080 lb (27.0 kN) |
+| TJ12 | 1.25x8+2 weld fillet pad contact | 0.15 in (3.8 mm) | 23 | mean over a square | 16,160 lb (71.9 kN) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x6+2 | 0.2 in (5.1 mm) | 40 | mean over a square | 9,380 lb (41.7 kN) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x6+2 weld fillet pad contact | 0.2 in (5.1 mm) | 37 | mean over a square | 10,290 lb (45.8 kN) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x6+3 weld fillet pad contact | 0.2 in (5.1 mm) | 37 | mean over a square | 10,270 lb (45.7 kN) | 6,080 lb (27.0 kN) |
@@ -632,7 +642,7 @@ Mast joined only by its fillet weld and pad free to part from the plate, the cas
 | build | base bar | finest mesh | mast | mast weld, on the throat | base plate | pad | lowest | load sized for |
 |---|---|---|---|---|---|---|---|---|
 | TJ12 | 1.25x6+2 | 0.15 in (4 mm) | 6,050 lb (26.9 kN) | 6,900 lb (30.7 kN) | 21,020 lb (93.5 kN) | 12,380 lb (55.1 kN) | **6,050 lb (26.9 kN)** (below) | 6,080 lb (27.0 kN) |
-| TJ12 | 1.25x8+2 | 0.20 in (5 mm) | 6,710 lb (29.8 kN) | 7,640 lb (34.0 kN) | 30,030 lb (133.6 kN) | 16,540 lb (73.6 kN) | **6,710 lb (29.8 kN)** | 6,080 lb (27.0 kN) |
+| TJ12 | 1.25x8+2 | 0.15 in (4 mm) | 6,460 lb (28.7 kN) | 8,250 lb (36.7 kN) | 28,700 lb (127.7 kN) | 16,160 lb (71.9 kN) | **6,460 lb (28.7 kN)** | 6,080 lb (27.0 kN) |
 | TJ12 | 1x6+2 | 0.20 in (5 mm) | 5,210 lb (23.2 kN) | 5,850 lb (26.0 kN) | 14,090 lb (62.7 kN) | 10,290 lb (45.8 kN) | **5,210 lb (23.2 kN)** (below) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x6+3 | 0.20 in (5 mm) | 5,220 lb (23.2 kN) | 6,160 lb (27.4 kN) | 14,110 lb (62.8 kN) | 10,270 lb (45.7 kN) | **5,220 lb (23.2 kN)** (below) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x8+2 | 0.20 in (5 mm) | 5,820 lb (25.9 kN) | 6,450 lb (28.7 kN) | 19,770 lb (87.9 kN) | 13,500 lb (60.1 kN) | **5,820 lb (25.9 kN)** (below) | 6,080 lb (27.0 kN) |
@@ -644,7 +654,7 @@ Mast joined only by its fillet weld and pad free to part from the plate, the cas
 | TJ4 | 1x8+2 | 0.20 in (5 mm) | 5,490 lb (24.4 kN) | 5,990 lb (26.6 kN) | 21,950 lb (97.6 kN) | 14,180 lb (63.1 kN) | **5,490 lb (24.4 kN)** | 4,560 lb (20.3 kN) |
 | TJ4 | as built, 0.75x6+2 | 0.15 in (4 mm) | 4,190 lb (18.6 kN) | 4,340 lb (19.3 kN) | 9,060 lb (40.3 kN) | 7,770 lb (34.6 kN) | **4,190 lb (18.6 kN)** (below) | 4,560 lb (20.3 kN) |
 
-Plates that reach the load sized for: TJ12 on 1.25x8+2 (6,710 lb (29.8 kN)); TJ4 on 1.25x6+2 (5,900 lb (26.2 kN)); TJ4 on 1.25x8+2 (6,010 lb (26.7 kN)); TJ4 on 1x6+2 (5,080 lb (22.6 kN)); TJ4 on 1x6+3 (5,090 lb (22.6 kN)); TJ4 on 1x8+2 (5,490 lb (24.4 kN)). 
+Plates that reach the load sized for: TJ12 on 1.25x8+2 (6,460 lb (28.7 kN)); TJ4 on 1.25x6+2 (5,900 lb (26.2 kN)); TJ4 on 1.25x8+2 (6,010 lb (26.7 kN)); TJ4 on 1x6+2 (5,080 lb (22.6 kN)); TJ4 on 1x6+3 (5,090 lb (22.6 kN)); TJ4 on 1x8+2 (5,490 lb (24.4 kN)). 
 None is adopted: the builds, their cut lists and drawings are still the as-built plates.
 
 ## Tipping and sliding

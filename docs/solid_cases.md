@@ -187,7 +187,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1R pin 0.74 pivot 0 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 8.8 ksi (61 MPa) | 11.4 ksi (78 MPa) | 14.8 ksi (102 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 0 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.5 ksi (121 MPa) | 18.3 ksi (126 MPa) | 20.9 ksi (144 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 15.0 ksi (104 MPa) | 18.0 ksi (124 MPa) | 18.5 ksi (127 MPa) | not reached | 0.2 in (5.1 mm) |
-| C1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 20.6 ksi (142 MPa) | 28.6 ksi (197 MPa) | 34.1 ksi (235 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 21.1 ksi (145 MPa) | 29.2 ksi (201 MPa) | 34.3 ksi (237 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 15.3 ksi (105 MPa) | 18.0 ksi (124 MPa) | 18.5 ksi (127 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 21.0 ksi (145 MPa) | 29.1 ksi (201 MPa) | 34.3 ksi (236 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 8.8 ksi (61 MPa) | 14.9 ksi (103 MPa) | 17.7 ksi (122 MPa) | 17.8 ksi (123 MPa) | not reached | 0.12 in (3.0 mm) |
@@ -259,7 +259,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | S1R pin 0.74 pivot 0 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 8.5 ksi (59 MPa) | 11.6 ksi (80 MPa) | 13.0 ksi (89 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 0 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 11.7 ksi (81 MPa) | 16.5 ksi (114 MPa) | 22.3 ksi (154 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 2.75 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.0 ksi (90 MPa) | 13.8 ksi (95 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
-| S1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 20.3 ksi (140 MPa) | 25.4 ksi (175 MPa) | 26.9 ksi (185 MPa) | not reached | 0.2 in (5.1 mm) |
+| S1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 8.9 ksi (62 MPa) | 21.3 ksi (147 MPa) | 25.7 ksi (177 MPa) | 26.9 ksi (186 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 4.5 ksi (31 MPa) | 13.1 ksi (91 MPa) | 13.8 ksi (95 MPa) | 13.9 ksi (96 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 8.9 ksi (61 MPa) | 21.1 ksi (146 MPa) | 25.7 ksi (177 MPa) | 26.9 ksi (186 MPa) | not reached | 0.2 in (5.1 mm) |
 | S1R pin 0.74 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 4.4 ksi (30 MPa) | 12.3 ksi (85 MPa) | 13.0 ksi (90 MPa) | 13.0 ksi (89 MPa) | not reached | 0.12 in (3.0 mm) |
@@ -363,11 +363,13 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | short crib, 8 layers, along the base pieces, with the pieces' own weight, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.152 | 0.40 | 0.179 | 0.172 | 0.19 in (4.8 mm) | 1.00 of 1 in (25 mm) | 0.183 | small_step |
 | short crib, 8 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.172 | 0.18 in (4.7 mm) | 0.24 of 1 in (6 mm) | 0.155 | none |
 | short crib, 8 layers, along the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.152 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 1.00 of 1 in (25 mm) | 0.187 | base |
+| short crib, 8 layers, across the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.139 | 0.40 | 0.179 | 0.173 | 0.16 in (4.1 mm) | 1.00 of 1 in (25 mm) | 0.182 | base |
 | short crib, 8 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.137 | 0.40 | 0.179 | 0.173 | 0.16 in (4.1 mm) | 1.00 of 1 in (25 mm) | 0.180 | base |
 | short crib, 8 layers, along the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | 0.163 | 0.40 | 0.179 | 0.171 | 0.24 in (6.0 mm) | 0.44 of 1 in (11 mm) | 0.179 | none |
 | short crib, 8 layers, along the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | 0.179 | 0.40 | 0.179 | 0.171 | 0.24 in (6.0 mm) | 0.34 of 1 in (9 mm) | 0.195 | none |
 | short crib, 12 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.090 | 0.40 | 0.119 | 0.111 | 0.34 in (8.7 mm) | 1.00 of 1 in (25 mm) | 0.100 | base |
 | short crib, 12 layers, along the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.093 | 0.40 | 0.119 | 0.111 | 0.36 in (9.1 mm) | 1.00 of 1 in (25 mm) | 0.106 | small_step |
+| short crib, 12 layers, across the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.095 | 0.40 | 0.119 | 0.108 | 0.48 in (12.1 mm) | 0.56 of 1 in (14 mm) | 0.097 | none |
 | short crib, 12 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.093 | 0.40 | 0.119 | 0.108 | 0.48 in (12.1 mm) | 1.00 of 1 in (25 mm) | 0.102 | small_step |
 | short crib, 12 layers, along the base pieces, springs 15 lb/in | 6,080 lb (27.0 kN) | 0.102 | 0.40 | 0.119 | 0.107 | 0.50 in (12.7 mm) | 1.00 of 1 in (25 mm) | 0.116 | base |
 | short crib, 12 layers, along the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.119 | - | - | 1.00 of 1 in (25 mm) | 0.155 | base |
