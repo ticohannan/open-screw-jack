@@ -50,14 +50,19 @@ TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,pad under the plate,0.3
 TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.15,353680,30.6,40.0,12380.0
 TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,196755,30.3,40.0,12500.0
 TJ12 base 1.25x6+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,98803,30.8,40.0,12300.0
+TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,base plate,0.15,419711,1254.0,1332.0,28700.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,base plate,0.2,223946,1199.0,1332.0,30030.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,base plate,0.3,109507,1216.0,1332.0,29610.0
+TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,mast,0.15,419711,5414.0,3078.0,6460.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,mast,0.2,223946,5215.0,3078.0,6710.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,mast,0.3,109507,5461.0,3078.0,6410.0
+TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.15,419711,2546.0,2940.0,8250.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.2,223946,2748.0,2940.0,7640.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.3,109507,2843.0,2940.0,7390.0
+TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,pad under the plate,0.15,419711,45.0,30.0,8470.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,pad under the plate,0.2,223946,43.0,30.0,8880.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,pad under the plate,0.3,109507,45.0,30.0,8420.0
+TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.15,419711,23.4,30.0,16160.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,223946,22.9,30.0,16540.0
 TJ12 base 1.25x8+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,109507,23.5,30.0,16100.0
 TJ12 base 1x6+2,mast and base,base plate,0.2,155267,160.0,2776.0,225450.0
