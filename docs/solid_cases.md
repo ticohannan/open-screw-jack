@@ -139,7 +139,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1A | 6,080 lb (27.0 kN) | 26.8 ksi (184 MPa) | 52.6 ksi (362 MPa) | 76.3 ksi (526 MPa) | 114.5 ksi (789 MPa) | 0.09 deg | 0.1 in (2.5 mm) |
 | C1A pivot 0 | 3,040 lb (13.5 kN) | 13.0 ksi (90 MPa) | 25.4 ksi (175 MPa) | 40.8 ksi (281 MPa) | 63.0 ksi (434 MPa) | 0.42 deg | 0.2 in (5.1 mm) |
 | C1A pivot 0 | 6,080 lb (27.0 kN) | 26.0 ksi (179 MPa) | 33.4 ksi (230 MPa) | 50.7 ksi (350 MPa) | 81.6 ksi (563 MPa) | 0.29 deg | 0.2 in (5.1 mm) |
-| C1A pivot 2.75 | 3,040 lb (13.5 kN) | 13.0 ksi (90 MPa) | 30.2 ksi (208 MPa) | 44.7 ksi (308 MPa) | 63.8 ksi (440 MPa) | 0.34 deg | 0.2 in (5.1 mm) |
+| C1A pivot 2.75 | 3,040 lb (13.5 kN) | 12.3 ksi (84 MPa) | 32.3 ksi (223 MPa) | 45.3 ksi (312 MPa) | 65.9 ksi (454 MPa) | 0.30 deg | 0.2 in (5.1 mm) |
 | C1A pivot 2.75 | 6,080 lb (27.0 kN) | 18.4 ksi (127 MPa) | 44.1 ksi (304 MPa) | 66.6 ksi (459 MPa) | 92.2 ksi (636 MPa) | 0.17 deg | 0.15 in (3.8 mm) |
 | C1A pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 11.3 ksi (78 MPa) | 31.7 ksi (218 MPa) | 45.6 ksi (314 MPa) | 65.5 ksi (451 MPa) | 0.31 deg | 0.2 in (5.1 mm) |
 | C1A pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 22.7 ksi (156 MPa) | 41.6 ksi (287 MPa) | 62.9 ksi (434 MPa) | 90.7 ksi (625 MPa) | 0.20 deg | 0.2 in (5.1 mm) |

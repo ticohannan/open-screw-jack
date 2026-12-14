@@ -45,6 +45,7 @@ The same runs with one solid orthotropic piece of the beam (grain along the beam
 | C1 | 3,040 lb (13.5 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.277 deg | 0.267 deg | 1.04 |
 | C1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.214 deg | 0.200 deg | 1.07 |
 | C1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.213 deg | 0.200 deg | 1.06 |
+| C1A | 3,040 lb (13.5 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.409 deg | 0.391 deg | 1.05 |
 | C1A | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.269 deg | 0.243 deg | 1.11 |
 | C1A | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.267 deg | 0.243 deg | 1.10 |
 | C1AR pin 0.74 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | no first yield up to 1.5 deg | none |  |
