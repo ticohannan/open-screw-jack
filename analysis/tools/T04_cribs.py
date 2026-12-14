@@ -77,7 +77,13 @@ for r in pr.itertuples():
         crow.append(dict(check="side force at which the crib starts to move, share of the load", case=f"{r.crib}, {r.layers} layers, pushed {r.run}", hand=hand, solid=r.knee_share,
                          solid_over_hand=round(r.knee_share / hand, 3),
                          note=f"hand: {what}. Knee of the push curve at {r.knee_travel_in:.2f} in of travel; pushed {r.travel_end_in:g} in, side share {r.end_share:.3f} at the end"))
+for r in pr.itertuples():                                              # the knee against the windward crossings unloading (6.25 in on the long crib, 3.25 in on the short)
+    v = r.knee_share if pd.notna(r.knee_share) else r.end_share
+    crow.append(dict(check="side force at which the windward crossings unload, share of the load", case=f"{r.crib}, {r.layers} layers, pushed {r.run}", hand=r.hand_unload_share, solid=v,
+                     solid_over_hand=round(v / r.hand_unload_share, 3), note="solid: knee of the push curve" if pd.notna(r.knee_share) else f"solid: where the push stopped ({r.travel_end_in:.2f} in)"))
 checks = pd.DataFrame(crow); checks.to_csv(TAB / "crib_checks.csv", index=False)
+un = checks[checks.check.str.startswith("side force at which the windward")]
+un = un[un.case.str.contains("long crib") & ~un.case.str.contains("springs") & un.note.str.startswith("solid: where the push stopped")]
 fine = lambda key: wb[wb.key == key].sort_values("mesh_h_in").iloc[0] if len(wb) and (wb.key == key).any() else None
 print(checks.to_string(index=False))
 
@@ -167,7 +173,11 @@ if len(checks):
           f"(the knee: slope under {cb.KNEE_STIFFNESS:.0%} of the starting slope) below the hand figure, because the crossings on the far side unload one after another before the whole crib tips, "
           "and because the load has moved sideways with the seat by then. The side force in the build table is the hand figure (tipping about the crossings' outer edge, or sliding at friction 0.4*, whichever is less) times the ratio here, capped at 1; a crib with no reading of its own takes the ratio of the short crib with the same layers, which is the more slender. "
           "After the knee the model's force creeps up again as the push goes on. That is not counted: the wood in the push model is elastic, so piece edges never crush, "
-          "and each loose piece is held by a soft spring (5 lb/in) so the solver can start.", ""]
+          "and each loose piece is held by a soft spring (5 lb/in) so the solver can start. "
+          + (f"The long cribs' pushes that stop early stop where the windward crossings unload: the side force times the height reaches the load times the crossings' distance from the middle "
+             f"(6.25 in (159 mm) on the long crib, against 8 in (203 mm) to their outer edge for tipping). Across the long-crib pushes that stopped early (standard springs) the stop is {un.solid_over_hand.min():.2f} to {un.solid_over_hand.max():.2f} of that figure. "
+             "At that point the stack changes from resting on four crossings to rocking on two, all at once, and the static solve cannot follow it; the crib has not tipped. "
+             "The pushes that got past it (the 8-layer crib) went on to near the hand tipping figure. The rows of that check are in the table above." if len(un) else ""), ""]
 rows = [("one crossing of two 4x4s, wet", fine("cross_wet")), ("4x4 post on the side grain of a 4x6, wet", fine("post_bare")), ("the same with the post bearing plate", fine("post_plate")),
         ("jack base (4 x 4 in) on a solid layer of 4x4s, wet", fine("seat_bare")), ("the same on the crib seat", fine("seat_plate"))]
 if any(r is not None for _, r in rows):

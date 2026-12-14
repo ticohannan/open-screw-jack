@@ -50,3 +50,49 @@ check,case,hand,solid,solid_over_hand,note
 "side force at which the crib starts to move, share of the load","short crib, 12 layers, pushed along the base pieces, springs 15 lb/in",0.119,0.102,0.857,"hand: tips. Knee of the push curve at 0.50 in of travel; pushed 1 in, side share 0.116 at the end"
 "side force at which the crib starts to move, share of the load","short crib, 12 layers, pushed along the base pieces, springs 50 lb/in",0.119,,,"hand: tips. The push stopped at 1.00 in of 1 in, still stiff (side share 0.155): no reading"
 "side force at which the crib starts to move, share of the load","short crib, 12 layers, pushed along the base pieces, springs 150 lb/in",0.119,,,"hand: tips. The push stopped at 1.00 in of 1 in, still stiff (side share 0.258): no reading"
+"side force at which the windward crossings unload, share of the load","long crib, 8 layers, pushed along the base pieces",0.198,0.249,1.258,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","long crib, 10 layers, pushed along the base pieces",0.163,0.173,1.061,solid: where the push stopped (0.22 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed along the base pieces",0.138,0.146,1.058,solid: where the push stopped (0.25 in)
+"side force at which the windward crossings unload, share of the load","short crib, 4 layers, pushed along the base pieces",0.232,0.389,1.677,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 8 layers, pushed along the base pieces",0.116,0.151,1.302,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 12 layers, pushed along the base pieces",0.077,0.091,1.182,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","long crib, 8 layers, pushed along the base pieces, springs 0.5 lb/in",0.198,0.194,0.98,solid: where the push stopped (0.16 in)
+"side force at which the windward crossings unload, share of the load","long crib, 8 layers, pushed along the base pieces, with the pieces' own weight",0.198,0.252,1.273,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","long crib, 8 layers, pushed across the base pieces, with the pieces' own weight",0.198,0.19,0.96,solid: where the push stopped (0.14 in)
+"side force at which the windward crossings unload, share of the load","long crib, 8 layers, pushed along the base pieces, springs 15 lb/in",0.198,0.251,1.268,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","long crib, 8 layers, pushed along the base pieces, springs 50 lb/in",0.198,0.224,1.131,solid: where the push stopped (0.20 in)
+"side force at which the windward crossings unload, share of the load","long crib, 8 layers, pushed along the base pieces, springs 150 lb/in",0.198,0.282,1.424,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","long crib, 10 layers, pushed along the base pieces, with the pieces' own weight, springs 0.5 lb/in",0.163,0.174,1.067,solid: where the push stopped (0.22 in)
+"side force at which the windward crossings unload, share of the load","long crib, 10 layers, pushed along the base pieces, with the pieces' own weight, springs 0.5 lb/in",0.163,0.146,0.896,solid: where the push stopped (0.28 in)
+"side force at which the windward crossings unload, share of the load","long crib, 10 layers, pushed along the base pieces, with the pieces' own weight",0.163,0.175,1.074,solid: where the push stopped (0.22 in)
+"side force at which the windward crossings unload, share of the load","long crib, 10 layers, pushed across the base pieces",0.163,0.186,1.141,solid: where the push stopped (0.27 in)
+"side force at which the windward crossings unload, share of the load","long crib, 10 layers, pushed along the base pieces, springs 15 lb/in",0.163,0.167,1.025,solid: where the push stopped (0.20 in)
+"side force at which the windward crossings unload, share of the load","long crib, 10 layers, pushed along the base pieces, springs 50 lb/in",0.163,0.174,1.067,solid: where the push stopped (0.20 in)
+"side force at which the windward crossings unload, share of the load","long crib, 10 layers, pushed across the base pieces, springs 50 lb/in",0.163,0.192,1.178,solid: where the push stopped (0.24 in)
+"side force at which the windward crossings unload, share of the load","long crib, 10 layers, pushed along the base pieces, springs 150 lb/in",0.163,0.342,2.098,solid: where the push stopped (1.00 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed along the base pieces, springs 0.5 lb/in",0.138,0.14,1.014,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed along the base pieces, with the pieces' own weight, springs 0.5 lb/in",0.138,0.143,1.036,solid: where the push stopped (0.24 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed along the base pieces, with the pieces' own weight, springs 0.5 lb/in",0.138,0.13,0.942,solid: where the push stopped (0.36 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed along the base pieces, springs 1.5 lb/in",0.138,0.146,1.058,solid: where the push stopped (0.26 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed along the base pieces, load 3,040 lb",0.138,0.149,1.08,solid: where the push stopped (0.13 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed along the base pieces, with the pieces' own weight",0.138,0.149,1.08,solid: where the push stopped (0.26 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed across the base pieces, with the pieces' own weight",0.138,0.155,1.123,solid: where the push stopped (0.28 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed across the base pieces",0.138,0.152,1.101,solid: where the push stopped (0.28 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed along the base pieces, springs 15 lb/in",0.138,0.145,1.051,solid: where the push stopped (0.24 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed along the base pieces, springs 50 lb/in",0.138,0.177,1.283,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed across the base pieces, springs 50 lb/in",0.138,0.166,1.203,solid: where the push stopped (0.28 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed along the base pieces, springs 150 lb/in",0.138,0.328,2.377,solid: where the push stopped (1.00 in)
+"side force at which the windward crossings unload, share of the load","long crib, 12 layers, pushed across the base pieces, springs 150 lb/in",0.138,0.327,2.37,solid: where the push stopped (1.00 in)
+"side force at which the windward crossings unload, share of the load","short crib, 4 layers, pushed along the base pieces, with the pieces' own weight",0.232,0.388,1.672,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 8 layers, pushed along the base pieces, with the pieces' own weight, springs 0.5 lb/in",0.116,0.152,1.31,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 8 layers, pushed along the base pieces, springs 0.5 lb/in",0.116,0.151,1.302,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 8 layers, pushed along the base pieces, with the pieces' own weight",0.116,0.152,1.31,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 8 layers, pushed across the base pieces",0.116,0.137,1.181,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 8 layers, pushed along the base pieces, springs 50 lb/in",0.116,0.163,1.405,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 8 layers, pushed along the base pieces, springs 150 lb/in",0.116,0.179,1.543,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 12 layers, pushed along the base pieces, springs 0.5 lb/in",0.077,0.09,1.169,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 12 layers, pushed along the base pieces, with the pieces' own weight",0.077,0.093,1.208,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 12 layers, pushed across the base pieces",0.077,0.093,1.208,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 12 layers, pushed along the base pieces, springs 15 lb/in",0.077,0.102,1.325,solid: knee of the push curve
+"side force at which the windward crossings unload, share of the load","short crib, 12 layers, pushed along the base pieces, springs 50 lb/in",0.077,0.155,2.013,solid: where the push stopped (1.00 in)
+"side force at which the windward crossings unload, share of the load","short crib, 12 layers, pushed along the base pieces, springs 150 lb/in",0.077,0.258,3.351,solid: where the push stopped (1.00 in)

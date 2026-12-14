@@ -105,6 +105,9 @@ def push_readings(tables_dir, push_table, checks_table=None):
         var = "" if "spring_lb_in" not in r.index else f"_k{spr:g}_d{dof}".replace(".", "p") + ("" if float(r.load_lb) == 6080.0 else f"_lb{int(r.load_lb)}")
         own = "own_weight" in r.index and r.get("own_weight") == 1
         var += "_g" if own else ""
+        var += "_dyn" if r.get("solve", "") == "dynamic" else ""
+        cm = r.get("crossing_mesh_in", float("nan"))
+        var += f"_cr{cm:g}".replace(".", "p") if pd.notna(cm) and abs(cm - r.mesh_h_in) > 1e-9 else ""
         nm = f"crib_push_curve_{c.split()[0]}_{n}_{int(round(r.mesh_h_in * 1000))}"
         cand = ([pathlib.Path(tables_dir) / (f"{nm}_{r.push_in:g}".replace("_0.", "_0p") + var + ".csv")] if var else
                 [pathlib.Path(tables_dir) / f"{nm}_{r.push_in:g}.csv".replace("_0.", "_0p"), pathlib.Path(tables_dir) / f"{nm}.csv"])
@@ -113,8 +116,9 @@ def push_readings(tables_dir, push_table, checks_table=None):
         if f is not None:
             d = pd.read_csv(f); kn = push_knee(d.travel_in, d.side_force_lb)
         tip_h = r.hand_tip_share * r.height_to_load_in                 # half-width the hand check tips about, in
-        rows.append(dict(spring_lb_in=spr, crib=c, layers=int(n), run=("along the base pieces" if dof == 1 else "across the base pieces") + (", with the pieces' own weight" if own else "") + ("" if spr == 5.0 else f", springs {spr:g} lb/in") + ("" if float(r.load_lb) == 6080.0 else f", load {float(r.load_lb):,.0f} lb"), mesh_h_in=r.mesh_h_in, load_lb=r.load_lb, push_in=r.push_in, travel_end_in=r.travel_end_in, solver_rung=r.solver_rung,
+        rows.append(dict(spring_lb_in=spr, crib=c, layers=int(n), run=("along the base pieces" if dof == 1 else "across the base pieces") + (", with the pieces' own weight" if own else "") + (", dynamic solve" if "_dyn" in var else "") + (", finer crossings" if "_cr" in var else "") + ("" if spr == 5.0 else f", springs {spr:g} lb/in") + ("" if float(r.load_lb) == 6080.0 else f", load {float(r.load_lb):,.0f} lb"), mesh_h_in=r.mesh_h_in, load_lb=r.load_lb, push_in=r.push_in, travel_end_in=r.travel_end_in, solver_rung=r.solver_rung,
                          hand_slide_share=r.hand_slide_share, hand_tip_share=r.hand_tip_share,
+                         hand_unload_share=round((tip_h - 1.75) / r.height_to_load_in, 3),       # the windward crossings unload: lever to the crossings' centres, not their outer edge
                          knee_travel_in=None if kn is None else round(kn[0], 3), knee_share=None if kn is None else round(kn[1] / r.load_lb, 3),
                          hand_tip_at_knee_travel=None if kn is None else round((tip_h - kn[0]) / r.height_to_load_in, 3),
                          end_share=r.side_share_end, ran_to_end=bool(abs(r.travel_end_in - r.push_in) < 1e-6)))

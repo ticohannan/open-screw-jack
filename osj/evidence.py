@@ -147,8 +147,8 @@ TOOLS = [
               "crossing is below the hand share in every case, on up to three meshes. Sideways pushes of the short cribs through several inches of seat travel, "
               "read at the knee of the push curve: the taller cribs start to rock below the hand tipping figure. The knee does not move with springs ten times softer; "
               "pushed across the base pieces it is the same or a little lower, and the lower is used.",
-         missing="The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The 12-layer long crib's push "
-                 "stops early in both directions and at half the load, while every piece is still in place and the crib still stiff; the cause is not known and it is rated with the short crib's ratio. Rough-sawn or mixed lumber. No test."),
+         missing="The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The long cribs' pushes "
+                 "stop early where the windward crossings unload (0.96 to 1.14 of the hand figure for that), when the stack goes from four crossings to two at once; past that the 10- and 12-layer long cribs have no reading and are rated with the short crib's ratio. Rough-sawn or mixed lumber. No test."),
     dict(id="toe_carriage", title="Toe-jack carriage for a bottle jack", page="tools/toe_carriage.md",
          done="Two builds sized by a search over stock sizes for two bought bottle jacks. Hand: toe plate, apron, arms, mast, the mast's and the arms' welds, wood bearing under the toe and under the base plate, "
               "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on three meshes (the carriage held where the sleeve bears on "
@@ -243,6 +243,13 @@ HISTORY = [
              "Wider and thicker base bars were tried and are listed as tried, not adopted; the pad's pressure will be rated on a mean over a square once the saved runs are read that way.",
          why="The pad's highest node sits under the plate's edge and rose with every mesh on the wider plate, like a corner stress.",
          page="tools/toe_carriage.md"),
+    dict(date="2026-12-14", item="box cribs, sideways push", kind="result corrected",
+         was="The 12-layer long crib's push stopped early in both directions, while the crib was still stiff; the cause was not known (2026-12-11: not loose pieces).",
+         now="Every long-crib push that stops early stops where the windward crossings unload: side force times height equal to the load times the crossings' distance from the middle "
+             "(6.25 in, against 8 in to their outer edge for tipping), 0.96 to 1.14 of that figure with the standard springs, whatever the contact stiffness or step size. "
+             "There the stack goes from four crossings to two at once and the static solve cannot follow. The 8-layer crib got past it and reached near its tipping figure. No rating changes.",
+         why="The stall force did not move when the contact was made five times softer (only the travel did); the hand unload figure predicts it.",
+         page="tools/cribs.md"),
     dict(date="2026-12-13", item="toe-jack carriage, 1-1/4 x 6 base plate", kind="result confirmed",
          was="On a 1-1/4 x 6 plate running 2 in forward the rated case (mast on its fillet weld, pad free) read 6,220 lb (TJ12) and 5,720 lb (TJ4) at 0.2 in only.",
          now="Three meshes: TJ12 5,930 / 6,220 / 6,050 lb and TJ4 5,650 / 5,720 / 5,900 lb at 0.3 / 0.2 / 0.15 in, the mast governing. TJ4 clears its 4,560 lb by 29 %; "

@@ -487,7 +487,7 @@ def ladder_deck(deck, rung):
             m = re.search(r"INC\s*=\s*(\d+)", l, re.I)
             l = re.sub(r"INC\s*=\s*\d+", f"INC={10 * int(m.group(1))}", l, flags=re.I) if m else l + ", INC=1000"
             out.append(l)
-        elif rung == "small_step" and u.startswith("*STATIC") and i + 1 < len(L) and not L[i + 1].startswith("*"):
+        elif rung == "small_step" and (u.startswith("*STATIC") or u.startswith("*DYNAMIC")) and i + 1 < len(L) and not L[i + 1].startswith("*"):
             f = [x.strip() for x in L[i + 1].split(",")]
             ini = float(f[0]); per = float(f[1]) if len(f) > 1 and f[1] else 1.0
             mn = float(f[2]) if len(f) > 2 and f[2] else 1e-5 * per
