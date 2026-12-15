@@ -215,6 +215,11 @@ TJ12 doubler 0.75 weld fillet pad contact,mast and base,pad under the plate,0.3,
 TJ12 doubler 0.75 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.15,418523,45.0,40.0,8410.0
 TJ12 doubler 0.75 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,226650,46.9,40.0,8070.0
 TJ12 doubler 0.75 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,111059,45.3,40.0,8360.0
+TJ12 doubler 0.75 weld fillet pad contact run linux gpu,mast and base,base plate,0.15,418523,4940.0,4934.0,7290.0
+TJ12 doubler 0.75 weld fillet pad contact run linux gpu,mast and base,mast,0.15,418523,5129.0,3078.0,6820.0
+TJ12 doubler 0.75 weld fillet pad contact run linux gpu,mast and base,"mast weld, on the throat",0.15,418523,2710.0,2940.0,7750.0
+TJ12 doubler 0.75 weld fillet pad contact run linux gpu,mast and base,pad under the plate,0.15,418523,94.0,40.0,4010.0
+TJ12 doubler 0.75 weld fillet pad contact run linux gpu,mast and base,"pad under the plate, mean over 1 in square",0.15,418523,45.0,40.0,8410.0
 TJ12 pad contact,mast and base,base plate,0.15,299894,4516.0,4934.0,7970.0
 TJ12 pad contact,mast and base,base plate,0.2,147982,4431.0,4934.0,8130.0
 TJ12 pad contact,mast and base,base plate,0.3,59966,4369.0,4934.0,8240.0
