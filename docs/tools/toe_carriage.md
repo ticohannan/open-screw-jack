@@ -407,16 +407,22 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 base 1x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 177,305 | mast weld, on the throat | 3,508 | 3,541 | 0.99 | 5,990 lb (26.6 kN) |
 | TJ4 base 1x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 177,305 | pad under the plate | 50 | 32 | 1.56 | 7,640 lb (34.0 kN) |
 | TJ4 base 1x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 177,305 | pad under the plate, mean over 1 in (25.4 mm) square | 27 | 32 | 0.83 | 14,180 lb (63.1 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.15 in (3.8 mm) | 356,610 | apron | 3,236 | 3,111 | 1.04 | 11,130 lb (49.5 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | apron | 3,241 | 3,111 | 1.04 | 11,110 lb (49.4 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | apron | 3,231 | 3,111 | 1.04 | 11,140 lb (49.6 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.15 in (3.8 mm) | 356,610 | arms | 1,676 | 2,031 | 0.83 | 21,480 lb (95.5 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | arms | 1,590 | 2,031 | 0.78 | 22,640 lb (100.7 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | arms | 2,394 | 2,031 | 1.18 | 15,040 lb (66.9 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.15 in (3.8 mm) | 356,610 | mast wall, inside | 2,848 | no hand check | none | 12,290 lb (54.7 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | mast wall, inside | 2,673 | no hand check | none | 13,090 lb (58.2 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | mast wall, inside | 2,495 | no hand check | none | 14,030 lb (62.4 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.15 in (3.8 mm) | 356,610 | sleeve collars, outside | 2,485 | no hand check | none | 14,080 lb (62.6 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | sleeve collars, outside | 2,490 | no hand check | none | 14,060 lb (62.5 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | sleeve collars, outside | 2,470 | no hand check | none | 14,170 lb (63.0 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.15 in (3.8 mm) | 356,610 | sleeve wall, outside | 1,308 | no hand check | none | 26,760 lb (119.0 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | sleeve wall, outside | 1,309 | no hand check | none | 26,740 lb (118.9 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | sleeve wall, outside | 1,288 | no hand check | none | 27,180 lb (120.9 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.15 in (3.8 mm) | 356,610 | toe | 1,808 | 2,222 | 0.81 | 19,910 lb (88.6 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | toe | 1,795 | 2,222 | 0.81 | 20,050 lb (89.2 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | toe | 1,746 | 2,222 | 0.79 | 20,610 lb (91.7 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 178,994 | apron | 4,129 | 3,111 | 1.33 | 8,720 lb (38.8 kN) |
@@ -431,15 +437,45 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 179,410 | sleeve collars, outside | 3,269 | no hand check | none | 10,710 lb (47.6 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 179,410 | sleeve wall, outside | 1,669 | no hand check | none | 20,970 lb (93.3 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 179,410 | toe | 3,201 | 2,222 | 1.44 | 11,240 lb (50.0 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 319,884 | base plate | 4,789 | 4,479 | 1.07 | 7,520 lb (33.5 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 174,520 | base plate | 4,261 | 4,479 | 0.95 | 8,450 lb (37.6 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 85,837 | base plate | 4,675 | 4,479 | 1.04 | 7,700 lb (34.3 kN) |
 | TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 56,603 | base plate | 4,366 | 4,479 | 0.97 | 8,240 lb (36.7 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 319,884 | mast | 5,772 | 4,044 | 1.43 | 6,060 lb (27.0 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 174,520 | mast | 5,949 | 4,044 | 1.47 | 5,880 lb (26.2 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 85,837 | mast | 6,097 | 4,044 | 1.51 | 5,740 lb (25.5 kN) |
 | TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 56,603 | mast | 5,717 | 4,044 | 1.41 | 6,120 lb (27.2 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 319,884 | mast weld, on the throat | 3,316 | 3,541 | 0.94 | 6,330 lb (28.2 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 174,520 | mast weld, on the throat | 3,184 | 3,541 | 0.90 | 6,600 lb (29.4 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 85,837 | mast weld, on the throat | 3,112 | 3,541 | 0.88 | 6,750 lb (30.0 kN) |
 | TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 56,603 | mast weld, on the throat | 3,278 | 3,541 | 0.93 | 6,410 lb (28.5 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 319,884 | pad under the plate | 87 | 43 | 2.02 | 4,360 lb (19.4 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 174,520 | pad under the plate | 96 | 43 | 2.23 | 3,930 lb (17.5 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 85,837 | pad under the plate | 115 | 43 | 2.67 | 3,300 lb (14.7 kN) |
 | TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 56,603 | pad under the plate | 181 | 43 | 4.21 | 2,090 lb (9.3 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 319,884 | pad under the plate, mean over 1 in (25.4 mm) square | 46 | 43 | 1.07 | 8,190 lb (36.4 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 174,520 | pad under the plate, mean over 1 in (25.4 mm) square | 45 | 43 | 1.04 | 8,420 lb (37.5 kN) |
+| TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 85,837 | pad under the plate, mean over 1 in (25.4 mm) square | 43 | 43 | 0.99 | 8,890 lb (39.5 kN) |
 | TJ4 doubler 0.5 edge weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 56,603 | pad under the plate, mean over 1 in (25.4 mm) square | 57 | 43 | 1.33 | 6,630 lb (29.5 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 318,929 | base plate | 4,424 | 4,479 | 0.99 | 8,140 lb (36.2 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 173,347 | base plate | 4,119 | 4,479 | 0.92 | 8,740 lb (38.9 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 84,962 | base plate | 4,394 | 4,479 | 0.98 | 8,190 lb (36.4 kN) |
 | TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 55,843 | base plate | 4,107 | 4,479 | 0.92 | 8,770 lb (39.0 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 318,929 | mast | 5,957 | 4,044 | 1.47 | 5,880 lb (26.2 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 173,347 | mast | 6,110 | 4,044 | 1.51 | 5,730 lb (25.5 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 84,962 | mast | 6,249 | 4,044 | 1.55 | 5,600 lb (24.9 kN) |
 | TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 55,843 | mast | 5,907 | 4,044 | 1.46 | 5,930 lb (26.4 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 318,929 | mast weld, on the throat | 3,616 | 3,541 | 1.02 | 5,810 lb (25.8 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 173,347 | mast weld, on the throat | 3,338 | 3,541 | 0.94 | 6,290 lb (28.0 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 84,962 | mast weld, on the throat | 3,401 | 3,541 | 0.96 | 6,170 lb (27.4 kN) |
 | TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 55,843 | mast weld, on the throat | 3,420 | 3,541 | 0.97 | 6,140 lb (27.3 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 318,929 | pad under the plate | 87 | 43 | 2.02 | 4,360 lb (19.4 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 173,347 | pad under the plate | 88 | 43 | 2.05 | 4,320 lb (19.2 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 84,962 | pad under the plate | 87 | 43 | 2.02 | 4,350 lb (19.3 kN) |
 | TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 55,843 | pad under the plate | 161 | 43 | 3.74 | 2,360 lb (10.5 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 318,929 | pad under the plate, mean over 1 in (25.4 mm) square | 46 | 43 | 1.08 | 8,150 lb (36.3 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 173,347 | pad under the plate, mean over 1 in (25.4 mm) square | 45 | 43 | 1.04 | 8,490 lb (37.8 kN) |
+| TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 84,962 | pad under the plate, mean over 1 in (25.4 mm) square | 44 | 43 | 1.01 | 8,700 lb (38.7 kN) |
 | TJ4 doubler 0.5 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 55,843 | pad under the plate, mean over 1 in (25.4 mm) square | 50 | 43 | 1.17 | 7,550 lb (33.6 kN) |
 | TJ4 doubler 0.75 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 58,757 | base plate | 3,989 | 4,479 | 0.89 | 9,020 lb (40.1 kN) |
 | TJ4 doubler 0.75 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 58,757 | mast | 5,520 | 4,044 | 1.36 | 6,340 lb (28.2 kN) |
@@ -584,12 +620,12 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ12 | weld fillet pad contact | mast | 0.15 in (3.8 mm) | 9,356 | 3,215 | 2.91 | 3,740 lb (16.6 kN) |
 | TJ12 | weld fillet pad contact | mast weld, on the throat | 0.15 in (3.8 mm) | 4,791 | not run | - | 4,380 lb (19.5 kN) |
 | TJ12 | weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 47 | 52 | 0.91 | 8,060 lb (35.9 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact | apron | 0.2 in (5.1 mm) | 3,241 | 3,237 | 1.00 | 11,110 lb (49.4 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact | arms | 0.2 in (5.1 mm) | 1,590 | 3,546 | 0.45 | 22,640 lb (100.7 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact | mast wall, inside | 0.2 in (5.1 mm) | 2,673 | not run | - | 13,090 lb (58.2 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact | sleeve collars, outside | 0.2 in (5.1 mm) | 2,490 | not run | - | 14,060 lb (62.5 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact | sleeve wall, outside | 0.2 in (5.1 mm) | 1,309 | not run | - | 26,740 lb (118.9 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact | toe | 0.2 in (5.1 mm) | 1,795 | 1,790 | 1.00 | 20,050 lb (89.2 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | apron | 0.15 in (3.8 mm) | 3,236 | 3,235 | 1.00 | 11,130 lb (49.5 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | arms | 0.15 in (3.8 mm) | 1,676 | 3,550 | 0.47 | 21,480 lb (95.5 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | mast wall, inside | 0.15 in (3.8 mm) | 2,848 | not run | - | 12,290 lb (54.7 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | sleeve collars, outside | 0.15 in (3.8 mm) | 2,485 | not run | - | 14,080 lb (62.6 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | sleeve wall, outside | 0.15 in (3.8 mm) | 1,308 | not run | - | 26,760 lb (119.0 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact | toe | 0.15 in (3.8 mm) | 1,808 | 1,812 | 1.00 | 19,910 lb (88.6 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact toe edge | apron | 0.2 in (5.1 mm) | 4,129 | 3,237 | 1.28 | 8,720 lb (38.8 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact toe edge | arms | 0.2 in (5.1 mm) | 3,088 | 3,546 | 0.87 | 11,660 lb (51.9 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact toe edge | mast wall, inside | 0.2 in (5.1 mm) | 2,849 | not run | - | 12,290 lb (54.7 kN) |
@@ -602,14 +638,14 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ4 | collars 1.5x0.237 sleeve contact toe tip | sleeve collars, outside | 0.2 in (5.1 mm) | 3,269 | not run | - | 10,710 lb (47.6 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact toe tip | sleeve wall, outside | 0.2 in (5.1 mm) | 1,669 | not run | - | 20,970 lb (93.3 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact toe tip | toe | 0.2 in (5.1 mm) | 3,201 | 1,790 | 1.79 | 11,240 lb (50.0 kN) |
-| TJ4 | doubler 0.5 edge weld fillet pad contact | base plate | 0.4 in (10.2 mm) | 4,366 | not run | - | 8,240 lb (36.7 kN) |
-| TJ4 | doubler 0.5 edge weld fillet pad contact | mast | 0.4 in (10.2 mm) | 5,717 | not run | - | 6,120 lb (27.2 kN) |
-| TJ4 | doubler 0.5 edge weld fillet pad contact | mast weld, on the throat | 0.4 in (10.2 mm) | 3,278 | not run | - | 6,410 lb (28.5 kN) |
-| TJ4 | doubler 0.5 edge weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.4 in (10.2 mm) | 57 | not run | - | 6,630 lb (29.5 kN) |
-| TJ4 | doubler 0.5 weld fillet pad contact | base plate | 0.4 in (10.2 mm) | 4,107 | not run | - | 8,770 lb (39.0 kN) |
-| TJ4 | doubler 0.5 weld fillet pad contact | mast | 0.4 in (10.2 mm) | 5,907 | not run | - | 5,930 lb (26.4 kN) |
-| TJ4 | doubler 0.5 weld fillet pad contact | mast weld, on the throat | 0.4 in (10.2 mm) | 3,420 | not run | - | 6,140 lb (27.3 kN) |
-| TJ4 | doubler 0.5 weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.4 in (10.2 mm) | 50 | not run | - | 7,550 lb (33.6 kN) |
+| TJ4 | doubler 0.5 edge weld fillet pad contact | base plate | 0.15 in (3.8 mm) | 4,789 | 400 | 11.97 | 7,520 lb (33.5 kN) |
+| TJ4 | doubler 0.5 edge weld fillet pad contact | mast | 0.15 in (3.8 mm) | 5,772 | 4,047 | 1.43 | 6,060 lb (27.0 kN) |
+| TJ4 | doubler 0.5 edge weld fillet pad contact | mast weld, on the throat | 0.15 in (3.8 mm) | 3,316 | not run | - | 6,330 lb (28.2 kN) |
+| TJ4 | doubler 0.5 edge weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 46 | 53 | 0.87 | 8,190 lb (36.4 kN) |
+| TJ4 | doubler 0.5 weld fillet pad contact | base plate | 0.15 in (3.8 mm) | 4,424 | 400 | 11.06 | 8,140 lb (36.2 kN) |
+| TJ4 | doubler 0.5 weld fillet pad contact | mast | 0.15 in (3.8 mm) | 5,957 | 4,047 | 1.47 | 5,880 lb (26.2 kN) |
+| TJ4 | doubler 0.5 weld fillet pad contact | mast weld, on the throat | 0.15 in (3.8 mm) | 3,616 | not run | - | 5,810 lb (25.8 kN) |
+| TJ4 | doubler 0.5 weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 46 | 53 | 0.87 | 8,150 lb (36.3 kN) |
 | TJ4 | doubler 0.75 weld fillet pad contact | base plate | 0.4 in (10.2 mm) | 3,989 | not run | - | 9,020 lb (40.1 kN) |
 | TJ4 | doubler 0.75 weld fillet pad contact | mast | 0.4 in (10.2 mm) | 5,520 | not run | - | 6,340 lb (28.2 kN) |
 | TJ4 | doubler 0.75 weld fillet pad contact | mast weld, on the throat | 0.4 in (10.2 mm) | 3,073 | not run | - | 6,830 lb (30.4 kN) |
@@ -679,12 +715,12 @@ Mast joined only by its fillet weld and pad free to part from the plate, the cas
 | TJ4 | 1x6+2 | 0.20 in (5 mm) | 5,080 lb (22.6 kN) | 5,520 lb (24.6 kN) | 16,530 lb (73.5 kN) | 10,480 lb (46.6 kN) | **5,080 lb (22.6 kN)** | 4,560 lb (20.3 kN) |
 | TJ4 | 1x6+3 | 0.20 in (5 mm) | 5,090 lb (22.6 kN) | 5,260 lb (23.4 kN) | 16,220 lb (72.2 kN) | 10,370 lb (46.1 kN) | **5,090 lb (22.6 kN)** | 4,560 lb (20.3 kN) |
 | TJ4 | 1x8+2 | 0.20 in (5 mm) | 5,490 lb (24.4 kN) | 5,990 lb (26.6 kN) | 21,950 lb (97.6 kN) | 14,180 lb (63.1 kN) | **5,490 lb (24.4 kN)** | 4,560 lb (20.3 kN) |
-| TJ4 | as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only | 0.40 in (10 mm) | 6,120 lb (27.2 kN) | 6,410 lb (28.5 kN) | 8,240 lb (36.7 kN) | 6,630 lb (29.5 kN) | **6,120 lb (27.2 kN)** | 4,560 lb (20.3 kN) |
-| TJ4 | as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) | 0.40 in (10 mm) | 5,930 lb (26.4 kN) | 6,140 lb (27.3 kN) | 8,770 lb (39.0 kN) | 7,550 lb (33.6 kN) | **5,930 lb (26.4 kN)** | 4,560 lb (20.3 kN) |
+| TJ4 | as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only | 0.15 in (4 mm) | 6,060 lb (27.0 kN) | 6,330 lb (28.2 kN) | 7,520 lb (33.5 kN) | 8,190 lb (36.4 kN) | **6,060 lb (27.0 kN)** | 4,560 lb (20.3 kN) |
+| TJ4 | as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) | 0.15 in (4 mm) | 5,880 lb (26.2 kN) | 5,810 lb (25.8 kN) | 8,140 lb (36.2 kN) | 8,150 lb (36.3 kN) | **5,810 lb (25.8 kN)** | 4,560 lb (20.3 kN) |
 | TJ4 | as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) | 0.40 in (10 mm) | 6,340 lb (28.2 kN) | 6,830 lb (30.4 kN) | 9,020 lb (40.1 kN) | 7,740 lb (34.4 kN) | **6,340 lb (28.2 kN)** | 4,560 lb (20.3 kN) |
 | TJ4 | as built, 0.75x6+2 | 0.15 in (4 mm) | 4,190 lb (18.6 kN) | 4,340 lb (19.3 kN) | 9,060 lb (40.3 kN) | 7,770 lb (34.6 kN) | **4,190 lb (18.6 kN)** (below) | 4,560 lb (20.3 kN) |
 
-Plates that reach the load sized for: TJ12 on 1.25x8+2 (6,460 lb (28.7 kN)); TJ4 on 1.25x6+2 (5,900 lb (26.2 kN)); TJ4 on 1.25x8+2 (6,010 lb (26.7 kN)); TJ4 on 1x6+2 (5,080 lb (22.6 kN)); TJ4 on 1x6+3 (5,090 lb (22.6 kN)); TJ4 on 1x8+2 (5,490 lb (24.4 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only (6,120 lb (27.2 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) (5,930 lb (26.4 kN)); TJ4 on as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) (6,340 lb (28.2 kN)). 
+Plates that reach the load sized for: TJ12 on 1.25x8+2 (6,460 lb (28.7 kN)); TJ4 on 1.25x6+2 (5,900 lb (26.2 kN)); TJ4 on 1.25x8+2 (6,010 lb (26.7 kN)); TJ4 on 1x6+2 (5,080 lb (22.6 kN)); TJ4 on 1x6+3 (5,090 lb (22.6 kN)); TJ4 on 1x8+2 (5,490 lb (24.4 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only (6,060 lb (27.0 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) (5,810 lb (25.8 kN)); TJ4 on as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) (6,340 lb (28.2 kN)). 
 None is adopted yet: the builds, their cut lists and drawings are still the as-built plates. The doubler rows are one coarse mesh (0.4 in (10.2 mm)); a doubler is adopted only after three meshes.
 
 ## Tipping and sliding
