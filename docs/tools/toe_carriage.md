@@ -322,6 +322,11 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 doubler 0.75 weld fillet pad contact run linux gpu | mast and base | 0.15 in (3.8 mm) | 418,523 | mast weld, on the throat | 2,710 | 2,940 | 0.92 | 7,750 lb (34.5 kN) |
 | TJ12 doubler 0.75 weld fillet pad contact run linux gpu | mast and base | 0.15 in (3.8 mm) | 418,523 | pad under the plate | 94 | 40 | 2.35 | 4,010 lb (17.8 kN) |
 | TJ12 doubler 0.75 weld fillet pad contact run linux gpu | mast and base | 0.15 in (3.8 mm) | 418,523 | pad under the plate, mean over 1 in (25.4 mm) square | 45 | 40 | 1.12 | 8,410 lb (37.4 kN) |
+| TJ12 doubler 0.75 weld fillet pad contact run windows 8 threads | mast and base | 0.15 in (3.8 mm) | 418,523 | base plate | 4,940 | 4,934 | 1.00 | 7,290 lb (32.4 kN) |
+| TJ12 doubler 0.75 weld fillet pad contact run windows 8 threads | mast and base | 0.15 in (3.8 mm) | 418,523 | mast | 5,129 | 3,078 | 1.67 | 6,820 lb (30.3 kN) |
+| TJ12 doubler 0.75 weld fillet pad contact run windows 8 threads | mast and base | 0.15 in (3.8 mm) | 418,523 | mast weld, on the throat | 2,710 | 2,940 | 0.92 | 7,750 lb (34.5 kN) |
+| TJ12 doubler 0.75 weld fillet pad contact run windows 8 threads | mast and base | 0.15 in (3.8 mm) | 418,523 | pad under the plate | 94 | 40 | 2.35 | 4,010 lb (17.8 kN) |
+| TJ12 doubler 0.75 weld fillet pad contact run windows 8 threads | mast and base | 0.15 in (3.8 mm) | 418,523 | pad under the plate, mean over 1 in (25.4 mm) square | 45 | 40 | 1.12 | 8,410 lb (37.4 kN) |
 | TJ12 pad contact | mast and base | 0.15 in (3.8 mm) | 299,894 | base plate | 4,516 | 4,934 | 0.92 | 7,970 lb (35.5 kN) |
 | TJ12 pad contact | mast and base | 0.2 in (5.1 mm) | 147,982 | base plate | 4,431 | 4,934 | 0.90 | 8,130 lb (36.2 kN) |
 | TJ12 pad contact | mast and base | 0.3 in (7.6 mm) | 59,966 | base plate | 4,369 | 4,934 | 0.89 | 8,240 lb (36.7 kN) |
@@ -702,6 +707,10 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ12 | doubler 0.75 weld fillet pad contact run linux gpu | mast | 0.15 in (3.8 mm) | 5,129 | 3,215 | 1.60 | 6,820 lb (30.3 kN) |
 | TJ12 | doubler 0.75 weld fillet pad contact run linux gpu | mast weld, on the throat | 0.15 in (3.8 mm) | 2,710 | not run | - | 7,750 lb (34.5 kN) |
 | TJ12 | doubler 0.75 weld fillet pad contact run linux gpu | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 45 | 52 | 0.87 | 8,410 lb (37.4 kN) |
+| TJ12 | doubler 0.75 weld fillet pad contact run windows 8 threads | base plate | 0.15 in (3.8 mm) | 4,940 | 321 | 15.39 | 7,290 lb (32.4 kN) |
+| TJ12 | doubler 0.75 weld fillet pad contact run windows 8 threads | mast | 0.15 in (3.8 mm) | 5,129 | 3,215 | 1.60 | 6,820 lb (30.3 kN) |
+| TJ12 | doubler 0.75 weld fillet pad contact run windows 8 threads | mast weld, on the throat | 0.15 in (3.8 mm) | 2,710 | not run | - | 7,750 lb (34.5 kN) |
+| TJ12 | doubler 0.75 weld fillet pad contact run windows 8 threads | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 45 | 52 | 0.87 | 8,410 lb (37.4 kN) |
 | TJ12 | pad contact | base plate | 0.15 in (3.8 mm) | 4,516 | 321 | 14.07 | 7,970 lb (35.5 kN) |
 | TJ12 | pad contact | mast | 0.15 in (3.8 mm) | 5,524 | 3,215 | 1.72 | 6,340 lb (28.2 kN) |
 | TJ12 | pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 47 | 52 | 0.90 | 8,090 lb (36.0 kN) |
