@@ -51,7 +51,7 @@ print(pads.to_string(index=False)); print(cribs.to_string(index=False))
 # ## Figure: plan views
 
 # %%
-fig, ax = plt.subplots(1, 4, figsize=(13, 4.2))
+fig, ax = plt.subplots(1, 5, figsize=(16, 4.2))
 def board(a, x, y, w, h, c="#d9b38c", z=1):
     a.add_patch(Rectangle((x, y), w, h, fc=c, ec="k", lw=0.8, zorder=z))
 def frame(a, title, lim=16):
@@ -75,6 +75,13 @@ for x in (-L / 2 + e, L / 2 - e - 3.5):
 frame(ax[2], f"Short crib: 4x4 x {L:g} in, two per layer, crossed,\n{e:g} in past each crossing, on two 2x12 x {c.base.length:g} in")
 board(ax[3], -2.75, -4, 5.5, 8); ax[3].add_patch(Rectangle((-2, -3), 4, 6, fill=False, ec="b", lw=1, zorder=4))
 frame(ax[3], f"Packer: 2x6 x {kit.PACKER.length:g} in flat on the head plate\n(X1 head plate 4 x 6 in in blue)", lim=8)
+C = kit.PAD_C; lc = C.layers[2].length
+for k in (0, 1):
+    board(ax[4], -lc / 2, -11.25 + 11.25 * k, lc, 11.25, c="#a8794f")                  # bottom boards across the beam
+for k in (0, 1):
+    board(ax[4], -11.25 + 11.25 * k, -13.5, 11.25, 27, c="#c49a6c", z=2)              # pad B's lower boards
+board(ax[4], -12, -5.625, 24, 11.25, z=3); ax[4].add_patch(Circle((0, 0), hx / 2, fc="w", ec="k", zorder=4))
+frame(ax[4], f"Pad C (soft clay): pad B on two 2x12 x {lc:g} in\n(bottom boards across the beam)", lim=19)
 fig.tight_layout(); fig.savefig(FIG / "KIT_pieces.png", dpi=130); plt.close(fig)
 
 # %% [markdown]
@@ -108,7 +115,9 @@ L = ["# Pads, packers and cribs", "",
      f"| Pad A | one 2x12, {inch(A.layers[0].length)} long | grain across the beam; hole in the middle: {inch(dz.pad_hole_d(X1))} for X1, {inch(dz.pad_hole_d(X2))} for X2 (hole saw) |",
      f"| Pad B | pad A, plus two 2x12 {inch(B.layers[1].length)} long | the two lower boards lie side by side, grain along the beam, the joint under the middle of pad A; "
      f"cut a half-round {inch(dz.pad_hole_d(X1))} notch (X2: {inch(dz.pad_hole_d(X2))}) in each board's edge at mid-length so the hole goes through; "
-     "fasten pad A to them with eight 2-1/2 in deck screws, clear of the hole |", "",
+     "fasten pad A to them with eight 2-1/2 in deck screws, clear of the hole |",
+     f"| Pad C | pad B, plus two 2x12 {inch(kit.PAD_C.layers[2].length)} long under it | for soft clay: the bottom boards lie side by side across the beam, under pad B's boards; "
+     f"cut the same notches; screw pad B's boards to them with eight 2-1/2 in deck screws. {inch(kit.PAD_C.t)} thick: bed the lower layers into the ground where the gap is small |", "",
      f"The hole in the ground under the pad is {dz.ground_hole_d(X1):g} in ({dz.ground_hole_d(X1) * 25.4:.0f} mm) across for X1 and {dz.ground_hole_d(X2):g} in "
      f"({dz.ground_hole_d(X2) * 25.4:.0f} mm) for X2, 5 in (127 mm) deep below the top of the ground under pad A; see `docs/coring_press.md`.", "",
      "| jack | pad | thickness | bearing on the soil | soil pressure, working load | soil pressure, braced demand |", "|---|---|---|---|---|---|"] + \
@@ -116,6 +125,8 @@ L = ["# Pads, packers and cribs", "",
     ["", f"Each board spreads load along its grain only as far as it can before it bends or shears: {house.pad_overhang_limit(t12):.1f} in "
      f"({house.pad_overhang_limit(t12) * 25.4:.0f} mm) past the piece above for a 2x laid flat (`osj/house.py`); across its grain it is counted over its full width.", "",
      f"- **Pad B is the standard pad.** It keeps the soil at or under {psf(SOIL)} at the braced demand. It is {inch(B.t)} thick.",
+     f"- **Pad C is for soft clay.** It holds the braced demand at {psf(max(kit.PAD_C.soil_psf(kit.DEMAND_BRACED, j.base[0], dz.pad_hole_d(j)) for j in (X1, X2)))}. "
+     "What each pad and crib carries on weaker ground, Houston's clay among it, is on [`soil.md`](soil.md).",
      f"- **Pad A is for the lowest beams.** It is {inch(A.t)} thick and is over the presumptive soil value even at the working load, so it beds into the ground: "
      "expect to lose part of the first stroke, re-shim, and do not leave a pier on it.",
      f"- **Under a 5 in (127 mm) gap:** X1 stands {inch(X1.collapsed)} on its pad. Pad A and X1 take {inch(A.t + X1.collapsed)} and leave {inch(5 - A.t - X1.collapsed)} for the packer. "

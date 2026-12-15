@@ -57,7 +57,7 @@ Two 4x4s side by side and two shore clamps, fixed the maker's way [ELLIS-CAT]: b
 - Lumber: pressure-treated Southern Pine No.2 4x4, ground contact, from The Home Depot (Houston stores) or a lumber yard in [`docs/supplies.md`](../supplies.md). Pick straight sticks with no large edge knots.
 - Clamps: 4x4 shore clamps, $14.32 each online [OCM-CLAMP]. No Houston counter was found that stocks them; a concrete-forming supplier is the place to ask.
 - Nails: 16d duplex (double-headed) nails, one in every nail hole of each clamp, and two more as safety nails (below). Count the holes on the clamps bought*.
-- Sole: pad A of the site kit ([`docs/site_kit.md`](../site_kit.md)). Head: the shore bears on the underside of a 4x6 header or the beam itself; a 4x4 end on wet side grain is good for more than any lapped shore here ([`cribs.md`](cribs.md), post bearing).
+- Sole: pad A of the site kit on firm ground, pad B or C on clay or soft ground: on the worst Houston clay pad A holds less than any shore here ([`docs/site_kit.md`](../site_kit.md), [`soil.md`](../soil.md)). Head: the shore bears on the underside of a 4x6 header or the beam itself; a 4x4 end on wet side grain is good for more than any lapped shore here ([`cribs.md`](cribs.md), post bearing).
 
 ### Build
 
@@ -132,7 +132,7 @@ Reading it: the saddle costs what two clamps cost and carries more at every heig
 ### Use
 
 1. Set the height by where the joint is bolted: these joints do not slide. Cut the upper post, or place the joint, so the shore is 1 to 2 in (50.8 mm) short of the header.
-2. Stand it on its sole (pad A of the site kit), plumb both ways, and take up the last inch with a pair of the kit's wedges under the foot or over the head ([`site_kit.md`](../site_kit.md)), driven evenly.
+2. Stand it on its sole (pad A of the site kit on firm ground; pad B or C on clay or soft ground, from [`soil.md`](../soil.md)), plumb both ways, and take up the last inch with a pair of the kit's wedges under the foot or over the head ([`site_kit.md`](../site_kit.md)), driven evenly.
 3. Saddle only: put the keeper bolt through the upper post.
 4. Toe-nail or cleat head and foot as for the lapped shore. Load: no more than the allowable in the table for its height.
 5. To take it down: carry the load on something else first, knock the wedges out, then unbolt.

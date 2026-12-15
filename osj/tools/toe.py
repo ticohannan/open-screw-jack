@@ -12,7 +12,7 @@ and the toe plate under the apron's foot. The ram pushes straight up on the seat
 the ram, and that moment goes into the mast as a pair of side forces through the sleeve, not into the ram.
 Hand checks at first yield; calculated, not tested."""
 import math, dataclasses, itertools
-from osj import cost, designs as dz
+from osj import cost, designs as dz, kit, house, soil as sl
 from osj.data import Pipe, STEEL, WOOD, CM_WET
 
 FY = 36e3                      # psi, A36 flat bar and plate; A53-B pipe is 35 ksi, taken as its own value below
@@ -313,6 +313,45 @@ def angle_weld_S(leg, t):
     Lt = sum(l[0] for l in lines); yb = sum(l[0] * l[1] for l in lines) / Lt
     I = sum(l[0] * (l[1] - yb)**2 + l[2]**3 / 12 for l in lines)
     return I / (leg - yb)
+
+
+GROUND_PAD = kit.Layer("2x8", 24.0, n=2)      # the light pad: two 2x8 side by side, 24 in long, along the base plate (firm ground)
+SOIL_PADS = ("B", "C")                         # site-kit pads for weaker ground; the base plate runs across the beam, along pad A's grain
+
+
+def on_soil(c, s, pad=None):
+    """lb the ground allows under carriage c on soil s, standing on the light 2x8 pad (pad=None) or on a site-kit pad
+    ("B", "C"). The resultant sits under the toe, eb in front of the base plate's center, so the bearing length is
+    taken as L - 2 eb (Meyerhof); a board spreads load along its grain by house.pad_overhang_limit."""
+    eb = c.x_toe - (c.x_base0 + c.base_len / 2)
+    if pad is None:
+        L = min(GROUND_PAD.length, c.base_len + 2 * house.pad_overhang_limit(GROUND_PAD.t))
+        return sl.strip_limit(s.q_psf, GROUND_PAD.width, L, eb)
+    a, b = kit.PADS[pad].footprint(c.base[1])
+    return sl.strip_limit(s.q_psf, b, max(a, c.base_len), eb)
+
+
+def ground_pad_for(c, s, P):
+    """The lightest pad on which the ground under carriage c holds P on soil s, or None."""
+    for k in (None,) + SOIL_PADS:
+        if on_soil(c, s, k) >= P:
+            return "the 2x8 pad" if k is None else f"pad {k}"
+    return None
+
+
+def soil_rows(c, demands, rating=None):
+    """For each soil case: the carriage's own rating, what the ground allows on each pad, the usable load on the
+    light pad and on the best kit pad, and the lightest pad that reaches each demand (a dict name -> lb)."""
+    R = rating if rating is not None else c.rating()
+    R = R[0] if isinstance(R, tuple) else R                     # the page passes the rating with the solid models in it
+    rows = []
+    for s in sl.soils():
+        g = {"2x8 pad": on_soil(c, s), **{f"pad {k}": on_soil(c, s, k) for k in SOIL_PADS}}
+        rows.append(dict(build=c.key, soil=s.name, soil_key=s.key, region=s.region, q_psf=s.q_psf, rating_lb=R,
+                         **{f"ground_{k.replace(' ', '_')}_lb": v for k, v in g.items()},
+                         usable_light_lb=min(R, g["2x8 pad"]), usable_best_lb=min(R, max(g.values())),
+                         **{f"pad_for_{n}": (ground_pad_for(c, s, P) if R >= P else "carriage too weak") or "none in the kit" for n, P in demands.items()}))
+    return rows
 
 
 GUIDE_CLEAR = 0.0625           # in, between the apron's side and a guide

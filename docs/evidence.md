@@ -31,6 +31,7 @@ Each solver was first made to reproduce a known answer (beam deflection, Euler b
 | [Pin through telescoping pipes (TS)](#pin) | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | solid FE | none |
 | [Geometry and mass](#geometry) | CAD check | CAD check | CAD check | CAD check | CAD check | CAD check | CAD check | CAD check | CAD check | none |
 | [Load that arrives suddenly](#sudden) | hand + model | hand + model | hand + model | hand + model | hand + model | hand + model | hand + model | model (generic case) | model (generic case) | none |
+| [The ground under each pad, crib, carriage, shore and raker](#ground) | hand (generic case) | hand (generic case) | hand (generic case) | hand (generic case) | hand (generic case) | hand (generic case) | hand (generic case) | hand (generic case) | hand (generic case) | none |
 | [Second analysis in SolidWorks Simulation](../solidworks/comparison/README.md) | 3 studies | 3 studies | 2 studies | 4 studies | 2 studies | 1 studies | **none** | **none** | 2 studies | none |
 
 ## Each consideration
@@ -230,6 +231,21 @@ Worked out on [`cad_crosscheck.md`](cad_crosscheck.md).
 
 Worked out on [`step_load.md`](step_load.md).
 
+<a id="ground"></a>
+### The ground under each pad, crib, carriage, shore and raker
+
+**Question.** On which soils does the ground under a tool give out before the tool, and which pad or base brings each McIlhenny load within what the ground allows?
+
+**How it was checked.** Hand checks of pressure on five soils: the code's presumptive values for sand and for clay (North America), and three Houston cases from the TxDOT borings near the house and the University of Houston (undrained strength x 5.14 / 3, the weakest band of the top 6 ft (1.83 m): typical, worst, bayou edge). Each pad's bearing area by how far its boards spread load along their grain; an off-center load (the toe-jack carriage) over the area less twice its offset. The usable load is the lower of the tool's rating and the ground's.
+
+**Assumes.** Uniform pressure on the effective area; short-term (undrained) strength with a factor of safety of 3; borings 1 to 3 mi from the house stand for its lot.
+
+**Not covered.** No test at the house (a pocket penetrometer or a boring would replace the Houston rows). Seasonal heave and shrinkage are set out but not part of any rating. Pads left under a load for weeks (creep, consolidation) are not covered.
+
+**Run for.** X1, X2, C1A, C1, S1, J1, J1-C, TC, TS.
+
+Worked out on [`soil.md`](soil.md).
+
 ## Each build
 
 ### X1: Low-clearance cost build: 1"-8 all-thread in a coupling nut recessed through a 4 x 3/8 base, loose 4 x 6 head
@@ -251,11 +267,12 @@ Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 7
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | [Load that arrives suddenly](evidence.md#sudden) | hand: `results/tables/step_stiffness.csv`: 1 row<br>model: `results/tables/step_ratings.csv`: 1 row<br>model (generic case, not this build): `results/tables/step_lost_support.csv`: 326 rows |
+| [The ground under each pad, crib, carriage, shore and raker](evidence.md#ground) | hand (generic case, not this build): `results/tables/soil_ground_limits.csv`: 11 rows<br>hand (generic case, not this build): `results/tables/soil_toe_carriage.csv`: 10 rows<br>hand (generic case, not this build): `results/tables/soil_rakers.csv`: 6 rows |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/X1/`](../solidworks/parts/X1/) |
 | Second analysis in SolidWorks Simulation | 3 studies (`osj_x1_base_collapse`, `osj_x1_base_plate`, `osj_x1_head_plate`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |
 
-No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts; load that arrives suddenly. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts; load that arrives suddenly; the ground under each pad, crib, carriage, shore and raker. Threads and welds are hand checks only, for every build.
 
 ### X2: Low-clearance strength build: 1-1/2"-4 Acme in two nuts recessed through a 6 x 1/2 base, loose 4 x 8 x 3/4 head
 
@@ -276,11 +293,12 @@ Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 1
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | [Load that arrives suddenly](evidence.md#sudden) | hand: `results/tables/step_stiffness.csv`: 1 row<br>model: `results/tables/step_ratings.csv`: 1 row<br>model (generic case, not this build): `results/tables/step_lost_support.csv`: 326 rows |
+| [The ground under each pad, crib, carriage, shore and raker](evidence.md#ground) | hand (generic case, not this build): `results/tables/soil_ground_limits.csv`: 11 rows<br>hand (generic case, not this build): `results/tables/soil_toe_carriage.csv`: 10 rows<br>hand (generic case, not this build): `results/tables/soil_rakers.csv`: 6 rows |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/X2/`](../solidworks/parts/X2/) |
 | Second analysis in SolidWorks Simulation | 3 studies (`osj_x2_base_collapse`, `osj_x2_base_plate`, `osj_x2_head_plate`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |
 
-No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts; load that arrives suddenly. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts; load that arrives suddenly; the ground under each pad, crib, carriage, shore and raker. Threads and welds are hand checks only, for every build.
 
 ### C1A: Cost build, Acme: as C1 with a 1-1/4"-5 Acme screw in two heavy hex nuts
 
@@ -301,11 +319,12 @@ Hand checks: 8 strength limit states plus the turning limit. Lowest allowable 9,
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | [Load that arrives suddenly](evidence.md#sudden) | hand: `results/tables/step_stiffness.csv`: 1 row<br>model: `results/tables/step_ratings.csv`: 1 row<br>model (generic case, not this build): `results/tables/step_lost_support.csv`: 326 rows |
+| [The ground under each pad, crib, carriage, shore and raker](evidence.md#ground) | hand (generic case, not this build): `results/tables/soil_ground_limits.csv`: 11 rows<br>hand (generic case, not this build): `results/tables/soil_toe_carriage.csv`: 10 rows<br>hand (generic case, not this build): `results/tables/soil_rakers.csv`: 6 rows |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/C1A/`](../solidworks/parts/C1A/) |
 | Second analysis in SolidWorks Simulation | 2 studies (`osj_c1a_fused_buckling`, `osj_c1a_head_plate`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |
 
-No solid model of this build itself for: steel bearing on wood; load that arrives suddenly. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: steel bearing on wood; load that arrives suddenly; the ground under each pad, crib, carriage, shore and raker. Threads and welds are hand checks only, for every build.
 
 ### C1: Cost build: 2" pipe, 1"-8 all-thread, coupling nut, 4 x 3/8 plates, 4 x 6 head
 
@@ -326,11 +345,12 @@ Hand checks: 10 strength limit states plus the turning limit. Lowest allowable 8
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | [Load that arrives suddenly](evidence.md#sudden) | hand: `results/tables/step_stiffness.csv`: 1 row<br>model: `results/tables/step_ratings.csv`: 1 row<br>model (generic case, not this build): `results/tables/step_lost_support.csv`: 326 rows |
+| [The ground under each pad, crib, carriage, shore and raker](evidence.md#ground) | hand (generic case, not this build): `results/tables/soil_ground_limits.csv`: 11 rows<br>hand (generic case, not this build): `results/tables/soil_toe_carriage.csv`: 10 rows<br>hand (generic case, not this build): `results/tables/soil_rakers.csv`: 6 rows |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/C1/`](../solidworks/parts/C1/) |
 | Second analysis in SolidWorks Simulation | 4 studies (`osj_c1_cap_collapse`, `osj_c1_cap_plate`, `osj_c1_fused_buckling`, `osj_c1_head_plate`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |
 
-No solid model of this build itself for: steel bearing on wood; load that arrives suddenly. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: steel bearing on wood; load that arrives suddenly; the ground under each pad, crib, carriage, shore and raker. Threads and welds are hand checks only, for every build.
 
 ### S1: Strength build: 2" pipe, 1-1/2"-4 Acme, double nut, 6 x 3/8 base, 4 x 8 x 3/4 head
 
@@ -351,11 +371,12 @@ Hand checks: 8 strength limit states plus the turning limit. Lowest allowable 15
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | [Load that arrives suddenly](evidence.md#sudden) | hand: `results/tables/step_stiffness.csv`: 1 row<br>model: `results/tables/step_ratings.csv`: 1 row<br>model (generic case, not this build): `results/tables/step_lost_support.csv`: 326 rows |
+| [The ground under each pad, crib, carriage, shore and raker](evidence.md#ground) | hand (generic case, not this build): `results/tables/soil_ground_limits.csv`: 11 rows<br>hand (generic case, not this build): `results/tables/soil_toe_carriage.csv`: 10 rows<br>hand (generic case, not this build): `results/tables/soil_rakers.csv`: 6 rows |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/S1/`](../solidworks/parts/S1/) |
 | Second analysis in SolidWorks Simulation | 2 studies (`osj_s1_fused_buckling`, `osj_s1_head_plate`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |
 
-No solid model of this build itself for: steel bearing on wood; load that arrives suddenly. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: steel bearing on wood; load that arrives suddenly; the ground under each pad, crib, carriage, shore and raker. Threads and welds are hand checks only, for every build.
 
 ### J1: Joist jack, sized to the joist: 1-1/4" pipe, 3/4"-10 all-thread, coupling nut, channel head for one 2x, lag hole each side
 
@@ -376,11 +397,12 @@ Hand checks: 9 strength limit states plus the turning limit. Lowest allowable 5,
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | [Load that arrives suddenly](evidence.md#sudden) | hand: `results/tables/step_stiffness.csv`: 1 row<br>model: `results/tables/step_ratings.csv`: 1 row<br>model (generic case, not this build): `results/tables/step_lost_support.csv`: 326 rows |
+| [The ground under each pad, crib, carriage, shore and raker](evidence.md#ground) | hand (generic case, not this build): `results/tables/soil_ground_limits.csv`: 11 rows<br>hand (generic case, not this build): `results/tables/soil_toe_carriage.csv`: 10 rows<br>hand (generic case, not this build): `results/tables/soil_rakers.csv`: 6 rows |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/J1/`](../solidworks/parts/J1/) |
 | Second analysis in SolidWorks Simulation | 1 studies (`osj_j1_fused_buckling`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |
 
-No solid model of this build itself for: cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; load that arrives suddenly. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; load that arrives suddenly; the ground under each pad, crib, carriage, shore and raker. Threads and welds are hand checks only, for every build.
 
 ### J1-C: Joist jack from C1 stock: 2" pipe, 1"-8 all-thread, coupling nut, channel head for one 2x, lag hole each side
 
@@ -401,11 +423,12 @@ Hand checks: 9 strength limit states plus the turning limit. Lowest allowable 5,
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | [Load that arrives suddenly](evidence.md#sudden) | hand: `results/tables/step_stiffness.csv`: 1 row<br>model: `results/tables/step_ratings.csv`: 1 row<br>model (generic case, not this build): `results/tables/step_lost_support.csv`: 326 rows |
+| [The ground under each pad, crib, carriage, shore and raker](evidence.md#ground) | hand (generic case, not this build): `results/tables/soil_ground_limits.csv`: 11 rows<br>hand (generic case, not this build): `results/tables/soil_toe_carriage.csv`: 10 rows<br>hand (generic case, not this build): `results/tables/soil_rakers.csv`: 6 rows |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/J1C/`](../solidworks/parts/J1C/) |
 | Second analysis in SolidWorks Simulation | **none** |
 | Load test | **none** |
 
-No solid model of this build itself for: cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts; load that arrives suddenly. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: cap plate under the nut (pier jacks); steel bearing on wood; lean, racking and tipping when the jack stands free; buckling of the whole jack and of tall posts; load that arrives suddenly; the ground under each pad, crib, carriage, shore and raker. Threads and welds are hand checks only, for every build.
 
 ### TC: Tall cost build: 4x4 treated post on a 1"-8 screw foot, 6 x 3/8 base, lagged cap
 
@@ -424,11 +447,12 @@ No solid model of this build itself for: cap plate under the nut (pier jacks); s
 | Pin through telescoping pipes (TS) | does not apply to this build |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | [Load that arrives suddenly](evidence.md#sudden) | model (generic case, not this build): `results/tables/step_lost_support.csv`: 326 rows |
+| [The ground under each pad, crib, carriage, shore and raker](evidence.md#ground) | hand (generic case, not this build): `results/tables/soil_ground_limits.csv`: 11 rows<br>hand (generic case, not this build): `results/tables/soil_toe_carriage.csv`: 10 rows<br>hand (generic case, not this build): `results/tables/soil_rakers.csv`: 6 rows |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/TC/`](../solidworks/parts/TC/) |
 | Second analysis in SolidWorks Simulation | **none** |
 | Load test | **none** |
 
-No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts; load that arrives suddenly. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; buckling of the whole jack and of tall posts; load that arrives suddenly; the ground under each pad, crib, carriage, shore and raker. Threads and welds are hand checks only, for every build.
 
 ### TS: Tall strength build: 2" pipe telescoping in 2-1/2" pipe, 5/8 pin, 1-1/4"-5 Acme, 8 x 1/2 base
 
@@ -447,11 +471,12 @@ No solid model of this build itself for: steel bearing on wood; lean, racking an
 | [Pin through telescoping pipes (TS)](evidence.md#pin) | solid FE: `results/tables/fea_ts_pin.csv`: 4 rows, finest mesh 0.045 in (1.1 mm), up to 292,000 nodes, 0 of 4 ran to the end of the load step |
 | [Geometry and mass](evidence.md#geometry) | CAD check: `results/tables/cad_crosscheck.csv`: 1 row |
 | [Load that arrives suddenly](evidence.md#sudden) | model (generic case, not this build): `results/tables/step_lost_support.csv`: 326 rows |
+| [The ground under each pad, crib, carriage, shore and raker](evidence.md#ground) | hand (generic case, not this build): `results/tables/soil_ground_limits.csv`: 11 rows<br>hand (generic case, not this build): `results/tables/soil_toe_carriage.csv`: 10 rows<br>hand (generic case, not this build): `results/tables/soil_rakers.csv`: 6 rows |
 | Rebuilt in SolidWorks | native part from the same definition: [`solidworks/parts/TS/`](../solidworks/parts/TS/) |
 | Second analysis in SolidWorks Simulation | 2 studies (`osj_ts_fused_buckling`, `osj_ts_head_plate`); results in [`solidworks/comparison/`](../solidworks/comparison/README.md) |
 | Load test | **none** |
 
-No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; load that arrives suddenly. Threads and welds are hand checks only, for every build.
+No solid model of this build itself for: steel bearing on wood; lean, racking and tipping when the jack stands free; a beam whose underside is not level; load that arrives suddenly; the ground under each pad, crib, carriage, shore and raker. Threads and welds are hand checks only, for every build.
 
 ## The tools that go with the jacks
 
@@ -591,6 +616,7 @@ Each row is a point where an analysis result changed a design, a rating or a mod
 
 | date | item | kind | before | after | why |
 |---|---|---|---|---|---|
+| 2026-12-15 | site kit, toe-jack carriage, shores, rakers | rating | Every pad was checked at one soil value, the code's 1,500 psf (71.8 kPa) for clay; the toe-jack carriage's use steps put it on two 2x8 on any firm ground, and a shore on pad A. | A new page puts every ground-bearing piece on five soils, two code values and three Houston cases from the borings near the house. The usable load is the lower of the tool and the ground. The carriage on its two 2x8 holds less than its rating on every soil; on clay it stands on pad B or the new pad C (three layers of 2x12, 36 x 22-1/2 in (914 x 572 mm) on the ground), chosen from the table. On the worst Houston clay the ground under pad A holds less than any shore, so shores stand on pad B or C there. | The steel and wood ratings assumed the ground would hold. Near the University of Houston the 10th-percentile clay allows about 1,100 psf (52.7 kPa), under the code value, and by a bayou about 600 psf (28.7 kPa). See [`soil.md`](soil.md). |
 | 2026-12-15 | toe-jack carriage (TJ4) | design | TJ4's mast and jack stood on the 3/4 in (19 mm) base plate; the rated case (the mast held only by its fillet weld, on a pad free to part from the plate) gave first yield at 4,190 lb (18.6 kN), under the 4,560 lb (20.3 kN) target. | A 1/2 in (12.7 mm) doubler is welded on top of the base plate under the mast and the jack, from the plate's back end to the jack's front edge. On three meshes (0.3, 0.2, 0.15 in (3.8 mm)), fused and with its perimeter weld alone, the lowest first yield of the mast, its weld, the base plate and the pad is 5,600 lb (24.9 kN); the rating is now the toe's side-grain bearing (hand check). The toe still sits on the 3/4 in (19 mm) plate, so the smallest gap it goes under is unchanged. | A 1-1/4 in (31.8 mm) base plate also cleared the target but raised the toe by 1/2 in (12.7 mm); the doubler thickens only the part under the mast. See [`tools/toe_carriage.md`](tools/toe_carriage.md). |
 | 2026-12-14 | toe-jack carriage (TJ4) | design | The sleeve a plain pipe on the mast; the mast welded straight to the 3/4 in (19 mm) base plate. | TJ4's sleeve has a 1-1/2 in (38.1 mm) collar of the next pipe size around each end, welded on, as the solid runs with the sleeve in contact had it; the build, cut list, drawing and cost carry them. Its rating does not change (the mast on its base plate governs). A 1/2 in (12.7 mm) doubler under the mast and jack is run on one coarse mesh: the mast's reading rises from about 4,100 to 5,900 to 6,100 lb (27.1 kN). | The collars stiffen the sleeve's ends where the side forces bear and cost one pipe nipple. The 1-1/4 in (31.8 mm) plate that clears the target would raise the toe and the smallest gap it goes under; the doubler keeps the 3/4 in (19 mm) plate under the toe and thickens only the part under the mast. The swing guides were meant to go in with the collars but need a wider plate under the apron, so they wait. See [`tools/toe_carriage.md`](tools/toe_carriage.md). |
 | 2026-12-08 | tall builds TC, TS | rating | Slope allowables with the beam over the head as a bed of springs as long as the beam is deep. | The same check with the bed stiffened by the ratio a solid beam gives (about 6 to 7); the allowables at a quarter to one degree are lower, and the slope covered by the page's main figures is smaller. | A solid model of the beam, grain along it, resists a turning face far more stiffly than separate springs: the load spreads along the grain. The page had said the spring bed did not understate the moment; it did. See [`tall_lifts.md`](tall_lifts.md). |

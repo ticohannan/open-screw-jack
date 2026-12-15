@@ -1,0 +1,100 @@
+# What the ground allows: every tool on five soils
+
+Written by `analysis/29_soil.py`. Each tool's rating on its own page is for its steel and wood. On soft ground the soil under its pad can give out first, so this page checks every piece that stands on the ground against five soils and gives the load that is usable on each. Use the code rows anywhere in North America where nothing is known about the soil; use the Houston rows for the Gulf Coast clay around the University of Houston and the McIlhenny house, and for any site whose soil is known to be as soft. A boring or a pocket penetrometer at the house replaces all of them.
+
+## The soils
+
+| soil | where it applies | allowable pressure under a pad | basis |
+|---|---|---|---|
+| sand or gravelly soil (code value) | North America | 2,000 psf (96 kPa) | IRC Table R401.4.1, presumptive |
+| clay or silt (code value) | North America | 1,500 psf (72 kPa) | IRC Table R401.4.1, presumptive; the value the repo's pads are sized for |
+| Houston upland clay, typical | Houston | 2,282 psf (109 kPa) | borings near the McIlhenny house and UH, weighted median; Su x 5.14 / 3, weakest band of the top 6 ft |
+| Houston upland clay, worst | Houston | 1,086 psf (52 kPa) | 10th percentile of the upland clay; Su x 5.14 / 3, weakest band of the top 6 ft |
+| Houston bayou or gully edge | Houston | 617 psf (30 kPa) | Brays Bayou and Kuhlman Gully low ground, 10th percentile; Su x 5.14 / 3, weakest band of the top 6 ft |
+
+The code values are presumptive values for permanent footings [IRC-SOIL]. The Houston values are the undrained strength of the clay (the strength it has while a lift is made, before it can drain) times 5.14, divided by a factor of safety of 3, for the weakest band in the top 6 ft (1.8 m), from [`geotech.md`](geotech.md). The worst upland value is the 10th percentile of the lab tests: expect it after a wet spell, under a downspout, or over an old filled ditch.
+
+## Loads
+
+The McIlhenny house (`docs/mcilhenny.md`): 3,040 lb (13.5 kN) on one pier while the house is lifted evenly, 4,560 lb (20.3 kN) on the jack leading the lift, 6,080 lb (27.0 kN) when both neighbors are unloaded, and 5,980 lb (26.6 kN) on a pier in service with live load. A **bold** value below is one that does not reach the demand it is compared with.
+
+## Pad size for a load
+
+Side of a square pad, in (mm), that keeps the soil at its allowable value. The McIlhenny demands first, then round loads for other houses.
+
+| soil | lift (3.0k lb) | turn (4.6k lb) | braced (6.1k lb) | service (6.0k lb) | 2.0k lb | 4.0k lb | 6.0k lb | 8.0k lb |
+|---|---|---|---|---|---|---|---|---|
+| sand or gravelly soil (code value) | 15 (376) | 18 (460) | 21 (531) | 21 (527) | 12 (305) | 17 (431) | 21 (528) | 24 (610) |
+| clay or silt (code value) | 17 (434) | 21 (531) | 24 (614) | 24 (609) | 14 (352) | 20 (498) | 24 (610) | 28 (704) |
+| Houston upland clay, typical | 14 (352) | 17 (431) | 20 (497) | 19 (493) | 11 (285) | 16 (404) | 19 (494) | 22 (571) |
+| Houston upland clay, worst | 20 (510) | 25 (625) | 28 (721) | 28 (715) | 16 (414) | 23 (585) | 28 (717) | 33 (827) |
+| Houston bayou or gully edge | 27 (677) | 33 (829) | 38 (957) | 37 (949) | 22 (549) | 31 (776) | 37 (951) | 43 (1098) |
+
+A board laid flat spreads load only so far past the piece above it (`osj/house.py`), so a bigger pad needs more layers, not just longer boards; the site kit's pads are built that way ([`site_kit.md`](site_kit.md)).
+
+## Jack pads, crib bases and shore feet
+
+Load the ground allows under each, in lb (k = 1,000 lb = 4.45 kN). The tool's own rating is in the second column where it has one; the usable load is the lower of the two. Compared with the braced demand, 6,080 lb (27.0 kN), or with the tool's own rating where that is lower.
+
+| item | own rating | sand or gravelly soil (code value) | clay or silt (code value) | Houston upland clay, typical | Houston upland clay, worst | Houston bayou or gully edge |
+|---|---|---|---|---|---|---|
+| X1 on pad A |  | **3.3k** | **2.5k** | **3.7k** | **1.8k** | **1.0k** |
+| X1 on pad B |  | 8.4k | 6.3k | 9.6k | **4.6k** | **2.6k** |
+| X1 on pad C |  | 11.2k | 8.4k | 12.8k | 6.1k | **3.5k** |
+| X2 on pad A |  | **3.5k** | **2.7k** | **4.0k** | **1.9k** | **1.1k** |
+| X2 on pad B |  | 8.3k | 6.3k | 9.5k | **4.5k** | **2.6k** |
+| X2 on pad C |  | 11.2k | 8.4k | 12.7k | **6.1k** | **3.4k** |
+| short crib (base 2 x 2x12 x 18 in) | 18.5k | **5.6k** | **4.2k** | 6.4k | **3.1k** | **1.7k** |
+| long crib (base 2 x 2x12 x 24 in) | 18.5k | 7.5k | **5.6k** | 8.6k | **4.1k** | **2.3k** |
+| shore foot (4x4) on pad A | 4.0k | **3.2k** | **2.4k** | **3.7k** | **1.8k** | **1.0k** |
+| shore foot (4x4) on pad B | 4.0k | 8.4k | 6.3k | 9.6k | 4.6k | **2.6k** |
+| shore foot (4x4) on pad C | 4.0k | 11.2k | 8.4k | 12.8k | 6.1k | **3.5k** |
+
+The shore's rating is its strongest length (`docs/tools/shores.md`); shorter shores are rated higher than the ground under pad A allows on every soil.
+
+## Toe-jack carriage
+
+The carriage's resultant sits under the toe, in front of the base plate's center, so the pad bears on a shortened length (Meyerhof's effective area, length less twice the offset). Three pads: the light pad of two 2x8 the use steps name for firm ground, and the site kit's pads B and C laid with their top boards along the base plate. Usable = the lower of the carriage's rating and the ground. The last three columns name the lightest pad that reaches each McIlhenny demand.
+
+| build | soil | carriage rating | ground, 2x8 pad | ground, pad B | ground, pad C | usable on the light pad | usable on the best pad | lift | turn | braced |
+|---|---|---|---|---|---|---|---|---|---|---|
+| TJ4 | sand or gravelly soil (code value) | 5.7k | 3.4k | 5.8k | 9.0k | **3.4k** | 5.7k | the 2x8 pad | pad B | carriage too weak |
+| TJ4 | clay or silt (code value) | 5.7k | 2.6k | 4.3k | 6.8k | **2.6k** | 5.7k | pad B | pad C | carriage too weak |
+| TJ4 | Houston upland clay, typical | 5.7k | 3.9k | 6.6k | 10.3k | **3.9k** | 5.7k | the 2x8 pad | pad B | carriage too weak |
+| TJ4 | Houston upland clay, worst | 5.7k | 1.9k | 3.1k | 4.9k | **1.9k** | 4.9k | pad B | pad C | carriage too weak |
+| TJ4 | Houston bayou or gully edge | 5.7k | 1.1k | 1.8k | 2.8k | **1.1k** | **2.8k** | none in the kit | none in the kit | carriage too weak |
+| TJ12 | sand or gravelly soil (code value) | 3.7k | 3.0k | 5.1k | 8.4k | **3.0k** | **3.7k** | pad B | carriage too weak | carriage too weak |
+| TJ12 | clay or silt (code value) | 3.7k | 2.3k | 3.8k | 6.3k | **2.3k** | **3.7k** | pad B | carriage too weak | carriage too weak |
+| TJ12 | Houston upland clay, typical | 3.7k | 3.4k | 5.8k | 9.6k | **3.4k** | **3.7k** | the 2x8 pad | carriage too weak | carriage too weak |
+| TJ12 | Houston upland clay, worst | 3.7k | 1.6k | 2.7k | 4.6k | **1.6k** | **3.7k** | pad C | carriage too weak | carriage too weak |
+| TJ12 | Houston bayou or gully edge | 3.7k | 0.9k | 1.6k | 2.6k | **0.9k** | **2.6k** | none in the kit | carriage too weak | carriage too weak |
+
+On code clay and firmer the carriage's own rating governs once it stands on pad C. On the worst Houston clay the ground or the carriage governs: TJ4 4,909 lb (21.8 kN), TJ12 3,740 lb (16.6 kN) on pad C. There, a carriage leading a lift needs a pad larger than the kit's, or the lift is shared by more jacks so each carries less.
+
+## Raker soles
+
+A raker pushes the wall sideways and presses its sole into the ground with the same force times the tangent of its angle. The sole (a 4x4 laid flat) spreads that along its grain. Horizontal push (lb) the ground allows under the sole, against the raker's own limit (`docs/tools/rakers.md`).
+
+| height | angle | raker's own limit | set by | sand or gravelly soil (code value) | clay or silt (code value) | Houston upland clay, typical | Houston upland clay, worst | Houston bayou or gully edge |
+|---|---|---|---|---|---|---|---|---|
+| 4 ft | 60 deg | 1.0k | wall plate's nails to the stud | 1.2k | **0.9k** | 1.4k | **0.7k** | **0.4k** |
+| 4 ft | 45 deg | 1.5k | bottom cleat's nails | 2.2k | 1.6k | 2.5k | **1.2k** | **0.7k** |
+| 6 ft | 60 deg | 1.2k | top cleat's nails | 1.2k | **0.9k** | 1.4k | **0.7k** | **0.4k** |
+| 6 ft | 45 deg | 1.5k | bottom cleat's nails | 2.2k | 1.6k | 2.5k | **1.2k** | **0.7k** |
+| 8 ft | 60 deg | 1.2k | top cleat's nails | 1.2k | **0.9k** | 1.4k | **0.7k** | **0.4k** |
+| 8 ft | 45 deg | 1.5k | bottom cleat's nails | 2.2k | 1.6k | 2.5k | **1.2k** | **0.7k** |
+
+Bold: the ground holds less than the raker. A second 4x4 sole beside the first, or a 2x12 under it, doubles or triples the bearing.
+
+## Piers on soft ground
+
+- **A neighbor can sink under a lift.** Lifting one pier unloads it onto its neighbors. On soft clay a neighbor's pad that holds its service load of 5,980 lb (26.6 kN) needs to be 28 in square on the worst Houston clay (24 in at the code value for clay). Look at the neighbors' pads before lifting. Where they are smaller than that, plan the lift on the braced demand (both neighbors unloaded) from the start, and put a jack or a crib under each neighbor before lifting.
+- **A new pier needs a pad sized for the soil, not for the code.** 5,980 lb (26.6 kN) needs 28 in square on the worst Houston clay and 37 in near a bayou or gully. Pad C of the kit is 36 x 22-1/2 in.
+- **The clay moves with water, whatever the load.** Near UH the measured potential vertical rise of the top 10 ft (3.0 m) is 2.8 to 4.8 in [TXDOT-SH35], and trees have pulled the ground down 7 to 8 in under shallow foundations in Houston [TAND-2008]. A level set today will not be level next season: re-check after a wet spell and after a dry one, and leave screw jacks with stroke to spare.
+- **Water at a pad undoes it.** Keep roof water away from every pad and pier; some of the clay near UH is dispersive and washes out ([`geotech.md`](geotech.md)).
+
+## Method and limits
+
+- Hand checks. Pressure taken uniform over the bearing area; an off-center load over the area less twice its offset. A board spreads load along its grain as far as `osj/house.py` allows at the code clay value (more on softer soil, so the figures here are on the low side) and across its full width.
+- The Houston values are short-term (undrained) with a factor of safety of 3; they are screening values from borings 1 to 3 mi away, not a test at the house.
+- Not covered: frost depth (none in Houston; elsewhere a pad on frozen ground can lose its bearing at the thaw), slopes, and the long-term creep of a temporary pad left in place.

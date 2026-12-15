@@ -19,6 +19,8 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 | governed by | toe on the beam's underside: side-grain bearing | solid model: mast, the mast joined only by its fillet weld, on a pad free to part from the base plate |
 | de-rated: beam on the outer third of the lip | 5,680 lb (25.3 kN) | 3,740 lb (16.6 kN) (below the load sized for) |
 | de-rated: beam on one side third of the lip's width | 5,680 lb (25.3 kN) | 3,740 lb (16.6 kN) (below the load sized for) |
+| usable on the ground, clay at the code value (best kit pad; [`soil.md`](../soil.md)) | 5,680 lb (25.3 kN); target: reached on pad C | 3,740 lb (16.6 kN); target: not reached (the carriage) |
+| usable on the ground, worst Houston clay (best kit pad) | 4,910 lb (21.8 kN); target: reached on pad C | 3,740 lb (16.6 kN); target: not reached (the carriage) |
 | lowest hand check | 5,680 lb (25.3 kN): toe on the beam's underside: side-grain bearing | 6,810 lb (30.3 kN): toe on the beam's underside: side-grain bearing |
 | lowest first yield in the solid models rated on | 5,810 lb (25.8 kN) | 3,740 lb (16.6 kN) |
 | target it was sized for | 4,560 lb (20.3 kN) | 6,080 lb (27.0 kN) (**not met**) |
@@ -243,14 +245,19 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | sleeve wall, outside | 2,186 | no hand check | none | 16,010 lb (71.2 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | toe | 3,869 | 2,667 | 1.45 | 9,310 lb (41.4 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | toe | 3,820 | 2,667 | 1.43 | 9,430 lb (41.9 kN) |
+| TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 388,569 | base plate | 5,322 | 4,934 | 1.08 | 6,760 lb (30.1 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 214,197 | base plate | 4,999 | 4,934 | 1.01 | 7,200 lb (32.0 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 105,918 | base plate | 5,191 | 4,934 | 1.05 | 6,930 lb (30.8 kN) |
+| TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 388,569 | mast | 5,369 | 3,078 | 1.74 | 6,520 lb (29.0 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 214,197 | mast | 5,644 | 3,078 | 1.83 | 6,200 lb (27.6 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 105,918 | mast | 5,416 | 3,078 | 1.76 | 6,460 lb (28.7 kN) |
+| TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 388,569 | mast weld, on the throat | 2,828 | 2,940 | 0.96 | 7,430 lb (33.1 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 214,197 | mast weld, on the throat | 2,864 | 2,940 | 0.97 | 7,330 lb (32.6 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 105,918 | mast weld, on the throat | 2,791 | 2,940 | 0.95 | 7,530 lb (33.5 kN) |
+| TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 388,569 | pad under the plate | 102 | 40 | 2.55 | 3,710 lb (16.5 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 214,197 | pad under the plate | 118 | 40 | 2.95 | 3,210 lb (14.3 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 105,918 | pad under the plate | 151 | 40 | 3.77 | 2,500 lb (11.1 kN) |
+| TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 388,569 | pad under the plate, mean over 1 in (25.4 mm) square | 46 | 40 | 1.15 | 8,260 lb (36.7 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 214,197 | pad under the plate, mean over 1 in (25.4 mm) square | 48 | 40 | 1.19 | 7,930 lb (35.3 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 105,918 | pad under the plate, mean over 1 in (25.4 mm) square | 45 | 40 | 1.13 | 8,390 lb (37.3 kN) |
 | TJ12 doubler 0.5 weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 387,800 | base plate | 4,910 | 4,934 | 1.00 | 7,330 lb (32.6 kN) |
@@ -649,10 +656,10 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ12 | collars 1.5x0.237 sleeve contact toe tip | sleeve collars, outside | 0.2 in (5.1 mm) | 4,461 | not run | - | 7,850 lb (34.9 kN) |
 | TJ12 | collars 1.5x0.237 sleeve contact toe tip | sleeve wall, outside | 0.2 in (5.1 mm) | 1,941 | not run | - | 18,030 lb (80.2 kN) |
 | TJ12 | collars 1.5x0.237 sleeve contact toe tip | toe | 0.2 in (5.1 mm) | 3,869 | 2,145 | 1.80 | 9,310 lb (41.4 kN) |
-| TJ12 | doubler 0.5 edge weld fillet pad contact | base plate | 0.2 in (5.1 mm) | 4,999 | 321 | 15.57 | 7,200 lb (32.0 kN) |
-| TJ12 | doubler 0.5 edge weld fillet pad contact | mast | 0.2 in (5.1 mm) | 5,644 | 3,201 | 1.76 | 6,200 lb (27.6 kN) |
-| TJ12 | doubler 0.5 edge weld fillet pad contact | mast weld, on the throat | 0.2 in (5.1 mm) | 2,864 | not run | - | 7,330 lb (32.6 kN) |
-| TJ12 | doubler 0.5 edge weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.2 in (5.1 mm) | 48 | 52 | 0.92 | 7,930 lb (35.3 kN) |
+| TJ12 | doubler 0.5 edge weld fillet pad contact | base plate | 0.15 in (3.8 mm) | 5,322 | 321 | 16.58 | 6,760 lb (30.1 kN) |
+| TJ12 | doubler 0.5 edge weld fillet pad contact | mast | 0.15 in (3.8 mm) | 5,369 | 3,215 | 1.67 | 6,520 lb (29.0 kN) |
+| TJ12 | doubler 0.5 edge weld fillet pad contact | mast weld, on the throat | 0.15 in (3.8 mm) | 2,828 | not run | - | 7,430 lb (33.1 kN) |
+| TJ12 | doubler 0.5 edge weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 46 | 52 | 0.88 | 8,260 lb (36.7 kN) |
 | TJ12 | doubler 0.5 weld fillet pad contact | base plate | 0.15 in (3.8 mm) | 4,910 | 321 | 15.30 | 7,330 lb (32.6 kN) |
 | TJ12 | doubler 0.5 weld fillet pad contact | mast | 0.15 in (3.8 mm) | 5,590 | 3,215 | 1.74 | 6,260 lb (27.8 kN) |
 | TJ12 | doubler 0.5 weld fillet pad contact | mast weld, on the throat | 0.15 in (3.8 mm) | 2,863 | not run | - | 7,340 lb (32.6 kN) |
@@ -776,7 +783,7 @@ Mast joined only by its fillet weld and pad free to part from the plate, the cas
 | TJ12 | 1x6+2 | 0.20 in (5 mm) | 5,210 lb (23.2 kN) | 5,850 lb (26.0 kN) | 14,090 lb (62.7 kN) | 10,290 lb (45.8 kN) | **5,210 lb (23.2 kN)** (below) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x6+3 | 0.20 in (5 mm) | 5,220 lb (23.2 kN) | 6,160 lb (27.4 kN) | 14,110 lb (62.8 kN) | 10,270 lb (45.7 kN) | **5,220 lb (23.2 kN)** (below) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x8+2 | 0.20 in (5 mm) | 5,820 lb (25.9 kN) | 6,450 lb (28.7 kN) | 19,770 lb (87.9 kN) | 13,500 lb (60.1 kN) | **5,820 lb (25.9 kN)** (below) | 6,080 lb (27.0 kN) |
-| TJ12 | as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only | 0.20 in (5 mm) | 6,200 lb (27.6 kN) | 7,330 lb (32.6 kN) | 7,200 lb (32.0 kN) | 7,930 lb (35.3 kN) | **6,200 lb (27.6 kN)** | 6,080 lb (27.0 kN) |
+| TJ12 | as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only | 0.15 in (4 mm) | 6,520 lb (29.0 kN) | 7,430 lb (33.1 kN) | 6,760 lb (30.1 kN) | 8,260 lb (36.7 kN) | **6,520 lb (29.0 kN)** | 6,080 lb (27.0 kN) |
 | TJ12 | as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) | 0.15 in (4 mm) | 6,260 lb (27.8 kN) | 7,340 lb (32.6 kN) | 7,330 lb (32.6 kN) | 8,290 lb (36.9 kN) | **6,260 lb (27.8 kN)** | 6,080 lb (27.0 kN) |
 | TJ12 | as built, 0.75x6+2, 0.75 in (19 mm) doubler welded at its edges only | 0.20 in (5 mm) | 6,760 lb (30.1 kN) | 8,210 lb (36.5 kN) | 7,330 lb (32.6 kN) | 8,080 lb (35.9 kN) | **6,760 lb (30.1 kN)** | 6,080 lb (27.0 kN) |
 | TJ12 | as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) | 0.20 in (5 mm) | 6,620 lb (29.4 kN) | 7,970 lb (35.5 kN) | 7,890 lb (35.1 kN) | 8,070 lb (35.9 kN) | **6,620 lb (29.4 kN)** | 6,080 lb (27.0 kN) |
@@ -791,7 +798,7 @@ Mast joined only by its fillet weld and pad free to part from the plate, the cas
 | TJ4 | as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) | 0.40 in (10 mm) | 6,340 lb (28.2 kN) | 6,830 lb (30.4 kN) | 9,020 lb (40.1 kN) | 7,740 lb (34.4 kN) | **6,340 lb (28.2 kN)** | 4,560 lb (20.3 kN) |
 | TJ4 | as built, 0.75x6+2 | 0.15 in (4 mm) | 4,190 lb (18.6 kN) | 4,340 lb (19.3 kN) | 9,060 lb (40.3 kN) | 7,770 lb (34.6 kN) | **4,190 lb (18.6 kN)** (below) | 4,560 lb (20.3 kN) |
 
-Plates that reach the load sized for: TJ12 on 1.25x8+2 (6,460 lb (28.7 kN)); TJ12 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only (6,200 lb (27.6 kN)); TJ12 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) (6,260 lb (27.8 kN)); TJ12 on as built, 0.75x6+2, 0.75 in (19 mm) doubler welded at its edges only (6,760 lb (30.1 kN)); TJ12 on as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) (6,620 lb (29.4 kN)); TJ4 on 1.25x6+2 (5,900 lb (26.2 kN)); TJ4 on 1.25x8+2 (6,010 lb (26.7 kN)); TJ4 on 1x6+2 (5,080 lb (22.6 kN)); TJ4 on 1x6+3 (5,090 lb (22.6 kN)); TJ4 on 1x8+2 (5,490 lb (24.4 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only (6,060 lb (27.0 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) (5,810 lb (25.8 kN)); TJ4 on as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) (6,340 lb (28.2 kN)). 
+Plates that reach the load sized for: TJ12 on 1.25x8+2 (6,460 lb (28.7 kN)); TJ12 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only (6,520 lb (29.0 kN)); TJ12 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) (6,260 lb (27.8 kN)); TJ12 on as built, 0.75x6+2, 0.75 in (19 mm) doubler welded at its edges only (6,760 lb (30.1 kN)); TJ12 on as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) (6,620 lb (29.4 kN)); TJ4 on 1.25x6+2 (5,900 lb (26.2 kN)); TJ4 on 1.25x8+2 (6,010 lb (26.7 kN)); TJ4 on 1x6+2 (5,080 lb (22.6 kN)); TJ4 on 1x6+3 (5,090 lb (22.6 kN)); TJ4 on 1x8+2 (5,490 lb (24.4 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only (6,060 lb (27.0 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) (5,810 lb (25.8 kN)); TJ4 on as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) (6,340 lb (28.2 kN)). 
 Adopted: TJ4 carries a 0.5 in (12.7 mm) doubler; no thicker or wider base plate is adopted. A doubler is adopted only after three meshes; rows on fewer meshes are trials.
 
 ## Tipping and sliding
@@ -950,7 +957,7 @@ Steel from a Houston steel yard that sells cut lengths over the counter ([SSLP] 
 
 ## Use steps
 
-1. Lay a pad of two 2x8 side by side, longer than the base plate, on firm level ground, its front edge under the beam ([`site_kit.md`](../site_kit.md)).
+1. Lay the pad on level ground, its front edge under the beam: two 2x8 side by side, 24 in (610 mm) long, along the base plate, on firm ground; on clay, and on soft ground of any kind, the site kit's pad B or pad C ([`site_kit.md`](../site_kit.md)), chosen from the carriage's table on [`soil.md`](../soil.md) for the load and the soil. On the worst Houston clay that is pad C for a lift up to 4,910 lb (21.8 kN) and a shared lift (more jacks) beyond it.
 2. Set the base plate on the pad with the toe under the beam as far as it will go, the frame square to the beam, between joists. Grease the mast.
 3. Pump until the toe takes load. Check that the base plate sits flat, the mast is plumb and the toe is fully under the beam's edge.
 4. Lift in short strokes. Follow the beam up with a crib or packers beside the jack, never more than 1/2 in (12.7 mm) behind.

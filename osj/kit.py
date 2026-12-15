@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from .data import WOOD, CM_WET
 from . import house
 
-ACTUAL = {"2x4": (1.5, 3.5), "2x6": (1.5, 5.5), "2x12": (1.5, 11.25), "4x4": (3.5, 3.5)}   # nominal -> actual t, w (in)
+ACTUAL = {"2x4": (1.5, 3.5), "2x6": (1.5, 5.5), "2x8": (1.5, 7.25), "2x12": (1.5, 11.25), "4x4": (3.5, 3.5)}   # nominal -> actual t, w (in)
 GRADE = "SP No.2 2x4/4x4"
 FC_PERP_WET = WOOD[GRADE]["Fc_perp"] * CM_WET["Fc_perp"]       # psi, bearing across the grain, wet service
 DEMAND_WORK = 3040.0      # lb, the worked example's pier load (docs/mcilhenny.md)
@@ -94,7 +94,9 @@ PAD_A = Pad("A", "single pad", [Layer("2x12", 24.0)],
             use="the lowest beams: 1-1/2 in thick, so pad and X1 together stand 3-1/2 in")
 PAD_B = Pad("B", "double pad", [Layer("2x12", 24.0), Layer("2x12", 27.0, n=2, grain="along the beam")],
             use="wherever it fits: 3 in thick; under a 5 in gap its lower layer is bedded 1-1/2 in into the ground")
-PADS = {"A": PAD_A, "B": PAD_B}
+PAD_C = Pad("C", "soft-ground pad", [Layer("2x12", 24.0), Layer("2x12", 36.0, n=2, grain="along the beam"), Layer("2x12", 36.0, n=2)],
+            use="soft clay (docs/soil.md): 4-1/2 in thick, 36 x 22-1/2 in on the ground; bed the lower two layers into the ground where the gap is small")
+PADS = {"A": PAD_A, "B": PAD_B, "C": PAD_C}
 PACKER = Layer("2x6", 8.0)       # flat between the head plate and the beam
 
 

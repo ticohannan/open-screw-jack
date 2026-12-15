@@ -10,7 +10,7 @@
 # solid-model results are those of case f20 (`analysis/03_solid_fea.py`).
 
 # %%
-import sys, pathlib, math
+import sys, pathlib, math, json
 ROOT = pathlib.Path(__file__).resolve().parents[2] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
 import pandas as pd
@@ -89,6 +89,13 @@ for key, c in toe.BUILDS.items():
     for n, lines in ((1, lines1), (4, lines4)):
         for ln in lines:
             krow.append(dict(build=key, carriages=n, **ln))
+from osj import soil as sl
+_dm = json.loads((ROOT / "results/tables/mcilhenny_demand.json").read_text())
+SOIL_DEMANDS = {"lift": _dm["free_required_lb"], "turn": _dm["turn_required_lb"], "braced": _dm["braced_required_lb"]}
+for b_ in brow:                                           # usable load on the ground (docs/soil.md): code clay and the worst Houston clay, on the best kit pad
+    for sk in ("clay", "hou_worst"):
+        r_ = [r for r in toe.soil_rows(toe.BUILDS[b_["build"]], SOIL_DEMANDS, rating=b_["rating_lb"]) if r["soil_key"] == sk][0]
+        b_[f"usable_{sk}_lb"] = round(r_["usable_best_lb"], -1); b_[f"pad_for_target_{sk}"] = r_[f"pad_for_{'turn' if b_['target_lb'] <= SOIL_DEMANDS['turn'] else 'braced'}"]
 builds = pd.DataFrame(brow); builds.to_csv(TAB / "toe_builds.csv", index=False)
 checks = pd.DataFrame(crow); checks.to_csv(TAB / "toe_checks.csv", index=False)
 pieces = pd.DataFrame(prow); pieces.to_csv(TAB / "toe_pieces.csv", index=False)
@@ -174,6 +181,9 @@ row("governed by", lambda r: r.governed_by)
 for cs_, nm_ in toe.DERATE_CASES.items():
     col_ = "rating_" + cs_.replace(" ", "_") + "_lb"
     row(f"de-rated: {nm_}", lambda r, col_=col_: (lbf(getattr(r, col_)) + ("" if getattr(r, col_) >= r.target_lb else " (below the load sized for)")) if getattr(r, col_) == getattr(r, col_) else "not run")
+PADWORD = lambda w: {"carriage too weak": "not reached (the carriage)", "none in the kit": "not reached (needs a pad larger than the kit's)"}.get(w, f"reached on {w}")
+row("usable on the ground, clay at the code value (best kit pad; [`soil.md`](../soil.md))", lambda r: lbf(r.usable_clay_lb) + "; target: " + PADWORD(r.pad_for_target_clay))
+row("usable on the ground, worst Houston clay (best kit pad)", lambda r: lbf(r.usable_hou_worst_lb) + "; target: " + PADWORD(r.pad_for_target_hou_worst))
 row("lowest hand check", lambda r: f"{lbf(r.hand_rating_lb)}: {r.hand_governed_by}")
 row("lowest first yield in the solid models rated on", lambda r: lbf(r.solid_lowest_lb) if r.solid_lowest_lb == r.solid_lowest_lb else "not run")
 row("target it was sized for", lambda r: lbf(r.target_lb) + ("" if r.meets_target else " (**not met**)"))
@@ -378,7 +388,9 @@ L += ["Steel from a Houston steel yard that sells cut lengths over the counter (
       "8. **Fit:** slide the sleeve onto the mast, stand the jack on the base plate under the seat plate, and check that the toe clears the base plate by 1/8 in with the jack down and that the frame runs up the mast without binding.",
       "9. **Finish:** paint everything except the mast and the sleeve's bore; grease those.", "",
       "## Use steps", "",
-      "1. Lay a pad of two 2x8 side by side, longer than the base plate, on firm level ground, its front edge under the beam ([`site_kit.md`](../site_kit.md)).",
+      f"1. Lay the pad on level ground, its front edge under the beam: two 2x8 side by side, {toe.GROUND_PAD.length:g} in long, along the base plate, on firm ground; "
+      "on clay, and on soft ground of any kind, the site kit's pad B or pad C ([`site_kit.md`](../site_kit.md)), chosen from the carriage's table on [`soil.md`](../soil.md) for the load and the soil. "
+      f"On the worst Houston clay that is pad C for a lift up to {lbf(builds.usable_hou_worst_lb.max())} and a shared lift (more jacks) beyond it.",
       "2. Set the base plate on the pad with the toe under the beam as far as it will go, the frame square to the beam, between joists. Grease the mast.",
       "3. Pump until the toe takes load. Check that the base plate sits flat, the mast is plumb and the toe is fully under the beam's edge.",
       "4. Lift in short strokes. Follow the beam up with a crib or packers beside the jack, never more than 1/2 in behind.",

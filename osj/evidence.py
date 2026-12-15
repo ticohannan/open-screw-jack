@@ -138,6 +138,17 @@ C = [
          missing="Any drop or shock test. Measured damping. Floors and walls sharing a lost support between beam lines. The sideways push that goes with a support being knocked out. "
                  "Joists: their neighbors share through the floor boards, which the beam model does not describe.",
          tables=dict(hand=[("step_stiffness", "build")], model=[("step_ratings", "build"), ("step_lost_support", None)])),
+    dict(id="ground", title="The ground under each pad, crib, carriage, shore and raker",
+         page="soil.md",
+         question="On which soils does the ground under a tool give out before the tool, and which pad or base brings each McIlhenny load within what the ground allows?",
+         how="Hand checks of pressure on five soils: the code's presumptive values for sand and for clay (North America), and three Houston cases from the TxDOT borings "
+             "near the house and the University of Houston (undrained strength x 5.14 / 3, the weakest band of the top 6 ft: typical, worst, bayou edge). Each pad's bearing "
+             "area by how far its boards spread load along their grain; an off-center load (the toe-jack carriage) over the area less twice its offset. The usable load is "
+             "the lower of the tool's rating and the ground's.",
+         assumes="Uniform pressure on the effective area; short-term (undrained) strength with a factor of safety of 3; borings 1 to 3 mi from the house stand for its lot.",
+         missing="No test at the house (a pocket penetrometer or a boring would replace the Houston rows). Seasonal heave and shrinkage are set out but not part of any rating. "
+                 "Pads left under a load for weeks (creep, consolidation) are not covered.",
+         tables=dict(hand=[("soil_ground_limits", None), ("soil_toe_carriage", None), ("soil_rakers", None)])),
 ]
 
 TOOLS = [
@@ -207,6 +218,13 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-15", item="site kit, toe-jack carriage, shores, rakers", kind="rating",
+         was="Every pad was checked at one soil value, the code's 1,500 psf for clay; the toe-jack carriage's use steps put it on two 2x8 on any firm ground, and a shore on pad A.",
+         now="A new page puts every ground-bearing piece on five soils, two code values and three Houston cases from the borings near the house. The usable load is the lower of the tool and the ground. "
+             "The carriage on its two 2x8 holds less than its rating on every soil; on clay it stands on pad B or the new pad C (three layers of 2x12, 36 x 22-1/2 in on the ground), "
+             "chosen from the table. On the worst Houston clay the ground under pad A holds less than any shore, so shores stand on pad B or C there.",
+         why="The steel and wood ratings assumed the ground would hold. Near the University of Houston the 10th-percentile clay allows about 1,100 psf, under the code value, and by a bayou about 600 psf.",
+         page="soil.md"),
     dict(date="2026-12-15", item="toe-jack carriage (TJ4)", kind="design",
          was="TJ4's mast and jack stood on the 3/4 in base plate; the rated case (the mast held only by its fillet weld, on a pad free to part from the plate) gave first yield at 4,190 lb, under the 4,560 lb target.",
          now="A 1/2 in doubler is welded on top of the base plate under the mast and the jack, from the plate's back end to the jack's front edge. On three meshes (0.3, 0.2, 0.15 in), fused and with its perimeter weld alone, "

@@ -12,6 +12,7 @@ Ground-contact pressure-treated Southern Yellow Pine, No.2 or better, as sold ov
 |---|---|
 | 2x4 | 1-1/2 in (38 mm) x 3-1/2 in (89 mm) |
 | 2x6 | 1-1/2 in (38 mm) x 5-1/2 in (140 mm) |
+| 2x8 | 1-1/2 in (38 mm) x 7-1/4 in (184 mm) |
 | 2x12 | 1-1/2 in (38 mm) x 11-1/4 in (286 mm) |
 | 4x4 | 3-1/2 in (89 mm) x 3-1/2 in (89 mm) |
 
@@ -27,6 +28,7 @@ The worked example is one pier of the McIlhenny house (`docs/mcilhenny.md`): 3,0
 |---|---|---|
 | Pad A | one 2x12, 24 in (610 mm) long | grain across the beam; hole in the middle: 2 in (51 mm) for X1, 3 in (76 mm) for X2 (hole saw) |
 | Pad B | pad A, plus two 2x12 27 in (686 mm) long | the two lower boards lie side by side, grain along the beam, the joint under the middle of pad A; cut a half-round 2 in (51 mm) notch (X2: 3 in (76 mm)) in each board's edge at mid-length so the hole goes through; fasten pad A to them with eight 2-1/2 in deck screws, clear of the hole |
+| Pad C | pad B, plus two 2x12 36 in (914 mm) long under it | for soft clay: the bottom boards lie side by side across the beam, under pad B's boards; cut the same notches; screw pad B's boards to them with eight 2-1/2 in deck screws. 4-1/2 in (114 mm) thick: bed the lower layers into the ground where the gap is small |
 
 The hole in the ground under the pad is 1.9 in (48 mm) across for X1 and 2.875 in (73 mm) for X2, 5 in (127 mm) deep below the top of the ground under pad A; see `docs/coring_press.md`.
 
@@ -34,12 +36,15 @@ The hole in the ground under the pad is 1.9 in (48 mm) across for X1 and 2.875 i
 |---|---|---|---|---|---|
 | X1 | A | 1-1/2 in (38 mm) | 21.3 x 11.2 in (540 x 286 mm) | 1,854 psf (89 kPa) **over** | 3,708 psf (178 kPa) **over** |
 | X1 | B | 3 in (76 mm) | 22.5 x 27.0 in (572 x 686 mm) | 724 psf (35 kPa) ok | 1,449 psf (69 kPa) ok |
+| X1 | C | 4-1/2 in (114 mm) | 36.0 x 22.5 in (914 x 572 mm) | 543 psf (26 kPa) ok | 1,085 psf (52 kPa) ok |
 | X2 | A | 1-1/2 in (38 mm) | 23.3 x 11.2 in (591 x 286 mm) | 1,719 psf (82 kPa) **over** | 3,438 psf (165 kPa) **over** |
 | X2 | B | 3 in (76 mm) | 22.5 x 27.0 in (572 x 686 mm) | 729 psf (35 kPa) ok | 1,458 psf (70 kPa) ok |
+| X2 | C | 4-1/2 in (114 mm) | 36.0 x 22.5 in (914 x 572 mm) | 545 psf (26 kPa) ok | 1,090 psf (52 kPa) ok |
 
 Each board spreads load along its grain only as far as it can before it bends or shears: 8.6 in (219 mm) past the piece above for a 2x laid flat (`osj/house.py`); across its grain it is counted over its full width.
 
 - **Pad B is the standard pad.** It keeps the soil at or under 1,500 psf (72 kPa) at the braced demand. It is 3 in (76 mm) thick.
+- **Pad C is for soft clay.** It holds the braced demand at 1,090 psf (52 kPa). What each pad and crib carries on weaker ground, Houston's clay among it, is on [`soil.md`](soil.md).
 - **Pad A is for the lowest beams.** It is 1-1/2 in (38 mm) thick and is over the presumptive soil value even at the working load, so it beds into the ground: expect to lose part of the first stroke, re-shim, and do not leave a pier on it.
 - **Under a 5 in (127 mm) gap:** X1 stands 2 in (51 mm) on its pad. Pad A and X1 take 3-1/2 in (89 mm) and leave 1-1/2 in (38 mm) for the packer. Pad B and X1 take 5 in (127 mm): scrape a flat recess 22-1/2 in (572 mm) x 27 in (686 mm) and 1-1/2 in (38 mm) deep for the two lower boards, so that pad A sits at ground level, or use pad B only where the gap is 5-1/4 in (133 mm) or more.
 

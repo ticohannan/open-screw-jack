@@ -246,6 +246,8 @@ The rocker head is a top plate lagged to the beam that turns on a 1 in bar; piec
 
 - A single 2x12 pad under an X jack puts up to {padA_psf:,.0f} psf on the ground at {lb(HOLD)}; the double pad keeps it to
   {padB_psf:,.0f} psf at {lb(BRACED)}, under the {soil:,.0f} psf that page takes for the soil. Sizes and cut lists: [`site_kit.md`](site_kit.md).
+  On softer ground, Houston's clay among it, the ground can give out before any tool: the load each pad, crib, carriage, shore and raker can be used at on
+  five soils, and the pad each McIlhenny load needs, are on [`soil.md`](soil.md).
 - The packer is a 2x6 flat between the head plate and the beam. No more than {kit.MAX_LOOSE_SHIMS} loose {kit.inch(kit.SHIM)} shims; past that, a 2x flat.
 - Wet lumber crushes sooner than dry. The wet rows are on [`low_clearance.md`](low_clearance.md) and [`solid_cases.md`](solid_cases.md).
 

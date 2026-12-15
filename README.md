@@ -172,6 +172,7 @@ The full list with numbers and figures is in [`docs/findings.md`](docs/findings.
 | `docs/` | `mcilhenny.md`, `low_clearance.md`, `supplies.md`, `ranking.md`, `cost.md`, `optimization.md`, `tall_lifts.md`, `findings.md`, `methods.md`, `bibliography.md`, `portfolio/`, `design_sheets/`, `decision_table.md` |
 | `docs/explorer/` | `index.html`: one browsable page with the selector, every portfolio page, the house loads, cost and ranking, low gaps and joists, tall lifts, supplies and the SolidWorks hand-off. Open it locally in any browser. |
 | `tools/` | `doc_check.py` and `origin_check.py` (run before every commit), `make_notebooks.py`, and `build_site.py`, which turns the Markdown pages into the web site (`python tools/build_site.py`, output in `_site/`, not committed) |
+| `docs/soil.md` | What the ground allows under every pad, crib, carriage, shore and raker on five soils: the code values for sand and clay anywhere in North America, and Houston's clay near the University of Houston (typical, worst, bayou edge); pier pads and neighbors on soft ground |
 | `data/geotech/`, `docs/geotech.md` | Public TxDOT borings near Scott St at I-45 (the reports, the transcribed logs, sources of more data) and the expected soil profile for old pier-and-beam houses there, with a map (`docs/geotech/map.html`) |
 | `osj/evidence.py`, `docs/evidence.md` | The engineering record: each consideration, its method and gaps, coverage per build, how the designs changed |
 | `handoff/solidworks/` | `HANDOVER.md` (the runbook), part, assembly and study specs for the SolidWorks + Claude kit, checked with that kit's offline tools; a copy script; the kit tools still to build; a test matrix |
@@ -190,6 +191,7 @@ python analysis/05_design_sheets.py
 python analysis/06_explorer.py
 python analysis/07_findings.py
 python analysis/08_tall_lifts.py
+python analysis/28_geotech.py
 python analysis/09_mcilhenny.py
 python analysis/10_optimize.py
 python analysis/11_cost_ranking.py
@@ -210,18 +212,18 @@ python analysis/tools/T04_cribs.py
 python analysis/tools/T05_toe_carriage.py
 python analysis/tools/T06_needles.py
 python analysis/tools/T07_rakers.py
+python analysis/29_soil.py
 python analysis/22_guide.py
 python analysis/23_evidence.py
 python analysis/24_story.py
 python analysis/25_fabrication.py
 python analysis/26_step_load.py
 python analysis/27_diagnose.py
-python analysis/28_geotech.py
 python analysis/tools/T99_index.py
 ```
 
 `10_optimize.py` reads the demand written by `09`; `11`, `12` and `15` read the tables of `01`, `02`, `03` and `09`; `16` reads `15`; run `06` again before `13`; `22` reads the tables of `08`, `19`, `21`, `T03` and `T04`.
-`28_geotech.py` reads `data/geotech/`; its SH 35 tables are pulled from the report by `python tools/geotech_extract_sh35.py` (about 3 min, needs pdfplumber).
+`28_geotech.py` reads `data/geotech/` and runs before `09` because the tool pages and `29_soil.py` read its soil profile; its SH 35 tables are pulled from the report by `python tools/geotech_extract_sh35.py` (about 3 min, needs pdfplumber).
 `python analysis/03_solid_fea.py f6` runs one solid case alone (here the recessed-nut base plates); `OSJ_F2_KEYS=C1` limits the cap-plate case to one design, and `OSJ_STACK_KEYS=C1A` reruns the stack model for one design.
 
 The plastic and contact cases (`f2e`, `f6e`, `f10`, `f11`) and the tall bonded model (`f5t`) are heavy; each case's header in `analysis/03_solid_fea.py` lists its options, and `docs/solid_cases.md` shows which mesh made each published figure.
