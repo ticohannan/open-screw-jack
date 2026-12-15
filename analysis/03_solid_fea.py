@@ -1853,6 +1853,9 @@ if want("f20"):
         J = c.J; ta, ha = c.arm; tf, wf = c.front; tb, wb = c.base; m, sl = c.mast_pipe, c.sleeve_pipe
         key_c = key.replace(f" doubler {c.doubler:g}" + (" edge" if DBL_EDGE else ""), "") if c.doubler else key      # the carriage model does not see the doubler
         key_m = key.replace(f" collars {F20_COL.replace(',', 'x')}", "") if F20_COL else key                         # the mast model does not see the collars
+        F20_TAG = os.environ.get("OSJ_F20_TAG", "")             # a label for a repeat of a run on another solver or machine ("linux gpu"): its own folder and rows, never rated on
+        if F20_TAG:
+            key, key_c, key_m = (k_ + f" run {F20_TAG}" for k_ in (key, key_c, key_m))
         zs = c.z_seat + toe.SEAT_T + ha - c.sleeve_len; zt = c.toe_low - tb; za = c.z_seat + toe.SEAT_T
         chk = {q["mode"]: q["allowable"] for q in c.checks()}
         hand = lambda mode, fy: fy / next(v for k_, v in chk.items() if k_.startswith(mode)) * 1000.0      # nominal psi per 1,000 lb on the toe
