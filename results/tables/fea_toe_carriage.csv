@@ -354,6 +354,11 @@ TJ4 doubler 0.75 weld fillet pad contact,mast and base,mast,0.4,58757,5520.0,404
 TJ4 doubler 0.75 weld fillet pad contact,mast and base,"mast weld, on the throat",0.4,58757,3073.0,3541.0,6830.0
 TJ4 doubler 0.75 weld fillet pad contact,mast and base,pad under the plate,0.4,58757,149.0,43.0,2540.0
 TJ4 doubler 0.75 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.4,58757,48.9,43.0,7740.0
+TJ4 doubler 0.5 weld fillet pad contact,mast and base,base plate,0.3,84962,4394.0,4479.0,8190.0
+TJ4 doubler 0.5 weld fillet pad contact,mast and base,mast,0.3,84962,6249.0,4044.0,5600.0
+TJ4 doubler 0.5 weld fillet pad contact,mast and base,"mast weld, on the throat",0.3,84962,3401.0,3541.0,6170.0
+TJ4 doubler 0.5 weld fillet pad contact,mast and base,pad under the plate,0.3,84962,87.0,43.0,4350.0
+TJ4 doubler 0.5 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,84962,43.5,43.0,8700.0
 TJ4 pad contact,mast and base,base plate,0.15,247441,3997.0,4479.0,9010.0
 TJ4 pad contact,mast and base,base plate,0.2,122374,3831.0,4479.0,9400.0
 TJ4 pad contact,mast and base,base plate,0.3,48679,3884.0,4479.0,9270.0
