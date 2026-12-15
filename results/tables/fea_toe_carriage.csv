@@ -150,10 +150,15 @@ TJ12 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve wall, outside",0.
 TJ12 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve wall, outside",0.3,83161,2186.0,,16010.0
 TJ12 collars 1.5x0.237 sleeve contact toe tip,carriage,toe,0.2,203107,3869.0,2667.0,9310.0
 TJ12 collars 1.5x0.237 sleeve contact toe tip,carriage,toe,0.3,83161,3820.0,2667.0,9430.0
+TJ12 doubler 0.5 weld fillet pad contact,mast and base,base plate,0.3,105232,4823.0,4934.0,7460.0
 TJ12 doubler 0.5 weld fillet pad contact,mast and base,base plate,0.4,69677,4577.0,4934.0,7870.0
+TJ12 doubler 0.5 weld fillet pad contact,mast and base,mast,0.3,105232,5624.0,3078.0,6220.0
 TJ12 doubler 0.5 weld fillet pad contact,mast and base,mast,0.4,69677,5655.0,3078.0,6190.0
+TJ12 doubler 0.5 weld fillet pad contact,mast and base,"mast weld, on the throat",0.3,105232,2999.0,2940.0,7000.0
 TJ12 doubler 0.5 weld fillet pad contact,mast and base,"mast weld, on the throat",0.4,69677,3158.0,2940.0,6650.0
+TJ12 doubler 0.5 weld fillet pad contact,mast and base,pad under the plate,0.3,105232,89.0,40.0,4250.0
 TJ12 doubler 0.5 weld fillet pad contact,mast and base,pad under the plate,0.4,69677,147.0,40.0,2570.0
+TJ12 doubler 0.5 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,105232,46.0,40.0,8230.0
 TJ12 doubler 0.5 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.4,69677,50.6,40.0,7490.0
 TJ12 pad contact,mast and base,base plate,0.15,299894,4516.0,4934.0,7970.0
 TJ12 pad contact,mast and base,base plate,0.2,147982,4431.0,4934.0,8130.0
