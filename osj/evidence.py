@@ -240,6 +240,12 @@ HISTORY = [
              "chosen from the table. On the worst Houston clay the ground under pad A holds less than any shore, so shores stand on pad B or C there.",
          why="The steel and wood ratings assumed the ground would hold. Near the University of Houston the 10th-percentile clay allows about 1,100 psf, under the code value, and by a bayou about 600 psf.",
          page="soil.md"),
+    dict(date="2026-12-15", item="Houston soil cases (site soil)", kind="rating",
+         was="The Houston cases came from borings south and west of the site: Spur 5 beside UH, SH 288 and older logs. Typical upland clay allowed 2,227 psf, the bayou edge 617 psf.",
+         now="Four downtown reports join them: St. Emanuel St (1.0-1.2 mi north-west of the site), I-45 Segment 3 and two UPRR crossings of IH 10 (1.7-3.1 mi). "
+             "The worst upland case is unchanged at 1,086 psf; typical upland clay now allows 2,409 psf and the bayou edge 666 psf. The page also gives the expected water table at the site, about 18-23 ft down.",
+         why="Logs on the other side of the site, and nearly as close as the UH ones, test whether the UH borings stand for the house; they agree on the worst case.",
+         page="geotech.md"),
     dict(date="2026-12-15", item="toe-jack carriage (TJ4)", kind="design",
          was="TJ4's mast and jack stood on the 3/4 in base plate; the rated case (the mast held only by its fillet weld, on a pad free to part from the plate) gave first yield at 4,190 lb, under the 4,560 lb target.",
          now="A 1/2 in doubler is welded on top of the base plate under the mast and the jack, from the plate's back end to the jack's front edge. On three meshes (0.3, 0.2, 0.15 in), fused and with its perimeter weld alone, "

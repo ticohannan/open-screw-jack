@@ -5,7 +5,8 @@
 # Run from the repo root:  `python analysis/28_geotech.py`  (a few seconds; needs pyproj)
 #
 # Reads the boring data in `data/geotech/` (the SH 35 logs pulled from the report's text layer by
-# `tools/geotech_extract_sh35.py`, and the SH 288 logs read from the scans), places every boring on the map,
+# `tools/geotech_extract_sh35.py`, the downtown NHHIP reports pulled by `tools/geotech_extract_nhhip.py`, and the SH 288
+# logs read from the scans), places every boring on the map,
 # measures its distance to Scott St at I-45, and builds an expected soil profile for old pier-and-beam houses
 # there: a typical value and a worst value for each depth band. Writes `results/tables/geotech_*.csv`,
 # `results/figs/geotech_*.png`, `docs/geotech.md` and the interactive map `docs/geotech/map.html`.
@@ -23,6 +24,7 @@ from pyproj import Transformer
 from osj import geotech as gt, house
 from osj.kit import psf
 
+BORING_TAGS = ("TXDOT-SH35", "TXDOT-086", "TXDOT-085", "TXDOT-022", "TXDOT-3B", "TXDOT-SEG3", "TXDOT-UPRR2", "TXDOT-UPRRWB")
 DATA, TAB, FIG, DOC = ROOT / "data/geotech", ROOT / "results/tables", ROOT / "results/figs", ROOT / "docs"
 for d in (TAB, FIG):
     d.mkdir(parents=True, exist_ok=True)
@@ -62,8 +64,20 @@ for r in oth.itertuples():
     else:
         x, y = TO_WGS[int(r.crs)].transform(r.x, r.y); olat.append(y); olon.append(x)
 oth = oth.assign(lat=olat, lon=olon)
-bor = pd.concat([bor, oth[["tag", "boring", "lat", "lon", "ground_elev_ft", "depth_ft", "fill_ft", "water_ft", "water_note", "setting", "note"]]],
-                ignore_index=True)
+# downtown NHHIP reports (St. Emanuel St, I-45 Segment 3, UPRR at IH 10): setting from fill and ground elevation, as for SH 35
+nh = pd.read_csv(DATA / "nhhip_borings.csv")
+nlat, nlon = [], []
+for r in nh.itertuples():
+    if pd.isna(r.x):
+        nlat.append(np.nan); nlon.append(np.nan)
+    elif int(r.crs) == 4326:
+        nlat.append(r.y); nlon.append(r.x)
+    else:
+        x, y = TO_WGS[int(r.crs)].transform(r.x, r.y); nlat.append(y); nlon.append(x)
+nh = nh.assign(lat=nlat, lon=nlon, note=nh.loc_note)
+nh["setting"] = np.where(nh.fill_ft > gt.FILL_MAX_FT, "fill", np.where(nh.ground_elev_ft < gt.BAYOU_ELEV_FT, "bayou low ground", "upland"))
+cols = ["tag", "boring", "lat", "lon", "ground_elev_ft", "depth_ft", "fill_ft", "water_ft", "water_note", "setting", "note"]
+bor = pd.concat([bor, oth[cols], nh[cols]], ignore_index=True)
 bor["dist_mi"] = [gt.miles(a, b) if not pd.isna(a) else np.nan for a, b in zip(bor.lat, bor.lon)]
 bor = bor.sort_values("dist_mi", na_position="last").reset_index(drop=True)
 bor.round(5).to_csv(TAB / "geotech_borings.csv", index=False)
@@ -76,7 +90,7 @@ reported = pd.read_csv(DATA / "reported.csv")
 # ## Samples: one table for all reports, with strength in psf and the liquidity index
 
 # %%
-a = pd.read_csv(DATA / "sh35_samples.csv").assign(tag="TXDOT-SH35", source="text layer")
+a = pd.read_csv(DATA / "sh35_samples.csv").assign(tag="TXDOT-SH35", source="log text layer")
 b = pd.read_csv(DATA / "read_from_scans/0598-01-086_macgregor_holcombe.csv").assign(tag="TXDOT-086", source="read from scan")
 c = pd.read_csv(DATA / "read_from_scans/sh288_other.csv").assign(source="read from scan")
 # 1969 laboratory logs on the 1977 as-built plans: cohesion (psi) and friction angle from the test; moisture digitized from the plotted dots
@@ -84,11 +98,15 @@ h69 = pd.read_csv(DATA / "read_from_scans/0598-01-022_1969_holcombe_ost.csv").as
 h69["deviator"] = 2 * h69.cohesion_psi          # so that Su = cohesion (friction ignored: a lower bound at these depths)
 
 c["tag"] = c.report.map(CSJ_TAG)
-smp = pd.concat([a, b, c.drop(columns=["report"]), h69.drop(columns=["cohesion_psi"])], ignore_index=True)
+nsm = pd.read_csv(DATA / "nhhip_samples.csv").drop(columns=["page"])
+fug = pd.read_csv(DATA / "read_from_scans/0027-13-200_fugro_b45_b59.csv").drop(columns=["note"]).assign(tag="TXDOT-3B", source="read from scan")
+smp = pd.concat([a, b, c.drop(columns=["report"]), h69.drop(columns=["cohesion_psi"]), nsm, fug], ignore_index=True)
 smp["pp_cap"] = smp.pp_tsf.astype(str).str.endswith("+")
 smp["pp"] = pd.to_numeric(smp.pp_tsf.astype(str).str.rstrip("+"), errors="coerce")
 for col in ("MC", "LL", "PI", "deviator", "lat_press", "wet_den", "depth_ft"):
     smp[col] = pd.to_numeric(smp[col], errors="coerce")
+zero_dev = smp[smp.deviator <= 0]            # Segment 3 prints 0.0 in the deviator column where no test was run
+smp.loc[smp.deviator <= 0, "deviator"] = np.nan
 smp["su_lab_psf"] = gt.su_from_deviator_psf(smp.deviator)
 smp["su_pp_psf"] = gt.su_from_pp_psf(smp.pp)
 smp["su_psf"] = smp.su_lab_psf          # statistics use lab tests (UC, UU) only: near the site the pocket penetrometer read about twice the lab value
@@ -157,9 +175,32 @@ exp["q_allow_worst_psf"] = gt.pad_allowable_psf(exp.su_worst_psf)
 exp["q_allow_bayou_psf"] = gt.pad_allowable_psf(exp.su_bayou_psf)
 exp.round(1).to_csv(TAB / "geotech_expected_profile.csv", index=False)
 
-# groundwater: every reading, nearest first
-gw = bor[~bor.water_ft.isna()][["tag", "boring", "dist_mi", "setting", "water_ft", "water_note"]]
+# groundwater: every reading, nearest first, with its kind and the water's elevation
+yr = {r.tag: int(__import__("re").findall(r"(\d{4})", str(r.year).split("borings")[-1])[0]) for r in rep.itertuples()}
+yr_end = {r.tag: int(__import__("re").findall(r"(\d{4})", str(r.year))[-1]) for r in rep.itertuples()}
+gw = bor[~bor.water_ft.isna()][["tag", "boring", "dist_mi", "setting", "ground_elev_ft", "water_ft", "water_note"]].copy()
+gw["kind"] = np.where(gw.water_note.str.contains("piezometer"), "piezometer",
+                      np.where(gw.water_note.str.contains("min after"), "minutes after drilling", "during drilling"))
+gw["water_elev_ft"] = gw.ground_elev_ft - gw.water_ft
+gw["year"] = gw.tag.map(yr)
 gw.round(2).to_csv(TAB / "geotech_groundwater.csv", index=False)
+
+# expected water table at the site: upland readings that had time to settle, within WATER_MI, since WATER_SINCE, weighted 1/d^2.
+# Two ways: the water's elevation (minus the site's ground elevation), and the depth itself. UPRR borings are left out of the
+# elevation way (some of their ground elevations come from Google Earth).
+wsel = gw[(gw.setting == "upland") & (gw.dist_mi <= gt.WATER_MI) & (gw.year >= gt.WATER_SINCE) & (gw.kind != "during drilling")]
+west = []
+for kind, d in [("piezometers", wsel[wsel.kind == "piezometer"]), ("10-15 min after drilling", wsel[wsel.kind == "minutes after drilling"]),
+                ("both", wsel)]:
+    wt = 1 / np.maximum(d.dist_mi, 0.25) ** gt.IDW_POWER
+    de = d[~d.tag.str.startswith("TXDOT-UPRR")]; we = 1 / np.maximum(de.dist_mi, 0.25) ** gt.IDW_POWER
+    el = float((de.water_elev_ft * we).sum() / we.sum())
+    near = d.nsmallest(3, "dist_mi")
+    west.append(dict(basis=kind, n=len(d), n_tags=d.tag.nunique(), water_elev_ft=el, depth_from_elev_ft=gt.SITE_GROUND_ELEV_FT - el,
+                     depth_idw_ft=float((d.water_ft * wt).sum() / wt.sum()), depth_min_ft=d.water_ft.min(), depth_max_ft=d.water_ft.max(),
+                     nearest=", ".join(f"{r.boring} {r.water_ft:g} ft at {r.dist_mi:.1f} mi" for r in near.itertuples())))
+west = pd.DataFrame(west)
+west.round(1).to_csv(TAB / "geotech_water_estimate.csv", index=False)
 reported.to_csv(TAB / "geotech_reported.csv", index=False)
 rep.round(2).to_csv(TAB / "geotech_reports.csv", index=False)
 
@@ -168,12 +209,13 @@ rep.round(2).to_csv(TAB / "geotech_reports.csv", index=False)
 
 # %%
 COL = {"TXDOT-SH35": "#1f77b4", "TXDOT-086": "#d62728", "TXDOT-085": "#9467bd", "TXDOT-027": "#2ca02c", "MCC-1977": "#8c564b",
-       "TXDOT-046": "#7f7f7f", "THD-1970": "#bcbd22", "TXDOT-012": "#17becf", "TXDOT-022": "#ff7f0e", "TXDOT-094": "#e377c2"}
+       "TXDOT-046": "#7f7f7f", "THD-1970": "#bcbd22", "TXDOT-012": "#17becf", "TXDOT-022": "#ff7f0e", "TXDOT-094": "#e377c2",
+       "TXDOT-3B": "#00a087", "TXDOT-SEG3": "#3c5488", "TXDOT-UPRR2": "#f39b7f", "TXDOT-UPRRWB": "#b09c85"}
 MARK = {"upland": "o", "fill": "s", "bayou bank": "v", "bayou low ground": "v"}
 kx = math.cos(math.radians(gt.SITE_LAT))
 fig, axes = plt.subplots(1, 2, figsize=(13, 7.5), gridspec_kw=dict(width_ratios=[1, 1.15]))
-for ax, (x0, x1, y0, y1), title in ((axes[0], (-95.41, -95.32, 29.575, 29.745), "All located borings and reports"),
-                                    (axes[1], (-95.385, -95.325, 29.690, 29.742), "Within about 3 mi of the site")):
+for ax, (x0, x1, y0, y1), title in ((axes[0], (-95.41, -95.32, 29.575, 29.785), "All located borings and reports"),
+                                    (axes[1], (-95.39, -95.32, 29.690, 29.785), "Within about 3 mi of the site")):
     for (tag, st), d in bor.dropna(subset=["lat"]).groupby(["tag", "setting"]):
         ax.scatter(d.lon, d.lat, s=22, c=COL.get(tag, "k"), marker=MARK.get(st, "o"), edgecolors="k", linewidths=0.3,
                    label=f"{tag} ({st})", zorder=3)
@@ -188,7 +230,8 @@ for ax, (x0, x1, y0, y1), title in ((axes[0], (-95.41, -95.32, 29.575, 29.745), 
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect(1 / kx)
     ax.set_xlabel("longitude"); ax.set_ylabel("latitude"); ax.set_title(title, fontsize=10); ax.grid(alpha=0.2)
 for txt, la, lo in (("SH 35 / Spur 5\n(beside UH)", 29.7120, -95.3660), ("SH 288 at MacGregor,\nHolcombe and OST", 29.6915, -95.4070),
-                    ("SH 288 at IH 610", 29.6845, -95.3790), ("Almeda-Holmes 1977", 29.6520, -95.4080), ("SH 288 Reed to Orem", 29.648, -95.3790)):
+                    ("SH 288 at IH 610", 29.6845, -95.3790), ("Almeda-Holmes 1977", 29.6520, -95.4080), ("SH 288 Reed to Orem", 29.648, -95.3790),
+                    ("St. Emanuel St", 29.7440, -95.4010), ("I-45 Segment 3\n(downtown)", 29.7640, -95.4010), ("UPRR at IH 10", 29.7790, -95.3700)):
     axes[0].annotate(txt, (lo, la), fontsize=7)
 h, l = axes[1].get_legend_handles_labels()
 axes[1].legend(h, l, fontsize=7, loc="upper left", bbox_to_anchor=(1.02, 1.0), framealpha=0.9)
@@ -308,7 +351,7 @@ A = L.append
 A("# Site soil near the McIlhenny house (Scott St at I-45, Houston)\n")
 A("Written by `analysis/28_geotech.py` from the public TxDOT borings in `data/geotech/`. Screening level: no boring was drilled at the house. "
   "The numbers are what nearby logs show, set out so a pier-and-beam repair can be planned for the bad case, not the average one. "
-  "Old houses on undisturbed ground are assumed, so logs from 1977 to 2022 are all treated as describing the same ground.\n")
+  f"Old houses on undisturbed ground are assumed, so logs from {min(yr[t] for t in BORING_TAGS)} to {max(yr_end[t] for t in BORING_TAGS)} are all treated as describing the same ground.\n")
 A("![Map of borings](../results/figs/geotech_map.png)\n")
 A(f"Interactive map: [`docs/geotech/map.html`](geotech/map.html) (open in a browser; tiles from OpenStreetMap). "
   f"Reference point: {gt.SITE_NAME}, {gt.SITE_LAT:.4f}, {gt.SITE_LON:.4f} [OSM-NOM].\n")
@@ -316,7 +359,7 @@ A("## What the data are\n")
 A("| report | tag | year | borings or pages | distance from the site | how it was read |\n|---|---|---|---|---|---|")
 cnt = bor.groupby("tag").boring.count()
 for r in rep.itertuples():
-    if r.tag in ("TXDOT-SH35", "TXDOT-086", "TXDOT-085", "TXDOT-022"):
+    if r.tag in BORING_TAGS:
         dd = bor[bor.tag == r.tag].dist_mi
         dist = mi(dd.min()) if round(dd.min(), 1) == round(dd.max(), 1) else f"{mi(dd.min())} to {mi(dd.max())}"
         nbor = f"{cnt[r.tag]} borings"
@@ -329,27 +372,42 @@ for r in rep.itertuples():
         nbor = f"{r.pages} pages"
     A(f"| [{r.title}]({r.url}) | [{r.tag}] | {r.year} | {nbor} | {dist} | {r.read} |")
 A(f"\nIn all, {smp.boring.nunique()} borings with {len(smp)} sample lines are in `results/tables/geotech_samples.csv` "
-  f"({(smp.source == 'text layer').sum()} from the SH 35 text layer, {(smp.source == 'read from scan').sum()} read from scans). "
+  f"({(smp.source == 'log text layer').sum()} from log text layers, {(smp.source == 'laboratory summary text layer').sum()} from the Segment 3 "
+  f"laboratory summary, {(smp.source == 'read from scan').sum()} read from scans). "
   "Every boring with a location is in `results/tables/geotech_borings.csv`.\n")
 A("## Which logs stand for the house\n")
-A(f"- **Nearest and most like the site:** the north end of the Spur 5 (SH 35) borings, beside the University of Houston, "
-  f"{mi(nb.dist_mi.min())} to {mi(gt.NEAR_MI)} south-east of Scott St at I-45: {len(nb)} borings on natural ground about El 36-38 ft "
-  f"(11-12 m), 2 ft (0.6 m) of fill or less. Same Beaumont clay, same flat upland between Buffalo and Brays Bayous.")
+n35, n3b = nb[nb.tag == "TXDOT-SH35"], nb[nb.tag == "TXDOT-3B"]
+A(f"- **Nearest and most like the site:** two lines of borings {mi(nb.dist_mi.min())} to {mi(nb.dist_mi.max())} away, on either side of it. "
+  f"South-east, the north end of the Spur 5 (SH 35) line beside the University of Houston: {len(n35)} borings on natural ground at "
+  f"El {n35.ground_elev_ft.min():.0f}-{n35.ground_elev_ft.max():.0f} ft ({n35.ground_elev_ft.min() * 0.3048:.1f}-{n35.ground_elev_ft.max() * 0.3048:.1f} m) [TXDOT-SH35]. "
+  f"North-west, St. Emanuel St from McIlhenny St to Polk St in East Downtown: {len(n3b)} borings at El {n3b.ground_elev_ft.min():.0f}-{n3b.ground_elev_ft.max():.0f} ft "
+  f"({n3b.ground_elev_ft.min() * 0.3048:.1f}-{n3b.ground_elev_ft.max() * 0.3048:.1f} m), drilled through the street pavement in 2018-2023 [TXDOT-3B]. "
+  f"All have {gt.FILL_MAX_FT:g} ft ({gt.FILL_MAX_FT * 0.3048:.1f} m) of fill or less: the same Beaumont clay and the same flat upland between Buffalo and Brays Bayous.")
 h = bor[bor.tag == "TXDOT-022"]
-A("- **Upland farther away:** the rest of the SH 35 line (2-3 mi), SH 288 at MacGregor and Holcombe off the bayou banks, and SH 288 from IH 610 south "
-  "(4-10 mi). Weighted by 1/d^2 so the far ones count little.")
+s3 = bor[bor.tag == "TXDOT-SEG3"]; up = bor[bor.tag.isin(["TXDOT-UPRR2", "TXDOT-UPRRWB"])]
+A(f"- **Upland farther away:** the rest of the SH 35 line (2-3 mi), the I-45 Segment 3 borings around the north and east sides of downtown "
+  f"({mi(s3.dist_mi.min())} to {mi(s3.dist_mi.max())}, {len(s3)} borings) [TXDOT-SEG3], the two UPRR crossings of IH 10 north of Buffalo Bayou "
+  f"({mi(up.dist_mi.min())} to {mi(up.dist_mi.max())}) [TXDOT-UPRR2] [TXDOT-UPRRWB], SH 288 at MacGregor and Holcombe off the bayou banks, "
+  "and SH 288 from IH 610 south (4-10 mi). Weighted by 1/d^2 so the far ones count little.")
 A(f"- **The oldest logs:** {len(h)} Shelby-tube holes drilled in October and November 1969 for the SH 288 bridges at Holcombe Blvd and Old Spanish Trail, "
   f"{mi(h.dist_mi.min())} to {mi(h.dist_mi.max())} away on ground at El {h.ground_elev_ft.min():g}-{h.ground_elev_ft.max():g} ft "
   f"({h.ground_elev_ft.min() * 0.3048:.1f}-{h.ground_elev_ft.max() * 0.3048:.1f} m), before the freeway was built [TXDOT-022]. They give moisture, dry density, "
   "cohesion and friction angle but no Atterberg limits; their cohesion is used as Su (the small friction angle is ignored, a lower bound).")
-A("- **Bayou banks and low ground (worst setting):** the riprap-slope borings on Brays Bayou at SH 288 and the SH 35 borings in the Brays Bayou and Kuhlman Gully "
-  f"low ground (below El {gt.BAYOU_ELEV_FT:.0f} ft ({gt.BAYOU_ELEV_FT * 0.3048:.1f} m)). A house on a gully edge, a filled ditch or an old channel should be read against these.")
-A("- **Fill:** highway embankments. Not like an old house lot, except that inner-city lots also carry old fill (the SH 35 logs show 0-2 ft (0-0.6 m) "
-  "of fat clay fill with roots, gravel, shell and asphalt at the surface).\n")
+A("- **Bayou banks and low ground (worst setting):** the riprap-slope borings on Brays Bayou at SH 288, the SH 35 borings in the Brays Bayou and Kuhlman Gully "
+  "low ground, and the Segment 3 and UPRR borings on the Buffalo Bayou flood plain north of downtown"
+  f" (below El {gt.BAYOU_ELEV_FT:.0f} ft ({gt.BAYOU_ELEV_FT * 0.3048:.1f} m)). A house on a gully edge, a filled ditch or an old channel should be read against these.")
+fb = bor[(bor.tag == "TXDOT-SEG3") & (bor.fill_ft > 0)]
+A("- **Fill:** highway embankments and the made ground of old downtown. Inner-city lots carry old fill too: the SH 35 logs show 0-2 ft (0-0.6 m) "
+  f"of fat clay fill with roots, gravel, shell and asphalt at the surface, and {len(fb)} of the {len(s3)} Segment 3 borings around downtown show fill, "
+  f"{fb.fill_ft.min():g} to {fb.fill_ft.max():g} ft ({fb.fill_ft.min() * 0.3048:.1f}-{fb.fill_ft.max() * 0.3048:.1f} m) thick, with concrete, rock "
+  "fragments, ash and gravel in it [TXDOT-SEG3].\n")
 A("## Expected soil under an old pier-and-beam house at Scott St / I-45\n")
+both = smp[(smp.setting == "upland") & (smp.dist_mi <= gt.NEAR_MI) & smp.su_lab_psf.notna() & smp.su_pp_psf.notna() & ~smp.pp_cap & ~smp.in_fill]
+pp_ratio = float((both.su_pp_psf / both.su_lab_psf).median())
 A("Typical = weighted median of upland samples. Worst = the worse of the nearest group and the weighted upland group: 90th percentile for PI and LL, "
   "10th percentile for strength, 10th and 90th percentiles for moisture. Samples inside fill are left out. Strength is half the UC or UU deviator stress (lab tests only). "
-  "The pocket penetrometer (half its reading in the last column) read about twice the lab strength on the same samples near the site, so it is not used for the worst case.\n")
+  f"The pocket penetrometer (half its reading, in the last column) read {pp_ratio:.1f} times the lab strength on the same samples near the site "
+  f"(median of {len(both)}), so it is not used for the worst case.\n")
 A("| depth | LL typical / worst (%) | PI typical / worst (%) | moisture dry / typical / wet (%) | Su typical | Su worst | Su, pocket penetrometer | samples near / upland |")
 A("|---|---|---|---|---|---|---|---|")
 for r in exp.itertuples():
@@ -368,7 +426,9 @@ A(f"- **The clay is fat and very expansive at pier depth.** Near the site the to
   f"{rg(t08d)} ft ({m(t08d.low)}-{m(t08d.high)} m) under large trees [TAND-2008].")
 A(f"- **Heave measured beside the UH campus:** a PVR of {rg(pvr)} in ({pvr.low * 25.4:.0f}-{pvr.high * 25.4:.0f} mm) for the top 10 ft (3.0 m) "
   "at in-situ moisture (Tex-124-E), where the clay was wet and a frontage road had heaved and cracked [TXDOT-SH35]. The report says the soils under the "
-  "neighboring UH East Parking Garage are very similar but drier. Drier clay has more swell left in it, so this range is not an upper bound for a dry yard.")
+  "neighboring UH East Parking Garage are very similar but drier. Drier clay has more swell left in it, so this range is not an upper bound for a dry yard. "
+  f"North of downtown the UPRR crossings of IH 10 estimate {rg(R('TXDOT-UPRR2', 'PVR'))} in and {rg(R('TXDOT-UPRRWB', 'PVR'))} in "
+  "for an active depth of 7 to 8 ft (2.1-2.4 m) [TXDOT-UPRR2] [TXDOT-UPRRWB].")
 A(f"- **Shrinkage is the other half.** Moisture in the near-surface clay runs from {F(top.MC_dry)}% dry to {F(top.MC_wet)}% wet in the top 3 ft (0.9 m). "
   f"Trees took {rg(t08s)} in ({t08s.low * 25.4:.0f}-{t08s.high * 25.4:.0f} mm) of ground settlement under shallow foundations at two Houston sites [TAND-2008] ({t08s.note}).")
 sh = exp[exp.hi <= 6]
@@ -383,13 +443,38 @@ A(f"- **Pad bearing, worst case.** The weakest upland clay in the top 6 ft (1.8 
      if qw < house.SOIL_PSF else "The presumptive value is within the worst-case allowable here."))
 A(f"- **Bayou banks are much worse.** On the Brays Bayou riprap slopes and in the bayou low ground the 10th-percentile Su in the top 3 ft (0.9 m) is "
   f"{kpa(exp.iloc[0].su_bayou_psf)} (allowable {kpa(exp.iloc[0].q_allow_bayou_psf)}); moisture reaches {bay_top.MC.max():.0f}% and PI {bay_top.PI.max():.0f} "
-  f"above 30 ft (9.1 m), with Su as low as {psf(bay_top.su_lab_psf.min())} [TXDOT-086] [TXDOT-SH35]. A pier near a bayou, gully or filled ditch needs a site test.")
+  f"above 30 ft (9.1 m), with Su as low as {psf(bay_top.su_lab_psf.min())} "
+  + " ".join(f"[{t}]" for t in sorted(bay_top.tag.unique())) + ". A pier near a bayou, gully or filled ditch needs a site test.")
 A(f"- **Dispersive clay near the surface.** {disp['where']} tested {disp.low:g}% dispersion (dispersive) and {disp2['where']} {rg(disp2)}% "
   "(intermediately dispersive) [TXDOT-SH35]: roof water dumped at a pier can wash it out from under the pad.")
 A(f"- **Settlement under a house load is small.** The clay is overconsolidated by drying (OCR {rg(ocr)}, preconsolidation {rg(pc)} tsf "
   f"({pc.low * 95.76:.0f}-{pc.high * 95.76:.0f} kPa)) [TXDOT-SH35], far above what a single-story house puts on it. Movement comes from water, not from load.")
 A(f"- **Slickensides.** Most fat clay strata in the logs are slickensided. Expect the clay to break along polished planes in a hole and in a cut; "
   f"{R('MCC-1977', 'allowable net bearing').note} [MCC-1977].\n")
+A("### Expected water table at the site\n")
+wb, wp, wm = (west.set_index("basis").loc[k] for k in ("both", "piezometers", "10-15 min after drilling"))
+lo_d = west[["depth_from_elev_ft", "depth_idw_ft"]].min().min(); hi_d = west[["depth_from_elev_ft", "depth_idw_ft"]].max().max()
+twt = R("TAND-2008", "water table depth")
+p3b = gw[(gw.tag == "TXDOT-3B") & (gw.kind == "piezometer")]
+A(f"Ground at the reference point is about El {gt.SITE_GROUND_ELEV_FT:g} ft ({gt.SITE_GROUND_ELEV_FT * 0.3048:.1f} m) [USGS-3DEP]. "
+  f"From the {int(wb.n)} upland readings within {gt.WATER_MI:g} mi ({gt.WATER_MI * 1.609:.1f} km) taken since {gt.WATER_SINCE} after the water had time to settle "
+  f"(piezometers, and readings 10-15 minutes after drilling), weighted 1/d^2:\n")
+A("| basis | readings | water level, weighted | depth at the site from that level | depth, weighted directly | range of depths | nearest |")
+A("|---|---|---|---|---|---|---|")
+for r in west.itertuples():
+    A(f"| {r.basis} | {r.n} | El {r.water_elev_ft:.0f} ft ({r.water_elev_ft * 0.3048:.1f} m) | {r.depth_from_elev_ft:.0f} ft ({r.depth_from_elev_ft * 0.3048:.1f} m) | "
+      f"{r.depth_idw_ft:.0f} ft ({r.depth_idw_ft * 0.3048:.1f} m) | {r.depth_min_ft:g}-{r.depth_max_ft:g} ft ({r.depth_min_ft * 0.3048:.1f}-{r.depth_max_ft * 0.3048:.1f} m) | {r.nearest} |")
+A(f"\nSo the water table under the house is most likely about **{lo_d:.0f}-{hi_d:.0f} ft ({lo_d * 0.3048:.1f}-{hi_d * 0.3048:.1f} m) down**. "
+  f"The nearest long-term readings, the St. Emanuel St piezometers {mi(p3b.dist_mi.min())} away, stood at {p3b.water_ft.min():g}-{p3b.water_ft.max():g} ft "
+  f"({p3b.water_ft.min() * 0.3048:.1f}-{p3b.water_ft.max() * 0.3048:.1f} m) in March 2024, after the winter rains [TXDOT-3B]: "
+  "likely near the high side of the year. Expect it deeper in a dry summer and shallower in a wet year: "
+  f"at two Houston sites the table was {rg(twt)} ft ({twt.low * 0.3048:.1f}-{twt.high * 0.3048:.1f} m) down in 2008 against {twt.note} [TAND-2008]. Datums differ between surveys by a foot or two (0.3-0.6 m), "
+  "so the level is good to a few feet. Table: `results/tables/geotech_water_estimate.csv`.\n")
+sh = gw[(gw.dist_mi <= gt.WATER_MI) & (gw.setting == "upland")].nsmallest(4, "water_ft")
+A("For pier-and-beam work the table itself sits well below pier and pad depth. The water that matters is perched: rain held in sand and silt seams and "
+  "in old fill near the surface, which the deep readings do not show. The shallowest upland readings within "
+  f"{gt.WATER_MI:g} mi were " + ", ".join(f"{r.water_ft:g} ft ({r.water_ft * 0.3048:.1f} m) in {r.boring} [{r.tag}]" for r in sh.itertuples()) +
+  f". After heavy rain, expect water in a pier hole or under a pad in the top few feet even when the table is {lo_d:.0f} ft ({lo_d * 0.3048:.1f} m) down.\n")
 A("### Groundwater\n")
 pz1, pz2, ab1 = R("TXDOT-SH35", "PZ-1"), R("TXDOT-SH35", "PZ-2"), R("TXDOT-086", "AB-1")
 uh, ah = R("MAHAR-1980", "stabilized water"), R("MCC-1977", "upper clays")
@@ -399,6 +484,9 @@ A("Near the site the water table was deep when these holes were drilled (upland 
   "; ".join(f"{r.boring} {r.water_ft:.1f} ft ({r.water_ft * 0.3048:.1f} m)" for r in gw_near.itertuples()) +
   " [TXDOT-SH35]. " + "; ".join(f"{', '.join(d.boring)} dry to {dep} ft ({float(dep) * 0.3048:.1f} m)" for dep, d in dry.assign(dep=dry.depth_ft.astype(int).astype(str)).groupby("dep", sort=False)) + "." +
   f" Piezometers on the SH 35 line read {pz2.low:g}-{pz1.high:g} ft ({pz2.low * 0.3048:.1f}-{pz1.high * 0.3048:.1f} m) ({pz1.note}) [TXDOT-SH35]; "
+  f"North-west of the site the St. Emanuel St piezometers read "
+  + ", ".join(f"{r.water_ft:g} ft ({r.water_ft * 0.3048:.1f} m)" for r in bor[(bor.tag == "TXDOT-3B") & bor.water_note.str.startswith("piezometer")].itertuples())
+  + " in March 2024 [TXDOT-3B]; "
   f"AB-1 at North MacGregor read {ab1.low:g} ft ({ab1.low * 0.3048:.1f} m) [TXDOT-086]. Other readings were shallower: about {uh.low:g} ft ({uh.low * 0.3048:.1f} m) "
   f"on the UH campus ({uh.note}) [MAHAR-1980], {ah.low:g} ft ({ah.low * 0.3048:.1f} m) in the clay at Almeda-Holmes in 1977 [MCC-1977], "
   f"{r610.water_ft:.1f} ft ({r610.water_ft * 0.3048:.1f} m) at IH 610 in December 2007 [TXDOT-085]. "
@@ -417,9 +505,20 @@ A("\n## Method and limits\n")
 A("- Method level: transcription and statistics; no model. SH 35 sample depths come from the log's depth ticks and are good to about 1 ft (0.3 m). "
   "Values read from scans were read by eye from 150-200 dpi images; a misread digit is possible. The 1969 moisture values were read from the plotted dots "
   "by image analysis against the chart's grid lines, to about 1 % moisture; their depths to about 1 ft (0.3 m). Pocket penetrometer readings of 4.5+ tsf (431+ kPa) are lower bounds.")
+chk = pd.read_csv(DATA / "nhhip_checks.csv")
+cv = chk[chk.check != "fault"].value.astype(int).tolist(); faults = chk[chk.check == "fault"].value.tolist()
+n3 = smp[smp.tag == "TXDOT-SEG3"]; fs3 = nh.fill_source[nh.tag == "TXDOT-SEG3"]
+A("- The downtown reports (St. Emanuel St, Segment 3, UPRR) were read by `tools/geotech_extract_nhhip.py` from their text layers, with each log's columns "
+  f"placed from its own header words. Check: {cv[1]} of the {cv[0]} Atterberg-limit rows on the St. Emanuel summary plates match the values read from its logs. "
+  f"The Segment 3 samples come from its laboratory summary: {n3.MC.notna().sum()} moisture and {n3.PI.notna().sum()} PI values, against "
+  f"{R('TXDOT-SEG3', 'moisture content').note.split(', ')[1]} and {R('TXDOT-SEG3', 'plasticity index').note.split(', ')[1]} in the report's Table 4-2. "
+  f"Its fill is read from the first page of each log: {(fs3 == 'log text layer').sum()} from the text layer, {(fs3 == 'OCR of the scanned log').sum()} "
+  f"by OCR of scanned pages, {(fs3 == 'log not found').sum()} not found. Faults in the sources: " + "; ".join(faults) +
+  f"; {len(zero_dev)} rows of the Segment 3 summary ({', '.join(zero_dev.boring.unique())}) print a deviator stress of 0.0, read as no test.")
 A("- Locations: SH 35 and SH 288 (2007-2009) borings from their survey coordinates; Almeda-Holmes from NAD27 coordinates read by OCR; the 1983 SH 288 holes and the 1970s "
   "reports from the cross street only (to about 0.2-0.5 mi (0.3-0.8 km)); the 1969 holes from their NAD27 coordinates; the Bowling Green hole from its station on the 1977 plans "
-  "(about 0.1 mi (0.2 km)).")
+  "(about 0.1 mi (0.2 km)); the St. Emanuel, Segment 3 and UPRR borings from their coordinates, and the reprinted Gorrondona and Fugro borings "
+  "on St. Emanuel St from their stations (about 0.05 mi (0.08 km)).")
 A("- Not transcribed: the 31 plotted logs of the 1977 Almeda-Holmes study and the 1970s typed drilling reports (Reed, Bellfort, Airport, Orem, Almeda-Genoa, Clear Creek, Sims Bayou). "
   "They are 5 to 10 mi (8-16 km) from the site; their report-level values are in the table above.")
 A("- The interpolation weights distance only. Bayous, old channels and fills change the soil over a few hundred feet; a boring on the lot is the only way to know.")

@@ -55,7 +55,7 @@ def soils():
             Soil("clay", "clay or silt (code value)", IRC_CLAY, "North America", "IRC Table R401.4.1, presumptive; the value the repo's pads are sized for"),
             Soil("hou_typ", "Houston upland clay, typical", typ, "Houston", f"borings near the McIlhenny house and UH, weighted median; {fs}"),
             Soil("hou_worst", "Houston upland clay, worst", worst, "Houston", f"10th percentile of the upland clay; {fs}"),
-            Soil("hou_bayou", "Houston bayou or gully edge", bay, "Houston", f"Brays Bayou and Kuhlman Gully low ground, 10th percentile; {fs}")]
+            Soil("hou_bayou", "Houston bayou or gully edge", bay, "Houston", f"Brays and Buffalo Bayou and Kuhlman Gully low ground, 10th percentile; {fs}")]
 
 
 def by_key():

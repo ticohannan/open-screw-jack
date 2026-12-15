@@ -1,70 +1,206 @@
-tag,boring,dist_mi,setting,water_ft,water_note
-TXDOT-SH35,B-2,1.17,upland,20.8,15 min after drilling
-TXDOT-SH35,B-3,1.18,upland,21.1,15 min after drilling
-TXDOT-SH35,B-4,1.35,fill,32.0,15 min after drilling
-TXDOT-SH35,B-5,1.39,fill,33.5,15 min after drilling
-TXDOT-SH35,B-6,1.44,fill,49.5,15 min after drilling
-TXDOT-SH35,B-7,1.49,upland,21.2,15 min after drilling
-TXDOT-SH35,B-8,1.54,bayou low ground,19.1,15 min after drilling
-TXDOT-SH35,B-9,1.6,bayou low ground,11.7,15 min after drilling
-TXDOT-SH35,B-10,1.64,fill,23.0,15 min after drilling
-TXDOT-SH35,B-11,1.69,fill,22.5,15 min after drilling
-TXDOT-SH35,B-12,1.74,fill,4.0,15 min after drilling
-TXDOT-SH35,B-14,1.84,fill,33.4,15 min after drilling
-TXDOT-SH35,B-17,1.98,fill,32.8,15 min after drilling
-TXDOT-SH35,B-18,2.03,fill,18.1,15 min after drilling
-TXDOT-SH35,B-19,2.08,upland,15.9,15 min after drilling
-TXDOT-SH35,B-20,2.12,upland,23.5,15 min after drilling
-TXDOT-SH35,B-21,2.16,upland,15.2,15 min after drilling
-TXDOT-SH35,B-22,2.19,fill,30.0,during drilling
-TXDOT-SH35,B-34,2.24,upland,27.4,15 min after drilling
-TXDOT-086,AB-1,2.26,upland,27.25,5/9/2008 and 7/31/2008 (piezometer)
-TXDOT-SH35,B-23,2.26,upland,24.5,15 min after drilling
-TXDOT-SH35,B-35,2.28,upland,24.7,15 min after drilling
-TXDOT-SH35,B-36,2.33,fill,25.8,15 min after drilling
-TXDOT-SH35,B-37,2.4,upland,25.4,15 min after drilling
-TXDOT-SH35,B-38,2.43,upland,28.0,15 min after drilling
-TXDOT-SH35,B-24,2.44,upland,25.0,15 min after drilling
-TXDOT-SH35,B-39,2.49,upland,27.0,15 min after drilling
-TXDOT-SH35,B-40,2.54,upland,12.5,15 min after drilling
-TXDOT-SH35,B-25,2.58,upland,22.0,15 min after drilling
-TXDOT-SH35,B-41,2.63,upland,13.0,15 min after drilling
-TXDOT-SH35,B-42,2.68,upland,14.0,15 min after drilling
-TXDOT-SH35,B-43,2.72,upland,14.5,15 min after drilling
-TXDOT-SH35,B-27,2.77,fill,14.1,15 min after drilling
-TXDOT-SH35,B-48,2.84,bayou low ground,18.5,15 min after drilling
-TXDOT-SH35,B-50,2.87,fill,17.6,15 min after drilling
-TXDOT-SH35,B-47,2.87,upland,23.5,15 min after drilling
-TXDOT-046,BG-1,2.89,upland,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)"
-TXDOT-SH35,B-44,2.89,upland,16.8,15 min after drilling
-TXDOT-SH35,B-30,2.9,upland,16.5,15 min after drilling
-TXDOT-SH35,B-49,2.91,upland,25.2,15 min after drilling
-TXDOT-022,TH-65,2.91,upland,9.6,"drilled Nov 3, 1969; read from the plotted symbol, about 2 ft"
-TXDOT-022,TH-55,2.94,upland,57.0,"drilled Oct 14, 1969; read from the plotted symbol, about 2 ft"
-TXDOT-SH35,B-45,2.94,fill,16.0,15 min after drilling
-TXDOT-022,TH-57,2.95,upland,46.0,"drilled Oct 16, 1969; read from the plotted symbol, about 2 ft"
-TXDOT-022,TH-60,2.96,upland,52.0,"drilled Oct 22, 1969; read from the plotted symbol, about 2 ft"
-TXDOT-022,TH-56,2.97,upland,27.5,"drilled Oct 15, 1969; read from the plotted symbol, about 2 ft"
-TXDOT-022,TH-59,2.97,upland,43.0,"drilled Oct 21, 1969; read from the plotted symbol, about 2 ft"
-TXDOT-SH35,B-46,2.98,upland,18.8,15 min after drilling
-TXDOT-022,TH-58,2.99,upland,11.7,"drilled Oct 17, 1969; read from the plotted symbol, about 2 ft"
-TXDOT-022,TH-66,2.99,upland,28.0,"drilled Nov 5, 1969; read from the plotted symbol, about 2 ft"
-TXDOT-SH35,B-33,3.02,upland,20.0,during drilling
-TXDOT-SH35,B-32,3.03,upland,16.8,15 min after drilling
-TXDOT-022,TH-64,3.04,upland,9.3,"drilled Oct 31, 1969; read from the plotted symbol, about 2 ft"
-TXDOT-085,R2-2,4.26,fill,11.83,GW elev 32.26 ft on the log (12/20/2007)
-MCC-1977,AH-6,4.8,upland,9.0,report average
-MCC-1977,AH-10,5.11,upland,9.0,report average
-MCC-1977,AH-11,5.2,upland,9.0,report average
-MCC-1977,AH-5,5.36,upland,9.0,report average
-MCC-1977,AH-13,5.37,upland,9.0,report average
-MCC-1977,AH-20,5.39,upland,9.0,report average
-MCC-1977,AH-19,5.41,upland,9.0,report average
-MCC-1977,AH-23,5.43,upland,9.0,report average
-MCC-1977,AH-1,5.47,upland,9.0,report average in clay (piezometer 9 ft on 9/2/1977; 18 ft in sand)
-MCC-1977,AH-15,5.48,upland,9.0,report average
-MCC-1977,AH-27,5.5,upland,9.0,report average
-MCC-1977,AH-4,5.51,upland,9.0,report average
-MCC-1977,AH-29,5.52,upland,9.0,report average
-MCC-1977,AH-28,5.52,upland,9.0,report average
-MCC-1977,AH-3,5.65,upland,9.0,report average
+tag,boring,dist_mi,setting,ground_elev_ft,water_ft,water_note,kind,water_elev_ft,year
+TXDOT-3B,AST-62,1.05,upland,42.47,19.2,"piezometer PZ-5, 3/8/2024 (17 ft 15 min after drilling)",piezometer,23.27,2018
+TXDOT-3B,AST-60,1.05,upland,42.53,22.2,15 min after drilling,minutes after drilling,20.33,2018
+TXDOT-3B,B-45,1.05,upland,42.2,21.9,during drilling (2018),during drilling,20.3,2018
+TXDOT-3B,ACP-54,1.06,upland,41.44,35.0,during drilling,during drilling,6.44,2018
+TXDOT-3B,B-59,1.06,fill,46.65,26.0,during drilling (2018),during drilling,20.65,2018
+TXDOT-3B,AST-58,1.07,upland,42.17,23.0,15 min after drilling,minutes after drilling,19.17,2018
+TXDOT-3B,AST-66,1.09,upland,42.07,19.3,15 min after drilling,minutes after drilling,22.77,2018
+TXDOT-3B,AST-67,1.1,upland,41.97,17.8,"piezometer PZ-6, 3/8/2024 (18.1 ft 15 min after drilling)",piezometer,24.17,2018
+TXDOT-3B,AST-56,1.1,upland,41.86,30.0,during drilling,during drilling,11.86,2018
+TXDOT-3B,ACP-53,1.11,upland,41.25,35.0,during drilling,during drilling,6.25,2018
+TXDOT-3B,AST-55,1.11,upland,41.3,15.8,"piezometer PZ-4, 3/8/2024 (21.3 ft 15 min after drilling)",piezometer,25.5,2018
+TXDOT-3B,RW-072,1.14,upland,42.9,32.2,during drilling (2018),during drilling,10.7,2018
+TXDOT-3B,RW-071,1.15,upland,43.8,20.5,during drilling (2018),during drilling,23.3,2018
+TXDOT-3B,RW-070,1.16,upland,41.32,28.5,during drilling (2018),during drilling,12.82,2018
+TXDOT-SH35,B-2,1.17,upland,36.32,20.8,15 min after drilling,minutes after drilling,15.52,2022
+TXDOT-SH35,B-3,1.18,upland,37.88,21.1,15 min after drilling,minutes after drilling,16.78,2022
+TXDOT-SH35,B-4,1.35,fill,42.53,32.0,15 min after drilling,minutes after drilling,10.53,2022
+TXDOT-SH35,B-5,1.39,fill,46.19,33.5,15 min after drilling,minutes after drilling,12.69,2022
+TXDOT-SH35,B-6,1.44,fill,59.42,49.5,15 min after drilling,minutes after drilling,9.92,2022
+TXDOT-SH35,B-7,1.49,upland,36.16,21.2,15 min after drilling,minutes after drilling,14.96,2022
+TXDOT-SH35,B-8,1.54,bayou low ground,31.6,19.1,15 min after drilling,minutes after drilling,12.5,2022
+TXDOT-SH35,B-9,1.6,bayou low ground,22.91,11.7,15 min after drilling,minutes after drilling,11.21,2022
+TXDOT-SH35,B-10,1.64,fill,30.04,23.0,15 min after drilling,minutes after drilling,7.04,2022
+TXDOT-SH35,B-11,1.69,fill,34.02,22.5,15 min after drilling,minutes after drilling,11.52,2022
+TXDOT-SEG3,B-31,1.73,upland,46.19,24.0,10 min after drilling,minutes after drilling,22.19,2018
+TXDOT-SH35,B-12,1.74,fill,5.69,4.0,15 min after drilling,minutes after drilling,1.69,2022
+TXDOT-SEG3,B-34,1.78,upland,47.27,11.5,"piezometer, 30 days after installation",piezometer,35.77,2018
+TXDOT-SH35,B-14,1.84,fill,36.78,33.4,15 min after drilling,minutes after drilling,3.38,2022
+TXDOT-SEG3,B-1,1.93,upland,44.23,26.3,"piezometer, 30 days after installation",piezometer,17.93,2018
+TXDOT-SEG3,B-3,1.95,upland,46.26,19.0,10 min after drilling,minutes after drilling,27.26,2018
+TXDOT-SEG3,B-193,1.97,upland,44.43,28.5,10 min after drilling,minutes after drilling,15.93,2018
+TXDOT-SH35,B-17,1.98,fill,41.6,32.8,15 min after drilling,minutes after drilling,8.8,2022
+TXDOT-UPRRWB,ATB-3,1.98,fill,35.0,15.0,during drilling (report Table 3.13),during drilling,20.0,2019
+TXDOT-SEG3,B-4,2.0,upland,47.06,36.5,"piezometer, 30 days after installation",piezometer,10.56,2018
+TXDOT-SEG3,B-7,2.01,upland,41.46,19.0,10 min after drilling,minutes after drilling,22.46,2018
+TXDOT-SH35,B-18,2.03,fill,36.42,18.1,15 min after drilling,minutes after drilling,18.32,2022
+TXDOT-SEG3,B-11,2.05,upland,38.33,30.6,"piezometer, 30 days after installation",piezometer,7.73,2018
+TXDOT-UPRRWB,TB-05,2.06,upland,38.37,28.5,15 min after drilling (report Table 3.13),minutes after drilling,9.87,2019
+TXDOT-SH35,B-19,2.08,upland,36.69,15.9,15 min after drilling,minutes after drilling,20.79,2022
+TXDOT-SEG3,B-16,2.08,upland,36.11,30.8,10 min after drilling,minutes after drilling,5.31,2018
+TXDOT-SEG3,B-55,2.09,upland,36.89,24.9,10 min after drilling,minutes after drilling,11.99,2018
+TXDOT-SEG3,B-15,2.1,upland,42.96,33.0,"piezometer, 30 days after installation",piezometer,9.96,2018
+TXDOT-SEG3,B-17,2.11,upland,36.84,30.0,10 min after drilling,minutes after drilling,6.84,2018
+TXDOT-SH35,B-20,2.12,upland,36.28,23.5,15 min after drilling,minutes after drilling,12.78,2022
+TXDOT-SEG3,B-20,2.12,bayou low ground,29.75,26.0,10 min after drilling,minutes after drilling,3.75,2018
+TXDOT-SEG3,B-36,2.12,upland,47.68,20.0,10 min after drilling,minutes after drilling,27.68,2018
+TXDOT-SEG3,B-142,2.13,upland,36.13,21.0,10 min after drilling,minutes after drilling,15.13,2018
+TXDOT-SEG3,B-35,2.13,fill,45.74,19.0,10 min after drilling,minutes after drilling,26.74,2018
+TXDOT-SEG3,B-37,2.13,upland,44.0,34.5,10 min after drilling,minutes after drilling,9.5,2018
+TXDOT-SEG3,B-22,2.15,bayou low ground,31.95,18.0,10 min after drilling,minutes after drilling,13.95,2018
+TXDOT-UPRR2,TB-09,2.15,upland,35.84,22.2,during drilling (report Table 3.13),during drilling,13.64,2019
+TXDOT-SH35,B-21,2.16,upland,35.68,15.2,15 min after drilling,minutes after drilling,20.48,2022
+TXDOT-SEG3,B-139,2.16,upland,37.34,31.3,10 min after drilling,minutes after drilling,6.04,2018
+TXDOT-SEG3,B-25,2.16,bayou low ground,26.95,19.6,10 min after drilling,minutes after drilling,7.35,2018
+TXDOT-UPRRWB,NB-14,2.18,upland,37.53,22.5,15 min after drilling (report Table 3.13),minutes after drilling,15.03,2019
+TXDOT-SH35,B-22,2.19,fill,35.81,30.0,during drilling,during drilling,5.81,2022
+TXDOT-SEG3,B-38,2.19,fill,41.25,18.5,10 min after drilling,minutes after drilling,22.75,2018
+TXDOT-SEG3,B-26,2.2,fill,24.77,17.0,10 min after drilling,minutes after drilling,7.77,2018
+TXDOT-SEG3,B-27,2.2,bayou low ground,22.83,15.5,10 min after drilling,minutes after drilling,7.33,2018
+TXDOT-UPRR2,TB-08,2.22,fill,37.47,21.8,during drilling (report Table 3.13),during drilling,15.67,2019
+TXDOT-SEG3,B-146,2.22,upland,39.67,24.0,10 min after drilling,minutes after drilling,15.67,2018
+TXDOT-UPRRWB,NB-13,2.22,upland,39.41,27.1,15 min after drilling (report Table 3.13),minutes after drilling,12.31,2019
+TXDOT-SEG3,B-138,2.23,upland,39.62,7.5,10 min after drilling,minutes after drilling,32.12,2018
+TXDOT-SH35,B-34,2.24,upland,36.56,27.4,15 min after drilling,minutes after drilling,9.16,2022
+TXDOT-UPRRWB,ANB-3,2.25,upland,40.0,24.0,15 min after drilling (report Table 3.13),minutes after drilling,16.0,2019
+TXDOT-SEG3,B-28,2.25,bayou low ground,22.31,15.5,10 min after drilling,minutes after drilling,6.81,2018
+TXDOT-SEG3,B-134,2.25,upland,39.84,25.6,10 min after drilling,minutes after drilling,14.24,2018
+TXDOT-086,AB-1,2.26,upland,35.58,27.25,5/9/2008 and 7/31/2008 (piezometer),piezometer,8.33,2008
+TXDOT-SH35,B-23,2.26,upland,36.22,24.5,15 min after drilling,minutes after drilling,11.72,2022
+TXDOT-SEG3,B-29,2.26,bayou low ground,21.64,19.4,"piezometer, 30 days after installation",piezometer,2.24,2018
+TXDOT-UPRR2,NB-08,2.28,upland,42.37,25.1,15 min after drilling (report Table 3.13),minutes after drilling,17.27,2019
+TXDOT-SH35,B-35,2.28,upland,36.44,24.7,15 min after drilling,minutes after drilling,11.74,2022
+TXDOT-SEG3,B-129,2.29,bayou low ground,23.17,10.5,10 min after drilling,minutes after drilling,12.67,2018
+TXDOT-UPRRWB,ANB-5,2.29,bayou low ground,22.0,12.0,during drilling (report Table 3.13),during drilling,10.0,2019
+TXDOT-SEG3,B-30,2.3,bayou low ground,20.55,17.0,10 min after drilling,minutes after drilling,3.55,2018
+TXDOT-UPRR2,NB-09,2.32,fill,21.46,16.42,during drilling (report Table 3.13),during drilling,5.04,2019
+TXDOT-SEG3,B-52,2.32,bayou low ground,30.04,12.5,10 min after drilling,minutes after drilling,17.54,2018
+TXDOT-UPRRWB,NB-15,2.33,fill,42.7,33.8,15 min after drilling (report Table 3.13),minutes after drilling,8.9,2019
+TXDOT-SH35,B-36,2.33,fill,36.09,25.8,15 min after drilling,minutes after drilling,10.29,2022
+TXDOT-SEG3,B-173,2.35,upland,33.94,23.0,10 min after drilling,minutes after drilling,10.94,2018
+TXDOT-UPRR2,ANB-2,2.36,upland,48.0,19.0,15 min after drilling (report Table 3.13); the log's remark says 37 ft during drilling,minutes after drilling,29.0,2019
+TXDOT-SEG3,B-172,2.37,upland,45.15,14.0,"piezometer, 30 days after installation",piezometer,31.15,2018
+TXDOT-SEG3,B-54,2.37,upland,35.48,7.5,10 min after drilling,minutes after drilling,27.98,2018
+TXDOT-UPRR2,NB-10,2.37,fill,46.96,28.7,15 min after drilling (report Table 3.13),minutes after drilling,18.26,2019
+TXDOT-SEG3,B-47,2.38,upland,36.46,35.5,10 min after drilling,minutes after drilling,0.96,2018
+TXDOT-SEG3,B-171,2.38,upland,44.32,31.0,10 min after drilling,minutes after drilling,13.32,2018
+TXDOT-SEG3,B-49,2.39,upland,37.27,34.5,10 min after drilling,minutes after drilling,2.77,2018
+TXDOT-SEG3,B-178,2.39,upland,43.64,23.0,10 min after drilling,minutes after drilling,20.64,2018
+TXDOT-SH35,B-37,2.4,upland,36.55,25.4,15 min after drilling,minutes after drilling,11.15,2022
+TXDOT-SEG3,B-48,2.4,upland,37.62,29.5,10 min after drilling,minutes after drilling,8.12,2018
+TXDOT-UPRRWB,TB-06,2.42,fill,45.46,22.0,15 min after drilling (report Table 3.13),minutes after drilling,23.46,2019
+TXDOT-UPRR2,TB-10,2.42,upland,47.3,34.9,15 min after drilling (report Table 3.13),minutes after drilling,12.4,2019
+TXDOT-SH35,B-38,2.43,upland,36.43,28.0,15 min after drilling,minutes after drilling,8.43,2022
+TXDOT-SH35,B-24,2.44,upland,36.4,25.0,15 min after drilling,minutes after drilling,11.4,2022
+TXDOT-SEG3,B-56,2.45,fill,38.94,25.0,10 min after drilling,minutes after drilling,13.94,2018
+TXDOT-SEG3,B-59,2.48,fill,43.18,16.0,10 min after drilling,minutes after drilling,27.18,2018
+TXDOT-SH35,B-39,2.49,upland,36.28,27.0,15 min after drilling,minutes after drilling,9.28,2022
+TXDOT-SEG3,B-68,2.49,bayou low ground,27.86,15.5,10 min after drilling,minutes after drilling,12.36,2018
+TXDOT-SEG3,B-60,2.49,upland,44.01,33.0,10 min after drilling,minutes after drilling,11.01,2018
+TXDOT-SEG3,B-61,2.53,fill,43.26,31.6,10 min after drilling,minutes after drilling,11.66,2018
+TXDOT-SEG3,B-62,2.53,fill,42.56,17.0,10 min after drilling,minutes after drilling,25.56,2018
+TXDOT-SH35,B-40,2.54,upland,36.51,12.5,15 min after drilling,minutes after drilling,24.01,2022
+TXDOT-SEG3,B-65,2.55,fill,44.58,21.5,10 min after drilling,minutes after drilling,23.08,2018
+TXDOT-SEG3,B-63,2.55,fill,43.41,22.0,10 min after drilling,minutes after drilling,21.41,2018
+TXDOT-SEG3,B-120,2.56,upland,42.16,32.0,10 min after drilling,minutes after drilling,10.16,2018
+TXDOT-UPRRWB,TB-07,2.58,upland,45.92,22.0,15 min after drilling (report Table 3.13),minutes after drilling,23.92,2019
+TXDOT-SH35,B-25,2.58,upland,36.25,22.0,15 min after drilling,minutes after drilling,14.25,2022
+TXDOT-SEG3,B-94,2.58,upland,39.31,16.0,10 min after drilling,minutes after drilling,23.31,2018
+TXDOT-SEG3,B-122,2.59,bayou low ground,21.97,6.0,10 min after drilling,minutes after drilling,15.97,2018
+TXDOT-SEG3,B-147,2.59,upland,40.24,25.1,10 min after drilling,minutes after drilling,15.14,2018
+TXDOT-SEG3,B-73,2.6,fill,44.59,22.6,10 min after drilling,minutes after drilling,21.99,2018
+TXDOT-SEG3,B-70,2.6,bayou low ground,26.44,9.0,10 min after drilling,minutes after drilling,17.44,2018
+TXDOT-SEG3,B-135,2.61,upland,41.02,23.5,10 min after drilling,minutes after drilling,17.52,2018
+TXDOT-SEG3,B-75,2.61,fill,43.26,21.6,10 min after drilling,minutes after drilling,21.66,2018
+TXDOT-SEG3,B-93,2.61,upland,40.7,18.0,10 min after drilling,minutes after drilling,22.7,2018
+TXDOT-SEG3,B-158A,2.62,upland,40.98,26.0,10 min after drilling,minutes after drilling,14.98,2018
+TXDOT-SEG3,B-153,2.62,upland,42.94,25.0,"piezometer, 30 days after installation",piezometer,17.94,2018
+TXDOT-SEG3,B-77,2.63,fill,43.63,20.9,10 min after drilling,minutes after drilling,22.73,2018
+TXDOT-SEG3,B-133,2.63,bayou low ground,19.49,6.5,10 min after drilling,minutes after drilling,12.99,2018
+TXDOT-SEG3,B-156,2.63,upland,40.23,22.8,10 min after drilling,minutes after drilling,17.43,2018
+TXDOT-SH35,B-41,2.63,upland,36.59,13.0,15 min after drilling,minutes after drilling,23.59,2022
+TXDOT-SEG3,B-164,2.63,upland,42.7,32.1,10 min after drilling,minutes after drilling,10.6,2018
+TXDOT-SEG3,B-166,2.63,upland,41.38,28.5,10 min after drilling,minutes after drilling,12.88,2018
+TXDOT-SEG3,B-168,2.63,upland,39.64,21.5,"piezometer, 30 days after installation",piezometer,18.14,2018
+TXDOT-SEG3,B-107,2.64,bayou low ground,25.98,11.0,10 min after drilling,minutes after drilling,14.98,2018
+TXDOT-SEG3,B-92,2.64,upland,40.46,18.0,10 min after drilling,minutes after drilling,22.46,2018
+TXDOT-SEG3,B-108,2.65,bayou low ground,25.49,18.5,10 min after drilling,minutes after drilling,6.99,2018
+TXDOT-SEG3,B-116,2.65,bayou low ground,26.04,19.0,10 min after drilling,minutes after drilling,7.04,2018
+TXDOT-SEG3,B-105,2.66,upland,43.51,21.5,10 min after drilling,minutes after drilling,22.01,2018
+TXDOT-SEG3,B-79,2.66,upland,43.24,15.8,10 min after drilling,minutes after drilling,27.44,2018
+TXDOT-SEG3,B-103,2.67,upland,42.8,31.2,10 min after drilling,minutes after drilling,11.6,2018
+TXDOT-SEG3,B-128,2.67,upland,41.43,30.0,10 min after drilling,minutes after drilling,11.43,2018
+TXDOT-SEG3,B-69,2.67,fill,42.78,30.5,10 min after drilling,minutes after drilling,12.28,2018
+TXDOT-SEG3,B-106,2.68,upland,43.5,23.0,10 min after drilling,minutes after drilling,20.5,2018
+TXDOT-SEG3,B-137,2.68,bayou low ground,24.01,8.3,10 min after drilling,minutes after drilling,15.71,2018
+TXDOT-SEG3,B-174,2.68,upland,44.61,31.0,10 min after drilling,minutes after drilling,13.61,2018
+TXDOT-SH35,B-42,2.68,upland,35.98,14.0,15 min after drilling,minutes after drilling,21.98,2022
+TXDOT-SEG3,B-102,2.69,upland,43.69,16.5,"piezometer, 30 days after installation",piezometer,27.19,2018
+TXDOT-SEG3,B-80,2.69,upland,41.98,21.3,10 min after drilling,minutes after drilling,20.68,2018
+TXDOT-SEG3,B-159,2.69,upland,45.64,25.0,10 min after drilling,minutes after drilling,20.64,2018
+TXDOT-SEG3,B-163,2.69,upland,47.18,28.0,10 min after drilling,minutes after drilling,19.18,2018
+TXDOT-SEG3,B-112,2.69,upland,47.17,14.3,10 min after drilling,minutes after drilling,32.87,2018
+TXDOT-SEG3,B-165,2.69,upland,47.8,23.0,10 min after drilling,minutes after drilling,24.8,2018
+TXDOT-SEG3,B-167,2.7,upland,45.72,26.5,10 min after drilling,minutes after drilling,19.22,2018
+TXDOT-SEG3,B-160,2.7,upland,42.82,24.0,10 min after drilling,minutes after drilling,18.82,2018
+TXDOT-SEG3,B-169,2.7,upland,43.74,29.6,10 min after drilling,minutes after drilling,14.14,2018
+TXDOT-SEG3,B-101,2.7,upland,43.78,17.5,10 min after drilling,minutes after drilling,26.28,2018
+TXDOT-SEG3,B-90,2.71,upland,44.37,31.5,10 min after drilling,minutes after drilling,12.87,2018
+TXDOT-SEG3,B-81,2.72,upland,40.37,19.7,10 min after drilling,minutes after drilling,20.67,2018
+TXDOT-SEG3,B-150,2.72,upland,46.04,22.0,10 min after drilling,minutes after drilling,24.04,2018
+TXDOT-SEG3,B-175,2.72,upland,43.17,20.5,10 min after drilling,minutes after drilling,22.67,2018
+TXDOT-SH35,B-43,2.72,upland,36.11,14.5,15 min after drilling,minutes after drilling,21.61,2022
+TXDOT-SEG3,B-82,2.75,upland,40.0,21.2,10 min after drilling,minutes after drilling,18.8,2018
+TXDOT-SH35,B-27,2.77,fill,38.72,14.1,15 min after drilling,minutes after drilling,24.62,2022
+TXDOT-SEG3,B-99,2.77,upland,41.07,19.0,10 min after drilling,minutes after drilling,22.07,2018
+TXDOT-SEG3,B-176,2.78,upland,43.58,27.0,10 min after drilling,minutes after drilling,16.58,2018
+TXDOT-SEG3,B-98,2.8,upland,40.47,23.2,10 min after drilling,minutes after drilling,17.27,2018
+TXDOT-SEG3,B-97,2.83,upland,39.16,15.1,10 min after drilling,minutes after drilling,24.06,2018
+TXDOT-SH35,B-48,2.84,bayou low ground,32.66,18.5,15 min after drilling,minutes after drilling,14.16,2022
+TXDOT-SEG3,B-184,2.85,upland,43.22,28.0,10 min after drilling,minutes after drilling,15.22,2018
+TXDOT-SEG3,B-96,2.85,upland,38.77,12.5,10 min after drilling,minutes after drilling,26.27,2018
+TXDOT-SH35,B-50,2.87,fill,35.19,17.6,15 min after drilling,minutes after drilling,17.59,2022
+TXDOT-SH35,B-47,2.87,upland,35.02,23.5,15 min after drilling,minutes after drilling,11.52,2022
+TXDOT-SEG3,B-95,2.88,upland,36.42,13.2,"piezometer, 30 days after installation",piezometer,23.22,2018
+TXDOT-046,BG-1,2.89,upland,51.1,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)",during drilling,31.6,1987
+TXDOT-SH35,B-44,2.89,upland,36.89,16.8,15 min after drilling,minutes after drilling,20.09,2022
+TXDOT-SH35,B-30,2.9,upland,34.4,16.5,15 min after drilling,minutes after drilling,17.9,2022
+TXDOT-SEG3,B-83,2.9,upland,42.14,25.0,10 min after drilling,minutes after drilling,17.14,2018
+TXDOT-SH35,B-49,2.91,upland,35.21,25.2,15 min after drilling,minutes after drilling,10.01,2022
+TXDOT-022,TH-65,2.91,upland,53.0,9.6,"drilled Nov 3, 1969; read from the plotted symbol, about 2 ft",during drilling,43.4,1969
+TXDOT-SEG3,B-84,2.92,upland,42.33,18.5,10 min after drilling,minutes after drilling,23.83,2018
+TXDOT-022,TH-55,2.94,upland,53.5,57.0,"drilled Oct 14, 1969; read from the plotted symbol, about 2 ft",during drilling,-3.5,1969
+TXDOT-SH35,B-45,2.94,fill,36.5,16.0,15 min after drilling,minutes after drilling,20.5,2022
+TXDOT-022,TH-57,2.95,upland,53.6,46.0,"drilled Oct 16, 1969; read from the plotted symbol, about 2 ft",during drilling,7.6,1969
+TXDOT-SEG3,B-85,2.95,fill,43.14,20.0,10 min after drilling,minutes after drilling,23.14,2018
+TXDOT-022,TH-60,2.96,upland,52.1,52.0,"drilled Oct 22, 1969; read from the plotted symbol, about 2 ft",during drilling,0.1,1969
+TXDOT-022,TH-56,2.97,upland,53.0,27.5,"drilled Oct 15, 1969; read from the plotted symbol, about 2 ft",during drilling,25.5,1969
+TXDOT-SEG3,B-86,2.97,fill,44.31,17.5,10 min after drilling,minutes after drilling,26.81,2018
+TXDOT-022,TH-59,2.97,upland,52.1,43.0,"drilled Oct 21, 1969; read from the plotted symbol, about 2 ft",during drilling,9.1,1969
+TXDOT-SH35,B-46,2.98,upland,36.37,18.8,15 min after drilling,minutes after drilling,17.57,2022
+TXDOT-022,TH-58,2.99,upland,52.9,11.7,"drilled Oct 17, 1969; read from the plotted symbol, about 2 ft",during drilling,41.2,1969
+TXDOT-022,TH-66,2.99,upland,53.0,28.0,"drilled Nov 5, 1969; read from the plotted symbol, about 2 ft",during drilling,25.0,1969
+TXDOT-SEG3,B-87,3.0,fill,42.59,21.0,10 min after drilling,minutes after drilling,21.59,2018
+TXDOT-SH35,B-33,3.02,upland,34.4,20.0,during drilling,during drilling,14.4,2022
+TXDOT-SEG3,B-88,3.03,upland,43.65,22.0,10 min after drilling,minutes after drilling,21.65,2018
+TXDOT-SH35,B-32,3.03,upland,34.21,16.8,15 min after drilling,minutes after drilling,17.41,2022
+TXDOT-022,TH-64,3.04,upland,53.2,9.3,"drilled Oct 31, 1969; read from the plotted symbol, about 2 ft",during drilling,43.9,1969
+TXDOT-SEG3,B-189,3.07,upland,44.03,18.2,10 min after drilling,minutes after drilling,25.83,2018
+TXDOT-SEG3,B-192,3.12,upland,42.32,21.0,10 min after drilling,minutes after drilling,21.32,2018
+TXDOT-085,R2-2,4.26,fill,44.09,11.83,GW elev 32.26 ft on the log (12/20/2007),during drilling,32.26,2007
+MCC-1977,AH-6,4.8,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-10,5.11,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-11,5.2,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-5,5.36,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-13,5.37,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-20,5.39,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-19,5.41,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-23,5.43,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-1,5.47,upland,54.2,9.0,report average in clay (piezometer 9 ft on 9/2/1977; 18 ft in sand),piezometer,45.2,1977
+MCC-1977,AH-15,5.48,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-27,5.5,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-4,5.51,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-29,5.52,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-28,5.52,upland,,9.0,report average,during drilling,,1977
+MCC-1977,AH-3,5.65,upland,,9.0,report average,during drilling,,1977

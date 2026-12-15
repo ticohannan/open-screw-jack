@@ -9,6 +9,9 @@ import math
 
 SITE_NAME = "Scott St at I-45 (McIlhenny house area)"
 SITE_LAT, SITE_LON = 29.7365, -95.3460         # [OSM-NOM]
+SITE_GROUND_ELEV_FT = 39.7                    # ground at the reference point, ft (NAVD88) [USGS-3DEP]
+WATER_MI = 3.0            # upland water readings within this distance enter the water-table estimate
+WATER_SINCE = 2000        # readings before this year are left out of it (old datums; Houston has subsided since)
 
 # Texas State Plane, South Central zone (4204): NAD83 US survey feet for logs after about 1990, NAD27 for the 1977 study.
 EPSG_NAD83_SC_FT = 2278

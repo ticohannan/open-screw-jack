@@ -32,3 +32,15 @@ TAND-2008,Houston,depth of moisture change near large trees,15,20,ft,water table
 TXDOT-094,SH 288 at IH 610,soil unit on the Harris County general soil map,,,,"Lake Charles: deep clayey upland prairie soils, somewhat poorly drained; subgrade sandy or clayey, to be lime or cement treated"
 TXDOT-094,SH 288 at IH 610,design modulus of subgrade reaction k (on treated subgrade),300,300,pci,a pavement design value chosen for the treated layer; not a measurement of the natural clay
 TXDOT-022,"SH 288 at Holcombe Blvd and Old Spanish Trail, 9 holes, 1969",water in the open holes,9.3,57,ft,"read from the plotted symbols: three holes at 9-12 ft (2.8-3.7 m), two near 28 ft (8.5 m), four at 43-57 ft (13-17 m)"
+TXDOT-3B,"St. Emanuel St, AST-55 (17-19 ft, 5.2-5.8 m) and AST-66 (25-27 ft, 7.6-8.2 m)",effective cohesion c' (CU triaxial),280,560,psf,lean clay; effective friction angle 28.5 and 22.6 degrees (report Table 4)
+TXDOT-3B,"St. Emanuel St borings, all depths",liquid limit range,21,104,%,PI 5 to 85; slickensides in fat clay and in some lean clay with LL about 40 (report section 4.1)
+TXDOT-SEG3,"I-45 Segment 3, 138 borings, all depths",liquid limit (Table 4-2),17,91,%,"average 50, 964 tests"
+TXDOT-SEG3,"I-45 Segment 3, 138 borings, all depths",plasticity index (Table 4-2),1,69,%,"average 29, 964 tests"
+TXDOT-SEG3,"I-45 Segment 3, 138 borings, all depths",moisture content (Table 4-2),4,63,%,"average 23, 2,310 tests"
+TXDOT-SEG3,"I-45 Segment 3, ten samples at 2-12 ft (0.6-3.7 m)",effective cohesion c' (CU triaxial),230,557,psf,"effective friction angle 18 to 30 degrees (Table 4-5)"
+TXDOT-SEG3,"I-45 Segment 3, 110 of 138 borings",water during drilling,9.5,40,ft,"report section 2.3; 28 borings had none before wet rotary"
+TXDOT-UPRR2,"UPRR Houston Subdivision 2 at IH 10, Elysian St",PVR (Tex-124-E),2,2,in,"active depth 7 to 8 ft (2.1-2.4 m) (report, expansive soil section)"
+TXDOT-UPRR2,"UPRR Houston Subdivision 2, ANB-2 (8-10 ft, 2.4-3.0 m)",overconsolidation ratio (consolidation test),13.6,13.6,,"fat clay, LL 57, PI 38; preconsolidation 6.8 tsf (651 kPa) (report Table 2-5)"
+TXDOT-UPRR2,"UPRR Houston Subdivision 2, TB-8 (4-6 ft, 1.2-1.8 m)",swell (one-dimensional test),0.8,0.8,%,"fat clay at 21 % moisture under a 600 psf (29 kPa) seating load (report Table 2-7)"
+TXDOT-UPRRWB,"UPRR West Belt at IH 10, Jensen Dr",PVR (Tex-124-E),1,2.5,in,"active depth 7 to 8 ft (2.1-2.4 m) (report, expansive soil section)"
+TAND-2008,Houston (two sites),water table depth now,15,25,ft,"5 to 15 ft (1.5-4.6 m) in the late 1970s"

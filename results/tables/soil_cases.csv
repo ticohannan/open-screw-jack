@@ -1,6 +1,6 @@
 key,soil,region,q_psf,basis
 sand,sand or gravelly soil (code value),North America,2000,"IRC Table R401.4.1, presumptive"
 clay,clay or silt (code value),North America,1500,"IRC Table R401.4.1, presumptive; the value the repo's pads are sized for"
-hou_typ,"Houston upland clay, typical",Houston,2227,"borings near the McIlhenny house and UH, weighted median; Su x 5.14 / 3, weakest band of the top 6 ft"
+hou_typ,"Houston upland clay, typical",Houston,2409,"borings near the McIlhenny house and UH, weighted median; Su x 5.14 / 3, weakest band of the top 6 ft"
 hou_worst,"Houston upland clay, worst",Houston,1086,"10th percentile of the upland clay; Su x 5.14 / 3, weakest band of the top 6 ft"
-hou_bayou,Houston bayou or gully edge,Houston,617,"Brays Bayou and Kuhlman Gully low ground, 10th percentile; Su x 5.14 / 3, weakest band of the top 6 ft"
+hou_bayou,Houston bayou or gully edge,Houston,666,"Brays and Buffalo Bayou and Kuhlman Gully low ground, 10th percentile; Su x 5.14 / 3, weakest band of the top 6 ft"

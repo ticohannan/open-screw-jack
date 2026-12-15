@@ -9,3 +9,5 @@ results/fea/**/spooles.out
 results/fea/**/*.log
 results/fea/v1/
 _site/
+# I-45 Segment 3 report (65 MB): read by tools/geotech_extract_nhhip.py when present; download link in data/geotech/README.md
+data/geotech/txdot/i45-seg3-final-geotech-report-csj-0500-08-001.pdf

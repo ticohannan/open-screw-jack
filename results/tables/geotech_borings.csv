@@ -1,5 +1,23 @@
 tag,boring,lat,lon,ground_elev_ft,depth_ft,fill_ft,water_ft,water_note,note,setting,dist_mi
 TXDOT-SH35,B-1,29.7242,-95.33712,36.51,25.0,2.0,,dry to 25 ft,,upland,1.0029
+TXDOT-3B,AST-63,29.74484,-95.36052,42.43,,0.0,,wet rotary before water was met; not read,surveyed (Table 2),upland,1.04431
+TXDOT-3B,AST-61,29.74425,-95.36099,42.15,,0.0,,wet rotary before water was met; not read,surveyed (Table 2),upland,1.04673
+TXDOT-3B,AST-62,29.7448,-95.36063,42.47,,0.0,19.2,"piezometer PZ-5, 3/8/2024 (17 ft 15 min after drilling)",surveyed (Table 2),upland,1.04833
+TXDOT-3B,AST-60,29.74357,-95.36153,42.53,,0.0,22.2,15 min after drilling,surveyed (Table 2),upland,1.05164
+TXDOT-3B,B-45,29.74455,-95.36092,42.2,,0.0,21.9,during drilling (2018),"placed from its St. Emanuel station and offset (baseline fit to 13 surveyed borings, worst residual 17.3 ft)",upland,1.0538
+TXDOT-3B,ACP-54,29.74288,-95.36207,41.44,,0.0,35.0,during drilling,surveyed (Table 2),upland,1.06026
+TXDOT-3B,B-59,29.74405,-95.36141,46.65,,2.5,26.0,during drilling (2018),"placed from its St. Emanuel station and offset (baseline fit to 13 surveyed borings, worst residual 17.3 ft)",fill,1.06145
+TXDOT-3B,AST-59,29.74292,-95.36213,41.38,,2.5,,wet rotary before water was met; not read,surveyed (Table 2),fill,1.06463
+TXDOT-3B,AST-58,29.74239,-95.36253,42.17,,0.0,23.0,15 min after drilling,surveyed (Table 2),upland,1.07195
+TXDOT-3B,AST-57,29.74174,-95.363,41.6,,0.0,,wet rotary before water was met; not read,surveyed (Table 2),upland,1.08212
+TXDOT-3B,AST-66,29.74871,-95.35745,42.07,,0.0,19.3,15 min after drilling,surveyed (Table 2),upland,1.08813
+TXDOT-3B,AST-67,29.74913,-95.35713,41.97,,0.0,17.8,"piezometer PZ-6, 3/8/2024 (18.1 ft 15 min after drilling)",surveyed (Table 2),upland,1.09891
+TXDOT-3B,AST-56,29.74115,-95.36353,41.86,,0.0,30.0,during drilling,surveyed (Table 2),upland,1.09941
+TXDOT-3B,ACP-53,29.74074,-95.36385,41.25,,0.0,35.0,during drilling,surveyed (Table 2),upland,1.11023
+TXDOT-3B,AST-55,29.74057,-95.36398,41.3,,0.0,15.8,"piezometer PZ-4, 3/8/2024 (21.3 ft 15 min after drilling)",surveyed (Table 2),upland,1.11488
+TXDOT-3B,RW-072,29.741,-95.36423,42.9,,0.0,32.2,during drilling (2018),"placed from its St. Emanuel station and offset (baseline fit to 13 surveyed borings, worst residual 17.3 ft)",upland,1.13714
+TXDOT-3B,RW-071,29.7405,-95.36459,43.8,,0.0,20.5,during drilling (2018),"placed from its SH 288 station, taking that baseline as parallel to St. Emanuel (about 0.05 mi) (baseline fit to 13 surveyed borings, worst residual 17.3 ft)",upland,1.14871
+TXDOT-3B,RW-070,29.7402,-95.36487,41.32,,0.0,28.5,during drilling (2018),"placed from its SH 288 station, taking that baseline as parallel to St. Emanuel (about 0.05 mi) (baseline fit to 13 surveyed borings, worst residual 17.3 ft)",upland,1.16047
 TXDOT-SH35,B-2,29.72173,-95.33645,36.32,45.0,2.0,20.8,15 min after drilling,,upland,1.17064
 TXDOT-SH35,B-3,29.72189,-95.33577,37.88,45.0,2.0,21.1,15 min after drilling,,upland,1.18108
 TXDOT-SH35,B-56,29.72033,-95.33616,36.65,10.0,0.0,,dry to 10 ft,,upland,1.26353
@@ -15,62 +33,224 @@ TXDOT-SH35,B-7,29.71737,-95.33447,36.16,100.0,2.0,21.2,15 min after drilling,,up
 TXDOT-SH35,B-8,29.71643,-95.33499,31.6,100.0,0.0,19.1,15 min after drilling,,bayou low ground,1.53585
 TXDOT-SH35,B-9,29.7158,-95.33409,22.91,100.0,0.0,11.7,15 min after drilling,,bayou low ground,1.59908
 TXDOT-SH35,B-10,29.71504,-95.33447,30.04,100.0,7.0,23.0,15 min after drilling,,fill,1.63619
+TXDOT-UPRRWB,ATB-1,29.76046,-95.34794,40.0,20.0,4.0,,not read (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),fill,1.65989
 TXDOT-SH35,B-11,29.71438,-95.33378,34.02,120.0,7.0,22.5,15 min after drilling,,fill,1.69497
+TXDOT-SEG3,B-31,29.76105,-95.35187,46.19,40.0,0.0,24.0,10 min after drilling,Table 2-1,upland,1.73242
 TXDOT-SH35,B-12,29.71354,-95.33415,5.69,120.0,5.0,4.0,15 min after drilling,,fill,1.73845
+TXDOT-SEG3,B-34,29.76177,-95.35174,47.27,40.0,0.0,11.5,"piezometer, 30 days after installation",Table 2-1,upland,1.77974
 TXDOT-SH35,B-13,29.7128,-95.33325,37.02,130.0,5.0,,wet rotary from the start; not read,,fill,1.80747
+TXDOT-UPRRWB,ATB-2,29.7631,-95.34608,26.0,20.0,4.0,,not read (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),fill,1.83824
 TXDOT-SH35,B-14,29.71212,-95.33365,36.78,100.0,5.0,33.4,15 min after drilling,,fill,1.84061
+TXDOT-UPRRWB,ATB-5,29.7637,-95.34535,35.0,10.0,0.0,,not read (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,1.87995
 TXDOT-SH35,B-15,29.71154,-95.33308,40.92,45.0,7.0,,dry to 45 ft,,fill,1.89079
+TXDOT-SEG3,B-1,29.76435,-95.34761,44.23,40.0,0.0,26.3,"piezometer, 30 days after installation",Table 2-1,upland,1.92637
 TXDOT-SH35,B-16,29.71082,-95.33306,40.99,45.0,11.0,,dry to 45 ft,,fill,1.9369
+TXDOT-SEG3,B-3,29.76469,-95.3481,46.26,100.0,0.0,19.0,10 min after drilling,Table 2-1,upland,1.95153
+TXDOT-SEG3,B-193,29.76483,-95.3495,44.43,100.0,0.0,28.5,10 min after drilling,Table 2-1,upland,1.96874
 TXDOT-SH35,B-17,29.71026,-95.33265,41.6,100.0,7.0,32.8,15 min after drilling,,fill,1.98191
+TXDOT-UPRRWB,ATB-4,29.76518,-95.34472,34.0,10.0,4.0,,not read (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),fill,1.98296
+TXDOT-UPRRWB,ATB-3,29.76518,-95.34476,35.0,20.0,4.0,15.0,during drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),fill,1.98326
+TXDOT-SEG3,B-4,29.76542,-95.34856,47.06,40.0,0.0,36.5,"piezometer, 30 days after installation",Table 2-1,upland,2.00439
+TXDOT-SEG3,B-7,29.76562,-95.34665,41.46,40.0,0.0,19.0,10 min after drilling,Table 2-1,upland,2.01223
+TXDOT-SEG3,B-9,29.76583,-95.34727,44.62,100.0,0.0,,wet rotary; not read,Table 2-1,upland,2.02794
 TXDOT-SH35,B-18,29.70943,-95.33264,36.42,100.0,5.0,18.1,15 min after drilling,,fill,2.03477
+TXDOT-SEG3,B-10,29.76603,-95.34764,44.39,40.0,0.0,,wet rotary; not read,Table 2-1,upland,2.04271
+TXDOT-SEG3,B-6,29.76601,-95.34817,45.4,40.0,,,wet rotary; not read,Table 2-1,upland,2.043
+TXDOT-SEG3,B-11,29.76622,-95.34609,38.33,40.0,0.0,30.6,"piezometer, 30 days after installation",Table 2-1,upland,2.05338
+TXDOT-SEG3,B-12,29.76626,-95.34666,41.75,40.0,0.0,,wet rotary; not read,Table 2-1,upland,2.05636
+TXDOT-UPRRWB,TB-05,29.76634,-95.3443,38.37,50.0,1.0,28.5,15 min after drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,2.06425
+TXDOT-SEG3,B-13,29.76656,-95.34713,42.0,40.0,0.0,,not read,Table 2-1,upland,2.07813
 TXDOT-SH35,B-19,29.70899,-95.33195,36.69,45.0,2.0,15.9,15 min after drilling,,upland,2.07943
+TXDOT-SEG3,B-16,29.76665,-95.34641,36.11,40.0,0.0,30.8,10 min after drilling,Table 2-1,upland,2.0836
+TXDOT-SEG3,B-32,29.76655,-95.34983,48.45,40.0,0.0,,wet rotary; not read,Table 2-1,upland,2.08885
+TXDOT-SEG3,B-33,29.76659,-95.35016,46.69,40.0,0.0,,wet rotary; not read,"coordinates from its log's remarks (Table 2-1 gives N 13832204, E 3119774, about 2.5 mi off)",upland,2.09365
+TXDOT-SEG3,B-55,29.76679,-95.34491,36.89,120.0,0.0,24.9,10 min after drilling,Table 2-1,upland,2.094
+TXDOT-SEG3,B-15,29.76679,-95.34774,42.96,40.0,0.0,33.0,"piezometer, 30 days after installation",Table 2-1,upland,2.09576
+TXDOT-SEG3,B-17,29.76705,-95.34704,36.84,120.0,0.0,30.0,10 min after drilling,Table 2-1,upland,2.11179
 TXDOT-SH35,B-20,29.70822,-95.33237,36.28,45.0,2.0,23.5,15 min after drilling,,upland,2.1181
+TXDOT-SEG3,B-20,29.76718,-95.34639,29.75,100.0,0.0,26.0,10 min after drilling,Table 2-1,bayou low ground,2.12003
+TXDOT-SEG3,B-36,29.76704,-95.34994,47.68,100.0,0.0,20.0,10 min after drilling,Table 2-1,upland,2.12343
+TXDOT-SEG3,B-142,29.76734,-95.34634,36.13,100.0,0.0,21.0,10 min after drilling,Table 2-1,upland,2.13112
+TXDOT-SEG3,B-35,29.76712,-95.35036,45.74,40.0,7.0,19.0,10 min after drilling,Table 2-1,fill,2.13151
+TXDOT-SEG3,B-37,29.76725,-95.34922,44.0,100.0,0.0,34.5,10 min after drilling,Table 2-1,upland,2.13342
+TXDOT-SEG3,B-22,29.76757,-95.34702,31.95,120.0,0.0,18.0,10 min after drilling,Table 2-1,bayou low ground,2.14764
+TXDOT-SEG3,B-24,29.76759,-95.34569,26.95,120.0,4.0,,not read,Table 2-1,fill,2.14851
+TXDOT-UPRR2,TB-09,29.76752,-95.34961,35.84,51.5,1.0,22.2,during drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,2.15405
 TXDOT-SH35,B-21,29.70783,-95.33165,35.68,45.0,2.0,15.2,15 min after drilling,,upland,2.15992
+TXDOT-SEG3,B-139,29.76779,-95.34538,37.34,120.0,0.0,31.3,10 min after drilling,Table 2-1,upland,2.16205
+TXDOT-SEG3,B-25,29.76779,-95.34651,26.95,120.0,0.0,19.6,10 min after drilling,Table 2-1,bayou low ground,2.16236
+TXDOT-UPRRWB,NB-14,29.7681,-95.3446,37.53,121.5,0.5,22.5,15 min after drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,2.18485
+TXDOT-SEG3,B-145,29.76812,-95.34674,38.51,100.0,0.0,,wet rotary; not read,Table 2-1,upland,2.18547
 TXDOT-SH35,B-22,29.70724,-95.33211,35.81,45.0,10.0,30.0,during drilling,,fill,2.18695
+TXDOT-SEG3,B-38,29.76812,-95.34876,41.25,100.0,8.0,18.5,10 min after drilling,Table 2-1,fill,2.19068
+TXDOT-SEG3,B-26,29.76837,-95.34651,24.77,100.0,7.0,17.0,10 min after drilling,Table 2-1,fill,2.20189
+TXDOT-SEG3,B-27,29.76841,-95.3458,22.83,120.0,0.0,15.5,10 min after drilling,Table 2-1,bayou low ground,2.20494
+TXDOT-SEG3,B-43,29.76854,-95.34456,36.98,120.0,0.0,,wet rotary; not read,Table 2-1,upland,2.21509
+TXDOT-UPRR2,TB-08,29.76848,-95.34895,37.47,51.5,4.0,21.8,during drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),fill,2.21661
+TXDOT-SEG3,B-146,29.7686,-95.34636,39.67,120.0,0.0,24.0,10 min after drilling,Table 2-1,upland,2.21823
+TXDOT-UPRRWB,NB-13,29.76858,-95.34459,39.41,120.0,1.0,27.1,15 min after drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,2.21834
+TXDOT-SEG3,B-138,29.76871,-95.34565,39.62,120.0,0.0,7.5,10 min after drilling,Table 2-1,upland,2.22526
+TXDOT-SEG3,B-44,29.76882,-95.34452,36.86,120.0,0.0,,wet rotary; not read,Table 2-1,upland,2.23468
 TXDOT-SH35,B-34,29.70654,-95.33191,36.56,45.0,2.0,27.4,15 min after drilling,,upland,2.23583
+TXDOT-UPRRWB,ANB-3,29.76898,-95.34494,40.0,120.0,0.0,24.0,15 min after drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,2.24506
+TXDOT-SEG3,B-28,29.76899,-95.34604,22.31,100.0,0.0,15.5,10 min after drilling,Table 2-1,bayou low ground,2.2451
+TXDOT-SEG3,B-134,29.76901,-95.34497,39.84,120.0,0.0,25.6,10 min after drilling,Table 2-1,upland,2.24697
 TXDOT-086,AB-1,29.71941,-95.37811,35.58,42.0,0.0,27.25,5/9/2008 and 7/31/2008 (piezometer),RW Ramp A at North MacGregor,upland,2.25962
 TXDOT-SH35,B-23,29.70644,-95.33115,36.22,45.0,2.0,24.5,15 min after drilling,,upland,2.26025
+TXDOT-SEG3,B-29,29.76924,-95.34572,21.64,120.0,0.0,19.4,"piezometer, 30 days after installation",Table 2-1,bayou low ground,2.26223
+TXDOT-SEG3,B-51,29.76925,-95.34403,31.64,120.0,0.0,,not read,Table 2-1,bayou low ground,2.26569
+TXDOT-UPRRWB,ANB-4,29.76938,-95.34476,22.0,120.0,0.0,,not read (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),bayou low ground,2.27266
+TXDOT-SEG3,B-118,29.76925,-95.34212,44.62,120.0,0.0,,wet rotary; not read,Table 2-1,upland,2.27453
+TXDOT-SEG3,B-113,29.76913,-95.34063,43.64,120.0,0.0,,wet rotary; not read,Table 2-1,upland,2.2772
+TXDOT-SEG3,B-45,29.76944,-95.34451,36.3,120.0,0.0,,wet rotary; not read,Table 2-1,upland,2.27799
+TXDOT-UPRR2,NB-08,29.76938,-95.34893,42.37,121.5,2.0,25.1,15 min after drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,2.27874
 TXDOT-SH35,B-35,29.70586,-95.33169,36.44,45.0,2.0,24.7,15 min after drilling,,upland,2.28454
+TXDOT-SEG3,B-114,29.76947,-95.34175,45.16,120.0,0.0,,wet rotary; not read,Table 2-1,upland,2.2921
+TXDOT-SEG3,B-129,29.76967,-95.34413,23.17,120.0,0.0,10.5,10 min after drilling,Table 2-1,bayou low ground,2.29423
+TXDOT-UPRRWB,ANB-5,29.76969,-95.34464,22.0,120.0,0.0,12.0,during drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),bayou low ground,2.29493
+TXDOT-SEG3,B-30,29.76982,-95.34571,20.55,120.0,0.0,17.0,10 min after drilling,Table 2-1,bayou low ground,2.30233
+TXDOT-UPRR2,NB-09,29.76996,-95.34892,21.46,121.5,2.5,16.42,during drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),fill,2.31825
+TXDOT-SEG3,B-52,29.77,-95.34372,30.04,120.0,0.0,12.5,10 min after drilling,Table 2-1,bayou low ground,2.31871
+TXDOT-SEG3,B-46,29.77018,-95.34449,35.96,120.0,0.0,,wet rotary; not read,Table 2-1,upland,2.32853
+TXDOT-UPRRWB,NB-15,29.77019,-95.34458,42.7,121.5,6.5,33.8,15 min after drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),fill,2.32955
+TXDOT-UPRRWB,ATB-6,29.77024,-95.34463,43.0,10.0,2.0,,not read (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,2.33239
 TXDOT-SH35,B-36,29.70511,-95.33159,36.09,45.0,5.0,25.8,15 min after drilling,,fill,2.33461
+TXDOT-SEG3,B-173,29.77,-95.33972,33.94,120.0,0.0,23.0,10 min after drilling,Table 2-1,upland,2.34502
+TXDOT-UPRR2,ANB-2,29.77056,-95.3487,48.0,120.0,0.0,19.0,15 min after drilling (report Table 3.13); the log's remark says 37 ft during drilling,report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,2.35876
+TXDOT-SEG3,B-172,29.77036,-95.34021,45.15,40.0,0.0,14.0,"piezometer, 30 days after installation",Table 2-1,upland,2.36509
+TXDOT-SEG3,B-54,29.77065,-95.34295,35.48,120.0,0.0,7.5,10 min after drilling,Table 2-1,upland,2.36649
+TXDOT-UPRR2,NB-10,29.77076,-95.34891,46.96,120.0,3.0,28.7,15 min after drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),fill,2.37389
+TXDOT-SEG3,B-47,29.77091,-95.34456,36.46,120.0,0.0,35.5,10 min after drilling,Table 2-1,upland,2.37923
+TXDOT-SEG3,B-171,29.77071,-95.34091,44.32,120.0,0.0,31.0,10 min after drilling,Table 2-1,upland,2.38316
+TXDOT-SEG3,B-49,29.771,-95.34384,37.27,120.0,0.0,34.5,10 min after drilling,Table 2-1,upland,2.38724
+TXDOT-SEG3,B-178,29.77067,-95.33969,43.64,100.0,0.0,23.0,10 min after drilling,Table 2-1,upland,2.39081
 TXDOT-SH35,B-37,29.70429,-95.33122,36.55,45.0,2.0,25.4,15 min after drilling,,upland,2.39556
-TXDOT-086,AB-5,29.71369,-95.37607,35.0,42.0,0.0,,not determined,riprap slope; survey not available (placed at AB-8's station),bayou bank,2.39567
 TXDOT-086,AB-8,29.71369,-95.37607,43.49,32.0,0.0,,not determined,riprap slope; concrete and gravel 0-2 ft,bayou bank,2.39567
+TXDOT-086,AB-5,29.71369,-95.37607,35.0,42.0,0.0,,not determined,riprap slope; survey not available (placed at AB-8's station),bayou bank,2.39567
+TXDOT-SEG3,B-48,29.77116,-95.34409,37.62,120.0,0.0,29.5,10 min after drilling,Table 2-1,upland,2.39757
 TXDOT-086,AB-4,29.71198,-95.37462,28.66,42.0,0.0,,not determined,riprap slope; lower bank,bayou bank,2.41215
+TXDOT-UPRRWB,TB-06,29.77147,-95.34468,45.46,51.5,5.0,22.0,15 min after drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),fill,2.41747
+TXDOT-UPRR2,TB-10,29.77148,-95.34886,47.3,51.5,0.5,34.9,15 min after drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,2.42309
 TXDOT-SH35,B-38,29.70369,-95.33119,36.43,45.0,0.0,28.0,15 min after drilling,,upland,2.4346
 TXDOT-SH35,B-24,29.70395,-95.3303,36.4,45.0,0.0,25.0,15 min after drilling,,upland,2.43812
+TXDOT-SEG3,B-56,29.77185,-95.34291,38.94,120.0,8.0,25.0,10 min after drilling,Table 2-1,fill,2.44963
+TXDOT-SEG3,B-59,29.77219,-95.34222,43.18,100.0,6.5,16.0,10 min after drilling,Table 2-1,fill,2.47603
 TXDOT-SH35,B-39,29.70305,-95.33061,36.28,45.0,2.0,27.0,15 min after drilling,,upland,2.48863
+TXDOT-SEG3,B-68,29.77234,-95.34148,27.86,120.0,0.0,15.5,10 min after drilling,Table 2-1,bayou low ground,2.49099
+TXDOT-SEG3,B-60,29.77234,-95.34148,44.01,100.0,0.0,33.0,10 min after drilling,Table 2-1,upland,2.49099
 TXDOT-086,AB-6,29.70972,-95.37418,43.26,32.0,0.0,,not determined,riprap slope,bayou bank,2.50673
 TXDOT-086,AB-3,29.70969,-95.37418,43.42,52.0,0.0,,not determined,riprap slope (Brays Bayou),bayou bank,2.50817
+TXDOT-SEG3,B-61,29.77282,-95.34069,43.26,100.0,4.3,31.6,10 min after drilling,Table 2-1,fill,2.52924
+TXDOT-SEG3,B-62,29.77296,-95.34181,42.56,100.0,4.0,17.0,10 min after drilling,Table 2-1,fill,2.53171
+TXDOT-SEG3,B-123,29.7731,-95.34277,40.2,120.0,0.0,,wet rotary; not read,Table 2-1,upland,2.53642
 TXDOT-SH35,B-40,29.70233,-95.33052,36.51,45.0,0.0,12.5,15 min after drilling,,upland,2.53701
+TXDOT-SEG3,B-65,29.7731,-95.3407,44.58,100.0,3.0,21.5,10 min after drilling,Table 2-1,fill,2.549
+TXDOT-SEG3,B-63,29.77304,-95.33967,43.41,100.0,6.5,22.0,10 min after drilling,Table 2-1,fill,2.55325
+TXDOT-SEG3,B-120,29.77341,-95.34166,42.16,120.0,0.0,32.0,10 min after drilling,Table 2-1,upland,2.56374
 TXDOT-086,AB-7,29.7085,-95.37409,43.44,32.0,0.0,,not determined,riprap slope,bayou bank,2.56606
+TXDOT-UPRRWB,TB-07,29.7738,-95.34511,45.92,50.0,1.0,22.0,15 min after drilling (report Table 3.13),report table (handheld GPS; elevation from Google Earth for the 2022 borings),upland,2.57794
 TXDOT-SH35,B-25,29.70173,-95.33032,36.25,45.0,0.0,22.0,15 min after drilling,,upland,2.58017
+TXDOT-SEG3,B-94,29.77151,-95.33087,39.31,100.0,0.0,16.0,10 min after drilling,Table 2-1,upland,2.58381
+TXDOT-SEG3,B-122,29.7739,-95.3425,21.97,120.0,0.0,6.0,10 min after drilling,Table 2-1,bayou low ground,2.59273
+TXDOT-SEG3,B-147,29.77405,-95.34514,40.24,100.0,0.0,25.1,10 min after drilling,Table 2-1,upland,2.59465
 TXDOT-SH35,B-26,29.70171,-95.32954,35.65,45.0,0.0,,wet rotary from the start; not read,,upland,2.59896
+TXDOT-SEG3,B-73,29.77346,-95.33775,44.59,100.0,11.5,22.6,10 min after drilling,Table 2-1,fill,2.60111
+TXDOT-SEG3,B-70,29.77359,-95.3386,26.44,120.0,0.0,9.0,10 min after drilling,Table 2-1,bayou low ground,2.60115
+TXDOT-SEG3,B-135,29.77422,-95.34435,41.02,120.0,0.0,23.5,10 min after drilling,Table 2-1,upland,2.60783
+TXDOT-SEG3,B-75,29.77349,-95.33726,43.26,100.0,6.5,21.6,10 min after drilling,Table 2-1,fill,2.6089
+TXDOT-SEG3,B-158C,29.77427,-95.34655,40.11,62.0,,,not read,Table 2-1,upland,2.60955
+TXDOT-SEG3,B-93,29.77174,-95.33028,40.7,100.0,0.0,18.0,10 min after drilling,Table 2-1,upland,2.61085
+TXDOT-SEG3,B-158B,29.77435,-95.34655,40.86,49.0,,,not read,Table 2-1,upland,2.61562
+TXDOT-SEG3,B-158A,29.77441,-95.34656,40.98,50.0,0.0,26.0,10 min after drilling,Table 2-1,upland,2.61926
+TXDOT-SEG3,B-153,29.77444,-95.34517,42.94,120.0,0.0,25.0,"piezometer, 30 days after installation",Table 2-1,upland,2.62185
+TXDOT-SEG3,B-77,29.77362,-95.33659,43.63,100.0,15.0,20.9,10 min after drilling,Table 2-1,fill,2.6261
+TXDOT-SEG3,B-133,29.77445,-95.34347,19.49,120.0,0.0,6.5,10 min after drilling,Table 2-1,bayou low ground,2.62655
+TXDOT-SEG3,B-156,29.77452,-95.34574,40.23,120.0,0.0,22.8,10 min after drilling,Table 2-1,upland,2.62668
 TXDOT-086,AB-2,29.70734,-95.37411,43.45,42.0,3.0,,not determined,RW Ramp B at Holcombe,upland,2.62749
 TXDOT-SH35,B-41,29.70105,-95.3301,36.59,45.0,2.0,13.0,15 min after drilling,,upland,2.62832
+TXDOT-SEG3,B-164,29.77454,-95.34757,42.7,120.0,0.0,32.1,10 min after drilling,Table 2-1,upland,2.62969
+TXDOT-SEG3,B-166,29.77453,-95.34809,41.38,120.0,0.0,28.5,10 min after drilling,Table 2-1,upland,2.6308
+TXDOT-SEG3,B-168,29.77453,-95.34867,39.64,120.0,0.0,21.5,"piezometer, 30 days after installation",Table 2-1,upland,2.63228
+TXDOT-SEG3,B-107,29.77405,-95.33821,25.98,120.0,0.0,11.0,10 min after drilling,Table 2-1,bayou low ground,2.63596
+TXDOT-SEG3,B-92,29.77196,-95.32971,40.46,100.0,0.0,18.0,10 min after drilling,Table 2-1,upland,2.63761
+TXDOT-SEG3,B-78,29.77364,-95.3356,43.23,100.0,0.0,,wet rotary; not read,Table 2-1,upland,2.64058
+TXDOT-SEG3,B-108,29.77432,-95.33854,25.49,120.0,0.0,18.5,10 min after drilling,Table 2-1,bayou low ground,2.65128
+TXDOT-SEG3,B-116,29.77443,-95.3389,26.04,120.0,0.0,19.0,10 min after drilling,Table 2-1,bayou low ground,2.65494
+TXDOT-SEG3,B-105,29.77428,-95.33736,43.51,100.0,0.0,21.5,10 min after drilling,Table 2-1,upland,2.661
+TXDOT-SEG3,B-79,29.77376,-95.33464,43.24,100.0,0.0,15.8,10 min after drilling,Table 2-1,upland,2.66312
+TXDOT-SEG3,B-131,29.77503,-95.34401,17.51,100.0,0.0,,wet rotary; not read,Table 2-1,bayou low ground,2.66482
+TXDOT-SEG3,B-91,29.77218,-95.32914,41.39,100.0,0.0,,wet rotary; not read,Table 2-1,upland,2.66488
+TXDOT-SEG3,B-103,29.77428,-95.33643,42.8,100.0,0.0,31.2,10 min after drilling,Table 2-1,upland,2.67294
+TXDOT-SEG3,B-128,29.77509,-95.34285,41.43,120.0,0.0,30.0,10 min after drilling,Table 2-1,upland,2.67311
+TXDOT-SEG3,B-69,29.77429,-95.33643,42.78,100.0,7.0,30.5,10 min after drilling,Table 2-1,fill,2.67313
+TXDOT-SEG3,B-121,29.77508,-95.34238,40.51,120.0,0.0,,wet rotary; not read,Table 2-1,upland,2.67457
+TXDOT-SEG3,B-106,29.7746,-95.33802,43.5,120.0,0.0,23.0,10 min after drilling,Table 2-1,upland,2.67559
+TXDOT-SEG3,B-119,29.77505,-95.34147,41.79,100.0,0.0,,wet rotary; not read,Table 2-1,upland,2.6771
+TXDOT-SEG3,B-137,29.77522,-95.34446,24.01,100.0,0.0,8.3,10 min after drilling,Table 2-1,bayou low ground,2.67714
+TXDOT-SEG3,B-174,29.77456,-95.33748,44.61,100.0,0.0,31.0,10 min after drilling,Table 2-1,upland,2.67871
 TXDOT-SH35,B-42,29.70029,-95.32993,35.98,45.0,0.0,14.0,15 min after drilling,,upland,2.68139
+TXDOT-SEG3,B-155,29.77547,-95.34522,35.68,120.0,9.0,,wet rotary; not read,Table 2-1,fill,2.69278
+TXDOT-SEG3,B-102,29.77447,-95.33585,43.69,40.0,0.0,16.5,"piezometer, 30 days after installation",Table 2-1,upland,2.69293
+TXDOT-SEG3,B-80,29.77401,-95.33379,41.98,100.0,0.0,21.3,10 min after drilling,Table 2-1,upland,2.69333
+TXDOT-SEG3,B-159,29.77548,-95.3463,45.64,40.0,0.0,25.0,10 min after drilling,Table 2-1,upland,2.69351
+TXDOT-SEG3,B-163,29.77548,-95.3467,47.18,100.0,0.0,28.0,10 min after drilling,Table 2-1,upland,2.6936
+TXDOT-SEG3,B-162,29.77548,-95.34709,48.04,120.0,0.0,,wet rotary; not read,Table 2-1,upland,2.69383
+TXDOT-SEG3,B-112,29.7751,-95.33959,47.17,120.0,0.0,14.3,10 min after drilling,Table 2-1,upland,2.69448
+TXDOT-SEG3,B-165,29.77547,-95.34759,47.8,120.0,0.0,23.0,10 min after drilling,Table 2-1,upland,2.69455
+TXDOT-SEG3,B-167,29.77548,-95.34817,45.72,120.0,0.0,26.5,10 min after drilling,Table 2-1,upland,2.69615
+TXDOT-SEG3,B-160,29.77552,-95.34592,42.82,100.0,0.0,24.0,10 min after drilling,Table 2-1,upland,2.69617
+TXDOT-SEG3,B-169,29.77547,-95.34871,43.74,120.0,0.0,29.6,10 min after drilling,Table 2-1,upland,2.69718
+TXDOT-SEG3,B-101,29.77443,-95.33515,43.78,100.0,0.0,17.5,10 min after drilling,Table 2-1,upland,2.70048
+TXDOT-SEG3,B-90,29.77257,-95.32839,44.37,120.0,0.0,31.5,10 min after drilling,Table 2-1,upland,2.70719
+TXDOT-SEG3,B-81,29.77421,-95.33303,40.37,100.0,0.0,19.7,10 min after drilling,Table 2-1,upland,2.7192
+TXDOT-SEG3,B-150,29.77586,-95.34517,46.04,120.0,0.0,22.0,10 min after drilling,Table 2-1,upland,2.7203
+TXDOT-SEG3,B-175,29.77527,-95.33804,43.17,100.0,0.0,20.5,10 min after drilling,Table 2-1,upland,2.72127
 TXDOT-SH35,B-43,29.69971,-95.32968,36.11,45.0,2.0,14.5,15 min after drilling,,upland,2.72436
+TXDOT-SEG3,B-82,29.77445,-95.33222,40.0,100.0,0.0,21.2,10 min after drilling,Table 2-1,upland,2.74951
 TXDOT-SH35,B-27,29.6993,-95.32879,38.72,45.0,5.0,14.1,15 min after drilling,,fill,2.76988
+TXDOT-SEG3,B-99,29.77504,-95.33311,41.07,100.0,0.0,19.0,10 min after drilling,Table 2-1,upland,2.77291
+TXDOT-SEG3,B-176,29.77628,-95.33956,43.58,100.0,0.0,27.0,10 min after drilling,Table 2-1,upland,2.77543
 TXDOT-SH35,B-28,29.69899,-95.32938,35.67,45.0,0.0,,wet rotary from the start; not read,,upland,2.77712
+TXDOT-SEG3,B-179,29.77615,-95.33828,44.95,100.0,0.0,,wet rotary; not read,Table 2-1,upland,2.77858
+TXDOT-SEG3,B-98,29.77526,-95.33254,40.47,40.0,0.0,23.2,10 min after drilling,Table 2-1,upland,2.79707
+TXDOT-SEG3,B-97,29.77554,-95.33181,39.16,40.0,0.0,15.1,10 min after drilling,Table 2-1,upland,2.8284
 TXDOT-SH35,B-48,29.69817,-95.32889,32.66,110.0,0.0,18.5,15 min after drilling,,bayou low ground,2.84046
+TXDOT-SEG3,B-182,29.77727,-95.33945,45.26,100.0,0.0,,wet rotary; not read,Table 2-1,upland,2.84395
+TXDOT-SEG3,B-184,29.77721,-95.3382,43.22,100.0,0.0,28.0,10 min after drilling,Table 2-1,upland,2.85142
+TXDOT-SEG3,B-96,29.77573,-95.33121,38.77,40.0,0.0,12.5,10 min after drilling,Table 2-1,upland,2.85195
 TXDOT-SH35,B-50,29.69801,-95.32821,35.19,110.0,6.0,17.6,15 min after drilling,,fill,2.8655
 TXDOT-SH35,B-47,29.69775,-95.32878,35.02,112.0,0.0,23.5,15 min after drilling,,upland,2.86984
+TXDOT-SEG3,B-95,29.77597,-95.33058,36.42,40.0,0.0,13.2,"piezometer, 30 days after installation",Table 2-1,upland,2.87961
 TXDOT-046,BG-1,29.70293,-95.37468,51.1,45.0,0.0,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)","station 120+70.07; placed 425 ft north of the Holcombe crossing (Sta 116+45 on the 1977 SH 288 plans), to about 0.1 mi",upland,2.88806
 TXDOT-SH35,B-44,29.69733,-95.32912,36.89,45.0,2.0,16.8,15 min after drilling,,upland,2.88999
 TXDOT-SH35,B-30,29.69753,-95.32789,34.4,60.0,2.0,16.5,15 min after drilling,,upland,2.90359
+TXDOT-SEG3,B-83,29.77578,-95.3288,42.14,100.0,0.0,25.0,10 min after drilling,Table 2-1,upland,2.90377
 TXDOT-SH35,B-49,29.6974,-95.32806,35.21,112.0,0.0,25.2,15 min after drilling,,upland,2.90835
 TXDOT-022,TH-65,29.70088,-95.37188,53.0,77.0,0.0,9.6,"drilled Nov 3, 1969; read from the plotted symbol, about 2 ft",Old Spanish Trail underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.91053
+TXDOT-SEG3,B-84,29.77592,-95.3283,42.33,100.0,0.0,18.5,10 min after drilling,Table 2-1,upland,2.92318
+TXDOT-SEG3,B-185,29.77844,-95.33943,43.25,100.0,0.0,,wet rotary; not read,Table 2-1,upland,2.92448
 TXDOT-022,TH-55,29.70191,-95.37442,53.5,77.0,0.0,57.0,"drilled Oct 14, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.93605
 TXDOT-SH35,B-45,29.69656,-95.32928,36.5,45.0,5.0,16.0,15 min after drilling,,fill,2.93637
+TXDOT-SEG3,B-186,29.77851,-95.33827,43.46,100.0,0.0,,wet rotary; not read,Table 2-1,upland,2.9396
 TXDOT-022,TH-57,29.70199,-95.37482,53.6,77.0,0.0,46.0,"drilled Oct 16, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.94583
+TXDOT-SEG3,B-85,29.77615,-95.32772,43.14,100.0,7.5,20.0,10 min after drilling,Table 2-1,fill,2.95102
 TXDOT-022,TH-60,29.70151,-95.37443,52.1,77.0,0.0,52.0,"drilled Oct 22, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.95901
 TXDOT-022,TH-56,29.70197,-95.37539,53.0,77.0,0.0,27.5,"drilled Oct 15, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.96664
+TXDOT-SEG3,B-86,29.77628,-95.32734,44.31,120.0,2.2,17.5,10 min after drilling,Table 2-1,fill,2.96751
 TXDOT-022,TH-59,29.70173,-95.37508,52.1,77.0,0.0,43.0,"drilled Oct 21, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.96926
 TXDOT-SH35,B-46,29.69582,-95.32943,36.37,45.0,0.0,18.8,15 min after drilling,,upland,2.98133
 TXDOT-022,TH-58,29.70169,-95.37548,52.9,77.0,0.0,11.7,"drilled Oct 17, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.98574
 TXDOT-022,TH-66,29.701,-95.37457,53.0,72.0,0.0,28.0,"drilled Nov 5, 1969; read from the plotted symbol, about 2 ft",Old Spanish Trail underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.99254
+TXDOT-SEG3,B-87,29.77653,-95.32657,42.59,100.0,6.5,21.0,10 min after drilling,Table 2-1,fill,3.00097
+TXDOT-SEG3,B-187,29.77968,-95.33913,43.78,100.0,0.0,,wet rotary; not read,Table 2-1,upland,3.01185
 TXDOT-SH35,B-33,29.69597,-95.32708,34.4,30.0,0.0,20.0,during drilling,,upland,3.02136
+TXDOT-SEG3,B-88,29.7767,-95.32594,43.65,120.0,0.0,22.0,10 min after drilling,Table 2-1,upland,3.02687
 TXDOT-SH35,B-32,29.69549,-95.32813,34.21,50.0,2.0,16.8,15 min after drilling,,upland,3.0293
 TXDOT-022,TH-64,29.70084,-95.37565,53.2,72.0,0.0,9.3,"drilled Oct 31, 1969; read from the plotted symbol, about 2 ft",Old Spanish Trail underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,3.03919
+TXDOT-SEG3,B-190,29.78022,-95.338,42.14,100.0,0.0,,wet rotary; not read,Table 2-1,upland,3.0586
+TXDOT-SEG3,B-189,29.78058,-95.33895,44.03,100.0,0.0,18.2,10 min after drilling,Table 2-1,upland,3.07478
+TXDOT-SEG3,B-192,29.78107,-95.33798,42.32,100.0,0.0,21.0,10 min after drilling,Table 2-1,upland,3.11699
+TXDOT-SEG3,B-191,29.78136,-95.33903,44.9,100.0,0.0,,wet rotary; not read,Table 2-1,upland,3.12757
 TXDOT-085,R2-1,29.68275,-95.38048,51.41,32.0,12.0,,not determined,Ramp 2 IH 610 EB to SH 288 SB; clay fill 0-12 ft,fill,4.25107
 TXDOT-085,R2-2,29.6828,-95.38098,44.09,22.0,5.5,11.83,GW elev 32.26 ft on the log (12/20/2007),Ramp 2; clay fill 0-5.5 ft,fill,4.26282
 MCC-1977,AH-6,29.67998,-95.39256,,,,9.0,report average,coordinates read by OCR,upland,4.80148
