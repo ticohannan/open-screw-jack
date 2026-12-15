@@ -354,14 +354,19 @@ TJ4 doubler 0.75 weld fillet pad contact,mast and base,mast,0.4,58757,5520.0,404
 TJ4 doubler 0.75 weld fillet pad contact,mast and base,"mast weld, on the throat",0.4,58757,3073.0,3541.0,6830.0
 TJ4 doubler 0.75 weld fillet pad contact,mast and base,pad under the plate,0.4,58757,149.0,43.0,2540.0
 TJ4 doubler 0.75 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.4,58757,48.9,43.0,7740.0
+TJ4 doubler 0.5 weld fillet pad contact,mast and base,base plate,0.15,318929,4424.0,4479.0,8140.0
 TJ4 doubler 0.5 weld fillet pad contact,mast and base,base plate,0.2,173347,4119.0,4479.0,8740.0
 TJ4 doubler 0.5 weld fillet pad contact,mast and base,base plate,0.3,84962,4394.0,4479.0,8190.0
+TJ4 doubler 0.5 weld fillet pad contact,mast and base,mast,0.15,318929,5957.0,4044.0,5880.0
 TJ4 doubler 0.5 weld fillet pad contact,mast and base,mast,0.2,173347,6110.0,4044.0,5730.0
 TJ4 doubler 0.5 weld fillet pad contact,mast and base,mast,0.3,84962,6249.0,4044.0,5600.0
+TJ4 doubler 0.5 weld fillet pad contact,mast and base,"mast weld, on the throat",0.15,318929,3616.0,3541.0,5810.0
 TJ4 doubler 0.5 weld fillet pad contact,mast and base,"mast weld, on the throat",0.2,173347,3338.0,3541.0,6290.0
 TJ4 doubler 0.5 weld fillet pad contact,mast and base,"mast weld, on the throat",0.3,84962,3401.0,3541.0,6170.0
+TJ4 doubler 0.5 weld fillet pad contact,mast and base,pad under the plate,0.15,318929,87.0,43.0,4360.0
 TJ4 doubler 0.5 weld fillet pad contact,mast and base,pad under the plate,0.2,173347,88.0,43.0,4320.0
 TJ4 doubler 0.5 weld fillet pad contact,mast and base,pad under the plate,0.3,84962,87.0,43.0,4350.0
+TJ4 doubler 0.5 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.15,318929,46.4,43.0,8150.0
 TJ4 doubler 0.5 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,173347,44.6,43.0,8490.0
 TJ4 doubler 0.5 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,84962,43.5,43.0,8700.0
 TJ4 pad contact,mast and base,base plate,0.15,247441,3997.0,4479.0,9010.0
