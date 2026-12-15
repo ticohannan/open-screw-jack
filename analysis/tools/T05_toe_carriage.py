@@ -315,10 +315,23 @@ for r in sw.itertuples():
     L.append(f"| {r.build} | {r.option} | {r.what} | {r.torque_in_lb:,.0f} in-lb ({r.torque_in_lb * 0.112985:,.0f} N m) | {lbf(r.stop_force_lb)} | {inmm(r.lever_in)} from the mast's axis | {sy} | {wd} | {add} | {r.needs} | {r.costs} | {(format(r.yields_at_share, '.2f')) if r.yields_at_share == r.yields_at_share else 'not worked out'} |")
 g = sw[sw.option == "guides"]
 L += ["", f"The guides are the lightest and leave every checked part as it is: {g.added_lb.max():.1f} lb of angle, stress at most {g.share_of_yield.max():.2f} of first yield and the weld at most {g.weld_share.max():.2f} of its allowable. "
-      "They need room on the base plate beside the apron, so they go with the wider base plate if that is adopted. "
+      "They need room beside the apron, which a base plate as wide as the apron does not have; three ways to give it are compared below. "
       "The back key works at a short lever, so it is three times the steel and does nothing until the sleeve has turned through the lugs' clearance. "
-      "A square mast stops the swing by its shape and gives up the solid models run so far.", "",
-      "## Why these sizes", "",
+      "A square mast stops the swing by its shape and gives up the solid models run so far.", ""]
+gm = pd.DataFrame([r for c_ in toe.BUILDS.values() for r in toe.guide_mounts(c_)]); gm.to_csv(TAB / "toe_guide_mounts.csv", index=False)
+L += ["### Mounting the guides", "",
+      "The guides as sized above, two pieces of " + toe.ANGLE_2X2["label"] + ", fixed three ways to a base plate as wide as the apron. Hand checks only, at a side force of "
+      f"{toe.STOP_SHARE:g} of the rating with the sleeve and ram seat greased. The share columns are the stress over first yield (guide, plate) or over the weld's allowable; "
+      "the stop's limit is the side force at which the weaker of the two reaches it. Added cost is whole sticks bought, against the build without guides. "
+      "Tipping is the side force, as a share of the load, at which the carriage tips sideways at full lift with the beam fully seated (lever: half the footprint at the toe, over the toe's height).", "",
+      "| build | mount | what it is | guide | joint | stop holds to side share | added weight | added cost, 1 / each of 4 | footprint at the toe | sideways tipping at full lift (now) |", "|---|---|---|---|---|---|---|---|---|---|"]
+for r in gm.itertuples():
+    L.append(f"| {r.build} | {r.mount} | {r.how}; {r.note} | {r.guide_share:.2f} | {r.joint_share:.2f}: {r.joint} | {r.yields_at_share:.2f} | {r.added_lb:.1f} lb | {usd(r.added_usd_1)} / {usd(r.added_usd_4)} | {inmm(r.footprint_in)} | {r.tip_share_full_lift:.2f} ({r.tip_share_now:.2f}) |")
+best = gm[gm.mount == "wings"]
+L += ["", f"Edge welds are the cheapest and fail first: the fillets on a {toe.BUILDS['TJ4'].base[0]:g} in edge reach their allowable at {gm[gm.mount == 'edge welds'].joint_share.min():.2f} to {gm[gm.mount == 'edge welds'].joint_share.max():.2f} of it at the sizing force. "
+      f"The wide plate and the wings hold the same (the guide's own foot weld governs both), and both widen the footprint; the wide plate adds {gm[gm.mount == 'wide plate'].added_lb.min():.0f} to {gm[gm.mount == 'wide plate'].added_lb.max():.0f} lb, "
+      f"the wings {best.added_lb.min():.0f} lb. None of the three is in a build yet; no solid model has been run of any.", ""]
+L += ["## Why these sizes", "",
       "From a search over stock sizes: mast pipe 2, 2-1/2 or 3 in; sleeve 6, 8 or 10 in; arms 3 x 3/8, 4 x 3/8 or 4 x 1/2; front bar 4 or 6 in wide, 1/2 or 3/4 thick; lip 1-1/2 to 3 in; base bar 6 or 8 in wide, 3/8 to 3/4 thick, "
       "running 0 to 6 in beyond the toe. Kept: every combination that rates at least the target and whose dry sleeve does not lock on the mast. Cheapest first:", "",
       "| build | rank | each of 4 | weight | rating | governed by | mast | sleeve | arms | front bar | lip | base bar | base beyond the toe |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]

@@ -69,7 +69,7 @@ class Carriage:
     base_fwd: float = 3.0       # in, base plate beyond the toe's tip
     doubler: float = 0.0        # in, a plate welded on top of the base plate from its back end to the jack's front edge; the mast and the jack stand on it, the toe stays on the base plate
     collar: tuple = ()          # (length, wall) in: a ring around each end of the sleeve, cut from the next pipe size and welded on
-    guides: bool = False        # two angles on the base plate's sides, standing beside the apron's foot: they stop the carriage swinging about the round mast
+    guides: str = ""            # "" or a key of GUIDE_MOUNTS: two angles on the base plate's sides, standing beside the apron's foot: they stop the carriage swinging about the round mast
     note: str = ""
 
     # ---- geometry ----
@@ -237,8 +237,15 @@ class Carriage:
                           desc=f"{Pipe(cp).label} pipe, a ring {self.collar[0]:g} in long slid over each end of the sleeve, flush with it, welded both edges", holes=""))
         if self.guides:
             hg = math.ceil((self.toe_low + self.stroke + GUIDE_LAP - self.base[0]) * 2) / 2
-            P.append(dict(part="guide", stock=("angle", ANGLE_2X2["leg"], ANGLE_2X2["t"]), length=hg, qty=2,
-                          desc=f"{ANGLE_2X2['label']}, standing on the base plate's side edge beside the apron's foot, one leg 1/16 in clear of the apron, welded all around its foot", holes=""))
+            if self.guides == "edge welds":
+                P.append(dict(part="guide", stock=("angle", ANGLE_2X2["leg"], ANGLE_2X2["t"]), length=hg + tb, qty=2,
+                              desc=f"{ANGLE_2X2['label']}, one leg against the base plate's side edge beside the apron's foot, foot flush with the plate's underside, welded along the plate's top corner and down both ends", holes=""))
+            else:
+                if self.guides == "wings":
+                    P.append(dict(part="wing", stock=("flat", tb, WING[1]), length=WING[0], qty=2,
+                                  desc=f"{WING[1]:g} x {tb:g} flat bar, butt-welded through its thickness to the base plate's side edge under the apron, flush top and bottom", holes=""))
+                P.append(dict(part="guide", stock=("angle", ANGLE_2X2["leg"], ANGLE_2X2["t"]), length=hg, qty=2,
+                              desc=f"{ANGLE_2X2['label']}, standing on the {'wing' if self.guides == 'wings' else 'base plate'} beside the apron's foot, one leg {GUIDE_CLEAR:g} in clear of the apron, welded all around its foot", holes=""))
         for p in P:
             st = p["stock"]
             p["weight_lb"] = round(cost._lb_per_in(st) * p["length"] * p["qty"], 2)
@@ -306,6 +313,65 @@ def angle_weld_S(leg, t):
     Lt = sum(l[0] for l in lines); yb = sum(l[0] * l[1] for l in lines) / Lt
     I = sum(l[0] * (l[1] - yb)**2 + l[2]**3 / 12 for l in lines)
     return I / (leg - yb)
+
+
+GUIDE_CLEAR = 0.0625           # in, between the apron's side and a guide
+WING = (3.0, 2.5)              # in, a side wing under each guide: length along the plate, width out from the plate's edge (3/4 x 2-1/2 flat bar)
+GUIDE_MOUNTS = {
+    "wide plate": "the base plate made wide enough for the guides to stand on its top face beside the apron",
+    "wings": "a short flat bar butt-welded (complete penetration, both faces) to each side edge of the base plate under the apron; a guide stands on each",
+    "edge welds": "each guide's leg set against the base plate's side edge and welded to it, foot on the pad",
+}
+
+
+def guide_mounts(c, share=STOP_SHARE):
+    """Three ways to fix the two swing guides to a base plate as narrow as the apron, compared by hand: the guide's own
+    stress, the joint that holds it, what it adds in weight and cost (whole sticks, by `cost.buy`), and what changes in use
+    (footprint, sideways tipping at full lift, the base plate's own checks). Returns rows; nothing here changes a build."""
+    P = c.rating(); P = P[0] if isinstance(P, tuple) else P
+    a_t = abs(c.x_toe - c.x_mast); r = c.mast_pipe.OD / 2
+    fric = (MU["greased"] * abs(c.x_mast) + MU["greased"] * 2 * c.e / c.lever * r) / a_t
+    T = max(share - fric, 0.0) * P * a_t
+    a_g = (c.x_apron + c.front[0] / 2) - c.x_mast; F = T / a_g                       # on the guide the apron pushes outward
+    tb, wb = c.base; wf = c.front[1]; L, t = ANGLE_2X2["leg"], ANGLE_2X2["t"]
+    hg = c.toe_low + c.stroke + GUIDE_LAP - tb; arm = hg - GUIDE_LAP / 2
+    s_angle = F * arm / ANGLE_2X2["S"] / FY
+    out_y = wf / 2 + GUIDE_CLEAR + L                                                 # the guide's outer face from the centerline
+    base0 = dataclasses.replace(c, guides="")
+    w0, (e1, _, _), (e4, _, _) = base0.weight(), base0.cost(1), base0.cost(4)
+    sh_full = lambda half: half / (c.toe_low + c.front[0] + c.stroke)              # sideways tipping share at full lift, beam fully seated
+    rows = []
+    for mount, how in GUIDE_MOUNTS.items():
+        if mount == "wide plate":
+            need = 2 * out_y + 0.25
+            wn = next(w for w in (6.0, 8.0, 10.0, 12.0) if w >= need)
+            cc = dataclasses.replace(c, base=(tb, wn), guides=mount)
+            joint = "fillet all around each guide's foot on the plate's face"
+            js = math.hypot(F * arm / angle_weld_S(L, t), F / (4 * L - 2 * t)) / (0.707 * GUIDE_WELD * WELD_PSI)
+            half = wn / 2; note = f"base plate {wn:g} in wide over its whole length (the guides need {need:g} in); the plate's own checks run again at that width"
+        elif mount == "wings":
+            cc = dataclasses.replace(c, guides=mount); Lw, ww = WING
+            sig = F / (Lw * tb) + 6 * F * (arm + tb / 2) / (Lw * tb**2)                # the wing's root, at the plate's edge: complete-penetration weld, as strong as the plate
+            js_root = sig / FY; joint = f"the guide's foot filleted all around on the wing; the wing's root, a complete-penetration butt weld {Lw:g} in x {tb:g} in (axial plus bending through the thickness), at {js_root:.2f} of first yield"
+            js = max(js_root, math.hypot(F * arm / angle_weld_S(L, t), F / (4 * L - 2 * t)) / (0.707 * GUIDE_WELD * WELD_PSI))
+            half = wb / 2 + ww; note = f"two {Lw:g} in pieces of {tb:g} x {ww:g} flat bar; the plate stays {wb:g} in wide"
+        else:
+            cc = dataclasses.replace(c, guides=mount)
+            g = out_y - L - wb / 2                                                     # gap between the plate's edge and the guide's leg
+            lt = L; le = tb; piv = tb                                                  # top fillet along the leg on the plate's top corner, two end fillets down the edge; the leg turns about the plate's bottom corner
+            k = F * (arm + piv) / (lt * piv**2 + 2 * piv**3 / 3); qmax = k * piv
+            js = math.hypot(qmax, F / (lt + 2 * le)) / (0.707 * GUIDE_WELD * WELD_PSI)
+            joint = (f"{GUIDE_WELD:g} in effective fillets: {lt:g} in along the plate's top corner and {le:g} in down each end of the leg, as a line group turning about the plate's bottom corner"
+                     + (f"; the leg stands {g:.3f} in off the plate's edge, so the fillets are made that much larger" if g > 1e-6 else ""))
+            half = out_y; note = "no added plate; the fillets on a 3/4 in edge are short"
+        w1, (c1, _, _), (c4, _, _) = cc.weight(), cc.cost(1), cc.cost(4)
+        ok_rating = cc.rating()[0]
+        worst = max(s_angle, js)
+        rows.append(dict(build=c.key, mount=mount, how=how, stop_force_lb=F, guide_height_in=math.ceil(hg * 2) / 2, guide_share=s_angle, joint=joint, joint_share=js,
+                         yields_at_share=fric + (share - fric) / worst if worst > 0 else float("nan"),
+                         added_lb=w1 - w0, added_usd_1=c1 - e1, added_usd_4=c4 - e4, footprint_in=2 * half, tip_share_full_lift=sh_full(half), tip_share_now=sh_full(wb / 2),
+                         hand_rating_lb=ok_rating, note=note))
+    return rows
 
 
 def swing_stops(c, share=STOP_SHARE):
