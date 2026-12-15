@@ -187,7 +187,7 @@ Loads are for a pin 3-1/2 in (89 mm) long. The depth is below the inside surface
 | C1R pin 0.74 pivot 0 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 8.8 ksi (61 MPa) | 11.4 ksi (78 MPa) | 14.8 ksi (102 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 0 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 17.5 ksi (121 MPa) | 18.3 ksi (126 MPa) | 20.9 ksi (144 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 15.0 ksi (104 MPa) | 18.0 ksi (124 MPa) | 18.5 ksi (127 MPa) | not reached | 0.2 in (5.1 mm) |
-| C1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 21.1 ksi (145 MPa) | 29.2 ksi (201 MPa) | 34.3 ksi (237 MPa) | not reached | 0.2 in (5.1 mm) |
+| C1R pin 0.74 pivot 2.75 | 6,080 lb (27.0 kN) | 15.7 ksi (108 MPa) | 21.6 ksi (149 MPa) | 30.1 ksi (207 MPa) | 35.3 ksi (243 MPa) | not reached | 0.15 in (3.8 mm) |
 | C1R pin 0.74 pivot 2.75 bed2 | 3,040 lb (13.5 kN) | 8.9 ksi (61 MPa) | 15.3 ksi (105 MPa) | 18.0 ksi (124 MPa) | 18.5 ksi (127 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 bed2 | 6,080 lb (27.0 kN) | 17.7 ksi (122 MPa) | 21.0 ksi (145 MPa) | 29.1 ksi (201 MPa) | 34.3 ksi (236 MPa) | not reached | 0.2 in (5.1 mm) |
 | C1R pin 0.74 pivot 2.75 bed4 | 3,040 lb (13.5 kN) | 8.8 ksi (61 MPa) | 14.9 ksi (103 MPa) | 17.7 ksi (122 MPa) | 17.8 ksi (123 MPa) | not reached | 0.12 in (3.0 mm) |
@@ -346,6 +346,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | long crib, 10 layers, along the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.208 | - | - | 0.20 of 1 in (5 mm) | 0.174 | time limit |
 | long crib, 10 layers, across the base pieces, springs 50 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.208 | - | - | 0.24 of 1 in (6 mm) | 0.192 | none |
 | long crib, 10 layers, along the base pieces, springs 150 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.208 | - | - | 1.00 of 1 in (25 mm) | 0.342 | base |
+| long crib, 12 layers, along the base pieces, with the pieces' own weight, finer crossings | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.26 of 0.8 in (7 mm) | 0.149 | none |
 | long crib, 12 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.140 | 0.40 | 0.176 | 0.171 | 0.24 in (6.0 mm) | 1.00 of 1 in (25 mm) | 0.160 | small_step |
 | long crib, 12 layers, along the base pieces, with the pieces' own weight, springs 0.5 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.24 of 1 in (6 mm) | 0.143 | time limit |
 | long crib, 12 layers, along the base pieces, with the pieces' own weight, springs 0.5 lb/in | 6,080 lb (27.0 kN) | no knee reached | 0.40 | 0.176 | - | - | 0.36 of 1 in (9 mm) | 0.130 | none |
