@@ -59,6 +59,7 @@ The same runs with one solid orthotropic piece of the beam (grain along the beam
 | S1 | 3,040 lb (13.5 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.403 deg | 0.374 deg | 1.08 |
 | S1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.239 deg | 0.209 deg | 1.14 |
 | S1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | 0.239 deg | 0.209 deg | 1.14 |
+| S1R pin 0.74 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | no first yield up to 1.5 deg | none |  |
 | S1R pin 0.74 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | no first yield up to 1.5 deg | none |  |
 | X1 | 3,040 lb (13.5 kN) | 2.75 in (70 mm) | 0.2 in (5.1 mm) | no first yield up to 1.5 deg | 1.442 deg |  |
 | X1 | 6,080 lb (27.0 kN) | 2.75 in (70 mm) | 0.15 in (3.8 mm) | 0.241 deg | 0.212 deg | 1.14 |
