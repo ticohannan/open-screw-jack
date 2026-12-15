@@ -4,6 +4,7 @@ TJ4,apron: tension and bending through its thickness,11570.0,P / A + 6 P x 1.625
 TJ4,arms: bending over the ram,17720.0,"two bars on edge, S = 2.00 in3, moment P x 4.06 in between the ram and the sleeve"
 TJ4,mast: bending below the sleeve,8650.0,"2-1/2"" Sch 40 pipe, S = 1.005 in3, moment P x 4.06 in; A53-B, 35 ksi"
 TJ4,mast to base plate: fillet all around,5930.0,"0.25 in fillet on the 2.875 in circle, weld modulus pi d^2 / 4 x throat"
+TJ4,doubler to base plate: fillets all around,64000.0,"0.25 in fillets on the doubler's four edges (6 x 8.06 in) as a line group in bending, moment P x 4.06 in; the jack's thrust bears through the doubler"
 TJ4,arms to sleeve: fillets,9750.0,"four 0.25 in fillets 4 in long, as a line group in bending"
 TJ4,toe to apron: full-penetration groove weld,11570.0,"the apron's foot beveled both sides and welded through to the toe plate, so the joint is as strong as the apron; two 0.25 in fillets alone would give 13,099 lb"
 TJ4,toe on the beam's underside: side-grain bearing,5680.0,6 x 2.5 in of the beam's edge at 379 psi (wet)

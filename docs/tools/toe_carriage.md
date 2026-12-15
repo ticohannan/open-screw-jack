@@ -15,22 +15,22 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |  | TJ4 | TJ12 |
 |---|---|---|
 | bottle jack (example) | Pittsburgh 4 ton bottle jack, Harbor Freight item 56684, rated 8,000 lb (35.6 kN) | Pittsburgh 12 ton low-profile bottle jack, Harbor Freight item 56738, rated 24,000 lb (106.8 kN) |
-| **rating on the toe (first yield)** | **4,190 lb (18.6 kN)** | **3,740 lb (16.6 kN)** |
-| governed by | solid model: mast, the mast joined only by its fillet weld, on a pad free to part from the base plate | solid model: mast, the mast joined only by its fillet weld, on a pad free to part from the base plate |
-| de-rated: beam on the outer third of the lip | 4,190 lb (18.6 kN) (below the load sized for) | 3,740 lb (16.6 kN) (below the load sized for) |
-| de-rated: beam on one side third of the lip's width | 4,190 lb (18.6 kN) (below the load sized for) | 3,740 lb (16.6 kN) (below the load sized for) |
+| **rating on the toe (first yield)** | **5,680 lb (25.3 kN)** | **3,740 lb (16.6 kN)** |
+| governed by | toe on the beam's underside: side-grain bearing | solid model: mast, the mast joined only by its fillet weld, on a pad free to part from the base plate |
+| de-rated: beam on the outer third of the lip | 5,680 lb (25.3 kN) | 3,740 lb (16.6 kN) (below the load sized for) |
+| de-rated: beam on one side third of the lip's width | 5,680 lb (25.3 kN) | 3,740 lb (16.6 kN) (below the load sized for) |
 | lowest hand check | 5,680 lb (25.3 kN): toe on the beam's underside: side-grain bearing | 6,810 lb (30.3 kN): toe on the beam's underside: side-grain bearing |
-| lowest first yield in the solid models rated on | 4,190 lb (18.6 kN) | 3,740 lb (16.6 kN) |
-| target it was sized for | 4,560 lb (20.3 kN) (**not met**) | 6,080 lb (27.0 kN) (**not met**) |
+| lowest first yield in the solid models rated on | 5,810 lb (25.8 kN) | 3,740 lb (16.6 kN) |
+| target it was sized for | 4,560 lb (20.3 kN) | 6,080 lb (27.0 kN) (**not met**) |
 | smallest gap the toe goes under | 1-5/8 in (41 mm) | 1-5/8 in (41 mm) |
 | lift in one setting (the jack's hydraulic stroke, estimated*) | 3.7 in (94 mm) | 4.1 in (103 mm) |
-| height overall, jack down | 16.6 in (421 mm) | 17.3 in (440 mm) |
+| height overall, jack down | 17.1 in (434 mm) | 17.3 in (440 mm) |
 | toe load to ram axis, e | 4.06 in (103 mm) | 5.00 in (127 mm) |
-| carriage and base, without the jack | 58 lb (26 kg) | 66 lb (30 kg) |
-| force the jack gives at the rating, mast greased / dry | 4,916 lb (21.9 kN) / 7,549 lb (33.6 kN) | 4,538 lb (20.2 kN) / 7,430 lb (33.1 kN) |
+| carriage and base, without the jack | 66 lb (30 kg) | 66 lb (30 kg) |
+| force the jack gives at the rating, mast greased / dry | 6,662 lb (29.6 kN) / 10,230 lb (45.5 kN) | 4,538 lb (20.2 kN) / 7,430 lb (33.1 kN) |
 | play of the sleeve on the mast | 1.5 deg | 0.4 deg |
-| material, one carriage with its jack | $477.67 | $536.98 |
-| material each, four carriages | $193.40 (39 % at estimated prices) | $224.62 (74 % at estimated prices) |
+| material, one carriage with its jack | $627.51 | $536.98 |
+| material each, four carriages | $230.86 (33 % at estimated prices) | $224.62 (74 % at estimated prices) |
 
 \* The maker lists the lowest and highest saddle heights; the split between hydraulic stroke and extension screw is not listed and is taken as 55 % stroke. The ram is taken on the center of the jack's base. Measure the jack in hand before cutting.
 
@@ -42,10 +42,10 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |---|---|---|---|---|---|
 | [X1](../portfolio/X1.md): low-clearance cost build | 5-1/2 in (140 mm) | 6,230 lb (27.7 kN) | lifts by its screw and holds | $70.82 in a batch of 4 | 8 lb (36 N) |
 | [X2](../portfolio/X2.md): low-clearance strength build | 6-1/2 in (165 mm) | 9,400 lb (41.8 kN) | lifts by its screw and holds | $149.77 in a batch of 4 | 19 lb (85 N) |
-| TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 4,190 lb (18.6 kN) | lifts only; the load goes onto a crib or a screw jack | $193.40 in a batch of 4, jack included | 66 lb (294 N) with the jack |
+| TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 5,680 lb (25.3 kN) | lifts only; the load goes onto a crib or a screw jack | $230.86 in a batch of 4, jack included | 73 lb (325 N) with the jack |
 | TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 3,740 lb (16.6 kN) | lifts only; the load goes onto a crib or a screw jack | $224.62 in a batch of 4, jack included | 78 lb (347 N) with the jack |
 
-Reading it: TJ4 gets under 0.30 of the gap X1 needs, at 2.7 times X1's material cost and 8 times its weight. It bears on only the first 3 in (76.2 mm) of the beam's underside, at the beam's edge; X1 and X2 bear on the full width. Use the carriage to raise a sunken beam far enough to get X1, X2 or a crib under it.
+Reading it: TJ4 gets under 0.30 of the gap X1 needs, at 3.3 times X1's material cost and 9 times its weight. It bears on only the first 3 in (76.2 mm) of the beam's underside, at the beam's edge; X1 and X2 bear on the full width. Use the carriage to raise a sunken beam far enough to get X1, X2 or a crib under it.
 
 ## Checks
 
@@ -63,10 +63,11 @@ Hand formulas at first yield (36 ksi (248 MPa) plate, 35 ksi (241 MPa) pipe; fil
 | mast: bending below the sleeve | 8,650 lb (38.5 kN) | 2-1/2" Sch 40 pipe, S = 1.005 in3, moment P x 4.06 in; A53-B, 35 ksi (241 MPa) |
 | base plate on its wood pad: side-grain bearing at the front edge | 8,860 lb (39.4 kN) | the load's line is 3.53 in (89.7 mm) in front of the plate's center: triangle of pressure over 9.8 in (249 mm), 379 psi (2.61 MPa), x 1.25 for a plate that is not rigid |
 | arms to sleeve: fillets | 9,750 lb (43.4 kN) | four 0.25 in (6.3 mm) fillets 4 in (102 mm) long, as a line group in bending |
-| toe to apron: full-penetration groove weld | 11,570 lb (51.5 kN) | the apron's foot beveled both sides and welded through to the toe plate, so the joint is as strong as the apron; two 0.25 in (6.3 mm) fillets alone would give 13,099 lb (58.3 kN) |
 | apron: tension and bending through its thickness | 11,570 lb (51.5 kN) | P / A + 6 P x 1.625 / (w t^2): the toe's moment goes up the apron to the arms |
+| toe to apron: full-penetration groove weld | 11,570 lb (51.5 kN) | the apron's foot beveled both sides and welded through to the toe plate, so the joint is as strong as the apron; two 0.25 in (6.3 mm) fillets alone would give 13,099 lb (58.3 kN) |
 | toe plate: bending at the apron's face | 12,960 lb (57.6 kN) | strip formula, arm 1.25 in (31.8 mm), x 1.25 from the solid toe-plate runs |
 | arms: bending over the ram | 17,720 lb (78.8 kN) | two bars on edge, S = 2.00 in3, moment P x 4.06 in between the ram and the sleeve |
+| doubler to base plate: fillets all around | 64,000 lb (284.7 kN) | 0.25 in (6.3 mm) fillets on the doubler's four edges (6 x 8.06 in (152 x 205 mm)) as a line group in bending, moment P x 4.06 in; the jack's thrust bears through the doubler |
 
 ### TJ12
 
@@ -242,6 +243,11 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | sleeve wall, outside | 2,186 | no hand check | none | 16,010 lb (71.2 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | toe | 3,869 | 2,667 | 1.45 | 9,310 lb (41.4 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | toe | 3,820 | 2,667 | 1.43 | 9,430 lb (41.9 kN) |
+| TJ12 doubler 0.5 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 69,677 | base plate | 4,577 | 4,934 | 0.93 | 7,870 lb (35.0 kN) |
+| TJ12 doubler 0.5 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 69,677 | mast | 5,655 | 3,078 | 1.84 | 6,190 lb (27.5 kN) |
+| TJ12 doubler 0.5 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 69,677 | mast weld, on the throat | 3,158 | 2,940 | 1.07 | 6,650 lb (29.6 kN) |
+| TJ12 doubler 0.5 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 69,677 | pad under the plate | 147 | 40 | 3.67 | 2,570 lb (11.4 kN) |
+| TJ12 doubler 0.5 weld fillet pad contact | mast and base | 0.4 in (10.2 mm) | 69,677 | pad under the plate, mean over 1 in (25.4 mm) square | 51 | 40 | 1.27 | 7,490 lb (33.3 kN) |
 | TJ12 pad contact | mast and base | 0.15 in (3.8 mm) | 299,894 | base plate | 4,516 | 4,934 | 0.92 | 7,970 lb (35.5 kN) |
 | TJ12 pad contact | mast and base | 0.2 in (5.1 mm) | 147,982 | base plate | 4,431 | 4,934 | 0.90 | 8,130 lb (36.2 kN) |
 | TJ12 pad contact | mast and base | 0.3 in (7.6 mm) | 59,966 | base plate | 4,369 | 4,934 | 0.89 | 8,240 lb (36.7 kN) |
@@ -564,9 +570,9 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 148,003 | pad under the plate, mean over 1 in (25.4 mm) square | 49 | 43 | 1.14 | 7,700 lb (34.3 kN) |
 | TJ4 weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 75,565 | pad under the plate, mean over 1 in (25.4 mm) square | 45 | 43 | 1.04 | 8,480 lb (37.7 kN) |
 
-How the rating reads this table: each reading on its finest mesh. The pad is rated on its mean pressure over a 1 in (25.4 mm) square, the highest such square under the plate; the highest value at a single node is printed beside it and is not used, because it sits under the plate's edge and grows as the mesh gets finer. Where the ratio is above 1.15 the hand check is not conservative and the solid figure sets the rating: TJ4 pad under the plate, mean over 1 in (25.4 mm) square 1.2 at 0.15 in (3.8 mm); TJ12 arms 1.9 at 0.12 in (3 mm); TJ12 pad under the plate, mean over 1 in (25.4 mm) square 1.3 at 0.15 in (3.8 mm). The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where the plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
+How the rating reads this table: each reading on its finest mesh. The pad is rated on its mean pressure over a 1 in (25.4 mm) square, the highest such square under the plate; the highest value at a single node is printed beside it and is not used, because it sits under the plate's edge and grows as the mesh gets finer. Where the ratio is above 1.15 the hand check is not conservative and the solid figure sets the rating: TJ12 arms 1.9 at 0.12 in (3 mm); TJ12 pad under the plate, mean over 1 in (25.4 mm) square 1.3 at 0.15 in (3.8 mm). The arms' high reading is where each arm meets the sleeve's wall along one line; the pad's is under the jack, where the plate does not spread the load as a rigid plate would. The pad in this model is bonded to the plate and can pull, which a real pad cannot, so its figure may still be low. The base plate's bending is far below the hand check.
 
-**TJ4, TJ12 do not meet the load sized for** once the solid model's reading is counted. They stay on the page with what governs, until the part that governs is changed and run again.
+**TJ12 does not meet the load sized for** once the solid model's reading is counted. It stays on the page with what governs, until the part that governs is changed and run again.
 
 ### Harder cases
 
@@ -598,6 +604,10 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ12 | collars 1.5x0.237 sleeve contact toe tip | sleeve collars, outside | 0.2 in (5.1 mm) | 4,461 | not run | - | 7,850 lb (34.9 kN) |
 | TJ12 | collars 1.5x0.237 sleeve contact toe tip | sleeve wall, outside | 0.2 in (5.1 mm) | 1,941 | not run | - | 18,030 lb (80.2 kN) |
 | TJ12 | collars 1.5x0.237 sleeve contact toe tip | toe | 0.2 in (5.1 mm) | 3,869 | 2,145 | 1.80 | 9,310 lb (41.4 kN) |
+| TJ12 | doubler 0.5 weld fillet pad contact | base plate | 0.4 in (10.2 mm) | 4,577 | not run | - | 7,870 lb (35.0 kN) |
+| TJ12 | doubler 0.5 weld fillet pad contact | mast | 0.4 in (10.2 mm) | 5,655 | not run | - | 6,190 lb (27.5 kN) |
+| TJ12 | doubler 0.5 weld fillet pad contact | mast weld, on the throat | 0.4 in (10.2 mm) | 3,158 | not run | - | 6,650 lb (29.6 kN) |
+| TJ12 | doubler 0.5 weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.4 in (10.2 mm) | 51 | not run | - | 7,490 lb (33.3 kN) |
 | TJ12 | pad contact | base plate | 0.15 in (3.8 mm) | 4,516 | 321 | 14.07 | 7,970 lb (35.5 kN) |
 | TJ12 | pad contact | mast | 0.15 in (3.8 mm) | 5,524 | 3,215 | 1.72 | 6,340 lb (28.2 kN) |
 | TJ12 | pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 47 | 52 | 0.90 | 8,090 lb (36.0 kN) |
@@ -709,6 +719,7 @@ Mast joined only by its fillet weld and pad free to part from the plate, the cas
 | TJ12 | 1x6+2 | 0.20 in (5 mm) | 5,210 lb (23.2 kN) | 5,850 lb (26.0 kN) | 14,090 lb (62.7 kN) | 10,290 lb (45.8 kN) | **5,210 lb (23.2 kN)** (below) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x6+3 | 0.20 in (5 mm) | 5,220 lb (23.2 kN) | 6,160 lb (27.4 kN) | 14,110 lb (62.8 kN) | 10,270 lb (45.7 kN) | **5,220 lb (23.2 kN)** (below) | 6,080 lb (27.0 kN) |
 | TJ12 | 1x8+2 | 0.20 in (5 mm) | 5,820 lb (25.9 kN) | 6,450 lb (28.7 kN) | 19,770 lb (87.9 kN) | 13,500 lb (60.1 kN) | **5,820 lb (25.9 kN)** (below) | 6,080 lb (27.0 kN) |
+| TJ12 | as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) | 0.40 in (10 mm) | 6,190 lb (27.5 kN) | 6,650 lb (29.6 kN) | 7,870 lb (35.0 kN) | 7,490 lb (33.3 kN) | **6,190 lb (27.5 kN)** | 6,080 lb (27.0 kN) |
 | TJ12 | as built, 0.75x6+2 | 0.15 in (4 mm) | 3,740 lb (16.6 kN) | 4,380 lb (19.5 kN) | 7,880 lb (35.1 kN) | 8,060 lb (35.9 kN) | **3,740 lb (16.6 kN)** (below) | 6,080 lb (27.0 kN) |
 | TJ4 | 1.25x6+2 | 0.15 in (4 mm) | 5,900 lb (26.2 kN) | 6,300 lb (28.0 kN) | 23,780 lb (105.8 kN) | 12,290 lb (54.7 kN) | **5,900 lb (26.2 kN)** | 4,560 lb (20.3 kN) |
 | TJ4 | 1.25x8+2 | 0.20 in (5 mm) | 6,010 lb (26.7 kN) | 6,360 lb (28.3 kN) | 33,330 lb (148.3 kN) | 16,690 lb (74.2 kN) | **6,010 lb (26.7 kN)** | 4,560 lb (20.3 kN) |
@@ -720,8 +731,8 @@ Mast joined only by its fillet weld and pad free to part from the plate, the cas
 | TJ4 | as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) | 0.40 in (10 mm) | 6,340 lb (28.2 kN) | 6,830 lb (30.4 kN) | 9,020 lb (40.1 kN) | 7,740 lb (34.4 kN) | **6,340 lb (28.2 kN)** | 4,560 lb (20.3 kN) |
 | TJ4 | as built, 0.75x6+2 | 0.15 in (4 mm) | 4,190 lb (18.6 kN) | 4,340 lb (19.3 kN) | 9,060 lb (40.3 kN) | 7,770 lb (34.6 kN) | **4,190 lb (18.6 kN)** (below) | 4,560 lb (20.3 kN) |
 
-Plates that reach the load sized for: TJ12 on 1.25x8+2 (6,460 lb (28.7 kN)); TJ4 on 1.25x6+2 (5,900 lb (26.2 kN)); TJ4 on 1.25x8+2 (6,010 lb (26.7 kN)); TJ4 on 1x6+2 (5,080 lb (22.6 kN)); TJ4 on 1x6+3 (5,090 lb (22.6 kN)); TJ4 on 1x8+2 (5,490 lb (24.4 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only (6,060 lb (27.0 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) (5,810 lb (25.8 kN)); TJ4 on as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) (6,340 lb (28.2 kN)). 
-None is adopted yet: the builds, their cut lists and drawings are still the as-built plates. The doubler rows are one coarse mesh (0.4 in (10.2 mm)); a doubler is adopted only after three meshes.
+Plates that reach the load sized for: TJ12 on 1.25x8+2 (6,460 lb (28.7 kN)); TJ12 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) (6,190 lb (27.5 kN)); TJ4 on 1.25x6+2 (5,900 lb (26.2 kN)); TJ4 on 1.25x8+2 (6,010 lb (26.7 kN)); TJ4 on 1x6+2 (5,080 lb (22.6 kN)); TJ4 on 1x6+3 (5,090 lb (22.6 kN)); TJ4 on 1x8+2 (5,490 lb (24.4 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler welded at its edges only (6,060 lb (27.0 kN)); TJ4 on as built, 0.75x6+2, 0.5 in (12.7 mm) doubler (fused to the plate) (5,810 lb (25.8 kN)); TJ4 on as built, 0.75x6+2, 0.75 in (19 mm) doubler (fused to the plate) (6,340 lb (28.2 kN)). 
+Adopted: TJ4 carries a 0.5 in (12.7 mm) doubler; no thicker or wider base plate is adopted. A doubler is adopted only after three meshes; rows on fewer meshes are trials.
 
 ## Tipping and sliding
 
@@ -781,14 +792,14 @@ The guides as sized above, two pieces of 2 x 2 x 1/4 angle, fixed three ways to 
 
 | build | mount | what it is | guide | joint | stop holds to side share | added weight | added cost, 1 / each of 4 | footprint at the toe | sideways tipping at full lift (now) |
 |---|---|---|---|---|---|---|---|---|---|
-| TJ4 | wide plate | the base plate made wide enough for the guides to stand on its top face beside the apron; base plate 12 in wide over its whole length (the guides need 10.375 in); the plate's own checks run again at that width | 0.67 | 0.79: fillet all around each guide's foot on the plate's face | 0.35 | 19.9 lb | $228.68 / $104.45 | 12.00 in (305 mm) | 1.12 (0.56) |
-| TJ4 | wings | a short flat bar butt-welded (complete penetration, both faces) to each side edge of the base plate under the apron; a guide stands on each; two 3 in pieces of 0.75 x 2.5 flat bar; the plate stays 6 in wide | 0.67 | 0.79: the guide's foot filleted all around on the wing; the wing's root, a complete-penetration butt weld 3 in x 0.75 in (axial plus bending through the thickness), at 0.65 of first yield | 0.35 | 5.9 lb | $64.72 / $16.18 | 11.00 in (279 mm) | 1.03 (0.56) |
+| TJ4 | wide plate | the base plate made wide enough for the guides to stand on its top face beside the apron; base plate 12 in wide over its whole length (the guides need 10.375 in); the plate's own checks run again at that width | 0.67 | 0.79: fillet all around each guide's foot on the plate's face | 0.35 | 26.7 lb | $216.91 / $101.50 | 12.00 in (305 mm) | 1.12 (0.56) |
+| TJ4 | wings | a short flat bar butt-welded (complete penetration, both faces) to each side edge of the base plate under the apron; a guide stands on each; two 3 in pieces of 0.75 x 2.5 flat bar; the plate stays 6 in wide | 0.67 | 0.79: the guide's foot filleted all around on the wing; the wing's root, a complete-penetration butt weld 3 in x 0.75 in (axial plus bending through the thickness), at 0.65 of first yield | 0.35 | 5.8 lb | $64.72 / $16.18 | 11.00 in (279 mm) | 1.03 (0.56) |
 | TJ4 | edge welds | each guide's leg set against the base plate's side edge and welded to it, foot on the pad; no added plate; the fillets on a 3/4 in edge are short | 0.67 | 1.00: 0.25 in effective fillets: 2 in along the plate's top corner and 0.75 in down each end of the leg, as a line group turning about the plate's bottom corner; the leg stands 0.062 in off the plate's edge, so the fillets are made that much larger | 0.30 | 3.1 lb | $21.57 / $5.39 | 10.12 in (257 mm) | 0.95 (0.56) |
 | TJ12 | wide plate | the base plate made wide enough for the guides to stand on its top face beside the apron; base plate 12 in wide over its whole length (the guides need 10.375 in); the plate's own checks run again at that width | 0.82 | 0.97: fillet all around each guide's foot on the plate's face | 0.31 | 23.3 lb | $228.68 / $83.06 | 12.00 in (305 mm) | 1.06 (0.53) |
 | TJ12 | wings | a short flat bar butt-welded (complete penetration, both faces) to each side edge of the base plate under the apron; a guide stands on each; two 3 in pieces of 0.75 x 2.5 flat bar; the plate stays 6 in wide | 0.82 | 0.97: the guide's foot filleted all around on the wing; the wing's root, a complete-penetration butt weld 3 in x 0.75 in (axial plus bending through the thickness), at 0.79 of first yield | 0.31 | 6.1 lb | $64.72 / $16.18 | 11.00 in (279 mm) | 0.97 (0.53) |
 | TJ12 | edge welds | each guide's leg set against the base plate's side edge and welded to it, foot on the pad; no added plate; the fillets on a 3/4 in edge are short | 0.82 | 1.22: 0.25 in effective fillets: 2 in along the plate's top corner and 0.75 in down each end of the leg, as a line group turning about the plate's bottom corner; the leg stands 0.062 in off the plate's edge, so the fillets are made that much larger | 0.27 | 3.3 lb | $21.57 / $10.78 | 10.12 in (257 mm) | 0.89 (0.53) |
 
-Edge welds are the cheapest and fail first: the fillets on a 0.75 in (19 mm) edge reach their allowable at 1.00 to 1.22 of it at the sizing force. The wide plate and the wings hold the same (the guide's own foot weld governs both), and both widen the footprint; the wide plate adds 20 to 23 lb (102 N), the wings 6 lb (27 N). None of the three is in a build yet; no solid model has been run of any.
+Edge welds are the cheapest and fail first: the fillets on a 0.75 in (19 mm) edge reach their allowable at 1.00 to 1.22 of it at the sizing force. The wide plate and the wings hold the same (the guide's own foot weld governs both), and both widen the footprint; the wide plate adds 23 to 27 lb (120 N), the wings 6 lb (27 N). None of the three is in a build yet; no solid model has been run of any.
 
 ## Why these sizes
 
@@ -822,17 +833,19 @@ What the search showed:
 | # | part | stock | cut | qty | weight | what it is |
 |---|---|---|---|---|---|---|
 | 1 | base plate | flat bar 3/4 x 6 | 13-1/2 in (343 mm) | 1 | 17.2 lb (77 N) | 6 x 0.75 flat bar |
-| 2 | mast | 2-1/2" Sch 40 pipe | 15-7/8 in (403 mm) | 1 | 7.7 lb (34 N) | 2-1/2" Sch 40 pipe, both ends square |
-| 3 | sleeve | 3" Sch 40 pipe | 8 in (203 mm) | 1 | 5.1 lb (23 N) | 3" Sch 40 pipe, both ends square, bore deburred |
-| 4 | arm | flat bar 3/8 x 4 | 7-5/8 in (194 mm) | 2 | 6.5 lb (29 N) | 4 x 0.375 flat bar, on edge |
-| 5 | apron | flat bar 3/4 x 6 | 10-3/4 in (273 mm) | 1 | 13.7 lb (61 N) | 6 x 0.75 flat bar, hanging in front of the jack |
-| 6 | toe plate | flat bar 3/4 x 6 | 3-1/4 in (83 mm) | 1 | 4.2 lb (19 N) | 6 x 0.75 flat bar, under the apron's foot |
-| 7 | seat plate | flat bar 3/8 x 4 | 4-1/4 in (108 mm) | 1 | 1.8 lb (8 N) | 4 x 3/8 flat bar across the underside of the arms; the ram bears on it |
-| 8 | sleeve collar | 3-1/2" Sch 40 pipe | 1-1/2 in (38 mm) | 2 | 2.3 lb (10 N) | 3-1/2" Sch 40 pipe, a ring 1.5 in (38.1 mm) long slid over each end of the sleeve, flush with it, welded both edges |
+| 2 | doubler | flat bar 1/2 x 6 | 8 in (203 mm) | 1 | 6.8 lb (30 N) | 6 x 0.5 flat bar on top of the base plate, from its back end to the jack's front edge; the mast and the jack stand on it |
+| 3 | mast | 2-1/2" Sch 40 pipe | 15-7/8 in (403 mm) | 1 | 7.7 lb (34 N) | 2-1/2" Sch 40 pipe, both ends square |
+| 4 | sleeve | 3" Sch 40 pipe | 8 in (203 mm) | 1 | 5.1 lb (23 N) | 3" Sch 40 pipe, both ends square, bore deburred |
+| 5 | arm | flat bar 3/8 x 4 | 7-5/8 in (194 mm) | 2 | 6.5 lb (29 N) | 4 x 0.375 flat bar, on edge |
+| 6 | apron | flat bar 3/4 x 6 | 11-1/4 in (286 mm) | 1 | 14.4 lb (64 N) | 6 x 0.75 flat bar, hanging in front of the jack |
+| 7 | toe plate | flat bar 3/4 x 6 | 3-1/4 in (83 mm) | 1 | 4.2 lb (19 N) | 6 x 0.75 flat bar, under the apron's foot |
+| 8 | seat plate | flat bar 3/8 x 4 | 4-1/4 in (108 mm) | 1 | 1.8 lb (8 N) | 4 x 3/8 flat bar across the underside of the arms; the ram bears on it |
+| 9 | sleeve collar | 3-1/2" Sch 40 pipe | 1-1/2 in (38 mm) | 2 | 2.3 lb (10 N) | 3-1/2" Sch 40 pipe, a ring 1.5 in (38.1 mm) long slid over each end of the sleeve, flush with it, welded both edges |
 
 | to buy | for 1 | cost | for 4 | cost | price | source |
 |---|---|---|---|---|---|---|
 | flat bar 3/4 x 6 | 1 x 4 ft | $103.56 | 1 x 10 ft | $225.12 | estimate | [by weight at the 1/2 x 6 flat price, +15 % for a 4 ft cut] |
+| flat bar 1/2 x 6 | 1 x 10 ft | $149.84 | 1 x 10 ft | $149.84 | listed | [SSLP] |
 | 2-1/2" Sch 40 pipe | 1 x 10.5 ft | $121.78 | 1 x 10.5 ft | $121.78 | listed | [SSLP] |
 | 3" Sch 40 pipe | 1 x 10.5 ft | $155.59 | 1 x 10.5 ft | $155.59 | listed | [SSLP] |
 | flat bar 3/8 x 4 | 1 x 4 ft | $41.75 | 1 x 10 ft | $76.15 | listed | [SSLP] |
@@ -865,7 +878,8 @@ Steel from a Houston steel yard that sells cut lengths over the counter ([SSLP] 
 
 1. **Measure the jack.** Base length and width, height with the ram and screw down, where the ram sits on the base, and the hydraulic stroke. If any differs from the table above, stop: the cut list is for the jack as listed.
 2. **Cut** every piece. Square both ends of both pipes; deburr the sleeve's bore so it slides on the mast.
-3. **Mast:** stand the mast square on the base plate at its place behind the jack, tack at four points, check square both ways, then weld all around with a fillet as large as the pipe's wall, in two passes.
+2a. **Doubler** (TJ4): lay the doubler on the base plate, flush with its back end and both sides, clamp it flat, and weld it all around with 0.25 in (6.3 mm) fillets (the front edge, at the jack's front, included). The mast and the jack stand on the doubler, not on the plate.
+3. **Mast:** stand the mast square on the base plate (on the doubler, where there is one) at its place behind the jack, tack at four points, check square both ways, then weld all around with a fillet as large as the pipe's wall, in two passes.
 3a. **Sleeve collars:** slide one collar over each end of the sleeve, flush with the sleeve's end, and weld each collar to the sleeve with a 3/16 in (4.8 mm) fillet on both edges. The collars are cut from the next pipe size up; one 3-1/2" x 6" Sch 40 black nipple ([FERG-NIP]) gives both (a threaded end may stay on a collar's outside). Do not use galvanized pipe: zinc must not be welded. The collar's bore is 0.024 in (0.6 mm) bigger than the sleeve on the radius: file down any weld seam inside it until it slides on. Clean the sleeve's bore of spatter afterwards so it still slides on the mast.
 4. **Arms to sleeve:** clamp the two arms on edge against the sides of the sleeve, flush with its top end, parallel and level; weld each arm to the sleeve with a 1/4 in (6.3 mm) fillet along the top and bottom edges of the arm.
 5. **Seat plate:** weld it across the underside of the arms, centered where the ram will be, 1/4 in (6.3 mm) fillet all around each arm. Its underside is the face the ram pushes on: keep it flat and free of spatter.

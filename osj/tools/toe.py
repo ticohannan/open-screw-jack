@@ -415,7 +415,7 @@ def swing_stops(c, share=STOP_SHARE):
 TARGET = {"TJ4": 4560.0, "TJ12": 6080.0}
 BUILDS = {
     "TJ4": Carriage("TJ4", "HF4", mast="2-1/2", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=2.5, base=(0.75, 6.0), base_fwd=2.0,
-                    collar=(1.5, 0.237), note="for the 4 ton jack: lifts a leading pier of the worked house"),
+                    collar=(1.5, 0.237), doubler=0.5, note="for the 4 ton jack: lifts a leading pier of the worked house"),
     "TJ12": Carriage("TJ12", "HF12", mast="3", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=3.0, base=(0.75, 6.0), base_fwd=2.0,
                      note="for the 12 ton low-profile jack: carries the braced load of the worked house"),
 }

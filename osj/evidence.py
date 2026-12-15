@@ -154,7 +154,7 @@ TOOLS = [
               "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on three meshes (the carriage held where the sleeve bears on "
               "the mast; the mast on its base plate on a wood pad), compared with the hand stresses; the rating is the lower of the two, the pad read as a mean over a 1 in square. Other base bars tried and listed. Truer cases run and rated on: the sleeve bearing on the mast through contact, the pad free to part from the base plate, "
               "the mast's fillet weld as a ring with an unfused root. A beam on the lip's tip or edge run and printed as de-rated figures. Hand check of tipping and sliding. Three ways to stop the swing about the round mast sized by hand (guides beside the apron, a key behind the mast, a square mast).",
-         missing="TJ4's collars are rated on two meshes (0.3 and 0.2 in), the finest (0.15 in) not run. A doubler under TJ4's mast and jack (1/2 in on the 3/4 in plate) is one coarse mesh only, fused and with its perimeter weld alone; not adopted until three meshes. "
+         missing="TJ4's doubler is modeled fused and with its perimeter weld alone on three meshes; its fillets are a hand check. TJ12 still stands on the 3/4 in plate alone and is below its target. "
                  "Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
                  "The arms' welds to the sleeve are a fused strip, not beads. Tipping, sliding and the carriage swinging about its round mast are hand checks; no solid model has pushed the carriage sideways, and nothing but friction stops the swing: the three stops sized by hand are not in the build, have no solid model, no cut list and no drawing; the guides, the lightest, need a base plate at least 10-1/4 in wide under the apron or a weld on the 6 in plate's edges that has not been sized.   Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
                  "the jacks' real dimensions (ram position and stroke are assumed). No bolted version. Not built, no test."),
@@ -207,6 +207,12 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-15", item="toe-jack carriage (TJ4)", kind="design",
+         was="TJ4's mast and jack stood on the 3/4 in base plate; the rated case (the mast held only by its fillet weld, on a pad free to part from the plate) gave first yield at 4,190 lb, under the 4,560 lb target.",
+         now="A 1/2 in doubler is welded on top of the base plate under the mast and the jack, from the plate's back end to the jack's front edge. On three meshes (0.3, 0.2, 0.15 in), fused and with its perimeter weld alone, "
+             "the lowest first yield of the mast, its weld, the base plate and the pad is 5,600 lb; the rating is now the toe's side-grain bearing (hand check). The toe still sits on the 3/4 in plate, so the smallest gap it goes under is unchanged.",
+         why="A 1-1/4 in base plate also cleared the target but raised the toe by 1/2 in; the doubler thickens only the part under the mast.",
+         page="tools/toe_carriage.md"),
     dict(date="2026-12-14", item="toe-jack carriage (TJ4)", kind="design",
          was="The sleeve a plain pipe on the mast; the mast welded straight to the 3/4 in base plate.",
          now="TJ4's sleeve has a 1-1/2 in collar of the next pipe size around each end, welded on, as the solid runs with the sleeve in contact had it; the build, cut list, drawing and cost carry them. "

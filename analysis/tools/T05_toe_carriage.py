@@ -104,7 +104,10 @@ def draw(key, c):
     R = lambda x, z, w, h, fc, **kw: ax.add_patch(Rectangle((x, z), w, h, fc=fc, ec="k", lw=0.9, **kw))
     R(c.x_base0 - 1.5, -tb - 1.5, c.base_len + 3.0, 1.5, "#e6cfa5"); ax.text(c.x_base0 - 1.4, -tb - 0.75, "wood pad", fontsize=8, va="center")
     R(c.x_base0, -tb, c.base_len, tb, "#c9ced6")                                            # base plate
-    R(c.x_mast - m.OD / 2, 0, m.OD, c.mast_len, "#d9dde3")                                  # mast
+    d0 = c.doubler                                                                          # the mast and the jack stand on the doubler
+    if d0:
+        R(c.x_base0, 0, c.doubler_len, d0, "#aeb5c0")                                       # doubler
+    R(c.x_mast - m.OD / 2, d0, m.OD, c.mast_len, "#d9dde3")                                 # mast
     zs = c.z_seat + toe.SEAT_T + c.arm[1] - c.sleeve_len
     R(c.x_mast - s.OD / 2, zs, s.OD, c.sleeve_len, "#9ecae1", alpha=0.9)                    # sleeve
     if c.collar:                                                                              # a ring around each end of the sleeve
@@ -112,7 +115,7 @@ def draw(key, c):
         for z_ in (zs, zs + c.sleeve_len - c.collar[0]):
             for sg in (-1, 1):
                 R(c.x_mast + (s.OD / 2 if sg > 0 else -s.OD / 2 - cw), z_, cw, c.collar[0], "#4292c6")
-    R(-J["base_x"] / 2, 0, J["base_x"], 1.0, "#f4b6a0"); R(-J["base_x"] / 2 + 0.4, 1.0, J["base_x"] - 0.8, J["hmin"] - 2.2, "#f4b6a0"); R(-0.5, J["hmin"] - 1.2, 1.0, 1.2, "#e08d73")   # the bottle jack, outline only
+    R(-J["base_x"] / 2, d0, J["base_x"], 1.0, "#f4b6a0"); R(-J["base_x"] / 2 + 0.4, d0 + 1.0, J["base_x"] - 0.8, J["hmin"] - 2.2, "#f4b6a0"); R(-0.5, d0 + J["hmin"] - 1.2, 1.0, 1.2, "#e08d73")   # the bottle jack, outline only
     R(c.x_mast - s.OD / 2, c.z_seat, s.OD + (c.x_apron - c.x_mast - s.OD / 2) + 0.0, toe.SEAT_T, "#a1d99b") if False else None
     R(c.x_mast - s.OD / 2, c.z_seat + toe.SEAT_T, c.arm_len, c.arm[1], "#a1d99b", alpha=0.85)   # arms
     R(-1.6, c.z_seat, 3.2, toe.SEAT_T, "#74c476")                                               # seat plate
@@ -126,13 +129,15 @@ def draw(key, c):
     for z_, sg in ((zs + 0.25, 1), (zs + c.sleeve_len - 0.25, -1)):
         x0 = c.x_mast + sg * (s.OD / 2 + 1.1); ax.add_patch(FancyArrowPatch((x0, z_), (c.x_mast + sg * s.OD / 2, z_), arrowstyle="-|>", mutation_scale=10, color="#c62828", lw=1.3))
     ax.text(c.x_mast - s.OD / 2 - 1.2, zs + c.sleeve_len + 0.3, "side forces\non the mast", color="#c62828", fontsize=8, ha="center")
-    lab = [("1 base plate", (c.x_base0 + 0.6, -tb / 2), (c.x_base0 - 3.2, 1.2)), ("2 mast", (c.x_mast, c.mast_len - 0.6), (c.x_mast - 3.6, c.mast_len - 0.2)),
-           ("3 sleeve", (c.x_mast - s.OD / 2, zs + c.sleeve_len / 2), (c.x_mast - 4.2, zs + c.sleeve_len / 2)), ("4 arms (2)", (c.x_mast + s.OD / 2 + 0.6, c.z_seat + toe.SEAT_T + c.arm[1]), (c.x_mast + 1.0, c.z_seat + c.arm[1] + 2.0)),
-           ("5 apron", (c.x_apron + c.front[0], c.z_seat + toe.SEAT_T + c.arm[1] - 0.6), (c.x_apron + 4.6, c.z_seat + toe.SEAT_T + c.arm[1] + 0.4)), ("6 toe plate", (c.x_apron + c.toe_len - 0.3, zt), (c.x_apron + c.toe_len + 1.6, -tb - 2.2)),
-           ("7 seat plate", (1.2, c.z_seat + 0.1), (c.x_apron + 4.6, c.z_seat + 0.6)), ("bottle jack", (J["base_x"] / 2 - 0.5, 2.5), (c.x_apron + 4.6, 2.6))]
+    parts_ = [p["part"] for p in c.pieces()]; no = lambda nm: parts_.index(nm) + 1           # balloon numbers follow the cut list
+    lab = [(f"{no('base plate')} base plate", (c.x_base0 + 0.6, -tb / 2), (c.x_base0 - 3.2, 1.2)), (f"{no('mast')} mast", (c.x_mast, c.mast_len - 0.6), (c.x_mast - 3.6, c.mast_len - 0.2)),
+           (f"{no('sleeve')} sleeve", (c.x_mast - s.OD / 2, zs + c.sleeve_len / 2), (c.x_mast - 4.2, zs + c.sleeve_len / 2)), (f"{no('arm')} arms (2)", (c.x_mast + s.OD / 2 + 0.6, c.z_seat + toe.SEAT_T + c.arm[1]), (c.x_mast + 1.0, c.z_seat + c.arm[1] + 2.0)),
+           (f"{no('apron')} apron", (c.x_apron + c.front[0], c.z_seat + toe.SEAT_T + c.arm[1] - 0.6), (c.x_apron + 4.6, c.z_seat + toe.SEAT_T + c.arm[1] + 0.4)), (f"{no('toe plate')} toe plate", (c.x_apron + c.toe_len - 0.3, zt), (c.x_apron + c.toe_len + 1.6, -tb - 2.2)),
+           (f"{no('seat plate')} seat plate", (1.2, c.z_seat + 0.1), (c.x_apron + 4.6, c.z_seat + 0.6)), ("bottle jack", (J["base_x"] / 2 - 0.5, 2.5), (c.x_apron + 4.6, 2.6))]
+    if c.doubler:
+        lab.append((f"{no('doubler')} doubler", (c.x_base0 + 0.6, c.doubler / 2), (c.x_base0 - 3.2, 2.8)))
     if c.collar:
-        n_ = [p["part"] for p in c.pieces()].index("sleeve collar") + 1
-        lab.append((f"{n_} sleeve collars (2)", (c.x_mast - s.OD / 2 - 0.1, zs + 0.5), (c.x_mast - 5.0, zs - 0.6)))
+        lab.append((f"{no('sleeve collar')} sleeve collars (2)", (c.x_mast - s.OD / 2 - 0.1, zs + 0.5), (c.x_mast - 5.0, zs - 0.6)))
     for t, xy, xt in lab:
         ax.annotate(t, xy, xytext=xt, fontsize=8.5, va="center", arrowprops=dict(arrowstyle="-", lw=0.6))
     ax.annotate("", (0, -tb - 2.6), (c.x_toe, -tb - 2.6), arrowprops=dict(arrowstyle="<->", lw=0.7)); ax.text(c.x_toe / 2, -tb - 2.5, f"e = {c.e:.2f} in", ha="center", va="bottom", fontsize=8)
@@ -280,8 +285,8 @@ if len(fe):
             pd.DataFrame(hrow).to_csv(TAB / "toe_trial_bases.csv", index=False)
             ok = [r for r in hrow if r["meets"]]
             L += ["", ("Plates that reach the load sized for: " + "; ".join(f"{r['build']} on {r['base']} ({lbf(r['lowest_lb'])})" for r in ok) + ". ") if ok else "No trial plate reaches the load sized for. ",
-                  "None is adopted yet: the builds, their cut lists and drawings are still the as-built plates. "
-                  "The doubler rows are one coarse mesh (0.4 in); a doubler is adopted only after three meshes.", ""]
+                  "Adopted: " + (", ".join(f"{k} carries a {c_.doubler:g} in doubler" for k, c_ in toe.BUILDS.items() if c_.doubler) or "none") + "; no thicker or wider base plate is adopted. "
+                  "A doubler is adopted only after three meshes; rows on fewer meshes are trials.", ""]
 stab = pd.DataFrame([r for c in toe.BUILDS.values() for r in c.stability()]); stab.to_csv(TAB / "toe_stability.csv", index=False)
 fl = stab[stab.toe == "full lift"]; lowest = stab.loc[stab.limit_share.idxmin()]
 L += ["## Tipping and sliding", "",
@@ -358,7 +363,10 @@ L += ["Steel from a Houston steel yard that sells cut lengths over the counter (
       "## Build steps", "",
       "1. **Measure the jack.** Base length and width, height with the ram and screw down, where the ram sits on the base, and the hydraulic stroke. If any differs from the table above, stop: the cut list is for the jack as listed.",
       "2. **Cut** every piece. Square both ends of both pipes; deburr the sleeve's bore so it slides on the mast.",
-      "3. **Mast:** stand the mast square on the base plate at its place behind the jack, tack at four points, check square both ways, then weld all around with a fillet as large as the pipe's wall, in two passes.",
+      *([f"2a. **Doubler** (TJ4): lay the doubler on the base plate, flush with its back end and both sides, clamp it flat, and weld it all around with {toe.DOUBLER_WELD:g} in fillets "
+          "(the front edge, at the jack's front, included). The mast and the jack stand on the doubler, not on the plate."]
+        if any(c_.doubler for c_ in toe.BUILDS.values()) else []),
+      "3. **Mast:** stand the mast square on the base plate (on the doubler, where there is one) at its place behind the jack, tack at four points, check square both ways, then weld all around with a fillet as large as the pipe's wall, in two passes.",
       *(["3a. **Sleeve collars:** slide one collar over each end of the sleeve, flush with the sleeve's end, and weld each collar to the sleeve with a 3/16 in fillet on both edges. "
           "The collars are cut from the next pipe size up; one 3-1/2\" x 6\" Sch 40 black nipple ([FERG-NIP]) gives both (a threaded end may stay on a collar's outside). Do not use galvanized pipe: zinc must not be welded. "
           f"The collar's bore is {min((toe.Pipe(toe.SLEEVE_OF[toe.SLEEVE_OF[c_.mast]]).ID - c_.sleeve_pipe.OD) / 2 for c_ in toe.BUILDS.values() if c_.collar):.3f} in bigger than the sleeve on the radius: file down any weld seam inside it until it slides on. Clean the sleeve's bore of spatter afterwards so it still slides on the mast."] if any(c_.collar for c_ in toe.BUILDS.values()) else []),
