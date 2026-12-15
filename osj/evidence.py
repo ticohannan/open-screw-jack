@@ -165,9 +165,11 @@ TOOLS = [
               "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on three meshes (the carriage held where the sleeve bears on "
               "the mast; the mast on its base plate on a wood pad), compared with the hand stresses; the rating is the lower of the two, the pad read as a mean over a 1 in square. Other base bars tried and listed. Truer cases run and rated on: the sleeve bearing on the mast through contact, the pad free to part from the base plate, "
               "the mast's fillet weld as a ring with an unfused root. A beam on the lip's tip or edge run and printed as de-rated figures. Hand check of tipping and sliding. Three ways to stop the swing about the round mast sized by hand (guides beside the apron, a key behind the mast, a square mast).",
-         missing="TJ4's doubler is modeled fused and with its perimeter weld alone on three meshes; its fillets are a hand check. TJ12 still stands on the 3/4 in plate alone and is below its target. "
+         missing="TJ4's doubler is modeled fused and with its perimeter weld alone on three meshes; its fillets are a hand check. TJ12 still stands on the 3/4 in plate alone and is below its target; "
+                 "with welds a 70 A welder can make, its toe-to-apron groove is below the target too. The groove joints (toe to apron, wings to base plate) are hand checks, partial penetration, "
+                 "not modeled; the guides and wings have no solid model. "
                  "Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
-                 "The arms' welds to the sleeve are a fused strip, not beads. Tipping, sliding and the carriage swinging about its round mast are hand checks; no solid model has pushed the carriage sideways, and nothing but friction stops the swing: the three stops sized by hand are not in the build, have no solid model, no cut list and no drawing; the guides, the lightest, need a base plate at least 10-1/4 in wide under the apron or a weld on the 6 in plate's edges that has not been sized.   Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
+                 "The arms' welds to the sleeve are a fused strip, not beads. Tipping, sliding and the carriage swinging about its round mast are hand checks; no solid model has pushed the carriage sideways, and nothing but friction stops the swing: of the three stops sized by hand, the guides are in both builds on wings butt-welded to the base plate (chosen over a wider plate and over edge welds, compared on the page); the other two are not built.   Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
                  "the jacks' real dimensions (ram position and stroke are assumed). No bolted version. Not built, no test."),
     dict(id="needles", title="Needle beams under a wall", page="tools/needles.md",
          done="Hand: a timber needle as a simple beam on two jacks with the wall between them: bending, shear, bearing across the grain under the wall's rim and on the jack's head, sag, "
@@ -218,6 +220,13 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-15", item="toe-jack carriage (TJ4, TJ12)", kind="rating",
+         was="The toe-to-apron joint was a groove welded through the apron, rated as strong as the apron. No swing guides in the builds.",
+         now="Every weld is sized for a small stick or flux-cored welder (about 70 A) laid in passes: the toe-to-apron joint is a double-bevel groove counted only to its bevels "
+             "less 1/8 in, plus its cover fillets. TJ4 still rates on the toe's wood bearing; TJ12's hand rating falls to that joint, below its target, and no size in the search reaches it. "
+             "Both builds get swing guides on 5 in wings butt-welded to the base plate's edges by the same kind of groove.",
+         why="A full-penetration joint in 3/4 in plate needs more current or back-gouging than the welder at hand gives; a joint counted only for what the bevels guarantee can be made with it.",
+         page="tools/toe_carriage.md"),
     dict(date="2026-12-15", item="site kit, toe-jack carriage, shores, rakers", kind="rating",
          was="Every pad was checked at one soil value, the code's 1,500 psf for clay; the toe-jack carriage's use steps put it on two 2x8 on any firm ground, and a shore on pad A.",
          now="A new page puts every ground-bearing piece on five soils, two code values and three Houston cases from the borings near the house. The usable load is the lower of the tool and the ground. "

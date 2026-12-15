@@ -17,6 +17,36 @@ from osj.data import Pipe, STEEL, WOOD, CM_WET
 
 FY = 36e3                      # psi, A36 flat bar and plate; A53-B pipe is 35 ksi, taken as its own value below
 FY_PIPE = 35e3
+# Welding with a small machine: about 70 A, stick (3/32 in rods) or flux-cored wire, several passes where a weld is large.
+# No joint relies on the arc's penetration. Fillets are counted by their leg (as AISC does anyway). A joint through a plate
+# is beveled from both faces and filled in passes, with no back-gouging, so it is a partial-joint-penetration groove:
+# its effective throat is the bevel's depth less 1/8 in for a 45 deg bevel made by stick or flux-cored welding [AISC360]*.
+WELDER_AMPS = 70
+PJP_LOSS = 0.125               # in, taken off each bevel's depth (AISC 360 Table J2.1, SMAW/FCAW, 45 deg)*
+
+
+COVER = 0.25                   # in, the fillet laid over each filled bevel of a groove joint (toe to apron)
+
+
+def pjp_throat(bevel, cover=0.0):
+    """in, effective throat of one side of a 45 deg bevel groove, (bevel - PJP_LOSS) from the face, with a reinforcing
+    fillet of leg `cover` laid over it: the shortest distance from the effective root to the weld's face [AISC360]*."""
+    a = max(bevel - PJP_LOSS, 0.0)
+    if cover <= 0:
+        return a
+    return (a + cover) / math.sqrt(2) if a <= cover else math.hypot(a, cover)
+
+
+def pjp_double_bevel(t, length, N, M, bevel=None, cover=0.0):
+    """psi on the effective throats of a double-bevel partial-penetration groove joining a plate of thickness t over `length`,
+    under a force N normal to the joint and a moment M about the joint's long axis: one throat at each face (pjp_throat),
+    taken as a strip of that depth inside the face (no more than half the plate)."""
+    bevel = t / 2 if bevel is None else bevel
+    te = min(pjp_throat(bevel, cover), t / 2)
+    A = 2 * te * length; S = length * (t**3 - max(t - 2 * te, 0.0) ** 3) / (6 * t)
+    return N / A + M / S
+
+
 WELD_PSI = 0.30 * 70e3         # allowable on the throat of an E70 fillet (AISC J2.4, 0.60 FEXX / 2.0)
 GAP = 0.25                     # in, clear between the jack's base and the apron, and between the base and the sleeve
 CLEAR = 0.125                  # in, the toe plate's underside above the base plate when the jack is down
@@ -180,8 +210,10 @@ class Carriage:
         add("arms to sleeve: fillets", WELD_PSI * Sw2 / e, f"four {lw:g} in fillets {ha:g} in long, as a line group in bending")
         fil = WELD_PSI / math.hypot(1 / (2 * wf * 0.707 * lw), m_ap / (wf * (tf + lw)) / (0.707 * lw))
         self_fillet = fil                                    # what two plain fillets would give: the reason the joint is a groove weld
-        add("toe to apron: full-penetration groove weld", out[1]["allowable"],
-            f"the apron's foot beveled both sides and welded through to the toe plate, so the joint is as strong as the apron; two {lw:g} in fillets alone would give {fil:,.0f} lb")
+        pj = WELD_PSI / pjp_double_bevel(tf, wf, 1.0, m_ap, cover=COVER)
+        add("toe to apron: double-bevel groove weld", pj,
+            f"the apron's foot beveled {tf / 2:g} in from both faces at 45 deg and filled in passes, no back-gouging, with a {COVER:g} in fillet over each side: "
+            f"a partial-penetration groove with effective throats of {min(pjp_throat(tf / 2, COVER), tf / 2):.3f} in, {WELD_PSI:,.0f} psi on them; two {lw:g} in fillets alone would give {fil:,.0f} lb")
         fc = WOOD["SP No.2 2x6/4x6"]["Fc_perp"] * (CM_WET["Fc_perp"] if site_wet else 1.0)
         add("toe on the beam's underside: side-grain bearing", fc * wf * self.lip, f"{wf:g} x {self.lip:g} in of the beam's edge at {fc:.0f} psi" + (" (wet)" if site_wet else ""))
         L = self.base_len; xc = self.x_base0 + L / 2; eb = self.x_toe - xc
@@ -355,7 +387,7 @@ def soil_rows(c, demands, rating=None):
 
 
 GUIDE_CLEAR = 0.0625           # in, between the apron's side and a guide
-WING = (3.0, 2.5)              # in, a side wing under each guide: length along the plate, width out from the plate's edge (3/4 x 2-1/2 flat bar)
+WING = (5.0, 2.5)              # in, a side wing under each guide: length along the plate, width out from the plate's edge (3/4 x 2-1/2 flat bar); 5 in long so its groove weld is not the weak link
 GUIDE_MOUNTS = {
     "wide plate": "the base plate made wide enough for the guides to stand on its top face beside the apron",
     "wings": "a short flat bar butt-welded (complete penetration, both faces) to each side edge of the base plate under the apron; a guide stands on each",
@@ -390,8 +422,9 @@ def guide_mounts(c, share=STOP_SHARE):
             half = wn / 2; note = f"base plate {wn:g} in wide over its whole length (the guides need {need:g} in); the plate's own checks run again at that width"
         elif mount == "wings":
             cc = dataclasses.replace(c, guides=mount); Lw, ww = WING
-            sig = F / (Lw * tb) + 6 * F * (arm + tb / 2) / (Lw * tb**2)                # the wing's root, at the plate's edge: complete-penetration weld, as strong as the plate
-            js_root = sig / FY; joint = f"the guide's foot filleted all around on the wing; the wing's root, a complete-penetration butt weld {Lw:g} in x {tb:g} in (axial plus bending through the thickness), at {js_root:.2f} of first yield"
+            sig = pjp_double_bevel(tb, Lw, F, F * (arm + tb / 2))                    # the wing's root at the plate's edge: double-bevel groove, no back-gouging
+            js_root = sig / WELD_PSI; joint = (f"the guide's foot filleted all around on the wing; the wing's root, a double-bevel groove {Lw:g} in long in the {tb:g} in plates "
+                                               f"(throats {tb / 2 - PJP_LOSS:g} in at each face, axial plus bending through the thickness), at {js_root:.2f} of its allowable")
             js = max(js_root, math.hypot(F * arm / angle_weld_S(L, t), F / (4 * L - 2 * t)) / (0.707 * GUIDE_WELD * WELD_PSI))
             half = wb / 2 + ww; note = f"two {Lw:g} in pieces of {tb:g} x {ww:g} flat bar; the plate stays {wb:g} in wide"
         else:
@@ -454,7 +487,7 @@ def swing_stops(c, share=STOP_SHARE):
 TARGET = {"TJ4": 4560.0, "TJ12": 6080.0}
 BUILDS = {
     "TJ4": Carriage("TJ4", "HF4", mast="2-1/2", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=2.5, base=(0.75, 6.0), base_fwd=2.0,
-                    collar=(1.5, 0.237), doubler=0.5, note="for the 4 ton jack: lifts a leading pier of the worked house"),
+                    collar=(1.5, 0.237), doubler=0.5, guides="wings", note="for the 4 ton jack: lifts a leading pier of the worked house"),
     "TJ12": Carriage("TJ12", "HF12", mast="3", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=3.0, base=(0.75, 6.0), base_fwd=2.0,
-                     note="for the 12 ton low-profile jack: carries the braced load of the worked house"),
+                     guides="wings", note="for the 12 ton low-profile jack: carries the braced load of the worked house"),
 }
