@@ -220,6 +220,16 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-15", item="toe-jack carriage (TJ12)", kind="result confirmed",
+         was="TJ12's mast on its 3/4 in doubler at the 0.15 in mesh had been solved once, by the Windows build of CalculiX.",
+         now="The same model solved three more times: CalculiX on Linux with the PaStiX solver, with and without the GPU, and on Windows with more threads. All four give the same first-yield loads to the printed digits.",
+         why="To check that a faster solver gives the same answer before fine meshes are moved to it.",
+         page="tools/toe_carriage.md"),
+    dict(date="2026-12-15", item="long crib, 10 layers", kind="result confirmed",
+         was="The 10-layer long crib's push stopped where its windward crossings unload, with self-weight and the standard holding springs.",
+         now="Pushed again without self-weight and with springs ten times softer, it stopped at the same travel (0.216 in). No push of a 10-layer long crib passes that point; its tipping is read at the unload.",
+         why="A stop that does not move with the helpers is the crossings unloading, not the model's springs.",
+         page="tools/cribs.md"),
     dict(date="2026-12-15", item="toe-jack carriage (TJ12)", kind="design",
          was="TJ12's mast and jack stood on the 3/4 in base plate; the rated case gave first yield at 3,740 lb against a 6,080 lb target.",
          now="A 3/4 in doubler (cut from the same 3/4 x 6 bar as the base plate) is welded under the mast and jack. On three meshes the mast and base first yield at 6,590 lb or more; "
