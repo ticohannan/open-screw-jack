@@ -165,8 +165,8 @@ TOOLS = [
               "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on three meshes (the carriage held where the sleeve bears on "
               "the mast; the mast on its base plate on a wood pad), compared with the hand stresses; the rating is the lower of the two, the pad read as a mean over a 1 in square. Other base bars tried and listed. Truer cases run and rated on: the sleeve bearing on the mast through contact, the pad free to part from the base plate, "
               "the mast's fillet weld as a ring with an unfused root. A beam on the lip's tip or edge run and printed as de-rated figures. Hand check of tipping and sliding. Three ways to stop the swing about the round mast sized by hand (guides beside the apron, a key behind the mast, a square mast).",
-         missing="TJ4's doubler is modeled fused and with its perimeter weld alone on three meshes; its fillets are a hand check. TJ12 still stands on the 3/4 in plate alone and is below its target; "
-                 "with welds a 70 A welder can make, its toe-to-apron groove is below the target too. The groove joints (toe to apron, wings to base plate) are hand checks, partial penetration, "
+         missing="TJ4's doubler is modeled fused and with its perimeter weld alone on three meshes; its fillets are a hand check. TJ12's doubler (3/4 in) is modeled fused on three meshes and edge-welded on two; "
+                 "with welds a 70 A welder can make, its toe-to-apron groove holds it about 3 % under its target. The groove joints (toe to apron, wings to base plate) are hand checks, partial penetration, "
                  "not modeled; the guides and wings have no solid model. "
                  "Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
                  "The arms' welds to the sleeve are a fused strip, not beads. Tipping, sliding and the carriage swinging about its round mast are hand checks; no solid model has pushed the carriage sideways, and nothing but friction stops the swing: of the three stops sized by hand, the guides are in both builds on wings butt-welded to the base plate (chosen over a wider plate and over edge welds, compared on the page); the other two are not built.   Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
@@ -220,6 +220,12 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-15", item="toe-jack carriage (TJ12)", kind="design",
+         was="TJ12's mast and jack stood on the 3/4 in base plate; the rated case gave first yield at 3,740 lb against a 6,080 lb target.",
+         now="A 3/4 in doubler (cut from the same 3/4 x 6 bar as the base plate) is welded under the mast and jack. On three meshes the mast and base first yield at 6,590 lb or more; "
+             "TJ12 now rates on its toe-to-apron groove weld as a small welder makes it, about 3 % under the target. Kept as the build for the 12 ton jack; TJ4 is the carriage recommended for the worked house.",
+         why="A 1/2 in doubler gave 5,990 lb at its lowest. Reaching the full target needs an 8 in apron and toe, with new solid runs; on Houston clay the ground caps TJ12 well below either figure.",
+         page="tools/toe_carriage.md"),
     dict(date="2026-12-15", item="toe-jack carriage (TJ4, TJ12)", kind="rating",
          was="The toe-to-apron joint was a groove welded through the apron, rated as strong as the apron. No swing guides in the builds.",
          now="Every weld is sized for a small stick or flux-cored welder (about 70 A) laid in passes: the toe-to-apron joint is a double-bevel groove counted only to its bevels "

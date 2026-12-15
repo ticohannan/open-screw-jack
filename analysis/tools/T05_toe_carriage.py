@@ -187,6 +187,7 @@ L = ["# Toe-jack carriage for a bottle jack", "",
      "## The two builds", "",
      "| | " + " | ".join(builds.build) + " |", "|---|" + "---|" * len(builds)]
 row = lambda name, f: L.append(f"| {name} | " + " | ".join(f(r) for r in builds.itertuples()) + " |")
+row("what it is for", lambda r: toe.BUILDS[r.build].note)
 row("bottle jack (example)", lambda r: r.jack + f", rated {lbf(r.jack_capacity_lb)}")
 row("**rating on the toe (first yield)**", lambda r: f"**{lbf(r.rating_lb)}**")
 row("governed by", lambda r: r.governed_by)
@@ -399,7 +400,7 @@ L += ["Steel from a Houston steel yard that sells cut lengths over the counter (
           "Grind the underside flush so the plate sits flat on its pad."] if any(c_.guides == "wings" for c_ in toe.BUILDS.values()) else []),
       "3. **Mast:** stand the mast square on the base plate (on the doubler, where there is one) at its place behind the jack, tack at four points, check square both ways, then weld all around with a fillet as large as the pipe's wall, in two passes.",
       *(["3a. **Sleeve collars:** slide one collar over each end of the sleeve, flush with the sleeve's end, and weld each collar to the sleeve with a 3/16 in fillet on both edges. "
-          "The collars are cut from the next pipe size up; one 3-1/2\" x 6\" Sch 40 black nipple ([FERG-NIP]) gives both (a threaded end may stay on a collar's outside). Do not use galvanized pipe: zinc must not be welded. "
+          "The collars are cut from the next pipe size up; one 6\" Sch 40 black nipple gives both (TJ4: 3-1/2\" [FERG-NIP]; TJ12: 4\", priced by weight), and a threaded end may stay on a collar's outside. Do not use galvanized pipe: zinc must not be welded. "
           f"The collar's bore is {min((toe.Pipe(toe.SLEEVE_OF[toe.SLEEVE_OF[c_.mast]]).ID - c_.sleeve_pipe.OD) / 2 for c_ in toe.BUILDS.values() if c_.collar):.3f} in bigger than the sleeve on the radius: file down any weld seam inside it until it slides on. Clean the sleeve's bore of spatter afterwards so it still slides on the mast."] if any(c_.collar for c_ in toe.BUILDS.values()) else []),
       "4. **Arms to sleeve:** clamp the two arms on edge against the sides of the sleeve, flush with its top end, parallel and level; weld each arm to the sleeve with a 1/4 in fillet along the top and bottom edges of the arm.",
       "5. **Seat plate:** weld it across the underside of the arms, centered where the ram will be, 1/4 in fillet all around each arm. Its underside is the face the ram pushes on: keep it flat and free of spatter.",

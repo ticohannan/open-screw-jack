@@ -35,6 +35,7 @@ PIPE_STICK = {   # a nipple's length is its plain middle plus the threads; a col
     ("2", 40): [(126, 81.89, "listed", "SSLP"), (10, 10.62, "excerpt", "HD-NIP")],      # 2 x 10 in black nipple, Home Depot 202337722
     ("2-1/2", 40): [(126, 121.78, "listed", "SSLP")],
     ("3", 40): [(126, 155.59, "listed", "SSLP"), (2.625, 9.49, "excerpt", "ZORO-NIP")],  # 3 in x close black nipple, Zoro G1797689
+    ("4", 40): [(126, round(10.79 / 12 * 126 * PIPE_LB, 2), "estimate", "by weight at the 2 to 3 in pipe price"), (6, round(20.59 * 10.79 / 7.58, 2), "estimate", "4 x 6 in black nipple, by weight from the 3 x 6 in nipple's $20.59 (Zoro G2606371)")],
     ("3-1/2", 40): [(126, round(9.11 / 12 * 126 * PIPE_LB, 2), "estimate", "by weight at the 2 to 3 in pipe price"), (6, 25.00, "estimate", "FERG-NIP")],   # 3-1/2 x 6 in black nipple, Ferguson 405989: price not shown; the 3 x 6 in black nipple's $20.59 (Zoro G2606371) times the weight ratio, 9.11/7.58 lb/ft
     ("1-1/4", 80): [(252, 136.50, "listed", "SSLP")],
 }

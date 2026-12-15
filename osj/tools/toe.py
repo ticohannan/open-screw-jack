@@ -73,7 +73,7 @@ PAD_EDGE = 1.25                # allowance on the pad's pressure for the plate n
 SLEEVE_END = 0.5               # in, the sleeve bears on the mast over about this length at each end
 MU = dz.ROCKER_MU              # steel on steel, greased and dry [FRIC-STEEL]
 STEEL_LB_IN3 = 0.2836
-SLEEVE_OF = {"2": "2-1/2", "2-1/2": "3", "3": "3-1/2"}        # mast pipe -> sleeve pipe (Sch 40): the next size slides over it
+SLEEVE_OF = {"2": "2-1/2", "2-1/2": "3", "3": "3-1/2", "3-1/2": "4"}   # the last only for collars over a 3-1/2 in sleeve        # mast pipe -> sleeve pipe (Sch 40): the next size slides over it
 
 # Bottle jacks used as examples. Heights and base sizes from the maker's manual [HF-BJ]; the ram is taken on the
 # center of the base* (measure the jack in hand: on many it sits toward one side).
@@ -489,5 +489,5 @@ BUILDS = {
     "TJ4": Carriage("TJ4", "HF4", mast="2-1/2", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=2.5, base=(0.75, 6.0), base_fwd=2.0,
                     collar=(1.5, 0.237), doubler=0.5, guides="wings", note="for the 4 ton jack: lifts a leading pier of the worked house"),
     "TJ12": Carriage("TJ12", "HF12", mast="3", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=3.0, base=(0.75, 6.0), base_fwd=2.0,
-                     guides="wings", note="for the 12 ton low-profile jack: carries the braced load of the worked house"),
+                     collar=(1.5, 0.237), doubler=0.75, guides="wings", note="for the 12 ton low-profile jack: sized for the braced load of the worked house and just short of it; TJ4 is the build to make for that house"),
 }
