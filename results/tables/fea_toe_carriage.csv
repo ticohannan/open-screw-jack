@@ -180,6 +180,11 @@ TJ12 doubler 0.5 weld fillet pad contact,mast and base,"pad under the plate, mea
 TJ12 doubler 0.5 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,212315,47.6,40.0,7950.0
 TJ12 doubler 0.5 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,105232,46.0,40.0,8230.0
 TJ12 doubler 0.5 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.4,69677,50.6,40.0,7490.0
+TJ12 doubler 0.75 edge weld fillet pad contact,mast and base,base plate,0.3,113006,5081.0,4934.0,7090.0
+TJ12 doubler 0.75 edge weld fillet pad contact,mast and base,mast,0.3,113006,5197.0,3078.0,6730.0
+TJ12 doubler 0.75 edge weld fillet pad contact,mast and base,"mast weld, on the throat",0.3,113006,2647.0,2940.0,7930.0
+TJ12 doubler 0.75 edge weld fillet pad contact,mast and base,pad under the plate,0.3,113006,123.0,40.0,3070.0
+TJ12 doubler 0.75 edge weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.3,113006,45.2,40.0,8370.0
 TJ12 doubler 0.75 weld fillet pad contact,mast and base,base plate,0.2,226650,4562.0,4934.0,7890.0
 TJ12 doubler 0.75 weld fillet pad contact,mast and base,base plate,0.3,111059,4741.0,4934.0,7590.0
 TJ12 doubler 0.75 weld fillet pad contact,mast and base,mast,0.2,226650,5288.0,3078.0,6620.0
