@@ -169,11 +169,12 @@ L += ["",
       "### Check behind it", "",
       "The allowable column is the frame model above at the maker's clamp spacing. " + _solid_note() +
       "Nothing here has been load-tested; the maker's own ratings are for dry Douglas fir and are higher [ELLIS-CAT].", ""]
-# %% [markdown]
+# %%
 _sj = ROOT / "results/tables/fea_shore_joint.csv"
 SJ = pd.read_csv(_sj) if _sj.exists() else pd.DataFrame()
 SJ = SJ[SJ.finished == True] if len(SJ) else SJ
 
+# %% [markdown]
 # ## Shop-built joints: the two posts in line
 # Hand checks of the bolts, seat and welds (`sh.joint_parts`) and the frame model of the kinked column (`sh.inline`).
 

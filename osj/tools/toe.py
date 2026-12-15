@@ -67,6 +67,9 @@ class Carriage:
     lip: float = 2.0            # in, toe beyond the apron's front face
     base: tuple = (0.5, 6.0)    # base plate flat bar: thickness, width
     base_fwd: float = 3.0       # in, base plate beyond the toe's tip
+    doubler: float = 0.0        # in, a plate welded on top of the base plate from its back end to the jack's front edge; the mast and the jack stand on it, the toe stays on the base plate
+    collar: tuple = ()          # (length, wall) in: a ring around each end of the sleeve, cut from the next pipe size and welded on
+    guides: bool = False        # two angles on the base plate's sides, standing beside the apron's foot: they stop the carriage swinging about the round mast
     note: str = ""
 
     # ---- geometry ----
@@ -87,7 +90,21 @@ class Carriage:
     @property
     def arm_len(self): return self.x_apron - self.x_mast + self.sleeve_pipe.OD / 2
     @property
-    def z_seat(self): return self.J["hmin"]                                   # underside of the seat plate, jack down
+    def z_seat(self): return self.doubler + self.J["hmin"]                    # underside of the seat plate above the base plate's top, jack down
+
+    @property
+    def doubler_len(self): return self.J["base_x"] / 2 - self.x_base0         # from the base plate's back end to the jack's front edge
+
+    @property
+    def mast_key(self): return self.key + (f" doubler {self.doubler:g}" if self.doubler else "")        # label of this build's solid runs of the mast on its base
+
+    @property
+    def carriage_key(self): return self.key + (f" collars {self.collar[0]:g}x{self.collar[1]:g} sleeve contact" if self.collar else "")   # label of its solid runs of the carriage (collars are modeled with the sleeve in contact)
+
+    def run_label(self, model, case=""):
+        """Label of this build's solid run of one model ("carriage" or "mast and base") in one case ("" = as modeled)."""
+        k = self.carriage_key if model == "carriage" else self.mast_key
+        return f"{k} {case}" if case else k
     @property
     def apron_len(self): return self.z_seat + SEAT_T + self.arm[1] - CLEAR - self.front[0]
     @property
@@ -99,13 +116,13 @@ class Carriage:
     @property
     def stroke(self): return STROKE_SHARE * (self.J["hmax"] - self.J["hmin"])
     @property
-    def mast_len(self): return self.z_seat + SEAT_T + self.arm[1] + self.stroke + 0.5
+    def mast_len(self): return self.z_seat - self.doubler + SEAT_T + self.arm[1] + self.stroke + 0.5     # stands on the doubler
     @property
     def toe_low(self): return self.base[0] + CLEAR                            # toe's underside above the ground, jack down
     @property
     def pickup(self): return self.toe_low + self.front[0]                     # smallest gap the toe goes under
     @property
-    def height(self): return self.base[0] + self.mast_len
+    def height(self): return self.base[0] + self.doubler + self.mast_len
     @property
     def slop_deg(self): return math.degrees((self.sleeve_pipe.ID - self.mast_pipe.OD) / (self.sleeve_len - SLEEVE_END))
     @property
@@ -155,6 +172,10 @@ class Carriage:
         leg = math.ceil(m.t * 16) / 16                       # a fillet as large as the pipe's wall, two passes
         Sw = math.pi * m.OD**2 / 4 * 0.707 * leg
         add("mast to base plate: fillet all around", WELD_PSI * Sw / e, f"{leg:g} in fillet on the {m.OD:g} in circle, weld modulus pi d^2 / 4 x throat")
+        if self.doubler:
+            Ld = self.doubler_len; Sd = (wb * Ld + Ld**2 / 3) * 0.707 * DOUBLER_WELD
+            add("doubler to base plate: fillets all around", WELD_PSI * Sd / e,
+                f"{DOUBLER_WELD:g} in fillets on the doubler's four edges ({wb:g} x {Ld:.2f} in) as a line group in bending, moment P x {e:.2f} in; the jack's thrust bears through the doubler")
         lw = 0.25; Sw2 = 4 * ha**2 / 6 * 0.707 * lw
         add("arms to sleeve: fillets", WELD_PSI * Sw2 / e, f"four {lw:g} in fillets {ha:g} in long, as a line group in bending")
         fil = WELD_PSI / math.hypot(1 / (2 * wf * 0.707 * lw), m_ap / (wf * (tf + lw)) / (0.707 * lw))
@@ -207,6 +228,17 @@ class Carriage:
              dict(part="apron", stock=("flat", tf, wf), length=round(self.apron_len * 8) / 8, qty=1, desc=f"{wf:g} x {tf:g} flat bar, hanging in front of the jack", holes=""),
              dict(part="toe plate", stock=("flat", tf, wf), length=round(self.toe_len * 8) / 8, qty=1, desc=f"{wf:g} x {tf:g} flat bar, under the apron's foot", holes=""),
              dict(part="seat plate", stock=("flat", SEAT_T, 4.0), length=round((s.OD + 2 * ta) * 8) / 8, qty=1, desc="4 x 3/8 flat bar across the underside of the arms; the ram bears on it", holes="")]
+        if self.doubler:
+            P.insert(1, dict(part="doubler", stock=("flat", self.doubler, wb), length=round(self.doubler_len * 8) / 8, qty=1,
+                             desc=f"{wb:g} x {self.doubler:g} flat bar on top of the base plate, from its back end to the jack's front edge; the mast and the jack stand on it", holes=""))
+        if self.collar:
+            cp = SLEEVE_OF[SLEEVE_OF[self.mast]]
+            P.append(dict(part="sleeve collar", stock=("pipe", cp, 40), length=self.collar[0], qty=2,
+                          desc=f"{Pipe(cp).label} pipe, a ring {self.collar[0]:g} in long slid over each end of the sleeve, flush with it, welded both edges", holes=""))
+        if self.guides:
+            hg = math.ceil((self.toe_low + self.stroke + GUIDE_LAP - self.base[0]) * 2) / 2
+            P.append(dict(part="guide", stock=("angle", ANGLE_2X2["leg"], ANGLE_2X2["t"]), length=hg, qty=2,
+                          desc=f"{ANGLE_2X2['label']}, standing on the base plate's side edge beside the apron's foot, one leg 1/16 in clear of the apron, welded all around its foot", holes=""))
         for p in P:
             st = p["stock"]
             p["weight_lb"] = round(cost._lb_per_in(st) * p["length"] * p["qty"], 2)
@@ -258,6 +290,7 @@ def angle_S(leg, t):
 
 
 ANGLE_2X2 = dict(label="2 x 2 x 1/4 angle", leg=2.0, t=0.25, S=angle_S(2.0, 0.25), lb_ft=(2.0 * 0.25 + 1.75 * 0.25) * 12 * STEEL_LB_IN3)
+DOUBLER_WELD = 0.25            # in, fillet all around the doubler
 GUIDE_WELD = 0.25              # in, fillet all around each guide's foot, checked as a line group of the angle's outline
 GUIDE_LAP = 1.0                # in, the guides stand this far above the apron's foot at full lift
 KEY_BAR = (0.5, 2.5)           # in, the back key: a flat bar standing behind the mast, its wide face square to the push
@@ -316,7 +349,7 @@ def swing_stops(c, share=STOP_SHARE):
 TARGET = {"TJ4": 4560.0, "TJ12": 6080.0}
 BUILDS = {
     "TJ4": Carriage("TJ4", "HF4", mast="2-1/2", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=2.5, base=(0.75, 6.0), base_fwd=2.0,
-                    note="for the 4 ton jack: lifts a leading pier of the worked house"),
+                    collar=(1.5, 0.237), note="for the 4 ton jack: lifts a leading pier of the worked house"),
     "TJ12": Carriage("TJ12", "HF12", mast="3", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=3.0, base=(0.75, 6.0), base_fwd=2.0,
                      note="for the 12 ton low-profile jack: carries the braced load of the worked house"),
 }

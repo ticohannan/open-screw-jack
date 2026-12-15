@@ -67,14 +67,15 @@ def rated_rows(g):
 for key, c in toe.BUILDS.items():
     r_hand, mode_hand = c.rating(); J = c.J; r, mode = r_hand, mode_hand
     # rated on: the build as modeled and the same models made truer to the build (toe.RATED_CASES); each reading on its finest mesh
-    g = pd.concat([rated_rows(fe[fe.build == k_]).assign(case=cn_) for k_, cn_ in [(key, "as modeled")] + [(f"{key} {cs_}", nm_) for cs_, nm_ in toe.RATED_CASES.items()]
-                   if len(fe) and (fe.build == k_).any()] or [fe.assign(case="")]) if len(fe) else fe
+    runs = lambda cs_: (((fe.build == c.run_label("carriage", cs_)) & (fe.model == "carriage")) | ((fe.build == c.run_label("mast and base", cs_)) & (fe.model == "mast and base"))) if len(fe) else []
+    g = pd.concat([rated_rows(fe[runs(cs_)]).assign(case=cn_) for cs_, cn_ in [("", "as modeled")] + list(toe.RATED_CASES.items())
+                   if len(fe) and runs(cs_).any()] or [fe.assign(case="")]) if len(fe) else fe
     r_fe = float(g.first_yield_lb.min()) if len(g) else float("nan")
     if len(g) and r_fe < r:                                  # the solid model reads lower than the hand checks: rate at it
         w = g.loc[g.first_yield_lb.idxmin()]; r, mode = r_fe, f"solid model: {w['where']}" + ("" if w["case"] == "as modeled" else f", {w['case']}")
     derate = {}
     for cs_, nm_ in toe.DERATE_CASES.items():                # where the beam sits badly on the lip: a lower figure beside the rating
-        gd = rated_rows(fe[fe.build == f"{key} {cs_}"]) if len(fe) else fe
+        gd = rated_rows(fe[(fe.build == c.run_label("carriage", cs_)) & (fe.model == "carriage")]) if len(fe) else fe
         derate[cs_] = min(r, float(gd.first_yield_lb.min())) if len(gd) else float("nan")
     each1, lines1, est1 = c.cost(1); each4, lines4, est4 = c.cost(4)
     brow.append(dict(build=key, jack=J["name"], jack_capacity_lb=J["cap_lb"], rating_lb=round(r, -1), governed_by=mode, hand_rating_lb=round(r_hand, -1), hand_governed_by=mode_hand, solid_lowest_lb=r_fe, **{"rating_" + cs_.replace(" ", "_") + "_lb": (round(v, -1) if v == v else v) for cs_, v in derate.items()}, meets_target=r >= toe.TARGET[key], target_lb=toe.TARGET[key], pickup_in=round(c.pickup, 3), toe_low_in=round(c.toe_low, 3),
@@ -106,6 +107,11 @@ def draw(key, c):
     R(c.x_mast - m.OD / 2, 0, m.OD, c.mast_len, "#d9dde3")                                  # mast
     zs = c.z_seat + toe.SEAT_T + c.arm[1] - c.sleeve_len
     R(c.x_mast - s.OD / 2, zs, s.OD, c.sleeve_len, "#9ecae1", alpha=0.9)                    # sleeve
+    if c.collar:                                                                              # a ring around each end of the sleeve
+        cw = toe.Pipe(toe.SLEEVE_OF[toe.SLEEVE_OF[c.mast]]).t
+        for z_ in (zs, zs + c.sleeve_len - c.collar[0]):
+            for sg in (-1, 1):
+                R(c.x_mast + (s.OD / 2 if sg > 0 else -s.OD / 2 - cw), z_, cw, c.collar[0], "#4292c6")
     R(-J["base_x"] / 2, 0, J["base_x"], 1.0, "#f4b6a0"); R(-J["base_x"] / 2 + 0.4, 1.0, J["base_x"] - 0.8, J["hmin"] - 2.2, "#f4b6a0"); R(-0.5, J["hmin"] - 1.2, 1.0, 1.2, "#e08d73")   # the bottle jack, outline only
     R(c.x_mast - s.OD / 2, c.z_seat, s.OD + (c.x_apron - c.x_mast - s.OD / 2) + 0.0, toe.SEAT_T, "#a1d99b") if False else None
     R(c.x_mast - s.OD / 2, c.z_seat + toe.SEAT_T, c.arm_len, c.arm[1], "#a1d99b", alpha=0.85)   # arms
@@ -124,6 +130,9 @@ def draw(key, c):
            ("3 sleeve", (c.x_mast - s.OD / 2, zs + c.sleeve_len / 2), (c.x_mast - 4.2, zs + c.sleeve_len / 2)), ("4 arms (2)", (c.x_mast + s.OD / 2 + 0.6, c.z_seat + toe.SEAT_T + c.arm[1]), (c.x_mast + 1.0, c.z_seat + c.arm[1] + 2.0)),
            ("5 apron", (c.x_apron + c.front[0], c.z_seat + toe.SEAT_T + c.arm[1] - 0.6), (c.x_apron + 4.6, c.z_seat + toe.SEAT_T + c.arm[1] + 0.4)), ("6 toe plate", (c.x_apron + c.toe_len - 0.3, zt), (c.x_apron + c.toe_len + 1.6, -tb - 2.2)),
            ("7 seat plate", (1.2, c.z_seat + 0.1), (c.x_apron + 4.6, c.z_seat + 0.6)), ("bottle jack", (J["base_x"] / 2 - 0.5, 2.5), (c.x_apron + 4.6, 2.6))]
+    if c.collar:
+        n_ = [p["part"] for p in c.pieces()].index("sleeve collar") + 1
+        lab.append((f"{n_} sleeve collars (2)", (c.x_mast - s.OD / 2 - 0.1, zs + 0.5), (c.x_mast - 5.0, zs - 0.6)))
     for t, xy, xt in lab:
         ax.annotate(t, xy, xytext=xt, fontsize=8.5, va="center", arrowprops=dict(arrowstyle="-", lw=0.6))
     ax.annotate("", (0, -tb - 2.6), (c.x_toe, -tb - 2.6), arrowprops=dict(arrowstyle="<->", lw=0.7)); ax.text(c.x_toe / 2, -tb - 2.5, f"e = {c.e:.2f} in", ha="center", va="bottom", fontsize=8)
@@ -205,7 +214,8 @@ if len(fe):
           "| build | model | mesh | nodes | where | solid, psi per 1,000 lb on the toe | hand, psi per 1,000 lb | solid / hand | first yield by the solid |", "|---|---|---|---|---|---|---|---|---|"]
     for r in fe.sort_values(["build", "model", "where", "mesh_h_in"]).itertuples():
         L.append(f"| {r.build} | {r.model} | {r.mesh_h_in:g} in | {r.nodes:,} | {r.where} | {r.fe_psi_per_kip:,.0f} | " + (f"{r.hand_psi_per_kip:,.0f} | {r.fe_psi_per_kip / r.hand_psi_per_kip:.2f}" if pd.notna(r.hand_psi_per_kip) else "no hand check | none") + f" | {lbf(round(r.first_yield_lb, -1))} |")
-    asb = pd.concat([rated_rows(fe[fe.build == k]) for k in toe.BUILDS]) if len(fe) else fe
+    asb = pd.concat([rated_rows(fe[((fe.build == c_.run_label("carriage")) & (fe.model == "carriage")) | ((fe.build == c_.run_label("mast and base")) & (fe.model == "mast and base"))])
+                     for c_ in toe.BUILDS.values()]) if len(fe) else fe
     hi = asb[asb.fe_psi_per_kip > 1.15 * asb.hand_psi_per_kip]
     patch = (asb["where"] == toe.PAD_PATCH_ROW).any()
     L += ["", "How the rating reads this table: each reading on its finest mesh. "
@@ -260,6 +270,9 @@ if len(fe):
             for k in hk:
                 key = k.split(" ")[0]; g = fe[(fe.build == k) & (fe.model == "mast and base")]; g = g[g.mesh_h_in == g.mesh_h_in.min()].set_index("where").first_yield_lb
                 base = k.replace(hard, "").split(" base ")[1] if " base " in k else "as built, " + "x".join(f"{v:g}" for v in toe.BUILDS[key].base) + f"+{toe.BUILDS[key].base_fwd:g}"
+                if " doubler " in k:                                 # a doubler on the as-built plate under the mast and jack; "edge": joined only by its perimeter weld
+                    dd = k.replace(hard, "").split(" doubler ")[1].split(" ")
+                    base += f", {dd[0]} in doubler" + (" welded at its edges only" if "edge" in dd[1:] else " (fused to the plate)")
                 vals = [g.get("mast"), g.get("mast weld, on the throat"), g.get("base plate"), g.get("pad under the plate, mean over 1 in square")]
                 low = min(v for v in vals if v == v and v is not None)
                 hrow.append(dict(build=key, base=base, mesh_h_in=fe[(fe.build == k) & (fe.model == "mast and base")].mesh_h_in.min(), mast_lb=vals[0], weld_lb=vals[1], plate_lb=vals[2], pad_lb=vals[3], lowest_lb=low, target_lb=toe.TARGET[key], meets=low >= toe.TARGET[key]))
@@ -267,7 +280,8 @@ if len(fe):
             pd.DataFrame(hrow).to_csv(TAB / "toe_trial_bases.csv", index=False)
             ok = [r for r in hrow if r["meets"]]
             L += ["", ("Plates that reach the load sized for: " + "; ".join(f"{r['build']} on {r['base']} ({lbf(r['lowest_lb'])})" for r in ok) + ". ") if ok else "No trial plate reaches the load sized for. ",
-                  "None is adopted: the builds, their cut lists and drawings are still the as-built plates.", ""]
+                  "None is adopted yet: the builds, their cut lists and drawings are still the as-built plates. "
+                  "The doubler rows are one coarse mesh (0.4 in); a doubler is adopted only after three meshes.", ""]
 stab = pd.DataFrame([r for c in toe.BUILDS.values() for r in c.stability()]); stab.to_csv(TAB / "toe_stability.csv", index=False)
 fl = stab[stab.toe == "full lift"]; lowest = stab.loc[stab.limit_share.idxmin()]
 L += ["## Tipping and sliding", "",
@@ -332,6 +346,9 @@ L += ["Steel from a Houston steel yard that sells cut lengths over the counter (
       "1. **Measure the jack.** Base length and width, height with the ram and screw down, where the ram sits on the base, and the hydraulic stroke. If any differs from the table above, stop: the cut list is for the jack as listed.",
       "2. **Cut** every piece. Square both ends of both pipes; deburr the sleeve's bore so it slides on the mast.",
       "3. **Mast:** stand the mast square on the base plate at its place behind the jack, tack at four points, check square both ways, then weld all around with a fillet as large as the pipe's wall, in two passes.",
+      *(["3a. **Sleeve collars:** slide one collar over each end of the sleeve, flush with the sleeve's end, and weld each collar to the sleeve with a 3/16 in fillet on both edges. "
+          "The collars are cut from the next pipe size up; one 3-1/2\" x 6\" Sch 40 black nipple ([FERG-NIP]) gives both (a threaded end may stay on a collar's outside). Do not use galvanized pipe: zinc must not be welded. "
+          f"The collar's bore is {min((toe.Pipe(toe.SLEEVE_OF[toe.SLEEVE_OF[c_.mast]]).ID - c_.sleeve_pipe.OD) / 2 for c_ in toe.BUILDS.values() if c_.collar):.3f} in bigger than the sleeve on the radius: file down any weld seam inside it until it slides on. Clean the sleeve's bore of spatter afterwards so it still slides on the mast."] if any(c_.collar for c_ in toe.BUILDS.values()) else []),
       "4. **Arms to sleeve:** clamp the two arms on edge against the sides of the sleeve, flush with its top end, parallel and level; weld each arm to the sleeve with a 1/4 in fillet along the top and bottom edges of the arm.",
       "5. **Seat plate:** weld it across the underside of the arms, centered where the ram will be, 1/4 in fillet all around each arm. Its underside is the face the ram pushes on: keep it flat and free of spatter.",
       "6. **Apron:** bevel the foot of the apron 45 deg on both faces to a 1/8 in land. Butt the arms' front ends against the back of the apron at its top, square, and weld each arm to it with 1/4 in fillets on both sides.",

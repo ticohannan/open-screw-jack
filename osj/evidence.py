@@ -154,8 +154,9 @@ TOOLS = [
               "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on three meshes (the carriage held where the sleeve bears on "
               "the mast; the mast on its base plate on a wood pad), compared with the hand stresses; the rating is the lower of the two, the pad read as a mean over a 1 in square. Other base bars tried and listed. Truer cases run and rated on: the sleeve bearing on the mast through contact, the pad free to part from the base plate, "
               "the mast's fillet weld as a ring with an unfused root. A beam on the lip's tip or edge run and printed as de-rated figures. Hand check of tipping and sliding. Three ways to stop the swing about the round mast sized by hand (guides beside the apron, a key behind the mast, a square mast).",
-         missing="Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
-                 "The arms' welds to the sleeve are a fused strip, not beads. Tipping, sliding and the carriage swinging about its round mast are hand checks; no solid model has pushed the carriage sideways, and nothing but friction stops the swing: the three stops sized by hand are not in the build, have no solid model, no cut list and no drawing.  Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
+         missing="TJ4's collars are rated on two meshes (0.3 and 0.2 in), the finest (0.15 in) not run. A doubler under TJ4's mast and jack (1/2 in on the 3/4 in plate) is one coarse mesh only, fused and with its perimeter weld alone; not adopted until three meshes. "
+                 "Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
+                 "The arms' welds to the sleeve are a fused strip, not beads. Tipping, sliding and the carriage swinging about its round mast are hand checks; no solid model has pushed the carriage sideways, and nothing but friction stops the swing: the three stops sized by hand are not in the build, have no solid model, no cut list and no drawing; the guides, the lightest, need a base plate at least 10-1/4 in wide under the apron or a weld on the 6 in plate's edges that has not been sized.   Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
                  "the jacks' real dimensions (ram position and stroke are assumed). No bolted version. Not built, no test."),
     dict(id="needles", title="Needle beams under a wall", page="tools/needles.md",
          done="Hand: a timber needle as a simple beam on two jacks with the wall between them: bending, shear, bearing across the grain under the wall's rim and on the jack's head, sag, "
@@ -206,6 +207,13 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-14", item="toe-jack carriage (TJ4)", kind="design",
+         was="The sleeve a plain pipe on the mast; the mast welded straight to the 3/4 in base plate.",
+         now="TJ4's sleeve has a 1-1/2 in collar of the next pipe size around each end, welded on, as the solid runs with the sleeve in contact had it; the build, cut list, drawing and cost carry them. "
+             "Its rating does not change (the mast on its base plate governs). A 1/2 in doubler under the mast and jack is run on one coarse mesh: the mast's reading rises from about 4,100 to 5,900 to 6,100 lb.",
+         why="The collars stiffen the sleeve's ends where the side forces bear and cost one pipe nipple. The 1-1/4 in plate that clears the target would raise the toe and the smallest gap it goes under; "
+             "the doubler keeps the 3/4 in plate under the toe and thickens only the part under the mast. The swing guides were meant to go in with the collars but need a wider plate under the apron, so they wait.",
+         page="tools/toe_carriage.md"),
     dict(date="2026-12-08", item="tall builds TC, TS", kind="rating",
          was="Slope allowables with the beam over the head as a bed of springs as long as the beam is deep.",
          now="The same check with the bed stiffened by the ratio a solid beam gives (about 6 to 7); the allowables at a quarter to one degree are lower, "

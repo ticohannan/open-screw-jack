@@ -1823,13 +1823,21 @@ if want("f20"):
             import dataclasses
             _t, _w, _f = (float(v) for v in os.environ["OSJ_F20_BASE"].split(","))
             c = dataclasses.replace(c, base=(_t, _w), base_fwd=_f); key = f"{key} base {_t:g}x{_w:g}+{_f:g}"
+        F20_DBL = os.environ.get("OSJ_F20_DOUBLER", "")           # a trial doubler on the base plate: "thickness" or "thickness,edge" in inches (edge: joined only by its perimeter weld, contact elsewhere)
+        if F20_DBL:
+            import dataclasses
+            c = dataclasses.replace(c, doubler=float(F20_DBL.split(",")[0]))
+        DBL_EDGE = F20_DBL.endswith(",edge")
+        assert not DBL_EDGE or os.environ.get("OSJ_F20_PAD") == "contact", "a doubler joined at its edge needs OSJ_F20_PAD=contact (the contact step)"
+        if c.doubler:
+            key = f"{key} doubler {c.doubler:g}" + (" edge" if DBL_EDGE else "")
         F20_ONLY = os.environ.get("OSJ_F20_ONLY", "")             # "mast" or "carriage": one of the two models
         F20_TOE = os.environ.get("OSJ_F20_TOE", "")               # where the beam sits on the lip: "" all of it, "tip" the outer third, "edge" one side third of the width
         F20_PAD = os.environ.get("OSJ_F20_PAD", "")               # "contact": the pad is not bonded to the base plate, it pushes only (friction toe.PAD_MU)
         if os.environ.get("OSJ_F20_SLEEVE_LEN"):                  # a trial sleeve length, in
             import dataclasses
             c = dataclasses.replace(c, sleeve_len=float(os.environ["OSJ_F20_SLEEVE_LEN"])); key = f"{key} sleeve {c.sleeve_len:g} in"
-        F20_COL = os.environ.get("OSJ_F20_COLLAR", "")            # trial end collars on the sleeve: "length,wall" in inches, a ring around each end
+        F20_COL = os.environ.get("OSJ_F20_COLLAR", "") or (f"{c.collar[0]:g},{c.collar[1]:g}" if c.collar else "")   # end collars on the sleeve: "length,wall" in inches, a ring around each end
         if F20_COL:
             key = f"{key} collars {F20_COL.replace(',', 'x')}"
         F20_SLV = os.environ.get("OSJ_F20_SLEEVE", "")            # "contact": the sleeve bears on a length of mast through contact, not on ideal supports
@@ -1843,6 +1851,8 @@ if want("f20"):
         if F20_PAD:
             key = f"{key} pad {F20_PAD}"
         J = c.J; ta, ha = c.arm; tf, wf = c.front; tb, wb = c.base; m, sl = c.mast_pipe, c.sleeve_pipe
+        key_c = key.replace(f" doubler {c.doubler:g}" + (" edge" if DBL_EDGE else ""), "") if c.doubler else key      # the carriage model does not see the doubler
+        key_m = key.replace(f" collars {F20_COL.replace(',', 'x')}", "") if F20_COL else key                         # the mast model does not see the collars
         zs = c.z_seat + toe.SEAT_T + ha - c.sleeve_len; zt = c.toe_low - tb; za = c.z_seat + toe.SEAT_T
         chk = {q["mode"]: q["allowable"] for q in c.checks()}
         hand = lambda mode, fy: fy / next(v for k_, v in chk.items() if k_.startswith(mode)) * 1000.0      # nominal psi per 1,000 lb on the toe
@@ -1908,13 +1918,13 @@ if want("f20"):
                                         + ((("sleeve collars, outside", (np.abs(rr_ - (sl.OD / 2 + ct_)) < 2e-3) & (np.abs(y) < sl.OD / 4), toe.FY_PIPE),) if F20_COL else ())):
                         if mask.sum():
                             fv = float(np.nanmax(vm[mask]))
-                            rows.append(dict(build=key, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=float("nan"), first_yield_lb=round(fy / fv * 1000, -1)))
+                            rows.append(dict(build=key_c, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=float("nan"), first_yield_lb=round(fy / fv * 1000, -1)))
                 for nm, (mask, mode, fy) in reg.items():
                     hv = hand(mode, fy) / (toe.TOE_SCF if nm == "toe" else 1.0)
                     if mask.sum() == 0:
                         continue
                     fv = float(np.nanmax(vm[mask]))
-                    rows.append(dict(build=key, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
+                    rows.append(dict(build=key_c, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
             if F20_ONLY == "carriage":
                 for r_ in rows:
                     print(r_, flush=True)
@@ -1923,20 +1933,28 @@ if want("f20"):
             # ---- the mast on its base plate on the pad ----
             tag = f"f20_{ktag}_mast_{int(round(h * 1000))}"; s = fea.Solid(tag, FEA / tag)
             s.box(c.x_base0, -wb / 2, -tb, c.base_len, wb, tb, "STEEL", h)
+            z0 = c.doubler                                                    # the mast and the jack stand on the doubler's top
+            if c.doubler and not DBL_EDGE:
+                s.box(c.x_base0, -wb / 2, 0.0, c.doubler_len, wb, z0, "STEEL", h)                       # fused to the base plate over its whole face
+            elif c.doubler:
+                we = toe.DOUBLER_WELD                                         # the perimeter weld as a strip of this width, fused; the rest of the doubler on the plate through contact
+                frame = s.occ.addBox(c.x_base0, -wb / 2, 0.0, c.doubler_len, wb, z0)
+                inner = s.occ.addBox(c.x_base0 + we, -wb / 2 + we, 0.0, c.doubler_len - 2 * we, wb - 2 * we, z0)
+                s.vols.append((s.occ.cut([(3, frame)], [(3, inner)], removeTool=False)[0][0][1], "STEEL", h)); s.vols.append((inner, "DBL", h))
             wleg = math.ceil(m.t * 16) / 16                                   # the hand check's fillet (toe.Carriage.checks)
             if F20_WELD == "fillet":
-                s.cyl(0.02, c.mast_len - 0.02, m.OD / 2, "STEEL", h, x=c.x_mast, r_in=m.ID / 2)        # root gap: the pipe's end does not touch the plate
-                ring = s.occ.addCone(c.x_mast, 0.0, 0.0, 0, 0, wleg, m.OD / 2 + wleg, m.OD / 2 + 0.25 * wleg)                 # the upper toe blunted so the elements there are sound
-                core = s.occ.addCylinder(c.x_mast, 0.0, -1.0, 0, 0, wleg + 2.0, m.OD / 2)
+                s.cyl(z0 + 0.02, z0 + c.mast_len - 0.02, m.OD / 2, "STEEL", h, x=c.x_mast, r_in=m.ID / 2)        # root gap: the pipe's end does not touch the plate
+                ring = s.occ.addCone(c.x_mast, 0.0, z0, 0, 0, wleg, m.OD / 2 + wleg, m.OD / 2 + 0.25 * wleg)                 # the upper toe blunted so the elements there are sound
+                core = s.occ.addCylinder(c.x_mast, 0.0, z0 - 1.0, 0, 0, wleg + 2.0, m.OD / 2)
                 s.vols.append((s.occ.cut([(3, ring)], [(3, core)])[0][0][1], "STEEL", min(h, wleg / 2)))
             else:
-                s.cyl(0.0, c.mast_len, m.OD / 2, "STEEL", h, x=c.x_mast, r_in=m.ID / 2)
-            s.box(-J["base_x"] / 2, -J["base_y"] / 2 if J["base_y"] < wb else -wb / 2 + 0.05, 0.0, J["base_x"], min(J["base_y"], wb - 0.1), 0.03, "STEEL", h)       # the jack's footprint
+                s.cyl(z0, z0 + c.mast_len, m.OD / 2, "STEEL", h, x=c.x_mast, r_in=m.ID / 2)
+            s.box(-J["base_x"] / 2, -J["base_y"] / 2 if J["base_y"] < wb else -wb / 2 + 0.05, z0, J["base_x"], min(J["base_y"], wb - 0.1), 0.03, "STEEL", h)       # the jack's footprint
             s.box(c.x_base0 - 1.5, -wb / 2 - 0.75, -tb - 3.0, c.base_len + 3.0, wb + 1.5, 3.0, "PAD", 2 * h)
             nn, ne = s.mesh(hmax=3 * h)
             wd = dz.WOOD["SP No.2 2x6/4x6"]; Ex = od.E_perp(wd["E"] * od.CM_WET["E"])
             PADM = f"*MATERIAL, NAME=PAD\n*ELASTIC\n{Ex:.6g}, 0.3\n"
-            loads, _ = s.traction(lambda X, Y, Z: abs(Z - 0.03) < 1e-6, (0, 0, -1000.0))
+            loads, _ = s.traction(lambda X, Y, Z: abs(Z - (z0 + 0.03)) < 1e-6, (0, 0, -1000.0))
             x, y, z = s.xyz.T; rr = np.hypot(x - c.x_mast, y); H = 1000.0 * c.e / c.lever
             for zc, sg in ((zs + toe.SLEEVE_END / 2, -1.0), (zs + c.sleeve_len - toe.SLEEVE_END / 2, 1.0)):
                 band = np.where((np.abs(rr - m.OD / 2) < 2e-3) & (np.abs(z - zc) < toe.SLEEVE_END / 2 + h / 2))[0]
@@ -1947,13 +1965,16 @@ if want("f20"):
                 assert i5, "no face between the base plate and the pad"
                 m5, s5 = s.split(i5, {"PAD"})                                 # m5: base plate underside; s5: pad top
                 cards = fea.Solid.contact_cards(m5, s5, k=1.0e6, mu=toe.PAD_MU, name="P")
-                job = s.write([fea.STEEL_EL, PADM], lambda X, Y, Z: abs(Z + tb + 3.0) < 1e-6,
+                if DBL_EDGE:
+                    i6 = s.surfaces(lambda X, Y, Z: abs(Z) < 1e-6 and c.x_base0 + toe.DOUBLER_WELD - 1e-6 < X < c.x_base0 + c.doubler_len - toe.DOUBLER_WELD + 1e-6 and abs(Y) < wb / 2 - toe.DOUBLER_WELD + 1e-6)
+                    m6, s6_ = s.split(i6, {"DBL"}); cards += "\n" + fea.Solid.contact_cards(m6, s6_, k=1.0e6, mu=0.3, name="D")
+                job = s.write([fea.STEEL_EL, PADM] + ([fea.STEEL_EL.replace("NAME=STEEL", "NAME=DBL")] if DBL_EDGE else []), lambda X, Y, Z: abs(Z + tb + 3.0) < 1e-6,
                               [dict(kind="nl", loads=loads, head="*STEP, INC=100\n*STATIC\n0.25, 1.0, 1e-5, 0.5")], extra=cards)
             else:
                 job = s.write([fea.STEEL_EL, PADM], lambda X, Y, Z: abs(Z + tb + 3.0) < 1e-6, [dict(kind="static", loads=loads, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))])
             assert s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000"))) == 0
             blk = [b for b in s.read_frd(job) if b["name"] == "STRESS"][-1]; S6 = s.field(blk, 6); vm = s.mises(S6); n_ = len(vm); x, y, z = s.xyz[:n_].T; rr = np.hypot(x - c.x_mast, y)
-            mast = (rr > m.ID / 2 - 1e-3) & (rr < m.OD / 2 + 1e-3) & (z > 0.5) & (z < 1.5)
+            mast = (rr > m.ID / 2 - 1e-3) & (rr < m.OD / 2 + 1e-3) & (z > z0 + 0.5) & (z < z0 + 1.5)
             plate = (z <= 1e-6) & (z >= -tb - 1e-6) & (x > J["base_x"] / 2 + KO) & (np.abs(y) < wb / 2 - KO) & (x < c.x_base0 + c.base_len - KO)
             padt = (np.abs(z + tb) < 1e-6) & (x > c.x_base0 + KO) & (x < c.x_base0 + c.base_len - KO) & (np.abs(y) < wb / 2 - KO)
             for nm, mask, mode, fy, val in (("mast", mast, "mast: bending", toe.FY_PIPE, vm), ("base plate", plate, "base plate: bending", 36e3, vm), ("pad under the plate", padt, "base plate on its wood pad", None, -S6[:, 2])):
@@ -1961,12 +1982,12 @@ if want("f20"):
                     continue
                 fy = fy or dz.WOOD["SP No.2 2x6/4x6"]["Fc_perp"] * od.CM_WET["Fc_perp"]
                 fv = float(np.nanmax(val[mask])); hv = hand(mode, fy)
-                rows.append(dict(build=key, model="mast and base", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
+                rows.append(dict(build=key_m, model="mast and base", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
             if F20_WELD == "fillet":                                           # the weld's line force from the plate's face under it, on the throat, by 15 deg sectors
-                ang = np.degrees(np.arctan2(y, x - c.x_mast)); under = (np.abs(z) < 1e-6) & (rr > m.OD / 2 - 1e-3) & (rr < m.OD / 2 + wleg + 1e-3)
+                ang = np.degrees(np.arctan2(y, x - c.x_mast)); under = (np.abs(z - z0) < 1e-6) & (rr > m.OD / 2 - 1e-3) & (rr < m.OD / 2 + wleg + 1e-3)
                 sec = [float(np.nanmean(S6[under & (ang >= a0) & (ang < a0 + 15), 2])) for a0 in range(-180, 180, 15) if (under & (ang >= a0) & (ang < a0 + 15)).sum() >= 3]
                 fv = max(abs(v) for v in sec) / 0.707; hv = hand("mast to base plate", toe.WELD_PSI)
-                rows.append(dict(build=key, model="mast and base", where="mast weld, on the throat", mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(toe.WELD_PSI / fv * 1000, -1)))
+                rows.append(dict(build=key_m, model="mast and base", where="mast weld, on the throat", mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(toe.WELD_PSI / fv * 1000, -1)))
             # the pad's pressure as a mean over a patch: the peak sits under the plate's edge and grows with the mesh like a corner stress
             pz = -S6[:, 2]; ip = np.where(padt)[0]; best = 0.0; PT = toe.PAD_PATCH
             for xc in np.arange(c.x_base0 + KO + PT / 2, c.x_base0 + c.base_len - KO - PT / 2 + 1e-9, PT / 4):
@@ -1976,7 +1997,7 @@ if want("f20"):
                         best = max(best, float(np.nanmean(pz[sel])))
             if best > 0:
                 fyp = dz.WOOD["SP No.2 2x6/4x6"]["Fc_perp"] * od.CM_WET["Fc_perp"]
-                rows.append(dict(build=key, model="mast and base", where=toe.PAD_PATCH_ROW, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(best, 1),
+                rows.append(dict(build=key_m, model="mast and base", where=toe.PAD_PATCH_ROW, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(best, 1),
                                  hand_psi_per_kip=round(hand("base plate on its wood pad", fyp)), first_yield_lb=round(fyp / best * 1000, -1)))
             for r_ in rows:
                 print(r_, flush=True)

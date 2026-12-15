@@ -35,6 +35,7 @@ PIPE_STICK = {   # a nipple's length is its plain middle plus the threads; a col
     ("2", 40): [(126, 81.89, "listed", "SSLP"), (10, 10.62, "excerpt", "HD-NIP")],      # 2 x 10 in black nipple, Home Depot 202337722
     ("2-1/2", 40): [(126, 121.78, "listed", "SSLP")],
     ("3", 40): [(126, 155.59, "listed", "SSLP"), (2.625, 9.49, "excerpt", "ZORO-NIP")],  # 3 in x close black nipple, Zoro G1797689
+    ("3-1/2", 40): [(126, round(9.11 / 12 * 126 * PIPE_LB, 2), "estimate", "by weight at the 2 to 3 in pipe price"), (6, 25.00, "estimate", "FERG-NIP")],   # 3-1/2 x 6 in black nipple, Ferguson 405989: price not shown; the 3 x 6 in black nipple's $20.59 (Zoro G2606371) times the weight ratio, 9.11/7.58 lb/ft
     ("1-1/4", 80): [(252, 136.50, "listed", "SSLP")],
 }
 ROD = {   # (label, material) -> (stick in, price, status, tag)
@@ -100,6 +101,8 @@ def _lb_per_in(stock):
     if kind == "pipe":
         p = Pipe(stock[1], stock[2])
         return STEEL_LB_IN3 * math.pi / 4 * (p.OD**2 - p.ID**2)
+    if kind == "angle":                                    # ("angle", leg, thickness), equal legs, square corners
+        return STEEL_LB_IN3 * (2 * stock[1] - stock[2]) * stock[2]
     return 0.0
 
 
@@ -117,6 +120,8 @@ def sticks(stock):
         return [(126, round(_lb_per_in(stock) * 126 * PIPE_LB, 2), "estimate", "by weight at the 2 to 3 in pipe price")]
     if kind == "rod":
         return ROD[(stock[1], stock[2])]
+    if kind == "angle":
+        return [(48, round(_lb_per_in(stock) * 48 * RETAIL_LB * 1.15, 2), "estimate", "by weight at the 1/2 x 6 flat price, +15 % for a 4 ft cut")]
     if kind == "lumber":
         return LUMBER[stock[1]]
     raise KeyError(stock)
@@ -206,6 +211,9 @@ def stock_label(stock):
     if k == "flat":
         from fractions import Fraction
         return f"flat bar {Fraction(stock[1]).limit_denominator(16)} x {stock[2]:g}"
+    if k == "angle":
+        from fractions import Fraction
+        return f"angle {stock[1]:g} x {stock[1]:g} x {Fraction(stock[2]).limit_denominator(16)}"
     if k == "pipe":
         return f'{stock[1]}" Sch {stock[2]} pipe'
     if k == "rod":
