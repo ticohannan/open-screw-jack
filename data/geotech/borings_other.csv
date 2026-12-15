@@ -1,5 +1,5 @@
 tag,boring,crs,x,y,ground_elev_ft,depth_ft,fill_ft,water_ft,water_note,setting,note
-TXDOT-086,AB-1,2278,3117924.58,13826922.48,35.58,42,0,27.25,"5/9/2008 and 7/31/2008 (piezometer)",upland,RW Ramp A at North MacGregor
+TXDOT-086,AB-1,2278,3117924.58,13826922.48,35.58,42,0,27.25,5/9/2008 and 7/31/2008 (piezometer),upland,RW Ramp A at North MacGregor
 TXDOT-086,AB-2,2278,3119331.14,13822573.43,43.45,42,3,,not determined,upland,RW Ramp B at Holcombe
 TXDOT-086,AB-3,2278,3119282.92,13823425.05,43.42,52,0,,not determined,bayou bank,riprap slope (Brays Bayou)
 TXDOT-086,AB-4,2278,3119117.72,13824254.52,28.66,42,0,,not determined,bayou bank,riprap slope; lower bank
@@ -12,7 +12,7 @@ TXDOT-085,R2-2,2278,3117425.70,13813588.11,44.09,22,5.5,11.83,GW elev 32.26 ft o
 TXDOT-027,AP-1,4326,-95.3870,29.6437,46.1,31,0,,not recorded (water elev. printed equal to ground),upland,station 107+84; located by cross street only
 TXDOT-027,AP-2,4326,-95.3872,29.6433,47.3,31,0,,not recorded (water elev. printed equal to ground),upland,station 106+43; located by cross street only
 TXDOT-027,OREM-1,4326,-95.3880,29.6276,49.8,31,0,,not recorded (water elev. printed equal to ground),upland,station 163+94; located by cross street only
-TXDOT-046,BG-1,,,,51.1,45,0,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)",upland,station 120+70.07; not located
+TXDOT-046,BG-1,32040,3150800,697525,51.1,45,0,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)",upland,"station 120+70.07; placed 425 ft north of the Holcombe crossing (Sta 116+45 on the 1977 SH 288 plans), to about 0.1 mi"
 MCC-1977,AH-1,32040,3144245,685576,54.2,100,2,9,report average in clay (piezometer 9 ft on 9/2/1977; 18 ft in sand),upland,coordinates read by OCR
 MCC-1977,AH-3,32040,3143853,684660,,,,9,report average,upland,coordinates read by OCR
 MCC-1977,AH-4,32040,3143960,685482,,,,9,report average,upland,coordinates read by OCR
@@ -28,3 +28,12 @@ MCC-1977,AH-23,32040,3143222,686452,,,,9,report average,upland,coordinates read 
 MCC-1977,AH-27,32040,3144614,685134,,,,9,report average,upland,coordinates read by OCR
 MCC-1977,AH-28,32040,3144958,684807,,,,9,report average,upland,coordinates read by OCR
 MCC-1977,AH-29,32040,3145408,684600,,,,9,report average,upland,coordinates read by OCR
+TXDOT-022,TH-55,32040,3150895,697155,53.5,77,0,57,"drilled Oct 14, 1969; read from the plotted symbol, about 2 ft",upland,Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log
+TXDOT-022,TH-56,32040,3150585,697170,53.0,77,0,27.5,"drilled Oct 15, 1969; read from the plotted symbol, about 2 ft",upland,Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log
+TXDOT-022,TH-57,32040,3150765,697180,53.6,77,0,46,"drilled Oct 16, 1969; read from the plotted symbol, about 2 ft",upland,Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log
+TXDOT-022,TH-58,32040,3150560,697065,52.9,77,0,11.7,"drilled Oct 17, 1969; read from the plotted symbol, about 2 ft",upland,Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log
+TXDOT-022,TH-59,32040,3150685,697085,52.1,77,0,43,"drilled Oct 21, 1969; read from the plotted symbol, about 2 ft",upland,Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log
+TXDOT-022,TH-60,32040,3150895,697010,52.1,77,0,52,"drilled Oct 22, 1969; read from the plotted symbol, about 2 ft",upland,Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log
+TXDOT-022,TH-64,32040,3150515,696755,53.2,72,0,9.3,"drilled Oct 31, 1969; read from the plotted symbol, about 2 ft",upland,Old Spanish Trail underpass; 3 in Shelby tube; NAD27 coordinates on the log
+TXDOT-022,TH-65,32040,3151710,696805,53.0,77,0,9.6,"drilled Nov 3, 1969; read from the plotted symbol, about 2 ft",upland,Old Spanish Trail underpass; 3 in Shelby tube; NAD27 coordinates on the log
+TXDOT-022,TH-66,32040,3150855,696825,53.0,72,0,28,"drilled Nov 5, 1969; read from the plotted symbol, about 2 ft",upland,Old Spanish Trail underpass; 3 in Shelby tube; NAD27 coordinates on the log

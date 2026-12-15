@@ -29,3 +29,6 @@ TAND-2012,4 Houston sites,active zone depth before and after the 2011 drought,8.
 TAND-2012,"SW Houston, worst of 4 sites",volumetric swell in the top 10 ft (3.0 m),10.0,15.0,%,"LL 51-95, PI 36-74"
 TAND-2008,two Houston sites (one on Loop 610 South near the Astrodome),ground settlement under shallow foundations from tree moisture demand,7.0,8.0,in,reached 25 to 40 ft beyond the drip line
 TAND-2008,Houston,depth of moisture change near large trees,15.0,20.0,ft,water table 15-25 ft (was 5-15 ft in the late 1970s)
+TXDOT-094,SH 288 at IH 610,soil unit on the Harris County general soil map,,,,"Lake Charles: deep clayey upland prairie soils, somewhat poorly drained; subgrade sandy or clayey, to be lime or cement treated"
+TXDOT-094,SH 288 at IH 610,design modulus of subgrade reaction k (on treated subgrade),300.0,300.0,pci,a pavement design value chosen for the treated layer; not a measurement of the natural clay
+TXDOT-022,"SH 288 at Holcombe Blvd and Old Spanish Trail, 9 holes, 1969",water in the open holes,9.3,57.0,ft,"read from the plotted symbols: three holes at 9-12 ft (2.8-3.7 m), two near 28 ft (8.5 m), four at 43-57 ft (13-17 m)"

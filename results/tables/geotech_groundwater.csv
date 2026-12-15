@@ -35,13 +35,23 @@ TXDOT-SH35,B-27,2.77,fill,14.1,15 min after drilling
 TXDOT-SH35,B-48,2.84,bayou low ground,18.5,15 min after drilling
 TXDOT-SH35,B-50,2.87,fill,17.6,15 min after drilling
 TXDOT-SH35,B-47,2.87,upland,23.5,15 min after drilling
+TXDOT-046,BG-1,2.89,upland,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)"
 TXDOT-SH35,B-44,2.89,upland,16.8,15 min after drilling
 TXDOT-SH35,B-30,2.9,upland,16.5,15 min after drilling
 TXDOT-SH35,B-49,2.91,upland,25.2,15 min after drilling
+TXDOT-022,TH-65,2.91,upland,9.6,"drilled Nov 3, 1969; read from the plotted symbol, about 2 ft"
+TXDOT-022,TH-55,2.94,upland,57.0,"drilled Oct 14, 1969; read from the plotted symbol, about 2 ft"
 TXDOT-SH35,B-45,2.94,fill,16.0,15 min after drilling
+TXDOT-022,TH-57,2.95,upland,46.0,"drilled Oct 16, 1969; read from the plotted symbol, about 2 ft"
+TXDOT-022,TH-60,2.96,upland,52.0,"drilled Oct 22, 1969; read from the plotted symbol, about 2 ft"
+TXDOT-022,TH-56,2.97,upland,27.5,"drilled Oct 15, 1969; read from the plotted symbol, about 2 ft"
+TXDOT-022,TH-59,2.97,upland,43.0,"drilled Oct 21, 1969; read from the plotted symbol, about 2 ft"
 TXDOT-SH35,B-46,2.98,upland,18.8,15 min after drilling
+TXDOT-022,TH-58,2.99,upland,11.7,"drilled Oct 17, 1969; read from the plotted symbol, about 2 ft"
+TXDOT-022,TH-66,2.99,upland,28.0,"drilled Nov 5, 1969; read from the plotted symbol, about 2 ft"
 TXDOT-SH35,B-33,3.02,upland,20.0,during drilling
 TXDOT-SH35,B-32,3.03,upland,16.8,15 min after drilling
+TXDOT-022,TH-64,3.04,upland,9.3,"drilled Oct 31, 1969; read from the plotted symbol, about 2 ft"
 TXDOT-085,R2-2,4.26,fill,11.83,GW elev 32.26 ft on the log (12/20/2007)
 MCC-1977,AH-6,4.8,upland,9.0,report average
 MCC-1977,AH-10,5.11,upland,9.0,report average
@@ -58,4 +68,3 @@ MCC-1977,AH-4,5.51,upland,9.0,report average
 MCC-1977,AH-29,5.52,upland,9.0,report average
 MCC-1977,AH-28,5.52,upland,9.0,report average
 MCC-1977,AH-3,5.65,upland,9.0,report average
-TXDOT-046,BG-1,,upland,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)"

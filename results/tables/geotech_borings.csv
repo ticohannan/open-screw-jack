@@ -54,13 +54,23 @@ TXDOT-SH35,B-28,29.69899,-95.32938,35.67,45.0,0.0,,wet rotary from the start; no
 TXDOT-SH35,B-48,29.69817,-95.32889,32.66,110.0,0.0,18.5,15 min after drilling,,bayou low ground,2.84046
 TXDOT-SH35,B-50,29.69801,-95.32821,35.19,110.0,6.0,17.6,15 min after drilling,,fill,2.8655
 TXDOT-SH35,B-47,29.69775,-95.32878,35.02,112.0,0.0,23.5,15 min after drilling,,upland,2.86984
+TXDOT-046,BG-1,29.70293,-95.37468,51.1,45.0,0.0,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)","station 120+70.07; placed 425 ft north of the Holcombe crossing (Sta 116+45 on the 1977 SH 288 plans), to about 0.1 mi",upland,2.88806
 TXDOT-SH35,B-44,29.69733,-95.32912,36.89,45.0,2.0,16.8,15 min after drilling,,upland,2.88999
 TXDOT-SH35,B-30,29.69753,-95.32789,34.4,60.0,2.0,16.5,15 min after drilling,,upland,2.90359
 TXDOT-SH35,B-49,29.6974,-95.32806,35.21,112.0,0.0,25.2,15 min after drilling,,upland,2.90835
+TXDOT-022,TH-65,29.70088,-95.37188,53.0,77.0,0.0,9.6,"drilled Nov 3, 1969; read from the plotted symbol, about 2 ft",Old Spanish Trail underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.91053
+TXDOT-022,TH-55,29.70191,-95.37442,53.5,77.0,0.0,57.0,"drilled Oct 14, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.93605
 TXDOT-SH35,B-45,29.69656,-95.32928,36.5,45.0,5.0,16.0,15 min after drilling,,fill,2.93637
+TXDOT-022,TH-57,29.70199,-95.37482,53.6,77.0,0.0,46.0,"drilled Oct 16, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.94583
+TXDOT-022,TH-60,29.70151,-95.37443,52.1,77.0,0.0,52.0,"drilled Oct 22, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.95901
+TXDOT-022,TH-56,29.70197,-95.37539,53.0,77.0,0.0,27.5,"drilled Oct 15, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.96664
+TXDOT-022,TH-59,29.70173,-95.37508,52.1,77.0,0.0,43.0,"drilled Oct 21, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.96926
 TXDOT-SH35,B-46,29.69582,-95.32943,36.37,45.0,0.0,18.8,15 min after drilling,,upland,2.98133
+TXDOT-022,TH-58,29.70169,-95.37548,52.9,77.0,0.0,11.7,"drilled Oct 17, 1969; read from the plotted symbol, about 2 ft",Holcombe Blvd underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.98574
+TXDOT-022,TH-66,29.701,-95.37457,53.0,72.0,0.0,28.0,"drilled Nov 5, 1969; read from the plotted symbol, about 2 ft",Old Spanish Trail underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,2.99254
 TXDOT-SH35,B-33,29.69597,-95.32708,34.4,30.0,0.0,20.0,during drilling,,upland,3.02136
 TXDOT-SH35,B-32,29.69549,-95.32813,34.21,50.0,2.0,16.8,15 min after drilling,,upland,3.0293
+TXDOT-022,TH-64,29.70084,-95.37565,53.2,72.0,0.0,9.3,"drilled Oct 31, 1969; read from the plotted symbol, about 2 ft",Old Spanish Trail underpass; 3 in Shelby tube; NAD27 coordinates on the log,upland,3.03919
 TXDOT-085,R2-1,29.68275,-95.38048,51.41,32.0,12.0,,not determined,Ramp 2 IH 610 EB to SH 288 SB; clay fill 0-12 ft,fill,4.25107
 TXDOT-085,R2-2,29.6828,-95.38098,44.09,22.0,5.5,11.83,GW elev 32.26 ft on the log (12/20/2007),Ramp 2; clay fill 0-5.5 ft,fill,4.26282
 MCC-1977,AH-6,29.67998,-95.39256,,,,9.0,report average,coordinates read by OCR,upland,4.80148
@@ -81,4 +91,3 @@ MCC-1977,AH-3,29.66816,-95.3978,,,,9.0,report average,coordinates read by OCR,up
 TXDOT-027,AP-1,29.6437,-95.387,46.1,31.0,0.0,,not recorded (water elev. printed equal to ground),station 107+84; located by cross street only,upland,6.86791
 TXDOT-027,AP-2,29.6433,-95.3872,47.3,31.0,0.0,,not recorded (water elev. printed equal to ground),station 106+43; located by cross street only,upland,6.89802
 TXDOT-027,OREM-1,29.6276,-95.388,49.8,31.0,0.0,,not recorded (water elev. printed equal to ground),station 163+94; located by cross street only,upland,7.93542
-TXDOT-046,BG-1,,,51.1,45.0,0.0,19.5,"8/10/1987 and 8/11/1987 (19 ft 6 in, 19 ft 5 in)",station 120+70.07; not located,upland,
