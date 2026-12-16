@@ -399,6 +399,10 @@ TJ4 base 1x8+2 weld fillet pad contact,mast and base,mast,0.2,177305,6376.0,4044
 TJ4 base 1x8+2 weld fillet pad contact,mast and base,"mast weld, on the throat",0.2,177305,3508.0,3541.0,5990.0
 TJ4 base 1x8+2 weld fillet pad contact,mast and base,pad under the plate,0.2,177305,50.0,32.0,7640.0
 TJ4 base 1x8+2 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.2,177305,26.7,32.0,14180.0
+TJ4 collars 1.5x0.237 heel 0.5,carriage,apron,0.15,320626,3657.0,3111.0,9840.0
+TJ4 collars 1.5x0.237 heel 0.5,carriage,arms,0.15,320626,3689.0,2031.0,9760.0
+TJ4 collars 1.5x0.237 heel 0.5,carriage,heel of the rolled angle,0.15,320626,4465.0,,8060.0
+TJ4 collars 1.5x0.237 heel 0.5,carriage,toe,0.15,320626,1731.0,2222.0,20800.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,apron,0.15,356610,3236.0,3111.0,11130.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,apron,0.2,181916,3241.0,3111.0,11110.0
 TJ4 collars 1.5x0.237 sleeve contact,carriage,apron,0.3,75197,3231.0,3111.0,11140.0
