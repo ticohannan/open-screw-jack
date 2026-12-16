@@ -20,21 +20,21 @@ FY_PIPE = 35e3
 # Welding with a small machine: about 70 A, stick (3/32 in rods) or flux-cored wire, several passes where a weld is large.
 # No joint relies on the arc's penetration. Fillets are counted by their leg (as AISC does anyway). A joint through a plate
 # is beveled from both faces and filled in passes, with no back-gouging, so it is a partial-joint-penetration groove:
-# its effective throat is the bevel's depth less 1/8 in for a 45 deg bevel made by stick or flux-cored welding [AISC360]*.
+# its effective throat is the bevel's depth less 1/8 in for a 45 deg bevel made by stick or flux-cored welding [AWS-PJP].
 WELDER_AMPS = 70
-PJP_LOSS = 0.125               # in, taken off each bevel's depth (AISC 360 Table J2.1, SMAW/FCAW, 45 deg)*
+PJP_LOSS = 0.125               # in, taken off the throat of a 45 deg bevel groove welded with stick in any position (flux-core: vertical and overhead) [AWS-PJP]
 
 
 COVER = 0.25                   # in, the fillet laid over each filled bevel of a groove joint (toe to apron)
 
 
 def pjp_throat(bevel, cover=0.0):
-    """in, effective throat of one side of a 45 deg bevel groove, (bevel - PJP_LOSS) from the face, with a reinforcing
-    fillet of leg `cover` laid over it: the shortest distance from the effective root to the weld's face [AISC360]*."""
-    a = max(bevel - PJP_LOSS, 0.0)
+    """in, effective throat of one side of a 45 deg bevel groove of depth `bevel`, alone or with a reinforcing fillet of leg
+    `cover` laid over it: the shortest distance from the joint's root to the weld's face, less PJP_LOSS [AWS-PJP]."""
     if cover <= 0:
-        return a
-    return (a + cover) / math.sqrt(2) if a <= cover else math.hypot(a, cover)
+        return max(bevel - PJP_LOSS, 0.0)
+    d = (bevel + cover) / math.sqrt(2) if bevel <= cover else math.hypot(bevel, cover)
+    return max(d - PJP_LOSS, 0.0)
 
 
 def pjp_double_bevel(t, length, N, M, bevel=None, cover=0.0):

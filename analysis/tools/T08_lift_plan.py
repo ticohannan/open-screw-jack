@@ -97,7 +97,7 @@ L = ["# Lift-sequence planner", "",
      "rest overnight, check the level, then start the next session from the new shape.",
      f"- Each pass is solved as a continuous beam on the jacks with their moves imposed and the line load on it: the load on each jack must stay under "
      f"{lbf(sv.limit_lb)} (the leading jack's load of the worked house), and the beam's largest bending stress under the larger of its allowable for a lift that lasts days "
-     f"(load duration factor {lp.CD_LIFT:g})* and {lp.BEAM_GROWTH:g} times its stress before the lift (a beam already over its allowable must not be made much worse).",
+     f"(load duration factor {lp.CD_LIFT:g} [NDS-CD]) and {lp.BEAM_GROWTH:g} times its stress before the lift (a beam already over its allowable must not be made much worse).",
      "- The beam's stress from the moves is counted from the start of each session, taking the old timber to relax into its new shape during the rest; the table also shows it with no relaxation.", "",
      "## Example", "",
      f"The survey in `data/lift_survey_example.csv`: {n} piers at {a.spacing:g} ft under a {sv.beam} beam, {fr(abs(min(z)))} in low in the middle. Line load {w:,.0f} lb/ft "

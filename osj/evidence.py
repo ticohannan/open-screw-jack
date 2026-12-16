@@ -196,7 +196,7 @@ TOOLS = [
               "neighbor by more than a set angular distortion in a session, and each pass is solved as a continuous beam on the jacks with the moves imposed (jack loads against the "
               "leading-jack load, beam bending against its allowable or 1.10 of its stress before the lift). Checks: loads sum to the line load, a uniform lift changes nothing, "
               "one raised end matches the three-moment closed form. An example survey is worked on the page.",
-         missing="One beam line only: joists and neighboring lines are not modeled. The distortion limit and the load duration factor are recalled values. Relaxation of the beam between "
+         missing="One beam line only: joists and neighboring lines are not modeled. The distortion limit is a recalled value. Relaxation of the beam between "
                  "sessions is assumed, not measured; the page prints the stress without it. The jacks' pads are taken as unyielding. Not used on a house yet.",
          ),
     dict(id="piers", title="Permanent piers: block, pad, cap and shims", page="tools/piers.md",
@@ -210,7 +210,7 @@ TOOLS = [
          done="Hand: how far each joist size spans alone under the floor load (bending, shear, live-load sag), which is the table for a full-length sister; a nailed scab over a mid-span crack as an elastic "
               "nail group, on one face and on both, with the shortest scab and its nail count for six joists; bearing of a beam joint on a single- and a double-stack pier; shear of a joist notched at its end. "
               "The nail-group formula checked against the fasteners module. Cut list, build and use steps, a drawing.",
-         missing="Bending values of sizes over 2x4, the repetitive-member factor, the deflection limit, the notch formula and the code limits on notches and bearing are recalled values. Uniform load only. "
+         missing="Bending values of sizes over 2x4, the deflection limit and the notch formula are recalled values. Uniform load only. "
                  "Splitting of old wood by the nail rows, creep of a nailed joint, and the strength left in the old joist are not checked. No bolted or steel-plate repair. Lumber not priced. No solid model. Not built, no test.",
          ),
     dict(id="wind", title="Wind on a house standing on jacks and cribs", page="tools/wind.md",
@@ -263,6 +263,12 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-15", item="toe-jack carriage (TJ4, TJ12)", kind="result corrected",
+         was="The throat of the toe-to-apron groove weld with its cover fillet was taken from a root moved 1/8 in toward the face (0.354 in a side); TJ12 was rated 5,880 lb on that weld.",
+         now="The throat is the shortest distance from the joint's root to the weld's face, less 1/8 in (0.326 in a side), as the welding code words it. TJ12 is rated 5,840 lb on the same weld; "
+             "TJ4's weld check falls from 6,720 to 6,660 lb and its rating (toe bearing, 5,680 lb) does not change.",
+         why="The rule had been written from memory; read from the source, the 1/8 in comes off the whole throat, not off the bevel's depth before the fillet is added.",
+         page="tools/toe_carriage.md"),
     dict(date="2026-12-15", item="short cribs; slope limits; shore joints", kind="result confirmed",
          was="The short cribs' push knees, the slope limits at the lighter load and the shop-built shore joints had each been read from one setup.",
          now="Short cribs pushed with the pieces' own weight and with holding springs ten times softer give the same knees (4 layers 0.39 of the load, 8 layers 0.15, 12 layers 0.09), "

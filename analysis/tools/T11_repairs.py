@@ -106,7 +106,7 @@ Z = rp.nail_value(); n_sis = math.ceil(11.5 * 12 / rp.SISTER_NAILS[1]) * rp.SIST
 L = ["# Joist and beam repairs made while the jacks hold the floor", "",
      "Written by `analysis/tools/T11_repairs.py`. Formulas: `osj/tools/repairs.py`. Hand calculation, not tested.", "",
      f"For Southern Pine No.2 joists and beams under a floor of {D_:g} psf dead and {L_:g} psf live load [IRC-LOADS]. Allowable bending from the grade's design values "
-     f"([`bibliography.md`](../bibliography.md), SP-DV; sizes over 2x4 recalled*) times {rp.CR:g} for joists that share load [NDS-ADJ]*, shear {hs.FV:g} psi, live-load sag held to span/{rp.DEFL_LIVE:g} [IRC-DEFL]*. "
+     f"([`bibliography.md`](../bibliography.md), SP-DV; sizes over 2x4 recalled*) times {rp.CR:g} for joists that share load [NDS-ADJ], shear {hs.FV:g} psi, live-load sag held to span/{rp.DEFL_LIVE:g} [IRC-DEFL]*. "
      f"Nails are taken as in wet wood (crawl space): one 16d common through a 2x into a 2x holds {lbf(Z)} sideways ([`fasteners.md`](fasteners.md)).", "",
      "Lift the joist or beam back to line first ([`lift_plan.md`](lift_plan.md); the joist jack in the [design portfolio](../portfolio/README.md)), fasten the repair with the load on the jack, then let down.", "",
      "## How far a joist spans alone", "",
@@ -141,10 +141,10 @@ for r in brg.itertuples():
 L += ["", "A single-stack block pier ([`piers.md`](piers.md)) is turned with its long side across the beam, which leaves under 4 in (102 mm) along the beam for each end of a joint: enough for bearing, little for error. "
       "Put a double stack, or a solid cap laid along the beam on a double stack, under a joint. Tie the two ends with a 2x on each side, 3 ft long, nailed like a sister; the side pieces keep the ends in line and carry no bending.", "",
       "## A notched joist end", "",
-      f"A joist notched on its bottom at the bearing loses shear strength faster than it loses depth (the remaining depth squared over the full depth) [NDS-NOTCH]*. With the deepest notch the code allows at an end, {rp.NOTCH_END:g} of the depth [IRC-R502.8]*:", "",
+      f"A joist notched on its bottom at the bearing loses shear strength faster than it loses depth (the remaining depth squared over the full depth) [NDS-NOTCH]*. With the deepest notch the code allows at an end, {rp.NOTCH_END:g} of the depth [IRC-R502.8]:", "",
       "| joist | span | end reaction | whole joist holds | notched joist holds | notch ok | bearing length needed |", "|---|---|---|---|---|---|---|"]
 for r in notch.itertuples():
-    L.append(f"| {r.size} | {ft(r.span_ft)} | {lbf(r.reaction_lb)} | {lbf(r.whole_lb)} | {lbf(r.notched_lb)} | {'yes' if r.ok else 'no'} | {inch(round(r.bearing_need_in, 2))} (code minimum {inch(rp.END_BEARING)} [IRC-R502.6]*) |")
+    L.append(f"| {r.size} | {ft(r.span_ft)} | {lbf(r.reaction_lb)} | {lbf(r.whole_lb)} | {lbf(r.notched_lb)} | {'yes' if r.ok else 'no'} | {inch(round(r.bearing_need_in, 2))} (code minimum {inch(rp.END_BEARING)} [IRC-R502.6]) |")
 L += ["", "A joist with a deeper notch, or a split running from the notch, gets a full-length sister or a joist hanger on the beam; a scab does not help at an end.", "",
       "## Cut list: one cracked 2x8 joist spanning 11.5 ft", "",
       "| # | piece | size | count | where bought |", "|---|---|---|---|---|",

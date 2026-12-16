@@ -21,7 +21,7 @@ import numpy as np
 from osj import house, step as st, designs as dz
 from osj.data import WOOD
 
-CD_LIFT = 1.25       # load duration factor for a lift that lasts days (construction load, NDS)*
+CD_LIFT = 1.25       # load duration factor for a lift that lasts days (seven days, construction load) [NDS-CD]
 BEAM_GROWTH = 1.10   # a pass may raise the beam's largest bending stress to 1.10 x its value before the lift, where that is above the allowable
 BETAS = (1 / 500, 1 / 750, 1 / 1000, 1 / 1500, 1 / 2000, 1 / 3000)   # tried in turn by best_plan until every pass passes
 BETA = 1 / 500       # angular distortion (difference of two piers' moves over their spacing) a session may add; limit for buildings where cracking is not acceptable (recalled*)

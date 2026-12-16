@@ -2,7 +2,7 @@
 
 Written by `analysis/tools/T11_repairs.py`. Formulas: `osj/tools/repairs.py`. Hand calculation, not tested.
 
-For Southern Pine No.2 joists and beams under a floor of 10 psf dead and 40 psf live load [IRC-LOADS]. Allowable bending from the grade's design values ([`bibliography.md`](../bibliography.md), SP-DV; sizes over 2x4 recalled*) times 1.15 for joists that share load [NDS-ADJ]*, shear 175 psi, live-load sag held to span/360 [IRC-DEFL]*. Nails are taken as in wet wood (crawl space): one 16d common through a 2x into a 2x holds 108 lb (0.5 kN) sideways ([`fasteners.md`](fasteners.md)).
+For Southern Pine No.2 joists and beams under a floor of 10 psf dead and 40 psf live load [IRC-LOADS]. Allowable bending from the grade's design values ([`bibliography.md`](../bibliography.md), SP-DV; sizes over 2x4 recalled*) times 1.15 for joists that share load [NDS-ADJ], shear 175 psi, live-load sag held to span/360 [IRC-DEFL]*. Nails are taken as in wet wood (crawl space): one 16d common through a 2x into a 2x holds 108 lb (0.5 kN) sideways ([`fasteners.md`](fasteners.md)).
 
 Lift the joist or beam back to line first ([`lift_plan.md`](lift_plan.md); the joist jack in the [design portfolio](../portfolio/README.md)), fasten the repair with the load on the jack, then let down.
 
@@ -61,14 +61,14 @@ A single-stack block pier ([`piers.md`](piers.md)) is turned with its long side 
 
 ## A notched joist end
 
-A joist notched on its bottom at the bearing loses shear strength faster than it loses depth (the remaining depth squared over the full depth) [NDS-NOTCH]*. With the deepest notch the code allows at an end, 0.25 of the depth [IRC-R502.8]*:
+A joist notched on its bottom at the bearing loses shear strength faster than it loses depth (the remaining depth squared over the full depth) [NDS-NOTCH]*. With the deepest notch the code allows at an end, 0.25 of the depth [IRC-R502.8]:
 
 | joist | span | end reaction | whole joist holds | notched joist holds | notch ok | bearing length needed |
 |---|---|---|---|---|---|---|
-| 2x6 | 9.3 ft (2.84 m) | 311 lb (1.4 kN) | 962 lb (4.3 kN) | 406 lb (1.8 kN) | yes | 0.370 in (9 mm) (code minimum 1-1/2 in (38 mm) [IRC-R502.6]*) |
-| 2x8 | 11.8 ft (3.60 m) | 394 lb (1.8 kN) | 1,269 lb (5.6 kN) | 535 lb (2.4 kN) | yes | 7/15 in (12 mm) (code minimum 1-1/2 in (38 mm) [IRC-R502.6]*) |
-| 2x10 | 14.0 ft (4.28 m) | 468 lb (2.1 kN) | 1,619 lb (7.2 kN) | 683 lb (3.0 kN) | yes | 0.550 in (14 mm) (code minimum 1-1/2 in (38 mm) [IRC-R502.6]*) |
-| 2x12 | 16.5 ft (5.04 m) | 551 lb (2.4 kN) | 1,969 lb (8.8 kN) | 831 lb (3.7 kN) | yes | 0.650 in (17 mm) (code minimum 1-1/2 in (38 mm) [IRC-R502.6]*) |
+| 2x6 | 9.3 ft (2.84 m) | 311 lb (1.4 kN) | 962 lb (4.3 kN) | 406 lb (1.8 kN) | yes | 0.370 in (9 mm) (code minimum 1-1/2 in (38 mm) [IRC-R502.6]) |
+| 2x8 | 11.8 ft (3.60 m) | 394 lb (1.8 kN) | 1,269 lb (5.6 kN) | 535 lb (2.4 kN) | yes | 7/15 in (12 mm) (code minimum 1-1/2 in (38 mm) [IRC-R502.6]) |
+| 2x10 | 14.0 ft (4.28 m) | 468 lb (2.1 kN) | 1,619 lb (7.2 kN) | 683 lb (3.0 kN) | yes | 0.550 in (14 mm) (code minimum 1-1/2 in (38 mm) [IRC-R502.6]) |
+| 2x12 | 16.5 ft (5.04 m) | 551 lb (2.4 kN) | 1,969 lb (8.8 kN) | 831 lb (3.7 kN) | yes | 0.650 in (17 mm) (code minimum 1-1/2 in (38 mm) [IRC-R502.6]) |
 
 A joist with a deeper notch, or a split running from the notch, gets a full-length sister or a joist hanger on the beam; a scab does not help at an end.
 
