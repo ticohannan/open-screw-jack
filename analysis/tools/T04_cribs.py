@@ -164,7 +164,10 @@ L += ["", f"Flat bar from Steel Supply, L.P., Houston, cut to length at the coun
       "3. Load it through wood or the seat plate on the crossings, never between them.",
       "4. Nothing pushes on a crib sideways: jacks stand plumb, and nobody pries against it. The table's side force is where a crib under load starts to rock or slide: the hand figure times the solid model's ratio (checks below).",
       "5. Pre-load a new crib (let the beam down on it and lift off again) before trusting its height: gaps between rough pieces close.",
-      "6. A 4x4 post that stands on, or under, the side grain of a header or sole gets a post bearing plate at that end when it carries more than the bare-post figure below.", "",
+      "6. A 4x4 post that stands on, or under, the side grain of a header or sole gets a post bearing plate at that end when it carries more than the bare-post figure below.",
+      "7. On soft or wet clay the ground under the base boards holds less than the crib: read the crib-base row on [`soil.md`](../soil.md) for the soil at hand and load the crib no higher. "
+      "To carry more, scrape down to firm undisturbed soil and set the crib on pad C of the site kit ([`site_kit.md`](../site_kit.md)) or on a wider base of crossed 2x12s; "
+      "after rain check that the base has not sunk or tilted before lifting again.", "",
       "## Checks behind it", ""]
 if len(checks):
     L += ["| check | case | hand | solid model | solid / hand | note |", "|---|---|---|---|---|---|"]

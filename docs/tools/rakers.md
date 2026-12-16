@@ -93,6 +93,7 @@ Lumber and 16d common nails from The Home Depot in Houston [HD]. Stakes: 3/4 in 
 4. Nail the raker to the wall plate and to the sole with two toe nails each side so it cannot kick out sideways.
 5. Rakers no farther apart than 8 ft (2.44 m) along the wall [DHS-BIPS08]; brace a raker longer than 11 ft (3.35 m) at mid length, and tie neighboring rakers together with a 2x4 across them.
 6. Check the wedges every day and after rain.
+7. On soft or wet clay the ground under the sole, not the raker, sets what it holds: read the raker-sole table on [`soil.md`](../soil.md) for the soil at hand. Where the ground holds less than the raker, lay a 2x12 flat under the sole or a second 4x4 beside it before setting the raker, scrape off mud and fill down to firm soil first, and count more rakers at the lower figure rather than driving the wedges harder.
 
 ## Not checked
 
