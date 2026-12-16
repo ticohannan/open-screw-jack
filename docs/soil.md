@@ -103,9 +103,13 @@ Case f22 (`analysis/03_solid_fea.py`) puts each kit pad under a jack's base plat
 | A | clay | 0.75 | 21,878 | 10,010 | settlement 10 % of width | 3,337 | 2,459 | 1.36 | 0.070 |
 | A | hou_worst | 0.5 | 62,151 | 7,007 | settlement 10 % of width | 2,336 | 1,780 | 1.31 | 0.063 |
 | A | hou_worst | 1 | 11,118 | 7,466 | settlement 10 % of width | 2,489 | 1,780 | 1.40 | 0.063 |
+| B | clay | 0.5 | 173,035 | 20,629 | settlement 10 % of width | 6,876 | 6,295 | 1.09 | 0.131 |
+| B | clay | 0.75 | 54,337 | 21,785 | settlement 10 % of width | 7,262 | 6,295 | 1.15 | 0.132 |
 | B | hou_worst | 0.5 | 173,035 | 14,999 | settlement 10 % of width | 5,000 | 4,556 | 1.10 | 0.117 |
+| B | hou_worst | 0.75 | 54,337 | 15,469 | settlement 10 % of width | 5,156 | 4,556 | 1.13 | 0.189 |
 | B | hou_worst | 1 | 28,001 | 15,929 | settlement 10 % of width | 5,310 | 4,556 | 1.17 | 0.120 |
 | C | hou_worst | 0.5 | 285,140 | 19,750 | settlement 10 % of width | 6,583 | 6,083 | 1.08 | 0.145 |
+| C | hou_worst | 1 | 42,855 | 21,063 | settlement 10 % of width | 7,021 | 6,083 | 1.15 | 0.147 |
 
 ## Method and limits
 
