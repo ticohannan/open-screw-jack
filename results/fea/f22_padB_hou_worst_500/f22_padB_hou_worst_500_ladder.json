@@ -1,0 +1,25 @@
+{
+ "used": "none",
+ "attempts": [
+  {
+   "exit": 5,
+   "minutes": 30.5,
+   "errors": [],
+   "last_step": 1,
+   "last_inc": 17,
+   "last_step_time": 0.765,
+   "progress": 0.765,
+   "rung": "base"
+  },
+  {
+   "exit": 5,
+   "minutes": 34.4,
+   "errors": [],
+   "last_step": 1,
+   "last_inc": 22,
+   "last_step_time": 0.75052,
+   "progress": 0.75052,
+   "rung": "small_step"
+  }
+ ]
+}

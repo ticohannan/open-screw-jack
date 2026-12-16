@@ -916,7 +916,7 @@ Solid case f23 (`analysis/03_solid_fea.py`): one angle with its rolled fillet st
 | 2 x 2 x 1/4 | 42,000 psi (290 MPa) | 18,233 psi (126 MPa) (TJ4, the guide at its cut height) | 1.59, 1.55 | highest of the screening runs, meshes of 0.125 to 0.065 in (1.7 mm) (`toe.GUIDE_SOLID`) |
 | 2 x 2 x 3/8 | 26,000 psi (179 MPa) | 12,814 psi (88.3 MPa) (TJ4, the guide at its cut height) | 0.99, 0.96 | highest of the screening runs, meshes of 0.125 to 0.065 in (1.7 mm) (`toe.GUIDE_SOLID`) |
 
-Finer meshes: table `results/tables/fea_toe_guides.csv`, 3 rows.
+Finer meshes: table `results/tables/fea_toe_guides.csv`, 18 rows.
 
 ## Why these sizes
 

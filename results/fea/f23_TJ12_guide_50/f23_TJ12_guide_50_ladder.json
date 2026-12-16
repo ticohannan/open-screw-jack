@@ -1,0 +1,18 @@
+{
+ "used": "none",
+ "attempts": [
+  {
+   "exit": 201,
+   "minutes": 0.1,
+   "errors": [
+    "*ERROR in e_c3d: nonpositive jacobian",
+    "*ERROR in e_c3d: nonpositive jacobian"
+   ],
+   "last_step": 0,
+   "last_inc": 0,
+   "last_step_time": 0.0,
+   "progress": 0.0,
+   "rung": "base"
+  }
+ ]
+}
