@@ -113,7 +113,7 @@ def push_readings(tables_dir, push_table, checks_table=None):
                 [pathlib.Path(tables_dir) / f"{nm}_{r.push_in:g}.csv".replace("_0.", "_0p"), pathlib.Path(tables_dir) / f"{nm}.csv"])
         f = next((p for p in cand if p.exists()), None)
         kn = None
-        if f is not None:
+        if f is not None and float(r.travel_end_in) >= MIN_PUSH_TRAVEL:   # a push that never got going has no knee: its first points are solver noise
             d = pd.read_csv(f); kn = push_knee(d.travel_in, d.side_force_lb)
         tip_h = r.hand_tip_share * r.height_to_load_in                 # half-width the hand check tips about, in
         rows.append(dict(spring_lb_in=spr, crib=c, layers=int(n), run=("along the base pieces" if dof == 1 else "across the base pieces") + (", with the pieces' own weight" if own else "") + (", dynamic solve" if "_dyn" in var else "") + (", finer crossings" if "_cr" in var else "") + ("" if spr == 5.0 else f", springs {spr:g} lb/in") + ("" if float(r.load_lb) == 6080.0 else f", load {float(r.load_lb):,.0f} lb"), mesh_h_in=r.mesh_h_in, load_lb=r.load_lb, push_in=r.push_in, travel_end_in=r.travel_end_in, solver_rung=r.solver_rung,
@@ -125,6 +125,7 @@ def push_readings(tables_dir, push_table, checks_table=None):
     return pd.DataFrame(rows)
 
 
+MIN_PUSH_TRAVEL = 0.02          # in, a push that stopped short of this travel is kept as a row and gives no reading
 WOOD_PCF = 36.0                 # lb/ft3, treated Southern Pine in service, for the pieces' own weight in the push model (a round figure*)
 HOLD_SPRING = 5.0               # lb/in, the standard stiffness of the springs that hold loose pieces in the push model (case f17)
 

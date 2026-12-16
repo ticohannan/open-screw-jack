@@ -31,6 +31,18 @@ else:
 def want(k):
     return not ONLY or k in ONLY
 
+
+NO_RESULTS = []        # runs whose solver wrote no results: the script exits non-zero at its end, so a batch step does not read as done
+
+
+def no_results_cause(s, job):
+    """Why a solve wrote nothing, from its log: a bad element in the mesh, or (the usual case) memory at solver setup."""
+    log = s.dir / f"{job}.log"
+    txt = log.read_text(errors="ignore") if log.exists() else ""
+    if "nonpositive jacobian" in txt:
+        return "the mesh has an inverted element (nonpositive jacobian in the solver log): rerun at another mesh size"
+    return "a crash at setup is usually memory"
+
 def limit3(f, u):
     """Load factor where u reaches 3 times the elastic line through the first increment, interpolated; None if never."""
     k0 = u[0] / f[0]; i = np.where(u > 3 * k0 * f)[0]
@@ -2077,7 +2089,7 @@ def f21_scab(key, j, D, nb, pt, SL, P, b, GAP):
         rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
         blks = s.read_frd(job)
         if not any(b_["name"] == "STRESS" for b_ in blks):
-            print(f"{tag}: the solver wrote no results (exit {rc}); a crash at setup is usually memory", flush=True)
+            print(f"{tag}: the solver wrote no results (exit {rc}); {no_results_cause(s, job)}", flush=True); NO_RESULTS.append(tag)
             out.append(dict(joint=key, mesh_h_in=h, nodes=nn, slack_in=SL, load_lb=P, finished=False))
             merge_rows("fea_shore_joint.csv", pd.DataFrame(out[-1:]), ["joint", "mesh_h_in", "slack_in", "load_lb"])
             continue
@@ -2169,7 +2181,7 @@ if want("f21"):
             rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "7200")))
             blks = s.read_frd(job)
             if not any(b_["name"] == "STRESS" for b_ in blks):               # the solver wrote no results: say so and keep the row as unfinished
-                print(f"{tag}: the solver wrote no results (exit {rc}); a crash at setup is usually memory", flush=True)
+                print(f"{tag}: the solver wrote no results (exit {rc}); {no_results_cause(s, job)}", flush=True); NO_RESULTS.append(tag)
                 rows.append(dict(joint=key, mesh_h_in=h, nodes=nn, slack_in=SL, load_lb=P, finished=False))
                 merge_rows("fea_shore_joint.csv", pd.DataFrame(rows[-1:]), ["joint", "mesh_h_in", "slack_in", "load_lb"])
                 continue
@@ -2268,6 +2280,8 @@ if want("f22"):
                               [dict(kind="raw", text=step)], orient=orient, monitor=str(mon), extra="\n".join(bc + cards))
                 rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "14400")))
                 cur = s.monitor_curve(job)
+                if not cur:
+                    print(f"{tag}: the solver wrote no results (exit {rc}); {no_results_cause(s, job)}", flush=True); NO_RESULTS.append(tag)
                 a_, b_ = pad.footprint(bp); P_kit = soil.q_psf * (a_ * b_ - math.pi / 4 * dz.pad_hole_d(j22) ** 2) / 144.0
                 f_ = np.array([c[0] for c in cur]); u_ = np.array([c[1] for c in cur]); P_ = f_ * Pmax
                 u_kit = float(np.interp(P_kit, P_, u_)) if len(P_) and P_.max() >= P_kit else float("nan")
@@ -2283,3 +2297,7 @@ if want("f22"):
                            ult_hand_whole_shape_lb=gt22.NC_SURFACE * (1 + 0.2 * B / max(bx, by)) * Su * bx * by, eu_su=EU_SU)
                 print(row, flush=True)
                 merge_rows("fea_pad_soil.csv", pd.DataFrame([row]), ["pad", "soil", "jack", "mesh_h_in", "eu_su"])
+
+# %%
+if NO_RESULTS and "ipykernel" not in sys.modules:
+    sys.exit(f"no results from: {', '.join(NO_RESULTS)}")

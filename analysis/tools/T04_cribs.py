@@ -78,6 +78,8 @@ for r in pr.itertuples():
                          solid_over_hand=round(r.knee_share / hand, 3),
                          note=f"hand: {what}. Knee of the push curve at {r.knee_travel_in:.2f} in of travel; pushed {r.travel_end_in:g} in, side share {r.end_share:.3f} at the end"))
 for r in pr.itertuples():                                              # the knee against the windward crossings unloading (6.25 in on the long crib, 3.25 in on the short)
+    if r.travel_end_in < cb.MIN_PUSH_TRAVEL:                           # a push that never got going reads nothing (its row stays in the table above)
+        continue
     v = r.knee_share if pd.notna(r.knee_share) else r.end_share
     crow.append(dict(check="side force at which the windward crossings unload, share of the load", case=f"{r.crib}, {r.layers} layers, pushed {r.run}", hand=r.hand_unload_share, solid=v,
                      solid_over_hand=round(v / r.hand_unload_share, 3), note="solid: knee of the push curve" if pd.notna(r.knee_share) else f"solid: where the push stopped ({r.travel_end_in:.2f} in)"))

@@ -197,7 +197,7 @@ TOOLS = [
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh). "
               "Shop-built joints that put the posts in line (a welded saddle with three or four bolts, wood scabs): bolts, seat plate and welds by hand, the column with the bolt holes' slack "
               "as a kink at the joint by a second-order frame model; cut lists, build and use steps, a drawing.",
-         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: the saddle's solid check (case f21) is on two meshes (0.3 and 0.2 in, readings within 6 %) for each saddle and one tight-hole run; the 0.15 in mesh (1.5 million equations) crashed the solver for lack of memory three times on a 64 GB machine and is not needed for a joint that reads under half of first yield; the scabs' solid check is on three meshes and one tight-hole run; row tear-out, splitting of the scabs and creep "
+         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: the saddle's solid check (case f21) is on two meshes (0.3 and 0.2 in, readings within 6 %) for each saddle, one tight-hole run each and one run of the two-bolt saddle with holes 1/8 in over the bolt (nothing moves more than 8 %); the four-bolt saddle with 1/8 in holes did not solve at the 0.3 in mesh (an inverted element at a hole) and is queued at another mesh; the 0.15 in mesh (1.5 million equations) crashed the solver for lack of memory three times on a 64 GB machine and is not needed for a joint that reads under half of first yield; the scabs' solid check is on three meshes, one tight-hole run and one with 1/8 in holes; row tear-out, splitting of the scabs and creep "
                  "of the bolted wood not checked; nut and washer prices not read; no fabrication sheet or drill template."),
     dict(id="fasteners", title="Nails and lags", page="tools/fasteners.md",
          done="Hand only: NDS lateral and withdrawal values for one nail and one lag, a cleat as a nail group, a nailed ledger lifted by posts, a lag group at a brace end.",
@@ -230,6 +230,14 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-15", item="short cribs; slope limits; shore joints", kind="result confirmed",
+         was="The short cribs' push knees, the slope limits at the lighter load and the shop-built shore joints had each been read from one setup.",
+         now="Short cribs pushed with the pieces' own weight and with holding springs ten times softer give the same knees (4 layers 0.39 of the load, 8 layers 0.15, 12 layers 0.09), "
+             "and across the base pieces the same or lower (0.35, 0.14, 0.09), the lower used. Under a solid beam the welded heads' slope at first yield at 3,040 lb is 1.05 to 1.08 of the "
+             "rated slope, as at 6,080 lb. The two-bolt saddle and the scabs with holes 1/8 in over the bolt read within 8 % of the standard holes. A dynamic solve of the 12-layer "
+             "short crib never got past its first push step and gives no reading; the crib page had printed its noise as a reading for a day and no longer does.",
+         why="Checks queued to see whether the readings rest on the model's helpers or on one hole size; they do not.",
+         page="tools/cribs.md"),
     dict(date="2026-12-15", item="toe-jack carriage (TJ12)", kind="result confirmed",
          was="TJ12's mast on its 3/4 in doubler at the 0.15 in mesh had been solved once, by the Windows build of CalculiX.",
          now="The same model solved three more times: CalculiX on Linux with the PaStiX solver, with and without the GPU, and on Windows with more threads. All four give the same first-yield loads to the printed digits.",
