@@ -88,10 +88,15 @@ Bold: the ground holds less than the raker. A second 4x4 sole beside the first, 
 
 ## Piers on soft ground
 
-- **A neighbor can sink under a lift.** Lifting one pier unloads it onto its neighbors. On soft clay a neighbor's pad that holds its service load of 5,980 lb (26.6 kN) needs to be 28 in square on the worst Houston clay (24 in at the code value for clay). Look at the neighbors' pads before lifting. Where they are smaller than that, plan the lift on the braced demand (both neighbors unloaded) from the start, and put a jack or a crib under each neighbor before lifting.
+- **Elastic give of the clay does not move the load much.** A pier taken out and replaced by a screw jack on pad C, its neighbors on pad A or B, the beam a 4x6 on piers at 8 ft carrying 3,040 lb (13.5 kN) a pier: on every clay the neighbors settle 0.0003 to 0.0041 in as the pier's load reaches them, and the jack takes 2,967 lb (13.2 kN) to 3,056 lb (13.6 kN) while holding. Turning it up 1/4 in takes it to 3,222 lb (14.3 kN) to 3,327 lb (14.8 kN), under the 4,560 lb (20.3 kN) the leading jack is sized for (a short-term, elastic figure: the clay as a spring, E = 300 x its strength, `osj/settle.py`, table `soil_neighbors.csv`).
+- **A neighbor can sink under a lift when its pad is too small.** Lifting one pier unloads it onto its neighbors. On soft clay a neighbor's pad that holds its service load of 5,980 lb (26.6 kN) needs to be 28 in square on the worst Houston clay (24 in at the code value for clay). Look at the neighbors' pads before lifting. Where they are smaller than that, plan the lift on the braced demand (both neighbors unloaded) from the start, and put a jack or a crib under each neighbor before lifting.
 - **A new pier needs a pad sized for the soil, not for the code.** 5,980 lb (26.6 kN) needs 28 in square on the worst Houston clay and 36 in near a bayou or gully. Pad C of the kit is 36 x 22-1/2 in.
 - **The clay moves with water, whatever the load.** Near UH the measured potential vertical rise of the top 10 ft (3.0 m) is 2.8 to 4.8 in [TXDOT-SH35], and trees have pulled the ground down 7 to 8 in under shallow foundations in Houston [TAND-2008]. A level set today will not be level next season: re-check after a wet spell and after a dry one, and leave screw jacks with stroke to spare.
 - **Water at a pad undoes it.** Keep roof water away from every pad and pier; some of the clay near UH is dispersive and washes out ([`geotech.md`](geotech.md)).
+
+## Pads on clay: solid model
+
+Case f22 (`analysis/03_solid_fea.py`): each kit pad on clay, loaded to failure of the ground. Not run yet; until it is, the figures above use the kit's footprint.
 
 ## Method and limits
 

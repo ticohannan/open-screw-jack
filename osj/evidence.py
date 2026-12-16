@@ -146,7 +146,9 @@ C = [
              "area by how far its boards spread load along their grain; an off-center load (the toe-jack carriage) over the area less twice its offset. The usable load is "
              "the lower of the tool's rating and the ground's.",
          assumes="Uniform pressure on the effective area; short-term (undrained) strength with a factor of safety of 3; borings 1 to 3 mi from the house stand for its lot.",
-         missing="No test at the house (a pocket penetrometer or a boring would replace the Houston rows). Seasonal heave and shrinkage are set out but not part of any rating. "
+         missing="No test at the house (a pocket penetrometer or a boring would replace the Houston rows). The pads' spread on clay is the firm-ground rule until case f22 "
+                 "(each pad on clay to failure, written and proven on a coarse mesh for pad A) has run on finer meshes. The neighbor-pier springs are elastic and short-term. "
+                 "Seasonal heave and shrinkage are set out but not part of any rating. "
                  "Pads left under a load for weeks (creep, consolidation) are not covered.",
          tables=dict(hand=[("soil_ground_limits", None), ("soil_toe_carriage", None), ("soil_rakers", None)])),
 ]

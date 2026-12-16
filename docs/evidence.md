@@ -240,7 +240,7 @@ Worked out on [`step_load.md`](step_load.md).
 
 **Assumes.** Uniform pressure on the effective area; short-term (undrained) strength with a factor of safety of 3; borings 1 to 3 mi from the house stand for its lot.
 
-**Not covered.** No test at the house (a pocket penetrometer or a boring would replace the Houston rows). Seasonal heave and shrinkage are set out but not part of any rating. Pads left under a load for weeks (creep, consolidation) are not covered.
+**Not covered.** No test at the house (a pocket penetrometer or a boring would replace the Houston rows). The pads' spread on clay is the firm-ground rule until case f22 (each pad on clay to failure, written and proven on a coarse mesh for pad A) has run on finer meshes. The neighbor-pier springs are elastic and short-term. Seasonal heave and shrinkage are set out but not part of any rating. Pads left under a load for weeks (creep, consolidation) are not covered.
 
 **Run for.** X1, X2, C1A, C1, S1, J1, J1-C, TC, TS.
 

@@ -2198,3 +2198,88 @@ if want("f21"):
                              seat_hand_psi=shr21.FY_PLATE * P / j["seat_lb"]))
             print(rows[-1], flush=True)
             merge_rows("fea_shore_joint.csv", pd.DataFrame(rows[-1:]), ["joint", "mesh_h_in", "slack_in", "load_lb"])
+
+
+# %% [markdown]
+# ## f22: a site-kit pad on clay, loaded to failure of the ground
+# A kit pad (`osj/kit.py` PADS: its boards in layers, each layer its own body, grain alternating) under a jack's
+# square base plate, on a block of clay. Clay: undrained, elastic E = EU_SU x Su, then plastic at sqrt(3) x Su (von
+# Mises, the undrained shear strength in pure shear). Su from a soil case of `osj/soil.py`: q_allow = 5.14 Su / 3.
+# Layers on each other and the pad on the clay through contact (they can part at the edges); the plate bonded to the
+# top board. A quarter model (two symmetry planes). The load is ramped toward 1.5 times the clay's ultimate on the whole
+# bottom layer and the run goes as far as it converges.
+# Read: the plate's settlement against load; the load at the kit's allowable (soil case q_allow on the kit's footprint,
+# `Pad.footprint`); the ultimate the model reaches (settlement of 10 % of the bottom layer's least width, or the last
+# converged load as a lower bound); model allowable = ultimate / 3 against the kit's figure.
+# OSJ_F22_PADS (A,B,C), OSJ_F22_SOILS (soil keys), OSJ_F22_H (mesh under the pad, in), OSJ_F22_JACK (X1).
+# Writes results/tables/fea_pad_soil.csv.
+
+# %%
+if want("f22"):
+    from osj import soil as sl22, kit as kit22, geotech as gt22
+    EU_SU = float(os.environ.get("OSJ_F22_EU", "300"))   # undrained Young's modulus over Su for soft to firm clay (recalled*); OSJ_F22_EU brackets it
+    NU_CLAY = 0.45                                 # near-incompressible (undrained); 0.5 would lock the elements
+    j22 = dz.BY_KEY[os.environ.get("OSJ_F22_JACK", "X1")]
+    bp, tp = j22.base
+    for pk in os.environ.get("OSJ_F22_PADS", "A,B,C").split(","):
+        pad = kit22.PADS[pk]
+        for sk in os.environ.get("OSJ_F22_SOILS", "hou_worst").split(","):
+            soil = sl22.by_key()[sk]
+            Su = soil.q_psf * gt22.FS_BEARING / gt22.NC_SURFACE / 144.0          # psi
+            for h in [float(x) for x in os.environ.get("OSJ_F22_H", "1.0").split(",")]:
+                tag = f"f22_pad{pk}_{sk}_{int(round(h * 1000))}" + ("" if EU_SU == 300.0 else f"_eu{int(EU_SU)}"); s = fea.Solid(tag, FEA / tag)
+                # the layers, top down; layer i has its grain along x when i is even (pad A's grain), along y when odd
+                dims, z = [], 0.0
+                for l_ in pad.layers:
+                    dims.append((l_.length if len(dims) % 2 == 0 else l_.width, l_.width if len(dims) % 2 == 0 else l_.length, l_.t))
+                ztop = sum(d[2] for d in dims)
+                zc = ztop
+                for i, (dx, dy, t_) in enumerate(dims):
+                    s.box(0, 0, zc - t_, dx / 2, dy / 2, t_, f"L{i}", h); zc -= t_
+                s.box(0, 0, ztop, bp / 2, bp / 2, tp, "STEEL", min(h, 0.5))
+                bx, by = dims[-1][0], dims[-1][1]; B = min(bx, by)
+                W = 3.0 * max(bx, by); D = 2.0 * max(bx, by)
+                s.box(0, 0, -D, W / 2, W / 2, D, "CLAY", max(3.0, 6 * h))                          # far clay, coarse
+                s.box(0, 0, -B, bx / 2 + B / 2, by / 2 + B / 2, B, "CLAY", 2 * h)                  # clay under and around the pad, finer
+                nn, ne = s.mesh(hmax=max(3.0, 6 * h))
+                cards = []
+                zc = ztop
+                for i in range(len(dims)):                                                         # each interface below layer i parts
+                    zc -= dims[i][2]
+                    lo_x, lo_y = (dims[i + 1][0], dims[i + 1][1]) if i + 1 < len(dims) else (W, W)
+                    ux, uy = min(dims[i][0], lo_x) / 2, min(dims[i][1], lo_y) / 2
+                    tags_ = s.surfaces(lambda X, Y, Z, zc=zc, ux=ux, uy=uy: abs(Z - zc) < 1e-6 and X < ux + 1e-6 and Y < uy + 1e-6)
+                    m_, s_ = s.split(tags_, {f"L{k}" for k in range(i + 1)} | {"STEEL"})
+                    cards.append(fea.Solid.contact_cards(m_, s_, k=(1.0e4 if i + 1 == len(dims) else 1.0e6), mu=(0.3 if i + 1 == len(dims) else 0.4), name=f"P{i}"))
+                sym = lambda pred: s.surf_nodes(pred)
+                bc = ["*NSET, NSET=SYMX"] + [", ".join(str(n) for n in v[k:k + 12]) for v in [sym(lambda X, Y, Z: abs(X) < 1e-6)] for k in range(0, len(v), 12)]
+                bc += ["*NSET, NSET=SYMY"] + [", ".join(str(n) for n in v[k:k + 12]) for v in [sym(lambda X, Y, Z: abs(Y) < 1e-6)] for k in range(0, len(v), 12)]
+                bc += ["*BOUNDARY", "SYMX, 1, 1", "SYMY, 2, 2"]
+                Pmax = 1.5 * gt22.NC_SURFACE * Su * bx * by                                        # whole pad (both halves), lb
+                loads, _ = s.traction(lambda X, Y, Z: abs(Z - (ztop + tp)) < 1e-6, (0, 0, -Pmax / 4))
+                mon = s.nearest(0, 0, ztop + tp)
+                clay = (f"*MATERIAL, NAME=CLAY\n*ELASTIC\n{EU_SU * Su:.6g}, {NU_CLAY}\n*PLASTIC\n{math.sqrt(3) * Su:.6g}, 0.\n{math.sqrt(3) * Su * 1.001:.6g}, 1.0\n")
+                woods = [fea.pine(1.4e6, f"L{i}") for i in range(len(dims))]
+                orient = {f"O_L{i}": ((1, 0, 0, 0, 1, 0) if i % 2 == 0 else (0, 1, 0, -1, 0, 0)) for i in range(len(dims))}
+                inc = os.environ.get("OSJ_F22_INC", "0.02, 1.0, 1e-6, 0.05")
+                step = ("*STEP, INC=400\n*STATIC\n" + inc + "\n*CLOAD\n" + "\n".join(f"{n}, 3, {f[2]:.8g}" for n, f in loads.items()) +
+                        "\n*NODE PRINT, NSET=MON\nU\n*NODE FILE\nU\n*EL FILE\nS\n*END STEP")
+                job = s.write([fea.STEEL_EL, clay] + woods, lambda X, Y, Z: abs(Z + D) < 1e-6 or abs(X - W / 2) < 1e-6 or abs(Y - W / 2) < 1e-6,
+                              [dict(kind="raw", text=step)], orient=orient, monitor=str(mon), extra="\n".join(bc + cards))
+                rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "14400")))
+                cur = s.monitor_curve(job)
+                a_, b_ = pad.footprint(bp); P_kit = soil.q_psf * (a_ * b_ - math.pi / 4 * dz.pad_hole_d(j22) ** 2) / 144.0
+                f_ = np.array([c[0] for c in cur]); u_ = np.array([c[1] for c in cur]); P_ = f_ * Pmax
+                u_kit = float(np.interp(P_kit, P_, u_)) if len(P_) and P_.max() >= P_kit else float("nan")
+                u_lim = 0.10 * B
+                hit = np.nonzero(u_ >= u_lim)[0]
+                P_ult = float(np.interp(u_lim, u_[: hit[0] + 1], P_[: hit[0] + 1])) if len(hit) else (float(P_.max()) if len(P_) else float("nan"))
+                row = dict(pad=pk, soil=sk, jack=j22.key, mesh_h_in=h, nodes=nn, su_psi=Su, q_allow_psf=soil.q_psf, eu_psi=EU_SU * Su, load_max_lb=Pmax,
+                           reached_lb=float(P_.max()) if len(P_) else float("nan"), finished=bool(len(hit)) or (len(P_) and P_.max() >= 0.999 * Pmax),
+                           ult_by="settlement 10 % of width" if len(hit) else "last converged load (lower bound)",
+                           kit_allow_lb=P_kit, kit_footprint_in=f"{a_:.1f} x {b_:.1f}", settle_at_kit_in=u_kit, ult_lb=P_ult, model_allow_lb=P_ult / gt22.FS_BEARING,
+                           ratio_model_kit=P_ult / gt22.FS_BEARING / P_kit, ult_hand_whole_pad_lb=gt22.NC_SURFACE * Su * bx * by,
+                           ult_hand_kit_shape_lb=gt22.NC_SURFACE * (1 + 0.2 * min(a_, b_) / max(a_, b_)) * Su * a_ * b_,      # the kit's footprint with Skempton's shape factor (recalled*)
+                           ult_hand_whole_shape_lb=gt22.NC_SURFACE * (1 + 0.2 * B / max(bx, by)) * Su * bx * by, eu_su=EU_SU)
+                print(row, flush=True)
+                merge_rows("fea_pad_soil.csv", pd.DataFrame([row]), ["pad", "soil", "jack", "mesh_h_in", "eu_su"])

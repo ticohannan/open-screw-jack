@@ -90,6 +90,25 @@ for r in lim.itertuples():
 rk_t = pd.DataFrame(rr); rk_t.to_csv(TAB / "soil_rakers.csv", index=False)
 
 # %% [markdown]
+# ## Piers beside a lift: the neighbors on clay as springs (osj/settle.py)
+
+# %%
+from osj import settle as se, step as stp
+kjs = stp.stiffness(X1)["total"]
+nb = []
+for s in S:
+    if s.key == "sand":
+        continue                                                  # the spring is for clay (undrained); sand settles under drained load
+    for pk_ in ("A", "B"):
+        a_, b_ = kit.PADS[pk_].footprint(X1.base[0]); kp = se.pad_spring(s.q_psf, a_ * b_)
+        kj = 1 / (1 / kjs + 1 / se.pad_spring(s.q_psf, *[x * y for x, y in [kit.PADS["C"].footprint(X1.base[0])]]))
+        r = se.replace_pier(k_pier=kp, k_jack=kj, w_plf=DEMANDS["lift"] / 8.0, lift_in=0.25)
+        nb.append(dict(soil=s.name, neighbor_pad=pk_, k_pier_lb_in=kp, settle_in=r["settle_neighbors_in"], pier_before_lb=r["before"][3],
+                       jack_holding_lb=r["holding"][3], jack_lifted_lb=r["lifted"][3], neighbor_lifted_lb=r["lifted"][2], jack_travel_in=r["jack_total_travel_in"]))
+nb = pd.DataFrame(nb); nb.to_csv(TAB / "soil_neighbors.csv", index=False)
+p22 = pd.read_csv(TAB / "fea_pad_soil.csv") if (TAB / "fea_pad_soil.csv").exists() else pd.DataFrame()
+
+# %% [markdown]
 # ## Write the page
 
 # %%
@@ -153,7 +172,12 @@ for r in rk_t.itertuples():
     L.append(f"| {r.height_ft:g} ft | {r.angle_deg:g} deg | {k(r.holds_lb)} | {r.governs} | " + " | ".join(mark(getattr(r, s.key), r.holds_lb) for s in S) + " |")
 L += ["", "Bold: the ground holds less than the raker. A second 4x4 sole beside the first, or a 2x12 under it, doubles or triples the bearing.", "",
       "## Piers on soft ground", "",
-      f"- **A neighbor can sink under a lift.** Lifting one pier unloads it onto its neighbors. On soft clay a neighbor's pad that holds its service load of {lbf(SERVICE)} "
+      f"- **Elastic give of the clay does not move the load much.** A pier taken out and replaced by a screw jack on pad C, its neighbors on pad A or B, "
+      f"the beam a 4x6 on piers at 8 ft carrying {lbf(DEMANDS['lift'])} a pier: on every clay the neighbors settle {nb.settle_in.min():.4f} to {nb.settle_in.max():.4f} in "
+      f"as the pier's load reaches them, and the jack takes {lbf(nb.jack_holding_lb.min())} to {lbf(nb.jack_holding_lb.max())} while holding. Turning it up 1/4 in "
+      f"takes it to {lbf(nb.jack_lifted_lb.min())} to {lbf(nb.jack_lifted_lb.max())}, under the {lbf(DEMANDS['turn'])} the leading jack is sized for "
+      f"(a short-term, elastic figure: the clay as a spring, E = {se.EU_SU:g} x its strength, `osj/settle.py`, table `soil_neighbors.csv`).",
+      f"- **A neighbor can sink under a lift when its pad is too small.** Lifting one pier unloads it onto its neighbors. On soft clay a neighbor's pad that holds its service load of {lbf(SERVICE)} "
       f"needs to be {sl.square_side_in(SERVICE, hw.q_psf):.0f} in square on the worst Houston clay ({sl.square_side_in(SERVICE, cl.q_psf):.0f} in at the code value for clay). "
       "Look at the neighbors' pads before lifting. Where they are smaller than that, plan the lift on the braced demand (both neighbors unloaded) from the start, "
       "and put a jack or a crib under each neighbor before lifting.",
@@ -163,7 +187,18 @@ L += ["", "Bold: the ground holds less than the raker. A second 4x4 sole beside 
       f"[{pvr.tag}], and trees have pulled the ground down {setl.low:g} to {setl.high:g} in under shallow foundations in Houston [{setl.tag}]. "
       "A level set today will not be level next season: re-check after a wet spell and after a dry one, and leave screw jacks with stroke to spare.",
       "- **Water at a pad undoes it.** Keep roof water away from every pad and pier; some of the clay near UH is dispersive and washes out ([`geotech.md`](geotech.md)).", "",
-      "## Method and limits", "",
+      "## Pads on clay: solid model", "",
+      ("Case f22 (`analysis/03_solid_fea.py`) puts each kit pad under a jack's base plate on a block of clay (undrained: elastic, then plastic at the clay's "
+       "shear strength), layers and ground in contact so they can part, and loads it until the plate has settled 10 % of the pad's width. "
+       "The model's allowable is that load over 3; the kit's figure is the soil case's pressure on the kit's footprint. A ratio above 1 means the boards spread "
+       "the load farther on this clay than the kit assumes.") if len(p22) else
+      "Case f22 (`analysis/03_solid_fea.py`): each kit pad on clay, loaded to failure of the ground. Not run yet; until it is, the figures above use the kit's footprint.", ""]
+if len(p22):
+    L += ["| pad | soil | mesh, in | nodes | ultimate, lb | how | model allowable | kit figure | ratio | settlement at the kit figure, in |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in p22.sort_values(["pad", "soil", "mesh_h_in"]).itertuples():
+        L.append(f"| {r.pad} | {r.soil} | {r.mesh_h_in:g} | {r.nodes:,} | {r.ult_lb:,.0f} | {r.ult_by} | {r.model_allow_lb:,.0f} | {r.kit_allow_lb:,.0f} | {r.ratio_model_kit:.2f} | {r.settle_at_kit_in:.3f} |")
+    L += [""]
+L += ["## Method and limits", "",
       "- Hand checks. Pressure taken uniform over the bearing area; an off-center load over the area less twice its offset. A board spreads load along its grain as far as "
       "`osj/house.py` allows at the code clay value (more on softer soil, so the figures here are on the low side) and across its full width.",
       "- The Houston values are short-term (undrained) with a factor of safety of 3; they are screening values from borings 1 to 3 mi away, not a test at the house.",
