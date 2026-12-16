@@ -329,9 +329,9 @@ def angle_S(leg, t):
 
 
 ANGLE_2X2 = dict(label="2 x 2 x 1/4 angle", leg=2.0, t=0.25, S=angle_S(2.0, 0.25), lb_ft=(2.0 * 0.25 + 1.75 * 0.25) * 12 * STEEL_LB_IN3)
-GUIDE_SOLID = {(2.0, 0.25): 42000.0, (2.0, 0.375): 26000.0}   # psi near the guide's foot per 1,000 lb of push at its top, by (leg, thickness): the highest reading of solid case f23 on meshes of 0.125 to 0.065 in
-#                                (33,000 to 42,000 and 19,000 to 26,000; the reading moves 10 to 20 % between meshes and is not settled). The hand figure (push x arm / section modulus) is about half:
-#                                the push is on one leg, off the angle's shear center, and the 1/4 in leg bends and twists.
+GUIDE_SOLID = {(2.0, 0.25): 36500.0, (2.0, 0.375): 25900.0}   # psi near the guide's foot per 1,000 lb of push at its top, by (leg, thickness): the highest reading of solid case f23 on meshes of 0.06 and 0.04 in,
+#                                both builds (`results/tables/fea_toe_guides.csv`: 34,300 to 36,500 and 21,300 to 25,900; the 1/4 in angle is within 6 % between those meshes, the 3/8 in angle of TJ12 still 13 % apart).
+#                                The hand figure (push x arm / section modulus) is about half: the push is on one leg, off the angle's shear center, and the leg bends and twists.
 DOUBLER_WELD = 0.25            # in, fillet all around the doubler
 GUIDE_WELD = 0.25              # in, fillet all around each guide's foot, checked as a line group of the angle's outline
 GUIDE_LAP = 1.0                # in, the guides stand this far above the apron's foot at full lift
@@ -410,7 +410,7 @@ def guide_mounts(c, share=STOP_SHARE):
     tb, wb = c.base; wf = c.front[1]; L, t = ANGLE_2X2["leg"], ANGLE_2X2["t"]
     hg = c.toe_low + c.stroke + GUIDE_LAP - tb; arm = hg - GUIDE_LAP / 2
     s_angle = F * arm / ANGLE_2X2["S"] / FY
-    s_solid = GUIDE_SOLID[(ANGLE_2X2["leg"], ANGLE_2X2["t"])] * F / 1000.0 / FY        # the same guide in the solid model (case f23), screening
+    s_solid = GUIDE_SOLID[(ANGLE_2X2["leg"], ANGLE_2X2["t"])] * F / 1000.0 / FY        # the same guide in the solid model (case f23)
     out_y = wf / 2 + GUIDE_CLEAR + L                                                 # the guide's outer face from the centerline
     base0 = dataclasses.replace(c, guides="")
     w0, (e1, _, _), (e4, _, _) = base0.weight(), base0.cost(1), base0.cost(4)

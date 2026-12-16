@@ -111,6 +111,7 @@
   "osj_j1_head_plate",
   "osj_c1_head_plate",
   "osj_c1a_head_plate",
+  "osj_j1c_head_plate",
   "osj_s1_head_plate",
   "osj_x1_head_plate",
   "osj_ts_head_plate",
@@ -118,6 +119,8 @@
   "osj_x1_base_plate",
   "osj_x1_base_collapse",
   "osj_x2_base_plate",
-  "osj_x2_base_collapse"
+  "osj_x2_base_collapse",
+  "osj_tj4_guide_250_push",
+  "osj_tj4_guide_375_push"
  ]
 }

@@ -1,0 +1,122 @@
+{
+ "name": "osj_tj4_guide_250_push",
+ "brief": {
+  "purpose": "explore",
+  "question": "Reproduction of open-screw-jack case F23 for toe-jack carriage TJ4: one swing guide (2 x 2 x 0.25 angle standing on its wing) pushed sideways by the apron's edge at full lift.",
+  "requested_by": "ticohannan",
+  "request": "requests/osj_tj4_guide_250_push.md"
+ },
+ "part": {
+  "spec": "../../specs/osj_tj4_guide_250.json"
+ },
+ "material": {
+  "custom": {
+   "e_mpa": 199948,
+   "nu": 0.3,
+   "rho_kg_m3": 7850,
+   "yield_mpa": 248.2,
+   "plastic_point": [
+    0.2,
+    399.9
+   ],
+   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi); plastic_point: bilinear hardening to 58 ksi (A36 minimum tensile) at 20 % strain, as osj/fea.py STEEL_PL"
+  },
+  "allowables": {
+   "yield_mpa": 248.2,
+   "source": "ASTM A36 minimum yield, as used in open-screw-jack"
+  }
+ },
+ "regions": {
+  "root": {
+   "feature": "wing",
+   "normal": "-y"
+  },
+  "pad_face": {
+   "feature": "pad",
+   "normal": "-y"
+  },
+  "top": {
+   "normal": "+z",
+   "at": "zmax"
+  },
+  "leg_back": {
+   "feature": "angle",
+   "normal": "+y",
+   "contains": [
+    12.7,
+    6.35,
+    82.55
+   ]
+  }
+ },
+ "load_cases": {
+  "push": {
+   "fixtures": [
+    {
+     "type": "fixed",
+     "on": "root",
+     "note": "the wing's edge that is welded to the base plate, fixed"
+    }
+   ],
+   "loads": [
+    {
+     "type": "force",
+     "on": "pad_face",
+     "n": 4448.2,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "note": "1,000 lbf from the apron's edge, on the top 1 in of the leg, the apron's thickness wide"
+    }
+   ]
+  }
+ },
+ "mesh": {
+  "start_mm": 2.5,
+  "refine_ratio": 1.5,
+  "levels": 3
+ },
+ "probes": {
+  "top": {
+   "region": "top",
+   "stat": "max"
+  },
+  "back": {
+   "region": "leg_back",
+   "stat": "max",
+   "keep_out_mm": 3
+  }
+ },
+ "studies": [
+  {
+   "id": "static",
+   "type": "static",
+   "load_case": "push"
+  }
+ ],
+ "criteria": [],
+ "_benchmark": {
+  "phase": "P1/P2",
+  "source": "ticohannan/open-screw-jack",
+  "expected": [
+   {
+    "study": "static",
+    "quantity": "disp_mm",
+    "at": "top",
+    "value": 0.9723,
+    "tol_pct": 10,
+    "closed_form": "CalculiX C3D10, elastic, 1,000 lbf: largest movement of the guide's top face (results/tables/fea_toe_guides_faces.csv, case f23, mesh 0.06 in, 65,501 nodes)"
+   },
+   {
+    "study": "static",
+    "quantity": "von_mises_mpa",
+    "at": "back",
+    "value": 218.3,
+    "tol_pct": 15,
+    "closed_form": "CalculiX, same run: largest von Mises on the outer face of the pushed leg, nodes within 3 mm of the face's edges left out (214.2 MPa at the next coarser mesh). Hand value for scale: 1,000 lbf x 4.5 in over the angle's section modulus = 126 MPa at the foot"
+   }
+  ]
+ }
+}

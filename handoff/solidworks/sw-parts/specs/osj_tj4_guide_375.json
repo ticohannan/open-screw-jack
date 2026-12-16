@@ -1,0 +1,119 @@
+{
+ "name": "osj_tj4_guide_375",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "leg": 50.8,
+  "tg": 9.525,
+  "hg": 127.0,
+  "tb": 19.05,
+  "wing_l": 127.0,
+  "wing_w": 63.5,
+  "clear": 1.587,
+  "rf": 6.35,
+  "apron_t": 19.05,
+  "lap": 25.4,
+  "pad_h": 0.762
+ },
+ "features": [
+  {
+   "id": "wing",
+   "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "wing_l",
+     "h": "wing_w",
+     "cx": 0,
+     "cy": "wing_w/2 - clear"
+    }
+   },
+   "depth": "tb"
+  },
+  {
+   "id": "angle",
+   "op": "extrude",
+   "plane": {
+    "z": "tb"
+   },
+   "depth": "hg",
+   "profile": {
+    "polygon": [
+     [
+      "-leg/2",
+      0
+     ],
+     [
+      "leg/2",
+      0
+     ],
+     [
+      "leg/2",
+      "tg"
+     ],
+     [
+      "-leg/2 + tg",
+      "tg"
+     ],
+     [
+      "-leg/2 + tg",
+      "leg"
+     ],
+     [
+      "-leg/2",
+      "leg"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "heel",
+   "op": "fillet",
+   "radius": "rf",
+   "edges": {
+    "type": "line",
+    "parallel": "Z",
+    "near": [
+     -15.875,
+     9.525,
+     82.55
+    ],
+    "count": 1
+   }
+  },
+  {
+   "id": "pad",
+   "op": "extrude",
+   "plane": {
+    "normal": "y",
+    "offset": 0
+   },
+   "dir": "+n",
+   "depth": "pad_h",
+   "profile": {
+    "rect": {
+     "w": "apron_t",
+     "h": "lap",
+     "cx": 0,
+     "cy": "tb + hg - lap/2"
+    }
+   }
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

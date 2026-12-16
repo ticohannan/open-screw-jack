@@ -170,8 +170,8 @@ TOOLS = [
               "Fabrication sheets (arrangement, cut list, build steps) and a STEP assembly of each build as built, made from the same definition; the model's steel weight agrees with the cut list.",
          missing="TJ4's doubler is modeled fused and with its perimeter weld alone on three meshes; its fillets are a hand check. TJ12's doubler (3/4 in) is modeled fused on three meshes and edge-welded on two; "
                  "with welds a 70 A welder can make, its toe-to-apron groove holds it about 3 % under its target. The groove joints (toe to apron, wings to base plate) are hand checks, partial penetration, "
-                 "not modeled. The guides: a solid model of one guide (case f23) is at screening meshes only (0.125 to 0.065 in, readings 10 to 20 % apart): the 2 x 2 x 1/4 angle reads up to 1.6 of first yield at the "
-                 "sizing force, about twice the hand figure, and a 2 x 2 x 3/8 angle up to 1.0; finer meshes are queued and the angle's size is not changed yet. The wings' root is a hand check (its force is fixed by statics). "
+                 "not modeled. The guides: a solid model of one guide (case f23, meshes of 0.06 and 0.04 in) reads the 2 x 2 x 1/4 angle at 1.3 to 1.4 of first yield at the "
+                 "sizing force, about twice the hand figure, and a 2 x 2 x 3/8 angle at 0.8 to 0.96 (its TJ12 reading still 13 % apart between meshes); the builds still list the 1/4 in angle. Three runs at 0.05 in and one at 0.04 in ended on an inverted element and have no reading. The wings' root is a hand check (its force is fixed by statics). "
                  "Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
                  "The arms' welds to the sleeve are a fused strip, not beads. Tipping, sliding and the carriage swinging about its round mast are hand checks; no solid model has pushed the carriage sideways, and nothing but friction stops the swing: of the three stops sized by hand, the guides are in both builds on wings butt-welded to the base plate (chosen over a wider plate and over edge welds, compared on the page); the other two are not built.   Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
                  "the jacks' real dimensions (ram position and stroke are assumed). A version with no welds was screened by hand only and is not a build. Not built, no test."),
@@ -271,6 +271,11 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-15", item="toe-jack carriage (swing guides), finer meshes", kind="result corrected",
+         was="Screening meshes of the solid model of one guide (0.125 to 0.065 in) read 33,000 to 42,000 psi per 1,000 lb of push for the 2 x 2 x 1/4 angle (up to 1.6 of first yield at the sizing force) and 19,000 to 26,000 for 2 x 2 x 3/8.",
+         now="At 0.06 and 0.04 in the 1/4 in angle reads 34,300 to 36,500 psi (1.3 to 1.4 of first yield) and the 3/8 in angle 21,300 to 25,900 (0.8 to 0.96). The page's figure is the highest of those. With the guide set so the apron bears at the heel the readings are 30,500 and 20,200 to 23,700.",
+         why="The coarse meshes had one or two elements through the leg and scattered high. The conclusion stands: the 1/4 in angle passes first yield at the sizing force, the 3/8 in angle does not.",
+         page="tools/toe_carriage.md"),
     dict(date="2026-12-15", item="toe-jack carriage (swing guides)", kind="model error",
          was="The guides (2 x 2 x 1/4 angle) were sized by hand as a cantilever in simple bending: 0.67 to 0.70 of first yield at a side force of 0.3 of the rating.",
          now="A solid model of one guide (case f23, screening meshes) reads 33,000 to 42,000 psi per 1,000 lb of push near the foot, about twice the hand figure: up to 1.6 of first yield at the sizing force. "

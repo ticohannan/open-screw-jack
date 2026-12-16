@@ -60,6 +60,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "1\"-8 UNC taken for the article's '10 threads per inch'",
      "A307 hex bolt, threaded its full length (a tap bolt): a standard 6 in bolt has only about 2-1/4 in of thread",
@@ -106,7 +108,7 @@
      ],
      "length": 3,
      "qty": 1,
-     "holes": "1 x 1.062 hole, centred",
+     "holes": "1 x 1.062 hole, centered",
      "weight_lb": 0.64,
      "desc": "3 x 3 x 0.25 plate"
     },
@@ -150,12 +152,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
@@ -165,7 +167,7 @@
      "length_in": 3.14
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.14
     }
@@ -228,7 +230,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 29245,
      "safety_factor": 2.0,
      "allowable_lb": 14623,
@@ -321,6 +323,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "1\"-8 UNC",
      "A307 hex bolt, threaded its full length (a tap bolt): a standard 6 in bolt has only about 2-1/4 in of thread",
@@ -366,7 +370,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.062 hole, centred",
+     "holes": "1 x 1.062 hole, centered",
      "weight_lb": 2.27,
      "desc": "4 x 4 x 0.5 plate"
     },
@@ -410,12 +414,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
@@ -425,7 +429,7 @@
      "length_in": 3.14
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.14
     }
@@ -488,7 +492,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 29245,
      "safety_factor": 2.0,
      "allowable_lb": 14623,
@@ -581,6 +585,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "1\"-8 UNC",
      "A307 hex bolt"
@@ -625,7 +631,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.062 hole, centred",
+     "holes": "1 x 1.062 hole, centered",
      "weight_lb": 2.27,
      "desc": "4 x 4 x 0.5 plate"
     },
@@ -668,12 +674,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
@@ -683,7 +689,7 @@
      "length_in": 3.14
     },
     {
-     "joint": "head nut to the screw end, all round",
+     "joint": "head nut to the screw end, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 3.14
     }
@@ -746,7 +752,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 29245,
      "safety_factor": 2.0,
      "allowable_lb": 14623,
@@ -832,6 +838,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "1\"-8 UNC",
      "A307 hex bolt",
@@ -877,7 +885,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.062 hole, centred",
+     "holes": "1 x 1.062 hole, centered",
      "weight_lb": 2.27,
      "desc": "4 x 4 x 0.5 plate"
     },
@@ -921,12 +929,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
@@ -936,7 +944,7 @@
      "length_in": 3.14
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.14
     }
@@ -999,7 +1007,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 29245,
      "safety_factor": 2.0,
      "allowable_lb": 14623,
@@ -1103,6 +1111,8 @@
      "through_outer": false
     },
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "24 in outer, 25 in inner, extended 12 in",
      "1/2 in A307 bolt as pin"
@@ -1172,7 +1182,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.062 hole, centred",
+     "holes": "1 x 1.062 hole, centered",
      "weight_lb": 2.27,
      "desc": "4 x 4 x 0.5 plate"
     },
@@ -1216,12 +1226,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 9.03
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
@@ -1231,7 +1241,7 @@
      "length_in": 3.14
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.14
     }
@@ -1294,7 +1304,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 43103,
      "safety_factor": 2.0,
      "allowable_lb": 21552,
@@ -1433,6 +1443,8 @@
      "through_outer": true
     },
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "24 in outer, 25 in inner, extended 12 in",
      "1/2 in A307 bolt as pin"
@@ -1502,7 +1514,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.062 hole, centred",
+     "holes": "1 x 1.062 hole, centered",
      "weight_lb": 2.27,
      "desc": "4 x 4 x 0.5 plate"
     },
@@ -1546,12 +1558,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 9.03
     },
@@ -1561,7 +1573,7 @@
      "length_in": 3.14
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.14
     }
@@ -1624,7 +1636,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 52474,
      "safety_factor": 2.0,
      "allowable_lb": 26237,
@@ -1752,6 +1764,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "3 in Schedule 40 pipe (from a search excerpt; not in the page text on refetch)",
      "1-1/4\"-7 UNC low-carbon all-thread",
@@ -1799,7 +1813,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.312 hole, centred",
+     "holes": "1 x 1.312 hole, centered",
      "weight_lb": 1.13,
      "desc": "4 x 4 x 0.25 plate"
     },
@@ -1855,12 +1869,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
@@ -1870,7 +1884,7 @@
      "length_in": 3.93
     },
     {
-     "joint": "head nut to the screw end, all round",
+     "joint": "head nut to the screw end, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 3.93
     }
@@ -1933,7 +1947,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 52474,
      "safety_factor": 2.0,
      "allowable_lb": 26237,
@@ -2019,6 +2033,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "3 in Schedule 40 pipe (from a search excerpt; not in the page text on refetch)",
      "1-1/4\"-7 UNC low-carbon all-thread",
@@ -2065,7 +2081,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.312 hole, centred",
+     "holes": "1 x 1.312 hole, centered",
      "weight_lb": 1.7,
      "desc": "4 x 4 x 0.375 plate"
     },
@@ -2122,12 +2138,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
@@ -2137,7 +2153,7 @@
      "length_in": 3.93
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.93
     }
@@ -2200,7 +2216,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 52474,
      "safety_factor": 2.0,
      "allowable_lb": 26237,
@@ -2293,6 +2309,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "3/4 in rod and 3/4 in pipe (from a search excerpt; not in the page text on refetch)",
      "plate sizes",
@@ -2338,7 +2356,7 @@
      ],
      "length": 2,
      "qty": 1,
-     "holes": "1 x 0.812 hole, centred",
+     "holes": "1 x 0.812 hole, centered",
      "weight_lb": 0.28,
      "desc": "2 x 2 x 0.25 plate"
     },
@@ -2394,12 +2412,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.113,
      "length_in": 3.3
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.113,
      "length_in": 3.3
     },
@@ -2409,7 +2427,7 @@
      "length_in": 2.36
     },
     {
-     "joint": "head nut to the screw end, all round",
+     "joint": "head nut to the screw end, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 2.36
     }
@@ -2458,7 +2476,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 9487,
      "safety_factor": 2.0,
      "allowable_lb": 4744,
@@ -2540,6 +2558,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "3/8-16 thread",
      "1-1/2 in fender washer, 0.075 in thick",
@@ -2705,6 +2725,8 @@
      "length": 64.0,
      "grade": "SP No.2 2x4/4x4"
     },
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "mild-steel screw strength",
      "Southern Pine No.2 post instead of the maker's DF No.1"
@@ -2793,7 +2815,7 @@
    ],
    "welds": [
     {
-     "joint": "screw to base plate, all round",
+     "joint": "screw to base plate, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.93
     },
@@ -2912,6 +2934,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [],
     "notes": "guide sleeve = 5 in of 1-1/4\" Sch 80 pipe (ID 1.278) welded under the cap plate"
    },
@@ -2953,7 +2977,7 @@
      ],
      "length": 4.5,
      "qty": 1,
-     "holes": "1 x 1.312 hole, centred",
+     "holes": "1 x 1.312 hole, centered",
      "weight_lb": 2.87,
      "desc": "4.5 x 4.5 x 0.5 plate"
     },
@@ -3036,17 +3060,17 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
     {
-     "joint": "guide sleeve to the underside of the cap plate, all round",
+     "joint": "guide sleeve to the underside of the cap plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 5.22
     },
@@ -3056,7 +3080,7 @@
      "length_in": 3.93
     },
     {
-     "joint": "cup to the underside of the head plate, all round",
+     "joint": "cup to the underside of the head plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 5.97
     }
@@ -3119,7 +3143,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 61219,
      "safety_factor": 2.0,
      "allowable_lb": 30610,
@@ -3212,6 +3236,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [],
     "notes": ""
    },
@@ -3253,7 +3279,7 @@
      ],
      "length": 4.5,
      "qty": 1,
-     "holes": "1 x 1.312 hole, centred",
+     "holes": "1 x 1.312 hole, centered",
      "weight_lb": 2.87,
      "desc": "4.5 x 4.5 x 0.5 plate"
     },
@@ -3323,17 +3349,17 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
     {
-     "joint": "guide sleeve to the underside of the cap plate, all round",
+     "joint": "guide sleeve to the underside of the cap plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 5.22
     },
@@ -3343,7 +3369,7 @@
      "length_in": 3.93
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.93
     }
@@ -3406,7 +3432,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 61219,
      "safety_factor": 2.0,
      "allowable_lb": 30610,
@@ -3499,6 +3525,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [],
     "notes": "head plate 4 in across the beam, 8 in along it; the beam's 3.5 in width limits the bearing width"
    },
@@ -3540,7 +3568,7 @@
      ],
      "length": 4.5,
      "qty": 1,
-     "holes": "1 x 1.312 hole, centred",
+     "holes": "1 x 1.312 hole, centered",
      "weight_lb": 2.87,
      "desc": "4.5 x 4.5 x 0.5 plate"
     },
@@ -3610,17 +3638,17 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 11.0
     },
     {
-     "joint": "guide sleeve to the underside of the cap plate, all round",
+     "joint": "guide sleeve to the underside of the cap plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 5.22
     },
@@ -3630,7 +3658,7 @@
      "length_in": 3.93
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.93
     }
@@ -3693,7 +3721,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 61219,
      "safety_factor": 2.0,
      "allowable_lb": 30610,
@@ -3786,6 +3814,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [],
     "notes": "hold-only screw: lift with a bottle jack, then run the nut up; keep 3 in or less of screw exposed"
    },
@@ -3827,7 +3857,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.062 hole, centred",
+     "holes": "1 x 1.062 hole, centered",
      "weight_lb": 2.27,
      "desc": "4 x 4 x 0.5 plate"
     },
@@ -3871,12 +3901,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
@@ -3886,7 +3916,7 @@
      "length_in": 3.14
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.14
     }
@@ -3949,7 +3979,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 34120,
      "safety_factor": 2.0,
      "allowable_lb": 17060,
@@ -4048,6 +4078,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "1 in-8 coupling nut 2-3/4 in long, 1-3/8 in across flats (two sellers' listings agree); some are 2-1/2 long and 1-1/4 across: check the one you buy",
      "low-carbon all-thread at 36 ksi yield"
@@ -4092,7 +4124,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.062 hole, centred",
+     "holes": "1 x 1.062 hole, centered",
      "weight_lb": 1.7,
      "desc": "4 x 4 x 0.375 plate"
     },
@@ -4142,7 +4174,7 @@
      ],
      "length": 6.0,
      "qty": 1,
-     "holes": "2 x 7/16 holes on the long centre line, 3/4 in from each end",
+     "holes": "2 x 7/16 holes on the long center line, 3/4 in from each end",
      "weight_lb": 2.55,
      "desc": "4 x 6 x 0.375 head plate"
     },
@@ -4161,12 +4193,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
@@ -4176,7 +4208,7 @@
      "length_in": 3.14
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.14
     }
@@ -4239,7 +4271,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 34120,
      "safety_factor": 2.0,
      "allowable_lb": 17060,
@@ -4338,6 +4370,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "two 1-1/4 in-5 Acme heavy hex nuts, 2 in across flats, 1-1/4 in thick each, plain Grade 5 (Zoro G222604021, sold in 12s)",
      "low-carbon Acme rod at 36 ksi yield; not B7 alloy rod, which needs preheat to weld"
@@ -4382,7 +4416,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.312 hole, centred",
+     "holes": "1 x 1.312 hole, centered",
      "weight_lb": 1.7,
      "desc": "4 x 4 x 0.375 plate"
     },
@@ -4432,7 +4466,7 @@
      ],
      "length": 6.0,
      "qty": 1,
-     "holes": "2 x 7/16 holes on the long centre line, 3/4 in from each end",
+     "holes": "2 x 7/16 holes on the long center line, 3/4 in from each end",
      "weight_lb": 2.55,
      "desc": "4 x 6 x 0.375 head plate"
     },
@@ -4451,12 +4485,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
@@ -4471,7 +4505,7 @@
      "length_in": 1.5
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.93
     }
@@ -4520,7 +4554,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 34120,
      "safety_factor": 2.0,
      "allowable_lb": 17060,
@@ -4619,6 +4653,8 @@
     "role": "pier",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "1-1/2 in-4 Acme rod and heavy hex nuts priced by estimate",
      "mild-steel screw strength (36 ksi)"
@@ -4663,7 +4699,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.562 hole, centred",
+     "holes": "1 x 1.562 hole, centered",
      "weight_lb": 1.7,
      "desc": "4 x 4 x 0.375 plate"
     },
@@ -4713,7 +4749,7 @@
      ],
      "length": 8.0,
      "qty": 1,
-     "holes": "2 x 7/16 holes on the long centre line, 3/4 in from each end",
+     "holes": "2 x 7/16 holes on the long center line, 3/4 in from each end",
      "weight_lb": 6.81,
      "desc": "4 x 8 x 0.75 head plate"
     },
@@ -4732,12 +4768,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
@@ -4752,7 +4788,7 @@
      "length_in": 1.5
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 4.71
     }
@@ -4801,7 +4837,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 34120,
      "safety_factor": 2.0,
      "allowable_lb": 17060,
@@ -4890,11 +4926,13 @@
     "role": "low",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "1 in-8 plain-finish coupling nut 2-3/4 long, 1-3/8 across flats",
      "low-carbon plain all-thread at 36 ksi yield",
      "a 2 in hole about 5 in deep can be made in the ground under the pad",
-     "the loose head plate is solid (no hole for the screw end) and 1/2 in thick, so that it stays below yield when a beam out of square puts it on one edge of the wrench nut; a 1/4 in slice of 2 in Sch 40 pipe tack-welded under it, round the wrench nut, keeps it centred"
+     "the loose head plate is solid (no hole for the screw end) and 1/2 in thick, so that it stays below yield when a beam out of square puts it on one edge of the wrench nut; a 1/4 in slice of 2 in Sch 40 pipe tack-welded under it, around the wrench nut, keeps it centered"
     ],
     "notes": "the nut hangs below the base plate, so only the base plate, the wrench nut and the head plate stand above the pad"
    },
@@ -4910,7 +4948,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.625 hole, centred (the jacking nut passes through it)",
+     "holes": "1 x 1.625 hole, centered (the jacking nut passes through it)",
      "weight_lb": 1.7,
      "desc": "4 x 4 x 0.375 plate"
     },
@@ -4975,22 +5013,22 @@
      "qty": 1,
      "holes": "",
      "weight_lb": 0.08,
-     "desc": "2\" Sch 40 pipe, 0.25 in slice, tack-welded centred under the head plate"
+     "desc": "2\" Sch 40 pipe, 0.25 in slice, tack-welded centered under the head plate"
     }
    ],
    "welds": [
     {
-     "joint": "jacking nut to base plate, all round, top face",
+     "joint": "jacking nut to base plate, all around, top face",
      "fillet_leg_in": 0.1875,
      "length_in": 4.76
     },
     {
-     "joint": "jacking nut to base plate, all round, underside",
+     "joint": "jacking nut to base plate, all around, underside",
      "fillet_leg_in": 0.1875,
      "length_in": 4.76
     },
     {
-     "joint": "wrench nut to the screw, all round, top and bottom",
+     "joint": "wrench nut to the screw, all around, top and bottom",
      "fillet_leg_in": 0.1875,
      "length_in": 6.28
     },
@@ -5028,7 +5066,7 @@
      "kind": "operation"
     },
     {
-     "mode": "weld: jacking nut to base plate (one fillet all round counted; a second is made on the other face)",
+     "mode": "weld: jacking nut to base plate (one fillet all around counted; a second is made on the other face)",
      "expected_onset_lb": 26519,
      "safety_factor": 2.0,
      "allowable_lb": 13260,
@@ -5049,7 +5087,7 @@
      "kind": "strength"
     },
     {
-     "mode": "base plate: first yield round the nut (uniform pad pressure)",
+     "mode": "base plate: first yield around the nut (uniform pad pressure)",
      "expected_onset_lb": 7109,
      "safety_factor": 1.0,
      "allowable_lb": 7109,
@@ -5145,11 +5183,13 @@
     "role": "low",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "Acme hex nuts 2-3/8 across flats and 1-1/2 long, as the maker lists them",
      "mild-steel screw strength (36 ksi)",
      "a 2-7/8 in hole about 5 in deep can be made in the ground under the pad",
-     "the loose head plate is solid and 3/4 in thick; a 1/4 in slice of 3 in Sch 40 pipe tack-welded under it, round the wrench nut, keeps it centred"
+     "the loose head plate is solid and 3/4 in thick; a 1/4 in slice of 3 in Sch 40 pipe tack-welded under it, around the wrench nut, keeps it centered"
     ],
     "notes": "same layout as X1 with the S1 screw: twice the lift per turn and half as much again turning capacity"
    },
@@ -5165,7 +5205,7 @@
      ],
      "length": 6,
      "qty": 1,
-     "holes": "1 x 2.8125 hole, centred (the jacking nut passes through it)",
+     "holes": "1 x 2.8125 hole, centered (the jacking nut passes through it)",
      "weight_lb": 5.1,
      "desc": "6 x 6 x 0.5 plate"
     },
@@ -5230,27 +5270,27 @@
      "qty": 1,
      "holes": "",
      "weight_lb": 0.16,
-     "desc": "3\" Sch 40 pipe, 0.25 in slice, tack-welded centred under the head plate"
+     "desc": "3\" Sch 40 pipe, 0.25 in slice, tack-welded centered under the head plate"
     }
    ],
    "welds": [
     {
-     "joint": "jacking nut to base plate, all round, top face",
+     "joint": "jacking nut to base plate, all around, top face",
      "fillet_leg_in": 0.25,
      "length_in": 8.23
     },
     {
-     "joint": "jacking nut to base plate, all round, underside",
+     "joint": "jacking nut to base plate, all around, underside",
      "fillet_leg_in": 0.25,
      "length_in": 8.23
     },
     {
-     "joint": "lower jacking nut to upper, all round",
+     "joint": "lower jacking nut to upper, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 8.23
     },
     {
-     "joint": "wrench nut to the screw, all round, top and bottom",
+     "joint": "wrench nut to the screw, all around, top and bottom",
      "fillet_leg_in": 0.1875,
      "length_in": 9.42
     },
@@ -5288,7 +5328,7 @@
      "kind": "operation"
     },
     {
-     "mode": "weld: jacking nut to base plate (one fillet all round counted; a second is made on the other face)",
+     "mode": "weld: jacking nut to base plate (one fillet all around counted; a second is made on the other face)",
      "expected_onset_lb": 61075,
      "safety_factor": 2.0,
      "allowable_lb": 30537,
@@ -5309,7 +5349,7 @@
      "kind": "strength"
     },
     {
-     "mode": "base plate: first yield round the nut (uniform pad pressure)",
+     "mode": "base plate: first yield around the nut (uniform pad pressure)",
      "expected_onset_lb": 14415,
      "safety_factor": 1.0,
      "allowable_lb": 14415,
@@ -5413,6 +5453,8 @@
     "role": "joist",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "joists 1-1/2 to 2 in thick: the 2-1/8 in channel is packed with shims",
      "3/4 in-10 coupling nut 2-1/4 long, 1 in across flats (some are 1-1/8): check the one you buy",
@@ -5458,7 +5500,7 @@
      ],
      "length": 3,
      "qty": 1,
-     "holes": "1 x 0.812 hole, centred",
+     "holes": "1 x 0.812 hole, centered",
      "weight_lb": 0.64,
      "desc": "3 x 3 x 0.25 plate"
     },
@@ -5521,7 +5563,7 @@
      ],
      "length": 6.0,
      "qty": 2,
-     "holes": "1 x 5/16 hole each, centred",
+     "holes": "1 x 5/16 hole each, 1 in from the middle of its length; turn one lug end for end so the two lags miss each other",
      "weight_lb": 1.7,
      "desc": "0.25 x 2 flat on edge, 2.125 in clear between the pair"
     },
@@ -5552,12 +5594,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.125,
      "length_in": 5.22
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.125,
      "length_in": 5.22
     },
@@ -5567,7 +5609,7 @@
      "length_in": 2.36
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 2.36
     },
@@ -5635,7 +5677,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 19357,
      "safety_factor": 2.0,
      "allowable_lb": 9678,
@@ -5725,6 +5767,8 @@
     "role": "joist",
     "tele": null,
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "joists 1-1/2 to 2 in thick: the 2-1/8 in channel is packed with shims",
      "low-carbon plain all-thread at 36 ksi yield"
@@ -5769,7 +5813,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.062 hole, centred",
+     "holes": "1 x 1.062 hole, centered",
      "weight_lb": 1.7,
      "desc": "4 x 4 x 0.375 plate"
     },
@@ -5832,7 +5876,7 @@
      ],
      "length": 6.0,
      "qty": 2,
-     "holes": "1 x 5/16 hole each, centred",
+     "holes": "1 x 5/16 hole each, 1 in from the middle of its length; turn one lug end for end so the two lags miss each other",
      "weight_lb": 1.7,
      "desc": "0.25 x 2 flat on edge, 2.125 in clear between the pair"
     },
@@ -5863,12 +5907,12 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
@@ -5878,7 +5922,7 @@
      "length_in": 3.14
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.14
     },
@@ -5946,7 +5990,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 34120,
      "safety_factor": 2.0,
      "allowable_lb": 17060,
@@ -6039,6 +6083,8 @@
      "length": 89.25,
      "grade": "SP No.2 2x4/4x4"
     },
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "No.2 Southern Pine 4x4, pressure treated (wet-service values used)",
      "1 in-8 coupling nut 2-3/4 in long"
@@ -6121,7 +6167,7 @@
      ],
      "length": 8.0,
      "qty": 1,
-     "holes": "2 x 7/16 holes on the long centre line, 3/4 in from each end",
+     "holes": "2 x 7/16 holes on the long center line, 3/4 in from each end",
      "weight_lb": 3.4,
      "desc": "4 x 8 x 3/8 plate on top of the post, long side along the beam"
     },
@@ -6165,7 +6211,7 @@
    ],
    "welds": [
     {
-     "joint": "screw to base plate, all round",
+     "joint": "screw to base plate, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.14
     },
@@ -6303,6 +6349,8 @@
      "pitch": 3.0
     },
     "post": null,
+    "rocker": null,
+    "head_nut": 0.0,
     "assumed": [
      "5/8 in A307 bolt as the pin",
      "inner pipe 58 in long, cross holes every 3 in"
@@ -6372,7 +6420,7 @@
      ],
      "length": 4,
      "qty": 1,
-     "holes": "1 x 1.312 hole, centred",
+     "holes": "1 x 1.312 hole, centered",
      "weight_lb": 2.27,
      "desc": "4 x 4 x 0.5 plate"
     },
@@ -6435,7 +6483,7 @@
      ],
      "length": 8.0,
      "qty": 1,
-     "holes": "2 x 7/16 holes on the long centre line, 3/4 in from each end",
+     "holes": "2 x 7/16 holes on the long center line, 3/4 in from each end",
      "weight_lb": 4.54,
      "desc": "4 x 8 x 0.5 head plate"
     },
@@ -6454,17 +6502,17 @@
    ],
    "welds": [
     {
-     "joint": "body pipe to base plate, all round",
+     "joint": "body pipe to base plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 9.03
     },
     {
-     "joint": "cap plate to pipe, all round",
+     "joint": "cap plate to pipe, all around",
      "fillet_leg_in": 0.154,
      "length_in": 7.46
     },
     {
-     "joint": "guide sleeve to the underside of the cap plate, all round",
+     "joint": "guide sleeve to the underside of the cap plate, all around",
      "fillet_leg_in": 0.1875,
      "length_in": 5.22
     },
@@ -6479,7 +6527,7 @@
      "length_in": 1.5
     },
     {
-     "joint": "head plate to the screw end, all round",
+     "joint": "head plate to the screw end, all around",
      "fillet_leg_in": 0.25,
      "length_in": 3.93
     }
@@ -6528,7 +6576,7 @@
      "kind": "info"
     },
     {
-     "mode": "weld: pipe to plates (fillet all round, no end bearing assumed)",
+     "mode": "weld: pipe to plates (fillet all around, no end bearing assumed)",
      "expected_onset_lb": 50287,
      "safety_factor": 2.0,
      "allowable_lb": 25144,

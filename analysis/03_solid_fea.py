@@ -2364,6 +2364,14 @@ if want("f23"):
             for r_ in rows:
                 print(r_, flush=True)
             merge_rows("fea_toe_guides.csv", pd.DataFrame(rows), ["build", "angle", "push_at", "where", "mesh_h_in", "fillet_in"])
+            # two readings on whole faces, which a second program can take on the same faces (`analysis/14_solidworks_handoff.py`)
+            U = s.field([b for b in s.read_frd(job) if b["name"] == "DISP"][-1], 3)[:n_]
+            top = np.abs(z - hg) < 1e-6
+            back = ang & (np.abs(y - tg) < 1e-6) & (x > -leg / 2 + tg + rf + KO) & (x < leg / 2 - KO) & (z > KO) & (z < hg - KO)
+            cmp_ = dict(build=key, angle=alab, push_at=at, mesh_h_in=h, fillet_in=rf, nodes=nn, guide_height_in=hg,
+                        top_move_in_per_kip=float(np.max(np.linalg.norm(U[top], axis=1))), back_face_keepout_psi_per_kip=round(float(np.nanmax(vm[back]))))
+            print(cmp_, flush=True)
+            merge_rows("fea_toe_guides_faces.csv", pd.DataFrame([cmp_]), ["build", "angle", "push_at", "mesh_h_in", "fillet_in"])
 
 # %%
 if NO_RESULTS and "ipykernel" not in sys.modules:

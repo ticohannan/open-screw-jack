@@ -394,6 +394,26 @@
    },
    "notes": []
   },
+  "osj_j1c_head_stub": {
+   "ok": true,
+   "volume_mm3": 268020.4589,
+   "bbox_mm": [
+    -50.8,
+    -76.2,
+    0.0,
+    50.8,
+    76.2,
+    111.125
+   ],
+   "steps": {
+    "stub": 18451.5344,
+    "weld": 19330.6337,
+    "head": 166814.2097,
+    "pad": 169698.0749,
+    "lugs": 268020.4589
+   },
+   "notes": []
+  },
   "osj_j1c_nut": {
    "ok": true,
    "volume_mm3": 37832.2141,
@@ -689,6 +709,44 @@
    "steps": {
     "plate": 118330.869,
     "box": 489989.4805
+   },
+   "notes": []
+  },
+  "osj_tj4_guide_250": {
+   "ok": true,
+   "volume_mm3": 231910.7633,
+   "bbox_mm": [
+    -63.5,
+    -1.587,
+    0.0,
+    63.5,
+    61.913,
+    146.05
+   ],
+   "steps": {
+    "wing": 153628.725,
+    "angle": 230443.0875,
+    "heel": 231542.0544,
+    "pad": 231910.7633
+   },
+   "notes": []
+  },
+  "osj_tj4_guide_375": {
+   "ok": true,
+   "volume_mm3": 266477.2264,
+   "bbox_mm": [
+    -63.5,
+    -1.587,
+    0.0,
+    63.5,
+    61.913,
+    146.05
+   ],
+   "steps": {
+    "wing": 153628.725,
+    "angle": 265009.5506,
+    "heel": 266108.5175,
+    "pad": 266477.2264
    },
    "notes": []
   },
@@ -1985,6 +2043,12 @@
     "{'id': 'static', 'type': 'static', 'load_case': 'bearing'}"
    ]
   },
+  "osj_j1c_head_plate": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'bearing'}"
+   ]
+  },
   "osj_m1f_fused_buckling": {
    "ok": true,
    "studies": [
@@ -2001,6 +2065,18 @@
    "ok": true,
    "studies": [
     "{'id': 'static', 'type': 'static', 'load_case': 'bearing'}"
+   ]
+  },
+  "osj_tj4_guide_250_push": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'push'}"
+   ]
+  },
+  "osj_tj4_guide_375_push": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'push'}"
    ]
   },
   "osj_ts_fused_buckling": {

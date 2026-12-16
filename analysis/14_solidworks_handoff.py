@@ -557,6 +557,41 @@ for k in rec.index:
                                     f"about {36e3 / (float(rko.loc[k, 'top_max_keepout_mpa']) / PSI) * 1000:,.0f} lbf"}], 3)
         dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
+# %% tools: one swing guide of the toe-jack carriage pushed sideways (case f23)
+gf = pd.read_csv(TAB / "fea_toe_guides_faces.csv") if (TAB / "fea_toe_guides_faces.csv").exists() else pd.DataFrame()
+if len(gf):
+    from osj.tools import toe
+    gf = gf[(gf.push_at == "center") & (gf.fillet_in == 0.25)].sort_values("mesh_h_in"); coarser = gf.groupby(["build", "angle"]).back_face_keepout_psi_per_kip.apply(lambda v: float(v.iloc[1]) if len(v) > 1 else float("nan"))
+    gf = gf.groupby(["build", "angle"]).head(1)
+    for _, g in gf.iterrows():
+        c = toe.BUILDS[g.build]; leg, _, tg = (float(v) for v in g.angle.split(" x ")); tb, tf = c.base[0], c.front[0]; hg = float(g.guide_height_in)
+        n = f"osj_{g.build.lower()}_guide_{round(tg * 1000):d}"; wd = max(toe.WING[1], leg + 0.5)
+        prm = {"leg": mm(leg), "tg": mm(tg), "hg": mm(hg), "tb": mm(tb), "wing_l": mm(toe.WING[0]), "wing_w": mm(wd), "clear": mm(toe.GUIDE_CLEAR),
+               "rf": mm(0.25), "apron_t": mm(tf), "lap": mm(toe.GUIDE_LAP), "pad_h": mm(0.03)}
+        feats = [{"id": "wing", "op": "extrude", "profile": {"rect": {"w": "wing_l", "h": "wing_w", "cx": 0, "cy": "wing_w/2 - clear"}}, "depth": "tb"},
+                 {"id": "angle", "op": "extrude", "plane": {"z": "tb"}, "depth": "hg",
+                  "profile": {"polygon": [["-leg/2", 0], ["leg/2", 0], ["leg/2", "tg"], ["-leg/2 + tg", "tg"], ["-leg/2 + tg", "leg"], ["-leg/2", "leg"]]}},
+                 {"id": "heel", "op": "fillet", "radius": "rf", "edges": {"type": "line", "parallel": "Z", "near": [mm(-leg / 2 + tg), mm(tg), mm(tb + hg / 2)], "count": 1}},
+                 {"id": "pad", "op": "extrude", "plane": {"normal": "y", "offset": 0}, "dir": "+n", "depth": "pad_h",
+                  "profile": {"rect": {"w": "apron_t", "h": "lap", "cx": 0, "cy": "tb + hg - lap/2"}}}]
+        dump(WS / "specs" / f"{n}.json", spec(n, prm, feats, "ASTM A36 Steel"))
+        st = study(f"{n}_push", n,
+                   f"Reproduction of open-screw-jack case F23 for toe-jack carriage {g.build}: one swing guide ({g.angle} angle standing on its wing) pushed sideways by the apron's edge at full lift.",
+                   {"push": {"fixtures": [{"type": "fixed", "on": "root", "note": "the wing's edge that is welded to the base plate, fixed"}],
+                             "loads": [{"type": "force", "on": "pad_face", "n": round(1000 * LBF, 1), "dir": [0, 1, 0], "note": "1,000 lbf from the apron's edge, on the top 1 in of the leg, the apron's thickness wide"}]}},
+                   [{"id": "static", "type": "static", "load_case": "push"}],
+                   {"root": {"feature": "wing", "normal": "-y"}, "pad_face": {"feature": "pad", "normal": "-y"}, "top": {"normal": "+z", "at": "zmax"},
+                    "leg_back": {"feature": "angle", "normal": "+y", "contains": [mm(leg / 4), mm(tg), mm(tb + hg / 2)]}},
+                   {"top": {"region": "top", "stat": "max"}, "back": {"region": "leg_back", "stat": "max", "keep_out_mm": 3}},
+                   [{"study": "static", "quantity": "disp_mm", "at": "top", "value": round(float(g.top_move_in_per_kip) * IN, 4), "tol_pct": 10,
+                     "closed_form": f"CalculiX C3D10, elastic, 1,000 lbf: largest movement of the guide's top face (results/tables/fea_toe_guides_faces.csv, case f23, mesh {g.mesh_h_in:g} in, {int(g.nodes):,} nodes)"},
+                    {"study": "static", "quantity": "von_mises_mpa", "at": "back", "value": round(float(g.back_face_keepout_psi_per_kip) * PSI, 1), "tol_pct": 15,
+                     "closed_form": f"CalculiX, same run: largest von Mises on the outer face of the pushed leg, nodes within 3 mm of the face's edges left out"
+                                    + (f" ({coarser[(g.build, g.angle)] * PSI:.1f} MPa at the next coarser mesh). " if coarser[(g.build, g.angle)] == coarser[(g.build, g.angle)] else ". ") +
+                                    f"Hand value for scale: 1,000 lbf x {hg - toe.GUIDE_LAP / 2:g} in over the angle's section modulus = {1000 * (hg - toe.GUIDE_LAP / 2) / toe.angle_S(leg, tg) * PSI:.0f} MPa at the foot"}],
+                   round(tg * 25.4 / 2.5, 1))
+        dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+
 # %% everything about every design, in inches and pounds
 def clean(o):
     if dataclasses.is_dataclass(o):
