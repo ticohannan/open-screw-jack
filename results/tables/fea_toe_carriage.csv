@@ -419,11 +419,17 @@ TJ4 collars 1.5x0.237 sleeve contact toe edge,carriage,"mast wall, inside",0.2,1
 TJ4 collars 1.5x0.237 sleeve contact toe edge,carriage,"sleeve collars, outside",0.2,178994,2565.0,,13650.0
 TJ4 collars 1.5x0.237 sleeve contact toe edge,carriage,"sleeve wall, outside",0.2,178994,1304.0,,26840.0
 TJ4 collars 1.5x0.237 sleeve contact toe edge,carriage,toe,0.2,178994,2628.0,2222.0,13700.0
+TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,apron,0.15,355888,4726.0,3111.0,7620.0
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,apron,0.2,179410,4739.0,3111.0,7600.0
+TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,arms,0.15,355888,2114.0,2031.0,17030.0
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,arms,0.2,179410,1804.0,2031.0,19960.0
+TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,"mast wall, inside",0.15,355888,3593.0,,9740.0
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,"mast wall, inside",0.2,179410,3344.0,,10470.0
+TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve collars, outside",0.15,355888,3264.0,,10720.0
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve collars, outside",0.2,179410,3269.0,,10710.0
+TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve wall, outside",0.15,355888,1706.0,,20510.0
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve wall, outside",0.2,179410,1669.0,,20970.0
+TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,toe,0.15,355888,3238.0,2222.0,11120.0
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,toe,0.2,179410,3201.0,2222.0,11240.0
 TJ4 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.15,319884,4789.0,4479.0,7520.0
 TJ4 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.2,174520,4261.0,4479.0,8450.0
