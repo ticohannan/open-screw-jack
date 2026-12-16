@@ -96,7 +96,12 @@ Bold: the ground holds less than the raker. A second 4x4 sole beside the first, 
 
 ## Pads on clay: solid model
 
-Case f22 (`analysis/03_solid_fea.py`): each kit pad on clay, loaded to failure of the ground. Not run yet; until it is, the figures above use the kit's footprint.
+Case f22 (`analysis/03_solid_fea.py`) puts each kit pad under a jack's base plate on a block of clay (undrained: elastic, then plastic at the clay's shear strength), layers and ground in contact so they can part, and loads it until the plate has settled 10 % of the pad's width. The model's allowable is that load over 3; the kit's figure is the soil case's pressure on the kit's footprint. A ratio above 1 means the boards spread the load farther on this clay than the kit assumes.
+
+| pad | soil | mesh, in | nodes | ultimate, lb | how | model allowable | kit figure | ratio | settlement at the kit figure, in |
+|---|---|---|---|---|---|---|---|---|---|
+| A | hou_worst | 0.5 | 62,151 | 7,007 | settlement 10 % of width | 2,336 | 1,780 | 1.31 | 0.063 |
+| A | hou_worst | 1 | 11,118 | 7,466 | settlement 10 % of width | 2,489 | 1,780 | 1.40 | 0.063 |
 
 ## Method and limits
 
