@@ -1860,6 +1860,9 @@ if want("f20"):
             key = f"{key} weld {F20_WELD}"
         if F20_TOE:
             key = f"{key} toe {F20_TOE}"
+        F20_HEEL = float(os.environ.get("OSJ_F20_HEEL", "0"))       # in, a trial: toe and apron as one rolled angle, with this fillet radius in the corner the beam sits in; the beam bears beyond the fillet
+        if F20_HEEL:
+            key = f"{key} heel {F20_HEEL:g}"
         if F20_PAD:
             key = f"{key} pad {F20_PAD}"
         J = c.J; ta, ha = c.arm; tf, wf = c.front; tb, wb = c.base; m, sl = c.mast_pipe, c.sleeve_pipe
@@ -1884,12 +1887,16 @@ if want("f20"):
                 s.box(-1.6, -(sl.OD / 2 - 0.08 + ta), c.z_seat, 3.2, 2 * (sl.OD / 2 - 0.08 + ta), toe.SEAT_T, "STEEL", h)
                 s.box(c.x_apron, -wf / 2, zt + tf, tf, wf, c.apron_len, "STEEL", h)
                 s.box(c.x_apron, -wf / 2, zt, c.toe_len, wf, tf, "STEEL", h)
+                if F20_HEEL:
+                    b_ = s.occ.addBox(c.x_apron + tf, -wf / 2, zt + tf, F20_HEEL, wf, F20_HEEL); c_ = s.occ.addCylinder(c.x_apron + tf + F20_HEEL, -wf / 2 - 1.0, zt + tf + F20_HEEL, 0, wf + 2.0, 0, F20_HEEL)
+                    s.vols.append((s.occ.cut([(3, b_)], [(3, c_)])[0][0][1], "STEEL", min(h, F20_HEEL / 4)))       # the fillet sized from its radius: a coarser curved face inverts elements
+                fp0 = max(0.05, F20_HEEL)                                       # the beam's footprint starts this far from the apron's face
                 if F20_TOE == "tip":
                     s.box(c.x_apron + tf + 0.05 + 2 * (c.lip - 0.1) / 3, -wf / 2 + 0.05, zt + tf, (c.lip - 0.1) / 3, wf - 0.1, 0.03, "STEEL", h)
                 elif F20_TOE == "edge":
                     s.box(c.x_apron + tf + 0.05, wf / 2 - 0.05 - (wf - 0.1) / 3, zt + tf, c.lip - 0.1, (wf - 0.1) / 3, 0.03, "STEEL", h)
                 else:
-                    s.box(c.x_apron + tf + 0.05, -wf / 2 + 0.05, zt + tf, c.lip - 0.1, wf - 0.1, 0.03, "STEEL", h)  # the beam's footprint on the lip
+                    s.box(c.x_apron + tf + fp0, -wf / 2 + 0.05, zt + tf, c.lip - 0.05 - fp0, wf - 0.1, 0.03, "STEEL", h)  # the beam's footprint on the lip
                 if F20_COL:
                     cl_, ct_ = (float(v) for v in F20_COL.split(","))
                     for z0_ in (zs, zs + c.sleeve_len - cl_):
@@ -1926,6 +1933,10 @@ if want("f20"):
                 reg = dict(apron=((x >= c.x_apron - 1e-6) & (x <= c.x_apron + tf + 1e-6) & (z > zt + tf + 1.0) & (z < c.z_seat - 0.5), "apron: tension", FY := 36e3),
                            toe=((np.abs(z - zt) < 1e-6) & (x > c.x_apron + tf + KO) & (np.abs(y) < wf / 2 - KO), "toe plate", 36e3),
                            arms=((z >= za - 1e-6) & (x > c.x_mast + sl.OD / 2 + KO) & (x < -1.6 - KO) & (np.abs(y) > sl.OD / 2 - 0.09), "arms", 36e3))
+                if F20_HEEL:                                                  # the rolled corner: everything within the fillet's reach of it, the fillet's own surface included
+                    hm_ = (x > c.x_apron - 1e-6) & (x < c.x_apron + tf + F20_HEEL + 1e-6) & (z > zt - 1e-6) & (z < zt + tf + F20_HEEL + 1e-6) & (np.abs(y) < wf / 2 - KO)
+                    fv = float(np.nanmax(vm[hm_]))
+                    rows.append(dict(build=key_c, model="carriage", where="heel of the rolled angle", mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=float("nan"), first_yield_lb=round(36e3 / fv * 1000, -1)))
                 if F20_SLV == "contact":                                      # the walls where the sleeve's ends bear, read on the faces away from the contact line
                     rr_ = np.hypot(x - c.x_mast, y); ri_m = m.ID / 2 - (m.OD / 2 - (sl.ID / 2 - GAPS))
                     for nm, mask, fy in ((("sleeve wall, outside", (np.abs(rr_ - sl.OD / 2) < 2e-3) & (np.abs(y) < sl.OD / 4) & (z > zs + KO) & (z < zs + c.sleeve_len - KO), toe.FY_PIPE),
