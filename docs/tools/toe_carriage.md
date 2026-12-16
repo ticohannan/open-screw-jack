@@ -251,6 +251,10 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | sleeve wall, outside | 2,186 | no hand check | none | 16,010 lb (71.2 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 203,107 | toe | 3,869 | 2,667 | 1.45 | 9,310 lb (41.4 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.3 in (7.6 mm) | 83,161 | toe | 3,820 | 2,667 | 1.43 | 9,430 lb (41.9 kN) |
+| TJ12 collars 1.5x0.237 toe tip heel 0.5 | carriage | 0.15 in (3.8 mm) | 360,300 | apron | 5,602 | 3,556 | 1.58 | 6,430 lb (28.6 kN) |
+| TJ12 collars 1.5x0.237 toe tip heel 0.5 | carriage | 0.15 in (3.8 mm) | 360,300 | arms | 5,535 | 2,500 | 2.21 | 6,500 lb (28.9 kN) |
+| TJ12 collars 1.5x0.237 toe tip heel 0.5 | carriage | 0.15 in (3.8 mm) | 360,300 | heel of the rolled angle | 6,702 | no hand check | none | 5,370 lb (23.9 kN) |
+| TJ12 collars 1.5x0.237 toe tip heel 0.5 | carriage | 0.15 in (3.8 mm) | 360,300 | toe | 3,331 | 2,667 | 1.25 | 10,810 lb (48.1 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.15 in (3.8 mm) | 388,569 | base plate | 5,322 | 4,934 | 1.08 | 6,760 lb (30.1 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 214,197 | base plate | 4,999 | 4,934 | 1.01 | 7,200 lb (32.0 kN) |
 | TJ12 doubler 0.5 edge weld fillet pad contact | mast and base | 0.3 in (7.6 mm) | 105,918 | base plate | 5,191 | 4,934 | 1.05 | 6,930 lb (30.8 kN) |
@@ -496,6 +500,10 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 base 1x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 177,305 | mast weld, on the throat | 3,508 | 3,541 | 0.99 | 5,990 lb (26.6 kN) |
 | TJ4 base 1x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 177,305 | pad under the plate | 50 | 32 | 1.56 | 7,640 lb (34.0 kN) |
 | TJ4 base 1x8+2 weld fillet pad contact | mast and base | 0.2 in (5.1 mm) | 177,305 | pad under the plate, mean over 1 in (25.4 mm) square | 27 | 32 | 0.83 | 14,180 lb (63.1 kN) |
+| TJ4 collars 1.5x0.237 heel 0.5 | carriage | 0.15 in (3.8 mm) | 320,626 | apron | 3,657 | 3,111 | 1.18 | 9,840 lb (43.8 kN) |
+| TJ4 collars 1.5x0.237 heel 0.5 | carriage | 0.15 in (3.8 mm) | 320,626 | arms | 3,689 | 2,031 | 1.82 | 9,760 lb (43.4 kN) |
+| TJ4 collars 1.5x0.237 heel 0.5 | carriage | 0.15 in (3.8 mm) | 320,626 | heel of the rolled angle | 4,465 | no hand check | none | 8,060 lb (35.9 kN) |
+| TJ4 collars 1.5x0.237 heel 0.5 | carriage | 0.15 in (3.8 mm) | 320,626 | toe | 1,731 | 2,222 | 0.78 | 20,800 lb (92.5 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.15 in (3.8 mm) | 356,610 | apron | 3,236 | 3,111 | 1.04 | 11,130 lb (49.5 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | apron | 3,241 | 3,111 | 1.04 | 11,110 lb (49.4 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | apron | 3,231 | 3,111 | 1.04 | 11,140 lb (49.6 kN) |
@@ -703,6 +711,10 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ12 | collars 1.5x0.237 sleeve contact toe tip | sleeve collars, outside | 0.2 in (5.1 mm) | 4,461 | not run | - | 7,850 lb (34.9 kN) |
 | TJ12 | collars 1.5x0.237 sleeve contact toe tip | sleeve wall, outside | 0.2 in (5.1 mm) | 1,941 | not run | - | 18,030 lb (80.2 kN) |
 | TJ12 | collars 1.5x0.237 sleeve contact toe tip | toe | 0.2 in (5.1 mm) | 3,869 | 2,145 | 1.80 | 9,310 lb (41.4 kN) |
+| TJ12 | collars 1.5x0.237 toe tip heel 0.5 | apron | 0.15 in (3.8 mm) | 5,602 | 3,770 | 1.49 | 6,430 lb (28.6 kN) |
+| TJ12 | collars 1.5x0.237 toe tip heel 0.5 | arms | 0.15 in (3.8 mm) | 5,535 | 4,728 | 1.17 | 6,500 lb (28.9 kN) |
+| TJ12 | collars 1.5x0.237 toe tip heel 0.5 | heel of the rolled angle | 0.15 in (3.8 mm) | 6,702 | not run | - | 5,370 lb (23.9 kN) |
+| TJ12 | collars 1.5x0.237 toe tip heel 0.5 | toe | 0.15 in (3.8 mm) | 3,331 | 2,215 | 1.50 | 10,810 lb (48.1 kN) |
 | TJ12 | doubler 0.5 edge weld fillet pad contact | base plate | 0.15 in (3.8 mm) | 5,322 | 321 | 16.58 | 6,760 lb (30.1 kN) |
 | TJ12 | doubler 0.5 edge weld fillet pad contact | mast | 0.15 in (3.8 mm) | 5,369 | 3,215 | 1.67 | 6,520 lb (29.0 kN) |
 | TJ12 | doubler 0.5 edge weld fillet pad contact | mast weld, on the throat | 0.15 in (3.8 mm) | 2,828 | not run | - | 7,430 lb (33.1 kN) |
@@ -753,6 +765,10 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ12 | weld fillet pad contact | mast | 0.15 in (3.8 mm) | 9,356 | 3,215 | 2.91 | 3,740 lb (16.6 kN) |
 | TJ12 | weld fillet pad contact | mast weld, on the throat | 0.15 in (3.8 mm) | 4,791 | not run | - | 4,380 lb (19.5 kN) |
 | TJ12 | weld fillet pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 47 | 52 | 0.91 | 8,060 lb (35.9 kN) |
+| TJ4 | collars 1.5x0.237 heel 0.5 | apron | 0.15 in (3.8 mm) | 3,657 | 3,235 | 1.13 | 9,840 lb (43.8 kN) |
+| TJ4 | collars 1.5x0.237 heel 0.5 | arms | 0.15 in (3.8 mm) | 3,689 | 3,550 | 1.04 | 9,760 lb (43.4 kN) |
+| TJ4 | collars 1.5x0.237 heel 0.5 | heel of the rolled angle | 0.15 in (3.8 mm) | 4,465 | not run | - | 8,060 lb (35.9 kN) |
+| TJ4 | collars 1.5x0.237 heel 0.5 | toe | 0.15 in (3.8 mm) | 1,731 | 1,812 | 0.96 | 20,800 lb (92.5 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | apron | 0.15 in (3.8 mm) | 3,236 | 3,235 | 1.00 | 11,130 lb (49.5 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | arms | 0.15 in (3.8 mm) | 1,676 | 3,550 | 0.47 | 21,480 lb (95.5 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | mast wall, inside | 0.15 in (3.8 mm) | 2,848 | not run | - | 12,290 lb (54.7 kN) |
