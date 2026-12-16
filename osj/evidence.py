@@ -179,6 +179,14 @@ TOOLS = [
               "Cut list, build and use steps, a drawing.",
          missing="Bending strengths of all but the 4x4 are recalled values. The wall bridging between needles, the rim's nails, the jacks standing free under a needle that can move, and the soil in a wet trench "
                  "are not checked. 2x8, 2x10 and 2x12 prices not read. No steel needle. No solid model. Not built, no test."),
+    dict(id="lift_plan", title="Lift-sequence planner", page="tools/lift_plan.md",
+         done="A planner that turns a level survey of one beam line into passes of jack turns grouped in sessions: each pass moves a jack at most 1/4 in, no jack gets ahead of a "
+              "neighbor by more than a set angular distortion in a session, and each pass is solved as a continuous beam on the jacks with the moves imposed (jack loads against the "
+              "leading-jack load, beam bending against its allowable or 1.10 of its stress before the lift). Checks: loads sum to the line load, a uniform lift changes nothing, "
+              "one raised end matches the three-moment closed form. An example survey is worked on the page.",
+         missing="One beam line only: joists and neighboring lines are not modeled. The distortion limit and the load duration factor are recalled values. Relaxation of the beam between "
+                 "sessions is assumed, not measured; the page prints the stress without it. The jacks' pads are taken as unyielding. Not used on a house yet.",
+         ),
     dict(id="rakers", title="Raker shores against a wall", page="tools/rakers.md",
          done="Hand: the three forces at the insertion point, and what each part of a solid-sole 4x4 raker takes with ordinary nail values in wet wood: the raker as a column, the top and bottom cleats' nails, "
               "the wall plate's nails to its stud, bearing of the raker's end; three heights, 45 and 60 degrees, against the published rating. Statics checked by a direct solution. Cut list, build and use steps, a drawing.",
