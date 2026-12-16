@@ -100,7 +100,11 @@ Case f22 (`analysis/03_solid_fea.py`) puts each kit pad under a jack's base plat
 
 | pad | soil | mesh, in | nodes | ultimate, lb | how | model allowable | kit figure | ratio | settlement at the kit figure, in |
 |---|---|---|---|---|---|---|---|---|---|
+| A | clay | 0.5 | 62,151 | 9,503 | settlement 10 % of width | 3,168 | 2,459 | 1.29 | 0.070 |
 | A | clay | 0.75 | 21,878 | 10,010 | settlement 10 % of width | 3,337 | 2,459 | 1.36 | 0.070 |
+| A | hou_bayou | 0.5 | 62,151 | 4,224 | settlement 10 % of width | 1,408 | 1,092 | 1.29 | 0.056 |
+| A | hou_bayou | 0.75 | 21,878 | 4,499 | settlement 10 % of width | 1,500 | 1,092 | 1.37 | 0.056 |
+| A | hou_typ | 0.5 | 62,151 | 15,257 | settlement 10 % of width | 5,086 | 3,950 | 1.29 | 0.082 |
 | A | hou_typ | 0.75 | 21,878 | 15,641 | settlement 10 % of width | 5,214 | 3,950 | 1.32 | 0.082 |
 | A | hou_worst | 0.5 | 62,151 | 7,007 | settlement 10 % of width | 2,336 | 1,780 | 1.31 | 0.063 |
 | A | hou_worst | 0.75 | 21,878 | 7,333 | settlement 10 % of width | 2,444 | 1,780 | 1.37 | 0.064 |
@@ -116,6 +120,7 @@ Case f22 (`analysis/03_solid_fea.py`) puts each kit pad under a jack's base plat
 | B | hou_worst | 1 | 28,001 | 15,929 | settlement 10 % of width | 5,310 | 4,556 | 1.17 | 0.120 |
 | C | clay | 0.5 | 285,140 | 27,043 | settlement 10 % of width | 9,014 | 8,405 | 1.07 | 0.162 |
 | C | clay | 0.75 | 89,521 | 29,046 | last converged load (lower bound) | 9,682 | 8,405 | 1.15 | 0.163 |
+| C | hou_typ | 0.75 | 89,521 | 45,830 | settlement 10 % of width | 15,277 | 13,499 | 1.13 | 0.196 |
 | C | hou_worst | 0.5 | 285,140 | 19,750 | settlement 10 % of width | 6,583 | 6,083 | 1.08 | 0.145 |
 | C | hou_worst | 0.75 | 89,521 | 20,067 | settlement 10 % of width | 6,689 | 6,083 | 1.10 | 0.237 |
 | C | hou_worst | 0.75 | 89,521 | 21,022 | last converged load (lower bound) | 7,007 | 6,083 | 1.15 | 0.146 |
