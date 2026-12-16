@@ -194,6 +194,13 @@ TOOLS = [
          missing="The block limits are a rule written for manufactured homes, not a design for this house. The plain-concrete strength, load factor, bag yield and cure time are recalled values. "
                  "No sideways load, no check of old piers left in place, no price for concrete mix, plates or shims; block prices are not from a Houston store. No solid model. Not built, no test.",
          ),
+    dict(id="wind", title="Wind on a house standing on jacks and cribs", page="tools/wind.md",
+         done="Hand: the wind's push on the worked house at gust speeds of 30 to 90 mph by the velocity-pressure method, in a town and on open ground, with roof uplift taken off the weight; "
+              "the gust at which each support lets go (friction of 0.2 to 0.5, a free-standing jack or a crib rocking about its base) and a working gust 1.5 below it; the speed at which the windward line lifts; "
+              "the number of rakers for the push on each soil case; use steps tied to the forecast gust.",
+         missing="Wall and roof coefficients and the basic wind speeds are recalled values; the roof pitch and the house's weights are assumptions. A static push only: buffeting of a house that can rock "
+                 "and wind under the raised floor are not modeled. Friction values are handbook ranges. No cable, come-along or pipe-strut bracing. No earthquake. Not tested.",
+         ),
     dict(id="rakers", title="Raker shores against a wall", page="tools/rakers.md",
          done="Hand: the three forces at the insertion point, and what each part of a solid-sole 4x4 raker takes with ordinary nail values in wet wood: the raker as a column, the top and bottom cleats' nails, "
               "the wall plate's nails to its stud, bearing of the raker's end; three heights, 45 and 60 degrees, against the published rating. Statics checked by a direct solution. Cut list, build and use steps, a drawing.",

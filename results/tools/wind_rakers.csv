@@ -1,0 +1,36 @@
+soil,soil_key,per_raker_lb,gust_mph,n,n_gable
+sand or gravelly soil (code value),sand,1505.156885507274,30,1,1
+sand or gravelly soil (code value),sand,1505.156885507274,40,2,1
+sand or gravelly soil (code value),sand,1505.156885507274,50,3,2
+sand or gravelly soil (code value),sand,1505.156885507274,60,4,2
+sand or gravelly soil (code value),sand,1505.156885507274,70,5,3
+sand or gravelly soil (code value),sand,1505.156885507274,80,6,3
+sand or gravelly soil (code value),sand,1505.156885507274,90,8,4
+clay or silt (code value),clay,1505.156885507274,30,1,1
+clay or silt (code value),clay,1505.156885507274,40,2,1
+clay or silt (code value),clay,1505.156885507274,50,3,2
+clay or silt (code value),clay,1505.156885507274,60,4,2
+clay or silt (code value),clay,1505.156885507274,70,5,3
+clay or silt (code value),clay,1505.156885507274,80,6,3
+clay or silt (code value),clay,1505.156885507274,90,8,4
+"Houston upland clay, typical",hou_typ,1505.156885507274,30,1,1
+"Houston upland clay, typical",hou_typ,1505.156885507274,40,2,1
+"Houston upland clay, typical",hou_typ,1505.156885507274,50,3,2
+"Houston upland clay, typical",hou_typ,1505.156885507274,60,4,2
+"Houston upland clay, typical",hou_typ,1505.156885507274,70,5,3
+"Houston upland clay, typical",hou_typ,1505.156885507274,80,6,3
+"Houston upland clay, typical",hou_typ,1505.156885507274,90,8,4
+"Houston upland clay, worst",hou_worst,1193.5686716027676,30,2,1
+"Houston upland clay, worst",hou_worst,1193.5686716027676,40,2,1
+"Houston upland clay, worst",hou_worst,1193.5686716027676,50,3,2
+"Houston upland clay, worst",hou_worst,1193.5686716027676,60,5,3
+"Houston upland clay, worst",hou_worst,1193.5686716027676,70,6,3
+"Houston upland clay, worst",hou_worst,1193.5686716027676,80,8,4
+"Houston upland clay, worst",hou_worst,1193.5686716027676,90,10,5
+Houston bayou or gully edge,hou_bayou,732.3471740554565,30,2,1
+Houston bayou or gully edge,hou_bayou,732.3471740554565,40,3,2
+Houston bayou or gully edge,hou_bayou,732.3471740554565,50,5,3
+Houston bayou or gully edge,hou_bayou,732.3471740554565,60,7,4
+Houston bayou or gully edge,hou_bayou,732.3471740554565,70,10,5
+Houston bayou or gully edge,hou_bayou,732.3471740554565,80,12,6
+Houston bayou or gully edge,hou_bayou,732.3471740554565,90,16,8

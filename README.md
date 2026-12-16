@@ -64,6 +64,7 @@ Start here:
 | Raker shores against a wall | [`docs/tools/rakers.md`](docs/tools/rakers.md) |
 | Lift-sequence planner: from a level survey to turns of the jacks | [`docs/tools/lift_plan.md`](docs/tools/lift_plan.md) |
 | Permanent piers: block, pad, cap and shims for each soil | [`docs/tools/piers.md`](docs/tools/piers.md) |
+| Wind on a house standing on jacks and cribs: what holds, and how many rakers | [`docs/tools/wind.md`](docs/tools/wind.md) |
 | Pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
 | Welded, rocker and loose heads | [`docs/head_options.md`](docs/head_options.md) |
 | Coring press for the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
@@ -216,6 +217,7 @@ python analysis/tools/T06_needles.py
 python analysis/tools/T07_rakers.py
 python analysis/tools/T08_lift_plan.py
 python analysis/tools/T09_piers.py
+python analysis/tools/T10_wind.py
 python analysis/29_soil.py
 python analysis/22_guide.py
 python analysis/23_evidence.py
