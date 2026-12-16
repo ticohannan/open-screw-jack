@@ -987,6 +987,15 @@ What the search showed:
 
 Steel from a Houston steel yard that sells cut lengths over the counter ([SSLP] in [`bibliography.md`](../bibliography.md)); 3/4 in (19 mm) flat bar and 3-1/2 in (88.9 mm) pipe are priced by weight (estimate) until a listing is read. The bottle jacks are Harbor Freight store items ([HF-BJ4], [HF-BJ12]).
 
+### Fabrication sheets and solid model
+
+| build | sheets to print | solid model | steel in the model | steel in the cut list |
+|---|---|---|---|---|
+| TJ4 | [US Letter](../fab/TJ4_letter.pdf), [A4](../fab/TJ4_a4.pdf) (3 sheets: arrangement, cut list, build steps) | [`cad/step/toe_TJ4.step`](../../cad/step/toe_TJ4.step) | 74 lb (329 N) | 74 lb (328 N) |
+| TJ12 | [US Letter](../fab/TJ12_letter.pdf), [A4](../fab/TJ12_a4.pdf) (3 sheets: arrangement, cut list, build steps) | [`cad/step/toe_TJ12.step`](../../cad/step/toe_TJ12.step) | 91 lb (403 N) | 91 lb (403 N) |
+
+The sheets and the STEP assembly are made from the same definition as this page (`osj/tools/toe_cad.py`, `osj/tools/toe_fab.py`); the model's weight against the cut list's is the check that they agree. The jack in the model is an outline, not the maker's geometry.
+
 ## Build steps
 
 The welds are sized for a small stick or flux-cored welder (about 70 A, 3/32 in (2.4 mm) rods or 0.030 in (0.8 mm) wire): fillets over 3/16 in (4.8 mm) and both groove joints are laid in passes, slag cleaned between passes; no weld is counted for penetration past its bevel.
@@ -1000,7 +1009,7 @@ The welds are sized for a small stick or flux-cored welder (about 70 A, 3/32 in 
 4. **Arms to sleeve:** clamp the two arms on edge against the sides of the sleeve, flush with its top end, parallel and level; weld each arm to the sleeve with a 1/4 in (6.3 mm) fillet along the top and bottom edges of the arm.
 5. **Seat plate:** weld it across the underside of the arms, centered where the ram will be, 1/4 in (6.3 mm) fillet all around each arm. Its underside is the face the ram pushes on: keep it flat and free of spatter.
 6. **Apron:** bevel the foot of the apron 45 deg on both faces, 0.375 in (9.5 mm) deep each side, to a sharp edge. Butt the arms' front ends against the back of the apron at its top, square, and weld each arm to it with 1/4 in (6.3 mm) fillets on both sides.
-7. **Toe:** set the apron's beveled foot on the back end of the toe plate, square, the toe pointing forward. Fill each bevel in passes, root first, alternating sides to keep the apron square, and finish with a 1/4 in (6.3 mm) cover fillet each side. The check counts only the bevel's depth less 1/8 in (3.2 mm) on each side, so the middle need not fuse. This is the joint the tool depends on: no undercut, no cold lap; grind out and reweld anything doubtful.
+7. **Toe:** set the apron's beveled foot on the back end of the toe plate, square, the toe pointing forward. Fill each bevel in passes, root first, alternating sides to keep the apron square, and finish with a 1/4 in (6.3 mm) cover fillet each side. The check counts only the bevels and the cover fillets, with 1/8 in (3.2 mm) taken off each side's throat, so the middle need not fuse. This is the joint the tool depends on: no undercut, no cold lap; grind out and reweld anything doubtful.
 8. **Fit:** slide the sleeve onto the mast, stand the jack on the base plate under the seat plate, and check that the toe clears the base plate by 1/8 in (3.2 mm) with the jack down and that the frame runs up the mast without binding.
 8a. **Guides:** with the jack down and the frame on the mast, stand a guide on each wing beside the apron's foot, one leg against the apron's side with a 0.0625 in (1.6 mm) shim between. Weld each guide's foot all around with 0.25 in (6.3 mm) fillets, in passes. Take out the shims and run the frame up and down: the apron must slide between the guides without binding.
 9. **Finish:** paint everything except the mast and the sleeve's bore; grease those.

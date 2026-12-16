@@ -491,3 +491,38 @@ BUILDS = {
     "TJ12": Carriage("TJ12", "HF12", mast="3", sleeve_len=8.0, arm=(0.375, 4.0), front=(0.75, 6.0), lip=3.0, base=(0.75, 6.0), base_fwd=2.0,
                      collar=(1.5, 0.237), doubler=0.75, guides="wings", note="for the 12 ton low-profile jack: sized for the braced load of the worked house and just short of it; TJ4 is the build to make for that house"),
 }
+
+
+def weld_note():
+    """The sentence on the welder that heads the build steps."""
+    return (f"The welds are sized for a small stick or flux-cored welder (about {WELDER_AMPS} A, 3/32 in rods or 0.030 in wire): fillets over 3/16 in and both groove joints are laid in passes, "
+      "slag cleaned between passes; no weld is counted for penetration past its bevel.")
+
+
+def build_steps():
+    """Build steps of the carriages as built (BUILDS), in order; the page and the fabrication sheets both print these."""
+    return [
+"1. **Measure the jack.** Base length and width, height with the ram and screw down, where the ram sits on the base, and the hydraulic stroke. If any differs from the table above, stop: the cut list is for the jack as listed.",
+      "2. **Cut** every piece. Square both ends of both pipes; deburr the sleeve's bore so it slides on the mast.",
+      *([f"2a. **Doubler** (TJ4): lay the doubler on the base plate, flush with its back end and both sides, clamp it flat, and weld it all around with {DOUBLER_WELD:g} in fillets "
+          "(the front edge, at the jack's front, included). The mast and the jack stand on the doubler, not on the plate."]
+        if any(c_.doubler for c_ in BUILDS.values()) else []),
+      *([f"2b. **Wings:** bevel one long edge of each wing 45 deg from both faces, {BUILDS['TJ4'].base[0] / 2:g} in deep each side, to a sharp edge. Butt each wing against a side edge of the base plate, "
+          f"top and bottom flush, centered on where the apron's foot will stand ({WING[0]:g} in long along the plate). Clamp both to a flat table and fill both bevels in passes, alternating sides. "
+          "Grind the underside flush so the plate sits flat on its pad."] if any(c_.guides == "wings" for c_ in BUILDS.values()) else []),
+      "3. **Mast:** stand the mast square on the base plate (on the doubler, where there is one) at its place behind the jack, tack at four points, check square both ways, then weld all around with a fillet as large as the pipe's wall, in two passes.",
+      *(["3a. **Sleeve collars:** slide one collar over each end of the sleeve, flush with the sleeve's end, and weld each collar to the sleeve with a 3/16 in fillet on both edges. "
+          "The collars are cut from the next pipe size up; one 6\" Sch 40 black nipple gives both (TJ4: 3-1/2\" [FERG-NIP]; TJ12: 4\", priced by weight), and a threaded end may stay on a collar's outside. Do not use galvanized pipe: zinc must not be welded. "
+          f"The collar's bore is {min((Pipe(SLEEVE_OF[SLEEVE_OF[c_.mast]]).ID - c_.sleeve_pipe.OD) / 2 for c_ in BUILDS.values() if c_.collar):.3f} in bigger than the sleeve on the radius: file down any weld seam inside it until it slides on. Clean the sleeve's bore of spatter afterwards so it still slides on the mast."] if any(c_.collar for c_ in BUILDS.values()) else []),
+      "4. **Arms to sleeve:** clamp the two arms on edge against the sides of the sleeve, flush with its top end, parallel and level; weld each arm to the sleeve with a 1/4 in fillet along the top and bottom edges of the arm.",
+      "5. **Seat plate:** weld it across the underside of the arms, centered where the ram will be, 1/4 in fillet all around each arm. Its underside is the face the ram pushes on: keep it flat and free of spatter.",
+      f"6. **Apron:** bevel the foot of the apron 45 deg on both faces, {BUILDS['TJ4'].front[0] / 2:g} in deep each side, to a sharp edge. Butt the arms' front ends against the back of the apron at its top, square, and weld each arm to it with 1/4 in fillets on both sides.",
+      "7. **Toe:** set the apron's beveled foot on the back end of the toe plate, square, the toe pointing forward. Fill each bevel in passes, root first, alternating sides to keep the apron square, "
+      "and finish with a 1/4 in cover fillet each side. The check counts only the bevels and the cover fillets, with 1/8 in taken off each side's throat, so the middle need not fuse. "
+      "This is the joint the tool depends on: no undercut, no cold lap; grind out and reweld anything doubtful.",
+      "8. **Fit:** slide the sleeve onto the mast, stand the jack on the base plate under the seat plate, and check that the toe clears the base plate by 1/8 in with the jack down and that the frame runs up the mast without binding.",
+      *([f"8a. **Guides:** with the jack down and the frame on the mast, stand a guide on each wing beside the apron's foot, one leg against the apron's side with a {GUIDE_CLEAR:g} in shim between. "
+          f"Weld each guide's foot all around with {GUIDE_WELD:g} in fillets, in passes. Take out the shims and run the frame up and down: the apron must slide between the guides without binding."]
+        if any(c_.guides for c_ in BUILDS.values()) else []),
+      "9. **Finish:** paint everything except the mast and the sleeve's bore; grease those.",
+    ]

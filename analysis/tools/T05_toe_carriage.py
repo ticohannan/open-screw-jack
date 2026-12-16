@@ -170,6 +170,25 @@ for key, c in toe.BUILDS.items():
     draw(key, c)
 
 # %% [markdown]
+# ## Fabrication sheets and solid model
+# One PDF per build in US Letter and A4 (`docs/fab/`), and a STEP assembly made from the same definition (`cad/step/`).
+
+# %%
+from osj import fab
+from osj.cost import STEEL_LB_IN3
+from osj.tools import toe_cad, toe_fab
+FAB_DIR, STEP_DIR = ROOT / "docs/fab", ROOT / "cad/step"
+frow = []
+for key, c in toe.BUILDS.items():
+    toe_cad.assembly(c).save(str(STEP_DIR / f"toe_{key}.step"))
+    r = dict(build=key, step=f"cad/step/toe_{key}.step", model_steel_lb=round(toe_cad.steel_volume(c) * STEEL_LB_IN3, 1), cut_list_lb=round(c.weight(), 1))
+    for size in fab.SIZES:
+        r[f"{size}_pages"] = toe_fab.make(c, FAB_DIR / f"{key}_{size}.pdf", size)
+    frow.append(r)
+fabt = pd.DataFrame(frow); fabt.to_csv(TAB / "toe_fab.csv", index=False); print(fabt.to_string(index=False))
+assert (abs(fabt.model_steel_lb - fabt.cut_list_lb) < 0.5).all()
+
+# %% [markdown]
 # ## Page
 
 # %%
@@ -387,32 +406,15 @@ for key in builds.build:
     L.append("")
 L += ["Steel from a Houston steel yard that sells cut lengths over the counter ([SSLP] in [`bibliography.md`](../bibliography.md)); 3/4 in flat bar and 3-1/2 in pipe are priced by weight (estimate) until a listing is read. "
       "The bottle jacks are Harbor Freight store items ([HF-BJ4], [HF-BJ12]).", "",
+      "### Fabrication sheets and solid model", "",
+      "| build | sheets to print | solid model | steel in the model | steel in the cut list |", "|---|---|---|---|---|",
+      *[f"| {r.build} | [US Letter](../fab/{r.build}_letter.pdf), [A4](../fab/{r.build}_a4.pdf) ({r.letter_pages} sheets: arrangement, cut list, build steps) | [`{r.step}`](../../{r.step}) | {lbf(r.model_steel_lb)} | {lbf(r.cut_list_lb)} |"
+        for r in fabt.itertuples()], "",
+      "The sheets and the STEP assembly are made from the same definition as this page (`osj/tools/toe_cad.py`, `osj/tools/toe_fab.py`); the model's weight against the cut list's is the check that they agree. "
+      "The jack in the model is an outline, not the maker's geometry.", "",
       "## Build steps", "",
-      f"The welds are sized for a small stick or flux-cored welder (about {toe.WELDER_AMPS} A, 3/32 in rods or 0.030 in wire): fillets over 3/16 in and both groove joints are laid in passes, "
-      "slag cleaned between passes; no weld is counted for penetration past its bevel.", "",
-      "1. **Measure the jack.** Base length and width, height with the ram and screw down, where the ram sits on the base, and the hydraulic stroke. If any differs from the table above, stop: the cut list is for the jack as listed.",
-      "2. **Cut** every piece. Square both ends of both pipes; deburr the sleeve's bore so it slides on the mast.",
-      *([f"2a. **Doubler** (TJ4): lay the doubler on the base plate, flush with its back end and both sides, clamp it flat, and weld it all around with {toe.DOUBLER_WELD:g} in fillets "
-          "(the front edge, at the jack's front, included). The mast and the jack stand on the doubler, not on the plate."]
-        if any(c_.doubler for c_ in toe.BUILDS.values()) else []),
-      *([f"2b. **Wings:** bevel one long edge of each wing 45 deg from both faces, {toe.BUILDS['TJ4'].base[0] / 2:g} in deep each side, to a sharp edge. Butt each wing against a side edge of the base plate, "
-          f"top and bottom flush, centered on where the apron's foot will stand ({toe.WING[0]:g} in long along the plate). Clamp both to a flat table and fill both bevels in passes, alternating sides. "
-          "Grind the underside flush so the plate sits flat on its pad."] if any(c_.guides == "wings" for c_ in toe.BUILDS.values()) else []),
-      "3. **Mast:** stand the mast square on the base plate (on the doubler, where there is one) at its place behind the jack, tack at four points, check square both ways, then weld all around with a fillet as large as the pipe's wall, in two passes.",
-      *(["3a. **Sleeve collars:** slide one collar over each end of the sleeve, flush with the sleeve's end, and weld each collar to the sleeve with a 3/16 in fillet on both edges. "
-          "The collars are cut from the next pipe size up; one 6\" Sch 40 black nipple gives both (TJ4: 3-1/2\" [FERG-NIP]; TJ12: 4\", priced by weight), and a threaded end may stay on a collar's outside. Do not use galvanized pipe: zinc must not be welded. "
-          f"The collar's bore is {min((toe.Pipe(toe.SLEEVE_OF[toe.SLEEVE_OF[c_.mast]]).ID - c_.sleeve_pipe.OD) / 2 for c_ in toe.BUILDS.values() if c_.collar):.3f} in bigger than the sleeve on the radius: file down any weld seam inside it until it slides on. Clean the sleeve's bore of spatter afterwards so it still slides on the mast."] if any(c_.collar for c_ in toe.BUILDS.values()) else []),
-      "4. **Arms to sleeve:** clamp the two arms on edge against the sides of the sleeve, flush with its top end, parallel and level; weld each arm to the sleeve with a 1/4 in fillet along the top and bottom edges of the arm.",
-      "5. **Seat plate:** weld it across the underside of the arms, centered where the ram will be, 1/4 in fillet all around each arm. Its underside is the face the ram pushes on: keep it flat and free of spatter.",
-      f"6. **Apron:** bevel the foot of the apron 45 deg on both faces, {toe.BUILDS['TJ4'].front[0] / 2:g} in deep each side, to a sharp edge. Butt the arms' front ends against the back of the apron at its top, square, and weld each arm to it with 1/4 in fillets on both sides.",
-      "7. **Toe:** set the apron's beveled foot on the back end of the toe plate, square, the toe pointing forward. Fill each bevel in passes, root first, alternating sides to keep the apron square, "
-      "and finish with a 1/4 in cover fillet each side. The check counts only the bevel's depth less 1/8 in on each side, so the middle need not fuse. "
-      "This is the joint the tool depends on: no undercut, no cold lap; grind out and reweld anything doubtful.",
-      "8. **Fit:** slide the sleeve onto the mast, stand the jack on the base plate under the seat plate, and check that the toe clears the base plate by 1/8 in with the jack down and that the frame runs up the mast without binding.",
-      *([f"8a. **Guides:** with the jack down and the frame on the mast, stand a guide on each wing beside the apron's foot, one leg against the apron's side with a {toe.GUIDE_CLEAR:g} in shim between. "
-          f"Weld each guide's foot all around with {toe.GUIDE_WELD:g} in fillets, in passes. Take out the shims and run the frame up and down: the apron must slide between the guides without binding."]
-        if any(c_.guides for c_ in toe.BUILDS.values()) else []),
-      "9. **Finish:** paint everything except the mast and the sleeve's bore; grease those.", "",
+      toe.weld_note(), "",
+      *toe.build_steps(), "",
       "## Use steps", "",
       f"1. Lay the pad on level ground, its front edge under the beam: two 2x8 side by side, {toe.GROUND_PAD.length:g} in long, along the base plate, on firm ground; "
       "on clay, and on soft ground of any kind, the site kit's pad B or pad C ([`site_kit.md`](../site_kit.md)), chosen from the carriage's table on [`soil.md`](../soil.md) for the load and the soil. "
