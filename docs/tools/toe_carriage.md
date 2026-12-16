@@ -205,6 +205,10 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 83,066 | sleeve wall, outside | 1,890 | no hand check | none | 18,520 lb (82.4 kN) |
 | TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 201,843 | toe | 2,144 | 2,667 | 0.80 | 16,790 lb (74.7 kN) |
 | TJ12 collars 1.0x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 83,066 | toe | 2,134 | 2,667 | 0.80 | 16,870 lb (75.0 kN) |
+| TJ12 collars 1.5x0.237 heel 0.5 | carriage | 0.15 in (3.8 mm) | 360,930 | apron | 4,197 | 3,556 | 1.18 | 8,580 lb (38.2 kN) |
+| TJ12 collars 1.5x0.237 heel 0.5 | carriage | 0.15 in (3.8 mm) | 360,930 | arms | 4,954 | 2,500 | 1.98 | 7,270 lb (32.3 kN) |
+| TJ12 collars 1.5x0.237 heel 0.5 | carriage | 0.15 in (3.8 mm) | 360,930 | heel of the rolled angle | 5,032 | no hand check | none | 7,150 lb (31.8 kN) |
+| TJ12 collars 1.5x0.237 heel 0.5 | carriage | 0.15 in (3.8 mm) | 360,930 | toe | 2,100 | 2,667 | 0.79 | 17,140 lb (76.2 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.15 in (3.8 mm) | 403,664 | apron | 3,771 | 3,556 | 1.06 | 9,550 lb (42.5 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 206,436 | apron | 3,757 | 3,556 | 1.06 | 9,580 lb (42.6 kN) |
 | TJ12 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 85,022 | apron | 3,760 | 3,556 | 1.06 | 9,580 lb (42.6 kN) |
@@ -677,6 +681,10 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ12 | collars 1.0x0.237 sleeve contact | sleeve collars, outside | 0.2 in (5.1 mm) | 3,950 | not run | - | 8,860 lb (39.4 kN) |
 | TJ12 | collars 1.0x0.237 sleeve contact | sleeve wall, outside | 0.2 in (5.1 mm) | 1,824 | not run | - | 19,190 lb (85.4 kN) |
 | TJ12 | collars 1.0x0.237 sleeve contact | toe | 0.2 in (5.1 mm) | 2,144 | 2,145 | 1.00 | 16,790 lb (74.7 kN) |
+| TJ12 | collars 1.5x0.237 heel 0.5 | apron | 0.15 in (3.8 mm) | 4,197 | 3,770 | 1.11 | 8,580 lb (38.2 kN) |
+| TJ12 | collars 1.5x0.237 heel 0.5 | arms | 0.15 in (3.8 mm) | 4,954 | 4,728 | 1.05 | 7,270 lb (32.3 kN) |
+| TJ12 | collars 1.5x0.237 heel 0.5 | heel of the rolled angle | 0.15 in (3.8 mm) | 5,032 | not run | - | 7,150 lb (31.8 kN) |
+| TJ12 | collars 1.5x0.237 heel 0.5 | toe | 0.15 in (3.8 mm) | 2,100 | 2,215 | 0.95 | 17,140 lb (76.2 kN) |
 | TJ12 | collars 1.5x0.237 sleeve contact | apron | 0.15 in (3.8 mm) | 3,771 | 3,770 | 1.00 | 9,550 lb (42.5 kN) |
 | TJ12 | collars 1.5x0.237 sleeve contact | arms | 0.15 in (3.8 mm) | 2,365 | 4,728 | 0.50 | 15,220 lb (67.7 kN) |
 | TJ12 | collars 1.5x0.237 sleeve contact | mast wall, inside | 0.15 in (3.8 mm) | 3,602 | not run | - | 9,720 lb (43.2 kN) |
@@ -928,7 +936,7 @@ Solid case f23 (`analysis/03_solid_fea.py`): one angle with its rolled fillet st
 | 2 x 2 x 1/4 | 36,500 psi (252 MPa) | 18,233 psi (126 MPa) (TJ4, the guide at its cut height) | 1.38, 1.35 | highest of the screening runs, meshes of 0.125 to 0.065 in (1.7 mm) (`toe.GUIDE_SOLID`) |
 | 2 x 2 x 3/8 | 25,900 psi (179 MPa) | 12,814 psi (88.3 MPa) (TJ4, the guide at its cut height) | 0.98, 0.96 | highest of the screening runs, meshes of 0.125 to 0.065 in (1.7 mm) (`toe.GUIDE_SOLID`) |
 
-Finer meshes: table `results/tables/fea_toe_guides.csv`, 30 rows.
+Finer meshes: table `results/tables/fea_toe_guides.csv`, 45 rows.
 
 ## Why these sizes
 

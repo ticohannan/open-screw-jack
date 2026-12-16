@@ -101,14 +101,23 @@ Case f22 (`analysis/03_solid_fea.py`) puts each kit pad under a jack's base plat
 | pad | soil | mesh, in | nodes | ultimate, lb | how | model allowable | kit figure | ratio | settlement at the kit figure, in |
 |---|---|---|---|---|---|---|---|---|---|
 | A | clay | 0.75 | 21,878 | 10,010 | settlement 10 % of width | 3,337 | 2,459 | 1.36 | 0.070 |
+| A | hou_typ | 0.75 | 21,878 | 15,641 | settlement 10 % of width | 5,214 | 3,950 | 1.32 | 0.082 |
 | A | hou_worst | 0.5 | 62,151 | 7,007 | settlement 10 % of width | 2,336 | 1,780 | 1.31 | 0.063 |
+| A | hou_worst | 0.75 | 21,878 | 7,333 | settlement 10 % of width | 2,444 | 1,780 | 1.37 | 0.064 |
 | A | hou_worst | 1 | 11,118 | 7,466 | settlement 10 % of width | 2,489 | 1,780 | 1.40 | 0.063 |
 | B | clay | 0.5 | 173,035 | 20,629 | settlement 10 % of width | 6,876 | 6,295 | 1.09 | 0.131 |
 | B | clay | 0.75 | 54,337 | 21,785 | settlement 10 % of width | 7,262 | 6,295 | 1.15 | 0.132 |
+| B | hou_typ | 0.5 | 173,035 | 32,928 | settlement 10 % of width | 10,976 | 10,111 | 1.09 | 0.158 |
+| B | hou_typ | 0.75 | 54,337 | 34,354 | settlement 10 % of width | 11,451 | 10,111 | 1.13 | 0.160 |
 | B | hou_worst | 0.5 | 173,035 | 14,999 | settlement 10 % of width | 5,000 | 4,556 | 1.10 | 0.117 |
 | B | hou_worst | 0.75 | 54,337 | 15,469 | settlement 10 % of width | 5,156 | 4,556 | 1.13 | 0.189 |
+| B | hou_worst | 0.75 | 54,337 | 15,766 | last converged load (lower bound) | 5,255 | 4,556 | 1.15 | 0.118 |
+| B | hou_worst | 0.75 | 54,337 | 15,776 | settlement 10 % of width | 5,259 | 4,556 | 1.15 | 0.076 |
 | B | hou_worst | 1 | 28,001 | 15,929 | settlement 10 % of width | 5,310 | 4,556 | 1.17 | 0.120 |
+| C | clay | 0.5 | 285,140 | 27,043 | settlement 10 % of width | 9,014 | 8,405 | 1.07 | 0.162 |
+| C | clay | 0.75 | 89,521 | 29,046 | last converged load (lower bound) | 9,682 | 8,405 | 1.15 | 0.163 |
 | C | hou_worst | 0.5 | 285,140 | 19,750 | settlement 10 % of width | 6,583 | 6,083 | 1.08 | 0.145 |
+| C | hou_worst | 0.75 | 89,521 | 20,067 | settlement 10 % of width | 6,689 | 6,083 | 1.10 | 0.237 |
 | C | hou_worst | 1 | 42,855 | 21,063 | settlement 10 % of width | 7,021 | 6,083 | 1.15 | 0.147 |
 
 ## Method and limits
