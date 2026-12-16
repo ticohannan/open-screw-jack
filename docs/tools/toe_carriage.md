@@ -510,11 +510,17 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.15 in (3.8 mm) | 356,610 | toe | 1,808 | 2,222 | 0.81 | 19,910 lb (88.6 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.2 in (5.1 mm) | 181,916 | toe | 1,795 | 2,222 | 0.81 | 20,050 lb (89.2 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact | carriage | 0.3 in (7.6 mm) | 75,197 | toe | 1,746 | 2,222 | 0.79 | 20,610 lb (91.7 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.15 in (3.8 mm) | 356,384 | apron | 4,165 | 3,111 | 1.34 | 8,640 lb (38.4 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 178,994 | apron | 4,129 | 3,111 | 1.33 | 8,720 lb (38.8 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.15 in (3.8 mm) | 356,384 | arms | 3,180 | 2,031 | 1.57 | 11,320 lb (50.4 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 178,994 | arms | 3,088 | 2,031 | 1.52 | 11,660 lb (51.9 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.15 in (3.8 mm) | 356,384 | mast wall, inside | 3,000 | no hand check | none | 11,670 lb (51.9 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 178,994 | mast wall, inside | 2,849 | no hand check | none | 12,290 lb (54.7 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.15 in (3.8 mm) | 356,384 | sleeve collars, outside | 2,575 | no hand check | none | 13,590 lb (60.5 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 178,994 | sleeve collars, outside | 2,565 | no hand check | none | 13,650 lb (60.7 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.15 in (3.8 mm) | 356,384 | sleeve wall, outside | 1,506 | no hand check | none | 23,250 lb (103.4 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 178,994 | sleeve wall, outside | 1,304 | no hand check | none | 26,840 lb (119.4 kN) |
+| TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.15 in (3.8 mm) | 356,384 | toe | 2,726 | 2,222 | 1.23 | 13,210 lb (58.8 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe edge | carriage | 0.2 in (5.1 mm) | 178,994 | toe | 2,628 | 2,222 | 1.18 | 13,700 lb (60.9 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.15 in (3.8 mm) | 355,888 | apron | 4,726 | 3,111 | 1.52 | 7,620 lb (33.9 kN) |
 | TJ4 collars 1.5x0.237 sleeve contact toe tip | carriage | 0.2 in (5.1 mm) | 179,410 | apron | 4,739 | 3,111 | 1.52 | 7,600 lb (33.8 kN) |
@@ -745,12 +751,12 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ4 | collars 1.5x0.237 sleeve contact | sleeve collars, outside | 0.15 in (3.8 mm) | 2,485 | not run | - | 14,080 lb (62.6 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | sleeve wall, outside | 0.15 in (3.8 mm) | 1,308 | not run | - | 26,760 lb (119.0 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact | toe | 0.15 in (3.8 mm) | 1,808 | 1,812 | 1.00 | 19,910 lb (88.6 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact toe edge | apron | 0.2 in (5.1 mm) | 4,129 | 3,237 | 1.28 | 8,720 lb (38.8 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact toe edge | arms | 0.2 in (5.1 mm) | 3,088 | 3,546 | 0.87 | 11,660 lb (51.9 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact toe edge | mast wall, inside | 0.2 in (5.1 mm) | 2,849 | not run | - | 12,290 lb (54.7 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact toe edge | sleeve collars, outside | 0.2 in (5.1 mm) | 2,565 | not run | - | 13,650 lb (60.7 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact toe edge | sleeve wall, outside | 0.2 in (5.1 mm) | 1,304 | not run | - | 26,840 lb (119.4 kN) |
-| TJ4 | collars 1.5x0.237 sleeve contact toe edge | toe | 0.2 in (5.1 mm) | 2,628 | 1,790 | 1.47 | 13,700 lb (60.9 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe edge | apron | 0.15 in (3.8 mm) | 4,165 | 3,235 | 1.29 | 8,640 lb (38.4 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe edge | arms | 0.15 in (3.8 mm) | 3,180 | 3,550 | 0.90 | 11,320 lb (50.4 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe edge | mast wall, inside | 0.15 in (3.8 mm) | 3,000 | not run | - | 11,670 lb (51.9 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe edge | sleeve collars, outside | 0.15 in (3.8 mm) | 2,575 | not run | - | 13,590 lb (60.5 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe edge | sleeve wall, outside | 0.15 in (3.8 mm) | 1,506 | not run | - | 23,250 lb (103.4 kN) |
+| TJ4 | collars 1.5x0.237 sleeve contact toe edge | toe | 0.15 in (3.8 mm) | 2,726 | 1,812 | 1.50 | 13,210 lb (58.8 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact toe tip | apron | 0.15 in (3.8 mm) | 4,726 | 3,235 | 1.46 | 7,620 lb (33.9 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact toe tip | arms | 0.15 in (3.8 mm) | 2,114 | 3,550 | 0.60 | 17,030 lb (75.8 kN) |
 | TJ4 | collars 1.5x0.237 sleeve contact toe tip | mast wall, inside | 0.15 in (3.8 mm) | 3,593 | not run | - | 9,740 lb (43.3 kN) |
