@@ -194,6 +194,13 @@ TOOLS = [
          missing="The block limits are a rule written for manufactured homes, not a design for this house. The plain-concrete strength, load factor, bag yield and cure time are recalled values. "
                  "No sideways load, no check of old piers left in place, no price for concrete mix, plates or shims; block prices are not from a Houston store. No solid model. Not built, no test.",
          ),
+    dict(id="repairs", title="Joist and beam repairs", page="tools/repairs.md",
+         done="Hand: how far each joist size spans alone under the floor load (bending, shear, live-load sag), which is the table for a full-length sister; a nailed scab over a mid-span crack as an elastic "
+              "nail group, on one face and on both, with the shortest scab and its nail count for six joists; bearing of a beam joint on a single- and a double-stack pier; shear of a joist notched at its end. "
+              "The nail-group formula checked against the fasteners module. Cut list, build and use steps, a drawing.",
+         missing="Bending values of sizes over 2x4, the repetitive-member factor, the deflection limit, the notch formula and the code limits on notches and bearing are recalled values. Uniform load only. "
+                 "Splitting of old wood by the nail rows, creep of a nailed joint, and the strength left in the old joist are not checked. No bolted or steel-plate repair. Lumber not priced. No solid model. Not built, no test.",
+         ),
     dict(id="wind", title="Wind on a house standing on jacks and cribs", page="tools/wind.md",
          done="Hand: the wind's push on the worked house at gust speeds of 30 to 90 mph by the velocity-pressure method, in a town and on open ground, with roof uplift taken off the weight; "
               "the gust at which each support lets go (friction of 0.2 to 0.5, a free-standing jack or a crib rocking about its base) and a working gust 1.5 below it; the speed at which the windward line lifts; "

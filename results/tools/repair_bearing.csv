@@ -1,0 +1,5 @@
+beam,pier,reaction_each_lb,need_in,have_in,ok
+4x6,"single stack, long side across the beam",2990.0,1.5120101137800253,3.8125,True
+4x6,double stack,2990.0,1.5120101137800253,7.8125,True
+6x6,"single stack, long side across the beam",2990.0,0.9621882542236525,3.8125,True
+6x6,double stack,2990.0,0.9621882542236525,7.8125,True
