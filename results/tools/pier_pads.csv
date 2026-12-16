@@ -1,0 +1,16 @@
+soil,soil_key,q_psf,load_lb,side_in,t_in,t_need_in,soil_at_load_psf,bags_80lb
+sand or gravelly soil (code value),sand,2000.0,4000.0,20.0,4.0,3.50017856687341,1440.0,2
+sand or gravelly soil (code value),sand,2000.0,5980.0,24.0,6.0,4.719170327122013,1495.0,4
+sand or gravelly soil (code value),sand,2000.0,8000.0,24.0,6.0,5.458333333333333,2000.0,4
+clay or silt (code value),clay,1500.0,4000.0,20.0,4.0,3.50017856687341,1440.0,2
+clay or silt (code value),clay,1500.0,5980.0,24.0,6.0,4.719170327122013,1495.0,4
+clay or silt (code value),clay,1500.0,8000.0,30.0,6.0,5.966666666666667,1280.0,6
+"Houston upland clay, typical",hou_typ,2409.2,4000.0,16.0,4.0,2.961009646218668,2250.0,1
+"Houston upland clay, typical",hou_typ,2409.2,5980.0,20.0,6.0,4.279675075283169,2152.8,3
+"Houston upland clay, typical",hou_typ,2409.2,8000.0,24.0,6.0,5.458333333333333,2000.0,4
+"Houston upland clay, worst",hou_worst,1085.6,4000.0,24.0,4.0,3.8596245139765712,1000.0,3
+"Houston upland clay, worst",hou_worst,1085.6,5980.0,30.0,6.0,5.158665578960857,956.8,6
+"Houston upland clay, worst",hou_worst,1085.6,8000.0,36.0,8.0,6.305555555555555,888.8888888888889,10
+Houston bayou or gully edge,hou_bayou,666.1,4000.0,30.0,6.0,4.219070461079734,640.0,6
+Houston bayou or gully edge,hou_bayou,666.1,5980.0,36.0,6.0,5.451662413520086,664.4444444444445,8
+Houston bayou or gully edge,hou_bayou,666.1,8000.0,42.0,8.0,6.547619047619048,653.0612244897959,14

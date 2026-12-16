@@ -187,6 +187,13 @@ TOOLS = [
          missing="One beam line only: joists and neighboring lines are not modeled. The distortion limit and the load duration factor are recalled values. Relaxation of the beam between "
                  "sessions is assumed, not measured; the page prints the stress without it. The jacks' pads are taken as unyielding. Not used on a house yet.",
          ),
+    dict(id="piers", title="Permanent piers: block, pad, cap and shims", page="tools/piers.md",
+         done="Hand: a dry-stacked 8 x 8 x 16 block pier against the limits of the federal installation standard for manufactured homes (single stack under 36 in, double to 67 in); "
+              "a square plain-concrete pad sized for each soil case and thick enough in bending under the block; the fill pieces and the pair of shims for eight heights. "
+              "What changes when a screw jack is left in place. Cut list, build and use steps, a drawing.",
+         missing="The block limits are a rule written for manufactured homes, not a design for this house. The plain-concrete strength, load factor, bag yield and cure time are recalled values. "
+                 "No sideways load, no check of old piers left in place, no price for concrete mix, plates or shims; block prices are not from a Houston store. No solid model. Not built, no test.",
+         ),
     dict(id="rakers", title="Raker shores against a wall", page="tools/rakers.md",
          done="Hand: the three forces at the insertion point, and what each part of a solid-sole 4x4 raker takes with ordinary nail values in wet wood: the raker as a column, the top and bottom cleats' nails, "
               "the wall plate's nails to its stud, bearing of the raker's end; three heights, 45 and 60 degrees, against the published rating. Statics checked by a direct solution. Cut list, build and use steps, a drawing.",

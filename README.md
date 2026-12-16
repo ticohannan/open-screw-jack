@@ -63,6 +63,7 @@ Start here:
 | Needle beams under a wall | [`docs/tools/needles.md`](docs/tools/needles.md) |
 | Raker shores against a wall | [`docs/tools/rakers.md`](docs/tools/rakers.md) |
 | Lift-sequence planner: from a level survey to turns of the jacks | [`docs/tools/lift_plan.md`](docs/tools/lift_plan.md) |
+| Permanent piers: block, pad, cap and shims for each soil | [`docs/tools/piers.md`](docs/tools/piers.md) |
 | Pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
 | Welded, rocker and loose heads | [`docs/head_options.md`](docs/head_options.md) |
 | Coring press for the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
@@ -214,6 +215,7 @@ python analysis/tools/T05_toe_carriage.py
 python analysis/tools/T06_needles.py
 python analysis/tools/T07_rakers.py
 python analysis/tools/T08_lift_plan.py
+python analysis/tools/T09_piers.py
 python analysis/29_soil.py
 python analysis/22_guide.py
 python analysis/23_evidence.py

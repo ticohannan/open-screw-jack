@@ -1,0 +1,9 @@
+height_in,stack,blocks,caps,gap_in,fill,shims_in,limit_lb,share,blocks_usd
+12,single,1,1,0.75,,0.75,8000.0,0.7475,4.54
+16,single,1,1,4.75,1 x 4 in solid block; 1 x 1x hardwood or treated plate,0.375,8000.0,0.7475,4.54
+20,single,2,1,1.125,1 x 1x hardwood or treated plate,0.375,8000.0,0.7475,6.9
+24,single,2,1,5.125,1 x 4 in solid block; 1 x 1x hardwood or treated plate,0.75,8000.0,0.7475,6.9
+30,single,3,1,3.5,1 x 2 in solid cap block; 1 x 2x hardwood or treated plate,0.375,8000.0,0.7475,9.26
+35,single,4,1,0.875,,0.875,8000.0,0.7475,11.62
+40,double,8,2,5.875,1 x 4 in solid block; 1 x 2x hardwood or treated plate,0.75,16000.0,0.37375,23.24
+48,double,10,2,6.25,1 x 4 in solid block; 1 x 2 in solid cap block,1.0,16000.0,0.37375,27.959999999999997

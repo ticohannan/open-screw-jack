@@ -8,6 +8,7 @@ Checks for the tools that go with the jacks when a pier-and-beam house is repair
 | [`fasteners.md`](fasteners.md) | Nails and lags of the shoring tools |
 | [`lift_plan.md`](lift_plan.md) | Lift-sequence planner |
 | [`needles.md`](needles.md) | Needle beams under a wall |
+| [`piers.md`](piers.md) | Permanent piers: block, pad, cap and shims |
 | [`rakers.md`](rakers.md) | Raker shores against a wall |
 | [`shores.md`](shores.md) | Timber shores: one 4x4 post, and two 4x4s lapped and clamped |
 | [`sliding.md`](sliding.md) | What holds by friction: wedges, post feet, a beam on its pier |
