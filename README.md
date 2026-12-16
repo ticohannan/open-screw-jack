@@ -68,6 +68,7 @@ Start here:
 | Joist and beam repairs: sisters, scabs, joints over piers, notched ends | [`docs/tools/repairs.md`](docs/tools/repairs.md) |
 | A ledger on leaning posts, to lift a wall off its sill | [`docs/tools/ledger_posts.md`](docs/tools/ledger_posts.md) |
 | A temporary stud wall under the ceiling joists | [`docs/tools/temp_wall.md`](docs/tools/temp_wall.md) |
+| Ties: a chain from the beam to pickets in the ground | [`docs/tools/ties.md`](docs/tools/ties.md) |
 | Pads, packers and cribs: sizes and cut lists | [`docs/site_kit.md`](docs/site_kit.md) |
 | Welded, rocker and loose heads | [`docs/head_options.md`](docs/head_options.md) |
 | Coring press for the hole under an X1 pad | [`docs/coring_press.md`](docs/coring_press.md) |
@@ -223,6 +224,7 @@ python analysis/tools/T09_piers.py
 python analysis/tools/T10_wind.py
 python analysis/tools/T11_repairs.py
 python analysis/tools/T12_walls.py
+python analysis/tools/T13_ties.py
 python analysis/29_soil.py
 python analysis/22_guide.py
 python analysis/23_evidence.py

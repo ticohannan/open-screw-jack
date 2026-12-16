@@ -1,0 +1,4 @@
+joint,load_lb,bears,end_in,end_min_in,pitch_in,pitch_min_in,edge_in,edge_min_in,post_net_psi,post_allow_psi,side,side_net_psi,side_allow_psi,side_free_in,side_slender,side_column_lb,hole_bearing_lb
+scab,5108.536457993732,away from the member's end in every piece,4.375,2.5,3.0,2.5,1.75,0.9375,518.9624338279347,1160.0,two 2x4 scabs,605.4561727992572,1160.0,9.75,6.5,11837.906358571952,
+saddle,5127.82277798466,away from the member's end in every piece,4.375,2.5,3.0,2.5,1.75,0.9375,520.9216790333624,1160.0,two steel straps,4434.873753932679,21600.0,,,,65250.0
+saddle4,6490.9279541853275,away from the member's end in every piece,4.375,2.5,4.0,2.5,1.75,0.9375,659.3958556632714,1160.0,two steel straps,5613.775527944067,21600.0,,,,87000.0

@@ -354,14 +354,17 @@ L += ["## Stopping the swing", "",
       f"and its {fr(toe.GUIDE_WELD)} fillet is checked as a line group around the angle's foot against the allowable of [AISC360] J2.4. "
       "Back key: the bar as a beam between the base plate and the cap, pushed at mid-height. Square mast: the force is the moment over the tube's half-diagonal reach; no stress is worked out. "
       f"Wet wood slides on the lip at {toe.MU_WOOD['low']:g} of the load, below what the stops are sized for; dry wood can hold up to {toe.MU_WOOD['high']:g}, and the last column is the side force at which each stop itself reaches first yield. "
-      "No other part of the carriage has been checked for side force. No solid model has been run on any of them.", "",
+      "No other part of the carriage has been checked for side force. The guides' stress is the solid model's screening reading (case f23, below); the key and the square mast are hand figures.", "",
       "| build | stop | what it is | moment to take | force on the stop | at | stress, share of first yield | weld, share of allowable | added steel | it needs | it costs | stop yields at this side share |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for r in sw.itertuples():
     sy = f"{r.share_of_yield:.2f}" if r.share_of_yield == r.share_of_yield else "not worked out"; wd = f"{r.weld_share:.2f}" if r.weld_share == r.weld_share else "not worked out"
     add = f"{r.added_lb:.1f} lb, {usd(r.added_usd)}" if r.added_usd == r.added_usd else "tube in place of pipe, not priced"
     L.append(f"| {r.build} | {r.option} | {r.what} | {r.torque_in_lb:,.0f} in-lb ({r.torque_in_lb * 0.112985:,.0f} N m) | {lbf(r.stop_force_lb)} | {inmm(r.lever_in)} from the mast's axis | {sy} | {wd} | {add} | {r.needs} | {r.costs} | {(format(r.yields_at_share, '.2f')) if r.yields_at_share == r.yields_at_share else 'not worked out'} |")
 g = sw[sw.option == "guides"]
-L += ["", f"The guides are the lightest and leave every checked part as it is: {g.added_lb.max():.1f} lb of angle, stress at most {g.share_of_yield.max():.2f} of first yield and the weld at most {g.weld_share.max():.2f} of its allowable. "
+g38 = max(toe.GUIDE_SOLID[(2.0, 0.375)] * r.stop_force_lb / 1000.0 / toe.FY for r in g.itertuples())
+L += ["", f"The guides are the lightest and leave every checked part as it is: {g.added_lb.max():.1f} lb of angle, the weld at most {g.weld_share.max():.2f} of its allowable. "
+      f"**The angle as sized ({toe.ANGLE_2X2['label']}) reads up to {g.share_of_yield.max():.2f} of first yield at the sizing force in the solid screening, about twice the hand figure: it would bend before it stopped a push of {toe.STOP_SHARE:g} of the rating.** "
+      f"A 2 x 2 x 3/8 angle reads up to {g38:.2f}. The readings are not settled with the mesh (below), and the guide is not in the lifting load path: it only limits how far the carriage can swing. "
       "They need room beside the apron, which a base plate as wide as the apron does not have; three ways to give it are compared below. "
       "The back key works at a short lever, so it is three times the steel and does nothing until the sleeve has turned through the lugs' clearance. "
       "A square mast stops the swing by its shape and gives up the solid models run so far.", ""]
@@ -371,13 +374,26 @@ L += ["### Mounting the guides", "",
       f"{toe.STOP_SHARE:g} of the rating with the sleeve and ram seat greased. The share columns are the stress over first yield (guide, plate) or over the weld's allowable; "
       "the stop's limit is the side force at which the weaker of the two reaches it. Added cost is whole sticks bought, against the build without guides. "
       "Tipping is the side force, as a share of the load, at which the carriage tips sideways at full lift with the beam fully seated (lever: half the footprint at the toe, over the toe's height).", "",
-      "| build | mount | what it is | guide | joint | stop holds to side share | added weight | added cost, 1 / each of 4 | footprint at the toe | sideways tipping at full lift (now) |", "|---|---|---|---|---|---|---|---|---|---|"]
+      "| build | mount | what it is | guide, hand | guide, solid screening | joint | stop holds to side share | added weight | added cost, 1 / each of 4 | footprint at the toe | sideways tipping at full lift (now) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
 for r in gm.itertuples():
-    L.append(f"| {r.build} | {r.mount} | {r.how}; {r.note} | {r.guide_share:.2f} | {r.joint_share:.2f}: {r.joint} | {r.yields_at_share:.2f} | {r.added_lb:.1f} lb | {usd(r.added_usd_1)} / {usd(r.added_usd_4)} | {inmm(r.footprint_in)} | {r.tip_share_full_lift:.2f} ({r.tip_share_now:.2f}) |")
+    L.append(f"| {r.build} | {r.mount} | {r.how}; {r.note} | {r.guide_share:.2f} | {r.guide_share_solid:.2f} | {r.joint_share:.2f}: {r.joint} | {r.yields_at_share:.2f} | {r.added_lb:.1f} lb | {usd(r.added_usd_1)} / {usd(r.added_usd_4)} | {inmm(r.footprint_in)} | {r.tip_share_full_lift:.2f} ({r.tip_share_now:.2f}) |")
 best = gm[gm.mount == "wings"]
 L += ["", f"Edge welds are the cheapest and fail first: the fillets on a {toe.BUILDS['TJ4'].base[0]:g} in edge reach their allowable at {gm[gm.mount == 'edge welds'].joint_share.min():.2f} to {gm[gm.mount == 'edge welds'].joint_share.max():.2f} of it at the sizing force. "
       f"The wide plate and the wings hold the same (the guide's own foot weld governs both), and both widen the footprint; the wide plate adds {gm[gm.mount == 'wide plate'].added_lb.min():.0f} to {gm[gm.mount == 'wide plate'].added_lb.max():.0f} lb, "
-      f"the wings {best.added_lb.min():.0f} lb. None of the three is in a build yet; no solid model has been run of any.", ""]
+      f"the wings {best.added_lb.min():.0f} lb. Both builds use the wings.", ""]
+GS = pd.read_csv(RT / "fea_toe_guides.csv") if (RT / "fea_toe_guides.csv").exists() else pd.DataFrame()
+L += ["### Solid check of a guide", "",
+      "Solid case f23 (`analysis/03_solid_fea.py`): one angle with its rolled fillet standing on its wing, the apron's edge pushing on the inside of one leg over the top "
+      f"{toe.GUIDE_LAP:g} in, as at full lift. Linear; read 3 mm clear of the foot. The hand figure is the push times its height over the angle's section modulus. "
+      "The solid reads higher because the push is on one leg, off the angle's shear center: the leg bends across its width and the angle twists, and the stress follows the leg's thickness, not its length "
+      "(longer legs at 1/4 in read the same; 3/8 in legs read about 40 % lower).", "",
+      "| angle | reading near the foot, per 1,000 lb of push | hand figure | share of first yield at the sizing force (TJ4, TJ12) | basis |", "|---|---|---|---|---|",
+      *[f"| {lg:g} x {lg:g} x {frac(tk_)} | {v:,.0f} psi ({v * 0.006895:.0f} MPa) | {1000.0 * (math.ceil((toe.BUILDS['TJ4'].toe_low + toe.BUILDS['TJ4'].stroke + toe.GUIDE_LAP - toe.BUILDS['TJ4'].base[0]) * 2) / 2 - toe.GUIDE_LAP / 2) / toe.angle_S(lg, tk_):,.0f} psi (TJ4, the guide at its cut height) | "
+        + ", ".join(f"{v * float(sw[(sw.build == k_) & (sw.option == 'guides')].stop_force_lb.iloc[0]) / 1000.0 / toe.FY:.2f}" for k_ in toe.BUILDS)
+        + " | highest of the screening runs, meshes of 0.125 to 0.065 in (`toe.GUIDE_SOLID`) |" for (lg, tk_), v in toe.GUIDE_SOLID.items()], "",
+      ("Finer meshes: table `results/tables/fea_toe_guides.csv`, " + str(len(GS)) + " rows." if len(GS) else
+       "The screening readings move 10 to 20 % from one mesh to the next and are not settled; finer meshes are queued and their table (`results/tables/fea_toe_guides.csv`) is not written yet. "
+       "Until it is, the page uses the highest screening reading."), ""]
 L += ["## Why these sizes", "",
       "From a search over stock sizes: mast pipe 2, 2-1/2 or 3 in; sleeve 6, 8 or 10 in; arms 3 x 3/8, 4 x 3/8 or 4 x 1/2; front bar 4 or 6 in wide, 1/2 or 3/4 thick; lip 1-1/2 to 3 in; base bar 6 or 8 in wide, 3/8 to 3/4 thick, "
       "running 0 to 6 in beyond the toe. Kept: every combination that rates at least the target and whose dry sleeve does not lock on the mast. Cheapest first:", "",
@@ -430,6 +446,6 @@ L += ["Steel from a Houston steel yard that sells cut lengths over the counter (
       "- The beam: lifted on 3 in of its edge it can split or roll; that check is not made.",
       "- Sideways stability across the base plate, and use on a slope.",
       "- The jack's real dimensions: the ram's place on the base and the stroke are assumed, and the 12 ton jack's regular price was not read (a member coupon price was).",
-      "- Bolted versions: only welded frames were searched."]
+      "- A version with no welds was screened by hand and is a different tool: it needs a square mast, a sleeve built of two cheek plates with cross bolts in place of the pipe, and a rolled angle for the toe. None of the solid models here apply to it; it is not a build."]
 from osj.units import dual
 (DOC / "toe_carriage.md").write_text(dual("\n".join(L) + "\n")); print("wrote docs/tools/toe_carriage.md")

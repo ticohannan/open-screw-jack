@@ -2298,6 +2298,62 @@ if want("f22"):
                 print(row, flush=True)
                 merge_rows("fea_pad_soil.csv", pd.DataFrame([row]), ["pad", "soil", "jack", "mesh_h_in", "eu_su"])
 
+# %% [markdown]
+# ## f23 - a swing guide of the toe-jack carriage, pushed sideways by the apron (`toe.guide_mounts`)
+# One guide: a 2 x 2 x 1/4 angle with its rolled fillet, standing on its wing (a block held at the edge that is welded to
+# the base plate), its foot fused to the wing. The apron's side edge pushes 1,000 lb on the inside of one leg over the
+# top `toe.GUIDE_LAP`, the apron's own thickness wide, as at full lift. Linear. The wing's root is not read: its force and
+# moment are fixed by statics and are a hand check. Read on the angle 3 mm clear of the foot and of the push: near the
+# foot (compared with the hand figure, force x arm over the angle's section modulus about the axis along the pushed
+# leg) and on the back of the pushed leg behind the push (the leg bending across its width, which the hand check does
+# not see). Keys from OSJ_F23_KEYS, mesh of the angle from OSJ_F23_H (in). Trials: OSJ_F23_ANGLE "leg,thickness" (another
+# angle), OSJ_F23_PUSH=heel (the guide set so the apron's edge bears in line with the leg that stands out, at the heel,
+# instead of on the middle of the pushed leg). Writes results/tables/fea_toe_guides.csv.
+
+# %%
+if want("f23"):
+    from osj.tools import toe
+    import gmsh
+    KO = 3.0 / 25.4
+    for key in os.environ.get("OSJ_F23_KEYS", ",".join(k for k, c in toe.BUILDS.items() if c.guides)).split(","):
+        c = toe.BUILDS[key]; leg, tg = (float(v) for v in os.environ.get("OSJ_F23_ANGLE", f"{toe.ANGLE_2X2['leg']},{toe.ANGLE_2X2['t']}").split(",")); tb = c.base[0]; tf = c.front[0]
+        at = os.environ.get("OSJ_F23_PUSH", "center"); xp = 0.0 if at == "center" else -leg / 2 + tf / 2          # center of the apron's edge on the pushed leg
+        S_ang = toe.angle_S(leg, tg); alab = f"{leg:g} x {leg:g} x {tg:g}"
+        hg = math.ceil((c.toe_low + c.stroke + toe.GUIDE_LAP - tb) * 2) / 2; lap = toe.GUIDE_LAP; arm = hg - lap / 2
+        rf = float(os.environ.get("OSJ_F23_FILLET", "0.25"))                 # in, the angle's rolled fillet at its heel (0: a sharp corner)
+        gm = next(r for r in toe.guide_mounts(c) if r["mount"] == "wings")
+        for h in [float(x) for x in os.environ.get("OSJ_F23_H", "0.125").split(",")]:
+            tag = (f"f23_{key}_guide_{int(round(h * 1000))}" + ("" if rf == 0.25 else f"_r{int(round(rf * 1000))}") + ("" if at == "center" else f"_{at}")
+                   + ("" if (leg, tg) == (toe.ANGLE_2X2["leg"], toe.ANGLE_2X2["t"]) else f"_L{leg:g}x{tg:g}".replace(".", "p"))); s = fea.Solid(tag, FEA / tag)
+            s.box(-leg / 2, 0.0, 0.0, leg, tg, hg, "STEEL", h)                              # the leg the apron pushes on, inside face at y = 0
+            s.box(-leg / 2, tg, 0.0, tg, leg - tg, hg, "STEEL", h)                          # the leg that stands out from it
+            if rf > 0:
+                b_ = s.occ.addBox(-leg / 2 + tg, tg, 0.0, rf, rf, hg); c_ = s.occ.addCylinder(-leg / 2 + tg + rf, tg + rf, -1.0, 0, 0, hg + 2.0, rf)
+                s.vols.append((s.occ.cut([(3, b_)], [(3, c_)])[0][0][1], "STEEL", h))
+            s.box(-toe.WING[0] / 2, -toe.GUIDE_CLEAR, -tb, toe.WING[0], max(toe.WING[1], leg + 0.5), tb, "STEEL", 3 * h)   # the wing, its root edge at y = -GUIDE_CLEAR
+            s.box(xp - tf / 2, -0.03, hg - lap, tf, 0.03, lap, "STEEL", h)                      # the apron's edge on the leg
+            nn, ne = s.mesh(hmax=3 * h)
+            push, _ = s.traction(lambda X, Y, Z: abs(Y + 0.03) < 1e-6, (0, 1000.0, 0))
+            job = s.write([fea.STEEL_EL], lambda X, Y, Z: abs(Y + toe.GUIDE_CLEAR) < 1e-6 and Z <= 1e-6,
+                          [dict(kind="static", loads=push, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))])
+            rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000")))
+            blocks = [b for b in s.read_frd(job) if b["name"] == "STRESS"] if rc == 0 else []
+            if not blocks:
+                print(f"{tag}: the solver wrote no results (exit {rc}); {no_results_cause(s, job)}", flush=True); NO_RESULTS.append(tag); continue
+            vm = s.mises(s.field(blocks[-1], 6)); n_ = len(vm); x, y, z = s.xyz[:n_].T
+            ang = (z > 1e-6) & (y >= -1e-6)
+            hand = 1000.0 * arm / S_ang
+            F = gm["stop_force_lb"]; rows = []
+            for nm, mask, hv in (("guide near its foot", ang & (z > KO) & (z < 1.0), hand),
+                                 ("pushed leg behind the push", ang & (np.abs(y - tg) < 1e-6) & (x > -leg / 2 + tg + rf + KO) & (z > hg - lap - 0.5), float("nan")),
+                                 ("guide, anywhere clear of the foot and the push", ang & (z > KO) & ((y > KO) | (z < hg - lap - KO) | (np.abs(x - xp) > tf / 2 + KO)), float("nan"))):
+                fv = float(np.nanmax(vm[mask]))
+                rows.append(dict(build=key, angle=alab, push_at=at, where=nm, mesh_h_in=h, fillet_in=rf, nodes=nn, guide_height_in=hg, arm_in=arm, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv) if hv == hv else float("nan"),
+                                 ratio_fe_hand=fv / hv if hv == hv else float("nan"), stop_force_lb=F, share_of_yield_at_stop=fv * F / 1000.0 / toe.FY, first_yield_push_lb=round(toe.FY / fv * 1000, -1)))
+            for r_ in rows:
+                print(r_, flush=True)
+            merge_rows("fea_toe_guides.csv", pd.DataFrame(rows), ["build", "angle", "push_at", "where", "mesh_h_in", "fillet_in"])
+
 # %%
 if NO_RESULTS and "ipykernel" not in sys.modules:
     sys.exit(f"no results from: {', '.join(NO_RESULTS)}")

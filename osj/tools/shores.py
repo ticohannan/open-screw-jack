@@ -159,6 +159,55 @@ def joint_parts(key):
     return j
 
 
+def saddle_layout(key):
+    """Heights above the foot of the straps (in) of everything on a welded saddle: bolt holes, the seat, the keeper hole, the strap's top."""
+    j = joint_parts(key); n, p = j["bolts"], j["pitch"]
+    holes = [STRAP_FOOT + i * p for i in range(n)]
+    seat0 = STRAP_FOOT + j["group_in"] + j["end_in"]                        # the seat's underside = the lower post's top
+    return dict(holes=holes, seat_under=seat0, seat_top=seat0 + j["seat_t"], keeper=seat0 + j["seat_t"] + 2.0, strap_len=j["strap_len"], strap_w=j["strap_w"], strap_t=j["side_t"],
+                seat_t=j["seat_t"], D=j["D"], weld_leg=j["weld_leg"], n_bolts=j["n_bolts"], bolt_len=j["bolt_len"], name=j["name"])
+
+
+def saddle_steps(key):
+    """Build steps of one welded saddle; the page and the fabrication sheet both print these."""
+    from ..drawings import frac
+    a = saddle_layout(key); f = lambda x: frac(round(x * 16) / 16)
+    return [f"Cut the two straps ({f(a['strap_t'])} x {a['strap_w']:g} x {a['strap_len']:g} in) and the seat plate ({f(a['seat_t'])} x {a['strap_w']:g} x 3-1/2 in). Clamp the straps together and drill them as a pair on the center line: "
+            f"{len(a['holes'])} holes of 5/8 in at " + ", ".join(f(h) for h in a["holes"]) + f" in from the foot of the strap, and one more at {f(a['keeper'])} in for the keeper bolt.",
+            f"Stand the straps 3-1/2 in apart on a 4x4 cutoff. Tack the seat plate between them, its underside {f(a['seat_under'])} in above the foot of the straps, square to both. "
+            f"Weld a {f(a['weld_leg'])} in fillet along both faces of each end of the seat.",
+            "Slide the saddle over the top of the lower post until the seat sits on the post's end. Drill the post through the straps' holes with a 5/8 in bit, from both sides to the middle, and drive the bolts. "
+            "Washers under head and nut; tighten until the washers bite, no more.",
+            "Check: the saddle does not rock on the post by hand, and the upper post drops between the straps onto the seat."]
+
+
+# ---- the wood and steel around the bolts of a shop-built joint ----
+END_COMP_D = 4.0                # bolt diameters from the end of a member the bolt bears away from (a member in compression), for the full bolt value [NDS-12]*
+FU_PLATE = 58000.0              # psi, A36
+
+
+def joint_local(key, P, wet=True):
+    """Checks around the bolt rows of joint `key` at an axial load P (lb): which way each bolt bears, the distances against
+    their minimums, the post's net section at a bolt, the scabs between the two bolt groups as short columns, and the
+    straps' holes in bearing. The posts and the side pieces are all in compression and every bolt bears away from the
+    nearest end, so no plug of wood can be pushed out of an end (row tear-out is a tension-joint failure)."""
+    j = joint_parts(key); D = j["D"]; g = WOOD[POST["grade"]]; b, d = POST["b"], POST["d"]
+    cmf = CM_WET["Fc"] if wet else 1.0; cme = CM_WET["E"] if wet else 1.0
+    hole = D + HOLE_SLACK
+    out = dict(joint=key, load_lb=P, bears="away from the member's end in every piece",
+               end_in=j["end_in"], end_min_in=END_COMP_D * D, pitch_in=j["pitch"], pitch_min_in=PITCH_D * D, edge_in=b / 2, edge_min_in=EDGE_D * D,
+               post_net_psi=P / ((b - hole) * d), post_allow_psi=g["Fc"] * cmf)
+    if j["kind"] == "scab":
+        t = j["side_t"]; free = 1.0 + 2 * j["end_in"]                       # between the two groups' nearest bolts: the gap and both end distances
+        Pa, Cp, sl = ck.nds_column(d, t, free, g["Fc"], g["Emin"], CM_fc=cmf, CM_E=cme)       # one 2x4 scab, buckling its thin way, held by the bolts at each end
+        out.update(side="two 2x4 scabs", side_net_psi=P / (2 * (d - hole) * t), side_allow_psi=g["Fc"] * cmf, side_free_in=free, side_slender=sl, side_column_lb=2 * Pa)
+    else:
+        t = j["side_t"]; w = j["strap_w"]; n = j["bolts"]
+        out.update(side="two steel straps", side_net_psi=P / (2 * (w - hole) * t), side_allow_psi=0.6 * FY_PLATE,
+                   hole_bearing_lb=n * 2 * 1.2 * D * t * FU_PLATE, side_free_in=float("nan"), side_slender=float("nan"), side_column_lb=float("nan"))
+    return out
+
+
 def inline(H, key, slack=HOLE_SLACK, wet=True, at=None, nseg=40):
     """Two 4x4s in line, H tall, joined at height `at` (mid-height if not given, the worst place) by joint `key`.
     The bolt holes' slack is taken up as a kink at the joint (slack over the bolt group's length, once for a saddle,

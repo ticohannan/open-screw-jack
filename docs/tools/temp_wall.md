@@ -8,7 +8,7 @@ A temporary wall stands under the ceiling joists a few feet inside a bearing wal
 
 ## The studs
 
-2x4 Southern Pine No.2 studs between one bottom plate and a double top plate, dry wood. A 2x4 is slender its narrow way: without a row of blocking or a nailed brace it is past the slenderness a wood column is allowed (50 [NDS-SLENDER]*).
+2x4 Southern Pine No.2 studs between one bottom plate and a double top plate, dry wood. A 2x4 is slender its narrow way: without a row of blocking or a nailed brace it is past the slenderness a wood column is allowed (50 [NDS-SLENDER]).
 
 | wall height | rows of blocking | slenderness | allowed | one stud holds | set by | line held at 16 in | line held at 24 in | carries the dead load | carries it with roof live load |
 |---|---|---|---|---|---|---|---|---|---|
@@ -72,4 +72,4 @@ The wall's bottom plate loads the floor joists (16 in apart, spanning 12 ft to t
 
 - The roof is taken to come down through the ceiling joists at the wall plate; a roof with purlin braces or a ridge beam has other load paths to find first.
 - Sideways strength is by the braces and the ceiling, by rule, not calculated. Wind on a house with a bearing wall open is on [`wind.md`](wind.md).
-- Values marked * are written from memory. Not built, no test.
+- Not built, no test.

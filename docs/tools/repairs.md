@@ -61,7 +61,7 @@ A single-stack block pier ([`piers.md`](piers.md)) is turned with its long side 
 
 ## A notched joist end
 
-A joist notched on its bottom at the bearing loses shear strength faster than it loses depth (the remaining depth squared over the full depth) [NDS-NOTCH]*. With the deepest notch the code allows at an end, 0.25 of the depth [IRC-R502.8]:
+A joist notched on its bottom at the bearing loses shear strength faster than it loses depth (the remaining depth squared over the full depth) [NDS-NOTCH]. With the deepest notch the code allows at an end, 0.25 of the depth [IRC-R502.8]:
 
 | joist | span | end reaction | whole joist holds | notched joist holds | notch ok | bearing length needed |
 |---|---|---|---|---|---|---|

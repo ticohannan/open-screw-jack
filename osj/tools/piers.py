@@ -21,21 +21,24 @@ SHIM_MAX = 1.0                     # in, the most a pair of shims may take up [H
 SHIM_NOM = (4.0, 6.0, 1.0)         # in, nominal shim, used in pairs [HUD-3285] 3285.304
 FILL_MAX = 2.0                     # in nominal, hardwood plate filling what is left (or 2 in / 4 in solid block) [HUD-3285] 3285.304
 FC = 2500.0                        # psi, concrete strength taken for a site-cast pad (bagged mix is sold stronger)
-PHI_PLAIN = 0.60                   # plain concrete strength reduction [ACI318-PLAIN]*
-LOAD_FACTOR = 1.6                  # on the whole pier load, as if all of it were live load (conservative) [ACI318-PLAIN]*
-BAG_CUFT = 0.60                    # cu ft of concrete from an 80 lb bag of mix (maker's yield)*
+PHI_PLAIN = 0.60                   # plain concrete strength reduction [ACI318-PLAIN]
+LOAD_FACTOR = 1.6                  # on the whole pier load, as if all of it were live load (conservative) [ACI318-PLAIN]
+CAST_LOSS = 2.0                    # in, taken off the thickness of plain concrete cast against soil before its strength is counted [ACI318-PLAIN]
+CURE_DAYS = 7                      # days before loading: bagged mix reaches the 2,500 psi taken here at 7 days [QUIKRETE-1101]
+BAG_CUFT = 0.60                    # cu ft of concrete from an 80 lb bag of mix [QUIKRETE-1101]
 PAD_SIDES = (16.0, 20.0, 24.0, 30.0, 36.0, 42.0)   # in, square pads tried
-PAD_T = (4.0, 6.0, 8.0)            # in, pad thicknesses tried
+PAD_T = (6.0, 8.0, 10.0, 12.0)     # in, pad thicknesses tried
 
 
 def pad_thickness(P, side):
     """in, the least thickness of a square plain-concrete pad of that side under a single block (its 7-5/8 in width
     sets the longer overhang): the strip beyond the block bends as a cantilever under the soil's reaction, and the
-    concrete's tension is kept to phi x 5 sqrt(f'c) under the factored load [ACI318-PLAIN]*."""
+    concrete's tension is kept to phi x 5 sqrt(f'c) under the factored load, on a thickness CAST_LOSS less than the pad's
+    (cast against soil) [ACI318-PLAIN]. Returns the pad's whole thickness."""
     c = (side - BLOCK[0]) / 2.0
     q = LOAD_FACTOR * P / side**2
     fr = PHI_PLAIN * 5.0 * math.sqrt(FC)
-    return c * math.sqrt(3.0 * q / fr)
+    return c * math.sqrt(3.0 * q / fr) + CAST_LOSS
 
 
 def pad_for(P, q_psf):

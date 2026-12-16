@@ -1,0 +1,7 @@
+holdfast,name,pickets,soil,manual_pull_lb,pull_lb,governs,hold_lb,down_lb,angle_deg,length_ft
+1,one picket,1,undisturbed loam (ordinary soil),700.0,350.0,the holdfast,334.0679923122604,104.39624759758138,17.35402463626132,8.381527307120106
+1,one picket,1,sand,350.0,175.0,the holdfast,167.0339961561302,52.19812379879069,17.35402463626132,8.381527307120106
+1-1-1,"three pickets in line, lashed head to foot",3,undisturbed loam (ordinary soil),1800.0,900.0,the holdfast,859.0319802315267,268.4474938223521,17.35402463626132,8.381527307120106
+1-1-1,"three pickets in line, lashed head to foot",3,sand,900.0,450.0,the holdfast,429.5159901157634,134.22374691117605,17.35402463626132,8.381527307120106
+3-2-1,"three, two and one pickets in line, lashed",6,undisturbed loam (ordinary soil),4000.0,2000.0,the holdfast,1908.9599560700594,596.5499862718935,17.35402463626132,8.381527307120106
+3-2-1,"three, two and one pickets in line, lashed",6,sand,2000.0,1000.0,the holdfast,954.4799780350297,298.2749931359468,17.35402463626132,8.381527307120106

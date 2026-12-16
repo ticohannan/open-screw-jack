@@ -329,6 +329,9 @@ def angle_S(leg, t):
 
 
 ANGLE_2X2 = dict(label="2 x 2 x 1/4 angle", leg=2.0, t=0.25, S=angle_S(2.0, 0.25), lb_ft=(2.0 * 0.25 + 1.75 * 0.25) * 12 * STEEL_LB_IN3)
+GUIDE_SOLID = {(2.0, 0.25): 42000.0, (2.0, 0.375): 26000.0}   # psi near the guide's foot per 1,000 lb of push at its top, by (leg, thickness): the highest reading of solid case f23 on meshes of 0.125 to 0.065 in
+#                                (33,000 to 42,000 and 19,000 to 26,000; the reading moves 10 to 20 % between meshes and is not settled). The hand figure (push x arm / section modulus) is about half:
+#                                the push is on one leg, off the angle's shear center, and the 1/4 in leg bends and twists.
 DOUBLER_WELD = 0.25            # in, fillet all around the doubler
 GUIDE_WELD = 0.25              # in, fillet all around each guide's foot, checked as a line group of the angle's outline
 GUIDE_LAP = 1.0                # in, the guides stand this far above the apron's foot at full lift
@@ -407,6 +410,7 @@ def guide_mounts(c, share=STOP_SHARE):
     tb, wb = c.base; wf = c.front[1]; L, t = ANGLE_2X2["leg"], ANGLE_2X2["t"]
     hg = c.toe_low + c.stroke + GUIDE_LAP - tb; arm = hg - GUIDE_LAP / 2
     s_angle = F * arm / ANGLE_2X2["S"] / FY
+    s_solid = GUIDE_SOLID[(ANGLE_2X2["leg"], ANGLE_2X2["t"])] * F / 1000.0 / FY        # the same guide in the solid model (case f23), screening
     out_y = wf / 2 + GUIDE_CLEAR + L                                                 # the guide's outer face from the centerline
     base0 = dataclasses.replace(c, guides="")
     w0, (e1, _, _), (e4, _, _) = base0.weight(), base0.cost(1), base0.cost(4)
@@ -438,8 +442,8 @@ def guide_mounts(c, share=STOP_SHARE):
             half = out_y; note = "no added plate; the fillets on a 3/4 in edge are short"
         w1, (c1, _, _), (c4, _, _) = cc.weight(), cc.cost(1), cc.cost(4)
         ok_rating = cc.rating()[0]
-        worst = max(s_angle, js)
-        rows.append(dict(build=c.key, mount=mount, how=how, stop_force_lb=F, guide_height_in=math.ceil(hg * 2) / 2, guide_share=s_angle, joint=joint, joint_share=js,
+        worst = max(s_angle, s_solid, js)
+        rows.append(dict(build=c.key, mount=mount, how=how, stop_force_lb=F, guide_height_in=math.ceil(hg * 2) / 2, guide_share=s_angle, guide_share_solid=s_solid, joint=joint, joint_share=js,
                          yields_at_share=fric + (share - fric) / worst if worst > 0 else float("nan"),
                          added_lb=w1 - w0, added_usd_1=c1 - e1, added_usd_4=c4 - e4, footprint_in=2 * half, tip_share_full_lift=sh_full(half), tip_share_now=sh_full(wb / 2),
                          hand_rating_lb=ok_rating, note=note))
@@ -461,7 +465,7 @@ def swing_stops(c, share=STOP_SHARE):
     hg = c.toe_low + c.stroke + GUIDE_LAP - c.base[0]; arm = hg - GUIDE_LAP / 2      # height above the plate; the apron bears near the top at full lift
     lb = 2 * ANGLE_2X2["lb_ft"] * math.ceil(hg * 2) / 2 / 12
     rows.append(dict(build=c.key, option="guides", what=f"two pieces of {ANGLE_2X2['label']}, {math.ceil(hg * 2) / 2:g} in tall, standing on the base plate one each side of the apron's foot, welded all around",
-                     torque_in_lb=T, stop_force_lb=F, lever_in=a_g, stress_psi=F * arm / ANGLE_2X2["S"], share_of_yield=F * arm / ANGLE_2X2["S"] / FY,
+                     torque_in_lb=T, stop_force_lb=F, lever_in=a_g, stress_psi=GUIDE_SOLID[(ANGLE_2X2["leg"], ANGLE_2X2["t"])] * F / 1000.0, share_of_yield=GUIDE_SOLID[(ANGLE_2X2["leg"], ANGLE_2X2["t"])] * F / 1000.0 / FY,
                      weld_share=math.hypot(F * arm / angle_weld_S(ANGLE_2X2['leg'], ANGLE_2X2['t']), F / (4 * ANGLE_2X2['leg'] - 2 * ANGLE_2X2['t'])) / (0.707 * GUIDE_WELD * WELD_PSI), added_lb=lb, added_usd=lb * cost.RETAIL_LB,
                      needs=f"a base plate at least {c.front[1] + 2 * ANGLE_2X2['leg'] + 0.25:g} in wide under the apron, or the angles welded to the plate's edges on a {c.base[1]:g} in plate",
                      costs="nothing in the load path changes; the carriage still lifts off the mast"))

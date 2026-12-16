@@ -13,15 +13,15 @@ What goes back under the beam when the jacks come out. The pier is dry-stacked 8
 
 ## The pad, by soil
 
-A square pad of plain cast concrete, sized so the soil stays at its allowable ([`soil.md`](../soil.md)) and thick enough that the concrete beyond the block does not crack in bending (tension kept to 0.6 x 5 sqrt(f'c) with f'c = 2,500 psi under 1.6 times the load [ACI318-PLAIN]*). Bags are 80 lb bags of concrete mix at 0.6 cu ft a bag*.
+A square pad of plain cast concrete, sized so the soil stays at its allowable ([`soil.md`](../soil.md)) and thick enough that the concrete beyond the block does not crack in bending (tension kept to 0.6 x 5 sqrt(f'c) with f'c = 2,500 psi under 1.6 times the load, counting 2 in less than the pad's thickness because it is cast against soil [ACI318-PLAIN]). Bags are 80 lb bags of concrete mix at 0.6 cu ft a bag [QUIKRETE-1101].
 
 | soil | allowable | 4,000 lb (17.8 kN) | 5,980 lb (26.6 kN) | 8,000 lb (35.6 kN) |
 |---|---|---|---|---|
-| sand or gravelly soil (code value) | 2,000 psf (96 kPa) | 20 in square x 4 in (508 x 102 mm), 2 bags | 24 in square x 6 in (610 x 152 mm), 4 bags | 24 in square x 6 in (610 x 152 mm), 4 bags |
-| clay or silt (code value) | 1,500 psf (72 kPa) | 20 in square x 4 in (508 x 102 mm), 2 bags | 24 in square x 6 in (610 x 152 mm), 4 bags | 30 in square x 6 in (762 x 152 mm), 6 bags |
-| Houston upland clay, typical | 2,409 psf (115 kPa) | 16 in square x 4 in (406 x 102 mm), 1 bag | 20 in square x 6 in (508 x 152 mm), 3 bags | 24 in square x 6 in (610 x 152 mm), 4 bags |
-| Houston upland clay, worst | 1,086 psf (52 kPa) | 24 in square x 4 in (610 x 102 mm), 3 bags | 30 in square x 6 in (762 x 152 mm), 6 bags | 36 in square x 8 in (914 x 203 mm), 10 bags |
-| Houston bayou or gully edge | 666 psf (32 kPa) | 30 in square x 6 in (762 x 152 mm), 6 bags | 36 in square x 6 in (914 x 152 mm), 8 bags | 42 in square x 8 in (1067 x 203 mm), 14 bags |
+| sand or gravelly soil (code value) | 2,000 psf (96 kPa) | 20 in square x 6 in (508 x 152 mm), 3 bags | 24 in square x 8 in (610 x 203 mm), 5 bags | 24 in square x 8 in (610 x 203 mm), 5 bags |
+| clay or silt (code value) | 1,500 psf (72 kPa) | 20 in square x 6 in (508 x 152 mm), 3 bags | 24 in square x 8 in (610 x 203 mm), 5 bags | 30 in square x 8 in (762 x 203 mm), 7 bags |
+| Houston upland clay, typical | 2,409 psf (115 kPa) | 16 in square x 6 in (406 x 152 mm), 2 bags | 20 in square x 8 in (508 x 203 mm), 4 bags | 24 in square x 8 in (610 x 203 mm), 5 bags |
+| Houston upland clay, worst | 1,086 psf (52 kPa) | 24 in square x 6 in (610 x 152 mm), 4 bags | 30 in square x 8 in (762 x 203 mm), 7 bags | 36 in square x 10 in (914 x 254 mm), 13 bags |
+| Houston bayou or gully edge | 666 psf (32 kPa) | 30 in square x 8 in (762 x 203 mm), 7 bags | 36 in square x 8 in (914 x 203 mm), 10 bags | 42 in square x 10 in (1067 x 254 mm), 18 bags |
 
 The kit's wood pads ([`site_kit.md`](../site_kit.md)) are for lifting, not for leaving: treated wood in the ground lasts years, not the life of the house.
 
@@ -48,7 +48,7 @@ Block prices: 8 x 8 x 16 block $2.36, 4 x 8 x 16 solid block $2.18 [HD-CMU]. Con
 
 | # | piece | size | count | where bought |
 |---|---|---|---|---|
-| 1 | pad | cast concrete 30 in (762 mm) square x 6 in (152 mm), in a form of 2x6 | 6 bags of 80 lb concrete mix | Home Depot or a masonry yard (price not read) |
+| 1 | pad | cast concrete 30 in (762 mm) square x 8 in (203 mm), formed 8 in (203 mm) deep | 7 bags of 80 lb concrete mix | Home Depot or a masonry yard (price not read) |
 | 2 | block | 8 x 8 x 16 concrete block (ASTM C90) | 2 | Home Depot [HD-CMU] |
 | 3 | cap | 4 x 8 x 16 solid concrete block | 1 | Home Depot [HD-CMU] |
 | 4 | fill | 4 in solid block | 1 | Home Depot or a lumber yard |
@@ -58,7 +58,7 @@ Block prices: 8 x 8 x 16 block $2.36, 4 x 8 x 16 solid block $2.18 [HD-CMU]. Con
 ## Build steps
 
 1. With the beam on jacks ([`lift_plan.md`](lift_plan.md)), dig to firm undisturbed soil at the pier's place, at least the pad's size, bottom level. Do not set a pad on fill or on roots.
-2. Form and cast the pad (30 in (762 mm) square x 6 in (152 mm) on the worst Houston clay; the table above for other soils), top level and troweled flat. Let it cure at least 3 days before loading it*.
+2. Form and cast the pad (30 in (762 mm) square x 8 in (203 mm) on the worst Houston clay; the table above for other soils), top level and troweled flat. Keep it damp and let it cure 7 days before loading it (the mix reaches the strength taken here at 7 days [QUIKRETE-1101]).
 3. Stack the blocks dry, cells up, long side across the beam, each bearing fully on the one below. No block that rocks: rub its bed or change it.
 4. Set the solid cap, then the fill pieces, largest at the bottom.
 5. Drive the pair of shims in from both sides until tight under the beam, keeping them within the cap's edges and no more than 1 in high together.
@@ -81,11 +81,11 @@ Block prices: 8 x 8 x 16 block $2.36, 4 x 8 x 16 solid block $2.18 [HD-CMU]. Con
 ## Checks
 
 - Pad area: the soil pressure at the load is at or under the allowable in every row (largest 1.00 of it).
-- Pad thickness: the thickness needed is 3.0 to 6.5 in across the table; every pad is the next stock form depth up.
+- Pad thickness: the thickness needed is 5.0 to 8.5 in across the table; every pad is the next stock form depth up.
 - Stack: heights of 12 to 48 in fill to within the 1 in the shims may take (8 of 8 heights).
 
 ## Limits
 
-- The block limits are a standard for manufactured homes, used as a rule of thumb for a house; values marked * are written from memory and not yet read from their source.
+- The block limits are a standard for manufactured homes, used as a rule of thumb for a house. Block prices are a national listing, not a Houston shelf price.
 - No sideways load on the pier (wind on a house standing on dry-stacked piers is carried elsewhere), no frost depth (none in Houston), no flood scour.
 - Old piers left in place are not checked here: their pads are usually the unknown ([`soil.md`](../soil.md), piers on soft ground).

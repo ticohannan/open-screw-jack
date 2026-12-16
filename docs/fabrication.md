@@ -51,6 +51,6 @@ The wrench each build needs is on its assembly-order sheet; the full list is und
 
 ## Not on these sheets yet
 
-- Toe-jack carriage and the shop-built shore joints: cut lists, steps and drawings are on their pages ([`tools/toe_carriage.md`](tools/toe_carriage.md), [`tools/shores.md`](tools/shores.md)); no PDF sheet, no drill template.
+- Toe-jack carriage: sheets [TJ4 Letter](fab/TJ4_letter.pdf), [TJ4 A4](fab/TJ4_a4.pdf), [TJ12 Letter](fab/TJ12_letter.pdf), [TJ12 A4](fab/TJ12_a4.pdf), written with its page ([`tools/toe_carriage.md`](tools/toe_carriage.md)). Welded shore saddles: [three bolts Letter](fab/SJ-saddle_letter.pdf), [A4](fab/SJ-saddle_a4.pdf), [four bolts Letter](fab/SJ-saddle4_letter.pdf), [A4](fab/SJ-saddle4_a4.pdf), written with theirs ([`tools/shores.md`](tools/shores.md)); the drilled straps are the template for the post. The wood tools (cribs, rakers, needles, pads) have cut lists and drawings on their pages and no print sheet.
 - Wood tools (pads, packers, cribs, shores) and the coring press: cut lists and steps are on their own pages ([`site_kit.md`](site_kit.md), [`tools/`](tools/README.md), [`coring_press.md`](coring_press.md)); no PDF sheet.
 - Tolerances beyond those in the build steps (pipe ends square within 1/16 in (1.6 mm), head square to the screw within 1/16 in (1.6 mm) across the plate).

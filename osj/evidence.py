@@ -170,10 +170,11 @@ TOOLS = [
               "Fabrication sheets (arrangement, cut list, build steps) and a STEP assembly of each build as built, made from the same definition; the model's steel weight agrees with the cut list.",
          missing="TJ4's doubler is modeled fused and with its perimeter weld alone on three meshes; its fillets are a hand check. TJ12's doubler (3/4 in) is modeled fused on three meshes and edge-welded on two; "
                  "with welds a 70 A welder can make, its toe-to-apron groove holds it about 3 % under its target. The groove joints (toe to apron, wings to base plate) are hand checks, partial penetration, "
-                 "not modeled; the guides and wings have no solid model. "
+                 "not modeled. The guides: a solid model of one guide (case f23) is at screening meshes only (0.125 to 0.065 in, readings 10 to 20 % apart): the 2 x 2 x 1/4 angle reads up to 1.6 of first yield at the "
+                 "sizing force, about twice the hand figure, and a 2 x 2 x 3/8 angle up to 1.0; finer meshes are queued and the angle's size is not changed yet. The wings' root is a hand check (its force is fixed by statics). "
                  "Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
                  "The arms' welds to the sleeve are a fused strip, not beads. Tipping, sliding and the carriage swinging about its round mast are hand checks; no solid model has pushed the carriage sideways, and nothing but friction stops the swing: of the three stops sized by hand, the guides are in both builds on wings butt-welded to the base plate (chosen over a wider plate and over edge welds, compared on the page); the other two are not built.   Not checked: the sleeve's line contact on the mast and its play, side load on the jack's ram, the beam lifted on its edge, sideways stability, "
-                 "the jacks' real dimensions (ram position and stroke are assumed). No bolted version. Not built, no test."),
+                 "the jacks' real dimensions (ram position and stroke are assumed). A version with no welds was screened by hand only and is not a build. Not built, no test."),
     dict(id="needles", title="Needle beams under a wall", page="tools/needles.md",
          done="Hand: a timber needle as a simple beam on two jacks with the wall between them: bending, shear, bearing across the grain under the wall's rim and on the jack's head, sag, "
               "and the outside jack's share, for six needles and two jack positions; the spacing along the gable and the eave wall of the worked house. Formulas checked against a numerical integration. "
@@ -183,13 +184,13 @@ TOOLS = [
     dict(id="ledger_posts", title="A ledger on leaning posts", page="tools/ledger_posts.md",
          done="Hand: a 4x4 post from a sole to a ledger at six leans: the load along it, the post as a wet-wood column, its seat under the ledger, the push on the wall and at the foot, "
               "the friction or cleat nails that push needs, and the bending it puts in the studs. The ledger's nails are the fasteners page's. Cut list, build and use steps, a drawing.",
-         missing="The slenderness limit is a recalled value. The wall above the ledger, the ceiling and floor that take the inward push, and the soil under the soles are not checked here. "
+         missing="The wall above the ledger, the ceiling and floor that take the inward push, and the soil under the soles are not checked here. "
                  "2x10 price not read. No solid model. Not built, no test.",
          ),
     dict(id="temp_wall", title="A temporary stud wall", page="tools/temp_wall.md",
          done="Hand: 2x4 studs of a temporary wall as columns each way with none, one and two rows of blocking, at two heights and two spacings, against the roof and ceiling line of the worked house "
               "with and without roof live load; the top plate under a joist between studs; the floor joists under the wall at four distances from the beam. Cut list, build and use steps, a drawing.",
-         missing="The slenderness limit and the bending values of joists are recalled values. Sideways strength is by rule (braces, the ceiling), not calculated. The roof's load path is assumed to come "
+         missing="The bending values of joists are recalled values. Sideways strength is by rule (braces, the ceiling), not calculated. The roof's load path is assumed to come "
                  "down at the wall plate. Longer lumber not priced. Not built, no test.",
          ),
     dict(id="lift_plan", title="Lift-sequence planner", page="tools/lift_plan.md",
@@ -197,28 +198,34 @@ TOOLS = [
               "neighbor by more than a set angular distortion in a session, and each pass is solved as a continuous beam on the jacks with the moves imposed (jack loads against the "
               "leading-jack load, beam bending against its allowable or 1.10 of its stress before the lift). Checks: loads sum to the line load, a uniform lift changes nothing, "
               "one raised end matches the three-moment closed form. An example survey is worked on the page.",
-         missing="One beam line only: joists and neighboring lines are not modeled. The distortion limit is a recalled value. Relaxation of the beam between "
+         missing="One beam line only: joists and neighboring lines are not modeled. Relaxation of the beam between "
                  "sessions is assumed, not measured; the page prints the stress without it. The jacks' pads are taken as unyielding. Not used on a house yet.",
          ),
     dict(id="piers", title="Permanent piers: block, pad, cap and shims", page="tools/piers.md",
          done="Hand: a dry-stacked 8 x 8 x 16 block pier against the limits of the federal installation standard for manufactured homes (single stack under 36 in, double to 67 in); "
               "a square plain-concrete pad sized for each soil case and thick enough in bending under the block; the fill pieces and the pair of shims for eight heights. "
               "What changes when a screw jack is left in place. Cut list, build and use steps, a drawing.",
-         missing="The block limits are a rule written for manufactured homes, not a design for this house. The plain-concrete strength, load factor, bag yield and cure time are recalled values. "
+         missing="The block limits are a rule written for manufactured homes, not a design for this house. "
                  "No sideways load, no check of old piers left in place, no price for concrete mix, plates or shims; block prices are not from a Houston store. No solid model. Not built, no test.",
          ),
     dict(id="repairs", title="Joist and beam repairs", page="tools/repairs.md",
          done="Hand: how far each joist size spans alone under the floor load (bending, shear, live-load sag), which is the table for a full-length sister; a nailed scab over a mid-span crack as an elastic "
               "nail group, on one face and on both, with the shortest scab and its nail count for six joists; bearing of a beam joint on a single- and a double-stack pier; shear of a joist notched at its end. "
               "The nail-group formula checked against the fasteners module. Cut list, build and use steps, a drawing.",
-         missing="Bending values of sizes over 2x4, the deflection limit and the notch formula are recalled values. Uniform load only. "
+         missing="Bending values of sizes over 2x4 and the deflection limit are recalled values. Uniform load only. "
                  "Splitting of old wood by the nail rows, creep of a nailed joint, and the strength left in the old joist are not checked. No bolted or steel-plate repair. Lumber not priced. No solid model. Not built, no test.",
+         ),
+    dict(id="ties", title="Ties: a chain from the beam to pickets in the ground", page="tools/ties.md",
+         done="Hand: a chain tie from a beam to a picket holdfast, tightened by a ratchet binder: what the chain, the binder and three holdfast arrangements allow (the rigging manuals' figures for loam, halved), "
+              "the sideways hold and the downward load by the tie's angle, and the number of ties for the wind's push at six gust speeds, beside the raker count. Cut list, build and use steps, a drawing.",
+         missing="The holdfast figures are field-manual rules for loam, not tests in Houston clay; no figure for soft or wet clay. The beam between the tie and its supports, the choke on an old beam and racking of the "
+                 "house above are not checked. No cable puller, deadman or screw anchor. Prices not read. Not built, no test.",
          ),
     dict(id="wind", title="Wind on a house standing on jacks and cribs", page="tools/wind.md",
          done="Hand: the wind's push on the worked house at gust speeds of 30 to 90 mph by the velocity-pressure method, in a town and on open ground, with roof uplift taken off the weight; "
               "the gust at which each support lets go (friction of 0.2 to 0.5, a free-standing jack or a crib rocking about its base) and a working gust 1.5 below it; the speed at which the windward line lifts; "
               "the number of rakers for the push on each soil case; use steps tied to the forecast gust.",
-         missing="Wall and roof coefficients and the basic wind speeds are recalled values; the roof pitch and the house's weights are assumptions. A static push only: buffeting of a house that can rock "
+         missing="The roof pitch and the house's weights are assumptions. A static push only: buffeting of a house that can rock "
                  "and wind under the raised floor are not modeled. Friction values are handbook ranges. No cable, come-along or pipe-strut bracing. No earthquake. Not tested.",
          ),
     dict(id="rakers", title="Raker shores against a wall", page="tools/rakers.md",
@@ -230,9 +237,9 @@ TOOLS = [
          done="Single post by the NDS column formula, compared with a maker's table. Lapped and clamped post as a frame model with the load stepping sideways at "
               "the lap and the clamps as slipping links; solid model of the lap with contact for the cases in the table below, each on two or three meshes (the ratios do not move with the mesh). "
               "Shop-built joints that put the posts in line (a welded saddle with three or four bolts, wood scabs): bolts, seat plate and welds by hand, the column with the bolt holes' slack "
-              "as a kink at the joint by a second-order frame model; cut lists, build and use steps, a drawing.",
-         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: the saddle's solid check (case f21) is on two meshes (0.3 and 0.2 in, readings within 6 %) for each saddle, one tight-hole run each and one run of the two-bolt saddle with holes 1/8 in over the bolt (nothing moves more than 8 %); the four-bolt saddle with 1/8 in holes did not solve at the 0.3 in mesh (an inverted element at a hole) and is queued at another mesh; the 0.15 in mesh (1.5 million equations) crashed the solver for lack of memory three times on a 64 GB machine and is not needed for a joint that reads under half of first yield; the scabs' solid check is on three meshes, one tight-hole run and one with 1/8 in holes; row tear-out, splitting of the scabs and creep "
-                 "of the bolted wood not checked; nut and washer prices not read; no fabrication sheet or drill template."),
+              "as a kink at the joint by a second-order frame model; the wood and steel around the bolt rows (distances, net sections, scabs between the groups, hole bearing) by hand; cut lists, build and use steps, a drawing.",
+         missing="Clamp slip force is the maker's figure, not measured. No Houston counter stocks the clamps. No test. Shop-built joints: the saddle's solid check (case f21) is on two meshes (0.3 and 0.2 in, readings within 6 %) for each saddle, one tight-hole run each and one run of the two-bolt saddle with holes 1/8 in over the bolt (nothing moves more than 8 %); the four-bolt saddle with 1/8 in holes did not solve at the 0.3 in mesh (an inverted element at a hole) and is queued at another mesh; the 0.15 in mesh (1.5 million equations) crashed the solver for lack of memory three times on a 64 GB machine and is not needed for a joint that reads under half of first yield; the scabs' solid check is on three meshes, one tight-hole run and one with 1/8 in holes; splitting of the scabs along the bolt row and creep "
+                 "of the bolted wood not checked (row tear-out does not apply: every bolt bears away from its piece's end; the distances, net sections and the scabs as short columns are checked by hand); nut and washer prices not read. Fabrication sheets of both saddles (strap with every hole height, section, cut list, steps); the drilled straps are the template for the post; none for the scabs."),
     dict(id="fasteners", title="Nails and lags", page="tools/fasteners.md",
          done="Hand only: NDS lateral and withdrawal values for one nail and one lag, a cleat as a nail group, a nailed ledger lifted by posts, a lag group at a brace end.",
          missing="No model and no test. Old, dense or split framing lumber is not covered."),
@@ -264,6 +271,22 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-15", item="toe-jack carriage (swing guides)", kind="model error",
+         was="The guides (2 x 2 x 1/4 angle) were sized by hand as a cantilever in simple bending: 0.67 to 0.70 of first yield at a side force of 0.3 of the rating.",
+         now="A solid model of one guide (case f23, screening meshes) reads 33,000 to 42,000 psi per 1,000 lb of push near the foot, about twice the hand figure: up to 1.6 of first yield at the sizing force. "
+             "A 2 x 2 x 3/8 angle reads 19,000 to 26,000 psi (up to 1.0). The page shows the solid reading; the builds still list the 1/4 in angle until finer meshes and a choice of size.",
+         why="The apron pushes on one leg, off the angle's shear center, so the leg bends across its width and the angle twists; the stress follows the leg's thickness. The hand check saw neither.",
+         page="tools/toe_carriage.md"),
+    dict(date="2026-12-15", item="permanent piers (concrete pads)", kind="result corrected",
+         was="Pad thickness counted the whole depth of the cast concrete in bending: 4 to 6 in pads for most soils, 6 in for the worked pier on the worst Houston clay; load after 3 days.",
+         now="Plain concrete cast against soil is counted 2 in thinner than it is cast. Pads are 6 to 10 in: 8 in for the worked pier on every soil (30 in square x 8 in on the worst Houston clay). Load after 7 days.",
+         why="The plain-concrete rule and the bagged mix's strength gain were read from their sources; both had been written from memory.",
+         page="tools/piers.md"),
+    dict(date="2026-12-15", item="wind on a house standing on jacks and cribs", kind="result corrected",
+         was="Roof uplift taken as 0.7 of the velocity pressure over the roof's plan, a remembered figure; working gust on friction 0.2 of 68 mph in a town.",
+         now="Uplift 0.5, from the code's table for a 25 degree gable roof (windward slope about 0.35, leeward 0.6). Working gusts rise 1 to 4 mph; on friction 0.2, 70 mph in a town.",
+         why="The coefficient table was read from its source. The rocking and friction ranking of the supports does not change.",
+         page="tools/wind.md"),
     dict(date="2026-12-15", item="toe-jack carriage (TJ4, TJ12)", kind="result corrected",
          was="The throat of the toe-to-apron groove weld with its cover fillet was taken from a root moved 1/8 in toward the face (0.354 in a side); TJ12 was rated 5,880 lb on that weld.",
          now="The throat is the shortest distance from the joint's root to the weld's face, less 1/8 in (0.326 in a side), as the welding code words it. TJ12 is rated 5,840 lb on the same weld; "

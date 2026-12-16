@@ -86,6 +86,6 @@ def bearing_length(size, reaction):
 
 
 def notched_shear(size, notch_share=NOTCH_END):
-    """Allowable end reaction (lb) of a joist notched on its bottom at the support: (2/3) Fv b dn (dn/d)^2 [NDS-NOTCH]*."""
+    """Allowable end reaction (lb) of a joist notched on its bottom at the support: (2/3) Fv b dn (dn/d)^2 [NDS-NOTCH]."""
     b, d, _, _ = section(size); dn = d * (1 - notch_share)
     return (2.0 / 3.0) * hs.FV * b * dn * (dn / d) ** 2, (2.0 / 3.0) * hs.FV * b * d

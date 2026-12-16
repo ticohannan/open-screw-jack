@@ -10,12 +10,12 @@ import math
 KD = 0.85                    # wind directionality factor, buildings [ASCE7-WIND]
 G = 0.85                     # gust-effect factor, rigid building [ASCE7-WIND]
 EXPOSURE = {"B": (7.0, 1200.0), "C": (9.5, 900.0)}   # alpha, zg (ft): B = town and suburb, C = open ground [ASCE7-WIND]
-CP_WIND, CP_LEE = 0.8, 0.5   # windward wall, leeward wall (suction, the larger value) [ASCE7-CP]*
-CP_ROOF_UP = 0.7             # mean uplift coefficient taken over the whole roof plan [ASCE7-CP]*
+CP_WIND, CP_LEE = 0.8, 0.5   # windward wall; leeward wall (suction) for a building no longer along the wind than across it, the largest value [ASCE7-CP]
+CP_ROOF_UP = 0.5             # mean uplift over the roof's plan, wind across the ridge: windward slope about 0.35 (25 deg, height/depth 0.5 to 1), leeward 0.6 [ASCE7-CP]
 SHORT_FACTOR = 0.75          # on the basic wind speed for work lasting under six weeks [ASCE37]
 ROOF_RISE_PER_FT = 0.5       # a 6-in-12 roof, assumed; measure
 FLOOR_DEPTH_FT = 1.0         # joists and beam under the wall, which the wind also pushes on
-BASIC_MPH = {"most of the inland United States": 115.0, "Houston": 140.0}   # basic wind speed, ordinary buildings [ASCE7-CP]*; read the site's own from the ASCE hazard tool
+BASIC_MPH = {"inland, at the edge of the hurricane-prone region": 115.0, "Houston": 139.0}   # basic wind speed, ordinary buildings [HOU-WIND]; read the site's own from the ASCE hazard tool
 SLIDE_SF = 1.5               # wanted between what holds and the wind's push
 
 

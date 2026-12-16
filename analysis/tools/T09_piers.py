@@ -108,7 +108,7 @@ L = ["# Permanent piers: block, pad, cap and shims", "",
      f"- The worked house's pier carries {lbf(P)} in service with live load ([`mcilhenny.md`](../mcilhenny.md)): {P / pr.SINGLE_LB:.2f} of a single stack.", "",
      "## The pad, by soil", "",
      f"A square pad of plain cast concrete, sized so the soil stays at its allowable ([`soil.md`](../soil.md)) and thick enough that the concrete beyond the block does not crack in bending "
-     f"(tension kept to {pr.PHI_PLAIN:g} x 5 sqrt(f'c) with f'c = {pr.FC:,.0f} psi under {pr.LOAD_FACTOR:g} times the load [ACI318-PLAIN]*). Bags are 80 lb bags of concrete mix at {pr.BAG_CUFT:g} cu ft a bag*.", "",
+     f"(tension kept to {pr.PHI_PLAIN:g} x 5 sqrt(f'c) with f'c = {pr.FC:,.0f} psi under {pr.LOAD_FACTOR:g} times the load, counting {pr.CAST_LOSS:g} in less than the pad's thickness because it is cast against soil [ACI318-PLAIN]). Bags are 80 lb bags of concrete mix at {pr.BAG_CUFT:g} cu ft a bag [QUIKRETE-1101].", "",
      "| soil | allowable | " + " | ".join(f"{lbf(L_)}" for L_ in LOADS) + " |", "|---|---|" + "---|" * len(LOADS)]
 for s in S:
     cells = []
@@ -127,7 +127,7 @@ L += ["", f"Block prices: 8 x 8 x 16 block {usd(BLOCK_USD)}, 4 x 8 x 16 solid bl
       "![pier](../../results/figs/T09_pier.png)", "",
       f"## Cut list: one pier {H_EX:g} in high on the worst Houston clay", "",
       "| # | piece | size | count | where bought |", "|---|---|---|---|---|",
-      f"| 1 | pad | cast concrete {inch(pad['side'])} square x {inch(pad['t'])}, in a form of 2x{int(pad['t'])} | {pad['bags']} bags of 80 lb concrete mix | Home Depot or a masonry yard (price not read) |",
+      f"| 1 | pad | cast concrete {inch(pad['side'])} square x {inch(pad['t'])}, formed {inch(pad['t'])} deep | {pad['bags']} bags of 80 lb concrete mix | Home Depot or a masonry yard (price not read) |",
       f"| 2 | block | 8 x 8 x 16 concrete block (ASTM C90) | {ex['blocks']} | Home Depot [HD-CMU] |",
       f"| 3 | cap | 4 x 8 x 16 solid concrete block | {ex['caps']} | Home Depot [HD-CMU] |"]
 n_ = 4
@@ -136,7 +136,7 @@ for nm, c in ex["fill"][0]:
 L += [f"| {n_} | shims | hardwood or treated wedges, nominal 4 x 6 x 1 | 2 | lumber yard, or cut from a treated 2x4 |", "",
       "## Build steps", "",
       f"1. With the beam on jacks ([`lift_plan.md`](lift_plan.md)), dig to firm undisturbed soil at the pier's place, at least the pad's size, bottom level. Do not set a pad on fill or on roots.",
-      f"2. Form and cast the pad ({inch(pad['side'])} square x {inch(pad['t'])} on the worst Houston clay; the table above for other soils), top level and troweled flat. Let it cure at least 3 days before loading it*.",
+      f"2. Form and cast the pad ({inch(pad['side'])} square x {inch(pad['t'])} on the worst Houston clay; the table above for other soils), top level and troweled flat. Keep it damp and let it cure {pr.CURE_DAYS} days before loading it (the mix reaches the strength taken here at 7 days [QUIKRETE-1101]).",
       "3. Stack the blocks dry, cells up, long side across the beam, each bearing fully on the one below. No block that rocks: rub its bed or change it.",
       "4. Set the solid cap, then the fill pieces, largest at the bottom.",
       "5. Drive the pair of shims in from both sides until tight under the beam, keeping them within the cap's edges and no more than 1 in high together.",
@@ -156,7 +156,7 @@ L += [f"| {n_} | shims | hardwood or treated wedges, nominal 4 x 6 x 1 | 2 | lum
       f"- Pad thickness: the thickness needed is {pads.t_need_in.min():.1f} to {pads.t_need_in.max():.1f} in across the table; every pad is the next stock form depth up.",
       f"- Stack: heights of {hts.height_in.min()} to {hts.height_in.max()} in fill to within the 1 in the shims may take ({int(hts.fill.notna().sum())} of {len(hts)} heights).", "",
       "## Limits", "",
-      "- The block limits are a standard for manufactured homes, used as a rule of thumb for a house; values marked * are written from memory and not yet read from their source.",
+      "- The block limits are a standard for manufactured homes, used as a rule of thumb for a house. Block prices are a national listing, not a Houston shelf price.",
       "- No sideways load on the pier (wind on a house standing on dry-stacked piers is carried elsewhere), no frost depth (none in Houston), no flood scour.",
       "- Old piers left in place are not checked here: their pads are usually the unknown ([`soil.md`](../soil.md), piers on soft ground)."]
 (DOC / "piers.md").write_text("\n".join(L) + "\n")

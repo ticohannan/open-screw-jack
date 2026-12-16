@@ -17,7 +17,7 @@ from osj.tools.fmt import lb as lbf
 from osj.tools import sliding as sl
 TAB, DOC = ROOT / "results/tools", ROOT / "docs/tools"
 TAB.mkdir(parents=True, exist_ok=True); DOC.mkdir(parents=True, exist_ok=True)
-MU_WOOD = (0.2, 0.3, 0.4, 0.5)      # wood on wood, from wet and planed to dry and rough [WH-FRIC]*
+MU_WOOD = (0.2, 0.3, 0.4, 0.5)      # wood on wood: 0.3 to 0.5 dry and smooth [WH-FRIC]; 0.2 is this page's allowance for water standing on the joint
 MU_FOOT = (0.3, 0.4, 0.5, 0.6)      # a wood sole on soil or on a pad [FRIC-SOIL]*
 MU_PIER = (0.4, 0.5, 0.6)           # a wood beam on a masonry pier [FRIC-MAS]*
 SIDE = 0.02                         # sideways force as a share of the load (the bracing rule of thumb)

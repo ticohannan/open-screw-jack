@@ -12,8 +12,7 @@ from osj.tools import fasteners as fa, repairs as rp
 G4 = WOOD["SP No.2 2x4/4x4"]
 POST = (3.5, 3.5)             # a 4x4 post
 STUD = (1.5, 3.5)             # a 2x4 stud
-SLENDER_MAX = 50.0            # le/d limit of a wood column in service [NDS-SLENDER]*
-SLENDER_BUILD = 75.0          # the same during construction [NDS-SLENDER]*
+SLENDER_MAX = 50.0            # le/d limit of a solid wood column [NDS-SLENDER]
 CLEAT_NAIL = "16d common"
 ANGLES = (90, 85, 80, 75, 70, 60)
 

@@ -19,7 +19,7 @@ A 4x4 post from a sole on the ground to the ledger 84 in (2134 mm) above it. A p
 | 70 deg | 89 in (2261 mm) | 1,107 lb (4.9 kN) | 6,148 lb (27.3 kN) | 379 lb (1.7 kN) | 0.36 | 4 | 911 psi (6.3 MPa) |
 | 60 deg | 97 in (2464 mm) | 1,201 lb (5.3 kN) | 5,367 lb (23.9 kN) | 600 lb (2.7 kN) | 0.58 | 6 | 1,445 psi (10.0 MPa) |
 
-- Method: statics of a two-force member; the post as a column by the wood column formula, wet wood (slenderness 24 to 28, limit 50 [NDS-SLENDER]*); the post's cut top bearing on the ledger's 1-1/2 in (38 mm) edge holds 2,200 lb (9.8 kN) or more; cleat nails at 108 lb (0.5 kN) each; the push shared by the 3 studs between posts, each held at the floor and the ceiling.
+- Method: statics of a two-force member; the post as a column by the wood column formula, wet wood (slenderness 24 to 28, limit 50 [NDS-SLENDER]); the post's cut top bearing on the ledger's 1-1/2 in (38 mm) edge holds 2,200 lb (9.8 kN) or more; cleat nails at 108 lb (0.5 kN) each; the push shared by the 3 studs between posts, each held at the floor and the ceiling.
 - Keep the posts at 80 degrees or steeper. At 80 degrees the foot needs a friction of 0.18, which wet wood on soil cannot be trusted for ([`sliding.md`](sliding.md)): always nail the cleat.
 - The inward push has to go somewhere: the ceiling joists and the floor take it at the top and bottom of the studs. A wall with its ceiling removed or its studs cut gets posts on both faces, leaning toward each other.
 - The ledger: 2x10 on edge, 4 x 16d into every stud at 16 in with posts every 4 ft (wet wood; [`fasteners.md`](fasteners.md)); ledger bending 184 psi (1.3 MPa) of 800 psi (5.5 MPa).
@@ -53,4 +53,4 @@ A 4x4 post from a sole on the ground to the ledger 84 in (2134 mm) above it. A p
 
 - The wall is taken as sound above the ledger: rotten stud feet are cut off and sistered first ([`repairs.md`](repairs.md)).
 - Wind on the wall while it hangs on posts is on [`wind.md`](wind.md); these posts are not rakers.
-- Values marked * are written from memory. Not built, no test.
+- Not built, no test.

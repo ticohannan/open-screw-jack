@@ -23,7 +23,7 @@ IDW_POWER = 2.0           # inverse-distance weighting power for the interpolate
 FILL_MAX_FT = 2.0         # a boring with more fill than this is "fill", not natural ground
 BAYOU_ELEV_FT = 33.0      # SH 35 natural ground is about El 36 ft; borings lower than this sit in the Brays Bayou / Kuhlman Gully low ground
 FS_BEARING = 3.0          # factor of safety on the undrained bearing capacity of a small pad
-NC_SURFACE = 5.14         # undrained bearing factor of a strip or pad at the surface (Prandtl); a square pad is about 6.2 (Skempton)
+NC_SURFACE = 5.14         # undrained bearing factor of a strip or pad at the surface (Prandtl); a square pad is 1.2 times that [SKEMPTON-1951]
 PP_CAP_TSF = 4.5          # pocket penetrometer reads to 4.5 tsf; "4.5+" is a lower bound
 
 

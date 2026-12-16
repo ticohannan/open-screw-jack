@@ -141,7 +141,7 @@ for r in brg.itertuples():
 L += ["", "A single-stack block pier ([`piers.md`](piers.md)) is turned with its long side across the beam, which leaves under 4 in (102 mm) along the beam for each end of a joint: enough for bearing, little for error. "
       "Put a double stack, or a solid cap laid along the beam on a double stack, under a joint. Tie the two ends with a 2x on each side, 3 ft long, nailed like a sister; the side pieces keep the ends in line and carry no bending.", "",
       "## A notched joist end", "",
-      f"A joist notched on its bottom at the bearing loses shear strength faster than it loses depth (the remaining depth squared over the full depth) [NDS-NOTCH]*. With the deepest notch the code allows at an end, {rp.NOTCH_END:g} of the depth [IRC-R502.8]:", "",
+      f"A joist notched on its bottom at the bearing loses shear strength faster than it loses depth (the remaining depth squared over the full depth) [NDS-NOTCH]. With the deepest notch the code allows at an end, {rp.NOTCH_END:g} of the depth [IRC-R502.8]:", "",
       "| joist | span | end reaction | whole joist holds | notched joist holds | notch ok | bearing length needed |", "|---|---|---|---|---|---|---|"]
 for r in notch.itertuples():
     L.append(f"| {r.size} | {ft(r.span_ft)} | {lbf(r.reaction_lb)} | {lbf(r.whole_lb)} | {lbf(r.notched_lb)} | {'yes' if r.ok else 'no'} | {inch(round(r.bearing_need_in, 2))} (code minimum {inch(rp.END_BEARING)} [IRC-R502.6]) |")

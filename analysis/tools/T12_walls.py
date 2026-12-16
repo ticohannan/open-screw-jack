@@ -69,7 +69,7 @@ L = ["# A ledger on leaning posts", "",
      "| angle from the ground | post length | load along the post | post as a column holds | push on the wall and at the foot | friction needed at the foot | 16d nails in the cleat | bending in each stud from the push |", "|---|---|---|---|---|---|---|---|"]
 for r in posts.itertuples():
     L.append(f"| {r.angle} deg | {inch(round(r.length))} | {lbf(r.along)} | {lbf(r.column)} | {lbf(r.push)} | {r.friction_needed:.2f} | {r.cleat_nails} | {psi(r.stud_psi)} |")
-L += ["", f"- Method: statics of a two-force member; the post as a column by the wood column formula, wet wood (slenderness {posts.slender.min():.0f} to {posts.slender.max():.0f}, limit {wl.SLENDER_MAX:g} [NDS-SLENDER]*); "
+L += ["", f"- Method: statics of a two-force member; the post as a column by the wood column formula, wet wood (slenderness {posts.slender.min():.0f} to {posts.slender.max():.0f}, limit {wl.SLENDER_MAX:g} [NDS-SLENDER]); "
       f"the post's cut top bearing on the ledger's {inch(1.5)} edge holds {lbf(posts.seat.min())} or more; cleat nails at {lbf(p80.nail_Z)} each; the push shared by the {POST_SP / 16:g} studs between posts, each held at the floor and the ceiling.",
       f"- Keep the posts at 80 degrees or steeper. At 80 degrees the foot needs a friction of {p80.friction_needed:.2f}, which wet wood on soil cannot be trusted for ([`sliding.md`](sliding.md)): always nail the cleat.",
       "- The inward push has to go somewhere: the ceiling joists and the floor take it at the top and bottom of the studs. A wall with its ceiling removed or its studs cut gets posts on both faces, leaning toward each other.",
@@ -95,7 +95,7 @@ L += ["", f"- Method: statics of a two-force member; the post as a column by the
       "## Limits", "",
       "- The wall is taken as sound above the ledger: rotten stud feet are cut off and sistered first ([`repairs.md`](repairs.md)).",
       "- Wind on the wall while it hangs on posts is on [`wind.md`](wind.md); these posts are not rakers.",
-      "- Values marked * are written from memory. Not built, no test."]
+      "- Not built, no test."]
 (DOC / "ledger_posts.md").write_text("\n".join(L) + "\n"); print("wrote docs/tools/ledger_posts.md")
 
 # %% [markdown]
@@ -142,7 +142,7 @@ L = ["# A temporary stud wall", "",
      f"of dead weight, {plf(W_ROOF)} with the roof's live load on it ([`mcilhenny.md`](../mcilhenny.md)).", "",
      "![temporary wall](../../results/figs/T12_temp_wall.png)", "",
      "## The studs", "",
-     f"2x4 Southern Pine No.2 studs between one bottom plate and a double top plate, dry wood. A 2x4 is slender its narrow way: without a row of blocking or a nailed brace it is past the slenderness a wood column is allowed ({wl.SLENDER_MAX:g} [NDS-SLENDER]*).", "",
+     f"2x4 Southern Pine No.2 studs between one bottom plate and a double top plate, dry wood. A 2x4 is slender its narrow way: without a row of blocking or a nailed brace it is past the slenderness a wood column is allowed ({wl.SLENDER_MAX:g} [NDS-SLENDER]).", "",
      "| wall height | rows of blocking | slenderness | allowed | one stud holds | set by | line held at 16 in | line held at 24 in | carries the dead load | carries it with roof live load |", "|---|---|---|---|---|---|---|---|---|---|"]
 for (h, br), g in studs.groupby(["height_in", "braces"]):
     a, b = g[g.spacing_in == 16].iloc[0], g[g.spacing_in == 24].iloc[0]; yn = lambda v: "yes" if v else "no"
@@ -182,5 +182,5 @@ L += ["", f"- On 2x8 floor joists the wall is within the joists' strength only c
       "## Limits", "",
       "- The roof is taken to come down through the ceiling joists at the wall plate; a roof with purlin braces or a ridge beam has other load paths to find first.",
       "- Sideways strength is by the braces and the ceiling, by rule, not calculated. Wind on a house with a bearing wall open is on [`wind.md`](wind.md).",
-      "- Values marked * are written from memory. Not built, no test."]
+      "- Not built, no test."]
 (DOC / "temp_wall.md").write_text("\n".join(L) + "\n"); print("wrote docs/tools/temp_wall.md")

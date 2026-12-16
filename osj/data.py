@@ -24,7 +24,7 @@ STEEL = {
     "ACME-LC": dict(Fy=36e3, Fu=58e3, what="carbon-steel Acme rod, taken at mild-steel lower bound", src="assumed lower bound"),
 }
 
-# --- Schedule 40 / 80 pipe, ASME B36.10 nominal OD and wall [B36.10]* --------
+# --- Schedule 40 / 80 pipe, ASME B36.10 nominal OD and wall [B36.10] --------
 PIPE = {  # (nps, schedule): (OD, wall)
     ("3/4", 40): (1.050, 0.113), ("1", 40): (1.315, 0.133), ("1-1/4", 40): (1.660, 0.140),
     ("1-1/2", 40): (1.900, 0.145), ("2", 40): (2.375, 0.154), ("2-1/2", 40): (2.875, 0.203),

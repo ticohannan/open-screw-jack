@@ -18,7 +18,7 @@ import numpy as np
 from . import house, kit, soil as sl, geotech as gt, step as st
 from .data import WOOD
 
-EU_SU = 300.0          # undrained Young's modulus over Su (recalled*; f22 brackets it)
+EU_SU = 300.0          # undrained Young's modulus over Su [EU-SU]*; f22 brackets it
 NU_U = 0.45            # undrained Poisson's ratio used with it (0.5 is the limit)
 
 

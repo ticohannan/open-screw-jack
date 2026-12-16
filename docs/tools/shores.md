@@ -117,10 +117,14 @@ Reading it: the saddle costs what two clamps cost and carries more at every heig
 
 ### Build: welded saddle
 
-1. Cut the two straps and the seat plate. Clamp the straps together and drill them as a pair: 3 holes of 5/8 in (15.9 mm) on the center line, the first 2 in (50.8 mm) from the foot of the strap and the rest at 3 in (76.2 mm) (four holes at 4 in (102 mm) for the four-bolt saddle), and one more 2 in (50.8 mm) above where the seat's top will be, for the keeper bolt.
-2. Stand the straps 3-1/2 in (88.9 mm) apart on a 4x4 cutoff. Tack the seat plate between them, its underside 12-3/8 in (314 mm) above the foot of the straps (18-3/8 in (467 mm) for four bolts), square to both. Weld a 3/16 in (4.8 mm) fillet along both faces of each end of the seat.
+1. Cut the two straps (1/4 x 3 x 17 in (6.3 x 76.2 x 432 mm)) and the seat plate (3/8 x 3 x 3-1/2 in (9.5 x 76.2 x 88.9 mm)). Clamp the straps together and drill them as a pair on the center line: 3 holes of 5/8 in (15.9 mm) at 2, 5, 8 in (203 mm) from the foot of the strap, and one more at 14-3/4 in (375 mm) for the keeper bolt.
+2. Stand the straps 3-1/2 in (88.9 mm) apart on a 4x4 cutoff. Tack the seat plate between them, its underside 12-3/8 in (314 mm) above the foot of the straps, square to both. Weld a 3/16 in (4.8 mm) fillet along both faces of each end of the seat.
 3. Slide the saddle over the top of the lower post until the seat sits on the post's end. Drill the post through the straps' holes with a 5/8 in (15.9 mm) bit, from both sides to the middle, and drive the bolts. Washers under head and nut; tighten until the washers bite, no more.
 4. Check: the saddle does not rock on the post by hand, and the upper post drops between the straps onto the seat.
+
+Four-bolt saddle: the same steps with its own sizes. Cut the two straps (1/4 x 3 x 23 in (6.3 x 76.2 x 584 mm)) and the seat plate (1/2 x 3 x 3-1/2 in (12.7 x 76.2 x 88.9 mm)). Clamp the straps together and drill them as a pair on the center line: 4 holes of 5/8 in (15.9 mm) at 2, 6, 10, 14 in (356 mm) from the foot of the strap, and one more at 20-7/8 in (530 mm) for the keeper bolt. Stand the straps 3-1/2 in (88.9 mm) apart on a 4x4 cutoff. Tack the seat plate between them, its underside 18-3/8 in (467 mm) above the foot of the straps, square to both.
+
+Sheets to print (side view with every height from the strap's foot, cut list, steps): welded saddle: [US Letter](../fab/SJ-saddle_letter.pdf), [A4](../fab/SJ-saddle_a4.pdf); welded saddle, four bolts: [US Letter](../fab/SJ-saddle4_letter.pdf), [A4](../fab/SJ-saddle4_a4.pdf). The drilled straps are the template for the post: the post is drilled through them in place.
 
 ### Build: wood scabs
 
@@ -137,9 +141,21 @@ Reading it: the saddle costs what two clamps cost and carries more at every heig
 4. Toe-nail or cleat head and foot as for the lapped shore. Load: no more than the allowable in the table for its height.
 5. To take it down: carry the load on something else first, knock the wedges out, then unbolt.
 
+### Around the bolt rows
+
+Every piece of these joints is in compression, and every bolt bears on wood that runs away from the nearest end of its piece, toward the load. A row of bolts can push a plug of wood out of an end only when it bears toward that end, as in a tension splice; here that cannot happen, so row and group tear-out do not apply. What applies is checked at each joint's largest allowable load (the 6 ft (1.83 m) shore): the distances against their minimums for a bolt bearing away from the end (4 diameters from the end* and 4 between bolts, 1.5 from the edge [CALTRANS-D12]), the post's section less the bolt hole, the side pieces less their holes, the scabs between the two bolt groups as short columns, and the straps' holes in bearing.
+
+| joint | load | end distance (minimum) | between bolts (minimum) | edge (minimum) | post at a hole / allowable | side pieces at a hole / allowable | side pieces between the groups | steel around the holes |
+|---|---|---|---|---|---|---|---|---|
+| wood scabs | 5,109 lb (22.7 kN) | 4.38 in (111.1 mm) (2.50 in (63.5 mm)) | 3.00 in (76.2 mm) (2.50 in (63.5 mm)) | 1.75 in (44.4 mm) (0.94 in (23.8 mm)) | 519 / 1,160 psi (3.58 / 8.00 MPa) (0.45) | 605 / 1,160 psi (4.17 / 8.00 MPa) (0.52) | 9.75 in (247.6 mm) free, slenderness 6.5, the pair holds 11,838 lb (52.7 kN) | none |
+| welded saddle | 5,128 lb (22.8 kN) | 4.38 in (111.1 mm) (2.50 in (63.5 mm)) | 3.00 in (76.2 mm) (2.50 in (63.5 mm)) | 1.75 in (44.4 mm) (0.94 in (23.8 mm)) | 521 / 1,160 psi (3.59 / 8.00 MPa) (0.45) | 4,435 / 21,600 psi (30.6 / 149 MPa) (0.21) | straps lie on the post | bearing holds 65,250 lb (290.2 kN) |
+| welded saddle, four bolts | 6,491 lb (28.9 kN) | 4.38 in (111.1 mm) (2.50 in (63.5 mm)) | 4.00 in (101.6 mm) (2.50 in (63.5 mm)) | 1.75 in (44.4 mm) (0.94 in (23.8 mm)) | 659 / 1,160 psi (4.54 / 8.00 MPa) (0.57) | 5,614 / 21,600 psi (38.7 / 149 MPa) (0.26) | straps lie on the post | bearing holds 87,000 lb (387.0 kN) |
+
+Method: hand. Wood wet (compression along the grain 1,160 psi (8.00 MPa) with no column factor, since the hole is within a few inches of the bolts that hold the post); steel at 0.6 Fy on the net section and 1.2 d t Fu a hole in bearing [AISC360]. The largest share used is 0.57: the bolts and the kinked column govern these joints, not the wood around the holes. Table: `results/tools/shore_joint_local.csv`.
+
 ### Check behind it, and what is not checked
 
-The table is hand checks and a frame model, with solid checks of both kinds of joint below, and nothing has been load-tested. Not checked: the bolts tearing out a row along the post's center line, the scabs splitting, creep of the bolted wood under a load left for months, the saddle on a rough or swollen post, and a shop copy of the sliding clamp (its grip cannot be rated without a test). Table: `results/tools/shore_joints.csv`.
+The table is hand checks and a frame model, with solid checks of both kinds of joint below, and nothing has been load-tested. Not checked: the scabs splitting along the bolt row as wet lumber dries, creep of the bolted wood under a load left for months, the saddle on a rough or swollen post, and a shop copy of the sliding clamp (its grip cannot be rated without a test). Table: `results/tools/shore_joints.csv`.
 
 ### Solid check of the welded saddle
 

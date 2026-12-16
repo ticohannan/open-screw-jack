@@ -7,7 +7,7 @@
 # With a survey file (columns pier, elevation_in) it writes the plan for that survey to `results/tools/lift_plan_<file>.csv` only.
 #
 # Planner: `osj/tools/liftplan.py`. Beam: `osj/step.py` (`_beam`). Limits: the jack's load, the beam's bending, the
-# distortion a session may add [BJERRUM-1963]*.
+# distortion a session may add [USACE-SETTLE].
 
 # %%
 import sys, pathlib, json, argparse
@@ -92,7 +92,7 @@ L = ["# Lift-sequence planner", "",
      "## How the plan is made", "",
      f"- Every pier gets a jack set tight beside it. A pass turns each jack that still has to rise by up to {fr(lp.STEP_IN)} in (6 mm), in whole quarter turns "
      f"({fr(1 / tpi / 4)} in a quarter turn on a {dz.BY_KEY[sv.jack].screw.D:g}\"-{tpi} screw), the lowest piers first.",
-     f"- In one session no jack may get ahead of a neighbor by more than a set share of the spacing (the angular distortion). The planner starts at 1/500 [BJERRUM-1963]* and "
+     f"- In one session no jack may get ahead of a neighbor by more than a set share of the spacing (the angular distortion). The planner starts at 1/500 [USACE-SETTLE] and "
      f"tries 1/750 down to 1/3000 until every pass keeps the jacks and the beam within limits. When no jack can move without breaking it, the session ends; "
      "rest overnight, check the level, then start the next session from the new shape.",
      f"- Each pass is solved as a continuous beam on the jacks with their moves imposed and the line load on it: the load on each jack must stay under "

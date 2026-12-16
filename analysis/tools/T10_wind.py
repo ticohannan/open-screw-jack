@@ -46,8 +46,8 @@ push = pd.DataFrame(rows); push.to_csv(TAB / "wind_push.csv", index=False)
 
 # %%
 hold = []
-for mu, what in ((0.2, "beam on a steel jack head, wet, or wet planed wood on wood [FRIC-WOOD-METAL] [WH-FRIC]*"), (0.3, "wood on wood, low [WH-FRIC]*"),
-                 (0.4, "wood on wood, middle; beam on a masonry pier, low [FRIC-MAS]*"), (0.5, "wood on wood, dry and rough [WH-FRIC]*")):
+for mu, what in ((0.2, "beam on a steel jack head, wet, or wood on wood with water standing on it [FRIC-WOOD-METAL] [WH-FRIC]"), (0.3, "wood on wood, dry and smooth, low [WH-FRIC]"),
+                 (0.4, "wood on wood, middle; beam on a masonry pier, low [FRIC-MAS]*"), (0.5, "wood on wood, dry and smooth, high [WH-FRIC]")):
     hold.append(dict(kind="slides", what=f"friction {mu:g}: {what}", share=mu))
 for key in ("C1A", "S1"):
     if key not in designs.BY_KEY: continue
@@ -113,15 +113,17 @@ L = ["# Wind on a house standing on jacks and cribs", "",
      "![wind](../../results/figs/T10_wind.png)", "",
      "## The push", "",
      f"Method: velocity pressure 0.00256 Kz Kd V^2 at 15 ft (Kz {wd.kz('B'):.2f} in a town, exposure B; {wd.kz('C'):.2f} on open ground, exposure C; Kd {wd.KD:g}) [ASCE7-WIND], "
-     f"times the gust factor {wd.G:g} and the windward and leeward wall coefficients {wd.CP_WIND:g} + {wd.CP_LEE:g} [ASCE7-CP]*, on the wall, the floor's depth and the roof's rise seen from the side. "
-     f"Roof uplift ({wd.CP_ROOF_UP:g} of the pressure over the roof's plan*) is taken off the weight. Level ground at sea level.", "",
+     f"times the gust factor {wd.G:g} and the windward and leeward wall coefficients {wd.CP_WIND:g} + {wd.CP_LEE:g} [ASCE7-CP], on the wall, the floor's depth and the roof's rise seen from the side. "
+     f"Roof uplift ({wd.CP_ROOF_UP:g} of the pressure over the roof's plan [ASCE7-CP]) is taken off the weight. Level ground at sea level.", "",
      "| gust | pressure on the wall, town | push on the eave wall, town | push / weight left, town | push / weight left, open ground | push on a gable end, town |", "|---|---|---|---|---|---|"]
 for b, c in zip(pb.itertuples(), pc.itertuples()):
     L.append(f"| {mph(b.gust_mph)} | {psf1(b.wall_psf)} | {plf(b.push_plf)} | {b.share:.3f} | {c.share:.3f} | {lbf(b.gable_lb)} |")
 L += ["", f"The windward beam line would lift off its supports at about {mph(over['B'])} in a town and {mph(over['C'])} on open ground: sliding and rocking come long before the house overturns.", "",
       "A design wind for the weeks of the work: the basic wind speed of the site times " + f"{wd.SHORT_FACTOR:g} for work under six weeks [ASCE37]: "
-      + "; ".join(f"{k}, about {mph(v)}* basic, {mph(v * wd.SHORT_FACTOR)} for the work" for k, v in wd.BASIC_MPH.items())
-      + ". No unbraced support on this page holds at those speeds: a house that stays up through a storm season is braced or let down, not left on friction.", "",
+      + "; ".join(f"{k}, {mph(v)} basic, {mph(v * wd.SHORT_FACTOR)} for the work" for k, v in wd.BASIC_MPH.items()) + " [HOU-WIND]"
+      + ". Supports below with a working gust that high, of {len(hold)}: ".replace("{len(hold)}", str(len(hold)))
+      + "; ".join(f"at {mph(v * wd.SHORT_FACTOR)}, {int((hold.work_to_mph_B >= v * wd.SHORT_FACTOR).sum())} in a town and {int((hold.work_to_mph_C >= v * wd.SHORT_FACTOR).sum())} on open ground" for v in wd.BASIC_MPH.values())
+      + ". A house that stays up through a storm season is braced or let down, not left on friction.", "",
       "## What holds, and the gust at which it lets go", "",
       f"Each support lets go when the push reaches a share of the weight on it: its friction, or half its base over its height if it rocks first. "
       f"The working gust keeps {wd.SLIDE_SF:g} between the two.", "",
@@ -149,11 +151,11 @@ L += ["", f"Gable ends on the worst Houston clay at 60 mph: {int(g60.n_gable)} r
       "5. A named storm or a severe thunderstorm watch: the house goes down onto piers or full cribbing with rakers; nobody works under it.",
       "6. After any strong wind, check every crib and jack for having walked before lifting again.", "",
       "## Checks", "",
-      f"- Velocity pressure at 100 mph in a town by the formula: {psf1(wd.q_psf(100, 'B'))}; Kz from the formula {wd.kz('B'):.3f} and {wd.kz('C'):.3f} against the tabulated 0.57 and 0.85*.",
+      f"- Velocity pressure at 100 mph in a town by the formula: {psf1(wd.q_psf(100, 'B'))}; Kz from the formula {wd.kz('B'):.3f} and {wd.kz('C'):.3f} against the tabulated 0.57 and 0.85.",
       f"- Sum of the eave-wall push over {LENGTH_FT:g} ft at 60 mph, {lbf(float(pb[pb.gust_mph == 60].push_plf.iloc[0]) * LENGTH_FT)}, against the weight on that length, {lbf(W * LENGTH_FT)}.", "",
       "## Limits", "",
       "- A static push from a code method meant for finished buildings; gust buffeting of a house that can rock, and wind under the raised floor, are not modeled.",
-      "- Coefficients and basic wind speeds marked * are written from memory. The roof pitch and the unit weights of the house are assumptions to be measured.",
+      "- The roof pitch and the unit weights of the house are assumptions to be measured; the leeward coefficient is the largest in the table, so the gable-end push is a little high.",
       "- Friction values are ranges from handbooks, not measured on these seats. Earthquake is not covered.",
-      "- Braces other than rakers (cable or come-along diagonals, pipe struts to deadmen) are not on this page yet."]
+      "- Chain ties to pickets in the ground are on [`ties.md`](ties.md); pipe struts and deadmen are not covered."]
 (DOC / "wind.md").write_text("\n".join(L) + "\n"); print("wrote docs/tools/wind.md")
