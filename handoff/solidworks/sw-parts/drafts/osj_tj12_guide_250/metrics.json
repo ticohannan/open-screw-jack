@@ -1,0 +1,42 @@
+{
+  "volume_mm3": 239702.0963,
+  "area_mm2": 51461.0874,
+  "bbox_mm": [
+    -63.5,
+    -1.587,
+    0.0,
+    63.5,
+    61.913,
+    158.75
+  ],
+  "size_mm": [
+    127.0,
+    63.5,
+    158.75
+  ],
+  "faces": 18,
+  "edges": 45,
+  "valid": true,
+  "steps": [
+    {
+      "id": "wing",
+      "op": "extrude",
+      "volume_mm3": 153628.725
+    },
+    {
+      "id": "angle",
+      "op": "extrude",
+      "volume_mm3": 238124.5237
+    },
+    {
+      "id": "heel",
+      "op": "fillet",
+      "volume_mm3": 239333.3873
+    },
+    {
+      "id": "pad",
+      "op": "extrude",
+      "volume_mm3": 239702.0963
+    }
+  ]
+}
