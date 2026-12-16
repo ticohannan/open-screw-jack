@@ -5,3 +5,6 @@ TJ4,2 x 2 x 0.25,center,"guide, anywhere clear of the foot and the push",0.04,0.
 TJ4,2 x 2 x 0.25,center,"guide, anywhere clear of the foot and the push",0.06,0.25,65579,5.0,4.5,34347,,,1365.8084,1.3030986709814611,1050.0
 TJ4,2 x 2 x 0.25,center,pushed leg behind the push,0.04,0.25,189439,5.0,4.5,20746,,,1365.8084,0.7870965800963726,1740.0
 TJ4,2 x 2 x 0.25,center,pushed leg behind the push,0.06,0.25,65579,5.0,4.5,20535,,,1365.8084,0.7790678475674593,1750.0
+TJ4,2 x 2 x 0.375,center,guide near its foot,0.06,0.25,80249,5.0,4.5,21934,12814.0,1.7117719076494193,1365.8084,0.8321739788927269,1640.0
+TJ4,2 x 2 x 0.375,center,"guide, anywhere clear of the foot and the push",0.06,0.25,80249,5.0,4.5,21934,,,1365.8084,0.8321739788927269,1640.0
+TJ4,2 x 2 x 0.375,center,pushed leg behind the push,0.06,0.25,80249,5.0,4.5,8837,,,1365.8084,0.3352846701934764,4070.0
