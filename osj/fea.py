@@ -51,6 +51,33 @@ def pine(EL=1.4e6, name="PINE"):
             f"{o['GRT_EL'] * EL:.6g}\n")
 
 
+
+def _inverted_tet10():
+    """Quadratic tets of the current gmsh mesh whose Jacobian is not positive at one of the 4 integration points
+    ccx uses for C3D10 (the test behind its "nonpositive jacobian" error; gmsh's own quality measures are stricter)."""
+    a, b = 0.5854101966249685, 0.1381966011250105
+    gp = np.array([[b, b, b], [a, b, b], [b, a, b], [b, b, a]])                    # (xi, eta, zeta)
+    dL = np.array([[-1, -1, -1], [1, 0, 0], [0, 1, 0], [0, 0, 1]], float)       # barycentric L1..L4 by xi, eta, zeta
+    edges = [(0, 1), (1, 2), (2, 0), (3, 0), (3, 2), (3, 1)]                     # gmsh tet10 nodes 4..9
+    tags, xyz, _ = gmsh.model.mesh.getNodes()
+    pos = np.zeros(int(tags.max()) + 1, dtype=np.int64); pos[tags.astype(np.int64)] = np.arange(len(tags))
+    X = np.asarray(xyz).reshape(-1, 3)
+    et, _, en = gmsh.model.mesh.getElements(3)
+    conn = np.vstack([np.asarray(n, dtype=np.int64).reshape(-1, 10) for t, n in zip(et, en) if t == 11])
+    P = X[pos[conn]]                                                                # (elements, 10, 3)
+    bad = np.zeros(len(conn), bool); dets = []
+    for g in gp:
+        L = np.array([1 - g.sum(), g[0], g[1], g[2]])
+        dN = np.zeros((10, 3))
+        for i in range(4):
+            dN[i] = (4 * L[i] - 1) * dL[i]
+        for k, (i, j) in enumerate(edges):
+            dN[4 + k] = 4 * (L[j] * dL[i] + L[i] * dL[j])
+        dets.append(np.linalg.det(np.einsum("eai,aj->eij", P, dN)))
+    D = np.array(dets)
+    sign = 1.0 if np.median(D) > 0 else -1.0
+    return int((sign * D <= 0).any(axis=0).sum())
+
 class Solid:
     def __init__(self, name, workdir):
         self.name, self.dir = name, pathlib.Path(workdir)
@@ -117,9 +144,10 @@ class Solid:
         gmsh.model.mesh.generate(3)
         self.bad_jacobian = self.straightened = 0
         if order == 2:                                                   # curved quadratic tets at small fillets can come out inverted, which ccx refuses ("nonpositive jacobian")
-            et, etags, _ = gmsh.model.mesh.getElements(3)
-            q = np.concatenate([gmsh.model.mesh.getElementQualities(t, "minSJ") for ty, t in zip(et, etags) if ty == 11])
-            self.bad_jacobian = int((q <= 0).sum())
+            try:
+                self.bad_jacobian = _inverted_tet10()
+            except Exception as e:                                       # the check must never stop a run that would have solved without it
+                print(f"mesh: element check skipped ({e})", flush=True)
             if self.bad_jacobian:                                        # then only: rebuild the quadratic nodes on straight edges (no curved boundaries); meshes without inverted elements are unchanged
                 gmsh.model.mesh.setOrder(1)
                 gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)

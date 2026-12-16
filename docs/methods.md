@@ -90,7 +90,7 @@ creep of wood under sustained load; out-of-plane behavior (the model is 2D and u
 
 ### Layer 3 solid models
 
-Second-order tetrahedra (C3D10), parts that touch are meshed as one conforming body. Where a mesh comes out with inverted elements (curved mid-side nodes on a small fillet or hole), its mid-side nodes are put on straight edges instead; meshes without inverted elements are unchanged (`Solid.mesh`, `straightened`). Cases:
+Second-order tetrahedra (C3D10), parts that touch are meshed as one conforming body. Where a mesh comes out with inverted elements (a Jacobian that is not positive at one of the four integration points the solver uses, from curved mid-side nodes on a small fillet or hole), its mid-side nodes are put on straight edges instead; meshes without inverted elements are unchanged (`Solid.mesh`, `straightened`). Cases:
 
 - V1 cantilever pipe: tip deflection and Euler buckling against closed form.
 - F2 cap plate under the nut: elastic stress per kip and an elastic-plastic run to collapse, for four cap plates.
