@@ -90,7 +90,7 @@ creep of wood under sustained load; out-of-plane behavior (the model is 2D and u
 
 ### Layer 3 solid models
 
-Second-order tetrahedra (C3D10), parts that touch are meshed as one conforming body. Cases:
+Second-order tetrahedra (C3D10), parts that touch are meshed as one conforming body. Where a mesh comes out with inverted elements (curved mid-side nodes on a small fillet or hole), its mid-side nodes are put on straight edges instead; meshes without inverted elements are unchanged (`Solid.mesh`, `straightened`). Cases:
 
 - V1 cantilever pipe: tip deflection and Euler buckling against closed form.
 - F2 cap plate under the nut: elastic stress per kip and an elastic-plastic run to collapse, for four cap plates.
@@ -255,6 +255,7 @@ the published tables are made on Linux with 2.21) and compared table by table wi
 
 ## Changelog
 
+- 2026-12-16: a mesh with inverted quadratic elements is rebuilt with straight-edged mid-side nodes instead of failing in the solver (`Solid.mesh`). Two solver options for long collapse runs: `OSJ_LADDER_FIRST=1` starts on the first retry rung, `OSJ_STALL_MIN` stops a run whose increments have stopped coming so the next rung gets the time (native solver only).
 - 2026-12-09: slope limits are rated at the lowest of the wood bed as modeled and 2 and 4 times stiffer (`designs.SLOPE_BEDS`; runs labeled `bed2`, `bed4` in `fea_slope.csv`), for the welded pier heads (`head_slope_limits.csv`: `slope_at_first_yield_deg` is now the rated value, `spring_bed_deg` the earlier one) and for the low-gap and joist builds (lowest of every base and bed run). The loose joist builds' rows are the as-built hex-nut runs. X1's button is closed with its seat-friction runs (0.05, 0.16).
 - 2026-12-08: loose-head joist builds J1L and J1-CL (`designs.loose_jack`, `LOOSE_VARIANTS`; field `Jack.head_nut`, property `loose_head`): the hand checks treat the head as a hinge on the head nut, the collar's tack check now applies to any loose head, `designs.head_collar` may pick 1-1/4 in pipe, and `designs.loose_head_turning` compares the thread's torque on the screw with the friction on the head nut's top. Their section of `head_options.md` is written by `analysis/21_head_options.py` (`head_loose_compare.csv`, `head_loose_pieces.csv`, `head_loose_checks.csv`, `LOOSE_head.png`); case f11 run with the key J1L or J1-CL uses the build's own head nut; until those rows exist the page shows the earlier `loose` trial runs (a narrower nut) and marks them (`head_loose_slope.csv`). `cutlist` and `welds` list the head nut and collar of a loose head, so `cost.batch_cost` prices the whole build. The 3/4"-10 hex nut is priced singly at [USCC].
 - 2026-12-08: case f19 (the wood over a tall build's head: a solid orthotropic beam against a turning square face, compared with the spring bed of `tall.head_ecc`); `tall.bed_ratio` reads its table and scales the bed, so `tall_slope.csv` and section 3a of `tall_lifts.md` change. Case f11: `OSJ_F11_BASE=pad` also for the pier jacks (whole body on its base plate on the pad), `OSJ_F11_SEAT_MU` (friction where a loose head sits), `OSJ_F11_BED` (wood bed that many times stiffer); the slope curve gains the side force per increment.

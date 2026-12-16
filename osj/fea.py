@@ -115,6 +115,18 @@ class Solid:
         gmsh.option.setNumber("Mesh.HighOrderOptimize", 0)
         gmsh.option.setNumber("Mesh.Algorithm3D", 1)
         gmsh.model.mesh.generate(3)
+        self.bad_jacobian = self.straightened = 0
+        if order == 2:                                                   # curved quadratic tets at small fillets can come out inverted, which ccx refuses ("nonpositive jacobian")
+            et, etags, _ = gmsh.model.mesh.getElements(3)
+            q = np.concatenate([gmsh.model.mesh.getElementQualities(t, "minSJ") for ty, t in zip(et, etags) if ty == 11])
+            self.bad_jacobian = int((q <= 0).sum())
+            if self.bad_jacobian:                                        # then only: rebuild the quadratic nodes on straight edges (no curved boundaries); meshes without inverted elements are unchanged
+                gmsh.model.mesh.setOrder(1)
+                gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
+                gmsh.model.mesh.setOrder(2)
+                gmsh.option.setNumber("Mesh.SecondOrderLinear", 0)
+                self.straightened = 1
+                print(f"mesh: {self.bad_jacobian} inverted quadratic elements; midside nodes placed on straight edges", flush=True)
         tags, xyz, _ = gmsh.model.mesh.getNodes()
         self.nid = np.asarray(tags, dtype=np.int64)
         self.xyz = np.asarray(xyz).reshape(-1, 3)
@@ -326,10 +338,14 @@ class Solid:
         timeout = int(os.environ.get("OSJ_CCX_TIMEOUT", timeout))                               # seconds; long plastic runs
         t_end = time.time() + timeout
         (self.dir / f"{job}_ladder.json").unlink(missing_ok=True)                               # an earlier attempt's record must not sit beside a new result
-        rc, att = self._ccx(job, timeout)
-        attempts = [dict(att, rung="base")]
-        used = "base" if rc == 0 else None
         rungs = [r for r in os.environ.get("OSJ_LADDER", "").split(",") if r]
+        first = "base"
+        if rungs and os.environ.get("OSJ_LADDER_FIRST") == "1":                                 # start on the first rung (a model family whose base rung is known to stall)
+            first = rungs.pop(0)
+            (self.dir / f"{job}.inp").write_text(ladder_deck((self.dir / f"{job}.inp").read_text(), first))
+        rc, att = self._ccx(job, timeout)
+        attempts = [dict(att, rung=first)]
+        used = first if rc == 0 else None
         if rc not in (0, -9) and rungs:
             deck = (self.dir / f"{job}.inp").read_text()
             best = (attempts[0]["progress"], job)
@@ -368,12 +384,35 @@ class Solid:
         """One ccx run; returns (exit code, what the .sta file and the solver's output say about where it ended)."""
         env = dict(os.environ, OMP_NUM_THREADS=os.environ.get("OSJ_THREADS", "2"))            # OSJ_THREADS=8 on a bigger machine
         t0 = time.time(); out = ""
-        try:
-            r = subprocess.run([CCX, "-i", job], cwd=self.dir, env=env, capture_output=True, text=True, timeout=timeout)
-            rc, out = r.returncode, r.stdout
-            (self.dir / f"{job}.log").write_text(out[-20000:])
-        except subprocess.TimeoutExpired as e:  # a collapse run that keeps cutting its increment back: keep what converged
-            rc = -9; out = e.stdout.decode(errors="ignore") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        stall = 60 * float(os.environ.get("OSJ_STALL_MIN", "0"))                               # minutes with no change to the .sta/.cvg files before the run is stopped as stalled (0: never)
+        if str(CCX).lower().endswith((".cmd", ".bat")):                                        # a wrapper that starts ccx in another system: stopping the wrapper may leave the solver running there
+            stall = 0
+        if not stall:
+            try:
+                r = subprocess.run([CCX, "-i", job], cwd=self.dir, env=env, capture_output=True, text=True, timeout=timeout)
+                rc, out = r.returncode, r.stdout
+                (self.dir / f"{job}.log").write_text(out[-20000:])
+            except subprocess.TimeoutExpired as e:  # a collapse run that keeps cutting its increment back: keep what converged
+                rc = -9; out = e.stdout.decode(errors="ignore") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        else:
+            logf = self.dir / f"{job}.log"
+            with open(logf, "w") as lf:
+                pr = subprocess.Popen([CCX, "-i", job], cwd=self.dir, env=env, stdout=lf, stderr=subprocess.STDOUT, text=True)
+                last = time.time(); seen = None; rc = None
+                while rc is None:
+                    time.sleep(20)
+                    rc = pr.poll()
+                    if rc is not None:
+                        break
+                    marks = tuple((self.dir / f"{job}{e}").stat().st_mtime if (self.dir / f"{job}{e}").exists() else 0 for e in (".sta", ".cvg"))
+                    if marks != seen:
+                        seen, last = marks, time.time()
+                    if time.time() - t0 > timeout:
+                        pr.kill(); pr.wait(); rc = -9
+                    elif seen and any(seen) and time.time() - last > stall:                      # increments stopped coming: a stalled iterative solve; the ladder's next rung gets the time left
+                        pr.kill(); pr.wait(); rc = -8
+                        lf.write(f"\n*ERROR stalled: no new increment for {stall / 60:g} min, stopped\n")
+            out = logf.read_text(errors="ignore")
         st = sta_last(self.dir / f"{job}.sta")
         errs = [l.strip() for l in out.splitlines() if "*ERROR" in l or "too many cutbacks" in l or "best solution" in l][-4:]
         return rc, dict(exit=rc, minutes=round((time.time() - t0) / 60, 1), errors=errs, **st)
