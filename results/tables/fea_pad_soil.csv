@@ -1,0 +1,2 @@
+pad,soil,jack,mesh_h_in,nodes,su_psi,q_allow_psf,eu_psi,load_max_lb,reached_lb,finished,ult_by,kit_allow_lb,kit_footprint_in,settle_at_kit_in,ult_lb,model_allow_lb,ratio_model_kit,ult_hand_whole_pad_lb,ult_hand_kit_shape_lb,ult_hand_whole_shape_lb,eu_su
+A,hou_worst,X1,0.5,62151,4.400129701686122,1085.6,1320.0389105058366,9159.75,7465.19625,True,settlement 10 % of width,1779.8531419058932,21.3 x 11.2,0.06297890001137277,7007.276720313965,2335.7589067713216,1.3123323783164247,6106.499999999999,5983.0961545663695,6678.984375,300.0
