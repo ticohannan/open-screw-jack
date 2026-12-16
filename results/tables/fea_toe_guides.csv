@@ -1,0 +1,4 @@
+build,angle,push_at,where,mesh_h_in,fillet_in,nodes,guide_height_in,arm_in,fe_psi_per_kip,hand_psi_per_kip,ratio_fe_hand,stop_force_lb,share_of_yield_at_stop,first_yield_push_lb
+TJ4,2 x 2 x 0.25,center,guide near its foot,0.06,0.25,65579,5.0,4.5,34347,18233.0,1.8838258674670805,1365.8084,1.3030986709814611,1050.0
+TJ4,2 x 2 x 0.25,center,"guide, anywhere clear of the foot and the push",0.06,0.25,65579,5.0,4.5,34347,,,1365.8084,1.3030986709814611,1050.0
+TJ4,2 x 2 x 0.25,center,pushed leg behind the push,0.06,0.25,65579,5.0,4.5,20535,,,1365.8084,0.7790678475674593,1750.0
