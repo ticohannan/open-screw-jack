@@ -154,6 +154,10 @@ TJ12 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve wall, outside",0.
 TJ12 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve wall, outside",0.3,83161,2186.0,,16010.0
 TJ12 collars 1.5x0.237 sleeve contact toe tip,carriage,toe,0.2,203107,3869.0,2667.0,9310.0
 TJ12 collars 1.5x0.237 sleeve contact toe tip,carriage,toe,0.3,83161,3820.0,2667.0,9430.0
+TJ12 collars 1.5x0.237 toe tip heel 0.5,carriage,apron,0.15,360300,5602.0,3556.0,6430.0
+TJ12 collars 1.5x0.237 toe tip heel 0.5,carriage,arms,0.15,360300,5535.0,2500.0,6500.0
+TJ12 collars 1.5x0.237 toe tip heel 0.5,carriage,heel of the rolled angle,0.15,360300,6702.0,,5370.0
+TJ12 collars 1.5x0.237 toe tip heel 0.5,carriage,toe,0.15,360300,3331.0,2667.0,10810.0
 TJ12 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.15,388569,5322.0,4934.0,6760.0
 TJ12 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.2,214197,4999.0,4934.0,7200.0
 TJ12 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.3,105918,5191.0,4934.0,6930.0
