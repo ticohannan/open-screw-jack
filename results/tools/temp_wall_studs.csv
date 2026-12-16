@@ -1,0 +1,13 @@
+height_in,braces,spacing_in,slender,slender_ok,allow_lb,governs,line_allow_plf,dead_ok,roof_ok
+96.0,0,16.0,61.0,False,581.8514078686057,buckling the narrow way,436.3885559014543,False,False
+96.0,0,24.0,61.0,False,581.8514078686057,buckling the narrow way,290.9257039343029,False,False
+96.0,1,16.0,30.5,True,2189.1895642612267,buckling the narrow way,1641.89217319592,True,True
+96.0,1,24.0,30.5,True,2189.1895642612267,buckling the narrow way,1094.5947821306133,True,True
+96.0,2,16.0,26.142857142857142,True,2872.224367771943,buckling the wide way,2154.168275828957,True,True
+96.0,2,24.0,26.142857142857142,True,2872.224367771943,buckling the wide way,1436.1121838859715,True,True
+114.0,0,16.0,73.0,False,408.375393701847,buckling the narrow way,306.28154527638526,False,False
+114.0,0,24.0,73.0,False,408.375393701847,buckling the narrow way,204.1876968509235,False,False
+114.0,1,16.0,36.5,True,1570.3897977112758,buckling the narrow way,1177.792348283457,True,True
+114.0,1,24.0,36.5,True,1570.3897977112758,buckling the narrow way,785.1948988556379,True,True
+114.0,2,16.0,31.28571428571429,True,2090.331608935886,buckling the wide way,1567.7487067019144,True,True
+114.0,2,24.0,31.28571428571429,True,2090.331608935886,buckling the wide way,1045.165804467943,True,True

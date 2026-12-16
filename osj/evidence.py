@@ -179,6 +179,18 @@ TOOLS = [
               "Cut list, build and use steps, a drawing.",
          missing="Bending strengths of all but the 4x4 are recalled values. The wall bridging between needles, the rim's nails, the jacks standing free under a needle that can move, and the soil in a wet trench "
                  "are not checked. 2x8, 2x10 and 2x12 prices not read. No steel needle. No solid model. Not built, no test."),
+    dict(id="ledger_posts", title="A ledger on leaning posts", page="tools/ledger_posts.md",
+         done="Hand: a 4x4 post from a sole to a ledger at six leans: the load along it, the post as a wet-wood column, its seat under the ledger, the push on the wall and at the foot, "
+              "the friction or cleat nails that push needs, and the bending it puts in the studs. The ledger's nails are the fasteners page's. Cut list, build and use steps, a drawing.",
+         missing="The slenderness limit is a recalled value. The wall above the ledger, the ceiling and floor that take the inward push, and the soil under the soles are not checked here. "
+                 "2x10 price not read. No solid model. Not built, no test.",
+         ),
+    dict(id="temp_wall", title="A temporary stud wall", page="tools/temp_wall.md",
+         done="Hand: 2x4 studs of a temporary wall as columns each way with none, one and two rows of blocking, at two heights and two spacings, against the roof and ceiling line of the worked house "
+              "with and without roof live load; the top plate under a joist between studs; the floor joists under the wall at four distances from the beam. Cut list, build and use steps, a drawing.",
+         missing="The slenderness limit and the bending values of joists are recalled values. Sideways strength is by rule (braces, the ceiling), not calculated. The roof's load path is assumed to come "
+                 "down at the wall plate. Longer lumber not priced. Not built, no test.",
+         ),
     dict(id="lift_plan", title="Lift-sequence planner", page="tools/lift_plan.md",
          done="A planner that turns a level survey of one beam line into passes of jack turns grouped in sessions: each pass moves a jack at most 1/4 in, no jack gets ahead of a "
               "neighbor by more than a set angular distortion in a session, and each pass is solved as a continuous beam on the jacks with the moves imposed (jack loads against the "

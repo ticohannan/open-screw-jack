@@ -245,3 +245,4 @@ The crib rules (capacity per crossing, 4 in overhang, height no more than three 
 | IRC-R502.6 | IRC R502.6, bearing of joist ends: at least 1-1/2 in on wood or metal, 3 in on masonry or concrete. | `docs/tools/repairs.md`. | recalled |
 | IRC-R502.8 | IRC R502.8.1, notches in sawn lumber joists: at the ends not deeper than one-quarter of the depth; elsewhere not deeper than one-sixth, and none in the middle third of the span. | `docs/tools/repairs.md`. | recalled |
 | NDS-NOTCH | NDS 3.4.3.2, shear of a bending member notched on the tension face at a support: V = (2/3) Fv b dn (dn/d)^2. | `osj/tools/repairs.py`. | recalled |
+| NDS-SLENDER | NDS 3.7.1.4, slenderness ratio le/d of a solid wood column: not over 50, except not over 75 during construction. | Posts and studs in `osj/tools/walls.py`. | recalled |
