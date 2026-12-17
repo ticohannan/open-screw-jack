@@ -111,6 +111,7 @@ Case f22 (`analysis/03_solid_fea.py`) puts each kit pad under a jack's base plat
 | A | hou_worst | 1 | 11,118 | 7,466 | settlement 10 % of width | 2,489 | 1,780 | 1.40 | 0.063 |
 | B | clay | 0.5 | 173,035 | 20,629 | settlement 10 % of width | 6,876 | 6,295 | 1.09 | 0.131 |
 | B | clay | 0.75 | 54,337 | 21,785 | settlement 10 % of width | 7,262 | 6,295 | 1.15 | 0.132 |
+| B | hou_bayou | 0.75 | 54,337 | 9,543 | settlement 10 % of width | 3,181 | 2,796 | 1.14 | 0.101 |
 | B | hou_typ | 0.5 | 173,035 | 32,928 | settlement 10 % of width | 10,976 | 10,111 | 1.09 | 0.158 |
 | B | hou_typ | 0.75 | 54,337 | 34,354 | settlement 10 % of width | 11,451 | 10,111 | 1.13 | 0.160 |
 | B | hou_worst | 0.5 | 173,035 | 14,999 | settlement 10 % of width | 5,000 | 4,556 | 1.10 | 0.117 |
@@ -120,6 +121,7 @@ Case f22 (`analysis/03_solid_fea.py`) puts each kit pad under a jack's base plat
 | B | hou_worst | 1 | 28,001 | 15,929 | settlement 10 % of width | 5,310 | 4,556 | 1.17 | 0.120 |
 | C | clay | 0.5 | 285,140 | 27,043 | settlement 10 % of width | 9,014 | 8,405 | 1.07 | 0.162 |
 | C | clay | 0.75 | 89,521 | 29,046 | last converged load (lower bound) | 9,682 | 8,405 | 1.15 | 0.163 |
+| C | hou_bayou | 0.75 | 89,521 | 12,658 | settlement 10 % of width | 4,219 | 3,732 | 1.13 | 0.126 |
 | C | hou_typ | 0.75 | 89,521 | 45,830 | settlement 10 % of width | 15,277 | 13,499 | 1.13 | 0.196 |
 | C | hou_worst | 0.5 | 285,140 | 19,750 | settlement 10 % of width | 6,583 | 6,083 | 1.08 | 0.145 |
 | C | hou_worst | 0.75 | 89,521 | 20,067 | settlement 10 % of width | 6,689 | 6,083 | 1.10 | 0.237 |
