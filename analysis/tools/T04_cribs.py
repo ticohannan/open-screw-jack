@@ -182,7 +182,9 @@ if len(checks):
           + (f"The long cribs' pushes that stop early stop where the windward crossings unload: the side force times the height reaches the load times the crossings' distance from the middle "
              f"(6.25 in (159 mm) on the long crib, against 8 in (203 mm) to their outer edge for tipping). Across the long-crib pushes that stopped early (standard springs) the stop is {un.solid_over_hand.min():.2f} to {un.solid_over_hand.max():.2f} of that figure. "
              "At that point the stack changes from resting on four crossings to rocking on two, all at once, and the static solve cannot follow it; the crib has not tipped. "
-             "The pushes that got past it (the 8-layer crib) went on to near the hand tipping figure. The rows of that check are in the table above." if len(un) else ""), ""]
+             "The pushes that got past it (the 8-layer crib) went on to near the hand tipping figure. The rows of that check are in the table above. "
+             "**A push that stopped there is read as the crib's tipping onset**: the side force at which the windward crossings unload, a lower bound on what the crib holds sideways, "
+             "and the build table rates each crib on the lowest such reading or knee among its pushes (springs at 5 lb/in or softer). Past that point the crib can still carry more until it tips or slides; that margin is not counted." if len(un) else ""), ""]
 rows = [("one crossing of two 4x4s, wet", fine("cross_wet")), ("4x4 post on the side grain of a 4x6, wet", fine("post_bare")), ("the same with the post bearing plate", fine("post_plate")),
         ("jack base (4 x 4 in) on a solid layer of 4x4s, wet", fine("seat_bare")), ("the same on the crib seat", fine("seat_plate"))]
 if any(r is not None for _, r in rows):

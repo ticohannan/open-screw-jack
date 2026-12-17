@@ -137,7 +137,11 @@ def side_ratio(readings, crib, layers):
     falls as a crib gets more slender, and the short crib is the most slender for its layers."""
     if readings is None or not len(readings) or "knee_share" not in readings:
         return 1.0, "no solid reading"
-    r = readings.dropna(subset=["knee_share"]).copy()
+    r = readings.copy()
+    stalled = r.knee_share.isna() & ~r.ran_to_end.astype(bool) & (r.travel_end_in >= MIN_PUSH_TRAVEL)
+    r["lift_off"] = stalled                                     # a push that stalled where the windward crossings unload: its side share there is the tipping onset, a lower bound (2026-12-17)
+    r.loc[stalled, "knee_share"] = r.loc[stalled, "end_share"]
+    r = r.dropna(subset=["knee_share"])
     if not len(r):
         return 1.0, "no solid reading"
     if "spring_lb_in" in r:                                     # a push held by stiffer springs than the standard ones is not rated on: the springs' own force grows with the push
@@ -147,8 +151,10 @@ def side_ratio(readings, crib, layers):
     r["ratio"] = (r.knee_share / r[["hand_tip_share", "hand_slide_share"]].min(axis=1)).clip(upper=1.0)
     own = r[(r.crib == crib) & (r.layers == layers)]
     if len(own):
-        return float(own.ratio.min()), "solid model of this crib" + (f", lowest of {len(own)} pushes" if len(own) > 1 else "")
+        w = own.sort_values("ratio").iloc[0]
+        return float(own.ratio.min()), ("solid model of this crib, tipping onset (windward crossings unload; a lower bound)" if w.lift_off else "solid model of this crib") + (f", lowest of {len(own)} pushes" if len(own) > 1 else "")
     same = r[r.layers == layers]
     if len(same):
-        return float(same.ratio.min()), f"solid model of the {same.sort_values('ratio').crib.iloc[0]} with the same layers"
+        w = same.sort_values("ratio").iloc[0]
+        return float(same.ratio.min()), f"solid model of the {w.crib} with the same layers" + (", tipping onset (a lower bound)" if w.lift_off else "")
     return float(r.ratio.min()), "lowest ratio of the cribs pushed"

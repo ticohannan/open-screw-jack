@@ -161,7 +161,7 @@ TOOLS = [
               "read at the knee of the push curve: the taller cribs start to rock below the hand tipping figure. The knee does not move with springs ten times softer; "
               "pushed across the base pieces it is the same or a little lower, and the lower is used.",
          missing="The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The long cribs' pushes "
-                 "stop early where the windward crossings unload (0.96 to 1.14 of the hand figure for that), when the stack goes from four crossings to two at once; past that the 10- and 12-layer long cribs have no reading and are rated with the short crib's ratio. Rough-sawn or mixed lumber. No test."),
+                 "stop early where the windward crossings unload (0.96 to 1.14 of the hand figure for that), when the stack goes from four crossings to two at once; each long crib is rated on that stop as its tipping onset (a lower bound; 2026-12-17), so what it holds sideways past the onset is not counted. Rough-sawn or mixed lumber. No test."),
     dict(id="toe_carriage", title="Toe-jack carriage for a bottle jack", page="tools/toe_carriage.md",
          done="Two builds sized by a search over stock sizes for two bought bottle jacks. Hand: toe plate, apron, arms, mast, the mast's and the arms' welds, wood bearing under the toe and under the base plate, "
               "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on three meshes (the carriage held where the sleeve bears on "
@@ -271,6 +271,16 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-17", item="long cribs (8 and 12 layers): side force", kind="rating",
+         was="The long cribs' side force was the hand figure times the knee of a push that ran through (8 layers: 0.98, 0.249 of the load) or, for a crib whose pushes all stopped early, the knee of another push (12 layers: 0.795).",
+         now="A push that stops where the windward crossings unload is read as the crib's tipping onset, a lower bound, and each crib is rated on the lowest knee or onset among its pushes: 8 layers 0.19 of the load (ratio 0.75), 12 layers 0.13 (ratio 0.74).",
+         why="Every long-crib push that stalled stopped at the windward crossings unloading, whatever the solver setting; the side force there is a defined, conservative limit. Past it the crib can carry more, which is not counted.",
+         page="tools/cribs.md"),
+    dict(date="2026-12-17", item="toe-jack carriage (TJ12)", kind="design",
+         was="Open: a toe and apron rolled from one angle (a 1/2 in corner) was under study to lift TJ12 past the groove weld's 5,840 lb.",
+         now="TJ12 keeps the flat toe plate and its double-bevel groove weld at 5,840 lb. The rolled-angle trial stays in the table: 7,150 lb at the corner with the beam seated, 5,370 lb on the toe's tip.",
+         why="No stock angle or press-brake bend gives the trial's corner and apron length without a splice that carries the same moment; the toe must grow to keep bearing; it falls short with the beam on the tip; and TJ4 covers the worked house.",
+         page="tools/toe_carriage.md"),
     dict(date="2026-12-17", item="toe-jack carriage (swing guides)", kind="design",
          was="Both builds listed two pieces of 2 x 2 x 1/4 angle as swing guides; the page called the solid reading a screening value (1.3 to 1.6 of first yield at the sizing force).",
          now="Both builds use 2 x 2 x 3/8 angle. Solid readings settled on meshes down to 0.03 in: the 3/8 in angle 0.78 to 0.87 of first yield at the sizing force, the 1/4 in angle 1.30 to 1.39.",
