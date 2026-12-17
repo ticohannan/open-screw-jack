@@ -9,6 +9,7 @@ Built in SOLIDWORKS Student Edition 2025 from the specs in [`handoff/solidworks/
 | `osj_ts_asm_High.step` | STEP exported by SOLIDWORKS |
 | `osj_ts_asm_Low.step` | STEP exported by SOLIDWORKS |
 | `osj_ts_asm_Mid.step` | STEP exported by SOLIDWORKS |
+| `osj_ts_asm_sw_exploded.png` | screenshot |
 | `osj_ts_asm_sw_High_iso.png` | screenshot |
 | `osj_ts_asm_sw_High_iso_back.png` | screenshot |
 | `osj_ts_asm_sw_Low_down.png` | screenshot |
@@ -16,7 +17,6 @@ Built in SOLIDWORKS Student Edition 2025 from the specs in [`handoff/solidworks/
 | `osj_ts_asm_sw_Low_iso_back.png` | screenshot |
 | `osj_ts_asm_sw_Mid_iso.png` | screenshot |
 | `osj_ts_asm_sw_Mid_iso_back.png` | screenshot |
-| `osj_ts_asm_sw_exploded.png` | screenshot |
 | `osj_ts_inner.SLDPRT` | part |
 | `osj_ts_nut.SLDPRT` | part |
 | `osj_ts_outer.SLDPRT` | part |

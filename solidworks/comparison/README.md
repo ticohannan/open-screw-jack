@@ -15,9 +15,25 @@ Each row is one result for one design, from the open tools in this repo and from
 | J1 | [osj_j1_fused_buckling](../studies/osj_j1_fused_buckling/README.md) | elastic buckling load | kip | 25.3 | CalculiX | 25.63 |
 | J1 | [osj_j1_head_plate](../studies/osj_j1_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 30.48 | CalculiX | 28.60 |
 | J1 | [osj_j1_head_plate](../studies/osj_j1_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 41.73 | CalculiX | 41.53 |
+| J1C | [osj_j1c_head_plate](../studies/osj_j1c_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 11.12 | CalculiX | 11.08 |
+| J1C | [osj_j1c_head_plate](../studies/osj_j1c_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 14.73 | CalculiX | 14.68 |
 | S1 | [osj_s1_fused_buckling](../studies/osj_s1_fused_buckling/README.md) | elastic buckling load | kip | 120.6 | CalculiX | 120.1 |
 | S1 | [osj_s1_head_plate](../studies/osj_s1_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 15.34 | CalculiX | 13.03 |
 | S1 | [osj_s1_head_plate](../studies/osj_s1_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 11.75 | CalculiX | 11.76 |
+| TJ12 | [osj_tj12_carriage_static_fixed](../studies/osj_tj12_carriage_static_fixed/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 0.468 | CalculiX | 0.4677 |
+| TJ12 | [osj_tj12_carriage_static_fixed](../studies/osj_tj12_carriage_static_fixed/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 15.62 | CalculiX | 15.35 |
+| TJ12 | [osj_tj12_carriage_static_fixed](../studies/osj_tj12_carriage_static_fixed/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 26.6 | CalculiX | 26.48 |
+| TJ12 | [osj_tj12_guide_250_push](../studies/osj_tj12_guide_250_push/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 1.1369 | CalculiX | 1.14 |
+| TJ12 | [osj_tj12_guide_250_push](../studies/osj_tj12_guide_250_push/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 227.9 | CalculiX | 236.4 |
+| TJ12 | [osj_tj12_guide_375_push](../studies/osj_tj12_guide_375_push/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 0.4999 | CalculiX | 0.5008 |
+| TJ12 | [osj_tj12_guide_375_push](../studies/osj_tj12_guide_375_push/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 132.3 | CalculiX | 135.9 |
+| TJ4 | [osj_tj4_carriage_static_fixed](../studies/osj_tj4_carriage_static_fixed/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 0.3344 | CalculiX | 0.3342 |
+| TJ4 | [osj_tj4_carriage_static_fixed](../studies/osj_tj4_carriage_static_fixed/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 12.89 | CalculiX | 12.76 |
+| TJ4 | [osj_tj4_carriage_static_fixed](../studies/osj_tj4_carriage_static_fixed/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 22.18 | CalculiX | 22.18 |
+| TJ4 | [osj_tj4_guide_250_push](../studies/osj_tj4_guide_250_push/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 0.9723 | CalculiX | 0.9788 |
+| TJ4 | [osj_tj4_guide_250_push](../studies/osj_tj4_guide_250_push/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 218.3 | CalculiX | 229.8 |
+| TJ4 | [osj_tj4_guide_375_push](../studies/osj_tj4_guide_375_push/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 0.4139 | CalculiX | 0.416 |
+| TJ4 | [osj_tj4_guide_375_push](../studies/osj_tj4_guide_375_push/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 136.1 | CalculiX | 128.2 |
 | TS | [osj_ts_fused_buckling](../studies/osj_ts_fused_buckling/README.md) | elastic buckling load | kip | 12.02 | CalculiX | 12.03 |
 | TS | [osj_ts_head_plate](../studies/osj_ts_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 20.26 | CalculiX | 17.80 |
 | TS | [osj_ts_head_plate](../studies/osj_ts_head_plate/README.md) | largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out | MPa | 18.18 | CalculiX | 18.13 |
