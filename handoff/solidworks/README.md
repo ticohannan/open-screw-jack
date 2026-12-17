@@ -3,21 +3,19 @@
 How the designs and analyses in this repo reach the SolidWorks + Claude project
 ([`sw-claude-kit`](https://github.com/ticohannan/sw-claude-kit), parts workspace
 [`sw-parts`](https://github.com/ticohannan/sw-parts)), what that project can already do with them, and what
-has to be built there first. Nothing has been run in SolidWorks yet.
+has to be built there first. Parts, assemblies and studies built from these specs, and their results beside this repo's, are in [`solidworks/`](../../solidworks/README.md).
 
 ## Summary
 
 - **To hand a design over, follow [`HANDOVER.md`](HANDOVER.md).** It is the step-by-step runbook: what to copy, the exact commands, the prompts for the workstation session, and what to expect back.
 - **Ready now:** 37 part specs, 9 assemblies and 10 analysis studies, written in the kit's own formats and
-  checked with the kit's offline tools (kit 0.17.3 at commit `bab722e`): every part previews as a valid single
+  checked with the kit's offline tools (first at kit 0.17.3, commit `bab722e`): every part previews as a valid single
   solid, every assembly passes placement and interference in all configurations, every study spec loads.
 - **Added on 2026-11-25:** the low-clearance jacks X1 and X2, the joist jacks J1 and J1-C, and a study of the
   base plate round the recessed nut.
 - **The kit checks have found two things so far.** The tall cost build's screw bottomed in the post (the bore is
-  now 9 in deep). And the kit's request checker fails every assembly request and every analysis request on its
-  own format (gap G13); the runbook says how to proceed until that is fixed.
-- **Parts and assemblies can be built in SolidWorks today.** The studies wait for the kit's simulation runner
-  (kit plan phases P1 and P2) and for G13.
+  now 9 in deep). The request checker now reads assembly and analysis requests (G13 done).
+- **Parts, assemblies and static, buckling and plastic-collapse studies run in SolidWorks** (kit gaps G1, G2, G5, G10 and G13 are done). The runner applies fixed supports only (G15), so a study whose open-solver case holds a face in one direction is written with a fixed-support twin of that case.
 - **What needs new kit tools:** contact between parts, plastic collapse, wood as an orthotropic material, and
   three thread sizes. These are listed with a proof test each in [`KIT_GAPS.md`](KIT_GAPS.md).
 - **What stays in Python:** the code checks (AISC, NDS), the rocking estimate and the cost model. SolidWorks
