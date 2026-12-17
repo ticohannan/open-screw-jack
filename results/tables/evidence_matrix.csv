@@ -13,4 +13,4 @@ Pin through telescoping pipes (TS),n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,solid FE,none
 Geometry and mass,CAD check,CAD check,CAD check,CAD check,CAD check,CAD check,CAD check,CAD check,CAD check,none
 Load that arrives suddenly,hand + model,hand + model,hand + model,hand + model,hand + model,hand + model,hand + model,model (generic case),model (generic case),none
 "The ground under each pad, crib, carriage, shore and raker",hand (generic case),hand (generic case),hand (generic case),hand (generic case),hand (generic case),hand (generic case),hand (generic case),hand (generic case),hand (generic case),none
-Second analysis in SolidWorks Simulation,3 studies,3 studies,2 studies,4 studies,2 studies,2 studies,**none**,**none**,2 studies,none
+Second analysis in SolidWorks Simulation,3 studies,3 studies,2 studies,4 studies,2 studies,2 studies,1 studies,**none**,2 studies,none
