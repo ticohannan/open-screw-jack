@@ -7,6 +7,6 @@ Study definition: [`handoff/solidworks/sw-parts/sim/osj_tj12_guide_375_push/stud
 Results for the jack:
 
 - deflection under the study load (1,000 lbf; 100 psi for V2): 0.5008 mm (SOLIDWORKS Simulation, finest of these meshes: 3.8 mm (41,777 elements), 2.53 mm (129,486 elements)); 0.4999 mm (CalculiX).
-- largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out: 135.9 MPa (SOLIDWORKS Simulation, finest of these meshes: 3.8 mm (41,777 elements), 2.53 mm (129,486 elements)); 132.3 MPa (CalculiX).
+- largest von Mises stress per 1,000 lbf on leg back, 3 mm from the face's edges left out: 135.9 MPa (SOLIDWORKS Simulation, finest of these meshes: 3.8 mm (41,777 elements), 2.53 mm (129,486 elements)); 132.3 MPa (CalculiX).
 
 Files: `static_displaced.png`, `results.json` (mesh sizes, element counts, every value read).

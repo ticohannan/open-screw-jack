@@ -6,6 +6,6 @@ Study definition: [`handoff/solidworks/sw-parts/sim/osj_x1_base_plate/study.json
 
 Results for the jack:
 
-- largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out: 24.07 MPa (SOLIDWORKS Simulation, finest of these meshes: 3 mm (42,488 elements), 2 mm (130,190 elements), 1.33 mm (408,811 elements)); 24.92 MPa (CalculiX).
+- largest von Mises stress per 1,000 lbf on top, 3 mm from the face's edges left out: 24.87 MPa (SOLIDWORKS Simulation, finest of these meshes: 3 mm (42,488 elements), 2 mm (130,190 elements), 1.33 mm (408,811 elements), 1 mm (910,752 elements)); 24.92 MPa (CalculiX).
 
 Files: `static_displaced.png`, `results.json` (mesh sizes, element counts, every value read).

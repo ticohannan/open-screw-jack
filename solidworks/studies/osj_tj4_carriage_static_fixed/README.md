@@ -7,7 +7,7 @@ Study definition: [`handoff/solidworks/sw-parts/sim/osj_tj4_carriage_static_fixe
 Results for the jack:
 
 - deflection under the study load (1,000 lbf; 100 psi for V2): 0.3342 mm (SOLIDWORKS Simulation, finest of these meshes: 7.6 mm (40,780 elements), 5.07 mm (121,988 elements)); 0.3344 mm (CalculiX).
-- largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out: 12.76 MPa (SOLIDWORKS Simulation, finest of these meshes: 7.6 mm (40,780 elements), 5.07 mm (121,988 elements)); 12.89 MPa (CalculiX).
-- largest von Mises stress per 1,000 lbf, 3 mm from the face's edges left out: 22.18 MPa (SOLIDWORKS Simulation, finest of these meshes: 7.6 mm (40,780 elements), 5.07 mm (121,988 elements)); 22.18 MPa (CalculiX).
+- largest von Mises stress per 1,000 lbf on toe under, 3 mm from the face's edges left out: 12.76 MPa (SOLIDWORKS Simulation, finest of these meshes: 7.6 mm (40,780 elements), 5.07 mm (121,988 elements)); 12.89 MPa (CalculiX).
+- largest von Mises stress per 1,000 lbf on apron front, 10 mm from the face's edges left out: 22.18 MPa (SOLIDWORKS Simulation, finest of these meshes: 7.6 mm (40,780 elements), 5.07 mm (121,988 elements)); 22.18 MPa (CalculiX).
 
 Files: `static_displaced.png`, `results.json` (mesh sizes, element counts, every value read).
