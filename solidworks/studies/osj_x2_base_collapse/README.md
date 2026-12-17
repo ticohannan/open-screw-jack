@@ -6,6 +6,6 @@ Study definition: [`handoff/solidworks/sw-parts/sim/osj_x2_base_collapse/study.j
 
 Results for the jack:
 
-- plastic limit load (deflection 3 times the elastic line): 178836.4 N (SOLIDWORKS Simulation, finest of these meshes: 5 mm (27,953 elements), 3.33 mm (86,921 elements)); 171701.0 N (CalculiX).
+- plastic limit load (deflection 3 times the elastic line): 176328.7 N (SOLIDWORKS Simulation, finest of these meshes: 5 mm (27,953 elements), 3.33 mm (86,921 elements), 2.22 mm (283,940 elements)); 171701.0 N (CalculiX).
 
 Files: `collapse_curve.png`, `results.json` (mesh sizes, element counts, every value read).
