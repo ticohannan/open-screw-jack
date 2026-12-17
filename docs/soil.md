@@ -98,39 +98,45 @@ Bold: the ground holds less than the raker. A second 4x4 sole beside the first, 
 
 Case f22 (`analysis/03_solid_fea.py`) puts each kit pad under a jack's base plate on a block of clay (undrained: elastic, then plastic at the clay's shear strength), layers and ground in contact so they can part, and loads it until the plate has settled 10 % of the pad's width. The model's allowable is that load over 3; the kit's figure is the soil case's pressure on the kit's footprint. A ratio above 1 means the boards spread the load farther on this clay than the kit assumes.
 
-| pad | soil | mesh, in | nodes | ultimate, lb | how | model allowable | kit figure | ratio | settlement at the kit figure, in |
-|---|---|---|---|---|---|---|---|---|---|
-| A | clay | 0.5 | 62,151 | 9,503 | settlement 10 % of width | 3,168 | 2,459 | 1.29 | 0.070 |
-| A | clay | 0.75 | 21,878 | 10,010 | settlement 10 % of width | 3,337 | 2,459 | 1.36 | 0.070 |
-| A | hou_bayou | 0.5 | 62,151 | 4,224 | settlement 10 % of width | 1,408 | 1,092 | 1.29 | 0.056 |
-| A | hou_bayou | 0.75 | 21,878 | 4,499 | settlement 10 % of width | 1,500 | 1,092 | 1.37 | 0.056 |
-| A | hou_typ | 0.5 | 62,151 | 15,257 | settlement 10 % of width | 5,086 | 3,950 | 1.29 | 0.082 |
-| A | hou_typ | 0.75 | 21,878 | 15,641 | settlement 10 % of width | 5,214 | 3,950 | 1.32 | 0.082 |
-| A | hou_worst | 0.5 | 62,151 | 7,007 | settlement 10 % of width | 2,336 | 1,780 | 1.31 | 0.063 |
-| A | hou_worst | 0.75 | 21,878 | 7,333 | settlement 10 % of width | 2,444 | 1,780 | 1.37 | 0.064 |
-| A | hou_worst | 1 | 11,118 | 7,466 | settlement 10 % of width | 2,489 | 1,780 | 1.40 | 0.063 |
-| B | clay | 0.5 | 173,035 | 20,629 | settlement 10 % of width | 6,876 | 6,295 | 1.09 | 0.131 |
-| B | clay | 0.75 | 54,337 | 21,785 | settlement 10 % of width | 7,262 | 6,295 | 1.15 | 0.132 |
-| B | hou_bayou | 0.5 | 173,035 | 9,275 | settlement 10 % of width | 3,092 | 2,796 | 1.11 | 0.100 |
-| B | hou_bayou | 0.75 | 54,337 | 9,543 | settlement 10 % of width | 3,181 | 2,796 | 1.14 | 0.101 |
-| B | hou_typ | 0.5 | 173,035 | 32,928 | settlement 10 % of width | 10,976 | 10,111 | 1.09 | 0.158 |
-| B | hou_typ | 0.75 | 54,337 | 34,354 | settlement 10 % of width | 11,451 | 10,111 | 1.13 | 0.160 |
-| B | hou_worst | 0.5 | 173,035 | 14,999 | settlement 10 % of width | 5,000 | 4,556 | 1.10 | 0.117 |
-| B | hou_worst | 0.75 | 54,337 | 15,469 | settlement 10 % of width | 5,156 | 4,556 | 1.13 | 0.189 |
-| B | hou_worst | 0.75 | 54,337 | 15,766 | last converged load (lower bound) | 5,255 | 4,556 | 1.15 | 0.118 |
-| B | hou_worst | 0.75 | 54,337 | 15,776 | settlement 10 % of width | 5,259 | 4,556 | 1.15 | 0.076 |
-| B | hou_worst | 1 | 28,001 | 15,929 | settlement 10 % of width | 5,310 | 4,556 | 1.17 | 0.120 |
-| C | clay | 0.5 | 285,140 | 27,043 | settlement 10 % of width | 9,014 | 8,405 | 1.07 | 0.162 |
-| C | clay | 0.75 | 89,521 | 29,046 | last converged load (lower bound) | 9,682 | 8,405 | 1.15 | 0.163 |
-| C | hou_bayou | 0.5 | 285,140 | 12,063 | settlement 10 % of width | 4,021 | 3,732 | 1.08 | 0.125 |
-| C | hou_bayou | 0.75 | 89,521 | 12,658 | settlement 10 % of width | 4,219 | 3,732 | 1.13 | 0.126 |
-| C | hou_typ | 0.5 | 285,140 | 43,605 | settlement 10 % of width | 14,535 | 13,499 | 1.08 | 0.193 |
-| C | hou_typ | 0.75 | 89,521 | 45,830 | settlement 10 % of width | 15,277 | 13,499 | 1.13 | 0.196 |
-| C | hou_worst | 0.5 | 285,140 | 19,750 | settlement 10 % of width | 6,583 | 6,083 | 1.08 | 0.145 |
-| C | hou_worst | 0.75 | 89,521 | 20,067 | settlement 10 % of width | 6,689 | 6,083 | 1.10 | 0.237 |
-| C | hou_worst | 0.75 | 89,521 | 21,022 | last converged load (lower bound) | 7,007 | 6,083 | 1.15 | 0.146 |
-| C | hou_worst | 0.75 | 89,521 | 21,022 | last converged load (lower bound) | 7,007 | 6,083 | 1.15 | 0.094 |
-| C | hou_worst | 1 | 42,855 | 21,063 | settlement 10 % of width | 7,021 | 6,083 | 1.15 | 0.147 |
+At the finest finished mesh of each pad and soil the ratio is pad A 1.29 to 1.31; pad B 1.09 to 1.11; pad C 1.07 to 1.08 on every soil: the clay's strength enters the model and the kit's figure alike, so the ratio belongs to the pad. The kit figures are kept; they are on the safe side on every soil. The ratio falls as the mesh is refined (table), so the finest mesh is the one to read.
+
+The clay's stiffness is taken as 300 times its undrained strength, the stiff end of the 100 to 300 that [EU-SU] gives for clays as plastic as Houston's. Runs beside it: pad B, hou_worst, E = 150 x strength: ultimate 0.98 and settlement at the kit figure 1.61 times the 300 run; pad B, hou_worst, E = 600 x strength: ultimate 1.00 and settlement at the kit figure 0.65 times the 300 run; pad C, hou_worst, E = 150 x strength: ultimate 0.95 and settlement at the kit figure 1.62 times the 300 run; pad C, hou_worst, E = 600 x strength: ultimate 1.00 and settlement at the kit figure 0.64 times the 300 run. The stiffness sets how far a pad sinks, not what it holds: read the settlements below as the low end; at 150 x strength they are about 1.6 times larger.
+
+| pad | soil | E / strength | mesh, in | nodes | ultimate, lb | how | model allowable | kit figure | ratio | settlement at the kit figure, in |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | clay | 300 | 0.5 | 62,151 | 9,503 | settlement 10 % of width | 3,168 | 2,459 | 1.29 | 0.070 |
+| A | clay | 300 | 0.75 | 21,878 | 10,010 | settlement 10 % of width | 3,337 | 2,459 | 1.36 | 0.070 |
+| A | hou_bayou | 300 | 0.5 | 62,151 | 4,224 | settlement 10 % of width | 1,408 | 1,092 | 1.29 | 0.056 |
+| A | hou_bayou | 300 | 0.75 | 21,878 | 4,499 | settlement 10 % of width | 1,500 | 1,092 | 1.37 | 0.056 |
+| A | hou_typ | 300 | 0.5 | 62,151 | 15,257 | settlement 10 % of width | 5,086 | 3,950 | 1.29 | 0.082 |
+| A | hou_typ | 300 | 0.75 | 21,878 | 15,641 | settlement 10 % of width | 5,214 | 3,950 | 1.32 | 0.082 |
+| A | hou_worst | 300 | 0.5 | 62,151 | 7,007 | settlement 10 % of width | 2,336 | 1,780 | 1.31 | 0.063 |
+| A | hou_worst | 300 | 0.75 | 21,878 | 7,333 | settlement 10 % of width | 2,444 | 1,780 | 1.37 | 0.064 |
+| A | hou_worst | 300 | 1 | 11,118 | 7,466 | settlement 10 % of width | 2,489 | 1,780 | 1.40 | 0.063 |
+| B | clay | 300 | 0.5 | 173,035 | 20,629 | settlement 10 % of width | 6,876 | 6,295 | 1.09 | 0.131 |
+| B | clay | 300 | 0.75 | 54,337 | 21,785 | settlement 10 % of width | 7,262 | 6,295 | 1.15 | 0.132 |
+| B | hou_bayou | 300 | 0.5 | 173,035 | 9,275 | settlement 10 % of width | 3,092 | 2,796 | 1.11 | 0.100 |
+| B | hou_bayou | 300 | 0.75 | 54,337 | 9,543 | settlement 10 % of width | 3,181 | 2,796 | 1.14 | 0.101 |
+| B | hou_typ | 300 | 0.5 | 173,035 | 32,928 | settlement 10 % of width | 10,976 | 10,111 | 1.09 | 0.158 |
+| B | hou_typ | 300 | 0.75 | 54,337 | 34,354 | settlement 10 % of width | 11,451 | 10,111 | 1.13 | 0.160 |
+| B | hou_worst | 150 | 0.75 | 54,337 | 15,469 | settlement 10 % of width | 5,156 | 4,556 | 1.13 | 0.189 |
+| B | hou_worst | 300 | 0.5 | 173,035 | 14,999 | settlement 10 % of width | 5,000 | 4,556 | 1.10 | 0.117 |
+| B | hou_worst | 300 | 0.75 | 54,337 | 15,766 or more (stopped at the time limit) | last converged load (lower bound) | 5,255 | 4,556 | 1.15 | 0.118 |
+| B | hou_worst | 300 | 1 | 28,001 | 15,929 | settlement 10 % of width | 5,310 | 4,556 | 1.17 | 0.120 |
+| B | hou_worst | 600 | 0.75 | 54,337 | 15,776 | settlement 10 % of width | 5,259 | 4,556 | 1.15 | 0.076 |
+| C | clay | 300 | 0.5 | 285,140 | 27,043 | settlement 10 % of width | 9,014 | 8,405 | 1.07 | 0.162 |
+| C | clay | 300 | 0.75 | 89,521 | 29,046 or more (stopped at the time limit) | last converged load (lower bound) | 9,682 | 8,405 | 1.15 | 0.163 |
+| C | hou_bayou | 300 | 0.5 | 285,140 | 12,063 | settlement 10 % of width | 4,021 | 3,732 | 1.08 | 0.125 |
+| C | hou_bayou | 300 | 0.75 | 89,521 | 12,658 | settlement 10 % of width | 4,219 | 3,732 | 1.13 | 0.126 |
+| C | hou_typ | 300 | 0.5 | 285,140 | 43,605 | settlement 10 % of width | 14,535 | 13,499 | 1.08 | 0.193 |
+| C | hou_typ | 300 | 0.75 | 89,521 | 45,830 | settlement 10 % of width | 15,277 | 13,499 | 1.13 | 0.196 |
+| C | hou_worst | 150 | 0.75 | 89,521 | 20,067 | settlement 10 % of width | 6,689 | 6,083 | 1.10 | 0.237 |
+| C | hou_worst | 300 | 0.5 | 285,140 | 19,750 | settlement 10 % of width | 6,583 | 6,083 | 1.08 | 0.145 |
+| C | hou_worst | 300 | 0.75 | 89,521 | 21,022 or more (stopped at the time limit) | last converged load (lower bound) | 7,007 | 6,083 | 1.15 | 0.146 |
+| C | hou_worst | 300 | 1 | 42,855 | 21,063 | settlement 10 % of width | 7,021 | 6,083 | 1.15 | 0.147 |
+| C | hou_worst | 600 | 0.75 | 89,521 | 21,022 or more (stopped at the time limit) | last converged load (lower bound) | 7,007 | 6,083 | 1.15 | 0.094 |
+
+Method: solid FE, CalculiX, quadratic tetrahedra, meshes as listed; compared with the kit's hand figure (the soil case's pressure on the kit's footprint) by the ratio column.
 
 ## Method and limits
 

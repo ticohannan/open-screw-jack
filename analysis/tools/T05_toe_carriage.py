@@ -354,17 +354,21 @@ L += ["## Stopping the swing", "",
       f"and its {fr(toe.GUIDE_WELD)} fillet is checked as a line group around the angle's foot against the allowable of [AISC360] J2.4. "
       "Back key: the bar as a beam between the base plate and the cap, pushed at mid-height. Square mast: the force is the moment over the tube's half-diagonal reach; no stress is worked out. "
       f"Wet wood slides on the lip at {toe.MU_WOOD['low']:g} of the load, below what the stops are sized for; dry wood can hold up to {toe.MU_WOOD['high']:g}, and the last column is the side force at which each stop itself reaches first yield. "
-      "No other part of the carriage has been checked for side force. The guides' stress is the solid model's screening reading (case f23, below); the key and the square mast are hand figures.", "",
+      "No other part of the carriage has been checked for side force. The guides' stress is the solid model's reading (case f23, below); the key and the square mast are hand figures.", "",
       "| build | stop | what it is | moment to take | force on the stop | at | stress, share of first yield | weld, share of allowable | added steel | it needs | it costs | stop yields at this side share |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for r in sw.itertuples():
     sy = f"{r.share_of_yield:.2f}" if r.share_of_yield == r.share_of_yield else "not worked out"; wd = f"{r.weld_share:.2f}" if r.weld_share == r.weld_share else "not worked out"
     add = f"{r.added_lb:.1f} lb, {usd(r.added_usd)}" if r.added_usd == r.added_usd else "tube in place of pipe, not priced"
     L.append(f"| {r.build} | {r.option} | {r.what} | {r.torque_in_lb:,.0f} in-lb ({r.torque_in_lb * 0.112985:,.0f} N m) | {lbf(r.stop_force_lb)} | {inmm(r.lever_in)} from the mast's axis | {sy} | {wd} | {add} | {r.needs} | {r.costs} | {(format(r.yields_at_share, '.2f')) if r.yields_at_share == r.yields_at_share else 'not worked out'} |")
 g = sw[sw.option == "guides"]
-g38 = max(toe.GUIDE_SOLID[(2.0, 0.375)] * r.stop_force_lb / 1000.0 / toe.FY for r in g.itertuples())
+_gh = pd.read_csv(RT / "fea_toe_guides.csv") if (RT / "fea_toe_guides.csv").exists() else pd.DataFrame()
+_gh = _gh[(_gh["where"] == "guide near its foot") & (_gh.angle == "2 x 2 x 0.375")].hand_psi_per_kip.dropna() if len(_gh) else _gh
+guide_vs_hand = f", {toe.GUIDE_SOLID[(2.0, 0.375)] / _gh.min():.1f} times the hand figure" if len(_gh) else ""
+g14 = max(toe.GUIDE_SOLID[(2.0, 0.25)] * r.stop_force_lb / 1000.0 / toe.FY for r in g.itertuples())
 L += ["", f"The guides are the lightest and leave every checked part as it is: {g.added_lb.max():.1f} lb of angle, the weld at most {g.weld_share.max():.2f} of its allowable. "
-      f"**The angle as sized ({toe.ANGLE_2X2['label']}) reads up to {g.share_of_yield.max():.2f} of first yield at the sizing force in the solid screening, about twice the hand figure: it would bend before it stopped a push of {toe.STOP_SHARE:g} of the rating.** "
-      f"A 2 x 2 x 3/8 angle reads up to {g38:.2f}. The readings are not settled with the mesh (below), and the guide is not in the lifting load path: it only limits how far the carriage can swing. "
+      f"**The angle as sized ({toe.ANGLE_2X2['label']}) reads up to {g.share_of_yield.max():.2f} of first yield at the sizing force in the solid model{guide_vs_hand}.** "
+      f"A 2 x 2 x 1/4 angle, the first size, reads up to {g14:.2f} and was dropped: it would bend before it stopped a push of {toe.STOP_SHARE:g} of the rating. "
+      "The guide is not in the lifting load path: it only limits how far the carriage can swing. "
       "They need room beside the apron, which a base plate as wide as the apron does not have; three ways to give it are compared below. "
       "The back key works at a short lever, so it is three times the steel and does nothing until the sleeve has turned through the lugs' clearance. "
       "A square mast stops the swing by its shape and gives up the solid models run so far.", ""]
@@ -384,16 +388,18 @@ L += ["", f"Edge welds are the cheapest and fail first: the fillets on a {toe.BU
 GS = pd.read_csv(RT / "fea_toe_guides.csv") if (RT / "fea_toe_guides.csv").exists() else pd.DataFrame()
 L += ["### Solid check of a guide", "",
       "Solid case f23 (`analysis/03_solid_fea.py`): one angle with its rolled fillet standing on its wing, the apron's edge pushing on the inside of one leg over the top "
-      f"{toe.GUIDE_LAP:g} in, as at full lift. Linear; read 3 mm clear of the foot. The hand figure is the push times its height over the angle's section modulus. "
-      "The solid reads higher because the push is on one leg, off the angle's shear center: the leg bends across its width and the angle twists, and the stress follows the leg's thickness, not its length "
-      "(longer legs at 1/4 in read the same; 3/8 in legs read about 40 % lower).", "",
-      "| angle | reading near the foot, per 1,000 lb of push | hand figure | share of first yield at the sizing force (TJ4, TJ12) | basis |", "|---|---|---|---|---|",
-      *[f"| {lg:g} x {lg:g} x {frac(tk_)} | {v:,.0f} psi ({v * 0.006895:.0f} MPa) | {1000.0 * (math.ceil((toe.BUILDS['TJ4'].toe_low + toe.BUILDS['TJ4'].stroke + toe.GUIDE_LAP - toe.BUILDS['TJ4'].base[0]) * 2) / 2 - toe.GUIDE_LAP / 2) / toe.angle_S(lg, tk_):,.0f} psi (TJ4, the guide at its cut height) | "
-        + ", ".join(f"{v * float(sw[(sw.build == k_) & (sw.option == 'guides')].stop_force_lb.iloc[0]) / 1000.0 / toe.FY:.2f}" for k_ in toe.BUILDS)
-        + " | highest of the screening runs, meshes of 0.125 to 0.065 in (`toe.GUIDE_SOLID`) |" for (lg, tk_), v in toe.GUIDE_SOLID.items()], "",
-      ("Finer meshes: table `results/tables/fea_toe_guides.csv`, " + str(len(GS)) + " rows." if len(GS) else
-       "The screening readings move 10 to 20 % from one mesh to the next and are not settled; finer meshes are queued and their table (`results/tables/fea_toe_guides.csv`) is not written yet. "
-       "Until it is, the page uses the highest screening reading."), ""]
+      f"{toe.GUIDE_LAP:g} in, as at full lift, at the leg's middle or at its heel. Linear, quadratic tetrahedra; read 3 mm clear of the foot. The hand figure is the push times its height over the angle's section modulus. "
+      "The solid reads higher because the push is on one leg, off the angle's shear center: the leg bends across its width and the angle twists, and the stress follows the leg's thickness, not its length.", "",
+      "| angle | build | pushed at | reading near the foot, per 1,000 lb of push, by mesh | share of first yield at the sizing force (finest mesh) |", "|---|---|---|---|---|"]
+if len(GS):
+    gs_ = GS[(GS["where"] == "guide near its foot") & (GS.fillet_in == 0.25)]
+    for (ang_, b_, at_), d_ in gs_.groupby(["angle", "build", "push_at"]):
+        d_ = d_.sort_values("mesh_h_in", ascending=False)
+        L.append(f"| {ang_} | {b_} | {at_} | " + ", ".join(f"{v:,.0f} psi at {m:g} in" for m, v in zip(d_.mesh_h_in, d_.fe_psi_per_kip)) + f" | {d_.share_of_yield_at_stop.iloc[-1]:.2f} |")
+L += ["", "Method: solid FE, CalculiX, meshes as listed (nodes in `results/tables/fea_toe_guides.csv`); compared with the hand figure above. "
+      "The page's figure for each angle (`toe.GUIDE_SOLID`) is the highest reading at its two finest meshes, both builds, either push: "
+      + ", ".join(f"{lg:g} x {lg:g} x {frac(tk_)}: {v:,.0f} psi ({v * 0.006895:.0f} MPa)" for (lg, tk_), v in toe.GUIDE_SOLID.items()) + ". "
+      "The same guides were also modeled in a second program; see `solidworks/comparison/README.md`.", ""]
 L += ["## Why these sizes", "",
       "From a search over stock sizes: mast pipe 2, 2-1/2 or 3 in; sleeve 6, 8 or 10 in; arms 3 x 3/8, 4 x 3/8 or 4 x 1/2; front bar 4 or 6 in wide, 1/2 or 3/4 thick; lip 1-1/2 to 3 in; base bar 6 or 8 in wide, 3/8 to 3/4 thick, "
       "running 0 to 6 in beyond the toe. Kept: every combination that rates at least the target and whose dry sleeve does not lock on the mast. Cheapest first:", "",

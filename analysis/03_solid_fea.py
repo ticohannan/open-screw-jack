@@ -1865,6 +1865,13 @@ if want("f20"):
             key = f"{key} heel {F20_HEEL:g}"
         if F20_PAD:
             key = f"{key} pad {F20_PAD}"
+        F20_RELIEF = float(os.environ.get("OSJ_F20_RELIEF", "0"))   # in: the sleeve's bore opened by this much on the radius between its two end bands, and the seat held over its whole underside.
+        if F20_RELIEF:                                               # A model any other program can set up from faces alone (the held bands and the seat are then whole faces); rows labeled with it.
+            key = f"{key} bore relief {F20_RELIEF:g}"
+        F20_FIXALL = os.environ.get("OSJ_F20_FIXALL") == "1"         # with OSJ_F20_RELIEF: the two bands and the seat held in all three directions (a fixed support, which every program has)
+        if F20_FIXALL:
+            assert F20_RELIEF, "OSJ_F20_FIXALL goes with OSJ_F20_RELIEF"
+            key = f"{key} fixed"
         J = c.J; ta, ha = c.arm; tf, wf = c.front; tb, wb = c.base; m, sl = c.mast_pipe, c.sleeve_pipe
         key_c = key.replace(f" doubler {c.doubler:g}" + (" edge" if DBL_EDGE else ""), "") if c.doubler else key      # the carriage model does not see the doubler
         key_m = key.replace(f" collars {F20_COL.replace(',', 'x')}", "") if F20_COL else key                         # the mast model does not see the collars
@@ -1880,7 +1887,11 @@ if want("f20"):
             if F20_ONLY != "mast":
                 # ---- the carriage ----
                 tag = f"f20_{ktag}_carriage_{int(round(h * 1000))}"; s = fea.Solid(tag, FEA / tag)
-                s.cyl(zs, c.sleeve_len, sl.OD / 2, "STEEL", h, x=c.x_mast, r_in=sl.ID / 2)
+                if F20_RELIEF:
+                    for z0_, L_, ri_ in ((zs, toe.SLEEVE_END, sl.ID / 2), (zs + toe.SLEEVE_END, c.sleeve_len - 2 * toe.SLEEVE_END, sl.ID / 2 + F20_RELIEF), (zs + c.sleeve_len - toe.SLEEVE_END, toe.SLEEVE_END, sl.ID / 2)):
+                        s.cyl(z0_, L_, sl.OD / 2, "STEEL", h, x=c.x_mast, r_in=ri_)
+                else:
+                    s.cyl(zs, c.sleeve_len, sl.OD / 2, "STEEL", h, x=c.x_mast, r_in=sl.ID / 2)
                 for sg in (1, -1):
                     y0 = sl.OD / 2 - 0.08 if sg > 0 else -sl.OD / 2 + 0.08 - ta                                # let into the sleeve's wall: the weld
                     s.box(c.x_mast - sl.OD / 2, y0, za, c.arm_len, ta, ha, "STEEL", h)
@@ -1907,7 +1918,7 @@ if want("f20"):
                 nn, ne = s.mesh(hmax=2 * h)
                 x, y, z = s.xyz.T; rr = np.hypot(x - c.x_mast, y)
                 bore = (np.abs(rr - sl.ID / 2) < 2e-3) & ((z < zs + toe.SLEEVE_END) | (z > zs + c.sleeve_len - toe.SLEEVE_END))
-                seat = (np.abs(z - c.z_seat) < 1e-6) & (np.hypot(x, y) < 0.8)
+                seat = (np.abs(z - c.z_seat) < 1e-6) & ((np.hypot(x, y) < 0.8) | (F20_RELIEF > 0) & (np.abs(x) < 1.6 + 1e-6))
                 nset = lambda nm, mask: f"*NSET, NSET={nm}\n" + "\n".join(", ".join(str(int(t)) for t in s.nid[mask][i:i + 12]) for i in range(0, int(mask.sum()), 12)) + "\n"
                 down, _ = s.traction(lambda X, Y, Z: abs(Z - (zt + tf + 0.03)) < 1e-6, (0, 0, -1000.0))
                 if F20_SLV == "contact":
@@ -1926,7 +1937,7 @@ if want("f20"):
                     job = s.write([fea.STEEL_EL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=MAST")], None,
                                   [dict(kind="nl", loads=down, head="*STEP, INC=100\n*STATIC\n0.1, 1.0, 1e-5, 0.25")], extra=extra)
                 else:
-                    extra = nset("BORE", bore) + nset("SEAT", seat) + "*BOUNDARY\nBORE, 1, 2\nSEAT, 3, 3\n"
+                    extra = nset("BORE", bore) + nset("SEAT", seat) + ("*BOUNDARY\nBORE, 1, 3\nSEAT, 1, 3\n" if F20_FIXALL else "*BOUNDARY\nBORE, 1, 2\nSEAT, 3, 3\n")
                     job = s.write([fea.STEEL_EL], None, [dict(kind="static", loads=down, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))], extra=extra)
                 assert s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000"))) == 0
                 vm = s.mises(s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6)); n_ = len(vm); x, y, z = s.xyz[:n_].T
@@ -1945,12 +1956,41 @@ if want("f20"):
                         if mask.sum():
                             fv = float(np.nanmax(vm[mask]))
                             rows.append(dict(build=key_c, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=float("nan"), first_yield_lb=round(fy / fv * 1000, -1)))
+                if F20_RELIEF:                                                # readings a second program takes on the same faces: largest von Mises on a face with its edges kept out, and the toe's end face movement
+                    U = s.field([b for b in s.read_frd(job) if b["name"] == "DISP"][-1], 3)[:n_]
+                    K3, K10 = 3.0 / 25.4, 10.0 / 25.4
+                    toe_u = (np.abs(z - zt) < 1e-6) & (x > c.x_apron + K3) & (x < c.x_apron + c.toe_len - K3) & (np.abs(y) < wf / 2 - K3)
+                    apr_f = (np.abs(x - (c.x_apron + tf)) < 1e-6) & (np.abs(y) < wf / 2 - K10) & (z > zt + tf + K10) & (z < zt + tf + c.apron_len - K10)
+                    tip = np.abs(x - (c.x_apron + c.toe_len)) < 1e-6
+                    frow = {"build": key_c, "mesh_h_in": h, "nodes": nn,
+                            "toe end face move in per kip": float(np.max(np.linalg.norm(U[tip], axis=1))),
+                            "toe underside max psi per kip, 3 mm keep-out": round(float(np.nanmax(vm[toe_u]))),
+                            "apron front face max psi per kip, 10 mm keep-out": round(float(np.nanmax(vm[apr_f])))}
+                    print(frow, flush=True)
+                    merge_rows("fea_toe_carriage_faces.csv", pd.DataFrame([frow]), ["build", "mesh_h_in"])
                 for nm, (mask, mode, fy) in reg.items():
                     hv = hand(mode, fy) / (toe.TOE_SCF if nm == "toe" else 1.0)
                     if mask.sum() == 0:
                         continue
                     fv = float(np.nanmax(vm[mask]))
                     rows.append(dict(build=key_c, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
+                # arms to sleeve weld: the arms' bending moment at their root (a least-squares line of sigma_x through each arm's depth, on a slab across the arm between the sleeve
+                # (or its collar) and the seat plate), over the four fillets' line-group modulus of the hand check; the hand check takes the whole moment P e there
+                S6c = s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6)[:n_]
+                x_out = c.x_mast + sl.OD / 2 + (float(F20_COL.split(",")[1]) if F20_COL else 0.0); x_sec = (x_out + (-1.6)) / 2; half = max(0.06, (-1.6 - x_out) / 4)
+                if -1.6 - x_out > 0.1:
+                    Mfe = 0.0; nsl = 0
+                    for sg in (1, -1):
+                        y_in = sg * (sl.OD / 2 - 0.08); y_out = sg * (sl.OD / 2 - 0.08 + ta)
+                        sl_ = (np.abs(x - x_sec) <= half) & (y >= min(y_in, y_out) - 1e-6) & (y <= max(y_in, y_out) + 1e-6) & (z >= za - 1e-6) & (z <= za + ha + 1e-6)
+                        if sl_.sum() >= 6:
+                            zc_ = za + ha / 2; bfit = np.polyfit(z[sl_] - zc_, S6c[sl_, 0], 1)[0]
+                            Mfe += abs(bfit) * ta * ha**3 / 12; nsl += int(sl_.sum())
+                    if nsl:
+                        Sw2 = 4 * ha**2 / 6 * 0.707 * 0.25
+                        fv = Mfe / Sw2; hv = hand("arms to sleeve", toe.WELD_PSI)
+                        rows.append(dict(build=key_c, model="carriage", where="arms to sleeve weld, from the arms' moment at their root", mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv),
+                                         first_yield_lb=round(toe.WELD_PSI / fv * 1000, -1)))
             if F20_ONLY == "carriage":
                 for r_ in rows:
                     print(r_, flush=True)

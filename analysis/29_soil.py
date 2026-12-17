@@ -194,10 +194,25 @@ L += ["", "Bold: the ground holds less than the raker. A second 4x4 sole beside 
        "the load farther on this clay than the kit assumes.") if len(p22) else
       "Case f22 (`analysis/03_solid_fea.py`): each kit pad on clay, loaded to failure of the ground. Not run yet; until it is, the figures above use the kit's footprint.", ""]
 if len(p22):
-    L += ["| pad | soil | mesh, in | nodes | ultimate, lb | how | model allowable | kit figure | ratio | settlement at the kit figure, in |", "|---|---|---|---|---|---|---|---|---|---|"]
-    for r in p22.sort_values(["pad", "soil", "mesh_h_in"]).itertuples():
-        L.append(f"| {r.pad} | {r.soil} | {r.mesh_h_in:g} | {r.nodes:,} | {r.ult_lb:,.0f} | {r.ult_by} | {r.model_allow_lb:,.0f} | {r.kit_allow_lb:,.0f} | {r.ratio_model_kit:.2f} | {r.settle_at_kit_in:.3f} |")
-    L += [""]
+    fine = p22[(p22.eu_su == se.EU_SU) & p22.finished.astype(bool)]
+    fine = fine[fine.mesh_h_in == fine.groupby(["pad", "soil"]).mesh_h_in.transform("min")]
+    L += ["At the finest finished mesh of each pad and soil the ratio is " + "; ".join(f"pad {pk_} {d_.ratio_model_kit.min():.2f} to {d_.ratio_model_kit.max():.2f}" for pk_, d_ in fine.groupby("pad"))
+          + " on every soil: the clay's strength enters the model and the kit's figure alike, so the ratio belongs to the pad. The kit figures are kept; they are on the safe side on every soil. "
+          "The ratio falls as the mesh is refined (table), so the finest mesh is the one to read.", ""]
+    br = p22[(p22.eu_su != se.EU_SU)]
+    if len(br):
+        base = p22[p22.eu_su == se.EU_SU].set_index(["pad", "soil", "mesh_h_in"])
+        txt = []
+        for r in br.sort_values(["pad", "eu_su"]).itertuples():
+            b0 = base.loc[(r.pad, r.soil, r.mesh_h_in)]
+            txt.append(f"pad {r.pad}, {r.soil}, E = {r.eu_su:g} x strength: ultimate {r.ult_lb / b0.ult_lb:.2f} and settlement at the kit figure {r.settle_at_kit_in / b0.settle_at_kit_in:.2f} times the {se.EU_SU:g} run")
+        L += [f"The clay's stiffness is taken as {se.EU_SU:g} times its undrained strength, the stiff end of the 100 to 300 that [EU-SU] gives for clays as plastic as Houston's. Runs beside it: "
+              + "; ".join(txt) + ". The stiffness sets how far a pad sinks, not what it holds: read the settlements below as the low end; at 150 x strength they are about 1.6 times larger.", ""]
+    L += ["| pad | soil | E / strength | mesh, in | nodes | ultimate, lb | how | model allowable | kit figure | ratio | settlement at the kit figure, in |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in p22.sort_values(["pad", "soil", "eu_su", "mesh_h_in"]).itertuples():
+        ult = f"{r.ult_lb:,.0f}" + ("" if bool(r.finished) else " or more (stopped at the time limit)")
+        L.append(f"| {r.pad} | {r.soil} | {r.eu_su:g} | {r.mesh_h_in:g} | {r.nodes:,} | {ult} | {r.ult_by} | {r.model_allow_lb:,.0f} | {r.kit_allow_lb:,.0f} | {r.ratio_model_kit:.2f} | {r.settle_at_kit_in:.3f} |")
+    L += ["", "Method: solid FE, CalculiX, quadratic tetrahedra, meshes as listed; compared with the kit's hand figure (the soil case's pressure on the kit's footprint) by the ratio column.", ""]
 L += ["## Method and limits", "",
       "- Hand checks. Pressure taken uniform over the bearing area; an off-center load over the area less twice its offset. A board spreads load along its grain as far as "
       "`osj/house.py` allows at the code clay value (more on softer soil, so the figures here are on the low side) and across its full width.",

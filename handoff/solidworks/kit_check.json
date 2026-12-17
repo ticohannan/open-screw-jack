@@ -712,6 +712,130 @@
    },
    "notes": []
   },
+  "osj_tj12_base": {
+   "ok": true,
+   "volume_mm3": 2521899.5858,
+   "bbox_mm": [
+    -190.5,
+    -76.2,
+    -19.05,
+    215.9,
+    76.2,
+    439.579
+   ],
+   "steps": {
+    "base": 1179868.608,
+    "doubler": 1917286.488,
+    "mast": 2521899.5858
+   },
+   "notes": []
+  },
+  "osj_tj12_carriage": {
+   "ok": true,
+   "volume_mm3": 2190027.8265,
+   "bbox_mm": [
+    -177.47,
+    -76.2,
+    3.175,
+    165.1,
+    76.2,
+    323.85
+   ],
+   "steps": {
+    "band_low": 21955.2544,
+    "sleeve_mid": 324188.505,
+    "band_high": 346143.7594,
+    "collar_low": 423690.6391,
+    "collar_high": 501237.5187,
+    "arms": 939140.9605,
+    "seat": 1029400.909,
+    "apron": 1905084.6415,
+    "toe": 2181616.3465,
+    "footprint": 2190027.8265
+   },
+   "notes": []
+  },
+  "osj_tj12_guide_250": {
+   "ok": true,
+   "volume_mm3": 239702.0963,
+   "bbox_mm": [
+    -63.5,
+    -1.587,
+    0.0,
+    63.5,
+    61.913,
+    158.75
+   ],
+   "steps": {
+    "wing": 153628.725,
+    "angle": 238124.5237,
+    "heel": 239333.3873,
+    "pad": 239702.0963
+   },
+   "notes": []
+  },
+  "osj_tj12_guide_375": {
+   "ok": true,
+   "volume_mm3": 277725.2057,
+   "bbox_mm": [
+    -63.5,
+    -1.587,
+    0.0,
+    63.5,
+    61.913,
+    158.75
+   ],
+   "steps": {
+    "wing": 153628.725,
+    "angle": 276147.6332,
+    "heel": 277356.4968,
+    "pad": 277725.2057
+   },
+   "notes": []
+  },
+  "osj_tj4_base": {
+   "ok": true,
+   "volume_mm3": 1838718.633,
+   "bbox_mm": [
+    -158.75,
+    -76.2,
+    -19.05,
+    185.737,
+    76.2,
+    414.972
+   ],
+   "steps": {
+    "base": 1000121.5481,
+    "doubler": 1396482.6909,
+    "mast": 1838718.633
+   },
+   "notes": []
+  },
+  "osj_tj4_carriage": {
+   "ok": true,
+   "volume_mm3": 1928643.1511,
+   "bbox_mm": [
+    -147.307,
+    -76.2,
+    3.175,
+    134.937,
+    76.2,
+    307.975
+   ],
+   "steps": {
+    "band_low": 18259.3503,
+    "sleeve_mid": 269444.5788,
+    "band_high": 287703.9292,
+    "collar_low": 356099.6718,
+    "collar_high": 424495.4144,
+    "arms": 772000.2256,
+    "seat": 852427.9357,
+    "apron": 1682021.1153,
+    "toe": 1921681.9263,
+    "footprint": 1928643.1511
+   },
+   "notes": []
+  },
   "osj_tj4_guide_250": {
    "ok": true,
    "volume_mm3": 231910.7633,
@@ -1663,6 +1787,130 @@
     "ok": true
    }
   },
+  "osj_tj12_carriage_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Down": {
+      "params": {
+       "LIFT": 0.0
+      },
+      "offsets": {
+       "base": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "carriage": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "volumes": {
+       "base": 2521899.586,
+       "carriage": 2190027.826
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Up": {
+      "params": {
+       "LIFT": 103.029
+      },
+      "offsets": {
+       "base": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "carriage": [
+        0.0,
+        0.0,
+        103.029
+       ]
+      },
+      "volumes": {
+       "base": 2521899.586,
+       "carriage": 2190027.826
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "osj_tj4_carriage_asm": {
+   "ok": true,
+   "summary": {
+    "configurations": {
+     "Down": {
+      "params": {
+       "LIFT": 0.0
+      },
+      "offsets": {
+       "base": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "carriage": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "volumes": {
+       "base": 1838718.633,
+       "carriage": 1928643.151
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     },
+     "Up": {
+      "params": {
+       "LIFT": 94.297
+      },
+      "offsets": {
+       "base": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "carriage": [
+        0.0,
+        0.0,
+        94.297
+       ]
+      },
+      "volumes": {
+       "base": 1838718.633,
+       "carriage": 1928643.151
+      },
+      "interference": {
+       "ok": true,
+       "pairs": [],
+       "failures": [],
+       "expected": []
+      }
+     }
+    },
+    "ok": true
+   }
+  },
   "osj_ts_asm": {
    "ok": true,
    "summary": {
@@ -2065,6 +2313,30 @@
    "ok": true,
    "studies": [
     "{'id': 'static', 'type': 'static', 'load_case': 'bearing'}"
+   ]
+  },
+  "osj_tj12_carriage_static_fixed": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'toe_load'}"
+   ]
+  },
+  "osj_tj12_guide_250_push": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'push'}"
+   ]
+  },
+  "osj_tj12_guide_375_push": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'push'}"
+   ]
+  },
+  "osj_tj4_carriage_static_fixed": {
+   "ok": true,
+   "studies": [
+    "{'id': 'static', 'type': 'static', 'load_case': 'toe_load'}"
    ]
   },
   "osj_tj4_guide_250_push": {

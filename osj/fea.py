@@ -294,6 +294,8 @@ class Solid:
     def write(self, materials, fix_pred, steps, orient=None, job=None, monitor=None, extra=""):
         """steps: list of dict(kind='static'|'buckle'|'plastic', loads={node: fvec}, nmodes=3)."""
         job = job or self.name
+        if getattr(self, "straightened", 0) and "*CONTACT PAIR" in extra:       # straight-edged quadratic nodes facet every curved face, contact faces too: a wrong answer, not a failed run
+            raise ValueError(f"{job}: the mesh had {self.bad_jacobian} inverted elements and contact surfaces; a straightened mesh is not used for contact. Choose another mesh size.")
         L = ["*NODE, NSET=NALL"]
         L += [f"{int(t)}, {x:.8g}, {y:.8g}, {z:.8g}" for t, (x, y, z) in zip(self.nid, self.xyz)]
         for mat, (ids, conn) in self.elems.items():

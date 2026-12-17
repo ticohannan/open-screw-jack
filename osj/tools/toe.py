@@ -328,10 +328,10 @@ def angle_S(leg, t):
     return I / (leg - yb)
 
 
-ANGLE_2X2 = dict(label="2 x 2 x 1/4 angle", leg=2.0, t=0.25, S=angle_S(2.0, 0.25), lb_ft=(2.0 * 0.25 + 1.75 * 0.25) * 12 * STEEL_LB_IN3)
-GUIDE_SOLID = {(2.0, 0.25): 36500.0, (2.0, 0.375): 25900.0}   # psi near the guide's foot per 1,000 lb of push at its top, by (leg, thickness): the highest reading of solid case f23 on meshes of 0.06 and 0.04 in,
-#                                both builds (`results/tables/fea_toe_guides.csv`: 34,300 to 36,500 and 21,300 to 25,900; the 1/4 in angle is within 6 % between those meshes, the 3/8 in angle of TJ12 still 13 % apart).
-#                                The hand figure (push x arm / section modulus) is about half: the push is on one leg, off the angle's shear center, and the leg bends and twists.
+ANGLE_2X2 = dict(label="2 x 2 x 3/8 angle", leg=2.0, t=0.375, S=angle_S(2.0, 0.375), lb_ft=(2.0 * 0.375 + 1.625 * 0.375) * 12 * STEEL_LB_IN3)   # 3/8 from 2026-12-17: 1/4 in reads over first yield in the solid model (GUIDE_SOLID)
+GUIDE_SOLID = {(2.0, 0.25): 37700.0, (2.0, 0.375): 22800.0}   # psi near the guide's foot per 1,000 lb of push at its top, by (leg, thickness): the highest reading of solid case f23 at its two finest meshes, both builds,
+#                                pushed at the leg's middle or at the heel (`results/tables/fea_toe_guides.csv`; 1/4 in: 0.05 and 0.04 in; 3/8 in: TJ12 0.035 and 0.03 in, TJ4 0.05 and 0.04 in; within 6 % between those meshes).
+#                                The solid reading is 1.6 to 1.8 times the hand figure (push x arm / section modulus) for 3/8 in and about 1.9 times for 1/4 in: the push is on one leg, off the angle's shear center, and the leg bends and twists.
 DOUBLER_WELD = 0.25            # in, fillet all around the doubler
 GUIDE_WELD = 0.25              # in, fillet all around each guide's foot, checked as a line group of the angle's outline
 GUIDE_LAP = 1.0                # in, the guides stand this far above the apron's foot at full lift

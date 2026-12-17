@@ -182,7 +182,7 @@ def saddle_steps(key):
 
 
 # ---- the wood and steel around the bolts of a shop-built joint ----
-END_COMP_D = 4.0                # bolt diameters from the end of a member the bolt bears away from (a member in compression), for the full bolt value [NDS-12]*
+END_COMP_D = 4.0                # bolt diameters from the end of a member the bolt bears away from (a member in compression), for the full bolt value [WH-BOLT-END]
 FU_PLATE = 58000.0              # psi, A36
 
 

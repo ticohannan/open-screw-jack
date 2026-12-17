@@ -592,6 +592,78 @@ if len(gf):
                    round(tg * 25.4 / 2.5, 1))
         dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
+# %% tools: the toe-jack carriage, fused, with its base and mast (case f20, carriage model with OSJ_F20_RELIEF)
+cf = pd.read_csv(TAB / "fea_toe_carriage_faces.csv") if (TAB / "fea_toe_carriage_faces.csv").exists() else pd.DataFrame()
+tools_manifest = []
+if len(cf):
+    from osj.tools import toe
+    ring = lambda d_out, d_in, cx: [{"circle": {"d": d_out, "cx": cx, "cy": 0}}, {"circle": {"d": d_in, "cx": cx, "cy": 0}}]
+    for bk in ("TJ4", "TJ12"):
+        rows_ = cf[cf.build.str.startswith(bk + " ") & cf.build.str.endswith(" fixed")].sort_values("mesh_h_in")
+        if not len(rows_):
+            continue
+        g = rows_.iloc[0]; g2 = rows_.iloc[1] if len(rows_) > 1 else None
+        rel = float(str(g.build).split("bore relief ")[1].split()[0])
+        c = toe.BUILDS[bk]; sl, mp = c.sleeve_pipe, c.mast_pipe; ta, ha = c.arm; tf, wf = c.front; tb, wb = c.base
+        zs = c.z_seat + toe.SEAT_T + ha - c.sleeve_len; zt = c.toe_low - tb; za = c.z_seat + toe.SEAT_T; SE = toe.SLEEVE_END
+        cl_, ct_ = c.collar
+        n = f"osj_{bk.lower()}_carriage"; nb = f"osj_{bk.lower()}_base"
+        prm = {"x_mast": mm(c.x_mast), "sl_od": mm(sl.OD), "sl_id": mm(sl.ID), "relief": mm(rel), "z_sleeve": mm(zs), "sleeve_l": mm(c.sleeve_len), "band": mm(SE),
+               "collar_l": mm(cl_), "collar_t": mm(ct_), "arm_t": mm(ta), "arm_h": mm(ha), "arm_l": mm(c.arm_len), "let_in": mm(0.08), "z_seat": mm(c.z_seat), "seat_t": mm(toe.SEAT_T),
+               "seat_l": mm(3.2), "x_apron": mm(c.x_apron), "front_t": mm(tf), "front_w": mm(wf), "apron_l": mm(c.apron_len), "z_toe": mm(zt), "toe_l": mm(c.toe_len),
+               "lip": mm(c.lip), "pad_t": mm(0.03), "edge": mm(0.05)}
+        feats = [
+            {"id": "band_low", "op": "extrude", "plane": {"z": "z_sleeve"}, "depth": "band", "profile": ring("sl_od", "sl_id", "x_mast")},
+            {"id": "sleeve_mid", "op": "extrude", "plane": {"z": "z_sleeve + band"}, "depth": "sleeve_l - 2*band", "profile": ring("sl_od", "sl_id + 2*relief", "x_mast")},
+            {"id": "band_high", "op": "extrude", "plane": {"z": "z_sleeve + sleeve_l - band"}, "depth": "band", "profile": ring("sl_od", "sl_id", "x_mast")},
+            {"id": "collar_low", "op": "extrude", "plane": {"z": "z_sleeve"}, "depth": "collar_l", "profile": ring("sl_od + 2*collar_t", "sl_od", "x_mast")},
+            {"id": "collar_high", "op": "extrude", "plane": {"z": "z_sleeve + sleeve_l - collar_l"}, "depth": "collar_l", "profile": ring("sl_od + 2*collar_t", "sl_od", "x_mast")},
+            {"id": "arms", "op": "extrude", "plane": {"z": "z_seat + seat_t"}, "depth": "arm_h",
+             "profile": [{"rect": {"w": "arm_l", "h": "arm_t", "cx": "x_mast - sl_od/2 + arm_l/2", "cy": "sl_od/2 - let_in + arm_t/2"}},
+                         {"rect": {"w": "arm_l", "h": "arm_t", "cx": "x_mast - sl_od/2 + arm_l/2", "cy": "-(sl_od/2 - let_in + arm_t/2)"}}]},
+            {"id": "seat", "op": "extrude", "plane": {"z": "z_seat"}, "depth": "seat_t", "profile": {"rect": {"w": "seat_l", "h": "2*(sl_od/2 - let_in + arm_t)", "cx": 0, "cy": 0}}},
+            {"id": "apron", "op": "extrude", "plane": {"z": "z_toe + front_t"}, "depth": "apron_l", "profile": {"rect": {"w": "front_t", "h": "front_w", "cx": "x_apron + front_t/2", "cy": 0}}},
+            {"id": "toe", "op": "extrude", "plane": {"z": "z_toe"}, "depth": "front_t", "profile": {"rect": {"w": "toe_l", "h": "front_w", "cx": "x_apron + toe_l/2", "cy": 0}}},
+            {"id": "footprint", "op": "extrude", "plane": {"z": "z_toe + front_t"}, "depth": "pad_t",
+             "profile": {"rect": {"w": "lip - 2*edge", "h": "front_w - 2*edge", "cx": "x_apron + front_t + lip/2", "cy": 0}}}]
+        dump(WS / "specs" / f"{n}.json", spec(n, prm, feats, "ASTM A36 Steel"))
+        z0 = c.doubler
+        prb = {"x_base0": mm(c.x_base0), "base_l": mm(c.base_len), "base_t": mm(tb), "base_w": mm(wb), "dbl_t": mm(z0), "dbl_l": mm(c.doubler_len), "x_mast": mm(c.x_mast),
+               "mast_od": mm(mp.OD), "mast_id": mm(mp.ID), "mast_l": mm(c.mast_len)}
+        bfeats = [{"id": "base", "op": "extrude", "plane": {"z": "-base_t"}, "depth": "base_t", "profile": {"rect": {"w": "base_l", "h": "base_w", "cx": "x_base0 + base_l/2", "cy": 0}}},
+                  {"id": "doubler", "op": "extrude", "plane": {"z": 0}, "depth": "dbl_t", "profile": {"rect": {"w": "dbl_l", "h": "base_w", "cx": "x_base0 + dbl_l/2", "cy": 0}}},
+                  {"id": "mast", "op": "extrude", "plane": {"z": "dbl_t"}, "depth": "mast_l", "profile": ring("mast_od", "mast_id", "x_mast")}]
+        dump(WS / "specs" / f"{nb}.json", spec(nb, prb, bfeats, "ASTM A36 Steel"))
+        asm = {"name": f"{n}_asm", "kind": "assembly", "units": "mm", "base_plane": "top", "document_units": "IPS",
+               "_note": f"open-screw-jack tool {bk}: toe-jack carriage on its base and mast. Generated by analysis/14_solidworks_handoff.py; dimensions from osj/tools/toe.py. The bottle jack and the swing guides are not in it.",
+               "params": {"LIFT": 0}, "components": [{"id": "base", "part": nb, "fixed": True, "color": "#8A8F96"},
+                                                     {"id": "carriage", "part": n, "ref": "base", "at": [0, 0, "LIFT"], "color": "#D9783C"}],
+               "configurations": {"Down": {"LIFT": 0}, "Up": {"LIFT": mm(c.stroke)}}, "explode": [{"components": ["carriage"], "move": [0, 0, 150]}]}
+        dump(WS / "specs" / f"{n}_asm.asm.json", asm)
+        tools_manifest.append(dict(tool=bk, assembly=f"{n}_asm", parts=[nb, n]))
+        regions = {"bands": {"type": "cylinder", "d": mm(sl.ID)}, "seat_under": {"normal": "-z", "plane": {"z": "z_seat"}},
+                   "footprint_top": {"normal": "+z", "plane": {"z": "z_toe + front_t + pad_t"}},
+                   "apron_front": {"normal": "+x", "plane": {"x": "x_apron + front_t"}}, "toe_under": {"normal": "-z", "plane": {"z": "z_toe"}},
+                   "toe_end": {"normal": "+x", "plane": {"x": "x_apron + toe_l"}}}
+        probes = {"toe_end": {"region": "toe_end", "stat": "max"}, "toe_under": {"region": "toe_under", "stat": "max", "keep_out_mm": 3},
+                  "apron_front": {"region": "apron_front", "stat": "max", "keep_out_mm": 10}}
+        src = f"CalculiX C3D10, elastic, 1,000 lbf on the footprint (results/tables/fea_toe_carriage_faces.csv, case f20 with OSJ_F20_RELIEF={rel:g} and OSJ_F20_FIXALL=1, mesh {g.mesh_h_in:g} in, {int(g.nodes):,} nodes"
+        prev = lambda col: (f"; {float(g2[col]) * PSI:.2f} MPa at {g2.mesh_h_in:g} in" if g2 is not None else "")
+        exp = [{"study": "static", "quantity": "disp_mm", "at": "toe_end", "value": round(float(g["toe end face move in per kip"]) * IN, 4), "tol_pct": 10,
+                "closed_form": src + "): largest movement of the toe plate's end face"}]
+        for pr_, col, what in (("toe_under", "toe underside max psi per kip, 3 mm keep-out", "largest von Mises on the toe plate's underside, nodes within 3 mm of its edges left out"),
+                               ("apron_front", "apron front face max psi per kip, 10 mm keep-out", "largest von Mises on the apron's front face, nodes within 10 mm of its edges left out (the corner with the toe plate is a re-entrant corner)")):
+            exp.append({"study": "static", "quantity": "von_mises_mpa", "at": pr_, "value": round(float(g[col]) * PSI, 2), "tol_pct": 15,
+                        "closed_form": src + f"): {what}" + prev(col) + ")"})
+        st = study(f"{n}_static_fixed", n,
+                   f"Reproduction of open-screw-jack case F20 (carriage model, fixed-support variant) for toe-jack carriage {bk}: the welded carriage as one solid, 1,000 lbf down on the toe's lip, "
+                   f"the sleeve's bore fixed over {SE:g} in at each end and the seat plate's underside fixed. Do the toe's movement and the toe and apron stresses match?",
+                   {"toe_load": {"fixtures": [{"type": "fixed", "on": "bands", "note": "the sleeve's two end bands, where it bears on the mast, fixed (the published model holds them sideways only; the runner applies fixed supports only)"},
+                                              {"type": "fixed", "on": "seat_under", "note": "the seat plate's underside, where the ram bears, fixed (published model: held vertically only)"}],
+                                 "loads": [{"type": "force", "on": "footprint_top", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf from the beam on the toe's lip, on the footprint pad"}]}},
+                   [{"id": "static", "type": "static", "load_case": "toe_load"}], regions, probes, exp, 7.6)
+        dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+
 # %% everything about every design, in inches and pounds
 def clean(o):
     if dataclasses.is_dataclass(o):
@@ -619,5 +691,5 @@ for j in dz.VARIANTS + dz.TALL_VARIANTS:
         d["braced_allowable_lb_by_height_ft"] = {str(h): round(tall.braced(dz.tall_jack(k, h), wet=(k == "TC"))[0]) for h in (7, 8, 9)}
     out["designs"][k] = d
 dump(OUT / "designs.json", out)
-dump(OUT / "manifest.json", dict(assemblies=manifest, studies=studies))
+dump(OUT / "manifest.json", dict(assemblies=manifest, studies=studies, tools=tools_manifest))
 print("studies:", studies)

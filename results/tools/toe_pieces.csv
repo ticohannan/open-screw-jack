@@ -9,7 +9,7 @@ TJ4,7,toe plate,flat bar 3/4 x 6,3.25,1,4.15,"6 x 0.75 flat bar, under the apron
 TJ4,8,seat plate,flat bar 3/8 x 4,4.25,1,1.81,4 x 3/8 flat bar across the underside of the arms; the ram bears on it
 TJ4,9,sleeve collar,"3-1/2"" Sch 40 pipe",1.5,2,2.28,"3-1/2"" Sch 40 pipe, a ring 1.5 in long slid over each end of the sleeve, flush with it, welded both edges"
 TJ4,10,wing,flat bar 3/4 x 2.5,5.0,2,5.32,"2.5 x 0.75 flat bar, butt-welded through its thickness to the base plate's side edge under the apron, flush top and bottom"
-TJ4,11,guide,angle 2 x 2 x 1/4,5.0,2,2.66,"2 x 2 x 1/4 angle, standing on the wing beside the apron's foot, one leg 0.0625 in clear of the apron, welded all around its foot"
+TJ4,11,guide,angle 2 x 2 x 3/8,5.0,2,3.86,"2 x 2 x 3/8 angle, standing on the wing beside the apron's foot, one leg 0.0625 in clear of the apron, welded all around its foot"
 TJ12,1,base plate,flat bar 3/4 x 6,16.0,1,20.42,6 x 0.75 flat bar
 TJ12,2,doubler,flat bar 3/4 x 6,10.0,1,12.76,"6 x 0.75 flat bar on top of the base plate, from its back end to the jack's front edge; the mast and the jack stand on it"
 TJ12,3,mast,"3"" Sch 40 pipe",16.5,1,10.43,"3"" Sch 40 pipe, both ends square"
@@ -20,4 +20,4 @@ TJ12,7,toe plate,flat bar 3/4 x 6,3.75,1,4.79,"6 x 0.75 flat bar, under the apro
 TJ12,8,seat plate,flat bar 3/8 x 4,4.75,1,2.02,4 x 3/8 flat bar across the underside of the arms; the ram bears on it
 TJ12,9,sleeve collar,"4"" Sch 40 pipe",1.5,2,2.7,"4"" Sch 40 pipe, a ring 1.5 in long slid over each end of the sleeve, flush with it, welded both edges"
 TJ12,10,wing,flat bar 3/4 x 2.5,5.0,2,5.32,"2.5 x 0.75 flat bar, butt-welded through its thickness to the base plate's side edge under the apron, flush top and bottom"
-TJ12,11,guide,angle 2 x 2 x 1/4,5.5,2,2.92,"2 x 2 x 1/4 angle, standing on the wing beside the apron's foot, one leg 0.0625 in clear of the apron, welded all around its foot"
+TJ12,11,guide,angle 2 x 2 x 3/8,5.5,2,4.24,"2 x 2 x 3/8 angle, standing on the wing beside the apron's foot, one leg 0.0625 in clear of the apron, welded all around its foot"

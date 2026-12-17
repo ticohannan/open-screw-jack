@@ -106,7 +106,7 @@ Z = rp.nail_value(); n_sis = math.ceil(11.5 * 12 / rp.SISTER_NAILS[1]) * rp.SIST
 L = ["# Joist and beam repairs made while the jacks hold the floor", "",
      "Written by `analysis/tools/T11_repairs.py`. Formulas: `osj/tools/repairs.py`. Hand calculation, not tested.", "",
      f"For Southern Pine No.2 joists and beams under a floor of {D_:g} psf dead and {L_:g} psf live load [IRC-LOADS]. Allowable bending from the grade's design values "
-     f"([`bibliography.md`](../bibliography.md), SP-DV; sizes over 2x4 recalled*) times {rp.CR:g} for joists that share load [NDS-ADJ], shear {hs.FV:g} psi, live-load sag held to span/{rp.DEFL_LIVE:g} [IRC-DEFL]*. "
+     f"([`bibliography.md`](../bibliography.md), SP-DV; sizes over 2x4 recalled*) times {rp.CR:g} for joists that share load [NDS-ADJ], shear {hs.FV:g} psi, live-load sag held to span/{rp.DEFL_LIVE:g} [IRC-DEFL]. "
      f"Nails are taken as in wet wood (crawl space): one 16d common through a 2x into a 2x holds {lbf(Z)} sideways ([`fasteners.md`](fasteners.md)).", "",
      "Lift the joist or beam back to line first ([`lift_plan.md`](lift_plan.md); the joist jack in the [design portfolio](../portfolio/README.md)), fasten the repair with the load on the jack, then let down.", "",
      "## How far a joist spans alone", "",

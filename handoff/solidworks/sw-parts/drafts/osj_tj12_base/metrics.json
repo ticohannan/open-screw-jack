@@ -1,0 +1,37 @@
+{
+ "volume_mm3": 2521899.5858,
+ "area_mm2": 381045.1308,
+ "bbox_mm": [
+  -190.5,
+  -76.2,
+  -19.05,
+  215.9,
+  76.2,
+  439.579
+ ],
+ "size_mm": [
+  406.4,
+  152.4,
+  458.629
+ ],
+ "faces": 12,
+ "edges": 24,
+ "valid": true,
+ "steps": [
+  {
+   "id": "base",
+   "op": "extrude",
+   "volume_mm3": 1179868.608
+  },
+  {
+   "id": "doubler",
+   "op": "extrude",
+   "volume_mm3": 1917286.488
+  },
+  {
+   "id": "mast",
+   "op": "extrude",
+   "volume_mm3": 2521899.5858
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "name": "osj_tj12_base",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "x_base0": -190.5,
+  "base_l": 406.4,
+  "base_t": 19.05,
+  "base_w": 152.4,
+  "dbl_t": 19.05,
+  "dbl_l": 254.0,
+  "x_mast": -120.65,
+  "mast_od": 88.9,
+  "mast_id": 77.927,
+  "mast_l": 420.529
+ },
+ "features": [
+  {
+   "id": "base",
+   "op": "extrude",
+   "plane": {
+    "z": "-base_t"
+   },
+   "depth": "base_t",
+   "profile": {
+    "rect": {
+     "w": "base_l",
+     "h": "base_w",
+     "cx": "x_base0 + base_l/2",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "doubler",
+   "op": "extrude",
+   "plane": {
+    "z": 0
+   },
+   "depth": "dbl_t",
+   "profile": {
+    "rect": {
+     "w": "dbl_l",
+     "h": "base_w",
+     "cx": "x_base0 + dbl_l/2",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "mast",
+   "op": "extrude",
+   "plane": {
+    "z": "dbl_t"
+   },
+   "depth": "mast_l",
+   "profile": [
+    {
+     "circle": {
+      "d": "mast_od",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    },
+    {
+     "circle": {
+      "d": "mast_id",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    }
+   ]
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

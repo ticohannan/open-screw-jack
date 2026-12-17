@@ -1,0 +1,72 @@
+{
+ "volume_mm3": 2190027.8265,
+ "area_mm2": 388503.3132,
+ "bbox_mm": [
+  -177.47,
+  -76.2,
+  3.175,
+  165.1,
+  76.2,
+  323.85
+ ],
+ "size_mm": [
+  342.57,
+  152.4,
+  320.675
+ ],
+ "faces": 42,
+ "edges": 113,
+ "valid": true,
+ "steps": [
+  {
+   "id": "band_low",
+   "op": "extrude",
+   "volume_mm3": 21955.2544
+  },
+  {
+   "id": "sleeve_mid",
+   "op": "extrude",
+   "volume_mm3": 324188.505
+  },
+  {
+   "id": "band_high",
+   "op": "extrude",
+   "volume_mm3": 346143.7594
+  },
+  {
+   "id": "collar_low",
+   "op": "extrude",
+   "volume_mm3": 423690.6391
+  },
+  {
+   "id": "collar_high",
+   "op": "extrude",
+   "volume_mm3": 501237.5187
+  },
+  {
+   "id": "arms",
+   "op": "extrude",
+   "volume_mm3": 939140.9605
+  },
+  {
+   "id": "seat",
+   "op": "extrude",
+   "volume_mm3": 1029400.909
+  },
+  {
+   "id": "apron",
+   "op": "extrude",
+   "volume_mm3": 1905084.6415
+  },
+  {
+   "id": "toe",
+   "op": "extrude",
+   "volume_mm3": 2181616.3465
+  },
+  {
+   "id": "footprint",
+   "op": "extrude",
+   "volume_mm3": 2190027.8265
+  }
+ ]
+}

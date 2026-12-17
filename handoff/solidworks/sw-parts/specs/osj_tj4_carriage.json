@@ -1,0 +1,261 @@
+{
+ "name": "osj_tj4_carriage",
+ "units": "mm",
+ "document_units": "IPS",
+ "base_plane": "top",
+ "params": {
+  "x_mast": -96.837,
+  "sl_od": 88.9,
+  "sl_id": 77.927,
+  "relief": 0.102,
+  "z_sleeve": 104.775,
+  "sleeve_l": 203.2,
+  "band": 12.7,
+  "collar_l": 38.1,
+  "collar_t": 6.02,
+  "arm_t": 9.525,
+  "arm_h": 101.6,
+  "arm_l": 193.675,
+  "let_in": 2.032,
+  "z_seat": 196.85,
+  "seat_t": 9.525,
+  "seat_l": 81.28,
+  "x_apron": 52.387,
+  "front_t": 19.05,
+  "front_w": 152.4,
+  "apron_l": 285.75,
+  "z_toe": 3.175,
+  "toe_l": 82.55,
+  "lip": 63.5,
+  "pad_t": 0.762,
+  "edge": 1.27
+ },
+ "features": [
+  {
+   "id": "band_low",
+   "op": "extrude",
+   "plane": {
+    "z": "z_sleeve"
+   },
+   "depth": "band",
+   "profile": [
+    {
+     "circle": {
+      "d": "sl_od",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    },
+    {
+     "circle": {
+      "d": "sl_id",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sleeve_mid",
+   "op": "extrude",
+   "plane": {
+    "z": "z_sleeve + band"
+   },
+   "depth": "sleeve_l - 2*band",
+   "profile": [
+    {
+     "circle": {
+      "d": "sl_od",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    },
+    {
+     "circle": {
+      "d": "sl_id + 2*relief",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "band_high",
+   "op": "extrude",
+   "plane": {
+    "z": "z_sleeve + sleeve_l - band"
+   },
+   "depth": "band",
+   "profile": [
+    {
+     "circle": {
+      "d": "sl_od",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    },
+    {
+     "circle": {
+      "d": "sl_id",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "collar_low",
+   "op": "extrude",
+   "plane": {
+    "z": "z_sleeve"
+   },
+   "depth": "collar_l",
+   "profile": [
+    {
+     "circle": {
+      "d": "sl_od + 2*collar_t",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    },
+    {
+     "circle": {
+      "d": "sl_od",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "collar_high",
+   "op": "extrude",
+   "plane": {
+    "z": "z_sleeve + sleeve_l - collar_l"
+   },
+   "depth": "collar_l",
+   "profile": [
+    {
+     "circle": {
+      "d": "sl_od + 2*collar_t",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    },
+    {
+     "circle": {
+      "d": "sl_od",
+      "cx": "x_mast",
+      "cy": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "arms",
+   "op": "extrude",
+   "plane": {
+    "z": "z_seat + seat_t"
+   },
+   "depth": "arm_h",
+   "profile": [
+    {
+     "rect": {
+      "w": "arm_l",
+      "h": "arm_t",
+      "cx": "x_mast - sl_od/2 + arm_l/2",
+      "cy": "sl_od/2 - let_in + arm_t/2"
+     }
+    },
+    {
+     "rect": {
+      "w": "arm_l",
+      "h": "arm_t",
+      "cx": "x_mast - sl_od/2 + arm_l/2",
+      "cy": "-(sl_od/2 - let_in + arm_t/2)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seat",
+   "op": "extrude",
+   "plane": {
+    "z": "z_seat"
+   },
+   "depth": "seat_t",
+   "profile": {
+    "rect": {
+     "w": "seat_l",
+     "h": "2*(sl_od/2 - let_in + arm_t)",
+     "cx": 0,
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "apron",
+   "op": "extrude",
+   "plane": {
+    "z": "z_toe + front_t"
+   },
+   "depth": "apron_l",
+   "profile": {
+    "rect": {
+     "w": "front_t",
+     "h": "front_w",
+     "cx": "x_apron + front_t/2",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "toe",
+   "op": "extrude",
+   "plane": {
+    "z": "z_toe"
+   },
+   "depth": "front_t",
+   "profile": {
+    "rect": {
+     "w": "toe_l",
+     "h": "front_w",
+     "cx": "x_apron + toe_l/2",
+     "cy": 0
+    }
+   }
+  },
+  {
+   "id": "footprint",
+   "op": "extrude",
+   "plane": {
+    "z": "z_toe + front_t"
+   },
+   "depth": "pad_t",
+   "profile": {
+    "rect": {
+     "w": "lip - 2*edge",
+     "h": "front_w - 2*edge",
+     "cx": "x_apron + front_t + lip/2",
+     "cy": 0
+    }
+   }
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "IPS",
+   "drawing": [
+    {
+     "system": "IPS",
+     "decimals": 3
+    }
+   ],
+   "primary": "IPS"
+  },
+  "after_build": {
+   "leave_open": "none"
+  },
+  "material": "ASTM A36 Steel"
+ }
+}

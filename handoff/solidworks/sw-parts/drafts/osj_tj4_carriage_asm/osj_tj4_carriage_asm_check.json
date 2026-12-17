@@ -1,0 +1,98 @@
+{
+ "name": "osj_tj4_carriage_asm",
+ "base_plane": "top",
+ "components": 2,
+ "mates": [
+  {
+   "component": "base",
+   "type": "fixed"
+  },
+  {
+   "component": "carriage",
+   "ref": "base",
+   "plane": "Right Plane",
+   "ref_plane": "Right Plane",
+   "axis": "x",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "carriage",
+   "ref": "base",
+   "plane": "Front Plane",
+   "ref_plane": "Front Plane",
+   "axis": "y",
+   "aligned": true,
+   "type": "coincident"
+  },
+  {
+   "component": "carriage",
+   "ref": "base",
+   "plane": "Top Plane",
+   "ref_plane": "Top Plane",
+   "axis": "z",
+   "aligned": true,
+   "type": "distance",
+   "distance_mm": 0.0,
+   "expr": "LIFT"
+  }
+ ],
+ "configurations": {
+  "Down": {
+   "params": {
+    "LIFT": 0.0
+   },
+   "offsets": {
+    "base": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "carriage": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "volumes": {
+    "base": 1838718.633,
+    "carriage": 1928643.151
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  },
+  "Up": {
+   "params": {
+    "LIFT": 94.297
+   },
+   "offsets": {
+    "base": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "carriage": [
+     0.0,
+     0.0,
+     94.297
+    ]
+   },
+   "volumes": {
+    "base": 1838718.633,
+    "carriage": 1928643.151
+   },
+   "interference": {
+    "ok": true,
+    "pairs": [],
+    "failures": [],
+    "expected": []
+   }
+  }
+ },
+ "ok": true,
+ "linked": {}
+}

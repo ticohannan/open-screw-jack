@@ -2,7 +2,7 @@
 
 Written by `analysis/tools/T11_repairs.py`. Formulas: `osj/tools/repairs.py`. Hand calculation, not tested.
 
-For Southern Pine No.2 joists and beams under a floor of 10 psf dead and 40 psf live load [IRC-LOADS]. Allowable bending from the grade's design values ([`bibliography.md`](../bibliography.md), SP-DV; sizes over 2x4 recalled*) times 1.15 for joists that share load [NDS-ADJ], shear 175 psi, live-load sag held to span/360 [IRC-DEFL]*. Nails are taken as in wet wood (crawl space): one 16d common through a 2x into a 2x holds 108 lb (0.5 kN) sideways ([`fasteners.md`](fasteners.md)).
+For Southern Pine No.2 joists and beams under a floor of 10 psf dead and 40 psf live load [IRC-LOADS]. Allowable bending from the grade's design values ([`bibliography.md`](../bibliography.md), SP-DV; sizes over 2x4 recalled*) times 1.15 for joists that share load [NDS-ADJ], shear 175 psi, live-load sag held to span/360 [IRC-DEFL]. Nails are taken as in wet wood (crawl space): one 16d common through a 2x into a 2x holds 108 lb (0.5 kN) sideways ([`fasteners.md`](fasteners.md)).
 
 Lift the joist or beam back to line first ([`lift_plan.md`](lift_plan.md); the joist jack in the [design portfolio](../portfolio/README.md)), fasten the repair with the load on the jack, then let down.
 

@@ -120,9 +120,29 @@
   "osj_x1_base_collapse",
   "osj_x2_base_plate",
   "osj_x2_base_collapse",
-  "osj_tj12_guide_250_push",
   "osj_tj12_guide_375_push",
+  "osj_tj12_guide_250_push",
   "osj_tj4_guide_250_push",
-  "osj_tj4_guide_375_push"
+  "osj_tj4_guide_375_push",
+  "osj_tj4_carriage_static_fixed",
+  "osj_tj12_carriage_static_fixed"
+ ],
+ "tools": [
+  {
+   "tool": "TJ4",
+   "assembly": "osj_tj4_carriage_asm",
+   "parts": [
+    "osj_tj4_base",
+    "osj_tj4_carriage"
+   ]
+  },
+  {
+   "tool": "TJ12",
+   "assembly": "osj_tj12_carriage_asm",
+   "parts": [
+    "osj_tj12_base",
+    "osj_tj12_carriage"
+   ]
+  }
  ]
 }
