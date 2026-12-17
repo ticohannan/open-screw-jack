@@ -71,7 +71,7 @@ Values in mm; build each spec as written; volumes are from the kit's offline pre
 | `edge` | 1.27 | 0.05 |
 
 ### Assembly `osj_tj4_carriage_asm`
-3. The carriage placed on the base by `LIFT` along Z; configurations `Down`, `Up` (jack down, ram at full stroke).
+3. The carriage placed on the base by `LIFT` along Z: `Down` LIFT = 0 mm, `Up` LIFT = 94.297 mm (jack down, ram at full stroke).
 4. No interference in either configuration (kit offline check on 2026-12-17).
 
 ## Not in the model
@@ -79,6 +79,13 @@ Values in mm; build each spec as written; volumes are from the kit's offline pre
 
 ## Material and process
 Welded mild steel: ASTM A36 plate and bar, ASTM A53 Grade B Schedule 40 pipe. Fused solids stand for welded joints.
+
+## Fabrication
+Model only. The shop works from open-screw-jack `docs/fab/` (cut list, weld sheet, build steps); nothing is made from these files.
+- Process and machine: not decided (saw, drill and stick or flux-core welding at 70 A, per the fabrication sheets).
+- Orientation: not applicable (model only).
+- Compensation: none.
+- Check dimensions: none.
 
 ## Release
 ```json
