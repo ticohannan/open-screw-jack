@@ -2,5 +2,6 @@ build,mesh_h_in,nodes,side share,stop reaction lb per kip,by statics lb per kip,
 TJ12 collars 1.5x0.237 side 0.3,0.15,344645,0.3,370.5,371.4,0.871
 TJ12 collars 1.5x0.237 side 0.3,0.2,172398,0.3,370.4,371.4,0.894
 TJ12 collars 1.5x0.237 side 0.3,0.3,68455,0.3,370.4,371.4,0.918
+TJ4 collars 1.5x0.237 side 0.3,0.15,303272,0.3,377.1,378.0,0.78
 TJ4 collars 1.5x0.237 side 0.3,0.2,152783,0.3,377.0,378.0,0.797
 TJ4 collars 1.5x0.237 side 0.3,0.3,61545,0.3,377.0,378.0,0.827
