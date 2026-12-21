@@ -1600,8 +1600,9 @@ if want("f17"):
             GRAV = os.environ.get("OSJ_F17_GRAV", "") == "1"                           # the pieces' own weight: a piece the load has left still sits on the one below
             DYN = os.environ.get("OSJ_F17_SOLVE", "static") == "dynamic"               # the push as a slow implicit dynamic step: inertia carries the stack through the sudden opening of a crossing
             CREF = float(os.environ.get("OSJ_F17_CREFINE", "0") or 0)                  # in, element size on the crossings' footprints (0: the pieces' own size)
-            var = "" if (SPR == 5.0 and PDOF == 1 and P0_ == 6080.0 and not GRAV and not DYN and not CREF) else (f"_k{SPR:g}_d{PDOF}".replace(".", "p") + ("" if P0_ == 6080.0 else f"_lb{int(P0_)}")
-                   + ("_g" if GRAV else "") + ("_dyn" if DYN else "") + (f"_cr{CREF:g}".replace(".", "p") if CREF else ""))   # a check run: its own folder, curve file and table
+            CRUSH = float(os.environ.get("OSJ_F17_CRUSH", "0") or 0)                   # psi: the pieces go plastic at this stress (the mean crushing stress across the grain; a margin value, never an allowable), rising 20 % over the next 100 % of strain
+            var = "" if (SPR == 5.0 and PDOF == 1 and P0_ == 6080.0 and not GRAV and not DYN and not CREF and not CRUSH) else (f"_k{SPR:g}_d{PDOF}".replace(".", "p") + ("" if P0_ == 6080.0 else f"_lb{int(P0_)}")
+                   + ("_g" if GRAV else "") + ("_dyn" if DYN else "") + (f"_cr{CREF:g}".replace(".", "p") if CREF else "") + (f"_crush{int(round(CRUSH))}" if CRUSH else ""))   # a check run: its own folder, curve file and table
             tag = f"f17_crib_{cname}_{nl}_{int(round(h * 1000))}" + (f"_push{PUSH:g}".replace(".", "p") + var if PUSH else "")
             s = fea.Solid(tag, FEA / tag)
             pieces = []
@@ -1645,7 +1646,7 @@ if want("f17"):
             P = float(os.environ.get("OSJ_F17_LB", "6080"))
             from osj.tools import cribs as _cribs
             rho = _cribs.WOOD_PCF / 1728.0 / 386.09
-            mats = [f"*MATERIAL, NAME=L{k}\n*ELASTIC\n{Ex:.6g}, 0.3\n" + (f"*DENSITY\n{rho:.6e}\n" if (GRAV or DYN) else "") for k in range(nlay)] + [fea.STEEL_EL + ("*DENSITY\n7.33e-4\n" if DYN else "")]
+            mats = [f"*MATERIAL, NAME=L{k}\n*ELASTIC\n{Ex:.6g}, 0.3\n" + (f"*PLASTIC\n{CRUSH:.6g}, 0.\n{1.2 * CRUSH:.6g}, 1.\n" if CRUSH and PUSH else "") + (f"*DENSITY\n{rho:.6e}\n" if (GRAV or DYN) else "") for k in range(nlay)] + [fea.STEEL_EL + ("*DENSITY\n7.33e-4\n" if DYN else "")]
             grav = ("*DLOAD\n" + "\n".join(f"E_L{k}, GRAV, 386.09, 0., 0., -1." for k in range(nlay)) + "\n") if GRAV else ""
             st1 = ("*STEP, NLGEOM, INC=100\n*STATIC\n0.1, 1.0, 1e-5, 0.25\n" + grav + "*CLOAD\n" +
                    "\n".join(f"{n}, 3, {P * v[2]:.8g}" for n, v in av.items()) + "\n" +
@@ -1713,8 +1714,11 @@ if want("f17"):
                     prow.update(spring_lb_in=SPR, push_dof=PDOF, own_weight=int(GRAV))
                     if DYN or CREF:
                         prow.update(solve="dynamic" if DYN else "static", crossing_mesh_in=CREF or h)
+                    if CRUSH:
+                        prow.update(crush_psi=CRUSH)
                     merge_rows("fea_crib_push_checks.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in", "spring_lb_in", "push_dof", "load_lb"] + (["own_weight"] if GRAV else [])
-                               + (["solve", "crossing_mesh_in"] if (DYN or CREF) else []))
+                               + (["solve", "crossing_mesh_in"] if (DYN or CREF) else [])
+                               + (["crush_psi"] if CRUSH or ((TAB / "fea_crib_push_checks.csv").exists() and "crush_psi" in pd.read_csv(TAB / "fea_crib_push_checks.csv", nrows=0).columns) else []))
                 else:
                     merge_rows("fea_crib_push.csv", pd.DataFrame([prow]), ["crib", "layers", "mesh_h_in", "push_in"])
                 continue
@@ -1832,6 +1836,8 @@ if want("f19"):
 # - OSJ_F20_SIDE=<share>: that share of the load also pushes sideways on the toe. The sleeve's bands are held along the
 #   radius only (it can turn on the round mast) and the apron's edge is held on a line over `toe.GUIDE_LAP`, where a swing
 #   guide stands at full lift. The stop's reaction is compared with statics (fea_toe_carriage_side.csv).
+# - Trial values, each labeled in its rows: OSJ_F20_FRONT=t,w (the front flat bar), OSJ_F20_COVER and OSJ_F20_PJP_LOSS (the groove
+#   weld's cover fillet and the root the arc does not reach; the hand figure beside the row uses the same value).
 # - OSJ_F20_PLAY=real (with OSJ_F20_SLEEVE=contact): the mast at its own diameter, leaning in the sleeve until it bears on
 #   the bore's back at the top end and its front at the bottom end, as the play leaves it under load.
 
@@ -1858,8 +1864,17 @@ if want("f20"):
             out.append((b0 + band / 2, N, M, abs(N) / (2 * te) + abs(M) / S1)); tot += N * band
         return out, tot
 
+    F20_TOE0 = dict(COVER=toe.COVER, PJP_LOSS=toe.PJP_LOSS)        # the build's own values, put back for each key
     for key in os.environ.get("OSJ_F20_KEYS", ",".join(toe.BUILDS)).split(","):
         c = toe.BUILDS[key]
+        import dataclasses
+        if os.environ.get("OSJ_F20_FRONT"):                   # a trial front flat bar (apron, toe and seat): "thickness,width" in inches; rows are labeled with it
+            _t, _w = (float(v) for v in os.environ["OSJ_F20_FRONT"].split(","))
+            c = dataclasses.replace(c, front=(_t, _w)); key = f"{key} front {_t:g}x{_w:g}"
+        for _env, _attr, _lab in (("OSJ_F20_COVER", "COVER", "cover"), ("OSJ_F20_PJP_LOSS", "PJP_LOSS", "root loss")):   # trial values of the groove weld's cover fillet and of the root the arc does not reach (in);
+            setattr(toe, _attr, F20_TOE0[_attr])                                                                         # the hand figure beside each row uses the same value
+            if os.environ.get(_env):
+                setattr(toe, _attr, float(os.environ[_env])); key = f"{key} {_lab} {getattr(toe, _attr):g}"
         if os.environ.get("OSJ_F20_BASE"):                    # a trial base plate: "thickness,width,forward" in inches; rows are labeled with it
             import dataclasses
             _t, _w, _f = (float(v) for v in os.environ["OSJ_F20_BASE"].split(","))
@@ -2055,7 +2070,8 @@ if want("f20"):
                     rows.append(dict(build=key_c, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
                 if F20_GROOVE:                                                # the joint by the inch of its length: the apron's force and moment just above it, then the hand check's formula on them
                     S6g = s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6)[:n_]
-                    pl_ = (z >= zt + tf + GROOVE_SLAB[0] - 1e-6) & (z <= zt + tf + GROOVE_SLAB[1] + 1e-6) & (x >= c.x_apron - 1e-6) & (x <= c.x_apron + tf + 1e-6)
+                    sl0_ = toe.COVER - F20_TOE0["COVER"]                          # a larger trial cover fillet moves the slab up with it
+                    pl_ = (z >= zt + tf + GROOVE_SLAB[0] + sl0_ - 1e-6) & (z <= zt + tf + GROOVE_SLAB[1] + sl0_ + 1e-6) & (x >= c.x_apron - 1e-6) & (x <= c.x_apron + tf + 1e-6)
                     te_ = min(toe.pjp_throat(tf / 2, toe.COVER), tf / 2)
                     bands, tot = joint_bands(y[pl_], x[pl_], S6g[pl_, 2], -wf / 2, wf / 2, c.x_apron + tf / 2, tf, te_)
                     hv = hand("toe to apron", toe.WELD_PSI); worst = max(bands, key=lambda b_: b_[3]); mean_ = float(np.mean([b_[3] for b_ in bands]))
@@ -2482,16 +2498,18 @@ if want("f23"):
         hg = math.ceil((c.toe_low + c.stroke + toe.GUIDE_LAP - tb) * 2) / 2; lap = toe.GUIDE_LAP; arm = hg - lap / 2
         rf = float(os.environ.get("OSJ_F23_FILLET", "0.25"))                 # in, the angle's rolled fillet at its heel (0: a sharp corner)
         gm = next(r for r in toe.guide_mounts(c) if r["mount"] == "wings")
+        WING23 = tuple(float(v) for v in os.environ["OSJ_F23_WING"].split(",")) if os.environ.get("OSJ_F23_WING") else toe.WING   # a trial wing: "length,width" in inches (with OSJ_F23_ROOT=pjp)
+        assert WING23 == toe.WING or os.environ.get("OSJ_F23_ROOT", "") == "pjp", "OSJ_F23_WING goes with OSJ_F23_ROOT=pjp"
         ROOT23 = os.environ.get("OSJ_F23_ROOT", "") == "pjp"                # the wing's root as its partial-penetration groove weld, read by the inch from the reactions (fea_toe_guides_root.csv); the guide's own rows are not rewritten
         for h in [float(x) for x in os.environ.get("OSJ_F23_H", "0.125").split(",")]:
-            tag = (f"f23_{key}_guide_{int(round(h * 1000))}" + ("" if rf == 0.25 else f"_r{int(round(rf * 1000))}") + ("" if at == "center" else f"_{at}") + ("_rootpjp" if ROOT23 else "")
+            tag = (f"f23_{key}_guide_{int(round(h * 1000))}" + ("" if rf == 0.25 else f"_r{int(round(rf * 1000))}") + ("" if at == "center" else f"_{at}") + ("_rootpjp" if ROOT23 else "") + ("" if WING23 == toe.WING else f"_wing{WING23[0]:g}x{WING23[1]:g}".replace(".", "p"))
                    + ("" if (leg, tg) == (toe.ANGLE_2X2["leg"], toe.ANGLE_2X2["t"]) else f"_L{leg:g}x{tg:g}".replace(".", "p"))); s = fea.Solid(tag, FEA / tag)
             s.box(-leg / 2, 0.0, 0.0, leg, tg, hg, "STEEL", h)                              # the leg the apron pushes on, inside face at y = 0
             s.box(-leg / 2, tg, 0.0, tg, leg - tg, hg, "STEEL", h)                          # the leg that stands out from it
             if rf > 0:
                 b_ = s.occ.addBox(-leg / 2 + tg, tg, 0.0, rf, rf, hg); c_ = s.occ.addCylinder(-leg / 2 + tg + rf, tg + rf, -1.0, 0, 0, hg + 2.0, rf)
                 s.vols.append((s.occ.cut([(3, b_)], [(3, c_)])[0][0][1], "STEEL", h))
-            s.box(-toe.WING[0] / 2, -toe.GUIDE_CLEAR, -tb, toe.WING[0], max(toe.WING[1], leg + 0.5), tb, "STEEL", 3 * h)   # the wing, its root edge at y = -GUIDE_CLEAR
+            s.box(-WING23[0] / 2, -toe.GUIDE_CLEAR, -tb, WING23[0], max(WING23[1], leg + 0.5), tb, "STEEL", 3 * h)   # the wing, its root edge at y = -GUIDE_CLEAR
             s.box(xp - tf / 2, -0.03, hg - lap, tf, 0.03, lap, "STEEL", h)                      # the apron's edge on the leg
             nn, ne = s.mesh(hmax=3 * h)
             push, _ = s.traction(lambda X, Y, Z: abs(Y + 0.03) < 1e-6, (0, 1000.0, 0))
@@ -2514,13 +2532,13 @@ if want("f23"):
                 dat = (s.dir / f"{job}.dat").read_text()
                 rws_ = re.findall(r"forces \(fx,fy,fz\) for set ROOT.*?\n\s*\n((?:\s*\d+\s+[-+0-9.eE]+\s+[-+0-9.eE]+\s+[-+0-9.eE]+\s*\n)+)", dat)
                 rw_ = np.array([[float(v_) for v_ in l_.split()] for l_ in rws_[-1].strip().splitlines()]); pr_ = np.array([s.xyz[s.idx[int(t_)]] for t_ in rw_[:, 0]])
-                te_ = toe.pjp_throat(tb / 2); S1 = (tb**3 - max(tb - 2 * te_, 0.0) ** 3) / (6 * tb); Lw = toe.WING[0]; bands = []
+                te_ = toe.pjp_throat(tb / 2); S1 = (tb**3 - max(tb - 2 * te_, 0.0) ** 3) / (6 * tb); Lw = WING23[0]; bands = []
                 for b0 in np.arange(-Lw / 2, Lw / 2 - 1e-9, 1.0):
                     m_ = (pr_[:, 0] >= b0 - 1e-9) & (pr_[:, 0] < b0 + 1.0 + (1e-9 if b0 + 1.0 >= Lw / 2 - 1e-9 else -1e-9))
                     N_ = float(rw_[m_, 2].sum()); M_ = float((rw_[m_, 2] * (pr_[m_, 2] + tb / 2)).sum())
                     bands.append((b0 + 0.5, N_, M_, abs(N_) / (2 * te_) + abs(M_) / S1))
                 tot = sum(b_[1] for b_ in bands); hv = toe.pjp_double_bevel(tb, Lw, 1000.0, 1000.0 * (arm + tb / 2)); worst = max(bands, key=lambda b_: b_[3])
-                rrow = {"build": key, "angle": alab, "push_at": at, "mesh_h_in": h, "nodes": nn, "force through the root, lb per kip of push (1,000 if the reading is whole)": round(abs(tot), 1),
+                rrow = {"build": key if WING23 == toe.WING else f"{key} wing {WING23[0]:g}x{WING23[1]:g}", "angle": alab, "push_at": at, "mesh_h_in": h, "nodes": nn, "force through the root, lb per kip of push (1,000 if the reading is whole)": round(abs(tot), 1),
                         "hand psi per kip, the root taken evenly": round(hv), "hardest inch psi per kip": round(worst[3]), "hardest inch over hand": round(worst[3] / hv, 3), "hardest inch at x, in": worst[0],
                         "share of the weld's allowable at the stop force, hardest inch": round(worst[3] * gm["stop_force_lb"] / 1000.0 / toe.WELD_PSI, 3),
                         **{f"psi per kip at x {b_[0]:+.1f} in": round(b_[3]) for b_ in bands}}

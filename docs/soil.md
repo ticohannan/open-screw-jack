@@ -58,16 +58,16 @@ The carriage's resultant sits under the toe, in front of the base plate's center
 
 | build | soil | carriage rating | ground, 2x8 pad | ground, pad B | ground, pad C | usable on the light pad | usable on the best pad | lift | turn | braced |
 |---|---|---|---|---|---|---|---|---|---|---|
-| TJ4 | sand or gravelly soil (code value) | 5.7k | 3.4k | 5.8k | 9.0k | **3.4k** | 5.7k | the 2x8 pad | pad B | carriage too weak |
-| TJ4 | clay or silt (code value) | 5.7k | 2.6k | 4.3k | 6.8k | **2.6k** | 5.7k | pad B | pad C | carriage too weak |
-| TJ4 | Houston upland clay, typical | 5.7k | 4.1k | 7.0k | 10.9k | **4.1k** | 5.7k | the 2x8 pad | pad B | carriage too weak |
-| TJ4 | Houston upland clay, worst | 5.7k | 1.9k | 3.1k | 4.9k | **1.9k** | 4.9k | pad B | pad C | carriage too weak |
-| TJ4 | Houston bayou or gully edge | 5.7k | 1.1k | 1.9k | 3.0k | **1.1k** | **3.0k** | none in the kit | none in the kit | carriage too weak |
-| TJ12 | sand or gravelly soil (code value) | 5.8k | 3.0k | 5.1k | 8.4k | **3.0k** | **5.8k** | pad B | pad B | carriage too weak |
-| TJ12 | clay or silt (code value) | 5.8k | 2.3k | 3.8k | 6.3k | **2.3k** | **5.8k** | pad B | pad C | carriage too weak |
-| TJ12 | Houston upland clay, typical | 5.8k | 3.6k | 6.1k | 10.2k | **3.6k** | **5.8k** | the 2x8 pad | pad B | carriage too weak |
-| TJ12 | Houston upland clay, worst | 5.8k | 1.6k | 2.7k | 4.6k | **1.6k** | **4.6k** | pad C | pad C | carriage too weak |
-| TJ12 | Houston bayou or gully edge | 5.8k | 1.0k | 1.7k | 2.8k | **1.0k** | **2.8k** | none in the kit | none in the kit | carriage too weak |
+| TJ4 | sand or gravelly soil (code value) | 5.6k | 3.4k | 5.8k | 9.0k | **3.4k** | 5.6k | the 2x8 pad | pad B | carriage too weak |
+| TJ4 | clay or silt (code value) | 5.6k | 2.6k | 4.3k | 6.8k | **2.6k** | 5.6k | pad B | pad C | carriage too weak |
+| TJ4 | Houston upland clay, typical | 5.6k | 4.1k | 7.0k | 10.9k | **4.1k** | 5.6k | the 2x8 pad | pad B | carriage too weak |
+| TJ4 | Houston upland clay, worst | 5.6k | 1.9k | 3.1k | 4.9k | **1.9k** | 4.9k | pad B | pad C | carriage too weak |
+| TJ4 | Houston bayou or gully edge | 5.6k | 1.1k | 1.9k | 3.0k | **1.1k** | **3.0k** | none in the kit | none in the kit | carriage too weak |
+| TJ12 | sand or gravelly soil (code value) | 5.0k | 3.0k | 5.1k | 8.4k | **3.0k** | **5.0k** | pad B | pad B | carriage too weak |
+| TJ12 | clay or silt (code value) | 5.0k | 2.3k | 3.8k | 6.3k | **2.3k** | **5.0k** | pad B | pad C | carriage too weak |
+| TJ12 | Houston upland clay, typical | 5.0k | 3.6k | 6.1k | 10.2k | **3.6k** | **5.0k** | the 2x8 pad | pad B | carriage too weak |
+| TJ12 | Houston upland clay, worst | 5.0k | 1.6k | 2.7k | 4.6k | **1.6k** | **4.6k** | pad C | pad C | carriage too weak |
+| TJ12 | Houston bayou or gully edge | 5.0k | 1.0k | 1.7k | 2.8k | **1.0k** | **2.8k** | none in the kit | none in the kit | carriage too weak |
 
 On code clay and firmer the carriage's own rating governs once it stands on pad C. On the worst Houston clay the ground or the carriage governs: TJ4 4,909 lb (21.8 kN), TJ12 4,580 lb (20.4 kN) on pad C. There, a carriage leading a lift needs a pad larger than the kit's, or the lift is shared by more jacks so each carries less.
 

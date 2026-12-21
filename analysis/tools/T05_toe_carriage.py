@@ -77,7 +77,7 @@ for key, c in toe.BUILDS.items():
         w = g.loc[g.first_yield_lb.idxmin()]; r, mode = r_fe, f"solid model: {w['where']}" + ("" if w["case"] == "as modeled" else f", {w['case']}")
     derate = {}
     for cs_, nm_ in toe.DERATE_CASES.items():                # where the beam sits badly on the lip: a lower figure beside the rating
-        gd = rated_rows(fe[(fe.build == c.run_label("carriage", cs_)) & (fe.model == "carriage")]) if len(fe) else fe
+        gd = rated_rows(fe[fe.build.isin([c.run_label("carriage", cs_), c.run_label("carriage", f"{cs_} {toe.GROOVE_CASE}")]) & (fe.model == "carriage")]) if len(fe) else fe   # fused joints and the groove weld as built
         derate[cs_] = min(r, float(gd.first_yield_lb.min())) if len(gd) else float("nan")
     each1, lines1, est1 = c.cost(1); each4, lines4, est4 = c.cost(4)
     brow.append(dict(build=key, jack=J["name"], jack_capacity_lb=J["cap_lb"], rating_lb=round(r, -1), governed_by=mode, hand_rating_lb=round(r_hand, -1), hand_governed_by=mode_hand, solid_lowest_lb=r_fe, **{"rating_" + cs_.replace(" ", "_") + "_lb": (round(v, -1) if v == v else v) for cs_, v in derate.items()}, meets_target=r >= toe.TARGET[key], target_lb=toe.TARGET[key], pickup_in=round(c.pickup, 3), toe_low_in=round(c.toe_low, 3),

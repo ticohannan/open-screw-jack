@@ -16,21 +16,21 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |---|---|---|
 | what it is for | for the 4 ton jack: lifts a leading pier of the worked house | for the 12 ton low-profile jack: sized for the braced load of the worked house and just short of it; TJ4 is the build to make for that house |
 | bottle jack (example) | Pittsburgh 4 ton bottle jack, Harbor Freight item 56684, rated 8,000 lb (35.6 kN) | Pittsburgh 12 ton low-profile bottle jack, Harbor Freight item 56738, rated 24,000 lb (106.8 kN) |
-| **rating on the toe (first yield)** | **5,680 lb (25.3 kN)** | **5,840 lb (26.0 kN)** |
-| governed by | toe on the beam's underside: side-grain bearing | toe to apron: double-bevel groove weld |
-| de-rated: beam on the outer third of the lip | 5,680 lb (25.3 kN) | 5,840 lb (26.0 kN) (below the load sized for) |
-| de-rated: beam on one side third of the lip's width | 5,680 lb (25.3 kN) | 5,840 lb (26.0 kN) (below the load sized for) |
-| usable on the ground, clay at the code value (best kit pad; [`soil.md`](../soil.md)) | 5,680 lb (25.3 kN); target: reached on pad C | 5,840 lb (26.0 kN); target: not reached (the carriage) |
+| **rating on the toe (first yield)** | **5,610 lb (25.0 kN)** | **5,050 lb (22.5 kN)** |
+| governed by | solid model: mast wall, inside, the mast at its own size, leaning in the sleeve as its play leaves it (2026-12-21) | solid model: toe to apron groove weld, the hardest inch of the joint, the toe-to-apron joint as its partial-penetration groove weld, read by the inch of its length (2026-12-21) |
+| de-rated: beam on the outer third of the lip | 4,140 lb (18.4 kN) (below the load sized for) | 3,440 lb (15.3 kN) (below the load sized for) |
+| de-rated: beam on one side third of the lip's width | 4,630 lb (20.6 kN) | 4,210 lb (18.7 kN) (below the load sized for) |
+| usable on the ground, clay at the code value (best kit pad; [`soil.md`](../soil.md)) | 5,610 lb (25.0 kN); target: reached on pad C | 5,050 lb (22.5 kN); target: not reached (the carriage) |
 | usable on the ground, worst Houston clay (best kit pad) | 4,910 lb (21.8 kN); target: reached on pad C | 4,580 lb (20.4 kN); target: not reached (the carriage) |
 | lowest hand check | 5,680 lb (25.3 kN): toe on the beam's underside: side-grain bearing | 5,840 lb (26.0 kN): toe to apron: double-bevel groove weld |
-| lowest first yield in the solid models rated on | 5,810 lb (25.8 kN) | 6,820 lb (30.3 kN) |
+| lowest first yield in the solid models rated on | 5,610 lb (25.0 kN) | 5,050 lb (22.5 kN) |
 | target it was sized for | 4,560 lb (20.3 kN) | 6,080 lb (27.0 kN) (**not met**) |
 | smallest gap the toe goes under | 1-5/8 in (41 mm) | 1-5/8 in (41 mm) |
 | lift in one setting (the jack's hydraulic stroke, estimated*) | 3.7 in (94 mm) | 4.1 in (103 mm) |
 | height overall, jack down | 17.1 in (434 mm) | 18.1 in (459 mm) |
 | toe load to ram axis, e | 4.06 in (103 mm) | 5.00 in (127 mm) |
 | carriage and base, without the jack | 75 lb (34 kg) | 92 lb (42 kg) |
-| force the jack gives at the rating, mast greased / dry | 6,662 lb (29.6 kN) / 10,230 lb (45.5 kN) | 7,084 lb (31.5 kN) / 11,599 lb (51.6 kN) |
+| force the jack gives at the rating, mast greased / dry | 6,582 lb (29.3 kN) / 10,107 lb (45.0 kN) | 6,127 lb (27.3 kN) / 10,033 lb (44.6 kN) |
 | play of the sleeve on the mast | 1.5 deg | 0.4 deg |
 | material, one carriage with its jack | $701.94 | $640.72 |
 | material each, four carriages | $249.47 (38 % at estimated prices) | $291.10 (80 % at estimated prices) |
@@ -45,8 +45,8 @@ The ram pushes straight up on the seat plate. The toe's load is `e` in front of 
 |---|---|---|---|---|---|
 | [X1](../portfolio/X1.md): low-clearance cost build | 5-1/2 in (140 mm) | 6,230 lb (27.7 kN) | lifts by its screw and holds | $70.82 in a batch of 4 | 8 lb (36 N) |
 | [X2](../portfolio/X2.md): low-clearance strength build | 6-1/2 in (165 mm) | 9,400 lb (41.8 kN) | lifts by its screw and holds | $149.77 in a batch of 4 | 19 lb (85 N) |
-| TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 5,680 lb (25.3 kN) | lifts only; the load goes onto a crib or a screw jack | $249.47 in a batch of 4, jack included | 82 lb (365 N) with the jack |
-| TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 5,840 lb (26.0 kN) | lifts only; the load goes onto a crib or a screw jack | $291.10 in a batch of 4, jack included | 104 lb (463 N) with the jack |
+| TJ4: carriage with a Pittsburgh 4 ton bottle jack | 1-5/8 in (41 mm) | 5,610 lb (25.0 kN) | lifts only; the load goes onto a crib or a screw jack | $249.47 in a batch of 4, jack included | 82 lb (365 N) with the jack |
+| TJ12: carriage with a Pittsburgh 12 ton low-profile bottle jack | 1-5/8 in (41 mm) | 5,050 lb (22.5 kN) | lifts only; the load goes onto a crib or a screw jack | $291.10 in a batch of 4, jack included | 104 lb (463 N) with the jack |
 
 Reading it: TJ4 gets under 0.30 of the gap X1 needs, at 3.5 times X1's material cost and 11 times its weight. It bears on only the first 3 in (76.2 mm) of the beam's underside, at the beam's edge; X1 and X2 bear on the full width. Use the carriage to raise a sunken beam far enough to get X1, X2 or a crib under it.
 
@@ -819,7 +819,7 @@ How the rating reads this table: each reading on its finest mesh. The pad is rea
 
 ### Harder cases
 
-The same models with the load, the supports or the joints made truer to the build or less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. Rated on (the rating is the lowest reading over these and the build as modeled): *sleeve contact*; *pad contact*; *weld fillet*; *weld fillet pad contact*. Printed beside the rating as de-rated figures, for a beam that is not fully seated on the lip: *toe tip*; *toe edge*. Anything else in the table is a trial. *toe tip*: the beam on the outer third of the lip; *toe edge*: the beam on one side third of the lip's width; *weld fillet pad contact*: both of the next two at once; *weld fillet*: the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat); *sleeve contact*: the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends; *pad contact*: the pad free to part from the base plate (pushes only, friction 0.3*).
+The same models with the load, the supports or the joints made truer to the build or less kind. Each line is one reading on its finest mesh, beside the same reading as built on that mesh. Rated on (the rating is the lowest reading over these and the build as modeled): *sleeve contact*; *pad contact*; *weld fillet*; *weld fillet pad contact*; *play real*; *groove pjp*. Printed beside the rating as de-rated figures, for a beam that is not fully seated on the lip: *toe tip*; *toe edge*. Anything else in the table is a trial. *toe tip*: the beam on the outer third of the lip; *toe edge*: the beam on one side third of the lip's width; *weld fillet pad contact*: both of the next two at once; *weld fillet*: the mast standing on the base plate unfused and joined only by its fillet weld, modeled as a ring (the weld's line force is read under it and put on the throat); *sleeve contact*: the sleeve bearing on a length of mast through contact, in place of ideal supports at its ends; *pad contact*: the pad free to part from the base plate (pushes only, friction 0.3*).
 
 | build | case | reading | mesh | psi per 1,000 lb (4.45 kN) on the toe | as built | ratio | first yield at |
 |---|---|---|---|---|---|---|---|

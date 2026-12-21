@@ -108,6 +108,8 @@ def push_readings(tables_dir, push_table, checks_table=None):
         var += "_dyn" if r.get("solve", "") == "dynamic" else ""
         cm = r.get("crossing_mesh_in", float("nan"))
         var += f"_cr{cm:g}".replace(".", "p") if pd.notna(cm) and abs(cm - r.mesh_h_in) > 1e-9 else ""
+        cp = r.get("crush_psi", float("nan"))
+        var += f"_crush{int(round(cp))}" if pd.notna(cp) and cp else ""
         nm = f"crib_push_curve_{c.split()[0]}_{n}_{int(round(r.mesh_h_in * 1000))}"
         cand = ([pathlib.Path(tables_dir) / (f"{nm}_{r.push_in:g}".replace("_0.", "_0p") + var + ".csv")] if var else
                 [pathlib.Path(tables_dir) / f"{nm}_{r.push_in:g}.csv".replace("_0.", "_0p"), pathlib.Path(tables_dir) / f"{nm}.csv"])
@@ -116,7 +118,7 @@ def push_readings(tables_dir, push_table, checks_table=None):
         if f is not None and float(r.travel_end_in) >= MIN_PUSH_TRAVEL:   # a push that never got going has no knee: its first points are solver noise
             d = pd.read_csv(f); kn = push_knee(d.travel_in, d.side_force_lb)
         tip_h = r.hand_tip_share * r.height_to_load_in                 # half-width the hand check tips about, in
-        rows.append(dict(spring_lb_in=spr, crib=c, layers=int(n), run=("along the base pieces" if dof == 1 else "across the base pieces") + (", with the pieces' own weight" if own else "") + (", dynamic solve" if "_dyn" in var else "") + (", finer crossings" if "_cr" in var else "") + ("" if spr == 5.0 else f", springs {spr:g} lb/in") + ("" if float(r.load_lb) == 6080.0 else f", load {float(r.load_lb):,.0f} lb"), mesh_h_in=r.mesh_h_in, load_lb=r.load_lb, push_in=r.push_in, travel_end_in=r.travel_end_in, solver_rung=r.solver_rung,
+        rows.append(dict(spring_lb_in=spr, crib=c, layers=int(n), run=("along the base pieces" if dof == 1 else "across the base pieces") + (", with the pieces' own weight" if own else "") + (", dynamic solve" if "_dyn" in var else "") + (", finer crossings" if "_cr" in var.replace("_crush", "") else "") + (f", wood crushing at {cp:,.0f} psi" if "_crush" in var else "") + ("" if spr == 5.0 else f", springs {spr:g} lb/in") + ("" if float(r.load_lb) == 6080.0 else f", load {float(r.load_lb):,.0f} lb"), mesh_h_in=r.mesh_h_in, load_lb=r.load_lb, push_in=r.push_in, travel_end_in=r.travel_end_in, solver_rung=r.solver_rung,
                          hand_slide_share=r.hand_slide_share, hand_tip_share=r.hand_tip_share,
                          hand_unload_share=round((tip_h - 1.75) / r.height_to_load_in, 3),       # the windward crossings unload: lever to the crossings' centres, not their outer edge
                          knee_travel_in=None if kn is None else round(kn[0], 3), knee_share=None if kn is None else round(kn[1] / r.load_lb, 3),
@@ -142,6 +144,9 @@ def side_ratio(readings, crib, layers):
     r["lift_off"] = stalled                                     # a push that stalled where the windward crossings unload: its side share there is the tipping onset, a lower bound (2026-12-17)
     r.loc[stalled, "knee_share"] = r.loc[stalled, "end_share"]
     r = r.dropna(subset=["knee_share"])
+    if not len(r):
+        return 1.0, "no solid reading"
+    r = r[~r.run.str.contains("wood crushing")] if "run" in r else r   # pushes with crushing wood check the rigid-piece model (T14); the build table takes the lower of that model and this ratio
     if not len(r):
         return 1.0, "no solid reading"
     if "spring_lb_in" in r:                                     # a push held by stiffer springs than the standard ones is not rated on: the springs' own force grows with the push

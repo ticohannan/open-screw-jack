@@ -56,11 +56,14 @@ PAD_MU = 0.3                    # friction between base plate and pad in the sol
 MU_WOOD = dict(low=0.2, high=0.6)   # wood on metal, static: clean 0.2 to 0.6, wet 0.2 [FRIC-WOOD-METAL]; sliding is judged at the low end
 STOP_SHARE = 0.3                # side force on the toe, as a share of the rating, that a swing stop is sized for
 SLEEVE_MU_MODEL = 0.1           # friction between sleeve and mast in the solid contact model: low, so the sleeve's ends carry the moment and not friction
+GROOVE_CASE = "groove pjp"      # label of the carriage runs with the toe-to-apron joint modeled as built (case f20, OSJ_F20_GROOVE=pjp); they are run with the sleeve held at its bands
 RATED_CASES = {                 # solid cases that describe the build more truly than the first models; the rating is the lowest reading over these and the build as modeled
     "sleeve contact": "the sleeve bearing on the mast through contact",
     "pad contact": "the pad free to part from the base plate",
     "weld fillet": "the mast joined to the base plate only by its fillet weld",
     "weld fillet pad contact": "the mast joined only by its fillet weld, on a pad free to part from the base plate",
+    "play real": "the mast at its own size, leaning in the sleeve as its play leaves it (2026-12-21)",
+    GROOVE_CASE: "the toe-to-apron joint as its partial-penetration groove weld, read by the inch of its length (2026-12-21)",
 }
 DERATE_CASES = {                # the beam badly seated on the lip: not the rating, a lower figure printed beside it
     "toe tip": "beam on the outer third of the lip",
@@ -134,6 +137,8 @@ class Carriage:
     def run_label(self, model, case=""):
         """Label of this build's solid run of one model ("carriage" or "mast and base") in one case ("" = as modeled)."""
         k = self.carriage_key if model == "carriage" else self.mast_key
+        if model == "carriage" and case.endswith(GROOVE_CASE):   # the groove-weld runs: "<key> collars LxW [toe tip|toe edge] groove pjp"
+            return " ".join(v for v in (self.key, f"collars {self.collar[0]:g}x{self.collar[1]:g}" if self.collar else "", case) if v)
         return f"{k} {case}" if case else k
     @property
     def apron_len(self): return self.z_seat + SEAT_T + self.arm[1] - CLEAR - self.front[0]
