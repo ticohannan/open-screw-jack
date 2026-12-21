@@ -20,6 +20,9 @@ Each row is one result for one design, from the open tools in this repo and from
 | S1 | [osj_s1_fused_buckling](../studies/osj_s1_fused_buckling/README.md) | elastic buckling load | kip | 120.6 | CalculiX | 120.1 |
 | S1 | [osj_s1_head_plate](../studies/osj_s1_head_plate/README.md) | largest von Mises stress per 1,000 lbf on head under, 3 mm from the face's edges left out | MPa | 15.34 | CalculiX | 13.03 |
 | S1 | [osj_s1_head_plate](../studies/osj_s1_head_plate/README.md) | largest von Mises stress per 1,000 lbf on pad top, 3 mm from the face's edges left out | MPa | 11.75 | CalculiX | 11.76 |
+| TJ12 | [osj_tj12_carriage_static](../studies/osj_tj12_carriage_static/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 0.4852 | CalculiX | 0.4855 |
+| TJ12 | [osj_tj12_carriage_static](../studies/osj_tj12_carriage_static/README.md) | largest von Mises stress per 1,000 lbf on toe under, 3 mm from the face's edges left out | MPa | 15.4 | CalculiX | 15.35 |
+| TJ12 | [osj_tj12_carriage_static](../studies/osj_tj12_carriage_static/README.md) | largest von Mises stress per 1,000 lbf on apron front, 10 mm from the face's edges left out | MPa | 26.54 | CalculiX | 26.49 |
 | TJ12 | [osj_tj12_carriage_static_fixed](../studies/osj_tj12_carriage_static_fixed/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 0.468 | CalculiX | 0.4684 |
 | TJ12 | [osj_tj12_carriage_static_fixed](../studies/osj_tj12_carriage_static_fixed/README.md) | largest von Mises stress per 1,000 lbf on toe under, 3 mm from the face's edges left out | MPa | 15.62 | CalculiX | 15.73 |
 | TJ12 | [osj_tj12_carriage_static_fixed](../studies/osj_tj12_carriage_static_fixed/README.md) | largest von Mises stress per 1,000 lbf on apron front, 10 mm from the face's edges left out | MPa | 26.6 | CalculiX | 26.62 |
@@ -27,6 +30,9 @@ Each row is one result for one design, from the open tools in this repo and from
 | TJ12 | [osj_tj12_guide_250_push](../studies/osj_tj12_guide_250_push/README.md) | largest von Mises stress per 1,000 lbf on leg back, 3 mm from the face's edges left out | MPa | 227.9 | CalculiX | 236.4 |
 | TJ12 | [osj_tj12_guide_375_push](../studies/osj_tj12_guide_375_push/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 0.4999 | CalculiX | 0.5008 |
 | TJ12 | [osj_tj12_guide_375_push](../studies/osj_tj12_guide_375_push/README.md) | largest von Mises stress per 1,000 lbf on leg back, 3 mm from the face's edges left out | MPa | 132.3 | CalculiX | 135.9 |
+| TJ4 | [osj_tj4_carriage_static](../studies/osj_tj4_carriage_static/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 0.3481 | CalculiX | 0.3484 |
+| TJ4 | [osj_tj4_carriage_static](../studies/osj_tj4_carriage_static/README.md) | largest von Mises stress per 1,000 lbf on toe under, 3 mm from the face's edges left out | MPa | 12.8 | CalculiX | 12.76 |
+| TJ4 | [osj_tj4_carriage_static](../studies/osj_tj4_carriage_static/README.md) | largest von Mises stress per 1,000 lbf on apron front, 10 mm from the face's edges left out | MPa | 22.19 | CalculiX | 22.19 |
 | TJ4 | [osj_tj4_carriage_static_fixed](../studies/osj_tj4_carriage_static_fixed/README.md) | deflection under the study load (1,000 lbf; 100 psi for V2) | mm | 0.3344 | CalculiX | 0.3342 |
 | TJ4 | [osj_tj4_carriage_static_fixed](../studies/osj_tj4_carriage_static_fixed/README.md) | largest von Mises stress per 1,000 lbf on toe under, 3 mm from the face's edges left out | MPa | 12.89 | CalculiX | 12.76 |
 | TJ4 | [osj_tj4_carriage_static_fixed](../studies/osj_tj4_carriage_static_fixed/README.md) | largest von Mises stress per 1,000 lbf on apron front, 10 mm from the face's edges left out | MPa | 22.18 | CalculiX | 22.18 |
