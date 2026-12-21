@@ -162,12 +162,19 @@ TJ12 collars 1.5x0.237 sleeve contact,carriage,"sleeve wall, outside",0.3,85022,
 TJ12 collars 1.5x0.237 sleeve contact,carriage,toe,0.15,403664,2223.0,2667.0,16200.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,toe,0.2,206436,2154.0,2667.0,16710.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,toe,0.3,85022,2117.0,2667.0,17010.0
+TJ12 collars 1.5x0.237 sleeve contact play real,carriage,apron,0.2,208954,3764.0,3556.0,9560.0
 TJ12 collars 1.5x0.237 sleeve contact play real,carriage,apron,0.3,85257,3753.0,3556.0,9590.0
+TJ12 collars 1.5x0.237 sleeve contact play real,carriage,arms,0.2,208954,3307.0,2500.0,10890.0
 TJ12 collars 1.5x0.237 sleeve contact play real,carriage,arms,0.3,85257,5104.0,2500.0,7050.0
+TJ12 collars 1.5x0.237 sleeve contact play real,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,208954,2089.0,2652.0,10050.0
 TJ12 collars 1.5x0.237 sleeve contact play real,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,85257,2106.0,2652.0,9970.0
+TJ12 collars 1.5x0.237 sleeve contact play real,carriage,"mast wall, inside",0.2,208954,6678.0,,5240.0
 TJ12 collars 1.5x0.237 sleeve contact play real,carriage,"mast wall, inside",0.3,85257,6205.0,,5640.0
+TJ12 collars 1.5x0.237 sleeve contact play real,carriage,"sleeve collars, outside",0.2,208954,6218.0,,5630.0
 TJ12 collars 1.5x0.237 sleeve contact play real,carriage,"sleeve collars, outside",0.3,85257,6172.0,,5670.0
+TJ12 collars 1.5x0.237 sleeve contact play real,carriage,"sleeve wall, outside",0.2,208954,3102.0,,11280.0
 TJ12 collars 1.5x0.237 sleeve contact play real,carriage,"sleeve wall, outside",0.3,85257,3144.0,,11130.0
+TJ12 collars 1.5x0.237 sleeve contact play real,carriage,toe,0.2,208954,2143.0,2667.0,16800.0
 TJ12 collars 1.5x0.237 sleeve contact play real,carriage,toe,0.3,85257,2115.0,2667.0,17020.0
 TJ12 collars 1.5x0.237 sleeve contact toe edge,carriage,apron,0.2,202937,4579.0,3556.0,7860.0
 TJ12 collars 1.5x0.237 sleeve contact toe edge,carriage,apron,0.3,83048,4568.0,3556.0,7880.0
