@@ -132,11 +132,17 @@ TJ12 collars 1.5x0.237 heel 0.5,carriage,apron,0.15,360930,4197.0,3556.0,8580.0
 TJ12 collars 1.5x0.237 heel 0.5,carriage,arms,0.15,360930,4954.0,2500.0,7270.0
 TJ12 collars 1.5x0.237 heel 0.5,carriage,heel of the rolled angle,0.15,360930,5032.0,,7150.0
 TJ12 collars 1.5x0.237 heel 0.5,carriage,toe,0.15,360930,2100.0,2667.0,17140.0
+TJ12 collars 1.5x0.237 side 0.3,carriage,apron,0.2,172398,6776.0,3556.0,5310.0
 TJ12 collars 1.5x0.237 side 0.3,carriage,apron,0.3,68455,5243.0,3556.0,6870.0
+TJ12 collars 1.5x0.237 side 0.3,carriage,"apron above the stop, side push",0.2,172398,3684.0,,9770.0
 TJ12 collars 1.5x0.237 side 0.3,carriage,"apron above the stop, side push",0.3,68455,3680.0,,9780.0
+TJ12 collars 1.5x0.237 side 0.3,carriage,arms,0.2,172398,4765.0,2500.0,7560.0
 TJ12 collars 1.5x0.237 side 0.3,carriage,arms,0.3,68455,8188.0,2500.0,4400.0
+TJ12 collars 1.5x0.237 side 0.3,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,172398,2511.0,2652.0,8360.0
 TJ12 collars 1.5x0.237 side 0.3,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,68455,2544.0,2652.0,8250.0
+TJ12 collars 1.5x0.237 side 0.3,carriage,"sleeve between its end bands, side push",0.2,172398,2183.0,,16030.0
 TJ12 collars 1.5x0.237 side 0.3,carriage,"sleeve between its end bands, side push",0.3,68455,2740.0,,12780.0
+TJ12 collars 1.5x0.237 side 0.3,carriage,toe,0.2,172398,2383.0,2667.0,15110.0
 TJ12 collars 1.5x0.237 side 0.3,carriage,toe,0.3,68455,2275.0,2667.0,15820.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,apron,0.15,403664,3771.0,3556.0,9550.0
 TJ12 collars 1.5x0.237 sleeve contact,carriage,apron,0.2,206436,3757.0,3556.0,9580.0
