@@ -1,3 +1,4 @@
 build,angle,push_at,mesh_h_in,nodes,"force through the root, lb per kip of push (1,000 if the reading is whole)","hand psi per kip, the root taken evenly",hardest inch psi per kip,hardest inch over hand,"hardest inch at x, in","share of the weld's allowable at the stop force, hardest inch",psi per kip at x -2.0 in,psi per kip at x -1.0 in,psi per kip at x +0.0 in,psi per kip at x +1.0 in,psi per kip at x +2.0 in
+TJ12,2 x 2 x 0.375,center,0.06,86212,1000.0,12308,17585,1.429,-1.0,1.112,13089,17585,17200,10034,4638
 TJ4,2 x 2 x 0.375,center,0.05,126627,1000.0,11200,16135,1.441,-1.0,1.049,11928,16135,15213,9294,4251
 TJ4,2 x 2 x 0.375,center,0.06,80249,1000.0,11200,15952,1.424,-1.0,1.037,11835,15952,15703,9184,4216
