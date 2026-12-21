@@ -1,0 +1,160 @@
+{
+ "name": "osj_tj12_carriage_static",
+ "brief": {
+  "purpose": "explore",
+  "question": "Reproduction of open-screw-jack case F20 (carriage model, supports as rated) for toe-jack carriage TJ12: the welded carriage as one solid, 1,000 lbf down on the toe's lip, the sleeve's bore held sideways over 0.5 in at each end and the seat plate's underside held vertically. Do the toe's movement and the toe and apron stresses match?",
+  "requested_by": "ticohannan",
+  "request": "requests/osj_tj12_carriage_static.md"
+ },
+ "part": {
+  "spec": "../../specs/osj_tj12_carriage.json"
+ },
+ "material": {
+  "custom": {
+   "e_mpa": 199948,
+   "nu": 0.3,
+   "rho_kg_m3": 7850,
+   "yield_mpa": 248.2,
+   "plastic_point": [
+    0.2,
+    399.9
+   ],
+   "source": "open-screw-jack osj/data.py: E 29,000 ksi, yield 36 ksi (A36 plate; A53-B pipe is 35 ksi); plastic_point: bilinear hardening to 58 ksi (A36 minimum tensile) at 20 % strain, as osj/fea.py STEEL_PL"
+  },
+  "allowables": {
+   "yield_mpa": 248.2,
+   "source": "ASTM A36 minimum yield, as used in open-screw-jack"
+  }
+ },
+ "regions": {
+  "bands": {
+   "type": "cylinder",
+   "d": 90.119
+  },
+  "seat_under": {
+   "normal": "-z",
+   "plane": {
+    "z": "z_seat"
+   }
+  },
+  "footprint_top": {
+   "normal": "+z",
+   "plane": {
+    "z": "z_toe + front_t + pad_t"
+   }
+  },
+  "apron_front": {
+   "normal": "+x",
+   "plane": {
+    "x": "x_apron + front_t"
+   }
+  },
+  "toe_under": {
+   "normal": "-z",
+   "plane": {
+    "z": "z_toe"
+   }
+  },
+  "toe_end": {
+   "normal": "+x",
+   "plane": {
+    "x": "x_apron + toe_l"
+   }
+  }
+ },
+ "load_cases": {
+  "toe_load": {
+   "fixtures": [
+    {
+     "type": "displacement",
+     "on": "bands",
+     "dof": {
+      "ux": 0,
+      "uy": 0
+     },
+     "note": "the sleeve's two end bands, where it bears on the mast: held sideways, free along the mast"
+    },
+    {
+     "type": "displacement",
+     "on": "seat_under",
+     "dof": {
+      "uz": 0
+     },
+     "note": "the seat plate's underside, where the ram bears: held vertically only"
+    }
+   ],
+   "loads": [
+    {
+     "type": "force",
+     "on": "footprint_top",
+     "n": 4448.2,
+     "dir": [
+      0,
+      0,
+      -1
+     ],
+     "note": "1,000 lbf from the beam on the toe's lip, on the footprint pad"
+    }
+   ]
+  }
+ },
+ "mesh": {
+  "start_mm": 7.6,
+  "refine_ratio": 1.5,
+  "levels": 3
+ },
+ "probes": {
+  "toe_end": {
+   "region": "toe_end",
+   "stat": "max"
+  },
+  "toe_under": {
+   "region": "toe_under",
+   "stat": "max",
+   "keep_out_mm": 3
+  },
+  "apron_front": {
+   "region": "apron_front",
+   "stat": "max",
+   "keep_out_mm": 10
+  }
+ },
+ "studies": [
+  {
+   "id": "static",
+   "type": "static",
+   "load_case": "toe_load"
+  }
+ ],
+ "criteria": [],
+ "_benchmark": {
+  "phase": "P1/P2",
+  "source": "ticohannan/open-screw-jack",
+  "expected": [
+   {
+    "study": "static",
+    "quantity": "disp_mm",
+    "at": "toe_end",
+    "value": 0.4852,
+    "tol_pct": 10,
+    "closed_form": "CalculiX C3D10, elastic, 1,000 lbf on the footprint (results/tables/fea_toe_carriage_faces.csv, case f20 with OSJ_F20_RELIEF=0.004, mesh 0.2 in, 173,245 nodes): largest movement of the toe plate's end face"
+   },
+   {
+    "study": "static",
+    "quantity": "von_mises_mpa",
+    "at": "toe_under",
+    "value": 15.4,
+    "tol_pct": 15,
+    "closed_form": "CalculiX C3D10, elastic, 1,000 lbf on the footprint (results/tables/fea_toe_carriage_faces.csv, case f20 with OSJ_F20_RELIEF=0.004, mesh 0.2 in, 173,245 nodes): largest von Mises on the toe plate's underside, nodes within 3 mm of its edges left out; 15.02 MPa at 0.3 in)"
+   },
+   {
+    "study": "static",
+    "quantity": "von_mises_mpa",
+    "at": "apron_front",
+    "value": 26.54,
+    "tol_pct": 15,
+    "closed_form": "CalculiX C3D10, elastic, 1,000 lbf on the footprint (results/tables/fea_toe_carriage_faces.csv, case f20 with OSJ_F20_RELIEF=0.004, mesh 0.2 in, 173,245 nodes): largest von Mises on the apron's front face, nodes within 10 mm of its edges left out; 26.46 MPa at 0.3 in)"
+   }
+  ]
+ }
+}

@@ -50,7 +50,11 @@ _pr = cb.push_readings(ROOT / "results/tables", _cp, _ck)
 _sr = [cb.side_ratio(_pr, r.crib, r.layers) for r in builds.itertuples()]
 builds["side_hand_share"] = [round(min(r.tip_share, cb.MU_WOOD), 3) for r in builds.itertuples()]      # hand: tips or slides, whichever is less
 builds["side_ratio"] = [round(a, 3) for a, _ in _sr]; builds["side_ratio_from"] = [b for _, b in _sr]
-builds["side_share"] = (builds.side_hand_share * builds.side_ratio).round(3)                            # the rated side force / load
+builds["side_solid_share"] = (builds.side_hand_share * builds.side_ratio).round(3)                      # from the solid pushes (at their load, elastic wood)
+_bp = pd.read_csv(TAB / "crib_block_push.csv") if (TAB / "crib_block_push.csv").exists() else pd.DataFrame()   # written by T14_crib_blocks.py
+_al = _bp[_bp.strips == cb.BLOCK_AT_ALLOWED].set_index(["crib", "layers"]).peak_share if len(_bp) else pd.Series(dtype=float)
+builds["side_block_share"] = [float(_al.get((r.crib, r.layers), float("nan"))) for r in builds.itertuples()]   # the rigid-piece model with crushing strips under the build's allowed load
+builds["side_share"] = builds[["side_solid_share", "side_block_share"]].min(axis=1).round(3)             # the rated side force / load: the lower of the two
 builds.to_csv(TAB / "crib_builds.csv", index=False)
 print(builds.to_string(index=False))
 
@@ -133,10 +137,11 @@ L = ["# Cribs, the seat under a jack on a crib, and the bearing plate under a po
      "The crib pieces and their layout are defined in [`docs/site_kit.md`](../site_kit.md); sources in [`docs/bibliography.md`](../bibliography.md).", "",
      "![crib](../../results/figs/T04_crib.png)", "",
      "## Cut list and cost", "",
-     "| crib | 4x4 layers | height with the base | pieces to cut | to buy | lumber priced | load allowed, 2 deg out of level | side force that starts to move it | hand figure and solid ratio |", "|---|---|---|---|---|---|---|---|---|"]
+     "| crib | 4x4 layers | height with the base | pieces to cut | to buy | lumber priced | load allowed, 2 deg out of level | side force that starts to move it | hand figure and solid ratio; second model |", "|---|---|---|---|---|---|---|---|---|"]
 for r in builds.itertuples():
     L.append(f"| {r.crib} | {r.layers}{' and a solid top layer' if r.solid_top_layer else ''} | {inmm(r.height_in)} | {r.cut.replace(' in', ' in')} | {r.buy} | {usd(r.priced_usd)} | "
-             f"{lbf(r.allowable_lb)} | {r.side_share:.2f} of the load | {r.side_hand_share:.3f} x {r.side_ratio:.2f} ({r.side_ratio_from}) |")
+             f"{lbf(r.allowable_lb)} | {r.side_share:.2f} of the load | {r.side_hand_share:.3f} x {r.side_ratio:.2f} = {r.side_solid_share:.3f} ({r.side_ratio_from})"
+             + (f"; rigid pieces on crushing strips under the load allowed: {r.side_block_share:.3f}" + (", the lower, used" if r.side_block_share < r.side_solid_share else "") if pd.notna(r.side_block_share) else "") + " |")
 L += ["",
       "- Lumber: pressure-treated Southern Pine No.2, ground contact, from The Home Depot (Houston stores) [HD] or a lumber yard in [`docs/supplies.md`](../supplies.md). "
       "The 2x12 base boards are not priced: no listing price was read for them.",
@@ -185,6 +190,41 @@ if len(checks):
              "The pushes that got past it (the 8-layer crib) went on to near the hand tipping figure. The rows of that check are in the table above. "
              "**A push that stopped there is read as the crib's tipping onset**: the side force at which the windward crossings unload, a lower bound on what the crib holds sideways, "
              "and the build table rates each crib on the lowest such reading or knee among its pushes (springs at 5 lb/in or softer). Past that point the crib can still carry more until it tips or slides; that margin is not counted." if len(un) else ""), ""]
+def _crush_tip(cr, n, top, P, fc):
+    """Side force / load to tip a crib whose bearing strips go flat at fc: the load's line can reach no nearer a strip's outer edge than half the width the load needs there. Lowest of the base (pieces bearing their whole length) and the first crossings."""
+    w = cr.layer_t; cc = (cr.usable_width - w) / 2; H = (n + (1 if top else 0)) * w
+    return min((cc + w / 2 - P / (fc * min(cr.length, cr.base.width)) / 2) / H, (cc + w / 2 - P / (fc * 2 * w) / 2) / (H - w))
+if len(_bp):
+    _fc = float(_bp.crush_psi.dropna().iloc[0]); _s4 = builds[(builds.crib == kit.CRIB_SHORT.name)].sort_values("layers").iloc[0]
+    _hand_crush = (_crush_tip(kit.CRIB_SHORT, int(_s4.layers), bool(_s4.solid_top_layer), 6080.0, _fc), _crush_tip(kit.CRIB_SHORT, int(_s4.layers), bool(_s4.solid_top_layer), float(_s4.allowable_lb), _fc))
+    L += ["### Past the tipping onset: the crib as rigid pieces on bearing strips", "",
+          "A second method (`cribs.block_push`, script `T14_crib_blocks.py`): every piece is a rigid body in the plane of the push, every crossing a strip of springs that only push, "
+          "with friction 0.4* and the pieces' true rotations, so the load's lean is in the answer. It has a few dozen unknowns and runs through the unloading of the windward crossings to its peak, "
+          f"which the solid pushes of the long cribs do not. Pushed at the top as in the solid model, under the solid pushes' load and under the load the build table allows. "
+          "Method level: a model, not a solid; its strips are as stiff as a 4x4 squeezed across its grain, and its crushing strips go flat at the mean crushing stress of wet lumber "
+          f"({kit.psi(float(_bp.crush_psi.dropna().iloc[0]))}; a mean for judging margin, never an allowable) with a slope of {cb.BLOCK_HARDEN:.0%} of the elastic one after that*.", "",
+          "| crib | strips | load | windward crossings unload at (side force / load) | hand figure for that | peak (side force / load) | at travel | gain past the onset | hand tipping figure | solid push (case f17): knee, or where it stopped | rated side force / load | rated / this peak |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    _std = pr[(pr.spring_lb_in == cb.HOLD_SPRING) & (pr.run == "along the base pieces")] if len(pr) else pr
+    _rng = lambda a, b: f"{a:.0%}" if f"{a:.0%}" == f"{b:.0%}" else f"{a:.0%} to {b:.0%}"
+    for r in _bp.itertuples():
+        so = _std[(_std.crib == r.crib) & (_std.layers == r.layers)] if len(_std) else _std
+        solid = "-" if not len(so) else (f"{so.knee_share.iloc[0]:.3f} (knee)" if pd.notna(so.knee_share.iloc[0]) else f"{so.end_share.iloc[0]:.3f} (stopped)")
+        bd = builds[(builds.crib == r.crib) & (builds.layers == r.layers)]
+        rated = f"{bd.side_share.iloc[0]:.2f}" if len(bd) else "-"; rr = f"{bd.side_share.iloc[0] / r.peak_share:.2f}" if len(bd) else "-"
+        ons = f"{r.onset_share:.3f} at {din(r.onset_travel_in)}" if pd.notna(r.onset_share) else "they crush first: no unloading before the peak"
+        L.append(f"| {r.crib}, {r.layers} layers | {r.strips} | {lbf(r.load_lb)} | {ons} | {r.hand_unload_share:.3f} | {r.peak_share:.3f}{' (still rising at the end of the push)' if r.peak_at_end else ''} | "
+                 f"{din(r.peak_travel_in)} | {f'{r.gain_past_onset:+.0%}' if pd.notna(r.gain_past_onset) else '-'} | {r.hand_tip_share:.3f} | {solid} | {rated} | {rr} |")
+    _lc = _bp[(_bp.crib == "long crib") & (_bp.strips == "crushing")]; _sa = _bp[_bp.strips == cb.BLOCK_AT_ALLOWED]; _le = _bp[(_bp.crib == "long crib") & (_bp.strips == "elastic")]
+    L += ["", "The unloading here is the windward strip of the base losing all of its load, which comes a little after the hand figure (the load's line reaching the middle of the leeward crossings)."
+          + (f" Past it the long cribs gain {_rng(_lc.gain_past_onset.min(), _lc.gain_past_onset.max())} with crushing strips ({_rng(_le.gain_past_onset.min(), _le.gain_past_onset.max())} with elastic ones) "
+             "before the lean of the load takes the side force down again: the stack rocks on its leeward crossings, and the load's line cannot move far toward their outer edge before they crush or the stack has leaned. "
+             "So the tipping onset the long cribs are rated on is close to the most they hold sideways, not a distant lower bound, and nothing is added to the rating for what lies past it. "
+             "For the short cribs this model's peak is below the solid pushes' knee: the solid model's wood is elastic, so its edges carry whatever the tipping asks of them, and it was pushed under 6,080 lb, less than half of what the build table allows. "
+             "Under the load allowed the leeward crossings are near their crushing stress as soon as the windward ones unload, and the load's line cannot move out toward their edge. "
+             "A hand figure agrees with this model: tipping about the middle of the strip the load needs at the crushing stress (load / (crushing stress x bearing length) wide, at the base and at the first crossings) "
+             f"gives {_hand_crush[0]:.2f} for the 4-layer short crib under 6,080 lb and {_hand_crush[1]:.2f} under its allowed load, before the lean of the load is taken off. "
+             "**The build table's side force is the lower of the solid reading and this model's peak with crushing strips under the load allowed.**" if len(_lc) and len(_le) else ""), ""]
 rows = [("one crossing of two 4x4s, wet", fine("cross_wet")), ("4x4 post on the side grain of a 4x6, wet", fine("post_bare")), ("the same with the post bearing plate", fine("post_plate")),
         ("jack base (4 x 4 in) on a solid layer of 4x4s, wet", fine("seat_bare")), ("the same on the crib seat", fine("seat_plate"))]
 if any(r is not None for _, r in rows):

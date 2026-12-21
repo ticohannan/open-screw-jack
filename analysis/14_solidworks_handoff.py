@@ -663,6 +663,26 @@ if len(cf):
                                  "loads": [{"type": "force", "on": "footprint_top", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf from the beam on the toe's lip, on the footprint pad"}]}},
                    [{"id": "static", "type": "static", "load_case": "toe_load"}], regions, probes, exp, 7.6)
         dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
+        # the same study held as the carriage is rated (bands sideways only, seat vertically only): written once its reference rows exist
+        # (case f20 with OSJ_F20_RELIEF and no OSJ_F20_FIXALL). It needs a runner that applies `displacement` supports (KIT_GAPS.md, G15).
+        rr_ = cf[cf.build.astype(str).str.startswith(bk + " ") & cf.build.astype(str).str.contains("bore relief") & ~cf.build.astype(str).str.contains("fixed")].sort_values("mesh_h_in")
+        if len(rr_):
+            g, g2 = rr_.iloc[0], (rr_.iloc[1] if len(rr_) > 1 else None)
+            src = f"CalculiX C3D10, elastic, 1,000 lbf on the footprint (results/tables/fea_toe_carriage_faces.csv, case f20 with OSJ_F20_RELIEF={rel:g}, mesh {g.mesh_h_in:g} in, {int(g.nodes):,} nodes"
+            exp = [{"study": "static", "quantity": "disp_mm", "at": "toe_end", "value": round(float(g["toe end face move in per kip"]) * IN, 4), "tol_pct": 10,
+                    "closed_form": src + "): largest movement of the toe plate's end face"}]
+            for pr_, col, what in (("toe_under", "toe underside max psi per kip, 3 mm keep-out", "largest von Mises on the toe plate's underside, nodes within 3 mm of its edges left out"),
+                                   ("apron_front", "apron front face max psi per kip, 10 mm keep-out", "largest von Mises on the apron's front face, nodes within 10 mm of its edges left out")):
+                exp.append({"study": "static", "quantity": "von_mises_mpa", "at": pr_, "value": round(float(g[col]) * PSI, 2), "tol_pct": 15,
+                            "closed_form": src + f"): {what}" + prev(col) + ")"})
+            st = study(f"{n}_static", n,
+                       f"Reproduction of open-screw-jack case F20 (carriage model, supports as rated) for toe-jack carriage {bk}: the welded carriage as one solid, 1,000 lbf down on the toe's lip, "
+                       f"the sleeve's bore held sideways over {SE:g} in at each end and the seat plate's underside held vertically. Do the toe's movement and the toe and apron stresses match?",
+                       {"toe_load": {"fixtures": [{"type": "displacement", "on": "bands", "dof": {"ux": 0, "uy": 0}, "note": "the sleeve's two end bands, where it bears on the mast: held sideways, free along the mast"},
+                                                  {"type": "displacement", "on": "seat_under", "dof": {"uz": 0}, "note": "the seat plate's underside, where the ram bears: held vertically only"}],
+                                     "loads": [{"type": "force", "on": "footprint_top", "n": round(1000 * LBF, 1), "dir": [0, 0, -1], "note": "1,000 lbf from the beam on the toe's lip, on the footprint pad"}]}},
+                       [{"id": "static", "type": "static", "load_case": "toe_load"}], regions, probes, exp, 7.6)
+            dump(WS / "sim" / st["name"] / "study.json", st); studies.append(st["name"])
 
 # %% everything about every design, in inches and pounds
 def clean(o):

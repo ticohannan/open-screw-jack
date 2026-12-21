@@ -158,3 +158,121 @@ def side_ratio(readings, crib, layers):
         w = same.sort_values("ratio").iloc[0]
         return float(same.ratio.min()), f"solid model of the {w.crib} with the same layers" + (", tipping onset (a lower bound)" if w.lift_off else "")
     return float(r.ratio.min()), "lowest ratio of the cribs pushed"
+
+
+# ---- a crib as rigid pieces on no-tension bearing strips, pushed sideways (a second method beside solid case f17) ----
+BLOCK_HARDEN = 0.02             # slope of the bearing law past crushing, as a share of its elastic slope (wood across the grain keeps climbing slowly as it crushes; assumed*)
+BLOCK_POINTS = 24               # stations across each bearing strip
+BLOCK_AT_ALLOWED = "crushing, at the load allowed"   # label of the rigid-piece run the build table's side force is capped by (T14_crib_blocks.py)
+
+
+def block_push(crib, layers, P, travel, *, fc=None, mu=MU_WOOD, k=None, top_layer=True, hold=HOLD_SPRING, steps=200, weight=False):
+    """Side force against travel for a crib seen in the plane of the push, each piece a rigid body: layers running along
+    the push are one beam (the two pieces move alike), layers running across it are two (or, for a solid top layer, three)
+    square blocks. Every crossing is a strip of springs that only push (two crossings deep; the base layer bears on the base
+    boards over its pieces' whole length): stiffness k (psi per in of squeeze), flat at the
+    crushing stress fc except for BLOCK_HARDEN (fc None: no crushing), with friction mu. The load P sits on the middle of
+    the top body and is pushed sideways by `travel`; the bodies turn and slide by their true rotations, so the load's lean
+    is in the answer. Each body is also held by a spring `hold` (lb/in, as in the solid model). Returns a list of
+    (travel, side force / P, share of P on the windward strip of the base)."""
+    import numpy as np
+    from ..kit import ACTUAL
+    from ..data import E_perp, WOOD, CM_WET
+    t = crib.layer_t; w = ACTUAL[crib.piece][1]; cc = (crib.usable_width - w) / 2; depth = 2 * w        # two crossings deep at each strip
+    k = k if k is not None else E_perp(WOOD["SP No.2 2x4/4x4"]["E"] * CM_WET["E"]) / t
+    bodies = []                                                    # (x center, z center, half width) bottom up; the base boards are the ground
+    for i in range(layers):
+        z = (i + 0.5) * t
+        bodies += [(xc, z, w / 2) for xc in (-cc, cc)] if i % 2 == 0 else [(0.0, z, crib.length / 2)]
+    if top_layer:
+        z = (layers + 0.5) * t
+        if layers % 2 == 0:                                        # the top layer crosses a layer of beams: three blocks tied by the seat and the load, taken as one body
+            bodies.append((0.0, z, cc + w / 2))
+            top_strips = [(-cc - w / 2, -cc + w / 2), (-w / 2, w / 2), (cc - w / 2, cc + w / 2)]
+        else:
+            bodies.append((0.0, z, crib.length / 2)); top_strips = None
+    else:
+        top_strips = None
+    nb = len(bodies); X0 = np.array([[b[0], b[1]] for b in bodies]); HW = np.array([b[2] for b in bodies])
+    pairs = []                                                     # (lower index or -1 for the ground, upper index, strip x0, x1 in the reference position, z of the interface)
+    for j, (xc, z, hw) in enumerate(bodies):
+        zb = z - t / 2
+        lows = [-1] if zb < 1e-9 else [i for i, b in enumerate(bodies) if abs(b[1] + t / 2 - zb) < 1e-9]
+        for i in lows:
+            lo, hi = (-1e9, 1e9) if i < 0 else (bodies[i][0] - bodies[i][2], bodies[i][0] + bodies[i][2])
+            segs = top_strips if (top_strips and j == nb - 1) else [(xc - hw, xc + hw)]
+            for a, b in segs:
+                a, b = max(a, lo), min(b, hi)
+                if b - a > 1e-9:
+                    pairs.append((i, j, a, b, zb))
+    xi = [np.linspace(a, b, BLOCK_POINTS + 1)[:-1] + (b - a) / BLOCK_POINTS / 2 for _, _, a, b, _ in pairs]
+    depth0 = min(crib.length, crib.base.width)        # the base layer's pieces bear on the base boards over their whole length
+    dA = [np.full(BLOCK_POINTS, (b - a) / BLOCK_POINTS * (depth0 if i < 0 else depth)) for i, _, a, b, _ in pairs]
+    one = w * t * crib.length * WOOD_PCF / 1728.0                  # lb, one piece
+    W = np.array([(one if hw < cc else 3 * one if hw < crib.length / 2 - 1e-9 else 2 * one) for _, _, hw in bodies]) if weight else np.zeros(nb)
+    kt = k                                                         # stick stiffness of the friction
+    KP = 1.0e6                                                     # lb/in, the spring that drives the load point sideways
+    top = nb - 1; load_local = np.array([0.0, t / 2])
+
+    npair = len(pairs); LI = np.array([nb if i < 0 else i for i, *_ in pairs]); UI = np.array([j for _, j, *_ in pairs])
+    XI = np.array(xi); DA = np.array(dA); LX = XI - np.array([bodies[j][0] for j in UI])[:, None]       # points on each upper body's underside, in its own frame
+    X0e = np.vstack([X0, [0.0, 0.0]]); TL = np.where(LI == nb, 0.0, t / 2)[:, None]; HWl = np.where(LI == nb, 1e9, np.append(HW, 1e9)[LI])[:, None]
+    WIND = (LI == nb) & (np.array([bodies[j][0] for j in UI]) < 0)
+
+    def forces(q, hist, ut, commit=False):
+        Q = np.vstack([q.reshape(nb, 3), np.zeros(3)]); c = X0e + Q[:, :2]; th = Q[:, 2]
+        cu, cl = c[UI], c[LI]; cu_, su_ = np.cos(th[UI])[:, None], np.sin(th[UI])[:, None]; cl_, sl_ = np.cos(th[LI])[:, None], np.sin(th[LI])[:, None]
+        px = cu[:, :1] + cu_ * LX + su_ * t / 2; pz = cu[:, 1:] + su_ * LX - cu_ * t / 2
+        dx, dz = px - cl[:, :1], pz - cl[:, 1:]
+        s_loc = cl_ * dx + sl_ * dz; gap = -sl_ * dx + cl_ * dz - TL; on = np.abs(s_loc) <= HWl + 1e-9
+        sq = np.where(on, np.maximum(-gap, 0.0), 0.0)
+        p = k * sq if fc is None else np.where(k * sq <= fc, k * sq, fc + BLOCK_HARDEN * k * (sq - fc / k))
+        tau = np.clip(hist[1] + kt * (s_loc - hist[0]), -mu * p, mu * p)
+        fx = (-p * sl_ - tau * cl_) * DA; fz = (p * cl_ - tau * sl_) * DA                            # on the upper body
+        Rb = np.zeros((nb + 1, 3))
+        np.add.at(Rb, UI, np.stack([fx.sum(1), fz.sum(1), ((px - cu[:, :1]) * fz - (pz - cu[:, 1:]) * fx).sum(1)], 1))
+        np.add.at(Rb, LI, -np.stack([fx.sum(1), fz.sum(1), ((px - cl[:, :1]) * fz - (pz - cl[:, 1:]) * fx).sum(1)], 1))
+        Rb = Rb[:nb] - hold * Q[:nb]; Rb[:, 1] -= W
+        ct, st = np.cos(th[top]), np.sin(th[top]); ax, az = -st * t / 2, ct * t / 2                    # the load point: the middle of the top body's top face
+        H = KP * (ut - (c[top, 0] + ax - X0[top, 0]))
+        Rb[top] += [H, -P, ax * (-P) - az * H]
+        R = Rb.ravel()
+        return (R, (s_loc.copy(), tau.copy()), H, float((p * DA)[WIND].sum())) if commit else R
+
+    def solve(q, hist, ut):
+        for it in range(60):
+            R = forces(q, hist, ut)
+            if np.max(np.abs(R)) < 1e-3 * max(P, 1.0) * 1e-2:
+                return q, True
+            J = np.empty((3 * nb, 3 * nb)); e = 1e-7
+            for m in range(3 * nb):
+                dq = q.copy(); dq[m] += e; J[:, m] = (forces(dq, hist, ut) - R) / e
+            try:
+                d = np.linalg.solve(J, -R)
+            except np.linalg.LinAlgError:
+                return q, False
+            a = 1.0; r0 = np.linalg.norm(R)
+            while a > 1e-3 and np.linalg.norm(forces(q + a * d, hist, ut)) > r0 * (1 - 1e-4 * a):
+                a /= 2
+            q = q + a * d
+        return q, False
+
+    q = np.zeros(3 * nb); hist = (XI - np.where(LI == nb, 0.0, np.append(X0[:, 0], 0.0)[LI])[:, None], np.zeros_like(XI))
+    Pfull = P; out = []
+    for i, b in enumerate(bodies):                                 # start with every strip slightly squeezed, so the first solve has a stiffness
+        q[3 * i + 1] = -1e-3 * round((b[1] + t / 2) / t)
+    for frac in np.linspace(0.1, 1.0, 10):                         # the load first, in ten parts
+        P = Pfull * frac; q, ok = solve(q, hist, 0.0)
+        R, hist, H, bw = forces(q, hist, 0.0, commit=True)
+    P = Pfull; ut = 0.0; du = travel / steps
+    while ut < travel - 1e-12:
+        q1, ok = solve(q.copy(), hist, ut + du)
+        if not ok:
+            if du < travel / steps / 64:
+                break
+            du /= 2; continue
+        ut += du; q = q1
+        R, hist, H, bw = forces(q, hist, ut, commit=True)
+        out.append((ut, H / Pfull, bw / Pfull))
+        du = min(du * 1.5, travel / steps)
+    return out

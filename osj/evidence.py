@@ -159,9 +159,15 @@ TOOLS = [
               "three times the usable width. Solid: cribs of 4 to 12 layers with contact at every crossing and crushing wood, loaded through the seat; the hardest "
               "crossing is below the hand share in every case, on up to three meshes. Sideways pushes of the short cribs through several inches of seat travel, "
               "read at the knee of the push curve: the taller cribs start to rock below the hand tipping figure. The knee does not move with springs ten times softer; "
-              "pushed across the base pieces it is the same or a little lower, and the lower is used.",
-         missing="The push model has elastic wood and a soft spring on each loose piece, so nothing past the knee is counted and no collapse side force is known. The long cribs' pushes "
-                 "stop early where the windward crossings unload (0.96 to 1.14 of the hand figure for that), when the stack goes from four crossings to two at once; each long crib is rated on that stop as its tipping onset (a lower bound; 2026-12-17), so what it holds sideways past the onset is not counted. Rough-sawn or mixed lumber. No test."),
+              "pushed across the base pieces it is the same or a little lower, and the lower is used. "
+              "A second model of the push (every piece a rigid body in the plane of the push, every crossing a strip that only pushes, elastic or crushing at the mean crushing stress of wet lumber): "
+              "six cribs run through the unloading of the windward crossings to their peak, under the solid pushes' load and under each build's allowed load; a hand figure for tipping on crushed strips beside it. "
+              "The side force in the build table is the lower of the solid reading and this model's peak under the allowed load.",
+         missing="The solid push model has elastic wood and a soft spring on each loose piece, and it was pushed under 6,080 lb only, so nothing past its knee is counted. The long cribs' solid pushes "
+                 "stop early where the windward crossings unload (0.96 to 1.14 of the hand figure for that), when the stack goes from four crossings to two at once; each long crib is rated on that stop as its tipping onset. "
+                 "The rigid-piece model runs past that point and gains only a few per cent before the load's lean takes the side force down, so the onset is close to the most a long crib holds. "
+                 "That model is a plane model of rigid pieces: its strips' stiffness, their slope after crushing and the friction are assumed values, the pieces do not bend, a push along a diagonal is not covered, "
+                 "and it has not been run with stiffer or softer strips. Rough-sawn or mixed lumber. No test."),
     dict(id="toe_carriage", title="Toe-jack carriage for a bottle jack", page="tools/toe_carriage.md",
          done="Two builds sized by a search over stock sizes for two bought bottle jacks. Hand: toe plate, apron, arms, mast, the mast's and the arms' welds, wood bearing under the toe and under the base plate, "
               "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on three meshes (the carriage held where the sleeve bears on "
@@ -271,6 +277,16 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-21", item="short cribs (4 and 8 layers): side force", kind="rating",
+         was="The short cribs' side force was the hand tipping figure times the knee of the solid pushes, which were run under 6,080 lb with elastic wood: 0.35 of the load for 4 layers, 0.14 for 8.",
+         now="The side force is the lower of that and the peak of a second model (rigid pieces on strips that crush) under the load the build table allows: 0.29 of the load for 4 layers, 0.13 for 8. The long cribs keep their figures (0.19 and 0.13; the second model reads 0.20 and 0.14).",
+         why="Under its allowed load a short crib's leeward crossings are near their crushing stress as soon as the windward ones unload, so the load's line cannot move out to their edge as the elastic solid model let it. A hand figure for tipping on crushed strips gives 0.31 for the 4-layer crib under its allowed load.",
+         page="tools/cribs.md"),
+    dict(date="2026-12-21", item="long cribs (8, 10 and 12 layers): past the tipping onset", kind="result confirmed",
+         was="A long crib was rated on the side force where its solid push stopped (the windward crossings unloading), called a lower bound; what it holds past that point was not known.",
+         now="A second model that runs through the unloading peaks 4 to 6 % above its own unloading point under 6,080 lb and not at all under the allowed load. Its unloading point is within 3 % of where the solid pushes of the 10- and 12-layer cribs stopped.",
+         why="A model with a few dozen unknowns can follow the stack from four crossings to two, which the static solid solve could not. The onset is close to the most a long crib holds sideways.",
+         page="tools/cribs.md"),
     dict(date="2026-12-17", item="toe-jack carriage (TJ4 and TJ12), second program", kind="result confirmed",
          was="The carriage's solid readings came from one program; the guides alone had been modeled in a second.",
          now="Both carriages, built from the same definition in a second program with the end bands and the seat fixed, read the toe-end movement, the toe underside and the apron front within 1 % of the same fixed model here (TJ4 0.334 mm, 12.8 and 22.2 MPa per 1,000 lbf; TJ12 0.468 mm, 15.7 and 26.6 MPa).",

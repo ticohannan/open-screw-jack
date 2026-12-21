@@ -215,6 +215,7 @@ python analysis/21_head_options.py
 python analysis/tools/T01_fasteners.py
 python analysis/tools/T02_sliding.py
 python analysis/tools/T03_shores.py
+python analysis/tools/T14_crib_blocks.py
 python analysis/tools/T04_cribs.py
 python analysis/tools/T05_toe_carriage.py
 python analysis/tools/T06_needles.py

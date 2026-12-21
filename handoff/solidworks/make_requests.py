@@ -14,6 +14,7 @@ des = json.loads((HERE / "designs.json").read_text())["designs"]
 DATE = "2026-11-25"
 FIRST = "2026-11-24"
 TOOLS_DATE = "2026-12-17"
+RATED_DATE = "2026-12-21"            # the carriage studies held as rated (`..._carriage_static`)
 NEW = {"X1", "X2", "J1", "J1-C"}        # designs added on DATE
 SRC = "ticohannan/open-screw-jack:handoff/solidworks/sw-parts"
 REL = {"units": {"part": "IPS", "drawing": [{"system": "IPS", "decimals": 3}], "primary": "IPS"}, "after_build": {"leave_open": "none"}}
@@ -157,7 +158,7 @@ for sname in man["studies"]:
     st = json.loads((WS / "sim" / sname / "study.json").read_text())
     exp = st["_benchmark"]["expected"]
     part = pathlib.Path(st["part"]["spec"]).stem
-    L = ["Status: open", "Kind: analysis", f"Study: {sname}", f"Part: sw-parts:{part} rev 1", f"Requested: {(TOOLS_DATE if 'carriage' in sname else DATE)} by ticohannan", f"Source: {SRC}/requests/{sname}.md", "",
+    L = ["Status: open", "Kind: analysis", f"Study: {sname}", f"Part: sw-parts:{part} rev 1", f"Requested: {(RATED_DATE if sname.endswith('_carriage_static') else TOOLS_DATE if 'carriage' in sname else DATE)} by ticohannan", f"Source: {SRC}/requests/{sname}.md", "",
          f"# {sname}", "", "## Why this analysis (the brief)", "Purpose: explore",
          st["brief"]["question"] + " It is a second, independent analysis of the same case.", "",
          "## Load cases"]
@@ -170,7 +171,9 @@ for sname in man["studies"]:
     for e in exp:
         L.append(f"| {e['study']} | {e['quantity']}{' at ' + e['at'] if 'at' in e else ''}{' mode ' + str(e['mode']) if 'mode' in e else ''} | {e['value']} | {e['tol_pct']} % | {e['closed_form']} |")
     L += ["", "## Report", "Units IPS as well as SI. Plots: displaced shape; first buckling mode where there is one.", "",
-          "## Open questions", ("- `non-blocking` The runner applies fixed supports only (sw-claude-kit KNOWN_ISSUES 2026-12-17): this study uses `fixed` and the CalculiX numbers are for the same fixed model." if "carriage" in sname else "- `non-blocking` The kit's simulation runner is not wired in yet (kit plan `docs/plans/simulation.md`, phases P1 and P2). Until it is, run the study from the script-level probe and report the same quantities."), "",
-          "## Revisions", f"- {TOOLS_DATE}: first version." if "carriage" in sname else f"- {DATE}: first version." if any(x in sname for x in ("osj_x1", "osj_x2")) else f"- {FIRST}: first version.\n- {DATE}: regenerated; expected values recomputed."]
+          "## Open questions", ("- `non-blocking` This study holds faces in some directions only (`displacement` supports). It needs a runner that applies them (sw-claude-kit `docs/plans/simulation_supports.md`); "
+                                "run with fixed supports it returns the numbers of the `_fixed` study, about 4 % less movement at the toe's end, and that is not a result for this study." if sname.endswith("_carriage_static") else
+                                "- `non-blocking` The runner applies fixed supports only (sw-claude-kit KNOWN_ISSUES 2026-12-17): this study uses `fixed` and the CalculiX numbers are for the same fixed model." if "carriage" in sname else "- `non-blocking` The kit's simulation runner is not wired in yet (kit plan `docs/plans/simulation.md`, phases P1 and P2). Until it is, run the study from the script-level probe and report the same quantities."), "",
+          "## Revisions", f"- {RATED_DATE}: first version." if sname.endswith("_carriage_static") else f"- {TOOLS_DATE}: first version." if "carriage" in sname else f"- {DATE}: first version." if any(x in sname for x in ("osj_x1", "osj_x2")) else f"- {FIRST}: first version.\n- {DATE}: regenerated; expected values recomputed."]
     (WS / "requests" / f"{sname}.md").write_text("\n".join(L) + "\n")
 print("requests:", len(list((WS / "requests").glob("*.md"))))

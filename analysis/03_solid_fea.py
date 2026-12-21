@@ -1823,12 +1823,41 @@ if want("f19"):
 # the apron), arms (between the seat and the sleeve), mast (1/2 to 1-1/2 in above the base plate), base plate (in
 # front of the jack). The hand value beside each is the nominal stress of the check in `toe.Carriage.checks`.
 # Keys from OSJ_F20_KEYS, mesh from OSJ_F20_H (in). Writes results/tables/fea_toe_carriage.csv.
+# Truer versions of the carriage, each with its own rows:
+# - OSJ_F20_GROOVE=pjp: the toe-to-apron joint as the build's partial-penetration groove weld. The apron's foot is not fused
+#   to the toe plate over `toe.PJP_LOSS` each side of its mid-plane (a slot), a `toe.COVER` fillet lies on the lip, and the
+#   beam bears beyond the fillet. The joint is read by the inch of its length from the apron just above it: a line through
+#   the stress across the apron's thickness gives force and moment, and the hand check's formula turns them into the
+#   stress on the weld's throats. The table's "force through the joint" must come out near 1,000 lb (fea_toe_carriage_groove.csv).
+# - OSJ_F20_SIDE=<share>: that share of the load also pushes sideways on the toe. The sleeve's bands are held along the
+#   radius only (it can turn on the round mast) and the apron's edge is held on a line over `toe.GUIDE_LAP`, where a swing
+#   guide stands at full lift. The stop's reaction is compared with statics (fea_toe_carriage_side.csv).
+# - OSJ_F20_PLAY=real (with OSJ_F20_SLEEVE=contact): the mast at its own diameter, leaning in the sleeve until it bears on
+#   the bore's back at the top end and its front at the bottom end, as the play leaves it under load.
 
 # %%
 if want("f20"):
     from osj.tools import toe
     from osj import data as od
     KO = 3.0 / 25.4
+    ROOT_GAP = 0.02                                             # in, height of the slot that stands for an unfused root
+    GROOVE_SLAB = (0.375, 0.875)                                # in above the joint: the slab of the apron its force and moment are read on, clear of the cover fillet
+
+    def joint_bands(along, across, sig, a0, a1, mid, t, te, band=1.0):
+        """A partial-penetration joint read from the plate it ends: on a slab of that plate just clear of the joint, per
+        `band` of the joint's length, a least-squares line of the stress along the plate through its thickness gives the
+        force N and the moment M about its mid-plane (lb and in-lb per in); then the hand check's own formula on them
+        (two throats of depth te inside the faces of a plate t thick), psi. Returns rows (center, N, M, psi) and the
+        total force, which must equal the load through the joint."""
+        S1 = (t**3 - max(t - 2 * te, 0.0) ** 3) / (6 * t); out = []; tot = 0.0
+        for b0 in np.arange(a0, a1 - 1e-9, band):
+            inb = (along >= b0 - 1e-9) & (along <= b0 + band + 1e-9)
+            if inb.sum() < 6:
+                continue
+            sl_, ic_ = np.polyfit(across[inb] - mid, sig[inb], 1); N = ic_ * t; M = sl_ * t**3 / 12
+            out.append((b0 + band / 2, N, M, abs(N) / (2 * te) + abs(M) / S1)); tot += N * band
+        return out, tot
+
     for key in os.environ.get("OSJ_F20_KEYS", ",".join(toe.BUILDS)).split(","):
         c = toe.BUILDS[key]
         if os.environ.get("OSJ_F20_BASE"):                    # a trial base plate: "thickness,width,forward" in inches; rows are labeled with it
@@ -1854,7 +1883,7 @@ if want("f20"):
             key = f"{key} collars {F20_COL.replace(',', 'x')}"
         F20_SLV = os.environ.get("OSJ_F20_SLEEVE", "")            # "contact": the sleeve bears on a length of mast through contact, not on ideal supports
         if F20_SLV:
-            key = f"{key} sleeve {F20_SLV}"
+            key = f"{key} sleeve {F20_SLV}" + (" play real" if os.environ.get("OSJ_F20_PLAY") else "")
         F20_WELD = os.environ.get("OSJ_F20_WELD", "")             # "fillet": the mast stands on the base plate unfused and is joined only by its fillet weld, modeled as a ring
         if F20_WELD:
             key = f"{key} weld {F20_WELD}"
@@ -1868,6 +1897,17 @@ if want("f20"):
         F20_RELIEF = float(os.environ.get("OSJ_F20_RELIEF", "0"))   # in: the sleeve's bore opened by this much on the radius between its two end bands, and the seat held over its whole underside.
         if F20_RELIEF:                                               # A model any other program can set up from faces alone (the held bands and the seat are then whole faces); rows labeled with it.
             key = f"{key} bore relief {F20_RELIEF:g}"
+        F20_GROOVE = os.environ.get("OSJ_F20_GROOVE", "")           # "pjp": the toe-to-apron joint as the partial-penetration groove of the build: the root left unfused over toe.PJP_LOSS each side of the apron's
+        if F20_GROOVE:                                               # mid-plane and a toe.COVER fillet on the lip side (the back face is flush with the toe plate's end: no shelf for one); the beam bears beyond the fillet
+            assert F20_GROOVE == "pjp" and not F20_HEEL, "OSJ_F20_GROOVE=pjp, without OSJ_F20_HEEL"
+            key = f"{key} groove {F20_GROOVE}"
+        F20_SIDE = float(os.environ.get("OSJ_F20_SIDE", "0"))       # a side force on the toe, this share of the load, with the sleeve free to turn about the mast (its end bands held along the radius only) and the
+        if F20_SIDE:                                                 # apron's side held where a swing guide stands at full lift (toe.GUIDE_LAP of the apron's foot): the carriage pushed sideways against its stop
+            assert not os.environ.get("OSJ_F20_SLEEVE") and not F20_RELIEF, "OSJ_F20_SIDE runs on the carriage held at its bands"
+            key = f"{key} side {F20_SIDE:g}"
+        F20_PLAY = os.environ.get("OSJ_F20_PLAY", "")               # "real" (with OSJ_F20_SLEEVE=contact): the mast at its own diameter, tilted in the sleeve until it touches at both ends, as the play leaves it under load
+        if F20_PLAY:
+            assert F20_PLAY == "real" and os.environ.get("OSJ_F20_SLEEVE") == "contact", "OSJ_F20_PLAY=real goes with OSJ_F20_SLEEVE=contact"
         F20_FIXALL = os.environ.get("OSJ_F20_FIXALL") == "1"         # with OSJ_F20_RELIEF: the two bands and the seat held in all three directions (a fixed support, which every program has)
         if F20_FIXALL:
             assert F20_RELIEF, "OSJ_F20_FIXALL goes with OSJ_F20_RELIEF"
@@ -1896,16 +1936,26 @@ if want("f20"):
                     y0 = sl.OD / 2 - 0.08 if sg > 0 else -sl.OD / 2 + 0.08 - ta                                # let into the sleeve's wall: the weld
                     s.box(c.x_mast - sl.OD / 2, y0, za, c.arm_len, ta, ha, "STEEL", h)
                 s.box(-1.6, -(sl.OD / 2 - 0.08 + ta), c.z_seat, 3.2, 2 * (sl.OD / 2 - 0.08 + ta), toe.SEAT_T, "STEEL", h)
-                s.box(c.x_apron, -wf / 2, zt + tf, tf, wf, c.apron_len, "STEEL", h)
+                if F20_GROOVE:                                                  # the apron's foot with its unfused root as a slot, and the cover fillet on the lip
+                    ap_ = s.occ.addBox(c.x_apron, -wf / 2, zt + tf, tf, wf, c.apron_len)
+                    slot = s.occ.addBox(c.x_apron + tf / 2 - toe.PJP_LOSS, -wf / 2 - 1.0, zt + tf, 2 * toe.PJP_LOSS, wf + 2.0, ROOT_GAP)
+                    s.vols.append((s.occ.cut([(3, ap_)], [(3, slot)])[0][0][1], "STEEL", h))
+                    pts_ = [s.occ.addPoint(c.x_apron + tf + dx_, -wf / 2, zt + tf + dz_) for dx_, dz_ in ((0, 0), (toe.COVER, 0), (0.25 * toe.COVER, 0.75 * toe.COVER), (0, toe.COVER))]   # the fillet's upper toe blunted so the elements there are sound
+                    lp_ = s.occ.addCurveLoop([s.occ.addLine(pts_[i], pts_[(i + 1) % 4]) for i in range(4)])
+                    s.vols.append(([e_ for e_ in s.occ.extrude([(2, s.occ.addPlaneSurface([lp_]))], 0, wf, 0) if e_[0] == 3][0][1], "STEEL", min(h, toe.COVER / 2)))
+                else:
+                    s.box(c.x_apron, -wf / 2, zt + tf, tf, wf, c.apron_len, "STEEL", h)
                 s.box(c.x_apron, -wf / 2, zt, c.toe_len, wf, tf, "STEEL", h)
+                if F20_SIDE:
+                    s.box(c.x_apron + tf / 2 - 0.03, wf / 2, zt + tf, 0.06, 0.03, toe.GUIDE_LAP, "STEEL", h)   # where the guide bears on the apron's side at full lift: a line up the middle of the apron's edge (a stop as wide as the edge would also hold the apron from turning, which a guide that can only push does not)
                 if F20_HEEL:
                     b_ = s.occ.addBox(c.x_apron + tf, -wf / 2, zt + tf, F20_HEEL, wf, F20_HEEL); c_ = s.occ.addCylinder(c.x_apron + tf + F20_HEEL, -wf / 2 - 1.0, zt + tf + F20_HEEL, 0, wf + 2.0, 0, F20_HEEL)
                     s.vols.append((s.occ.cut([(3, b_)], [(3, c_)])[0][0][1], "STEEL", min(h, F20_HEEL / 4)))       # the fillet sized from its radius: a coarser curved face inverts elements
-                fp0 = max(0.05, F20_HEEL)                                       # the beam's footprint starts this far from the apron's face
+                fp0 = max(0.05, F20_HEEL, toe.COVER if F20_GROOVE else 0.0)     # the beam's footprint starts this far from the apron's face
                 if F20_TOE == "tip":
                     s.box(c.x_apron + tf + 0.05 + 2 * (c.lip - 0.1) / 3, -wf / 2 + 0.05, zt + tf, (c.lip - 0.1) / 3, wf - 0.1, 0.03, "STEEL", h)
                 elif F20_TOE == "edge":
-                    s.box(c.x_apron + tf + 0.05, wf / 2 - 0.05 - (wf - 0.1) / 3, zt + tf, c.lip - 0.1, (wf - 0.1) / 3, 0.03, "STEEL", h)
+                    s.box(c.x_apron + tf + fp0, wf / 2 - 0.05 - (wf - 0.1) / 3, zt + tf, c.lip - 0.05 - fp0, (wf - 0.1) / 3, 0.03, "STEEL", h)
                 else:
                     s.box(c.x_apron + tf + fp0, -wf / 2 + 0.05, zt + tf, c.lip - 0.05 - fp0, wf - 0.1, 0.03, "STEEL", h)  # the beam's footprint on the lip
                 if F20_COL:
@@ -1913,7 +1963,14 @@ if want("f20"):
                     for z0_ in (zs, zs + c.sleeve_len - cl_):
                         s.cyl(z0_, cl_, sl.OD / 2 + ct_, "STEEL", h, x=c.x_mast, r_in=sl.OD / 2)
                 GAPS = 0.005                                                    # in, radial gap in the contact model (the real play only tilts the carriage: toe.py slop)
-                if F20_SLV == "contact":                                        # a length of mast inside the sleeve, held at both ends
+                if F20_SLV == "contact" and F20_PLAY:                           # the mast at its own size, leaning in the sleeve: it touches the bore's back at the top end and its front at the bottom end
+                    from scipy.optimize import brentq
+                    R_, r_, L_ = sl.ID / 2, m.OD / 2, c.sleeve_len
+                    TILT = brentq(lambda a: L_ / 2 * math.tan(a) + r_ / math.cos(a) - R_, 0.0, 0.2) - 2e-4 / (L_ / 2)      # short of touching by 0.0002 in at each end
+                    mt_ = s.occ.cut([(3, s.occ.addCylinder(c.x_mast, 0, zs - 1.0, 0, 0, L_ + 2.0, r_))], [(3, s.occ.addCylinder(c.x_mast, 0, zs - 2.0, 0, 0, L_ + 4.0, m.ID / 2))])[0][0][1]
+                    s.occ.rotate([(3, mt_)], c.x_mast, 0.0, zs + L_ / 2, 0, 1, 0, -TILT)
+                    s.vols.append((mt_, "MAST", h))
+                elif F20_SLV == "contact":                                      # a length of mast inside the sleeve, held at both ends
                     s.cyl(zs - 1.0, c.sleeve_len + 2.0, sl.ID / 2 - GAPS, "MAST", h, x=c.x_mast, r_in=m.ID / 2 - (m.OD / 2 - (sl.ID / 2 - GAPS)))
                 nn, ne = s.mesh(hmax=2 * h)
                 x, y, z = s.xyz.T; rr = np.hypot(x - c.x_mast, y)
@@ -1926,9 +1983,19 @@ if want("f20"):
                     bbx = lambda tg: gmsh.model.getBoundingBox(2, tg)
                     cylf = lambda r_, z0_, z1_: [tg for d_, tg in gmsh.model.getEntities(2) if abs((bbx(tg)[3] - bbx(tg)[0]) / 2 - r_) < 2e-3 and abs((bbx(tg)[4] - bbx(tg)[1]) / 2 - r_) < 2e-3
                                                  and abs(bbx(tg)[2] - z0_) < 2e-3 and abs(bbx(tg)[5] - z1_) < 2e-3]
-                    f_m = cylf(sl.ID / 2 - GAPS, zs - 1.0, zs + c.sleeve_len + 1.0); f_s = cylf(sl.ID / 2, zs, zs + c.sleeve_len)
-                    assert f_m and f_s, "mast or bore surface not found"
-                    ends = (np.abs(rr) < sl.ID / 2 - GAPS + 1e-3) & ((np.abs(z - (zs - 1.0)) < 1e-6) | (np.abs(z - (zs + c.sleeve_len + 1.0)) < 1e-6))
+                    f_s = cylf(sl.ID / 2, zs, zs + c.sleeve_len)
+                    if F20_PLAY:                                                # the leaning mast's faces from its own volume: the larger cylinder is its outside, the planes its ends
+                        bm_ = [tg for d_, tg in gmsh.model.getBoundary([(3, v_) for v_ in set(s.mat_vols["MAST"])], oriented=False)]
+                        cy_ = sorted((tg for tg in bm_ if gmsh.model.getType(2, tg) == "Cylinder"), key=lambda tg: s.occ.getMass(2, tg))
+                        f_m = cy_[-1:]; en_ = set()
+                        for tg in bm_:
+                            if gmsh.model.getType(2, tg) == "Plane":
+                                en_.update(int(n_) for n_ in gmsh.model.mesh.getNodes(2, tg, includeBoundary=True)[0])
+                        ends = np.isin(s.nid, sorted(en_))
+                    else:
+                        f_m = cylf(sl.ID / 2 - GAPS, zs - 1.0, zs + c.sleeve_len + 1.0)
+                        ends = (np.abs(rr) < sl.ID / 2 - GAPS + 1e-3) & ((np.abs(z - (zs - 1.0)) < 1e-6) | (np.abs(z - (zs + c.sleeve_len + 1.0)) < 1e-6))
+                    assert f_m and f_s and ends.sum(), "mast or bore surface not found"
                     hold = np.where(seat)[0][:4]; e0 = int(max(int(ids.max()) for ids, _ in s.elems.values())) + 1
                     spr = "\n".join([f"*ELEMENT, TYPE=SPRING1, ELSET=WKX\n" + "\n".join(f"{e0 + i}, {int(s.nid[t])}" for i, t in enumerate(hold)), "*SPRING, ELSET=WKX\n1\n20.",
                                      f"*ELEMENT, TYPE=SPRING1, ELSET=WKY\n" + "\n".join(f"{e0 + 10 + i}, {int(s.nid[t])}" for i, t in enumerate(hold)), "*SPRING, ELSET=WKY\n2\n20."]) + "\n"
@@ -1936,6 +2003,15 @@ if want("f20"):
                              + fea.Solid.contact_cards(s.faces(f_m), s.faces(f_s), k=1.0e7, mu=toe.SLEEVE_MU_MODEL, name="S"))
                     job = s.write([fea.STEEL_EL, fea.STEEL_EL.replace("NAME=STEEL", "NAME=MAST")], None,
                                   [dict(kind="nl", loads=down, head="*STEP, INC=100\n*STATIC\n0.1, 1.0, 1e-5, 0.25")], extra=extra)
+                elif F20_SIDE:
+                    stop = np.abs(y - (wf / 2 + 0.03)) < 1e-6
+                    for t_, v_ in down.items():
+                        v_[1] = F20_SIDE * abs(v_[2])                           # the side force enters with the load, on the beam's footprint, toward the stop
+                    extra = (nset("BORE", bore) + nset("SEAT", seat) + nset("STOP", stop) + f"*TRANSFORM, NSET=BORE, TYPE=C\n{c.x_mast:.8g}, 0., 0., {c.x_mast:.8g}, 0., 1.\n"
+                             + "*BOUNDARY\nBORE, 1, 1\nSEAT, 3, 3\nSTOP, 2, 2\n")
+                    cl_ = "\n".join(f"{t_}, {k_ + 1}, {v_[k_]:.8g}" for t_, v_ in down.items() for k_ in range(3) if abs(v_[k_]) > 1e-12)
+                    job = s.write([fea.STEEL_EL], None, [dict(kind="raw", text="*STEP\n*STATIC" + (", SOLVER=ITERATIVE CHOLESKY" if nn > int(os.environ.get("OSJ_ITER_NODES", "150000")) else "")
+                                  + "\n*CLOAD\n" + cl_ + "\n*NODE FILE\nU\n*EL FILE\nS\n*NODE PRINT, NSET=STOP, TOTALS=YES\nRF\n*END STEP")], extra=extra)
                 else:
                     extra = nset("BORE", bore) + nset("SEAT", seat) + ("*BOUNDARY\nBORE, 1, 3\nSEAT, 1, 3\n" if F20_FIXALL else "*BOUNDARY\nBORE, 1, 2\nSEAT, 3, 3\n")
                     job = s.write([fea.STEEL_EL], None, [dict(kind="static", loads=down, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))], extra=extra)
@@ -1949,9 +2025,12 @@ if want("f20"):
                     fv = float(np.nanmax(vm[hm_]))
                     rows.append(dict(build=key_c, model="carriage", where="heel of the rolled angle", mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=float("nan"), first_yield_lb=round(36e3 / fv * 1000, -1)))
                 if F20_SLV == "contact":                                      # the walls where the sleeve's ends bear, read on the faces away from the contact line
-                    rr_ = np.hypot(x - c.x_mast, y); ri_m = m.ID / 2 - (m.OD / 2 - (sl.ID / 2 - GAPS))
+                    rr_ = np.hypot(x - c.x_mast, y); ri_m = m.ID / 2 - (m.OD / 2 - (sl.ID / 2 - GAPS)); rm_ = rr_
+                    if F20_PLAY:                                              # the leaning mast's inside wall: distance from its own axis
+                        ri_m = m.ID / 2; zc_ = zs + c.sleeve_len / 2
+                        rm_ = np.hypot((x - c.x_mast) * math.cos(TILT) + (z - zc_) * math.sin(TILT), y)
                     for nm, mask, fy in ((("sleeve wall, outside", (np.abs(rr_ - sl.OD / 2) < 2e-3) & (np.abs(y) < sl.OD / 4) & (z > zs + KO) & (z < zs + c.sleeve_len - KO), toe.FY_PIPE),
-                                         ("mast wall, inside", (np.abs(rr_ - ri_m) < 2e-3) & (z > zs - 0.5) & (z < zs + c.sleeve_len + 0.5), toe.FY_PIPE))
+                                         ("mast wall, inside", (np.abs(rm_ - ri_m) < 2e-3) & (z > zs - 0.5) & (z < zs + c.sleeve_len + 0.5), toe.FY_PIPE))
                                         + ((("sleeve collars, outside", (np.abs(rr_ - (sl.OD / 2 + ct_)) < 2e-3) & (np.abs(y) < sl.OD / 4), toe.FY_PIPE),) if F20_COL else ())):
                         if mask.sum():
                             fv = float(np.nanmax(vm[mask]))
@@ -1974,6 +2053,33 @@ if want("f20"):
                         continue
                     fv = float(np.nanmax(vm[mask]))
                     rows.append(dict(build=key_c, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
+                if F20_GROOVE:                                                # the joint by the inch of its length: the apron's force and moment just above it, then the hand check's formula on them
+                    S6g = s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6)[:n_]
+                    pl_ = (z >= zt + tf + GROOVE_SLAB[0] - 1e-6) & (z <= zt + tf + GROOVE_SLAB[1] + 1e-6) & (x >= c.x_apron - 1e-6) & (x <= c.x_apron + tf + 1e-6)
+                    te_ = min(toe.pjp_throat(tf / 2, toe.COVER), tf / 2)
+                    bands, tot = joint_bands(y[pl_], x[pl_], S6g[pl_, 2], -wf / 2, wf / 2, c.x_apron + tf / 2, tf, te_)
+                    hv = hand("toe to apron", toe.WELD_PSI); worst = max(bands, key=lambda b_: b_[3]); mean_ = float(np.mean([b_[3] for b_ in bands]))
+                    for nm, fv in (("toe to apron groove weld, the hardest inch of the joint", worst[3] * 1000.0 / tot), ("toe to apron groove weld, mean over the joint", mean_ * 1000.0 / tot)):
+                        rows.append(dict(build=key_c, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(toe.WELD_PSI / fv * 1000, -1)))
+                    grow = {"build": key_c, "mesh_h_in": h, "nodes": nn, "force through the joint, lb per kip (1,000 if the reading is whole)": round(tot, 1), "hardest inch at y, in": worst[0],
+                            **{f"psi per kip at y {b_[0]:+.1f} in": round(b_[3] * 1000.0 / tot) for b_ in bands}}
+                    print(grow, flush=True); merge_rows("fea_toe_carriage_groove.csv", pd.DataFrame([grow]), ["build", "mesh_h_in"])
+                if F20_SIDE:                                                  # the stop's reaction against statics (the side force's torque about the mast over the stop's lever), and the largest stress anywhere clear of supports and load
+                    import re
+                    dat = (s.dir / f"{job}.dat").read_text(); mrf = re.findall(r"total force.*?\n\s*\n?\s*([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)", dat)
+                    rf_y = abs(float(mrf[-1][1])) if mrf else float("nan")
+                    rws_ = re.findall(r"forces \(fx,fy,fz\) for set STOP.*?\n\s*\n((?:\s*\d+\s+[-+0-9.eE]+\s+[-+0-9.eE]+\s+[-+0-9.eE]+\s*\n)+)", dat)
+                    rw_ = np.array([[float(v_) for v_ in l_.split()] for l_ in rws_[-1].strip().splitlines()]) if rws_ else np.zeros((0, 4))
+                    zr_ = np.array([s.xyz[s.idx[int(t_)], 2] for t_ in rw_[:, 0]])                # where the reaction sits in the lap: between 0 (the apron's foot) and 1 (the guide's top) a guide that only pushes can give it
+                    lap_at = float((zr_ * rw_[:, 2]).sum() / rw_[:, 2].sum() - (zt + tf)) / toe.GUIDE_LAP if len(rw_) else float("nan")
+                    stat = F20_SIDE * 1000.0 * (c.x_toe - c.x_mast + (fp0 - 0.05) / 2) / (c.x_apron + tf / 2 - c.x_mast)
+                    srow = {"build": key_c, "mesh_h_in": h, "nodes": nn, "side share": F20_SIDE, "stop reaction lb per kip": round(rf_y, 1), "by statics lb per kip": round(stat, 1), "reaction's height in the lap (0 foot, 1 top)": round(lap_at, 3)}
+                    print(srow, flush=True); merge_rows("fea_toe_carriage_side.csv", pd.DataFrame([srow]), ["build", "mesh_h_in"])
+                    for nm, mask, fy in (("apron above the stop, side push", (x >= c.x_apron - 1e-6) & (x <= c.x_apron + tf + 1e-6) & (z > zt + tf + toe.GUIDE_LAP + KO) & (z <= zt + tf + toe.GUIDE_LAP + 1.0) & (np.abs(y) < wf / 2 - KO), 36e3),
+                                         ("sleeve between its end bands, side push", (np.abs(np.hypot(x - c.x_mast, y) - sl.OD / 2) < 2e-3) & (z > zs + toe.SLEEVE_END + KO) & (z < min(zs + c.sleeve_len - toe.SLEEVE_END, za) - KO), toe.FY_PIPE)):
+                        if mask.sum():
+                            fv = float(np.nanmax(vm[mask]))
+                            rows.append(dict(build=key_c, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=float("nan"), first_yield_lb=round(fy / fv * 1000, -1)))
                 # arms to sleeve weld: the arms' bending moment at their root (a least-squares line of sigma_x through each arm's depth, on a slab across the arm between the sleeve
                 # (or its collar) and the seat plate), over the four fillets' line-group modulus of the hand check; the hand check takes the whole moment P e there
                 S6c = s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6)[:n_]
@@ -2360,6 +2466,9 @@ if want("f22"):
 # not see). Keys from OSJ_F23_KEYS, mesh of the angle from OSJ_F23_H (in). Trials: OSJ_F23_ANGLE "leg,thickness" (another
 # angle), OSJ_F23_PUSH=heel (the guide set so the apron's edge bears in line with the leg that stands out, at the heel,
 # instead of on the middle of the pushed leg). Writes results/tables/fea_toe_guides.csv.
+# OSJ_F23_ROOT=pjp holds the wing as its double-bevel groove weld does (the middle of the root, `toe.PJP_LOSS` each side of
+# mid-thickness, not fused) and reads the root's reactions by the inch of its length against the hand figure, which spreads
+# them evenly (fea_toe_guides_root.csv).
 
 # %%
 if want("f23"):
@@ -2373,8 +2482,9 @@ if want("f23"):
         hg = math.ceil((c.toe_low + c.stroke + toe.GUIDE_LAP - tb) * 2) / 2; lap = toe.GUIDE_LAP; arm = hg - lap / 2
         rf = float(os.environ.get("OSJ_F23_FILLET", "0.25"))                 # in, the angle's rolled fillet at its heel (0: a sharp corner)
         gm = next(r for r in toe.guide_mounts(c) if r["mount"] == "wings")
+        ROOT23 = os.environ.get("OSJ_F23_ROOT", "") == "pjp"                # the wing's root as its partial-penetration groove weld, read by the inch from the reactions (fea_toe_guides_root.csv); the guide's own rows are not rewritten
         for h in [float(x) for x in os.environ.get("OSJ_F23_H", "0.125").split(",")]:
-            tag = (f"f23_{key}_guide_{int(round(h * 1000))}" + ("" if rf == 0.25 else f"_r{int(round(rf * 1000))}") + ("" if at == "center" else f"_{at}")
+            tag = (f"f23_{key}_guide_{int(round(h * 1000))}" + ("" if rf == 0.25 else f"_r{int(round(rf * 1000))}") + ("" if at == "center" else f"_{at}") + ("_rootpjp" if ROOT23 else "")
                    + ("" if (leg, tg) == (toe.ANGLE_2X2["leg"], toe.ANGLE_2X2["t"]) else f"_L{leg:g}x{tg:g}".replace(".", "p"))); s = fea.Solid(tag, FEA / tag)
             s.box(-leg / 2, 0.0, 0.0, leg, tg, hg, "STEEL", h)                              # the leg the apron pushes on, inside face at y = 0
             s.box(-leg / 2, tg, 0.0, tg, leg - tg, hg, "STEEL", h)                          # the leg that stands out from it
@@ -2385,13 +2495,36 @@ if want("f23"):
             s.box(xp - tf / 2, -0.03, hg - lap, tf, 0.03, lap, "STEEL", h)                      # the apron's edge on the leg
             nn, ne = s.mesh(hmax=3 * h)
             push, _ = s.traction(lambda X, Y, Z: abs(Y + 0.03) < 1e-6, (0, 1000.0, 0))
-            job = s.write([fea.STEEL_EL], lambda X, Y, Z: abs(Y + toe.GUIDE_CLEAR) < 1e-6 and Z <= 1e-6,
-                          [dict(kind="static", loads=push, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))])
+            if ROOT23:                                                   # the wing held as its groove weld holds it: the root's middle (toe.PJP_LOSS each side of mid-thickness) is not fused; the reactions are printed
+                x_, y_, z_ = s.xyz.T; held = (np.abs(y_ + toe.GUIDE_CLEAR) < 1e-6) & (z_ <= 1e-6) & (np.abs(z_ + tb / 2) >= toe.PJP_LOSS - 1e-6)
+                ex_ = "*NSET, NSET=ROOT\n" + "\n".join(", ".join(str(int(t_)) for t_ in s.nid[held][i:i + 12]) for i in range(0, int(held.sum()), 12)) + "\n*BOUNDARY\nROOT, 1, 3\n"
+                cl_ = "\n".join(f"{t_}, {k_ + 1}, {v_[k_]:.8g}" for t_, v_ in push.items() for k_ in range(3) if abs(v_[k_]) > 1e-12)
+                job = s.write([fea.STEEL_EL], None, [dict(kind="raw", text="*STEP\n*STATIC" + (", SOLVER=ITERATIVE CHOLESKY" if nn > int(os.environ.get("OSJ_ITER_NODES", "150000")) else "")
+                              + "\n*CLOAD\n" + cl_ + "\n*NODE FILE\nU\n*EL FILE\nS\n*NODE PRINT, NSET=ROOT, TOTALS=YES\nRF\n*END STEP")], extra=ex_)
+            else:
+                job = s.write([fea.STEEL_EL], lambda X, Y, Z: abs(Y + toe.GUIDE_CLEAR) < 1e-6 and Z <= 1e-6,
+                              [dict(kind="static", loads=push, iterative=nn > int(os.environ.get("OSJ_ITER_NODES", "150000")))])
             rc = s.run(job, timeout=int(os.environ.get("OSJ_CCX_TIMEOUT", "3000")))
             blocks = [b for b in s.read_frd(job) if b["name"] == "STRESS"] if rc == 0 else []
             if not blocks:
                 print(f"{tag}: the solver wrote no results (exit {rc}); {no_results_cause(s, job)}", flush=True); NO_RESULTS.append(tag); continue
             vm = s.mises(s.field(blocks[-1], 6)); n_ = len(vm); x, y, z = s.xyz[:n_].T
+            if ROOT23:                                                   # per inch of the root: force across the joint and moment about the plate's mid-thickness from the nodes' reactions, then toe.pjp_double_bevel's formula
+                import re
+                dat = (s.dir / f"{job}.dat").read_text()
+                rws_ = re.findall(r"forces \(fx,fy,fz\) for set ROOT.*?\n\s*\n((?:\s*\d+\s+[-+0-9.eE]+\s+[-+0-9.eE]+\s+[-+0-9.eE]+\s*\n)+)", dat)
+                rw_ = np.array([[float(v_) for v_ in l_.split()] for l_ in rws_[-1].strip().splitlines()]); pr_ = np.array([s.xyz[s.idx[int(t_)]] for t_ in rw_[:, 0]])
+                te_ = toe.pjp_throat(tb / 2); S1 = (tb**3 - max(tb - 2 * te_, 0.0) ** 3) / (6 * tb); Lw = toe.WING[0]; bands = []
+                for b0 in np.arange(-Lw / 2, Lw / 2 - 1e-9, 1.0):
+                    m_ = (pr_[:, 0] >= b0 - 1e-9) & (pr_[:, 0] < b0 + 1.0 + (1e-9 if b0 + 1.0 >= Lw / 2 - 1e-9 else -1e-9))
+                    N_ = float(rw_[m_, 2].sum()); M_ = float((rw_[m_, 2] * (pr_[m_, 2] + tb / 2)).sum())
+                    bands.append((b0 + 0.5, N_, M_, abs(N_) / (2 * te_) + abs(M_) / S1))
+                tot = sum(b_[1] for b_ in bands); hv = toe.pjp_double_bevel(tb, Lw, 1000.0, 1000.0 * (arm + tb / 2)); worst = max(bands, key=lambda b_: b_[3])
+                rrow = {"build": key, "angle": alab, "push_at": at, "mesh_h_in": h, "nodes": nn, "force through the root, lb per kip of push (1,000 if the reading is whole)": round(abs(tot), 1),
+                        "hand psi per kip, the root taken evenly": round(hv), "hardest inch psi per kip": round(worst[3]), "hardest inch over hand": round(worst[3] / hv, 3), "hardest inch at x, in": worst[0],
+                        "share of the weld's allowable at the stop force, hardest inch": round(worst[3] * gm["stop_force_lb"] / 1000.0 / toe.WELD_PSI, 3),
+                        **{f"psi per kip at x {b_[0]:+.1f} in": round(b_[3]) for b_ in bands}}
+                print(rrow, flush=True); merge_rows("fea_toe_guides_root.csv", pd.DataFrame([rrow]), ["build", "angle", "push_at", "mesh_h_in"]); continue
             ang = (z > 1e-6) & (y >= -1e-6)
             hand = 1000.0 * arm / S_ang
             F = gm["stop_force_lb"]; rows = []
