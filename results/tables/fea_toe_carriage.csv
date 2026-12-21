@@ -525,6 +525,12 @@ TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve wall, outside",0.1
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve wall, outside",0.2,179410,1669.0,,20970.0
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,toe,0.15,355888,3238.0,2222.0,11120.0
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,toe,0.2,179410,3201.0,2222.0,11240.0
+TJ4 collars 1.5x0.237 toe edge groove pjp,carriage,apron,0.2,171477,4316.0,3111.0,8340.0
+TJ4 collars 1.5x0.237 toe edge groove pjp,carriage,arms,0.2,171477,4715.0,2031.0,7640.0
+TJ4 collars 1.5x0.237 toe edge groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,171477,2215.0,2155.0,9480.0
+TJ4 collars 1.5x0.237 toe edge groove pjp,carriage,toe,0.2,171477,2689.0,2222.0,13390.0
+TJ4 collars 1.5x0.237 toe edge groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.2,171477,3467.0,3151.0,6060.0
+TJ4 collars 1.5x0.237 toe edge groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,171477,4539.0,3151.0,4630.0
 TJ4 collars 1.5x0.237 toe tip groove pjp,carriage,apron,0.2,171685,4729.0,3111.0,7610.0
 TJ4 collars 1.5x0.237 toe tip groove pjp,carriage,arms,0.2,171685,4172.0,2031.0,8630.0
 TJ4 collars 1.5x0.237 toe tip groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,171685,2597.0,2155.0,8090.0
