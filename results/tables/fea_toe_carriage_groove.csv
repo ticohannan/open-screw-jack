@@ -1,0 +1,2 @@
+build,mesh_h_in,nodes,"force through the joint, lb per kip (1,000 if the reading is whole)","hardest inch at y, in",psi per kip at y -2.5 in,psi per kip at y -1.5 in,psi per kip at y -0.5 in,psi per kip at y +0.5 in,psi per kip at y +1.5 in,psi per kip at y +2.5 in
+TJ12 collars 1.5x0.237 groove pjp,0.3,89266,962.4,0.5,3527,4035,4220,4221,4050,3515
