@@ -525,6 +525,12 @@ TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve wall, outside",0.1
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,"sleeve wall, outside",0.2,179410,1669.0,,20970.0
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,toe,0.15,355888,3238.0,2222.0,11120.0
 TJ4 collars 1.5x0.237 sleeve contact toe tip,carriage,toe,0.2,179410,3201.0,2222.0,11240.0
+TJ4 collars 1.5x0.237 toe tip groove pjp,carriage,apron,0.2,171685,4729.0,3111.0,7610.0
+TJ4 collars 1.5x0.237 toe tip groove pjp,carriage,arms,0.2,171685,4172.0,2031.0,8630.0
+TJ4 collars 1.5x0.237 toe tip groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,171685,2597.0,2155.0,8090.0
+TJ4 collars 1.5x0.237 toe tip groove pjp,carriage,toe,0.2,171685,2831.0,2222.0,12720.0
+TJ4 collars 1.5x0.237 toe tip groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.2,171685,4715.0,3151.0,4450.0
+TJ4 collars 1.5x0.237 toe tip groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,171685,5067.0,3151.0,4140.0
 TJ4 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.15,319884,4789.0,4479.0,7520.0
 TJ4 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.2,174520,4261.0,4479.0,8450.0
 TJ4 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.3,85837,4675.0,4479.0,7700.0
