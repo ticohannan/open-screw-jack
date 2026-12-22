@@ -1,10 +1,11 @@
-build,angle,push_at,mesh_h_in,nodes,"force through the root, lb per kip of push (1,000 if the reading is whole)","hand psi per kip, the root taken evenly",hardest inch psi per kip,hardest inch over hand,"hardest inch at x, in","share of the weld's allowable at the stop force, hardest inch",psi per kip at x -2.0 in,psi per kip at x -1.0 in,psi per kip at x +0.0 in,psi per kip at x +1.0 in,psi per kip at x +2.0 in,psi per kip at x -3.0 in,psi per kip at x +3.0 in
-TJ12,2 x 2 x 0.375,center,0.05,138341,1000.0,12308,17794,1.446,-1.0,1.126,13179,17794,16650,10170,4684,,
-TJ12,2 x 2 x 0.375,center,0.06,86212,1000.0,12308,17585,1.429,-1.0,1.112,13089,17585,17200,10034,4638,,
-TJ12,2 x 2 x 0.375,heel,0.05,139764,1000.0,12308,18524,1.505,-1.0,1.172,12870,18524,16429,9800,4854,,
-TJ12,2 x 2 x 0.375,heel,0.06,87229,1000.0,12308,18360,1.492,-1.0,1.161,12826,18360,16970,9575,4784,,
-TJ4,2 x 2 x 0.375,center,0.05,126627,1000.0,11200,16135,1.441,-1.0,1.049,11928,16135,15213,9294,4251,,
-TJ4,2 x 2 x 0.375,center,0.06,80249,1000.0,11200,15952,1.424,-1.0,1.037,11835,15952,15703,9184,4216,,
-TJ4,2 x 2 x 0.375,heel,0.05,128195,1000.0,11200,16876,1.507,-1.0,1.098,11613,16876,14973,8861,4393,,
-TJ4,2 x 2 x 0.375,heel,0.06,80631,1000.0,11200,16741,1.495,-1.0,1.089,11568,16741,15475,8668,4331,,
-TJ4 wing 7x2.5,2 x 2 x 0.375,center,0.06,85178,1000.0,8000,13937,1.742,-1.0,0.906,9257,13937,13456,8621,4019,5928.0,1558.0
+build,angle,push_at,mesh_h_in,nodes,"force through the root, lb per kip of push (1,000 if the reading is whole)","hand psi per kip, the root taken evenly",hardest inch psi per kip,hardest inch over hand,"hardest inch at x, in","share of the weld's allowable at the stop force, hardest inch",psi per kip at x -2.0 in,psi per kip at x -1.0 in,psi per kip at x +0.0 in,psi per kip at x +1.0 in,psi per kip at x +2.0 in,psi per kip at x -3.0 in,psi per kip at x +3.0 in,psi per kip at x -4.0 in,psi per kip at x +4.0 in
+TJ12,2 x 2 x 0.375,center,0.05,138341,1000.0,12308,17794,1.446,-1.0,1.126,13179,17794,16650,10170,4684,,,,
+TJ12,2 x 2 x 0.375,center,0.06,86212,1000.0,12308,17585,1.429,-1.0,1.112,13089,17585,17200,10034,4638,,,,
+TJ12,2 x 2 x 0.375,heel,0.05,139764,1000.0,12308,18524,1.505,-1.0,1.172,12870,18524,16429,9800,4854,,,,
+TJ12,2 x 2 x 0.375,heel,0.06,87229,1000.0,12308,18360,1.492,-1.0,1.161,12826,18360,16970,9575,4784,,,,
+TJ4,2 x 2 x 0.375,center,0.05,126627,1000.0,11200,16135,1.441,-1.0,1.049,11928,16135,15213,9294,4251,,,,
+TJ4,2 x 2 x 0.375,center,0.06,80249,1000.0,11200,15952,1.424,-1.0,1.037,11835,15952,15703,9184,4216,,,,
+TJ4,2 x 2 x 0.375,heel,0.05,128195,1000.0,11200,16876,1.507,-1.0,1.098,11613,16876,14973,8861,4393,,,,
+TJ4,2 x 2 x 0.375,heel,0.06,80631,1000.0,11200,16741,1.495,-1.0,1.089,11568,16741,15475,8668,4331,,,,
+TJ4 wing 7x2.5,2 x 2 x 0.375,center,0.06,85178,1000.0,8000,13937,1.742,-1.0,0.906,9257,13937,13456,8621,4019,5928.0,1558.0,,
+TJ4 wing 9x2.5,2 x 2 x 0.375,center,0.06,90394,1000.0,6222,13294,2.137,0.0,0.865,8522,13107,13294,7650,3783,5310.0,1808.0,2701.0,512.0
