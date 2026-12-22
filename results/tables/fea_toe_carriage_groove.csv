@@ -1,15 +1,16 @@
-build,mesh_h_in,nodes,"force through the joint, lb per kip (1,000 if the reading is whole)","hardest inch at y, in",psi per kip at y -2.5 in,psi per kip at y -1.5 in,psi per kip at y -0.5 in,psi per kip at y +0.5 in,psi per kip at y +1.5 in,psi per kip at y +2.5 in
-TJ12 collars 1.5x0.237 groove pjp,0.15,359099,971.3,-0.5,3482,3984,4162,4160,3988,3489
-TJ12 collars 1.5x0.237 groove pjp,0.2,194323,964.6,0.5,3508,4028,4189,4198,4018,3497
-TJ12 collars 1.5x0.237 groove pjp,0.3,89266,962.4,0.5,3527,4035,4220,4221,4050,3515
-TJ12 collars 1.5x0.237 toe edge groove pjp,0.2,191869,971.1,2.5,2842,3110,3709,4327,4855,4989
-TJ12 collars 1.5x0.237 toe tip groove pjp,0.2,192023,937.4,0.5,5041,5844,6089,6100,5839,5028
-TJ12 front 1x6 collars 1.5x0.237 groove pjp,0.2,219132,1001.1,-0.5,2087,2371,2473,2469,2371,2087
-TJ12 front 1x6 collars 1.5x0.237 groove pjp,0.3,97464,989.5,0.5,2113,2401,2505,2510,2401,2116
-TJ4 collars 1.5x0.237 groove pjp,0.15,319304,973.7,0.5,3083,3505,3644,3647,3504,3088
-TJ4 collars 1.5x0.237 groove pjp,0.2,173998,989.0,0.5,3041,3464,3608,3610,3477,3045
-TJ4 collars 1.5x0.237 groove pjp,0.3,81157,966.8,-0.5,3104,3537,3687,3682,3540,3104
-TJ4 collars 1.5x0.237 toe edge groove pjp,0.2,171477,983.2,2.5,2385,2600,3165,3759,4353,4539
-TJ4 collars 1.5x0.237 toe tip groove pjp,0.2,171685,971.1,0.5,4227,4855,5063,5067,4864,4215
-TJ4 front 1x6 collars 1.5x0.237 groove pjp,0.2,194882,989.3,-0.5,1883,2128,2209,2208,2125,1884
-TJ4 front 1x6 collars 1.5x0.237 groove pjp,0.3,88304,985.0,-0.5,1896,2146,2234,2229,2144,1895
+build,mesh_h_in,nodes,"force through the joint, lb per kip (1,000 if the reading is whole)","hardest inch at y, in",psi per kip at y -2.5 in,psi per kip at y -1.5 in,psi per kip at y -0.5 in,psi per kip at y +0.5 in,psi per kip at y +1.5 in,psi per kip at y +2.5 in,psi per kip at y -3.5 in,psi per kip at y +3.5 in
+TJ12 collars 1.5x0.237 groove pjp,0.15,359099,971.3,-0.5,3482,3984,4162,4160,3988,3489,,
+TJ12 collars 1.5x0.237 groove pjp,0.2,194323,964.6,0.5,3508,4028,4189,4198,4018,3497,,
+TJ12 collars 1.5x0.237 groove pjp,0.3,89266,962.4,0.5,3527,4035,4220,4221,4050,3515,,
+TJ12 collars 1.5x0.237 toe edge groove pjp,0.2,191869,971.1,2.5,2842,3110,3709,4327,4855,4989,,
+TJ12 collars 1.5x0.237 toe tip groove pjp,0.2,192023,937.4,0.5,5041,5844,6089,6100,5839,5028,,
+TJ12 front 0.75x8 collars 1.5x0.237 groove pjp,0.3,105150,975.0,0.5,2911,3074,3129,3139,3082,2903,2525.0,2514.0
+TJ12 front 1x6 collars 1.5x0.237 groove pjp,0.2,219132,1001.1,-0.5,2087,2371,2473,2469,2371,2087,,
+TJ12 front 1x6 collars 1.5x0.237 groove pjp,0.3,97464,989.5,0.5,2113,2401,2505,2510,2401,2116,,
+TJ4 collars 1.5x0.237 groove pjp,0.15,319304,973.7,0.5,3083,3505,3644,3647,3504,3088,,
+TJ4 collars 1.5x0.237 groove pjp,0.2,173998,989.0,0.5,3041,3464,3608,3610,3477,3045,,
+TJ4 collars 1.5x0.237 groove pjp,0.3,81157,966.8,-0.5,3104,3537,3687,3682,3540,3104,,
+TJ4 collars 1.5x0.237 toe edge groove pjp,0.2,171477,983.2,2.5,2385,2600,3165,3759,4353,4539,,
+TJ4 collars 1.5x0.237 toe tip groove pjp,0.2,171685,971.1,0.5,4227,4855,5063,5067,4864,4215,,
+TJ4 front 1x6 collars 1.5x0.237 groove pjp,0.2,194882,989.3,-0.5,1883,2128,2209,2208,2125,1884,,
+TJ4 front 1x6 collars 1.5x0.237 groove pjp,0.3,88304,985.0,-0.5,1896,2146,2234,2229,2144,1895,,
