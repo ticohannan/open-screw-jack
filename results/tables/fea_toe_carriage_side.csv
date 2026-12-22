@@ -1,4 +1,5 @@
 build,mesh_h_in,nodes,side share,stop reaction lb per kip,by statics lb per kip,"reaction's height in the lap (0 foot, 1 top)"
+TJ12 collars 1.5x0.237 groove pjp side 0.3,0.2,194799,0.3,374.2,375.2,0.902
 TJ12 collars 1.5x0.237 groove pjp side 0.3,0.3,89356,0.3,374.1,375.2,0.921
 TJ12 collars 1.5x0.237 side 0.3,0.15,344645,0.3,370.5,371.4,0.871
 TJ12 collars 1.5x0.237 side 0.3,0.2,172398,0.3,370.4,371.4,0.894
