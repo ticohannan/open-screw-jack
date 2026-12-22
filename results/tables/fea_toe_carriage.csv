@@ -315,11 +315,17 @@ TJ12 doubler 0.75 weld fillet pad contact run windows 8 threads,mast and base,ma
 TJ12 doubler 0.75 weld fillet pad contact run windows 8 threads,mast and base,"mast weld, on the throat",0.15,418523,2710.0,2940.0,7750.0
 TJ12 doubler 0.75 weld fillet pad contact run windows 8 threads,mast and base,pad under the plate,0.15,418523,94.0,40.0,4010.0
 TJ12 doubler 0.75 weld fillet pad contact run windows 8 threads,mast and base,"pad under the plate, mean over 1 in square",0.15,418523,45.0,40.0,8410.0
+TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,apron,0.2,219132,2374.0,2167.0,15170.0
 TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,apron,0.3,97464,2373.0,2167.0,15170.0
+TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,arms,0.2,219132,4472.0,2625.0,8050.0
 TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,arms,0.3,97464,6702.0,2625.0,5370.0
+TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,219132,2693.0,2785.0,7800.0
 TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,97464,2727.0,2785.0,7700.0
+TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,toe,0.2,219132,1172.0,1500.0,30720.0
 TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,toe,0.3,97464,1191.0,1500.0,30230.0
+TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.2,219132,2310.0,2197.0,9090.0
 TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.3,97464,2341.0,2197.0,8970.0
+TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,219132,2473.0,2197.0,8490.0
 TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,97464,2510.0,2197.0,8360.0
 TJ12 pad contact,mast and base,base plate,0.15,299894,4516.0,4934.0,7970.0
 TJ12 pad contact,mast and base,base plate,0.2,147982,4431.0,4934.0,8130.0
