@@ -2,6 +2,7 @@ build,mesh_h_in,nodes,"force through the joint, lb per kip (1,000 if the reading
 TJ12 collars 1.5x0.237 groove pjp,0.15,359099,971.3,-0.5,3482,3984,4162,4160,3988,3489,,
 TJ12 collars 1.5x0.237 groove pjp,0.2,194323,964.6,0.5,3508,4028,4189,4198,4018,3497,,
 TJ12 collars 1.5x0.237 groove pjp,0.3,89266,962.4,0.5,3527,4035,4220,4221,4050,3515,,
+TJ12 collars 1.5x0.237 groove pjp side 0.3,0.3,89356,905.9,-0.5,4194,4604,4613,4424,4052,3381,,
 TJ12 collars 1.5x0.237 toe edge groove pjp,0.2,191869,971.1,2.5,2842,3110,3709,4327,4855,4989,,
 TJ12 collars 1.5x0.237 toe tip groove pjp,0.2,192023,937.4,0.5,5041,5844,6089,6100,5839,5028,,
 TJ12 cover 0.375 collars 1.5x0.237 groove pjp,0.2,176426,971.7,-0.5,3550,4057,4251,4232,4056,3549,,
