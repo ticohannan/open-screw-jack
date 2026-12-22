@@ -411,6 +411,13 @@ TJ12 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve wa
 TJ12 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve wall, outside",0.3,92417,2744.0,,12750.0
 TJ12 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,toe,0.2,224758,2176.0,2667.0,16540.0
 TJ12 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,toe,0.3,92417,2115.0,2667.0,17020.0
+TJ12 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,apron,0.3,99248,3753.0,3556.0,9590.0
+TJ12 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,arms,0.3,99248,5456.0,2500.0,6600.0
+TJ12 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,99248,2264.0,2652.0,9280.0
+TJ12 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,"mast wall, inside",0.3,99248,4781.0,,7320.0
+TJ12 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve collars, outside",0.3,99248,4765.0,,7350.0
+TJ12 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve wall, outside",0.3,99248,2400.0,,14580.0
+TJ12 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,toe,0.3,99248,2115.0,2667.0,17020.0
 TJ12 sleeve contact,carriage,apron,0.15,383026,3767.0,3556.0,9560.0
 TJ12 sleeve contact,carriage,apron,0.2,191721,3758.0,3556.0,9580.0
 TJ12 sleeve contact,carriage,apron,0.3,79035,3758.0,3556.0,9580.0
