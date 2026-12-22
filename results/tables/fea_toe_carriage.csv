@@ -235,6 +235,12 @@ TJ12 collars 1.5x0.237 toe tip heel 0.5,carriage,apron,0.15,360300,5602.0,3556.0
 TJ12 collars 1.5x0.237 toe tip heel 0.5,carriage,arms,0.15,360300,5535.0,2500.0,6500.0
 TJ12 collars 1.5x0.237 toe tip heel 0.5,carriage,heel of the rolled angle,0.15,360300,6702.0,,5370.0
 TJ12 collars 1.5x0.237 toe tip heel 0.5,carriage,toe,0.15,360300,3331.0,2667.0,10810.0
+TJ12 cover 0.375 collars 1.5x0.237 groove pjp,carriage,apron,0.2,176426,4080.0,3556.0,8820.0
+TJ12 cover 0.375 collars 1.5x0.237 groove pjp,carriage,arms,0.2,176426,4346.0,2500.0,8280.0
+TJ12 cover 0.375 collars 1.5x0.237 groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,176426,2602.0,2652.0,8070.0
+TJ12 cover 0.375 collars 1.5x0.237 groove pjp,carriage,toe,0.2,176426,1932.0,2667.0,18630.0
+TJ12 cover 0.375 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.2,176426,3949.0,3556.0,5320.0
+TJ12 cover 0.375 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,176426,4251.0,3556.0,4940.0
 TJ12 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.15,388569,5322.0,4934.0,6760.0
 TJ12 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.2,214197,4999.0,4934.0,7200.0
 TJ12 doubler 0.5 edge weld fillet pad contact,mast and base,base plate,0.3,105918,5191.0,4934.0,6930.0
