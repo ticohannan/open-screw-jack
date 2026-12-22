@@ -576,6 +576,14 @@ TJ4 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over t
 TJ4 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.15,319304,3647.0,3151.0,5760.0
 TJ4 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,173998,3610.0,3151.0,5820.0
 TJ4 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,81157,3687.0,3151.0,5700.0
+TJ4 collars 1.5x0.237 groove pjp side 0.3,carriage,apron,0.3,81176,4866.0,3111.0,7400.0
+TJ4 collars 1.5x0.237 groove pjp side 0.3,carriage,"apron above the stop, side push",0.3,81176,3404.0,,10570.0
+TJ4 collars 1.5x0.237 groove pjp side 0.3,carriage,arms,0.3,81176,6996.0,2031.0,5150.0
+TJ4 collars 1.5x0.237 groove pjp side 0.3,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,81176,2289.0,2155.0,9170.0
+TJ4 collars 1.5x0.237 groove pjp side 0.3,carriage,"sleeve between its end bands, side push",0.3,81176,2219.0,,15770.0
+TJ4 collars 1.5x0.237 groove pjp side 0.3,carriage,toe,0.3,81176,1801.0,2222.0,19990.0
+TJ4 collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, mean over the joint",0.3,81176,3643.0,3151.0,5760.0
+TJ4 collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,81176,3986.0,3151.0,5270.0
 TJ4 collars 1.5x0.237 heel 0.5,carriage,apron,0.15,320626,3657.0,3111.0,9840.0
 TJ4 collars 1.5x0.237 heel 0.5,carriage,arms,0.15,320626,3689.0,2031.0,9760.0
 TJ4 collars 1.5x0.237 heel 0.5,carriage,heel of the rolled angle,0.15,320626,4465.0,,8060.0
