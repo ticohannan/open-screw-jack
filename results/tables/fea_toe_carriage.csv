@@ -375,6 +375,12 @@ TJ12 root loss 0.0625 collars 1.5x0.237 groove pjp,carriage,"arms to sleeve weld
 TJ12 root loss 0.0625 collars 1.5x0.237 groove pjp,carriage,toe,0.2,194650,2031.0,2667.0,17720.0
 TJ12 root loss 0.0625 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.2,194650,3860.0,3556.0,5440.0
 TJ12 root loss 0.0625 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,194650,4131.0,3556.0,5080.0
+TJ12 root loss 0.1875 collars 1.5x0.237 groove pjp,carriage,apron,0.2,194498,3950.0,3556.0,9110.0
+TJ12 root loss 0.1875 collars 1.5x0.237 groove pjp,carriage,arms,0.2,194498,4302.0,2500.0,8370.0
+TJ12 root loss 0.1875 collars 1.5x0.237 groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,194498,2570.0,2652.0,8170.0
+TJ12 root loss 0.1875 collars 1.5x0.237 groove pjp,carriage,toe,0.2,194498,2056.0,2667.0,17510.0
+TJ12 root loss 0.1875 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.2,194498,4099.0,3741.0,5120.0
+TJ12 root loss 0.1875 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,194498,4416.0,3741.0,4760.0
 TJ12 sleeve contact,carriage,apron,0.15,383026,3767.0,3556.0,9560.0
 TJ12 sleeve contact,carriage,apron,0.2,191721,3758.0,3556.0,9580.0
 TJ12 sleeve contact,carriage,apron,0.3,79035,3758.0,3556.0,9580.0
