@@ -672,6 +672,12 @@ TJ4 doubler 0.75 weld fillet pad contact,mast and base,mast,0.4,58757,5520.0,404
 TJ4 doubler 0.75 weld fillet pad contact,mast and base,"mast weld, on the throat",0.4,58757,3073.0,3541.0,6830.0
 TJ4 doubler 0.75 weld fillet pad contact,mast and base,pad under the plate,0.4,58757,149.0,43.0,2540.0
 TJ4 doubler 0.75 weld fillet pad contact,mast and base,"pad under the plate, mean over 1 in square",0.4,58757,48.9,43.0,7740.0
+TJ4 front 0.75x8 collars 1.5x0.237 groove pjp,carriage,apron,0.3,97228,2484.0,2333.0,14490.0
+TJ4 front 0.75x8 collars 1.5x0.237 groove pjp,carriage,arms,0.3,97228,5279.0,2031.0,6820.0
+TJ4 front 0.75x8 collars 1.5x0.237 groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,97228,2296.0,2155.0,9150.0
+TJ4 front 0.75x8 collars 1.5x0.237 groove pjp,carriage,toe,0.3,97228,1251.0,1667.0,28770.0
+TJ4 front 0.75x8 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.3,97228,2563.0,2364.0,8190.0
+TJ4 front 0.75x8 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,97228,2750.0,2364.0,7640.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp,carriage,apron,0.2,194882,2085.0,1917.0,17270.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp,carriage,apron,0.3,88304,2085.0,1917.0,17270.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp,carriage,arms,0.2,194882,3804.0,2156.0,9460.0
