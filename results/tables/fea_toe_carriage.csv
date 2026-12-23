@@ -263,11 +263,17 @@ TJ12 collars 1.5x0.237 toe edge groove pjp,carriage,"arms to sleeve weld, from t
 TJ12 collars 1.5x0.237 toe edge groove pjp,carriage,toe,0.2,191869,3076.0,2667.0,11700.0
 TJ12 collars 1.5x0.237 toe edge groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.2,191869,3972.0,3597.0,5290.0
 TJ12 collars 1.5x0.237 toe edge groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,191869,4989.0,3597.0,4210.0
+TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,apron,0.15,354322,5609.0,3556.0,6420.0
 TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,apron,0.2,192023,5595.0,3556.0,6430.0
+TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,arms,0.15,354322,5535.0,2500.0,6500.0
 TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,arms,0.2,192023,4920.0,2500.0,7320.0
+TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.15,354322,3001.0,2652.0,7000.0
 TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,192023,3010.0,2652.0,6980.0
+TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,toe,0.15,354322,3507.0,2667.0,10260.0
 TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,toe,0.2,192023,3485.0,2667.0,10330.0
+TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.15,354322,5575.0,3597.0,3770.0
 TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.2,192023,5657.0,3597.0,3710.0
+TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.15,354322,6014.0,3597.0,3490.0
 TJ12 collars 1.5x0.237 toe tip groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,192023,6100.0,3597.0,3440.0
 TJ12 collars 1.5x0.237 toe tip heel 0.5,carriage,apron,0.15,360300,5602.0,3556.0,6430.0
 TJ12 collars 1.5x0.237 toe tip heel 0.5,carriage,arms,0.15,360300,5535.0,2500.0,6500.0
