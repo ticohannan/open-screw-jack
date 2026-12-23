@@ -540,32 +540,46 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ12 root loss 0.1875 collars 1.5x0.237 groove pjp | carriage | 0.2 in (5.1 mm) | 194,498 | toe | 2,056 | 2,667 | 0.77 | 17,510 lb (77.9 kN) |
 | TJ12 root loss 0.1875 collars 1.5x0.237 groove pjp | carriage | 0.2 in (5.1 mm) | 194,498 | toe to apron groove weld, mean over the joint | 4,099 | 3,741 | 1.10 | 5,120 lb (22.8 kN) |
 | TJ12 root loss 0.1875 collars 1.5x0.237 groove pjp | carriage | 0.2 in (5.1 mm) | 194,498 | toe to apron groove weld, the hardest inch of the joint | 4,416 | 3,741 | 1.18 | 4,760 lb (21.2 kN) |
+| TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 437,287 | apron | 3,765 | 3,556 | 1.06 | 9,560 lb (42.5 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 224,758 | apron | 3,765 | 3,556 | 1.06 | 9,560 lb (42.5 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 92,417 | apron | 3,752 | 3,556 | 1.06 | 9,590 lb (42.7 kN) |
+| TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 437,287 | arms | 4,028 | 2,500 | 1.61 | 8,940 lb (39.8 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 224,758 | arms | 3,493 | 2,500 | 1.40 | 10,310 lb (45.9 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 92,417 | arms | 5,314 | 2,500 | 2.13 | 6,780 lb (30.2 kN) |
+| TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 437,287 | arms to sleeve weld, from the arms' moment at their root | 2,178 | 2,652 | 0.82 | 9,640 lb (42.9 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 224,758 | arms to sleeve weld, from the arms' moment at their root | 2,189 | 2,652 | 0.83 | 9,600 lb (42.7 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 92,417 | arms to sleeve weld, from the arms' moment at their root | 2,208 | 2,652 | 0.83 | 9,510 lb (42.3 kN) |
+| TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 437,287 | mast wall, inside | 6,183 | no hand check | none | 5,660 lb (25.2 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 224,758 | mast wall, inside | 5,793 | no hand check | none | 6,040 lb (26.9 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 92,417 | mast wall, inside | 4,995 | no hand check | none | 7,010 lb (31.2 kN) |
+| TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 437,287 | sleeve collars, outside | 5,401 | no hand check | none | 6,480 lb (28.8 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 224,758 | sleeve collars, outside | 5,422 | no hand check | none | 6,450 lb (28.7 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 92,417 | sleeve collars, outside | 5,395 | no hand check | none | 6,490 lb (28.9 kN) |
+| TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 437,287 | sleeve wall, outside | 2,821 | no hand check | none | 12,410 lb (55.2 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 224,758 | sleeve wall, outside | 2,705 | no hand check | none | 12,940 lb (57.6 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 92,417 | sleeve wall, outside | 2,744 | no hand check | none | 12,750 lb (56.7 kN) |
+| TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 437,287 | toe | 2,236 | 2,667 | 0.84 | 16,100 lb (71.6 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 224,758 | toe | 2,176 | 2,667 | 0.82 | 16,540 lb (73.6 kN) |
 | TJ12 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 92,417 | toe | 2,115 | 2,667 | 0.79 | 17,020 lb (75.7 kN) |
+| TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 466,528 | apron | 3,766 | 3,556 | 1.06 | 9,560 lb (42.5 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 240,602 | apron | 3,765 | 3,556 | 1.06 | 9,560 lb (42.5 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 99,248 | apron | 3,753 | 3,556 | 1.06 | 9,590 lb (42.7 kN) |
+| TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 466,528 | arms | 4,141 | 2,500 | 1.66 | 8,690 lb (38.7 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 240,602 | arms | 3,645 | 2,500 | 1.46 | 9,880 lb (43.9 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 99,248 | arms | 5,456 | 2,500 | 2.18 | 6,600 lb (29.4 kN) |
+| TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 466,528 | arms to sleeve weld, from the arms' moment at their root | 2,235 | 2,652 | 0.84 | 9,400 lb (41.8 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 240,602 | arms to sleeve weld, from the arms' moment at their root | 2,245 | 2,652 | 0.85 | 9,350 lb (41.6 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 99,248 | arms to sleeve weld, from the arms' moment at their root | 2,264 | 2,652 | 0.85 | 9,280 lb (41.3 kN) |
+| TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 466,528 | mast wall, inside | 5,528 | no hand check | none | 6,330 lb (28.2 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 240,602 | mast wall, inside | 5,166 | no hand check | none | 6,770 lb (30.1 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 99,248 | mast wall, inside | 4,781 | no hand check | none | 7,320 lb (32.6 kN) |
+| TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 466,528 | sleeve collars, outside | 4,770 | no hand check | none | 7,340 lb (32.6 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 240,602 | sleeve collars, outside | 4,796 | no hand check | none | 7,300 lb (32.5 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 99,248 | sleeve collars, outside | 4,765 | no hand check | none | 7,350 lb (32.7 kN) |
+| TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 466,528 | sleeve wall, outside | 2,443 | no hand check | none | 14,320 lb (63.7 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 240,602 | sleeve wall, outside | 2,398 | no hand check | none | 14,600 lb (64.9 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 99,248 | sleeve wall, outside | 2,400 | no hand check | none | 14,580 lb (64.9 kN) |
+| TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 466,528 | toe | 2,232 | 2,667 | 0.84 | 16,130 lb (71.7 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 240,602 | toe | 2,151 | 2,667 | 0.81 | 16,730 lb (74.4 kN) |
 | TJ12 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 99,248 | toe | 2,115 | 2,667 | 0.79 | 17,020 lb (75.7 kN) |
 | TJ12 sleeve contact | carriage | 0.15 in (3.8 mm) | 383,026 | apron | 3,767 | 3,556 | 1.06 | 9,560 lb (42.5 kN) |
@@ -999,32 +1013,46 @@ Two linear models of each build: the carriage alone, held sideways where the sle
 | TJ4 pad contact | mast and base | 0.15 in (3.8 mm) | 247,441 | pad under the plate, mean over 1 in (25.4 mm) square | 48 | 43 | 1.12 | 7,890 lb (35.1 kN) |
 | TJ4 pad contact | mast and base | 0.2 in (5.1 mm) | 122,374 | pad under the plate, mean over 1 in (25.4 mm) square | 49 | 43 | 1.14 | 7,690 lb (34.2 kN) |
 | TJ4 pad contact | mast and base | 0.3 in (7.6 mm) | 48,679 | pad under the plate, mean over 1 in (25.4 mm) square | 46 | 43 | 1.06 | 8,280 lb (36.8 kN) |
+| TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 380,435 | apron | 3,239 | 3,111 | 1.04 | 11,110 lb (49.4 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 196,923 | apron | 3,239 | 3,111 | 1.04 | 11,120 lb (49.5 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 80,829 | apron | 3,229 | 3,111 | 1.04 | 11,150 lb (49.6 kN) |
+| TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 380,435 | arms | 2,483 | 2,031 | 1.22 | 14,500 lb (64.5 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 196,923 | arms | 2,374 | 2,031 | 1.17 | 15,160 lb (67.4 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 80,829 | arms | 3,205 | 2,031 | 1.58 | 11,230 lb (50.0 kN) |
+| TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 380,435 | arms to sleeve weld, from the arms' moment at their root | 1,606 | 2,155 | 0.75 | 13,080 lb (58.2 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 196,923 | arms to sleeve weld, from the arms' moment at their root | 1,633 | 2,155 | 0.76 | 12,860 lb (57.2 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 80,829 | arms to sleeve weld, from the arms' moment at their root | 1,663 | 2,155 | 0.77 | 12,620 lb (56.1 kN) |
+| TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 380,435 | mast wall, inside | 5,728 | no hand check | none | 6,110 lb (27.2 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 196,923 | mast wall, inside | 6,237 | no hand check | none | 5,610 lb (25.0 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 80,829 | mast wall, inside | 5,021 | no hand check | none | 6,970 lb (31.0 kN) |
+| TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 380,435 | sleeve collars, outside | 4,392 | no hand check | none | 7,970 lb (35.5 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 196,923 | sleeve collars, outside | 4,436 | no hand check | none | 7,890 lb (35.1 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 80,829 | sleeve collars, outside | 4,357 | no hand check | none | 8,030 lb (35.7 kN) |
+| TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 380,435 | sleeve wall, outside | 2,794 | no hand check | none | 12,530 lb (55.7 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 196,923 | sleeve wall, outside | 2,680 | no hand check | none | 13,060 lb (58.1 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 80,829 | sleeve wall, outside | 2,549 | no hand check | none | 13,730 lb (61.1 kN) |
+| TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 380,435 | toe | 1,819 | 2,222 | 0.82 | 19,790 lb (88.0 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 196,923 | toe | 1,770 | 2,222 | 0.80 | 20,340 lb (90.5 kN) |
 | TJ4 sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 80,829 | toe | 1,736 | 2,222 | 0.78 | 20,740 lb (92.3 kN) |
+| TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 403,956 | apron | 3,239 | 3,111 | 1.04 | 11,110 lb (49.4 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 210,101 | apron | 3,238 | 3,111 | 1.04 | 11,120 lb (49.5 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 87,051 | apron | 3,232 | 3,111 | 1.04 | 11,140 lb (49.6 kN) |
+| TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 403,956 | arms | 2,665 | 2,031 | 1.31 | 13,510 lb (60.1 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 210,101 | arms | 2,585 | 2,031 | 1.27 | 13,930 lb (62.0 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 87,051 | arms | 3,558 | 2,031 | 1.75 | 10,120 lb (45.0 kN) |
+| TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 403,956 | arms to sleeve weld, from the arms' moment at their root | 1,702 | 2,155 | 0.79 | 12,340 lb (54.9 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 210,101 | arms to sleeve weld, from the arms' moment at their root | 1,732 | 2,155 | 0.80 | 12,120 lb (53.9 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 87,051 | arms to sleeve weld, from the arms' moment at their root | 1,772 | 2,155 | 0.82 | 11,850 lb (52.7 kN) |
+| TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 403,956 | mast wall, inside | 5,783 | no hand check | none | 6,050 lb (26.9 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 210,101 | mast wall, inside | 5,230 | no hand check | none | 6,690 lb (29.8 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 87,051 | mast wall, inside | 4,958 | no hand check | none | 7,060 lb (31.4 kN) |
+| TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 403,956 | sleeve collars, outside | 3,948 | no hand check | none | 8,870 lb (39.5 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 210,101 | sleeve collars, outside | 3,979 | no hand check | none | 8,800 lb (39.1 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 87,051 | sleeve collars, outside | 3,937 | no hand check | none | 8,890 lb (39.5 kN) |
+| TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 403,956 | sleeve wall, outside | 2,582 | no hand check | none | 13,550 lb (60.3 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 210,101 | sleeve wall, outside | 2,322 | no hand check | none | 15,070 lb (67.0 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 87,051 | sleeve wall, outside | 2,239 | no hand check | none | 15,630 lb (69.5 kN) |
+| TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.15 in (3.8 mm) | 403,956 | toe | 1,803 | 2,222 | 0.81 | 19,960 lb (88.8 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.2 in (5.1 mm) | 210,101 | toe | 1,766 | 2,222 | 0.79 | 20,380 lb (90.7 kN) |
 | TJ4 sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | carriage | 0.3 in (7.6 mm) | 87,051 | toe | 1,735 | 2,222 | 0.78 | 20,750 lb (92.3 kN) |
 | TJ4 sleeve contact | carriage | 0.15 in (3.8 mm) | 339,190 | apron | 3,236 | 3,111 | 1.04 | 11,120 lb (49.5 kN) |
@@ -1269,20 +1297,20 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ12 | root loss 0.1875 collars 1.5x0.237 groove pjp | toe | 0.2 in (5.1 mm) | 2,056 | 2,145 | 0.96 | 17,510 lb (77.9 kN) |
 | TJ12 | root loss 0.1875 collars 1.5x0.237 groove pjp | toe to apron groove weld, mean over the joint | 0.2 in (5.1 mm) | 4,099 | not run | - | 5,120 lb (22.8 kN) |
 | TJ12 | root loss 0.1875 collars 1.5x0.237 groove pjp | toe to apron groove weld, the hardest inch of the joint | 0.2 in (5.1 mm) | 4,416 | not run | - | 4,760 lb (21.2 kN) |
-| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | apron | 0.2 in (5.1 mm) | 3,765 | 3,766 | 1.00 | 9,560 lb (42.5 kN) |
-| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | arms | 0.2 in (5.1 mm) | 3,493 | 4,380 | 0.80 | 10,310 lb (45.9 kN) |
-| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | arms to sleeve weld, from the arms' moment at their root | 0.2 in (5.1 mm) | 2,189 | not run | - | 9,600 lb (42.7 kN) |
-| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | mast wall, inside | 0.2 in (5.1 mm) | 5,793 | not run | - | 6,040 lb (26.9 kN) |
-| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | sleeve collars, outside | 0.2 in (5.1 mm) | 5,422 | not run | - | 6,450 lb (28.7 kN) |
-| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | sleeve wall, outside | 0.2 in (5.1 mm) | 2,705 | not run | - | 12,940 lb (57.6 kN) |
-| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | toe | 0.2 in (5.1 mm) | 2,176 | 2,145 | 1.01 | 16,540 lb (73.6 kN) |
-| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | apron | 0.2 in (5.1 mm) | 3,765 | 3,766 | 1.00 | 9,560 lb (42.5 kN) |
-| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | arms | 0.2 in (5.1 mm) | 3,645 | 4,380 | 0.83 | 9,880 lb (43.9 kN) |
-| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | arms to sleeve weld, from the arms' moment at their root | 0.2 in (5.1 mm) | 2,245 | not run | - | 9,350 lb (41.6 kN) |
-| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | mast wall, inside | 0.2 in (5.1 mm) | 5,166 | not run | - | 6,770 lb (30.1 kN) |
-| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | sleeve collars, outside | 0.2 in (5.1 mm) | 4,796 | not run | - | 7,300 lb (32.5 kN) |
-| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | sleeve wall, outside | 0.2 in (5.1 mm) | 2,398 | not run | - | 14,600 lb (64.9 kN) |
-| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | toe | 0.2 in (5.1 mm) | 2,151 | 2,145 | 1.00 | 16,730 lb (74.4 kN) |
+| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | apron | 0.15 in (3.8 mm) | 3,765 | 3,770 | 1.00 | 9,560 lb (42.5 kN) |
+| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | arms | 0.15 in (3.8 mm) | 4,028 | 4,728 | 0.85 | 8,940 lb (39.8 kN) |
+| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | arms to sleeve weld, from the arms' moment at their root | 0.15 in (3.8 mm) | 2,178 | not run | - | 9,640 lb (42.9 kN) |
+| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | mast wall, inside | 0.15 in (3.8 mm) | 6,183 | not run | - | 5,660 lb (25.2 kN) |
+| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | sleeve collars, outside | 0.15 in (3.8 mm) | 5,401 | not run | - | 6,480 lb (28.8 kN) |
+| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | sleeve wall, outside | 0.15 in (3.8 mm) | 2,821 | not run | - | 12,410 lb (55.2 kN) |
+| TJ12 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | toe | 0.15 in (3.8 mm) | 2,236 | 2,215 | 1.01 | 16,100 lb (71.6 kN) |
+| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | apron | 0.15 in (3.8 mm) | 3,766 | 3,770 | 1.00 | 9,560 lb (42.5 kN) |
+| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | arms | 0.15 in (3.8 mm) | 4,141 | 4,728 | 0.88 | 8,690 lb (38.7 kN) |
+| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | arms to sleeve weld, from the arms' moment at their root | 0.15 in (3.8 mm) | 2,235 | not run | - | 9,400 lb (41.8 kN) |
+| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | mast wall, inside | 0.15 in (3.8 mm) | 5,528 | not run | - | 6,330 lb (28.2 kN) |
+| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | sleeve collars, outside | 0.15 in (3.8 mm) | 4,770 | not run | - | 7,340 lb (32.6 kN) |
+| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | sleeve wall, outside | 0.15 in (3.8 mm) | 2,443 | not run | - | 14,320 lb (63.7 kN) |
+| TJ12 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | toe | 0.15 in (3.8 mm) | 2,232 | 2,215 | 1.01 | 16,130 lb (71.7 kN) |
 | TJ12 | sleeve contact | apron | 0.15 in (3.8 mm) | 3,767 | 3,770 | 1.00 | 9,560 lb (42.5 kN) |
 | TJ12 | sleeve contact | arms | 0.15 in (3.8 mm) | 2,824 | 4,728 | 0.60 | 12,750 lb (56.7 kN) |
 | TJ12 | sleeve contact | mast wall, inside | 0.15 in (3.8 mm) | 2,413 | not run | - | 14,510 lb (64.5 kN) |
@@ -1420,20 +1448,20 @@ The same models with the load, the supports or the joints made truer to the buil
 | TJ4 | pad contact | base plate | 0.15 in (3.8 mm) | 3,997 | 400 | 9.99 | 9,010 lb (40.1 kN) |
 | TJ4 | pad contact | mast | 0.15 in (3.8 mm) | 5,384 | 4,047 | 1.33 | 6,500 lb (28.9 kN) |
 | TJ4 | pad contact | pad under the plate, mean over 1 in (25.4 mm) square | 0.15 in (3.8 mm) | 48 | 53 | 0.90 | 7,890 lb (35.1 kN) |
-| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | apron | 0.2 in (5.1 mm) | 3,239 | 3,237 | 1.00 | 11,120 lb (49.5 kN) |
-| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | arms | 0.2 in (5.1 mm) | 2,374 | 3,546 | 0.67 | 15,160 lb (67.4 kN) |
-| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | arms to sleeve weld, from the arms' moment at their root | 0.2 in (5.1 mm) | 1,633 | not run | - | 12,860 lb (57.2 kN) |
-| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | mast wall, inside | 0.2 in (5.1 mm) | 6,237 | not run | - | 5,610 lb (25.0 kN) |
-| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | sleeve collars, outside | 0.2 in (5.1 mm) | 4,436 | not run | - | 7,890 lb (35.1 kN) |
-| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | sleeve wall, outside | 0.2 in (5.1 mm) | 2,680 | not run | - | 13,060 lb (58.1 kN) |
-| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | toe | 0.2 in (5.1 mm) | 1,770 | 1,790 | 0.99 | 20,340 lb (90.5 kN) |
-| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | apron | 0.2 in (5.1 mm) | 3,238 | 3,237 | 1.00 | 11,120 lb (49.5 kN) |
-| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | arms | 0.2 in (5.1 mm) | 2,585 | 3,546 | 0.73 | 13,930 lb (62.0 kN) |
-| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | arms to sleeve weld, from the arms' moment at their root | 0.2 in (5.1 mm) | 1,732 | not run | - | 12,120 lb (53.9 kN) |
-| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | mast wall, inside | 0.2 in (5.1 mm) | 5,230 | not run | - | 6,690 lb (29.8 kN) |
-| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | sleeve collars, outside | 0.2 in (5.1 mm) | 3,979 | not run | - | 8,800 lb (39.1 kN) |
-| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | sleeve wall, outside | 0.2 in (5.1 mm) | 2,322 | not run | - | 15,070 lb (67.0 kN) |
-| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | toe | 0.2 in (5.1 mm) | 1,766 | 1,790 | 0.99 | 20,380 lb (90.7 kN) |
+| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | apron | 0.15 in (3.8 mm) | 3,239 | 3,235 | 1.00 | 11,110 lb (49.4 kN) |
+| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | arms | 0.15 in (3.8 mm) | 2,483 | 3,550 | 0.70 | 14,500 lb (64.5 kN) |
+| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | arms to sleeve weld, from the arms' moment at their root | 0.15 in (3.8 mm) | 1,606 | not run | - | 13,080 lb (58.2 kN) |
+| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | mast wall, inside | 0.15 in (3.8 mm) | 5,728 | not run | - | 6,110 lb (27.2 kN) |
+| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | sleeve collars, outside | 0.15 in (3.8 mm) | 4,392 | not run | - | 7,970 lb (35.5 kN) |
+| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | sleeve wall, outside | 0.15 in (3.8 mm) | 2,794 | not run | - | 12,530 lb (55.7 kN) |
+| TJ4 | sleeve 10 in (254 mm) collars 1.5x0.237 sleeve contact play real | toe | 0.15 in (3.8 mm) | 1,819 | 1,812 | 1.00 | 19,790 lb (88.0 kN) |
+| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | apron | 0.15 in (3.8 mm) | 3,239 | 3,235 | 1.00 | 11,110 lb (49.4 kN) |
+| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | arms | 0.15 in (3.8 mm) | 2,665 | 3,550 | 0.75 | 13,510 lb (60.1 kN) |
+| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | arms to sleeve weld, from the arms' moment at their root | 0.15 in (3.8 mm) | 1,702 | not run | - | 12,340 lb (54.9 kN) |
+| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | mast wall, inside | 0.15 in (3.8 mm) | 5,783 | not run | - | 6,050 lb (26.9 kN) |
+| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | sleeve collars, outside | 0.15 in (3.8 mm) | 3,948 | not run | - | 8,870 lb (39.5 kN) |
+| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | sleeve wall, outside | 0.15 in (3.8 mm) | 2,582 | not run | - | 13,550 lb (60.3 kN) |
+| TJ4 | sleeve 12 in (305 mm) collars 1.5x0.237 sleeve contact play real | toe | 0.15 in (3.8 mm) | 1,803 | 1,812 | 1.00 | 19,960 lb (88.8 kN) |
 | TJ4 | sleeve contact | apron | 0.15 in (3.8 mm) | 3,236 | 3,235 | 1.00 | 11,120 lb (49.5 kN) |
 | TJ4 | sleeve contact | arms | 0.15 in (3.8 mm) | 1,902 | 3,550 | 0.54 | 18,930 lb (84.2 kN) |
 | TJ4 | sleeve contact | mast wall, inside | 0.15 in (3.8 mm) | 2,078 | not run | - | 16,840 lb (74.9 kN) |
