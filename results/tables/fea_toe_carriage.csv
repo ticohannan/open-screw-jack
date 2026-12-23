@@ -401,6 +401,14 @@ TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,"toe to apr
 TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.3,112806,2910.0,2698.0,7220.0
 TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,243726,3122.0,2698.0,6730.0
 TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,112806,3139.0,2698.0,6690.0
+TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp side 0.3,carriage,apron,0.3,112977,5162.0,2667.0,6970.0
+TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp side 0.3,carriage,"apron above the stop, side push",0.3,112977,2894.0,,12440.0
+TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp side 0.3,carriage,arms,0.3,112977,8359.0,2500.0,4310.0
+TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp side 0.3,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,112977,2569.0,2652.0,8170.0
+TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp side 0.3,carriage,"sleeve between its end bands, side push",0.3,112977,2801.0,,12500.0
+TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp side 0.3,carriage,toe,0.3,112977,1614.0,2000.0,22310.0
+TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, mean over the joint",0.3,112977,3072.0,2698.0,6840.0
+TJ12 front 0.75x8 sleeve 12 in collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,112977,3390.0,2698.0,6190.0
 TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,apron,0.15,402277,2374.0,2167.0,15160.0
 TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,apron,0.2,219132,2374.0,2167.0,15170.0
 TJ12 front 1x6 collars 1.5x0.237 groove pjp,carriage,apron,0.3,97464,2373.0,2167.0,15170.0
