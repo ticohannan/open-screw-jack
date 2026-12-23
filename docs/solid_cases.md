@@ -368,7 +368,7 @@ Pushed sideways at the seat with the load held (case f17, push mode), the side f
 | short crib, 8 layers, along the base pieces, with the pieces' own weight, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.152 | 0.40 | 0.179 | 0.172 | 0.19 in (4.8 mm) | 1.00 of 1 in (25 mm) | 0.183 | small_step |
 | short crib, 8 layers, along the base pieces, springs 0.5 lb/in | 6,080 lb (27.0 kN) | 0.151 | 0.40 | 0.179 | 0.172 | 0.18 in (4.7 mm) | 0.24 of 1 in (6 mm) | 0.155 | none |
 | short crib, 8 layers, along the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.152 | 0.40 | 0.179 | 0.173 | 0.18 in (4.6 mm) | 1.00 of 1 in (25 mm) | 0.187 | base |
-| short crib, 8 layers, along the base pieces, wood crushing at 632 psi, load 12,591 lb | 12,591 lb (56.0 kN) | no knee reached | 0.40 | 0.179 | - | - | 0.34 of 1 in (9 mm) | 0.138 | none |
+| short crib, 8 layers, along the base pieces, wood crushing at 632 psi, load 12,591 lb | 12,591 lb (56.0 kN) | no knee reached | 0.40 | 0.179 | - | - | 0.28 of 1 in (7 mm) | 0.125 | none |
 | short crib, 8 layers, along the base pieces, load 12,591 lb | 12,591 lb (56.0 kN) | 0.146 | 0.40 | 0.179 | 0.164 | 0.42 in (10.7 mm) | 1.00 of 1 in (25 mm) | 0.159 | base |
 | short crib, 8 layers, across the base pieces, with the pieces' own weight | 6,080 lb (27.0 kN) | 0.139 | 0.40 | 0.179 | 0.173 | 0.16 in (4.1 mm) | 1.00 of 1 in (25 mm) | 0.182 | base |
 | short crib, 8 layers, across the base pieces | 6,080 lb (27.0 kN) | 0.137 | 0.40 | 0.179 | 0.173 | 0.16 in (4.1 mm) | 1.00 of 1 in (25 mm) | 0.180 | base |

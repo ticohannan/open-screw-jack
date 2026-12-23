@@ -3,20 +3,7 @@
  "attempts": [
   {
    "exit": 201,
-   "minutes": 36.8,
-   "errors": [
-    "*ERROR: too many cutbacks",
-    "best solution and residuals are in the frd file"
-   ],
-   "last_step": 1,
-   "last_inc": 6,
-   "last_step_time": 1.0,
-   "progress": 1.0,
-   "rung": "base"
-  },
-  {
-   "exit": 201,
-   "minutes": 41.6,
+   "minutes": 12.7,
    "errors": [
     "*ERROR: increment size smaller than minimum",
     "best solution and residuals are in the frd file"
