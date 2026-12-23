@@ -1,11 +1,11 @@
 build,soil,soil_key,region,q_psf,rating_lb,ground_2x8_pad_lb,ground_pad_B_lb,ground_pad_C_lb,usable_light_lb,usable_best_lb,pad_for_lift,pad_for_turn,pad_for_braced
-TJ4,sand or gravelly soil (code value),sand,North America,2000.0,5610.0,3411.0243055555557,5789.0625,9042.96875,3411.0243055555557,5610.0,the 2x8 pad,pad B,carriage too weak
-TJ4,clay or silt (code value),clay,North America,1500.0,5610.0,2558.2682291666665,4341.796875,6782.2265625,2558.2682291666665,5610.0,pad B,pad C,carriage too weak
-TJ4,"Houston upland clay, typical",hou_typ,Houston,2409.2,5610.0,4108.919878472221,6973.5046875,10893.160156249998,4108.919878472221,5610.0,the 2x8 pad,pad B,carriage too weak
-TJ4,"Houston upland clay, worst",hou_worst,Houston,1085.6,5610.0,1851.5039930555552,3142.303125,4908.523437499999,1851.5039930555552,4908.523437499999,pad B,pad C,carriage too weak
-TJ4,Houston bayou or gully edge,hou_bayou,Houston,666.1,5610.0,1136.0416449652778,1928.0472656250001,3011.7607421875,1136.0416449652778,3011.7607421875,none in the kit,none in the kit,carriage too weak
-TJ12,sand or gravelly soil (code value),sand,North America,2000.0,5050.0,3020.8333333333335,5062.5,8437.5,3020.8333333333335,5050.0,pad B,pad B,carriage too weak
-TJ12,clay or silt (code value),clay,North America,1500.0,5050.0,2265.625,3796.875,6328.125,2265.625,5050.0,pad B,pad C,carriage too weak
-TJ12,"Houston upland clay, typical",hou_typ,Houston,2409.2,5050.0,3638.8958333333326,6098.287499999999,10163.812499999998,3638.8958333333326,5050.0,the 2x8 pad,pad B,carriage too weak
-TJ12,"Houston upland clay, worst",hou_worst,Houston,1085.6,5050.0,1639.708333333333,2747.9249999999997,4579.874999999999,1639.708333333333,4579.874999999999,pad C,pad C,carriage too weak
-TJ12,Houston bayou or gully edge,hou_bayou,Houston,666.1,5050.0,1006.0885416666666,1686.0656250000002,2810.109375,1006.0885416666666,2810.109375,none in the kit,none in the kit,carriage too weak
+TJ4,sand or gravelly soil (code value),sand,North America,2000.0,5270.0,3411.0243055555557,5789.0625,9042.96875,3411.0243055555557,5270.0,the 2x8 pad,pad B,carriage too weak
+TJ4,clay or silt (code value),clay,North America,1500.0,5270.0,2558.2682291666665,4341.796875,6782.2265625,2558.2682291666665,5270.0,pad B,pad C,carriage too weak
+TJ4,"Houston upland clay, typical",hou_typ,Houston,2409.2,5270.0,4108.919878472221,6973.5046875,10893.160156249998,4108.919878472221,5270.0,the 2x8 pad,pad B,carriage too weak
+TJ4,"Houston upland clay, worst",hou_worst,Houston,1085.6,5270.0,1851.5039930555552,3142.303125,4908.523437499999,1851.5039930555552,4908.523437499999,pad B,pad C,carriage too weak
+TJ4,Houston bayou or gully edge,hou_bayou,Houston,666.1,5270.0,1136.0416449652778,1928.0472656250001,3011.7607421875,1136.0416449652778,3011.7607421875,none in the kit,none in the kit,carriage too weak
+TJ12,sand or gravelly soil (code value),sand,North America,2000.0,4960.0,3020.8333333333335,5062.5,8437.5,3020.8333333333335,4960.0,pad B,pad B,carriage too weak
+TJ12,clay or silt (code value),clay,North America,1500.0,4960.0,2265.625,3796.875,6328.125,2265.625,4960.0,pad B,pad C,carriage too weak
+TJ12,"Houston upland clay, typical",hou_typ,Houston,2409.2,4960.0,3638.8958333333326,6098.287499999999,10163.812499999998,3638.8958333333326,4960.0,the 2x8 pad,pad B,carriage too weak
+TJ12,"Houston upland clay, worst",hou_worst,Houston,1085.6,4960.0,1639.708333333333,2747.9249999999997,4579.874999999999,1639.708333333333,4579.874999999999,pad C,pad C,carriage too weak
+TJ12,Houston bayou or gully edge,hou_bayou,Houston,666.1,4960.0,1006.0885416666666,1686.0656250000002,2810.109375,1006.0885416666666,2810.109375,none in the kit,none in the kit,carriage too weak

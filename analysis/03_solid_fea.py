@@ -1902,7 +1902,7 @@ if want("f20"):
             key = f"{key} collars {F20_COL.replace(',', 'x')}"
         F20_SLV = os.environ.get("OSJ_F20_SLEEVE", "")            # "contact": the sleeve bears on a length of mast through contact, not on ideal supports
         if F20_SLV:
-            key = f"{key} sleeve {F20_SLV}" + (" play real" if os.environ.get("OSJ_F20_PLAY") else "")
+            key = f"{key} sleeve {F20_SLV}" + (" play real" if os.environ.get("OSJ_F20_PLAY") else "") + (f" pipes {float(os.environ['OSJ_F20_PIPE_H']):g}" if os.environ.get("OSJ_F20_PIPE_H") else "")
         F20_WELD = os.environ.get("OSJ_F20_WELD", "")             # "fillet": the mast stands on the base plate unfused and is joined only by its fillet weld, modeled as a ring
         if F20_WELD:
             key = f"{key} weld {F20_WELD}"
@@ -1924,9 +1924,11 @@ if want("f20"):
         if F20_SIDE:                                                 # apron's side held where a swing guide stands at full lift (toe.GUIDE_LAP of the apron's foot): the carriage pushed sideways against its stop
             assert not os.environ.get("OSJ_F20_SLEEVE") and not F20_RELIEF, "OSJ_F20_SIDE runs on the carriage held at its bands"
             key = f"{key} side {F20_SIDE:g}"
-        F20_PLAY = os.environ.get("OSJ_F20_PLAY", "")               # "real" (with OSJ_F20_SLEEVE=contact): the mast at its own diameter, tilted in the sleeve until it touches at both ends, as the play leaves it under load
+        F20_PIPE_H = float(os.environ.get("OSJ_F20_PIPE_H", "0") or 0)   # in: element size on the sleeve, its collars and the leaning mast alone (with OSJ_F20_PLAY=real), finer than OSJ_F20_H: the mast-wall reading
+        F20_PLAY = os.environ.get("OSJ_F20_PLAY", "")                    # under the sleeve's ends is the one that keeps moving with the mesh. Rows are labeled "pipes <size>".               # "real" (with OSJ_F20_SLEEVE=contact): the mast at its own diameter, tilted in the sleeve until it touches at both ends, as the play leaves it under load
         if F20_PLAY:
             assert F20_PLAY == "real" and os.environ.get("OSJ_F20_SLEEVE") == "contact", "OSJ_F20_PLAY=real goes with OSJ_F20_SLEEVE=contact"
+        assert not F20_PIPE_H or F20_PLAY, "OSJ_F20_PIPE_H goes with OSJ_F20_PLAY=real"
         F20_FIXALL = os.environ.get("OSJ_F20_FIXALL") == "1"         # with OSJ_F20_RELIEF: the two bands and the seat held in all three directions (a fixed support, which every program has)
         if F20_FIXALL:
             assert F20_RELIEF, "OSJ_F20_FIXALL goes with OSJ_F20_RELIEF"
@@ -1945,12 +1947,12 @@ if want("f20"):
             ktag = key.replace(" ", "_").replace("+", "f").replace(".", "p")
             if F20_ONLY != "mast":
                 # ---- the carriage ----
-                tag = f"f20_{ktag}_carriage_{int(round(h * 1000))}"; s = fea.Solid(tag, FEA / tag)
+                tag = f"f20_{ktag}_carriage_{int(round(h * 1000))}"; s = fea.Solid(tag, FEA / tag); hp = F20_PIPE_H or h
                 if F20_RELIEF:
                     for z0_, L_, ri_ in ((zs, toe.SLEEVE_END, sl.ID / 2), (zs + toe.SLEEVE_END, c.sleeve_len - 2 * toe.SLEEVE_END, sl.ID / 2 + F20_RELIEF), (zs + c.sleeve_len - toe.SLEEVE_END, toe.SLEEVE_END, sl.ID / 2)):
                         s.cyl(z0_, L_, sl.OD / 2, "STEEL", h, x=c.x_mast, r_in=ri_)
                 else:
-                    s.cyl(zs, c.sleeve_len, sl.OD / 2, "STEEL", h, x=c.x_mast, r_in=sl.ID / 2)
+                    s.cyl(zs, c.sleeve_len, sl.OD / 2, "STEEL", hp, x=c.x_mast, r_in=sl.ID / 2)
                 for sg in (1, -1):
                     y0 = sl.OD / 2 - 0.08 if sg > 0 else -sl.OD / 2 + 0.08 - ta                                # let into the sleeve's wall: the weld
                     s.box(c.x_mast - sl.OD / 2, y0, za, c.arm_len, ta, ha, "STEEL", h)
@@ -1980,7 +1982,7 @@ if want("f20"):
                 if F20_COL:
                     cl_, ct_ = (float(v) for v in F20_COL.split(","))
                     for z0_ in (zs, zs + c.sleeve_len - cl_):
-                        s.cyl(z0_, cl_, sl.OD / 2 + ct_, "STEEL", h, x=c.x_mast, r_in=sl.OD / 2)
+                        s.cyl(z0_, cl_, sl.OD / 2 + ct_, "STEEL", hp, x=c.x_mast, r_in=sl.OD / 2)
                 GAPS = 0.005                                                    # in, radial gap in the contact model (the real play only tilts the carriage: toe.py slop)
                 if F20_SLV == "contact" and F20_PLAY:                           # the mast at its own size, leaning in the sleeve: it touches the bore's back at the top end and its front at the bottom end
                     from scipy.optimize import brentq
@@ -1988,7 +1990,7 @@ if want("f20"):
                     TILT = brentq(lambda a: L_ / 2 * math.tan(a) + r_ / math.cos(a) - R_, 0.0, 0.2) - 2e-4 / (L_ / 2)      # short of touching by 0.0002 in at each end
                     mt_ = s.occ.cut([(3, s.occ.addCylinder(c.x_mast, 0, zs - 1.0, 0, 0, L_ + 2.0, r_))], [(3, s.occ.addCylinder(c.x_mast, 0, zs - 2.0, 0, 0, L_ + 4.0, m.ID / 2))])[0][0][1]
                     s.occ.rotate([(3, mt_)], c.x_mast, 0.0, zs + L_ / 2, 0, 1, 0, -TILT)
-                    s.vols.append((mt_, "MAST", h))
+                    s.vols.append((mt_, "MAST", hp))
                 elif F20_SLV == "contact":                                      # a length of mast inside the sleeve, held at both ends
                     s.cyl(zs - 1.0, c.sleeve_len + 2.0, sl.ID / 2 - GAPS, "MAST", h, x=c.x_mast, r_in=m.ID / 2 - (m.OD / 2 - (sl.ID / 2 - GAPS)))
                 nn, ne = s.mesh(hmax=2 * h)

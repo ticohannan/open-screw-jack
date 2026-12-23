@@ -162,12 +162,13 @@ TOOLS = [
               "pushed across the base pieces it is the same or a little lower, and the lower is used. "
               "A second model of the push (every piece a rigid body in the plane of the push, every crossing a strip that only pushes, elastic or crushing at the mean crushing stress of wet lumber): "
               "six cribs run through the unloading of the windward crossings to their peak, under the solid pushes' load and under each build's allowed load; a hand figure for tipping on crushed strips beside it. "
-              "The side force in the build table is the lower of the solid reading and this model's peak under the allowed load.",
+              "The side force in the build table is the lower of the solid reading and this model's peak under the allowed load. "
+              "Solid pushes under the allowed load with wood that crushes at the same stress: the 4-layer short crib's knee is within 2 % of the rigid-piece peak; the 8-layer short crib's push stopped at 0.34 in, above it.",
          missing="The solid push model has elastic wood and a soft spring on each loose piece, and it was pushed under 6,080 lb only, so nothing past its knee is counted. The long cribs' solid pushes "
                  "stop early where the windward crossings unload (0.96 to 1.14 of the hand figure for that), when the stack goes from four crossings to two at once; each long crib is rated on that stop as its tipping onset. "
                  "The rigid-piece model runs past that point and gains only a few per cent before the load's lean takes the side force down, so the onset is close to the most a long crib holds. "
                  "That model is a plane model of rigid pieces: its strips' stiffness, their slope after crushing and the friction are assumed values, the pieces do not bend, a push along a diagonal is not covered, "
-                 "and it has not been run with stiffer or softer strips. Rough-sawn or mixed lumber. No test."),
+                 "and it has not been run with stiffer or softer strips. The long cribs have no solid push with crushing wood (the 8-layer one would not take its first push increment). Rough-sawn or mixed lumber. No test."),
     dict(id="toe_carriage", title="Toe-jack carriage for a bottle jack", page="tools/toe_carriage.md",
          done="Two builds sized by a search over stock sizes for two bought bottle jacks. Hand: toe plate, apron, arms, mast, the mast's and the arms' welds, wood bearing under the toe and under the base plate, "
               "base plate bending, the jack's force with a greased and a dry mast, and whether a dry sleeve locks. Solid: two linear models of each build on three meshes (the carriage held where the sleeve bears on "
@@ -181,7 +182,9 @@ TOOLS = [
                  "The toe-to-apron groove weld limits TJ12: read by the inch the hardest inch is 1.16 times the hand figure (the hand check spreads the joint's force and moment evenly along its 6 in), 17 % under its target. "
                  "The model's unfused root (1/8 in each side of the apron's mid-plane) is an assumed value for a 70 A arc. "
                  "The wing's root weld is over its allowable at the sizing force by 5 % (TJ4) and 13 % (TJ12) on its hardest inch, 1.43 to 1.45 times the even hand figure: the guide is 2 in wide on a 5 in wing; the wing has not been changed. "
-                 "The real play roughly doubles the readings on the mast's inside wall and the collars against the tight-fit model, and the mast-wall reading is still rising with the mesh (0.3 to 0.2 in); it is rated on as it stands. "
+                 "The real play roughly doubles the readings on the mast's inside wall and the collars against the tight-fit model, and the mast-wall reading is still rising about 6 % a mesh level at 0.15 in (collars settled); it is rated on as it stands and now limits both builds. "
+                 "Trials not adopted yet: a 1 x 6 in or 3/4 x 8 in front bar puts TJ12's groove weld over its target (settled on three meshes); a 10 or 12 in sleeve lowers the mast-wall reading (also still rising); "
+                 "a 7 in wing brings its root weld under its allowable with the push at the middle of the guide. "
                  "The guides: a solid model of one guide (case f23) on meshes down to 0.03 in reads the 2 x 2 x 3/8 angle the builds use at 0.78 to 0.87 of first yield at the "
                  "sizing force, pushed at the leg's middle or its heel, 1.6 to 1.8 times the hand figure; the 2 x 2 x 1/4 angle first chosen read 1.3 to 1.4 and was dropped. The same guides, and each build's carriage held at the sleeve's end bands and the seat (all fixed, a stiffer support than the rated model), were modeled in a second program (`solidworks/`): the carriage's toe-end movement and the toe and apron stresses agree within 1 %. The carriages were then run there with the supports they are rated on (bands held sideways only, the seat vertically only): movement and both stresses within 0.3 % of this repo's model. "
                  "Linear models, welds as full-strength joints. The arms' reading where they meet the sleeve is above the hand figure and on TJ12 has not settled with the mesh (it does not govern). "
@@ -283,6 +286,21 @@ NOT_APPLICABLE = {"head": lambda b: b == "TC",        # its cap plate lies flat 
 # How the designs got here: one entry when an analysis result changes a design, a rating or a model, or shows an earlier result was wrong.
 # Newest first. `was` and `now` are what a reader would have seen on the pages before and after.
 HISTORY = [
+    dict(date="2026-12-23", item="toe-jack carriages TJ12 and TJ4: rating", kind="rating",
+         was="TJ12 5,050 lb (groove weld read by the inch), TJ4 5,610 lb (mast wall with the real play, 0.2 in mesh).",
+         now="TJ12 4,960 lb and TJ4 5,270 lb, both on the mast's inside wall with the mast leaning in the sleeve, 0.15 in mesh. The reading is still rising about 6 % a mesh level.",
+         why="The 0.15 in level of the real-play model ran. It is the lowest reading over the cases rated on; the groove weld (5,050 and 5,760 lb) is settled.",
+         page="tools/toe_carriage.md"),
+    dict(date="2026-12-23", item="long crib, 8 layers: side force", kind="rating",
+         was="0.19 of the load, from the solid push under 6,080 lb (where it stopped as the windward crossings unloaded).",
+         now="0.18 of the load: the same push under the allowed load (14,528 lb, elastic wood) stopped at 0.34 in with 0.178.",
+         why="The lowest of the solid pushes is used; the rigid-piece model reads 0.20 for this crib.",
+         page="tools/cribs.md"),
+    dict(date="2026-12-23", item="short cribs: side force under the allowed load", kind="result confirmed",
+         was="The short cribs' side force (0.29 and 0.13 of the load) rested on the rigid-piece model and a hand figure.",
+         now="A solid push of the 4-layer short crib under 15,000 lb with wood crushing at 632 psi has its knee at 0.286 (rigid pieces 0.291); with elastic wood it peaks at 0.374. The 8-layer crib's crushing push stopped at 0.34 in with 0.138 (rigid pieces 0.128).",
+         why="A check of the second model by the solid model with the same crushing stress and load.",
+         page="tools/cribs.md"),
     dict(date="2026-12-21", item="toe-jack carriages TJ12 and TJ4: rating", kind="rating",
          was="TJ12 5,840 lb, limited by the hand check of its toe-to-apron groove weld; TJ4 5,680 lb, limited by wood bearing under the toe. The sleeve was modeled as a tight fit on the mast.",
          now="TJ12 5,050 lb: the groove weld modeled as built and read by the inch (hardest inch 4,162 psi per 1,000 lb at 0.15 in, hand 3,597). TJ4 5,610 lb: the mast's inside wall with the mast leaning in the sleeve by its real play (0.2 in mesh, still rising with the mesh). With the beam on the toe's tip or edge the groove weld gives 3,440 and 4,210 lb (TJ12), 4,140 and 4,630 lb (TJ4).",
