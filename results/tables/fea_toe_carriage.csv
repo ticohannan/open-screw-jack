@@ -233,12 +233,19 @@ TJ12 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"mast wall, 
 TJ12 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"sleeve collars, outside",0.3,196183,6158.0,,5680.0
 TJ12 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"sleeve wall, outside",0.3,196183,3224.0,,10860.0
 TJ12 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,toe,0.3,196183,2115.0,2667.0,17020.0
+TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,apron,0.2,205933,4576.0,3556.0,7870.0
 TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,apron,0.3,83610,4585.0,3556.0,7850.0
+TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,arms,0.2,205933,4990.0,2500.0,7210.0
 TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,arms,0.3,83610,5456.0,2500.0,6600.0
+TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,205933,2103.0,2652.0,9990.0
 TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,83610,2120.0,2652.0,9910.0
+TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,"mast wall, inside",0.2,205933,6944.0,,5040.0
 TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,"mast wall, inside",0.3,83610,6205.0,,5640.0
+TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,"sleeve collars, outside",0.2,205933,6165.0,,5680.0
 TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,"sleeve collars, outside",0.3,83610,6104.0,,5730.0
+TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,"sleeve wall, outside",0.2,205933,3105.0,,11270.0
 TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,"sleeve wall, outside",0.3,83610,3320.0,,10540.0
+TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,toe,0.2,205933,3123.0,2667.0,11530.0
 TJ12 collars 1.5x0.237 sleeve contact play real toe edge,carriage,toe,0.3,83610,3133.0,2667.0,11490.0
 TJ12 collars 1.5x0.237 sleeve contact play real toe tip,carriage,apron,0.2,205710,5596.0,3556.0,6430.0
 TJ12 collars 1.5x0.237 sleeve contact play real toe tip,carriage,apron,0.3,83786,5577.0,3556.0,6460.0
