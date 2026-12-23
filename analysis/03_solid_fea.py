@@ -55,6 +55,10 @@ def limit3(f, u):
 def merge_rows(name, df, keys):
     """Write df into results/tables/<name>, replacing rows with the same keys and keeping the others."""
     old = pd.read_csv(TAB / name) if (TAB / name).exists() else pd.DataFrame()
+    df = df.copy()
+    for k in keys:                       # a key the table has but this row doesn't set (e.g. crush_psi on an elastic push) is an empty cell
+        if k not in df.columns:
+            df[k] = pd.NA
     if len(old) and all(k in old.columns for k in keys):
         kk = lambda d: d[keys].astype(object).where(d[keys].notna(), "").astype(str).agg("|".join, axis=1)   # an empty cell must become text too
         old = old[~kk(old).isin(set(kk(df)))]
