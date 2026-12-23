@@ -419,11 +419,17 @@ TJ12 front 1x6 collars 1.5x0.237 toe tip groove pjp,carriage,"arms to sleeve wel
 TJ12 front 1x6 collars 1.5x0.237 toe tip groove pjp,carriage,toe,0.2,216473,2020.0,1500.0,17820.0
 TJ12 front 1x6 collars 1.5x0.237 toe tip groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.2,216473,3234.0,2197.0,6490.0
 TJ12 front 1x6 collars 1.5x0.237 toe tip groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,216473,3481.0,2197.0,6030.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,apron,0.2,236432,2374.0,2167.0,15160.0
 TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,apron,0.3,105025,2373.0,2167.0,15170.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,arms,0.2,236432,4400.0,2625.0,8180.0
 TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,arms,0.3,105025,6602.0,2625.0,5450.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,236432,2669.0,2785.0,7870.0
 TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,105025,2702.0,2785.0,7770.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,toe,0.2,236432,1172.0,1500.0,30710.0
 TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,toe,0.3,105025,1191.0,1500.0,30230.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.2,236432,2319.0,2197.0,9060.0
 TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.3,105025,2341.0,2197.0,8970.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,236432,2483.0,2197.0,8460.0
 TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,105025,2511.0,2197.0,8360.0
 TJ12 pad contact,mast and base,base plate,0.15,299894,4516.0,4934.0,7970.0
 TJ12 pad contact,mast and base,base plate,0.2,147982,4431.0,4934.0,8130.0
