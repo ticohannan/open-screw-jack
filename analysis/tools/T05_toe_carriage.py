@@ -453,20 +453,23 @@ if RTF.exists():
           "Two readings of the hardest inch are printed. *Fixed inches* cuts the root into 1 in bands from one end; *moving inch* slides the same 1 in window along the root in 0.1 in steps and takes the highest. "
           "The fixed bands split a peak that falls on a band's edge, which happens for wings an odd number of inches long, so they read low there; the moving inch is the figure to use. "
           "Shares are of the weld's allowable at the sizing force on the guide.", "",
-          "| build | wing | pushed at | fixed inches, share by mesh | moving inch, share | moving inch centered at |", "|---|---|---|---|---|---|"]
+          "| build | wing | guide angle | pushed at | fixed inches, share by mesh | moving inch, share | moving inch centered at |", "|---|---|---|---|---|---|---|"]
+    A0 = f"{toe.ANGLE_2X2['leg']:g} x {toe.ANGLE_2X2['leg']:g} x {toe.ANGLE_2X2['t']:g}"; rt["angle"] = rt["angle"].fillna(A0)
+    aname = lambda a_: " x ".join(frac(float(v)) for v in a_.split(" x ")) + " in" + (" (as built)" if a_ == A0 else "")
     wlen = lambda b_: float(b_.split(" wing ")[1].split("x")[0]) if " wing " in b_ else toe.WING[0]
-    for (b_, at_), d_ in sorted(rt.groupby(["build", "push_at"]), key=lambda kv: (kv[0][0].split(" ")[0], wlen(kv[0][0]), kv[0][1])):
+    for (b_, an_, at_), d_ in sorted(rt.groupby(["build", "angle", "push_at"]), key=lambda kv: (kv[0][0].split(" ")[0], wlen(kv[0][0]), kv[0][1] != A0, kv[0][1], kv[0][2])):
         k_ = b_.split(" ")[0]; wl = b_.split(" wing ")[1] if " wing " in b_ else f"{toe.WING[0]:g}x{toe.WING[1]:g}"
         d_ = d_.sort_values("mesh_h_in", ascending=False); s_ = d_[d_[SL].notna()] if SL in d_ else d_.iloc[:0]
-        L.append(f"| {k_} | {wl.split('x')[0]} in" + (" (as built)" if " wing " not in b_ else "") + f" | {at_} | " + ", ".join(f"{v:.2f} at {m:g} in" for m, v in zip(d_.mesh_h_in, d_[FX]))
+        L.append(f"| {k_} | {wl.split('x')[0]} in" + (" (as built)" if " wing " not in b_ else "") + f" | {aname(an_)} | {at_} | " + ", ".join(f"{v:.2f} at {m:g} in" for m, v in zip(d_.mesh_h_in, d_[FX]))
                  + " | " + (f"{s_[SL].iloc[-1]:.2f} at {s_.mesh_h_in.iloc[-1]:g} in | {s_['sliding inch at x, in'].iloc[-1]:+.1f} in from the wing's middle" if len(s_) else "not read | -") + " |")
     if SL in rt and rt[SL].notna().any():
-        hl = rt[(rt.push_at == "heel") & rt[SL].notna()]; hl = hl.loc[hl.groupby("build").mesh_h_in.idxmin()]
+        hl = rt[(rt.push_at == "heel") & rt[SL].notna()]; hl = hl.loc[hl.groupby(["build", "angle"]).mesh_h_in.idxmin()]; under = hl[hl[SL] <= 1.0]
         over = hl[hl[SL] > 1.0]
         L += ["", "Method: solid FE (case f23 with its root option), linear, quadratic tetrahedra, meshes as listed; nodal forces through the root summed per inch and put on the weld's throat with their moment about the root's middle "
               "(`results/tables/fea_toe_guides_root.csv`; the force through the root is printed there and sums to the push). The even hand figure is in the same table. "
-              + (("**With the push at the heel the moving inch is over the weld's allowable on: " + "; ".join(f"{b_.split(' ')[0]} " + (f"with a {wlen(b_):g} in wing" if ' wing ' in b_ else 'as built') + f" ({v_:.2f})" for b_, v_ in sorted(zip(over.build, over[SL]), key=lambda t_: (t_[0].split(' ')[0], wlen(t_[0])))) + ".** ") if len(over) else "No build is over the weld's allowable on the moving inch. ")
-              + "A longer wing lowers the reading by less with each added inch, because the push enters the root over a short length near the guide. The moving inch has been read on one mesh only; the fixed inches rise a few hundredths with each finer mesh. "
+              + (("**With the push at the heel the moving inch is over the weld's allowable on: " + "; ".join(f"{b_.split(' ')[0]} " + (f"with a {wlen(b_):g} in wing" if ' wing ' in b_ else 'as built') + ("" if a_ == A0 else f" and {aname(a_)} guides") + f" ({v_:.2f})" for b_, a_, v_ in sorted(zip(over.build, over.angle, over[SL]), key=lambda t_: (t_[0].split(' ')[0], wlen(t_[0]), t_[1]))) + ".** ") if len(over) else "No build is over the weld's allowable on the moving inch. ")
+              + (("Under it: " + "; ".join(f"{b_.split(' ')[0]} " + (f"with a {wlen(b_):g} in wing" if ' wing ' in b_ else 'as built') + ("" if a_ == A0 else f" and {aname(a_)} guides") + f" ({v_:.2f})" for b_, a_, v_ in sorted(zip(under.build, under.angle, under[SL]), key=lambda t_: (t_[0].split(' ')[0], wlen(t_[0]), t_[1]))) + ". ") if len(under) else "")
+              + "A longer wing lowers the reading by less with each added inch, because the push enters the root over a short length near the guide. A guide angle with longer legs spreads the push over more of the root and lowers it further; such an angle is a trial, and its own stress and its fit beside the apron have not been checked. The moving inch has been read on one mesh only; the fixed inches rise a few hundredths with each finer mesh. "
               "The guide is not in the lifting load path, so this does not change a rating; it is open, and listed under what is not done.", ""]
 L += ["## Why these sizes", "",
       "From a search over stock sizes: mast pipe 2, 2-1/2 or 3 in; sleeve 6, 8 or 10 in; arms 3 x 3/8, 4 x 3/8 or 4 x 1/2; front bar 4 or 6 in wide, 1/2 or 3/4 thick; lip 1-1/2 to 3 in; base bar 6 or 8 in wide, 3/8 to 3/4 thick, "
@@ -520,7 +523,7 @@ L += ["Steel from a Houston steel yard that sells cut lengths over the counter (
       "- The beam: lifted on 3 in of its edge it can split or roll; that check is not made.",
       "- Sideways stability across the base plate, and use on a slope.",
       "- The jack's real dimensions: the ram's place on the base and the stroke are assumed, and the 12 ton jack's regular price was not read (a member coupon price was).",
-      "- The root weld of the wing under each guide is over its allowable at the sizing force on its hardest inch (the table under \"Root of a wing\"), and a longer wing alone does not cure it on TJ12. A thicker wing, a deeper groove or a wider foot on the guide has not been run.",
+      "- The root weld of the wing under each guide is over its allowable at the sizing force on its hardest inch (the table under \"Root of a wing\"), and a longer wing alone does not cure it on TJ12. A longer wing with a wider guide angle reads under the allowable on one coarse mesh; it is not adopted, and the wider angle itself is unchecked.",
       "- The trial builds (front bar, arms, sleeve length, collars) are on two meshes at most and none is adopted.",
       "- A version with no welds was screened by hand and is a different tool: it needs a square mast, a sleeve built of two cheek plates with cross bolts in place of the pipe, and a rolled angle for the toe. None of the solid models here apply to it; it is not a build."]
 from osj.units import dual
