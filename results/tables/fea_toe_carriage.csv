@@ -1411,6 +1411,13 @@ TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"
 TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve collars, outside",0.3,87524,4636.0,,7550.0
 TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve wall, outside",0.3,87524,2692.0,,13000.0
 TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,toe,0.3,87524,978.0,1250.0,36820.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real toe tip,carriage,apron,0.3,86195,2808.0,1917.0,12820.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real toe tip,carriage,arms,0.3,86195,3965.0,2156.0,9080.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real toe tip,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,86195,2145.0,2287.0,9790.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real toe tip,carriage,"mast wall, inside",0.3,86195,6339.0,,5520.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real toe tip,carriage,"sleeve collars, outside",0.3,86195,5554.0,,6300.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real toe tip,carriage,"sleeve wall, outside",0.3,86195,3164.0,,11060.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real toe tip,carriage,toe,0.3,86195,1750.0,1250.0,20570.0
 TJ4 pad contact,mast and base,base plate,0.15,247441,3997.0,4479.0,9010.0
 TJ4 pad contact,mast and base,base plate,0.2,122374,3831.0,4479.0,9400.0
 TJ4 pad contact,mast and base,base plate,0.3,48679,3884.0,4479.0,9270.0
