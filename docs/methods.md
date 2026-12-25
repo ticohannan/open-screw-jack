@@ -255,6 +255,7 @@ the published tables are made on Linux with 2.21) and compared table by table wi
 
 ## Changelog
 
+- 2026-12-25: case f23's root reading (`OSJ_F23_ROOT=pjp`) gains a moving inch: the same 1 in window slid along the root in 0.1 in steps, beside the fixed 1 in bands. The fixed bands split a peak that sits on a band's edge (wings an odd number of inches long) and read low there; the toe-carriage page uses the moving inch. Rows written before this change have the fixed bands only.
 - 2026-12-24: a case whose name is over 96 characters gets a short solver file name (its first 40 characters and 8 of the name's SHA-1; `Solid.job_name`); the case folder keeps the full name. On Windows the solver stopped at once, without a message, when folder and file name together passed 260 characters. Cases already solved under their long names are read as before.
 - 2026-12-24: case f20 gains the trial value `OSJ_F20_ARM=t,h` (the two arms' flat bar), labeled in its rows like the other trial values.
 - 2026-12-23: case f20 gains `OSJ_F20_PIPE_H` (with `OSJ_F20_PLAY=real`): a finer element size on the sleeve, its collars and the leaning mast alone, the rest of the carriage at `OSJ_F20_H`; rows are labeled "pipes <size>" and are not rated on until read against the uniform meshes.

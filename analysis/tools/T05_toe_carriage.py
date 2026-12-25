@@ -10,7 +10,7 @@
 # solid-model results are those of case f20 (`analysis/03_solid_fea.py`).
 
 # %%
-import sys, pathlib, math, json
+import sys, pathlib, math, json, re
 ROOT = pathlib.Path(__file__).resolve().parents[2] if "__file__" in globals() else pathlib.Path.cwd()
 sys.path.insert(0, str(ROOT))
 import pandas as pd
@@ -294,6 +294,50 @@ if len(fe):
                 base = f"{m0.fe_psi_per_kip.iloc[0]:,.0f} | {r.fe_psi_per_kip / m0.fe_psi_per_kip.iloc[0]:.2f}" if len(m0) else "not run | -"
                 L.append(f"| {b0} | {k[len(b0) + 1:]} | {r.where} | {r.mesh_h_in:g} in | {r.fe_psi_per_kip:,.0f} | {base} | {lbf(round(r.first_yield_lb, -1))} |")
         L += [""]
+    # ### Trial builds: other front bars, arms, sleeve lengths and collars, each read at its lowest part per load case
+    lab_re = re.compile(r"^(?P<b>\S+)(?: front (?P<front>\S+))?(?: arms (?P<arms>\S+))?(?: sleeve (?P<sl>[\d.]+) in)?(?: collars (?P<col>\S+))?(?: doubler \S+)?(?: (?P<case>.*))?$")
+    CASES = {"groove pjp": "straight lift", "groove pjp side 0.3": "with the side push", "toe tip groove pjp": "beam on the tip", "toe edge groove pjp": "beam on the edge",
+             "sleeve contact play real": "sleeve's real play", "sleeve contact play real toe tip": "real play, beam on the tip", "sleeve contact play real toe edge": "real play, beam on the edge"}
+    def dims(s_):
+        a_, b_ = s_.split("x"); return f"{frac(float(a_))} x {frac(float(b_))} in"
+    trial = {}
+    for k in fe[fe.model == "carriage"].build.unique():
+        m_ = lab_re.match(k); d_ = m_.groupdict() if m_ else None
+        if not d_ or d_["b"] not in toe.BUILDS:
+            continue
+        cs_ = d_["case"] or ""; pipes = re.search(r" pipes ([\d.]+)", cs_); cs_ = re.sub(r" pipes [\d.]+", "", cs_)
+        if cs_ not in CASES:
+            continue
+        c0 = toe.BUILDS[d_["b"]]; col0 = f"{c0.collar[0]:g}x{c0.collar[1]:g}" if c0.collar else None
+        geo = (d_["b"], d_["front"], d_["arms"], d_["sl"], d_["col"] if d_["col"] != col0 else None)
+        trial.setdefault(geo, {}).setdefault(cs_, []).append((k, float(pipes.group(1)) if pipes else None))
+    if any(any(g_[1:]) for g_ in trial):
+        def cell(runs):
+            out = []; uni = [k for k, p_ in runs if p_ is None]
+            if uni:
+                g_ = fe[(fe.build == uni[0]) & (fe.model == "carriage") & fe.first_yield_lb.notna()]; hs = sorted(g_.mesh_h_in.unique())
+                lo = g_[g_.mesh_h_in == hs[0]].sort_values("first_yield_lb").iloc[0]; s_ = f"{lo['where']}, {lbf(round(lo.first_yield_lb, -1))} at {hs[0]:g} in"
+                if len(hs) > 1:
+                    s_ += f" ({lbf(round(g_[g_.mesh_h_in == hs[1]].first_yield_lb.min(), -1))} at {hs[1]:g} in)"
+                out.append(s_)
+            pp = sorted(((p_, fe[(fe.build == k) & (fe.model == "carriage")].first_yield_lb.min()) for k, p_ in runs if p_ is not None), reverse=True)
+            if pp:
+                out.append("pipes alone at " + ", ".join(f"{p_:g} in: {lbf(round(v_, -1))}" for p_, v_ in pp))
+            return "; ".join(out) if out else "not run"
+        L += ["### Trial builds", "",
+              "Other front bars, arms, sleeve lengths and sleeve collars, run in the same carriage model as the harder cases above. **None is adopted: the cut lists, drawings and ratings on this page are the builds as defined.** "
+              "Each cell is the lowest part of that run and its first yield on the finest mesh run; in parentheses, the lowest first yield of the same run on the next coarser mesh, which may be at another part. Where the two differ by more than a tenth the run is not settled. "
+              "\"Pipes alone\" is the real-play run with only the mast, sleeve and collars meshed finer (the rest at 0.3 in); it reads the mast wall and the collars and is not a rating. "
+              "A part not named in a row is as built.", "",
+              "| build | changed | " + " | ".join(CASES.values()) + " |", "|---|" + "---|" * (len(CASES) + 1)]
+        for geo in sorted(trial, key=lambda g_: (g_[0], [x or "" for x in g_[1:]])):
+            b_, fr_, ar_, sl_, co_ = geo
+            what = ", ".join(x for x in [f"front bar {dims(fr_)}" if fr_ else "", f"arms {dims(ar_)}" if ar_ else "", f"sleeve {float(sl_):g} in" if sl_ else "", f"collars {co_.split('x')[0]} in long, {co_.split('x')[1]} in wall" if co_ else ""] if x) or "as built"
+            L.append(f"| {b_} | {what} | " + " | ".join(cell(trial[geo][cs_]) if cs_ in trial[geo] else "not run" for cs_ in CASES) + " |")
+        L += ["", "Method: solid FE (case f20, `analysis/03_solid_fea.py`), quadratic tetrahedra, meshes as listed; every reading of every run is in the harder-cases table above and in `results/tables/fea_toe_carriage.csv`. "
+              "What the rows show, read from them: thicker arms take the arms off the bottom of TJ12's list and change nothing on TJ4, whose arms are not its lowest part; "
+              "a thicker front bar lifts the toe-to-apron groove weld on both; a longer sleeve lowers the mast wall's stress under the sleeve's real play; longer or thicker collars do not. "
+              "The apron's reading with the side push moves by more than a tenth between the two meshes run and is not settled.", ""]
     if tr:
         fcw = None
         L += ["### Trial base plates", "",
@@ -400,6 +444,30 @@ L += ["", "Method: solid FE, CalculiX, meshes as listed (nodes in `results/table
       "The page's figure for each angle (`toe.GUIDE_SOLID`) is the highest reading at its two finest meshes, both builds, either push: "
       + ", ".join(f"{lg:g} x {lg:g} x {frac(tk_)}: {v:,.0f} psi ({v * 0.006895:.0f} MPa)" for (lg, tk_), v in toe.GUIDE_SOLID.items()) + ". "
       "The same guides were also modeled in a second program; see `solidworks/comparison/README.md`.", ""]
+# ### Root of a wing: its groove weld read by the inch
+RTF = RT / "fea_toe_guides_root.csv"
+if RTF.exists():
+    rt = pd.read_csv(RTF); SL = "share of the weld's allowable at the stop force, sliding inch"; FX = "share of the weld's allowable at the stop force, hardest inch"
+    L += ["### Root of a wing", "",
+          "The same case with the wing's root modeled as its groove weld (bevels and cover fillets only, as the builder's welder makes it), and the force through the root read inch by inch. "
+          "Two readings of the hardest inch are printed. *Fixed inches* cuts the root into 1 in bands from one end; *moving inch* slides the same 1 in window along the root in 0.1 in steps and takes the highest. "
+          "The fixed bands split a peak that falls on a band's edge, which happens for wings an odd number of inches long, so they read low there; the moving inch is the figure to use. "
+          "Shares are of the weld's allowable at the sizing force on the guide.", "",
+          "| build | wing | pushed at | fixed inches, share by mesh | moving inch, share | moving inch centered at |", "|---|---|---|---|---|---|"]
+    wlen = lambda b_: float(b_.split(" wing ")[1].split("x")[0]) if " wing " in b_ else toe.WING[0]
+    for (b_, at_), d_ in sorted(rt.groupby(["build", "push_at"]), key=lambda kv: (kv[0][0].split(" ")[0], wlen(kv[0][0]), kv[0][1])):
+        k_ = b_.split(" ")[0]; wl = b_.split(" wing ")[1] if " wing " in b_ else f"{toe.WING[0]:g}x{toe.WING[1]:g}"
+        d_ = d_.sort_values("mesh_h_in", ascending=False); s_ = d_[d_[SL].notna()] if SL in d_ else d_.iloc[:0]
+        L.append(f"| {k_} | {wl.split('x')[0]} in" + (" (as built)" if " wing " not in b_ else "") + f" | {at_} | " + ", ".join(f"{v:.2f} at {m:g} in" for m, v in zip(d_.mesh_h_in, d_[FX]))
+                 + " | " + (f"{s_[SL].iloc[-1]:.2f} at {s_.mesh_h_in.iloc[-1]:g} in | {s_['sliding inch at x, in'].iloc[-1]:+.1f} in from the wing's middle" if len(s_) else "not read | -") + " |")
+    if SL in rt and rt[SL].notna().any():
+        hl = rt[(rt.push_at == "heel") & rt[SL].notna()]; hl = hl.loc[hl.groupby("build").mesh_h_in.idxmin()]
+        over = hl[hl[SL] > 1.0]
+        L += ["", "Method: solid FE (case f23 with its root option), linear, quadratic tetrahedra, meshes as listed; nodal forces through the root summed per inch and put on the weld's throat with their moment about the root's middle "
+              "(`results/tables/fea_toe_guides_root.csv`; the force through the root is printed there and sums to the push). The even hand figure is in the same table. "
+              + (("**With the push at the heel the moving inch is over the weld's allowable on: " + "; ".join(f"{b_.split(' ')[0]} " + (f"with a {wlen(b_):g} in wing" if ' wing ' in b_ else 'as built') + f" ({v_:.2f})" for b_, v_ in sorted(zip(over.build, over[SL]), key=lambda t_: (t_[0].split(' ')[0], wlen(t_[0])))) + ".** ") if len(over) else "No build is over the weld's allowable on the moving inch. ")
+              + "A longer wing lowers the reading by less with each added inch, because the push enters the root over a short length near the guide. The moving inch has been read on one mesh only; the fixed inches rise a few hundredths with each finer mesh. "
+              "The guide is not in the lifting load path, so this does not change a rating; it is open, and listed under what is not done.", ""]
 L += ["## Why these sizes", "",
       "From a search over stock sizes: mast pipe 2, 2-1/2 or 3 in; sleeve 6, 8 or 10 in; arms 3 x 3/8, 4 x 3/8 or 4 x 1/2; front bar 4 or 6 in wide, 1/2 or 3/4 thick; lip 1-1/2 to 3 in; base bar 6 or 8 in wide, 3/8 to 3/4 thick, "
       "running 0 to 6 in beyond the toe. Kept: every combination that rates at least the target and whose dry sleeve does not lock on the mast. Cheapest first:", "",
@@ -452,6 +520,8 @@ L += ["Steel from a Houston steel yard that sells cut lengths over the counter (
       "- The beam: lifted on 3 in of its edge it can split or roll; that check is not made.",
       "- Sideways stability across the base plate, and use on a slope.",
       "- The jack's real dimensions: the ram's place on the base and the stroke are assumed, and the 12 ton jack's regular price was not read (a member coupon price was).",
+      "- The root weld of the wing under each guide is over its allowable at the sizing force on its hardest inch (the table under \"Root of a wing\"), and a longer wing alone does not cure it on TJ12. A thicker wing, a deeper groove or a wider foot on the guide has not been run.",
+      "- The trial builds (front bar, arms, sleeve length, collars) are on two meshes at most and none is adopted.",
       "- A version with no welds was screened by hand and is a different tool: it needs a square mast, a sleeve built of two cheek plates with cross bolts in place of the pipe, and a rolled angle for the toe. None of the solid models here apply to it; it is not a build."]
 from osj.units import dual
 (DOC / "toe_carriage.md").write_text(dual("\n".join(L) + "\n")); print("wrote docs/tools/toe_carriage.md")

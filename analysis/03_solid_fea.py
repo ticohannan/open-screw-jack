@@ -2547,9 +2547,15 @@ if want("f23"):
                     N_ = float(rw_[m_, 2].sum()); M_ = float((rw_[m_, 2] * (pr_[m_, 2] + tb / 2)).sum())
                     bands.append((b0 + 0.5, N_, M_, abs(N_) / (2 * te_) + abs(M_) / S1))
                 tot = sum(b_[1] for b_ in bands); hv = toe.pjp_double_bevel(tb, Lw, 1000.0, 1000.0 * (arm + tb / 2)); worst = max(bands, key=lambda b_: b_[3])
+                slide = []                                                # the same inch moved along the root in 0.1 in steps: fixed bands split a peak that sits on a band's edge
+                for b0 in np.arange(-Lw / 2, Lw / 2 - 1.0 + 1e-9, 0.1):
+                    m_ = (pr_[:, 0] >= b0 - 1e-9) & (pr_[:, 0] <= b0 + 1.0 + 1e-9)
+                    N_ = float(rw_[m_, 2].sum()); M_ = float((rw_[m_, 2] * (pr_[m_, 2] + tb / 2)).sum()); slide.append((b0 + 0.5, abs(N_) / (2 * te_) + abs(M_) / S1))
+                sw_ = max(slide, key=lambda b_: b_[1])
                 rrow = {"build": key if WING23 == toe.WING else f"{key} wing {WING23[0]:g}x{WING23[1]:g}", "angle": alab, "push_at": at, "mesh_h_in": h, "nodes": nn, "force through the root, lb per kip of push (1,000 if the reading is whole)": round(abs(tot), 1),
                         "hand psi per kip, the root taken evenly": round(hv), "hardest inch psi per kip": round(worst[3]), "hardest inch over hand": round(worst[3] / hv, 3), "hardest inch at x, in": worst[0],
                         "share of the weld's allowable at the stop force, hardest inch": round(worst[3] * gm["stop_force_lb"] / 1000.0 / toe.WELD_PSI, 3),
+                        "sliding inch psi per kip": round(sw_[1]), "sliding inch at x, in": round(float(sw_[0]), 2), "share of the weld's allowable at the stop force, sliding inch": round(sw_[1] * gm["stop_force_lb"] / 1000.0 / toe.WELD_PSI, 3),
                         **{f"psi per kip at x {b_[0]:+.1f} in": round(b_[3]) for b_ in bands}}
                 print(rrow, flush=True); merge_rows("fea_toe_guides_root.csv", pd.DataFrame([rrow]), ["build", "angle", "push_at", "mesh_h_in"]); continue
             ang = (z > 1e-6) & (y >= -1e-6)
