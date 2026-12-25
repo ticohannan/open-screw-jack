@@ -1840,7 +1840,7 @@ if want("f19"):
 # - OSJ_F20_SIDE=<share>: that share of the load also pushes sideways on the toe. The sleeve's bands are held along the
 #   radius only (it can turn on the round mast) and the apron's edge is held on a line over `toe.GUIDE_LAP`, where a swing
 #   guide stands at full lift. The stop's reaction is compared with statics (fea_toe_carriage_side.csv).
-# - Trial values, each labeled in its rows: OSJ_F20_FRONT=t,w (the front flat bar), OSJ_F20_COVER and OSJ_F20_PJP_LOSS (the groove
+# - Trial values, each labeled in its rows: OSJ_F20_FRONT=t,w (the front flat bar), OSJ_F20_ARM=t,h (the arms), OSJ_F20_COVER and OSJ_F20_PJP_LOSS (the groove
 #   weld's cover fillet and the root the arc does not reach; the hand figure beside the row uses the same value).
 # - OSJ_F20_PLAY=real (with OSJ_F20_SLEEVE=contact): the mast at its own diameter, leaning in the sleeve until it bears on
 #   the bore's back at the top end and its front at the bottom end, as the play leaves it under load.
@@ -1875,6 +1875,9 @@ if want("f20"):
         if os.environ.get("OSJ_F20_FRONT"):                   # a trial front flat bar (apron, toe and seat): "thickness,width" in inches; rows are labeled with it
             _t, _w = (float(v) for v in os.environ["OSJ_F20_FRONT"].split(","))
             c = dataclasses.replace(c, front=(_t, _w)); key = f"{key} front {_t:g}x{_w:g}"
+        if os.environ.get("OSJ_F20_ARM"):                     # trial arms (two flat bars on edge): "thickness,height" in inches; rows are labeled with it
+            _t, _w = (float(v) for v in os.environ["OSJ_F20_ARM"].split(","))
+            c = dataclasses.replace(c, arm=(_t, _w)); key = f"{key} arms {_t:g}x{_w:g}"
         for _env, _attr, _lab in (("OSJ_F20_COVER", "COVER", "cover"), ("OSJ_F20_PJP_LOSS", "PJP_LOSS", "root loss")):   # trial values of the groove weld's cover fillet and of the root the arc does not reach (in);
             setattr(toe, _attr, F20_TOE0[_attr])                                                                         # the hand figure beside each row uses the same value
             if os.environ.get(_env):
