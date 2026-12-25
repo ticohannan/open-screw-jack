@@ -78,6 +78,9 @@ def _inverted_tet10():
     sign = 1.0 if np.median(D) > 0 else -1.0
     return int((sign * D <= 0).any(axis=0).sum())
 
+JOB_MAX = 96        # characters: a longer case name gets a short solver file name (Solid.job_name)
+
+
 class Solid:
     def __init__(self, name, workdir):
         self.name, self.dir = name, pathlib.Path(workdir)
@@ -291,9 +294,20 @@ class Solid:
         return int(self.nid[np.argmin(((self.xyz - np.array([x, y, z]))**2).sum(1))])
 
     @_timed("write")
+    def job_name(self):
+        """The solver's file name for this case: the case name, unless that is over JOB_MAX characters and no files
+        of that name are in the folder yet. Then the first 40 characters and 8 of the name's SHA-1. On Windows ccx
+        stops at once, with no message, when folder + job + its longest suffix pass 260 characters; the folder keeps
+        the full name, so results stay findable."""
+        n = self.name
+        if len(n) <= JOB_MAX or (self.dir / f"{n}.inp").exists() or (self.dir / f"{n}.dat").exists():
+            return n
+        import hashlib
+        return n[:40] + "_" + hashlib.sha1(n.encode()).hexdigest()[:8]
+
     def write(self, materials, fix_pred, steps, orient=None, job=None, monitor=None, extra=""):
         """steps: list of dict(kind='static'|'buckle'|'plastic', loads={node: fvec}, nmodes=3)."""
-        job = job or self.name
+        job = job or self.job_name()
         if getattr(self, "straightened", 0) and "*CONTACT PAIR" in extra:       # straight-edged quadratic nodes facet every curved face, contact faces too: a wrong answer, not a failed run
             raise ValueError(f"{job}: the mesh had {self.bad_jacobian} inverted elements and contact surfaces; a straightened mesh is not used for contact. Choose another mesh size.")
         L = ["*NODE, NSET=NALL"]
