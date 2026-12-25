@@ -947,14 +947,29 @@ TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp,carriage,"toe to apron 
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.3,84475,3431.0,3151.0,6120.0
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,186376,3623.0,3151.0,5800.0
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,84475,3674.0,3151.0,5720.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,apron,0.2,185972,3971.0,3111.0,9070.0
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,apron,0.3,84606,5759.0,3111.0,6250.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"apron above the stop, side push",0.2,185972,3401.0,,10590.0
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"apron above the stop, side push",0.3,84606,3401.0,,10590.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,arms,0.2,185972,3135.0,1523.0,11480.0
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,arms,0.3,84606,4792.0,1523.0,7510.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,185972,2249.0,2155.0,9340.0
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,84606,2214.0,2155.0,9490.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"sleeve between its end bands, side push",0.2,185972,2094.0,,16710.0
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"sleeve between its end bands, side push",0.3,84606,1686.0,,20760.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,toe,0.2,185972,1792.0,2222.0,20090.0
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,toe,0.3,84606,1705.0,2222.0,21110.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, mean over the joint",0.2,185972,3478.0,3151.0,6040.0
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, mean over the joint",0.3,84606,3610.0,3151.0,5820.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,185972,3822.0,3151.0,5490.0
 TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,84606,3963.0,3151.0,5300.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,apron,0.3,80838,3247.0,3111.0,11090.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,arms,0.3,80838,2279.0,1523.0,15790.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,80838,1617.0,2155.0,12980.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"mast wall, inside",0.3,80838,4979.0,,7030.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve collars, outside",0.3,80838,4328.0,,8090.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve wall, outside",0.3,80838,2531.0,,13830.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,toe,0.3,80838,1735.0,2222.0,20750.0
 TJ4 arms 0.5x4 sleeve 8 in collars 1.5x0.237 sleeve contact play real,carriage,apron,0.3,75004,3245.0,3111.0,11090.0
 TJ4 arms 0.5x4 sleeve 8 in collars 1.5x0.237 sleeve contact play real,carriage,arms,0.3,75004,1983.0,1523.0,18160.0
 TJ4 arms 0.5x4 sleeve 8 in collars 1.5x0.237 sleeve contact play real,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,75004,1432.0,2155.0,14660.0
