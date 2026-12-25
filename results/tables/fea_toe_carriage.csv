@@ -661,6 +661,13 @@ TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 groove pjp,carriage,"arms to sleev
 TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 groove pjp,carriage,toe,0.3,109426,1191.0,1500.0,30230.0
 TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.3,109426,2341.0,2197.0,8970.0
 TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,109426,2511.0,2197.0,8360.0
+TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 sleeve contact play real,carriage,apron,0.3,114526,2259.0,2167.0,15940.0
+TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 sleeve contact play real,carriage,arms,0.3,114526,5739.0,2625.0,6270.0
+TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 sleeve contact play real,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,114526,2411.0,2785.0,8710.0
+TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 sleeve contact play real,carriage,"mast wall, inside",0.3,114526,4455.0,,7860.0
+TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve collars, outside",0.3,114526,4446.0,,7870.0
+TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve wall, outside",0.3,114526,2236.0,,15660.0
+TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 sleeve contact play real,carriage,toe,0.3,114526,1216.0,1500.0,29590.0
 TJ12 pad contact,mast and base,base plate,0.15,299894,4516.0,4934.0,7970.0
 TJ12 pad contact,mast and base,base plate,0.2,147982,4431.0,4934.0,8130.0
 TJ12 pad contact,mast and base,base plate,0.3,59966,4369.0,4934.0,8240.0
