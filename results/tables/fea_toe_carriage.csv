@@ -1396,6 +1396,13 @@ TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"sleev
 TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,toe,0.3,92286,1009.0,1250.0,35680.0
 TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, mean over the joint",0.3,92286,2218.0,1946.0,9470.0
 TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,92286,2415.0,1946.0,8700.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,apron,0.3,87524,1979.0,1917.0,18200.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,arms,0.3,87524,3354.0,2156.0,10730.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,87524,1773.0,2287.0,11840.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"mast wall, inside",0.3,87524,5329.0,,6570.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve collars, outside",0.3,87524,4636.0,,7550.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,"sleeve wall, outside",0.3,87524,2692.0,,13000.0
+TJ4 front 1x6 sleeve 10 in collars 1.5x0.237 sleeve contact play real,carriage,toe,0.3,87524,978.0,1250.0,36820.0
 TJ4 pad contact,mast and base,base plate,0.15,247441,3997.0,4479.0,9010.0
 TJ4 pad contact,mast and base,base plate,0.2,122374,3831.0,4479.0,9400.0
 TJ4 pad contact,mast and base,base plate,0.3,48679,3884.0,4479.0,9270.0
