@@ -1212,6 +1212,13 @@ TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.12,carriage,"mast wall, i
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.12,carriage,"sleeve collars, outside",0.3,296436,4789.0,,7310.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.12,carriage,"sleeve wall, outside",0.3,296436,2861.0,,12230.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.12,carriage,toe,0.3,296436,1769.0,2222.0,20350.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.13,carriage,apron,0.3,222730,3229.0,3111.0,11150.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.13,carriage,arms,0.3,222730,2768.0,2031.0,13010.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.13,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,222730,1425.0,2155.0,14740.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.13,carriage,"mast wall, inside",0.3,222730,7114.0,,4920.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.13,carriage,"sleeve collars, outside",0.3,222730,4786.0,,7310.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.13,carriage,"sleeve wall, outside",0.3,222730,3102.0,,11280.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.13,carriage,toe,0.3,222730,1753.0,2222.0,20540.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,apron,0.3,169204,3233.0,3111.0,11140.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,arms,0.3,169204,2816.0,2031.0,12780.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,169204,1455.0,2155.0,14440.0
