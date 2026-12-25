@@ -935,6 +935,12 @@ TJ4,mast and base,pad under the plate,0.3,48679,64.0,43.0,5950.0
 TJ4,mast and base,"pad under the plate, mean over 1 in square",0.15,247441,53.1,43.0,7130.0
 TJ4,mast and base,"pad under the plate, mean over 1 in square",0.2,122374,51.5,43.0,7360.0
 TJ4,mast and base,"pad under the plate, mean over 1 in square",0.3,48679,52.3,43.0,7240.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp,carriage,apron,0.3,84475,3445.0,3111.0,10450.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp,carriage,arms,0.3,84475,3717.0,1523.0,9690.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,84475,2248.0,2155.0,9340.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp,carriage,toe,0.3,84475,1637.0,2222.0,21990.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.3,84475,3431.0,3151.0,6120.0
+TJ4 arms 0.5x4 sleeve 10 in collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,84475,3674.0,3151.0,5720.0
 TJ4 base 0.75x8+2,mast and base,base plate,0.15,293209,486.0,3359.0,74040.0
 TJ4 base 0.75x8+2,mast and base,base plate,0.2,142233,470.0,3359.0,76530.0
 TJ4 base 0.75x8+2,mast and base,base plate,0.3,55953,485.0,3359.0,74170.0
