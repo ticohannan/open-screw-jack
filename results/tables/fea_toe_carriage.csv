@@ -753,6 +753,13 @@ TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,
 TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,toe,0.15,507925,1256.0,1500.0,28650.0
 TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,toe,0.2,260179,1234.0,1500.0,29160.0
 TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real,carriage,toe,0.3,106849,1216.0,1500.0,29620.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,apron,0.3,254455,2260.0,2167.0,15930.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,arms,0.3,254455,5544.0,2625.0,6490.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,254455,2337.0,2785.0,8990.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"mast wall, inside",0.3,254455,5575.0,,6280.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"sleeve collars, outside",0.3,254455,4967.0,,7050.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"sleeve wall, outside",0.3,254455,2594.0,,13490.0
+TJ12 front 1x6 sleeve 12 in collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,toe,0.3,254455,1217.0,1500.0,29590.0
 TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 groove pjp,carriage,apron,0.2,245546,2374.0,2167.0,15160.0
 TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 groove pjp,carriage,apron,0.3,109426,2373.0,2167.0,15170.0
 TJ12 front 1x6 sleeve 14 in collars 1.5x0.237 groove pjp,carriage,arms,0.2,245546,4372.0,2625.0,8230.0
