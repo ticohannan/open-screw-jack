@@ -2552,6 +2552,7 @@ if want("f23"):
                     m_ = (pr_[:, 0] >= b0 - 1e-9) & (pr_[:, 0] <= b0 + 1.0 + 1e-9)
                     N_ = float(rw_[m_, 2].sum()); M_ = float((rw_[m_, 2] * (pr_[m_, 2] + tb / 2)).sum()); slide.append((b0 + 0.5, abs(N_) / (2 * te_) + abs(M_) / S1))
                 sw_ = max(slide, key=lambda b_: b_[1])
+                print(f"ROOT {tag}: hardest inch, fixed bands {worst[3]:.0f} psi per 1,000 lb of push = {worst[3] * gm['stop_force_lb'] / 1000.0 / toe.WELD_PSI:.3f} of the weld's allowable at the stop force; moving inch {sw_[1]:.0f} = {sw_[1] * gm['stop_force_lb'] / 1000.0 / toe.WELD_PSI:.3f}, centered {sw_[0]:+.2f} in from the wing's middle; force through the root {abs(tot):.1f} per 1,000", flush=True)
                 rrow = {"build": key if WING23 == toe.WING else f"{key} wing {WING23[0]:g}x{WING23[1]:g}", "angle": alab, "push_at": at, "mesh_h_in": h, "nodes": nn, "force through the root, lb per kip of push (1,000 if the reading is whole)": round(abs(tot), 1),
                         "hand psi per kip, the root taken evenly": round(hv), "hardest inch psi per kip": round(worst[3]), "hardest inch over hand": round(worst[3] / hv, 3), "hardest inch at x, in": worst[0],
                         "share of the weld's allowable at the stop force, hardest inch": round(worst[3] * gm["stop_force_lb"] / 1000.0 / toe.WELD_PSI, 3),
