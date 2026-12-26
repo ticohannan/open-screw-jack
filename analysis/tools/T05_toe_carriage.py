@@ -316,6 +316,9 @@ if len(fe):
             out = []; uni = [k for k, p_ in runs if p_ is None]
             if uni:
                 g_ = fe[(fe.build == uni[0]) & (fe.model == "carriage") & fe.first_yield_lb.notna()]; hs = sorted(g_.mesh_h_in.unique())
+                g_ = g_[~g_["where"].str.contains("moving ")]                # the moving means are check rows
+                if (g_["where"] == "apron above the stop, side push").any():
+                    g_ = g_[g_["where"] != "apron"]                        # with the side push the apron is read on its section above the stop; its highest node sits beside the line stop
                 lo = g_[g_.mesh_h_in == hs[0]].sort_values("first_yield_lb").iloc[0]; s_ = f"{lo['where']}, {lbf(round(lo.first_yield_lb, -1))} at {hs[0]:g} in"
                 if len(hs) > 1:
                     s_ += f" ({lbf(round(g_[g_.mesh_h_in == hs[1]].first_yield_lb.min(), -1))} at {hs[1]:g} in)"
@@ -328,6 +331,7 @@ if len(fe):
               "Other front bars, arms, sleeve lengths and sleeve collars, run in the same carriage model as the harder cases above. **None is adopted: the cut lists, drawings and ratings on this page are the builds as defined.** "
               "Each cell is the lowest part of that run and its first yield on the finest mesh run; in parentheses, the lowest first yield of the same run on the next coarser mesh, which may be at another part. Where the two differ by more than a tenth the run is not settled. "
               "\"Pipes alone\" is the real-play run with only the mast, sleeve and collars meshed finer (the rest at 0.3 in); it reads the mast wall and the collars and is not a rating. "
+              "With the side push the apron is read on its section above the stop; its highest single node sits beside the line the stop is modeled as and changes with every mesh, so it is left out of these cells (it stays in the table above). "
               "A part not named in a row is as built.", "",
               "| build | changed | " + " | ".join(CASES.values()) + " |", "|---|" + "---|" * (len(CASES) + 1)]
         for geo in sorted(trial, key=lambda g_: (g_[0], [x or "" for x in g_[1:]])):
@@ -337,7 +341,7 @@ if len(fe):
         L += ["", "Method: solid FE (case f20, `analysis/03_solid_fea.py`), quadratic tetrahedra, meshes as listed; every reading of every run is in the harder-cases table above and in `results/tables/fea_toe_carriage.csv`. "
               "What the rows show, read from them: thicker arms take the arms off the bottom of TJ12's list and change nothing on TJ4, whose arms are not its lowest part; "
               "a thicker front bar lifts the toe-to-apron groove weld on both; a longer sleeve lowers the mast wall's stress under the sleeve's real play; longer or thicker collars do not. "
-              "The apron's reading with the side push moves by more than a tenth between the two meshes run and is not settled.", ""]
+              "Where a zone's highest node is in doubt, the solid case also writes its mean over a patch of stated size (`results/tables/fea_toe_carriage.csv`, rows named \"moving ... mean\"); those are check rows and no cell here uses them.", ""]
     if tr:
         fcw = None
         L += ["### Trial base plates", "",
