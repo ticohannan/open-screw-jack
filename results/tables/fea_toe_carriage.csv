@@ -1473,13 +1473,21 @@ TJ4 front 1x6 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, m
 TJ4 front 1x6 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.15,362796,2208.0,1946.0,9510.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,194882,2209.0,1946.0,9510.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.3,88304,2234.0,1946.0,9400.0
+TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,apron,0.15,363224,7102.0,1917.0,5070.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,apron,0.2,194861,6410.0,1917.0,5620.0
+TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,"apron above the stop, side push",0.15,363224,2075.0,,17350.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,"apron above the stop, side push",0.2,194861,2076.0,,17350.0
+TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,arms,0.15,363224,4838.0,2156.0,7440.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,arms,0.2,194861,4546.0,2156.0,7920.0
+TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,"arms to sleeve weld, from the arms' moment at their root",0.15,363224,2293.0,2287.0,9160.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,"arms to sleeve weld, from the arms' moment at their root",0.2,194861,2340.0,2287.0,8970.0
+TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,"sleeve between its end bands, side push",0.15,363224,2173.0,,16110.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,"sleeve between its end bands, side push",0.2,194861,2309.0,,15160.0
+TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,toe,0.15,363224,1046.0,1250.0,34410.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,toe,0.2,194861,1039.0,1250.0,34660.0
+TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, mean over the joint",0.15,363224,2234.0,1946.0,9400.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, mean over the joint",0.2,194861,2144.0,1946.0,9800.0
+TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, the hardest inch of the joint",0.15,363224,2448.0,1946.0,8580.0
 TJ4 front 1x6 collars 1.5x0.237 groove pjp side 0.3,carriage,"toe to apron groove weld, the hardest inch of the joint",0.2,194861,2348.0,1946.0,8940.0
 TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real,carriage,apron,0.2,198915,1978.0,1917.0,18200.0
 TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real,carriage,apron,0.3,81743,1980.0,1917.0,18180.0
