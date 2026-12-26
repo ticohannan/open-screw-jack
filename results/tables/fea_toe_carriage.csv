@@ -696,6 +696,12 @@ TJ12 front 1x6 arms 0.5x4 sleeve 14 in collars 1.5x0.237 sleeve contact play rea
 TJ12 front 1x6 arms 0.5x4 sleeve 14 in collars 1.5x0.237 sleeve contact play real toe tip,carriage,"sleeve collars, outside",0.3,113412,5168.0,,6770.0
 TJ12 front 1x6 arms 0.5x4 sleeve 14 in collars 1.5x0.237 sleeve contact play real toe tip,carriage,"sleeve wall, outside",0.3,113412,2604.0,,13440.0
 TJ12 front 1x6 arms 0.5x4 sleeve 14 in collars 1.5x0.237 sleeve contact play real toe tip,carriage,toe,0.3,113412,2217.0,1500.0,16240.0
+TJ12 front 1x6 arms 0.5x4 sleeve 14 in collars 1.5x0.237 toe tip groove pjp,carriage,apron,0.15,467350,3307.0,2167.0,10880.0
+TJ12 front 1x6 arms 0.5x4 sleeve 14 in collars 1.5x0.237 toe tip groove pjp,carriage,arms,0.15,467350,3975.0,1969.0,9060.0
+TJ12 front 1x6 arms 0.5x4 sleeve 14 in collars 1.5x0.237 toe tip groove pjp,carriage,"arms to sleeve weld, from the arms' moment at their root",0.15,467350,3114.0,2785.0,6740.0
+TJ12 front 1x6 arms 0.5x4 sleeve 14 in collars 1.5x0.237 toe tip groove pjp,carriage,toe,0.15,467350,2021.0,1500.0,17820.0
+TJ12 front 1x6 arms 0.5x4 sleeve 14 in collars 1.5x0.237 toe tip groove pjp,carriage,"toe to apron groove weld, mean over the joint",0.15,467350,3229.0,2197.0,6500.0
+TJ12 front 1x6 arms 0.5x4 sleeve 14 in collars 1.5x0.237 toe tip groove pjp,carriage,"toe to apron groove weld, the hardest inch of the joint",0.15,467350,3471.0,2197.0,6050.0
 TJ12 front 1x6 arms 0.5x5 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,apron,0.2,257645,2372.0,2167.0,15180.0
 TJ12 front 1x6 arms 0.5x5 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,apron,0.3,109686,2383.0,2167.0,15110.0
 TJ12 front 1x6 arms 0.5x5 sleeve 12 in collars 1.5x0.237 groove pjp,carriage,arms,0.2,257645,2605.0,1260.0,13820.0
