@@ -1853,6 +1853,16 @@ if want("f20"):
     ROOT_GAP = 0.02                                             # in, height of the slot that stands for an unfused root
     GROOVE_SLAB = (0.375, 0.875)                                # in above the joint: the slab of the apron its force and moment are read on, clear of the cover fillet
 
+    def moving_mean(P, v, r):
+        """Highest mean of v over the points of P within r of one of them: a peak read over a patch of stated size, which a
+        finer mesh cannot sharpen the way it sharpens a single node's value. Centers tried: the 2,000 highest points."""
+        from scipy.spatial import cKDTree
+        ok = np.isfinite(v); P = P[ok]; v = v[ok]
+        if len(v) == 0:
+            return float("nan")
+        tr_ = cKDTree(P); cen = np.argsort(v)[-2000:]
+        return float(max(v[i_].mean() for i_ in tr_.query_ball_point(P[cen], r)))
+    BALL, PATCH = 0.5, 0.25   # in: radius of the moving mean in plates and bars (a 1 in ball) and on pipe walls (a 1/2 in patch)
     def joint_bands(along, across, sig, a0, a1, mid, t, te, band=1.0):
         """A partial-penetration joint read from the plate it ends: on a slab of that plate just clear of the joint, per
         `band` of the joint's length, a least-squares line of the stress along the plate through its thickness gives the
@@ -2059,6 +2069,8 @@ if want("f20"):
                         if mask.sum():
                             fv = float(np.nanmax(vm[mask]))
                             rows.append(dict(build=key_c, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=float("nan"), first_yield_lb=round(fy / fv * 1000, -1)))
+                            fm_ = moving_mean(s.xyz[:n_][mask], vm[mask], PATCH)
+                            rows.append(dict(build=key_c, model="carriage", where=nm + ", moving 1/2 in mean", mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fm_), hand_psi_per_kip=float("nan"), first_yield_lb=round(fy / fm_ * 1000, -1)))
                 if F20_RELIEF:                                                # readings a second program takes on the same faces: largest von Mises on a face with its edges kept out, and the toe's end face movement
                     U = s.field([b for b in s.read_frd(job) if b["name"] == "DISP"][-1], 3)[:n_]
                     K3, K10 = 3.0 / 25.4, 10.0 / 25.4
@@ -2077,6 +2089,8 @@ if want("f20"):
                         continue
                     fv = float(np.nanmax(vm[mask]))
                     rows.append(dict(build=key_c, model="carriage", where=nm, mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fv), hand_psi_per_kip=round(hv), first_yield_lb=round(fy / fv * 1000, -1)))
+                    fm_ = moving_mean(s.xyz[:n_][mask], vm[mask], BALL)
+                    rows.append(dict(build=key_c, model="carriage", where=nm + ", moving 1 in mean", mesh_h_in=h, nodes=nn, fe_psi_per_kip=round(fm_), hand_psi_per_kip=float("nan"), first_yield_lb=round(fy / fm_ * 1000, -1)))
                 if F20_GROOVE:                                                # the joint by the inch of its length: the apron's force and moment just above it, then the hand check's formula on them
                     S6g = s.field([b for b in s.read_frd(job) if b["name"] == "STRESS"][-1], 6)[:n_]
                     sl0_ = toe.COVER - F20_TOE0["COVER"]                          # a larger trial cover fillet moves the slab up with it
