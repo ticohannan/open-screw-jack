@@ -1332,12 +1332,18 @@ TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.1,carriage,"sleeve collar
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.1,carriage,"sleeve wall, outside",0.3,421227,3143.0,,11130.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.1,carriage,toe,0.3,421227,1769.0,2222.0,20350.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,apron,0.3,360494,3230.0,3111.0,11150.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,"apron, moving 1 in mean",0.3,360494,2377.0,,15140.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,arms,0.3,360494,2776.0,2031.0,12970.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,360494,1412.0,2155.0,14870.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,"arms, moving 1 in mean",0.3,360494,1436.0,,25060.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,"mast wall, inside",0.3,360494,6583.0,,5320.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,"mast wall, inside, moving 1/2 in mean",0.3,360494,4154.0,,8430.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,"sleeve collars, outside",0.3,360494,4819.0,,7260.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,"sleeve collars, outside, moving 1/2 in mean",0.3,360494,4401.0,,7950.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,"sleeve wall, outside",0.3,360494,3088.0,,11330.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,"sleeve wall, outside, moving 1/2 in mean",0.3,360494,1856.0,,18850.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,toe,0.3,360494,1737.0,2222.0,20730.0
+TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.11,carriage,"toe, moving 1 in mean",0.3,360494,1518.0,,23710.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.12,carriage,apron,0.3,296436,3229.0,3111.0,11150.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.12,carriage,"apron, moving 1 in mean",0.3,296436,2317.0,,15540.0
 TJ4 collars 1.5x0.237 sleeve contact play real pipes 0.12,carriage,arms,0.3,296436,2778.0,2031.0,12960.0
