@@ -565,8 +565,10 @@ if len(gf):
     gf = gf.groupby(["build", "angle"]).head(1)
     for _, g in gf.iterrows():
         c = toe.BUILDS[g.build]; leg, _, tg = (float(v) for v in g.angle.split(" x ")); tb, tf = c.base[0], c.front[0]; hg = float(g.guide_height_in)
-        n = f"osj_{g.build.lower()}_guide_{round(tg * 1000):d}"; wd = max(toe.WING[1], leg + 0.5)
-        prm = {"leg": mm(leg), "tg": mm(tg), "hg": mm(hg), "tb": mm(tb), "wing_l": mm(toe.WING[0]), "wing_w": mm(wd), "clear": mm(toe.GUIDE_CLEAR),
+        old2 = leg == 2.0                                                # the 2 in angles of the first guide design keep their names and the 5 x 2-1/2 in wing they were run on
+        n = f"osj_{g.build.lower()}_guide_{round(tg * 1000):d}" if old2 else f"osj_{g.build.lower()}_guide_l{leg:g}_{round(tg * 1000):d}"
+        wl_, ww_ = (5.0, 2.5) if old2 else toe.WING; wd = max(ww_, leg + 0.5)
+        prm = {"leg": mm(leg), "tg": mm(tg), "hg": mm(hg), "tb": mm(tb), "wing_l": mm(wl_), "wing_w": mm(wd), "clear": mm(toe.GUIDE_CLEAR),
                "rf": mm(0.25), "apron_t": mm(tf), "lap": mm(toe.GUIDE_LAP), "pad_h": mm(0.03)}
         feats = [{"id": "wing", "op": "extrude", "profile": {"rect": {"w": "wing_l", "h": "wing_w", "cx": 0, "cy": "wing_w/2 - clear"}}, "depth": "tb"},
                  {"id": "angle", "op": "extrude", "plane": {"z": "tb"}, "depth": "hg",

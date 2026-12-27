@@ -2515,7 +2515,7 @@ if want("f23"):
     import gmsh
     KO = 3.0 / 25.4
     for key in os.environ.get("OSJ_F23_KEYS", ",".join(k for k, c in toe.BUILDS.items() if c.guides)).split(","):
-        c = toe.BUILDS[key]; leg, tg = (float(v) for v in os.environ.get("OSJ_F23_ANGLE", f"{toe.ANGLE_2X2['leg']},{toe.ANGLE_2X2['t']}").split(",")); tb = c.base[0]; tf = c.front[0]
+        c = toe.BUILDS[key]; leg, tg = (float(v) for v in os.environ.get("OSJ_F23_ANGLE", f"{toe.GUIDE_ANGLE['leg']},{toe.GUIDE_ANGLE['t']}").split(",")); tb = c.base[0]; tf = c.front[0]
         at = os.environ.get("OSJ_F23_PUSH", "center"); xp = 0.0 if at == "center" else -leg / 2 + tf / 2          # center of the apron's edge on the pushed leg
         S_ang = toe.angle_S(leg, tg); alab = f"{leg:g} x {leg:g} x {tg:g}"
         hg = math.ceil((c.toe_low + c.stroke + toe.GUIDE_LAP - tb) * 2) / 2; lap = toe.GUIDE_LAP; arm = hg - lap / 2
@@ -2526,7 +2526,7 @@ if want("f23"):
         ROOT23 = os.environ.get("OSJ_F23_ROOT", "") == "pjp"                # the wing's root as its partial-penetration groove weld, read by the inch from the reactions (fea_toe_guides_root.csv); the guide's own rows are not rewritten
         for h in [float(x) for x in os.environ.get("OSJ_F23_H", "0.125").split(",")]:
             tag = (f"f23_{key}_guide_{int(round(h * 1000))}" + ("" if rf == 0.25 else f"_r{int(round(rf * 1000))}") + ("" if at == "center" else f"_{at}") + ("_rootpjp" if ROOT23 else "") + ("" if WING23 == toe.WING else f"_wing{WING23[0]:g}x{WING23[1]:g}".replace(".", "p"))
-                   + ("" if (leg, tg) == (toe.ANGLE_2X2["leg"], toe.ANGLE_2X2["t"]) else f"_L{leg:g}x{tg:g}".replace(".", "p"))); s = fea.Solid(tag, FEA / tag)
+                   + ("" if (leg, tg) == (toe.GUIDE_ANGLE["leg"], toe.GUIDE_ANGLE["t"]) else f"_L{leg:g}x{tg:g}".replace(".", "p"))); s = fea.Solid(tag, FEA / tag)
             s.box(-leg / 2, 0.0, 0.0, leg, tg, hg, "STEEL", h)                              # the leg the apron pushes on, inside face at y = 0
             s.box(-leg / 2, tg, 0.0, tg, leg - tg, hg, "STEEL", h)                          # the leg that stands out from it
             if rf > 0:
@@ -2567,7 +2567,7 @@ if want("f23"):
                     N_ = float(rw_[m_, 2].sum()); M_ = float((rw_[m_, 2] * (pr_[m_, 2] + tb / 2)).sum()); slide.append((b0 + 0.5, abs(N_) / (2 * te_) + abs(M_) / S1))
                 sw_ = max(slide, key=lambda b_: b_[1])
                 print(f"ROOT {tag}: hardest inch, fixed bands {worst[3]:.0f} psi per 1,000 lb of push = {worst[3] * gm['stop_force_lb'] / 1000.0 / toe.WELD_PSI:.3f} of the weld's allowable at the stop force; moving inch {sw_[1]:.0f} = {sw_[1] * gm['stop_force_lb'] / 1000.0 / toe.WELD_PSI:.3f}, centered {sw_[0]:+.2f} in from the wing's middle; force through the root {abs(tot):.1f} per 1,000", flush=True)
-                rrow = {"build": key if WING23 == toe.WING else f"{key} wing {WING23[0]:g}x{WING23[1]:g}", "angle": alab, "push_at": at, "mesh_h_in": h, "nodes": nn, "force through the root, lb per kip of push (1,000 if the reading is whole)": round(abs(tot), 1),
+                WW_ = (WING23[0], max(WING23[1], leg + 0.5)); rrow = {"build": key if WW_ == toe.WING else f"{key} wing {WW_[0]:g}x{WW_[1]:g}", "angle": alab, "push_at": at, "mesh_h_in": h, "nodes": nn, "force through the root, lb per kip of push (1,000 if the reading is whole)": round(abs(tot), 1),
                         "hand psi per kip, the root taken evenly": round(hv), "hardest inch psi per kip": round(worst[3]), "hardest inch over hand": round(worst[3] / hv, 3), "hardest inch at x, in": worst[0],
                         "share of the weld's allowable at the stop force, hardest inch": round(worst[3] * gm["stop_force_lb"] / 1000.0 / toe.WELD_PSI, 3),
                         "sliding inch psi per kip": round(sw_[1]), "sliding inch at x, in": round(float(sw_[0]), 2), "share of the weld's allowable at the stop force, sliding inch": round(sw_[1] * gm["stop_force_lb"] / 1000.0 / toe.WELD_PSI, 3),

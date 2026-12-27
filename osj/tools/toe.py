@@ -275,14 +275,14 @@ class Carriage:
         if self.guides:
             hg = math.ceil((self.toe_low + self.stroke + GUIDE_LAP - self.base[0]) * 2) / 2
             if self.guides == "edge welds":
-                P.append(dict(part="guide", stock=("angle", ANGLE_2X2["leg"], ANGLE_2X2["t"]), length=hg + tb, qty=2,
-                              desc=f"{ANGLE_2X2['label']}, one leg against the base plate's side edge beside the apron's foot, foot flush with the plate's underside, welded along the plate's top corner and down both ends", holes=""))
+                P.append(dict(part="guide", stock=("angle", GUIDE_ANGLE["leg"], GUIDE_ANGLE["t"]), length=hg + tb, qty=2,
+                              desc=f"{GUIDE_ANGLE['label']}, one leg against the base plate's side edge beside the apron's foot, foot flush with the plate's underside, welded along the plate's top corner and down both ends", holes=""))
             else:
                 if self.guides == "wings":
                     P.append(dict(part="wing", stock=("flat", tb, WING[1]), length=WING[0], qty=2,
                                   desc=f"{WING[1]:g} x {tb:g} flat bar, butt-welded through its thickness to the base plate's side edge under the apron, flush top and bottom", holes=""))
-                P.append(dict(part="guide", stock=("angle", ANGLE_2X2["leg"], ANGLE_2X2["t"]), length=hg, qty=2,
-                              desc=f"{ANGLE_2X2['label']}, standing on the {'wing' if self.guides == 'wings' else 'base plate'} beside the apron's foot, one leg {GUIDE_CLEAR:g} in clear of the apron, welded all around its foot", holes=""))
+                P.append(dict(part="guide", stock=("angle", GUIDE_ANGLE["leg"], GUIDE_ANGLE["t"]), length=hg, qty=2,
+                              desc=f"{GUIDE_ANGLE['label']}, standing on the {'wing' if self.guides == 'wings' else 'base plate'} beside the apron's foot, one leg {GUIDE_CLEAR:g} in clear of the apron, welded all around its foot", holes=""))
         for p in P:
             st = p["stock"]
             p["weight_lb"] = round(cost._lb_per_in(st) * p["length"] * p["qty"], 2)
@@ -333,9 +333,10 @@ def angle_S(leg, t):
     return I / (leg - yb)
 
 
-ANGLE_2X2 = dict(label="2 x 2 x 3/8 angle", leg=2.0, t=0.375, S=angle_S(2.0, 0.375), lb_ft=(2.0 * 0.375 + 1.625 * 0.375) * 12 * STEEL_LB_IN3)   # 3/8 from 2026-12-17: 1/4 in reads over first yield in the solid model (GUIDE_SOLID)
-GUIDE_SOLID = {(2.0, 0.25): 37700.0, (2.0, 0.375): 22800.0}   # psi near the guide's foot per 1,000 lb of push at its top, by (leg, thickness): the highest reading of solid case f23 at its two finest meshes, both builds,
+GUIDE_ANGLE = dict(label="3 x 3 x 3/8 angle", leg=3.0, t=0.375, S=angle_S(3.0, 0.375), lb_ft=(3.0 * 0.375 + 2.625 * 0.375) * 12 * STEEL_LB_IN3)   # 3 x 3 from 2026-12-26: under a 2 x 2 angle the wing's root weld reads over its allowable on its hardest inch at every wing length (fea_toe_guides_root.csv); 3/8 from 2026-12-17: 1/4 in reads over first yield in the solid model (GUIDE_SOLID)
+GUIDE_SOLID = {(2.0, 0.25): 37700.0, (2.0, 0.375): 22800.0, (3.0, 0.375): 20100.0}   # psi near the guide's foot per 1,000 lb of push at its top, by (leg, thickness): the highest reading of solid case f23 at its two finest meshes, both builds,
 #                                pushed at the leg's middle or at the heel (`results/tables/fea_toe_guides.csv`; 1/4 in: 0.05 and 0.04 in; 3/8 in: TJ12 0.035 and 0.03 in, TJ4 0.05 and 0.04 in; within 6 % between those meshes).
+#                                3 x 3 x 3/8: 0.06 and 0.05 in, both builds, both pushes (17,373 to 20,088; within 7 % between the meshes), 3.3 to 3.7 times its hand figure: the stress follows the leg's thickness, not its length.
 #                                The solid reading is 1.6 to 1.8 times the hand figure (push x arm / section modulus) for 3/8 in and about 1.9 times for 1/4 in: the push is on one leg, off the angle's shear center, and the leg bends and twists.
 DOUBLER_WELD = 0.25            # in, fillet all around the doubler
 GUIDE_WELD = 0.25              # in, fillet all around each guide's foot, checked as a line group of the angle's outline
@@ -395,7 +396,11 @@ def soil_rows(c, demands, rating=None):
 
 
 GUIDE_CLEAR = 0.0625           # in, between the apron's side and a guide
-WING = (5.0, 2.5)              # in, a side wing under each guide: length along the plate, width out from the plate's edge (3/4 x 2-1/2 flat bar); 5 in long so its groove weld is not the weak link
+WING = (9.0, 3.5)              # in, a side wing under each guide: length along the plate, width out from the plate's edge (3/4 x 3-1/2 flat bar, the guide's leg plus 1/2 in). 9 in long and centered on the guide since 2026-12-26: its groove weld's hardest inch reads 0.94 to 0.96 of the allowable (TJ12) under the 3 x 3 guide; 5 in long under a 2 x 2 guide read 1.31
+def guide_x(c):
+    """Where a guide stands along the carriage: the leg that stands out is flush with the apron's front face, so nothing stands in front of the apron beside the toe; the other leg runs back along the apron's side.
+    This is the solid case's push \"at the heel\" (the apron's edge bears in line with the leg that stands out). Returns (back end, front end)."""
+    x1 = c.x_apron + c.front[0]; return x1 - GUIDE_ANGLE["leg"], x1
 GUIDE_MOUNTS = {
     "wide plate": "the base plate made wide enough for the guides to stand on its top face beside the apron",
     "wings": "a short flat bar butt-welded (complete penetration, both faces) to each side edge of the base plate under the apron; a guide stands on each",
@@ -412,10 +417,10 @@ def guide_mounts(c, share=STOP_SHARE):
     fric = (MU["greased"] * abs(c.x_mast) + MU["greased"] * 2 * c.e / c.lever * r) / a_t
     T = max(share - fric, 0.0) * P * a_t
     a_g = (c.x_apron + c.front[0] / 2) - c.x_mast; F = T / a_g                       # on the guide the apron pushes outward
-    tb, wb = c.base; wf = c.front[1]; L, t = ANGLE_2X2["leg"], ANGLE_2X2["t"]
+    tb, wb = c.base; wf = c.front[1]; L, t = GUIDE_ANGLE["leg"], GUIDE_ANGLE["t"]
     hg = c.toe_low + c.stroke + GUIDE_LAP - tb; arm = hg - GUIDE_LAP / 2
-    s_angle = F * arm / ANGLE_2X2["S"] / FY
-    s_solid = GUIDE_SOLID[(ANGLE_2X2["leg"], ANGLE_2X2["t"])] * F / 1000.0 / FY        # the same guide in the solid model (case f23)
+    s_angle = F * arm / GUIDE_ANGLE["S"] / FY
+    s_solid = GUIDE_SOLID[(GUIDE_ANGLE["leg"], GUIDE_ANGLE["t"])] * F / 1000.0 / FY        # the same guide in the solid model (case f23)
     out_y = wf / 2 + GUIDE_CLEAR + L                                                 # the guide's outer face from the centerline
     base0 = dataclasses.replace(c, guides="")
     w0, (e1, _, _), (e4, _, _) = base0.weight(), base0.cost(1), base0.cost(4)
@@ -424,7 +429,7 @@ def guide_mounts(c, share=STOP_SHARE):
     for mount, how in GUIDE_MOUNTS.items():
         if mount == "wide plate":
             need = 2 * out_y + 0.25
-            wn = next(w for w in (6.0, 8.0, 10.0, 12.0) if w >= need)
+            wn = next(w for w in (6.0, 8.0, 10.0, 12.0, 14.0) if w >= need)
             cc = dataclasses.replace(c, base=(tb, wn), guides=mount)
             joint = "fillet all around each guide's foot on the plate's face"
             js = math.hypot(F * arm / angle_weld_S(L, t), F / (4 * L - 2 * t)) / (0.707 * GUIDE_WELD * WELD_PSI)
@@ -468,11 +473,11 @@ def swing_stops(c, share=STOP_SHARE):
     # 1. two angles on the base plate, one each side of the apron's foot
     a_g = (c.x_apron + c.front[0] / 2) - c.x_mast; F = T / a_g
     hg = c.toe_low + c.stroke + GUIDE_LAP - c.base[0]; arm = hg - GUIDE_LAP / 2      # height above the plate; the apron bears near the top at full lift
-    lb = 2 * ANGLE_2X2["lb_ft"] * math.ceil(hg * 2) / 2 / 12
-    rows.append(dict(build=c.key, option="guides", what=f"two pieces of {ANGLE_2X2['label']}, {math.ceil(hg * 2) / 2:g} in tall, standing on the base plate one each side of the apron's foot, welded all around",
-                     torque_in_lb=T, stop_force_lb=F, lever_in=a_g, stress_psi=GUIDE_SOLID[(ANGLE_2X2["leg"], ANGLE_2X2["t"])] * F / 1000.0, share_of_yield=GUIDE_SOLID[(ANGLE_2X2["leg"], ANGLE_2X2["t"])] * F / 1000.0 / FY,
-                     weld_share=math.hypot(F * arm / angle_weld_S(ANGLE_2X2['leg'], ANGLE_2X2['t']), F / (4 * ANGLE_2X2['leg'] - 2 * ANGLE_2X2['t'])) / (0.707 * GUIDE_WELD * WELD_PSI), added_lb=lb, added_usd=lb * cost.RETAIL_LB,
-                     needs=f"a base plate at least {c.front[1] + 2 * ANGLE_2X2['leg'] + 0.25:g} in wide under the apron, or the angles welded to the plate's edges on a {c.base[1]:g} in plate",
+    lb = 2 * GUIDE_ANGLE["lb_ft"] * math.ceil(hg * 2) / 2 / 12
+    rows.append(dict(build=c.key, option="guides", what=f"two pieces of {GUIDE_ANGLE['label']}, {math.ceil(hg * 2) / 2:g} in tall, standing on the base plate one each side of the apron's foot, welded all around",
+                     torque_in_lb=T, stop_force_lb=F, lever_in=a_g, stress_psi=GUIDE_SOLID[(GUIDE_ANGLE["leg"], GUIDE_ANGLE["t"])] * F / 1000.0, share_of_yield=GUIDE_SOLID[(GUIDE_ANGLE["leg"], GUIDE_ANGLE["t"])] * F / 1000.0 / FY,
+                     weld_share=math.hypot(F * arm / angle_weld_S(GUIDE_ANGLE['leg'], GUIDE_ANGLE['t']), F / (4 * GUIDE_ANGLE['leg'] - 2 * GUIDE_ANGLE['t'])) / (0.707 * GUIDE_WELD * WELD_PSI), added_lb=lb, added_usd=lb * cost.RETAIL_LB,
+                     needs=f"a base plate at least {c.front[1] + 2 * GUIDE_ANGLE['leg'] + 0.25:g} in wide under the apron, or the angles welded to the plate's edges on a {c.base[1]:g} in plate",
                      costs="nothing in the load path changes; the carriage still lifts off the mast"))
     # 2. a key bar behind the mast, between the base plate and a cap on the mast's top, with two lugs on the sleeve
     t, w = KEY_BAR; r_k = c.sleeve_pipe.OD / 2 + KEY_OUT; F = T / r_k; L = c.mast_len; S = t * w**2 / 6
@@ -517,7 +522,7 @@ def build_steps():
           "(the front edge, at the jack's front, included). The mast and the jack stand on the doubler, not on the plate."]
         if any(c_.doubler for c_ in BUILDS.values()) else []),
       *([f"2b. **Wings:** bevel one long edge of each wing 45 deg from both faces, {BUILDS['TJ4'].base[0] / 2:g} in deep each side, to a sharp edge. Butt each wing against a side edge of the base plate, "
-          f"top and bottom flush, centered on where the apron's foot will stand ({WING[0]:g} in long along the plate). Clamp both to a flat table and fill both bevels in passes, alternating sides. "
+          f"top and bottom flush, {WING[0]:g} in long along the plate and centered on where its guide will stand: from {(GUIDE_ANGLE['leg'] + WING[0]) / 2:g} in behind the line of the apron's front face to {(WING[0] - GUIDE_ANGLE['leg']) / 2:g} in ahead of it. Clamp both to a flat table and fill both bevels in passes, alternating sides. "
           "Grind the underside flush so the plate sits flat on its pad."] if any(c_.guides == "wings" for c_ in BUILDS.values()) else []),
       "3. **Mast:** stand the mast square on the base plate (on the doubler, where there is one) at its place behind the jack, tack at four points, check square both ways, then weld all around with a fillet as large as the pipe's wall, in two passes.",
       *(["3a. **Sleeve collars:** slide one collar over each end of the sleeve, flush with the sleeve's end, and weld each collar to the sleeve with a 3/16 in fillet on both edges. "
@@ -530,7 +535,7 @@ def build_steps():
       "and finish with a 1/4 in cover fillet each side. The check counts only the bevels and the cover fillets, with 1/8 in taken off each side's throat, so the middle need not fuse. "
       "This is the joint the tool depends on: no undercut, no cold lap; grind out and reweld anything doubtful.",
       "8. **Fit:** slide the sleeve onto the mast, stand the jack on the base plate under the seat plate, and check that the toe clears the base plate by 1/8 in with the jack down and that the frame runs up the mast without binding.",
-      *([f"8a. **Guides:** with the jack down and the frame on the mast, stand a guide on each wing beside the apron's foot, one leg against the apron's side with a {GUIDE_CLEAR:g} in shim between. "
+      *([f"8a. **Guides:** with the jack down and the frame on the mast, stand a guide on each wing beside the apron's foot: the leg that stands out flush with the apron's front face, the other leg running back along the apron's side with a {GUIDE_CLEAR:g} in shim between. Nothing of a guide stands in front of the apron's face, where the beam is. "
           f"Weld each guide's foot all around with {GUIDE_WELD:g} in fillets, in passes. Take out the shims and run the frame up and down: the apron must slide between the guides without binding."]
         if any(c_.guides for c_ in BUILDS.values()) else []),
       "9. **Finish:** paint everything except the mast and the sleeve's bore; grease those.",

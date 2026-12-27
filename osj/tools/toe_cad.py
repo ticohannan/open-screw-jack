@@ -55,15 +55,15 @@ def parts(c, jack=True):
     box("apron", "front", c.x_apron, c.x_apron + tf, -wf / 2, wf / 2, zt + tf, zt + tf + c.apron_len)
     box("toe plate", "front", c.x_apron, c.x_apron + c.toe_len, -wf / 2, wf / 2, zt, zt + tf)
     if c.guides:
-        hg = guide_height(c); leg, tg = toe.ANGLE_2X2["leg"], toe.ANGLE_2X2["t"]; xc = c.x_apron + tf / 2
+        hg = guide_height(c); leg, tg = toe.GUIDE_ANGLE["leg"], toe.GUIDE_ANGLE["t"]; gx0, gx1 = toe.guide_x(c); xc = (gx0 + gx1) / 2
         for i, sg in enumerate((-1, 1), 1):
             if c.guides == "wings":
                 y0, y1 = sg * wb / 2, sg * (wb / 2 + toe.WING[1])
                 box(f"wing {i}", "wing", xc - toe.WING[0] / 2, xc + toe.WING[0] / 2, min(y0, y1), max(y0, y1), -tb, 0.0)
             ya = sg * (wf / 2 + toe.GUIDE_CLEAR)                                   # the leg that faces the apron's side
-            a = _box(xc - leg / 2, xc + leg / 2, min(ya, ya + sg * tg), max(ya, ya + sg * tg), 0.0, hg)
-            b = _box(xc - leg / 2, xc - leg / 2 + tg, min(ya, ya + sg * leg), max(ya, ya + sg * leg), 0.0, hg)
-            add(f"guide {i}", "guide", a.fuse(b), (xc - leg / 2, xc + leg / 2, min(ya, ya + sg * leg), max(ya, ya + sg * leg), 0.0, hg))
+            a = _box(gx0, gx1, min(ya, ya + sg * tg), max(ya, ya + sg * tg), 0.0, hg)
+            b = _box(gx1 - tg, gx1, min(ya, ya + sg * leg), max(ya, ya + sg * leg), 0.0, hg)   # the leg that stands out, flush with the apron's front face
+            add(f"guide {i}", "guide", a.fuse(b), (gx0, gx1, min(ya, ya + sg * leg), max(ya, ya + sg * leg), 0.0, hg))
     if jack:
         body = _box(-J["base_x"] / 2, J["base_x"] / 2, -J["base_y"] / 2, J["base_y"] / 2, d0, d0 + 1.0).fuse(
             cq.Workplane("XY").circle(min(J["base_x"], J["base_y"]) / 2 - 0.4).extrude(J["hmin"] - 1.0).translate((0, 0, d0 + 1.0)).val())

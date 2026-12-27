@@ -132,10 +132,10 @@ def draw(key, c):
     R(c.x_apron, zt + c.front[0], c.front[0], c.apron_len, "#fdae6b")                           # apron
     R(c.x_apron, zt, c.toe_len, c.front[0], "#fd8d3c")                                          # toe plate
     if c.guides:                                                                                # the guides stand beside the apron's foot (outline: they are on the near and far sides)
-        hg_ = math.ceil((c.toe_low + c.stroke + toe.GUIDE_LAP - tb) * 2) / 2; xg_ = c.x_apron + c.front[0] / 2 - toe.ANGLE_2X2["leg"] / 2
-        ax.add_patch(Rectangle((xg_, 0), toe.ANGLE_2X2["leg"], hg_, fill=False, ec="#7a1f1f", lw=1.0, ls="--", zorder=6))
+        hg_ = math.ceil((c.toe_low + c.stroke + toe.GUIDE_LAP - tb) * 2) / 2; xg_ = toe.guide_x(c)[0]
+        ax.add_patch(Rectangle((xg_, 0), toe.GUIDE_ANGLE["leg"], hg_, fill=False, ec="#7a1f1f", lw=1.0, ls="--", zorder=6))
         if c.guides == "wings":
-            ax.add_patch(Rectangle((c.x_apron + c.front[0] / 2 - toe.WING[0] / 2, -tb), toe.WING[0], tb, fill=False, ec="#1f5f5a", lw=1.0, ls="--", zorder=6))
+            ax.add_patch(Rectangle((sum(toe.guide_x(c)) / 2 - toe.WING[0] / 2, -tb), toe.WING[0], tb, fill=False, ec="#1f5f5a", lw=1.0, ls="--", zorder=6))
     bx = c.x_apron + c.front[0]; ax.add_patch(Rectangle((bx, zt + c.front[0]), 3.5, 5.5, fill=False, ls=":", ec="0.35", lw=1.0))
     ax.text(bx + 1.75, zt + c.front[0] + 3.2, "beam\n(4x6 on edge)", ha="center", fontsize=8, color="0.3")
     ax.add_patch(FancyArrowPatch((c.x_toe, zt + c.front[0] + 2.2), (c.x_toe, zt + c.front[0] + 0.05), arrowstyle="-|>", mutation_scale=12, color="#c62828", lw=1.6)); ax.text(c.x_toe + 0.15, zt + c.front[0] + 1.6, "P", color="#c62828")
@@ -150,9 +150,9 @@ def draw(key, c):
            (f"{no('seat plate')} seat plate", (1.2, c.z_seat + 0.1), (c.x_apron + 4.6, c.z_seat + 0.6)), ("bottle jack", (J["base_x"] / 2 - 0.5, 2.5), (c.x_apron + 4.6, 2.6))]
     if c.guides:
         hg_ = math.ceil((c.toe_low + c.stroke + toe.GUIDE_LAP - tb) * 2) / 2
-        lab.append((f"{no('guide')} guides (2), beside the apron", (c.x_apron + c.front[0] / 2 + toe.ANGLE_2X2["leg"] / 2, hg_ - 0.4), (c.x_apron + 4.6, hg_ + 1.5)))
+        lab.append((f"{no('guide')} guides (2), beside the apron", (toe.guide_x(c)[1] - 0.3, hg_ - 0.4), (c.x_apron + 4.6, hg_ + 1.5)))
     if c.guides == "wings":
-        lab.append((f"{no('wing')} wings (2), beside the base plate", (c.x_apron + c.front[0] / 2 + toe.WING[0] / 2, -tb / 2), (c.x_base0 - 3.2, -tb - 2.4)))
+        lab.append((f"{no('wing')} wings (2), beside the base plate", (sum(toe.guide_x(c)) / 2 - toe.WING[0] / 2 + 0.3, -tb / 2), (c.x_base0 - 3.2, -tb - 2.4)))
     if c.doubler:
         lab.append((f"{no('doubler')} doubler", (c.x_base0 + 0.6, c.doubler / 2), (c.x_base0 - 3.2, 2.8)))
     if c.collar:
@@ -409,20 +409,22 @@ for r in sw.itertuples():
     add = f"{r.added_lb:.1f} lb, {usd(r.added_usd)}" if r.added_usd == r.added_usd else "tube in place of pipe, not priced"
     L.append(f"| {r.build} | {r.option} | {r.what} | {r.torque_in_lb:,.0f} in-lb ({r.torque_in_lb * 0.112985:,.0f} N m) | {lbf(r.stop_force_lb)} | {inmm(r.lever_in)} from the mast's axis | {sy} | {wd} | {add} | {r.needs} | {r.costs} | {(format(r.yields_at_share, '.2f')) if r.yields_at_share == r.yields_at_share else 'not worked out'} |")
 g = sw[sw.option == "guides"]
+A0_ = f"{toe.GUIDE_ANGLE['leg']:g} x {toe.GUIDE_ANGLE['leg']:g} x {toe.GUIDE_ANGLE['t']:g}"
 _gh = pd.read_csv(RT / "fea_toe_guides.csv") if (RT / "fea_toe_guides.csv").exists() else pd.DataFrame()
-_gh = _gh[(_gh["where"] == "guide near its foot") & (_gh.angle == "2 x 2 x 0.375")].hand_psi_per_kip.dropna() if len(_gh) else _gh
-guide_vs_hand = f", {toe.GUIDE_SOLID[(2.0, 0.375)] / _gh.min():.1f} times the hand figure" if len(_gh) else ""
+_gh = _gh[(_gh["where"] == "guide near its foot") & (_gh.angle == A0_)].hand_psi_per_kip.dropna() if len(_gh) else _gh
+guide_vs_hand = f", {toe.GUIDE_SOLID[(toe.GUIDE_ANGLE['leg'], toe.GUIDE_ANGLE['t'])] / _gh.min():.1f} times the hand figure" if len(_gh) else ""
 g14 = max(toe.GUIDE_SOLID[(2.0, 0.25)] * r.stop_force_lb / 1000.0 / toe.FY for r in g.itertuples())
 L += ["", f"The guides are the lightest and leave every checked part as it is: {g.added_lb.max():.1f} lb of angle, the weld at most {g.weld_share.max():.2f} of its allowable. "
-      f"**The angle as sized ({toe.ANGLE_2X2['label']}) reads up to {g.share_of_yield.max():.2f} of first yield at the sizing force in the solid model{guide_vs_hand}.** "
+      f"**The angle as sized ({toe.GUIDE_ANGLE['label']}) reads up to {g.share_of_yield.max():.2f} of first yield at the sizing force in the solid model{guide_vs_hand}.** "
       f"A 2 x 2 x 1/4 angle, the first size, reads up to {g14:.2f} and was dropped: it would bend before it stopped a push of {toe.STOP_SHARE:g} of the rating. "
+      f"A 2 x 2 x 3/8 angle, the size until 2026-12-26, reads up to {max(toe.GUIDE_SOLID[(2.0, 0.375)] * r.stop_force_lb / 1000.0 / toe.FY for r in g.itertuples()):.2f} itself, but the root weld of the wing under it read over its allowable on its hardest inch at every wing length run (\"Root of a wing\" below); the wider angle spreads the push along the root. "
       "The guide is not in the lifting load path: it only limits how far the carriage can swing. "
       "They need room beside the apron, which a base plate as wide as the apron does not have; three ways to give it are compared below. "
       "The back key works at a short lever, so it is three times the steel and does nothing until the sleeve has turned through the lugs' clearance. "
       "A square mast stops the swing by its shape and gives up the solid models run so far.", ""]
 gm = pd.DataFrame([r for c_ in toe.BUILDS.values() for r in toe.guide_mounts(c_)]); gm.to_csv(TAB / "toe_guide_mounts.csv", index=False)
 L += ["### Mounting the guides", "",
-      "The guides as sized above, two pieces of " + toe.ANGLE_2X2["label"] + ", fixed three ways to a base plate as wide as the apron. Hand checks only, at a side force of "
+      "The guides as sized above, two pieces of " + toe.GUIDE_ANGLE["label"] + ", fixed three ways to a base plate as wide as the apron. Hand checks only, at a side force of "
       f"{toe.STOP_SHARE:g} of the rating with the sleeve and ram seat greased. The share columns are the stress over first yield (guide, plate) or over the weld's allowable; "
       "the stop's limit is the side force at which the weaker of the two reaches it. Added cost is whole sticks bought, against the build without guides. "
       "Tipping is the side force, as a share of the load, at which the carriage tips sideways at full lift with the beam fully seated (lever: half the footprint at the toe, over the toe's height).", "",
@@ -458,23 +460,23 @@ if RTF.exists():
           "The fixed bands split a peak that falls on a band's edge, which happens for wings an odd number of inches long, so they read low there; the moving inch is the figure to use. "
           "Shares are of the weld's allowable at the sizing force on the guide.", "",
           "| build | wing | guide angle | pushed at | fixed inches, share by mesh | moving inch, share | moving inch centered at |", "|---|---|---|---|---|---|---|"]
-    A0 = f"{toe.ANGLE_2X2['leg']:g} x {toe.ANGLE_2X2['leg']:g} x {toe.ANGLE_2X2['t']:g}"; rt["angle"] = rt["angle"].fillna(A0)
-    aname = lambda a_: " x ".join(frac(float(v)) for v in a_.split(" x ")) + " in" + (" (as built)" if a_ == A0 else "")
+    A0 = f"{toe.GUIDE_ANGLE['leg']:g} x {toe.GUIDE_ANGLE['leg']:g} x {toe.GUIDE_ANGLE['t']:g}"; rt["angle"] = rt["angle"].fillna(A0)
+    aname = lambda a_: " x ".join(frac(float(v)) for v in a_.split(" x ")) + " in" + (" (as defined)" if a_ == A0 else "")
     wlen = lambda b_: float(b_.split(" wing ")[1].split("x")[0]) if " wing " in b_ else toe.WING[0]
     for (b_, an_, at_), d_ in sorted(rt.groupby(["build", "angle", "push_at"]), key=lambda kv: (kv[0][0].split(" ")[0], wlen(kv[0][0]), kv[0][1] != A0, kv[0][1], kv[0][2])):
         k_ = b_.split(" ")[0]; wl = b_.split(" wing ")[1] if " wing " in b_ else f"{toe.WING[0]:g}x{toe.WING[1]:g}"
         d_ = d_.sort_values("mesh_h_in", ascending=False); s_ = d_[d_[SL].notna()] if SL in d_ else d_.iloc[:0]
-        L.append(f"| {k_} | {wl.split('x')[0]} in" + (" (as built)" if " wing " not in b_ else "") + f" | {aname(an_)} | {at_} | " + ", ".join(f"{v:.2f} at {m:g} in" for m, v in zip(d_.mesh_h_in, d_[FX]))
+        L.append(f"| {k_} | {wl.split('x')[0]} in" + (" (as defined)" if " wing " not in b_ else "") + f" | {aname(an_)} | {at_} | " + ", ".join(f"{v:.2f} at {m:g} in" for m, v in zip(d_.mesh_h_in, d_[FX]))
                  + " | " + (f"{s_[SL].iloc[-1]:.2f} at {s_.mesh_h_in.iloc[-1]:g} in | {s_['sliding inch at x, in'].iloc[-1]:+.1f} in from the wing's middle" if len(s_) else "not read | -") + " |")
     if SL in rt and rt[SL].notna().any():
         hl = rt[(rt.push_at == "heel") & rt[SL].notna()]; hl = hl.loc[hl.groupby(["build", "angle"]).mesh_h_in.idxmin()]; under = hl[hl[SL] <= 1.0]
         over = hl[hl[SL] > 1.0]
         L += ["", "Method: solid FE (case f23 with its root option), linear, quadratic tetrahedra, meshes as listed; nodal forces through the root summed per inch and put on the weld's throat with their moment about the root's middle "
               "(`results/tables/fea_toe_guides_root.csv`; the force through the root is printed there and sums to the push). The even hand figure is in the same table. "
-              + (("**With the push at the heel the moving inch is over the weld's allowable on: " + "; ".join(f"{b_.split(' ')[0]} " + (f"with a {wlen(b_):g} in wing" if ' wing ' in b_ else 'as built') + ("" if a_ == A0 else f" and {aname(a_)} guides") + f" ({v_:.2f})" for b_, a_, v_ in sorted(zip(over.build, over.angle, over[SL]), key=lambda t_: (t_[0].split(' ')[0], wlen(t_[0]), t_[1]))) + ".** ") if len(over) else "No build is over the weld's allowable on the moving inch. ")
-              + (("Under it: " + "; ".join(f"{b_.split(' ')[0]} " + (f"with a {wlen(b_):g} in wing" if ' wing ' in b_ else 'as built') + ("" if a_ == A0 else f" and {aname(a_)} guides") + f" ({v_:.2f})" for b_, a_, v_ in sorted(zip(under.build, under.angle, under[SL]), key=lambda t_: (t_[0].split(' ')[0], wlen(t_[0]), t_[1]))) + ". ") if len(under) else "")
+              + (("**With the push at the heel the moving inch is over the weld's allowable on: " + "; ".join(f"{b_.split(' ')[0]} " + (f"with a {wlen(b_):g} in wing" if ' wing ' in b_ else 'as defined') + ("" if a_ == A0 else f" and {aname(a_)} guides") + f" ({v_:.2f})" for b_, a_, v_ in sorted(zip(over.build, over.angle, over[SL]), key=lambda t_: (t_[0].split(' ')[0], wlen(t_[0]), t_[1]))) + ".** ") if len(over) else "No build is over the weld's allowable on the moving inch. ")
+              + (("Under it: " + "; ".join(f"{b_.split(' ')[0]} " + (f"with a {wlen(b_):g} in wing" if ' wing ' in b_ else 'as defined') + ("" if a_ == A0 else f" and {aname(a_)} guides") + f" ({v_:.2f})" for b_, a_, v_ in sorted(zip(under.build, under.angle, under[SL]), key=lambda t_: (t_[0].split(' ')[0], wlen(t_[0]), t_[1]))) + ". ") if len(under) else "")
               + "A longer wing lowers the reading by less with each added inch, because the push enters the root over a short length near the guide. A guide angle with longer legs spreads the push over more of the root and lowers it further; such an angle is a trial: its own stress is in the solid check of a guide above, and its fit beside the apron has not been checked. The moving inch has been read on one mesh only; the fixed inches rise a few hundredths with each finer mesh. "
-              "The guide is not in the lifting load path, so this does not change a rating; it is open, and listed under what is not done.", ""]
+              "The guide is not in the lifting load path, so none of this changes a rating. The rows of the first guide design (2 x 2 x 3/8 in angles, 5 in wings) are kept above; the builds as defined read under the allowable.", ""]
 L += ["## Why these sizes", "",
       "From a search over stock sizes: mast pipe 2, 2-1/2 or 3 in; sleeve 6, 8 or 10 in; arms 3 x 3/8, 4 x 3/8 or 4 x 1/2; front bar 4 or 6 in wide, 1/2 or 3/4 thick; lip 1-1/2 to 3 in; base bar 6 or 8 in wide, 3/8 to 3/4 thick, "
       "running 0 to 6 in beyond the toe. Kept: every combination that rates at least the target and whose dry sleeve does not lock on the mast. Cheapest first:", "",
@@ -527,7 +529,8 @@ L += ["Steel from a Houston steel yard that sells cut lengths over the counter (
       "- The beam: lifted on 3 in of its edge it can split or roll; that check is not made.",
       "- Sideways stability across the base plate, and use on a slope.",
       "- The jack's real dimensions: the ram's place on the base and the stroke are assumed, and the 12 ton jack's regular price was not read (a member coupon price was).",
-      "- The root weld of the wing under each guide is over its allowable at the sizing force on its hardest inch (the table under \"Root of a wing\"), and a longer wing alone does not cure it on TJ12. A 9 in wing with a 3 x 3 x 3/8 in guide angle reads under the allowable on every mesh run (the table), and that angle is under first yield in the solid check above; it is not adopted: its fit beside the apron and the changed cut list are not worked out.",
+      "- The guides are new on 2026-12-26 (3 x 3 x 3/8 in angles on 9 in wings, set behind the apron's front face). The fillet around the wider foot is checked by hand only; the guide's long leg now runs beside the arms at the same clearance as beside the apron, and the arms' edges against it are not checked; no carriage has been built with them.",
+      "- TJ4's rating is held while the mast wall's reading under the sleeve's real play is looked at: on a trial build its highest node keeps rising with a finer mesh while the mean over a 1/2 in patch around it eases. Rereads of the kept results are not back.",
       "- The trial builds (front bar, arms, sleeve length, collars) are on two meshes at most and none is adopted.",
       "- A version with no welds was screened by hand and is a different tool: it needs a square mast, a sleeve built of two cheek plates with cross bolts in place of the pipe, and a rolled angle for the toe. None of the solid models here apply to it; it is not a build."]
 from osj.units import dual
