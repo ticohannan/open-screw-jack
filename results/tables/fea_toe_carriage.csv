@@ -1590,6 +1590,19 @@ TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"ma
 TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"sleeve collars, outside",0.3,175717,5146.0,,6800.0
 TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,"sleeve wall, outside",0.3,175717,3377.0,,10360.0
 TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15,carriage,toe,0.3,175717,978.0,1250.0,36820.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,apron,0.3,174456,2531.0,1917.0,14230.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,"apron, moving 1 in mean",0.3,174456,2031.0,,17730.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,arms,0.3,174456,4140.0,2156.0,8690.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,"arms to sleeve weld, from the arms' moment at their root",0.3,174456,1571.0,2287.0,13370.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,"arms, moving 1 in mean",0.3,174456,2487.0,,14470.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,"mast wall, inside",0.3,174456,7431.0,,4710.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,"mast wall, inside, moving 1/2 in mean",0.3,174456,4712.0,,7430.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,"sleeve collars, outside",0.3,174456,5150.0,,6800.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,"sleeve collars, outside, moving 1/2 in mean",0.3,174456,4700.0,,7450.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,"sleeve wall, outside",0.3,174456,3334.0,,10500.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,"sleeve wall, outside, moving 1/2 in mean",0.3,174456,2281.0,,15340.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,toe,0.3,174456,1477.0,1250.0,24380.0
+TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe edge,carriage,"toe, moving 1 in mean",0.3,174456,1358.0,,26510.0
 TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe tip,carriage,apron,0.3,174352,2807.0,1917.0,12830.0
 TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe tip,carriage,"apron, moving 1 in mean",0.3,174352,2194.0,,16410.0
 TJ4 front 1x6 collars 1.5x0.237 sleeve contact play real pipes 0.15 toe tip,carriage,arms,0.3,174352,3554.0,2156.0,10130.0
